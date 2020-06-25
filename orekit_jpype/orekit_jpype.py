@@ -1,10 +1,8 @@
-import _jpype, jpype
-import jpype.imports
+import jpype
+import jpype.imports  # This enables direct import of java classes
 
-from jpype.types import *
-from jpype._jcustomizer import JImplementationFor, JConversion
+#from jpype.types import *
 
-import datetime, math
 import os
 dirpath = os.path.dirname(os.path.abspath(__file__))
 
@@ -20,7 +18,3 @@ def initVM():
 
     # Perform modifications for orekit
     import orekit_jpype.orekit_converters
-
-
-
-

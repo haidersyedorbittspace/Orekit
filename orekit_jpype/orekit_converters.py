@@ -7,21 +7,18 @@ Importing this file will automatically implement the changes.
 """
 import numpy as np
 import datetime, math
+import orekit_jpype
 
-import os
 
 from jpype._jcustomizer import JImplementationFor, JConversion
-from java.io import File
-import _jpype, jpype
-from _jpype import _JMethod
-import orekit_jpype
+import jpype, _jpype
+
 from jpype import JArray, JDouble
 
 from org.orekit.time import TimeScalesFactory, AbsoluteDate
 from orekit_jpype.pyhelpers import absolutedate_to_datetime, datetime_to_absolutedate
-from org.orekit.data import DataContext, ZipJarCrawler
-from java.io import File
 
+import os
 dirpath = os.path.dirname(os.path.abspath(__file__))
 
 
