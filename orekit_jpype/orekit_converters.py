@@ -79,17 +79,17 @@ class _JDouble2DArray(object):
     def __repr__(self):
         return f"<{self.getClass().getSimpleName()}: {np.array(self).__str__()}>"
 
-@JImplementationFor("double[]")
-class _JDoubleArray(object):
-
-    def to_numpy(self):
-        """
-        Get the Java Double Array as a Python numpy array
-
-        Returns: the Double Array as numpy array
-
-        """
-        return np.array(self)
+# @JImplementationFor("double[]")
+# class _JDoubleArray(object):
+#
+#     def to_numpy(self):
+#         """
+#         Get the Java Double Array as a Python numpy array
+#
+#         Returns: the Double Array as numpy array
+#
+#         """
+#         return np.array(self)
 
     def __repr__(self):
         return f"<{self.getClass().getSimpleName()}: {np.array(self).__str__()}>"
