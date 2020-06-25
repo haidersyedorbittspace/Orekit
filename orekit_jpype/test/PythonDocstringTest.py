@@ -50,7 +50,6 @@ setup_orekit_curdir()
 class PythonDocstringTest(unittest.TestCase):
 
     def testAbsoluteDateDocstringClass(self):
-
         assert "This class represents a specific instant in time." in AbsoluteDate.__doc__
 
     def testAbsoluteDateDocstringInstance(self):
@@ -72,6 +71,10 @@ class PythonDocstringTest(unittest.TestCase):
 
         gp = GeodeticPoint(radians(39), radians(77), 0.0)
         topo = TopocentricFrame(earth, gp, "topo")
+
+        assert "Frame associated to a position near the surface of a body shape." in TopocentricFrame.__doc__
+
+        assert "unit vector in the east direction" in TopocentricFrame.getEast.__doc__
 
         # iss like orbit
         orbit = KeplerianOrbit(
