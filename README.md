@@ -1,7 +1,7 @@
 # orekit_jpype
-An alternative implementation of orekit python wrapper based on jpype.
+An alternative implementation of orekit python wrapper based on jpype. The interface is largely similar to the original orekit version.
 
-This is Work In Progress and shall not be used for anything else at the moment.
+This is Work In Progress and shall not be used for anything beyond test and evaluation at the moment.
 
 The main orekit python wrapper is located at:
 https://gitlab.orekit.org/orekit-labs/python-wrapper/-/wikis/home
@@ -43,3 +43,11 @@ Each model has advantages and disadvantages.
 - Currently some issues with restarting the JVM
 - The unknown issues we don't know.
 - Seems to have a slight performance hit (~10% increase in time in some very basic tests)
+
+# Installation
+
+run
+
+   python setup.py install
+
+ 
