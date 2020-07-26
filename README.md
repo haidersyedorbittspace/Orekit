@@ -46,8 +46,11 @@ Each model has advantages and disadvantages.
 
 # Installation
 
-run
 
-   python setup.py install
+    
+    conda install -c conda-forge jpype1
+ 
+    git clone https://gitlab.orekit.org/Petrush/orekit_jpype.git
+    python setup.py install
 
  
