@@ -30,7 +30,6 @@ import orekit_jpype
 orekit_jpype.initVM()
 
 from org.orekit.data import DataProvidersManager, ZipJarCrawler
-from org.orekit.propagation.integration import PythonFieldAdditionalEquations
 from org.orekit.forces.gravity.potential import GravityFieldFactory
 from org.orekit.forces.gravity.potential import SHMFormatReader
 from java.io import File
