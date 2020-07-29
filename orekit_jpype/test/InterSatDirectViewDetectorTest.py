@@ -47,7 +47,7 @@ from org.orekit.bodies import OneAxisEllipsoid
 from org.orekit.frames import TopocentricFrame
 from org.orekit.orbits import CircularOrbit
 from org.orekit.propagation.analytical import KeplerianPropagator
-from org.orekit.propagation.events.handlers import EventHandler, PythonEventHandler
+from org.orekit.propagation.events.handlers import EventHandler
 from org.orekit.utils import IERSConventions
 
 from org.hipparchus.ode.events import Action
