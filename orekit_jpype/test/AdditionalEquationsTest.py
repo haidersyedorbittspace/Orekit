@@ -33,7 +33,6 @@ orekit_jpype.initVM()
 from jpype import JArray, JDouble
 
 from org.orekit.data import DataProvidersManager, ZipJarCrawler
-from org.orekit.propagation.integration import PythonAdditionalEquations
 from org.orekit.propagation.integration import AdditionalEquations
 from org.orekit.forces.gravity.potential import GravityFieldFactory
 from org.orekit.forces.gravity.potential import SHMFormatReader
