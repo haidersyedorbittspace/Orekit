@@ -72,10 +72,10 @@ class TransformTest(unittest.TestCase):
 
         # the following transform corresponds to a frame moving along the circle r = 1
         # with its x axis always pointing to the reference frame center
-        omega = 0.2;
-        date = t0.shiftedBy(dt);
-        cos = FastMath.cos(omega * dt);
-        sin = FastMath.sin(omega * dt);
+        omega = 0.2
+        date = t0.shiftedBy(dt)
+        cos = FastMath.cos(omega * dt)
+        sin = FastMath.sin(omega * dt)
         return Transform(date,
                          Transform(date,
                                    Vector3D(-cos, -sin, 0.0),
