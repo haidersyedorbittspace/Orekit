@@ -38,6 +38,7 @@ from org.orekit.propagation.events.handlers import EventHandler
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.propagation.events import EventDetector
 from org.hipparchus.ode.events import Action
+from org.orekit.propagation.events import AbstractDetector
 
 from math import radians
 import math
@@ -65,15 +66,15 @@ class MyElevationDetector():
 
     @JOverride
     def getThreshold(self):
-        return float(PythonAbstractDetector.DEFAULT_THRESHOLD)
+        return float(AbstractDetector.DEFAULT_THRESHOLD)
 
     @JOverride
     def getMaxCheckInterval(self):
-        return float(PythonAbstractDetector.DEFAULT_MAXCHECK)
+        return float(AbstractDetector.DEFAULT_MAXCHECK)
 
     @JOverride
     def getMaxIterationCount(self):
-        return PythonAbstractDetector.DEFAULT_MAX_ITER
+        return AbstractDetector.DEFAULT_MAX_ITER
 
     @JOverride
     def g(self, s):
@@ -137,6 +138,9 @@ class EventDetectorTest(unittest.TestCase):
         print(detector.passes)
         self.assertEqual(52, detector.passes)
 
+    def tearDown(self) -> None:
+        import time
+        time.sleep(2.0)
 
 if __name__ == '__main__':
     suite = unittest.TestLoader().loadTestsFromTestCase(EventDetectorTest)
