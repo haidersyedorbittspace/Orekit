@@ -1,6 +1,6 @@
 import jpype
 import jpype.imports  # This enables direct import of java classes
-import jpype.beans  # This creates pythonic versions of getters / setters
+import jpype.beans  # This creates pythonic versions of getters / setters (as in JCC version)
 
 #from jpype.types import *
 

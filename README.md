@@ -45,10 +45,8 @@ Each model has advantages and disadvantages.
 - Seems to have a slight performance hit (~10% increase in time in some very basic tests)
 
 # Installation
-
-
     
-    conda install -c conda-forge jpype1
+    mamba install -c conda-forge jpype1
  
     git clone https://gitlab.orekit.org/Petrush/orekit_jpype.git
     python setup.py install
