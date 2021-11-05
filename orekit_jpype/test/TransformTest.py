@@ -106,7 +106,7 @@ class TransformTest(unittest.TestCase):
             transformedPV = self.evolvingTransform(AbsoluteDate.J2000_EPOCH, dt).transformPVCoordinates(basePV)
 
             # rebuild transformed acceleration, relying only on transformed position and velocity
-            sample = ArrayList().of_(TimeStampedPVCoordinates)
+            sample = ArrayList() # .of_(TimeStampedPVCoordinates)
             h = 1.0e-2;
             i = -3
             while i < 4:

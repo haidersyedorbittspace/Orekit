@@ -31,14 +31,9 @@ import orekit_jpype
 
 jcc = orekit_jpype.initVM()
 
-# package org.orekit.propagation.sampling
-
-# import static org.junit.Assert.assertEquals
-# import static org.junit.Assert.assertNotNull
-# import static org.junit.Assert.assertTrue
 from jpype import JImplements, JOverride
 
-from org.orekit.data import DataProvidersManager, ZipJarCrawler
+from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
 from java.io import File
 
 from java.util import Arrays
@@ -102,10 +97,14 @@ class OrekitStepHandlerTest(unittest.TestCase):
                 pass
 
             @JOverride
-            def handleStep(self, currentState, isLast):
+            def handleStep(self, currentState):
                 pass
 
-        kepler.setMasterMode(fixedStepSize, MyFixedHandler())
+            @JOverride
+            def finish(self, s):
+                pass
+
+        kepler.setStepHandler(fixedStepSize, MyFixedHandler())
         kepler.propagate(initialDate.shiftedBy(propagationTime))
 
         stepSizeInSeconds = 120
@@ -150,11 +149,15 @@ class OrekitStepHandlerTest(unittest.TestCase):
                 pass
 
             @JOverride
-            def handleStep(self, interpolator, isLast):
+            def handleStep(self, interpolator):
                 assert (expected.popleft() == interpolator.isPreviousStateInterpolated())
                 assert (expected.popleft() == interpolator.isCurrentStateInterpolated())
 
-        propagator.setMasterMode(MyHandler())
+            @JOverride
+            def finish(self, s):
+                pass
+
+        propagator.setStepHandler(MyHandler())
         end = date.shiftedBy(120.0)
         prop_end = propagator.propagate(end)
         self.assertEqual(end, prop_end.getDate())
@@ -163,7 +166,7 @@ class OrekitStepHandlerTest(unittest.TestCase):
     def setUp(self):
         #         Utils.setDataRoot("regular-data")
 
-        DM = DataProvidersManager.getInstance()
+        DM = DataContext.getDefault().getDataProvidersManager()
         datafile = File('resources.zip')
         if not datafile.exists():
             print('File :', datafile.absolutePath, ' not found')

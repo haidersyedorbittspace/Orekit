@@ -209,9 +209,9 @@ class SmallManeuverAnalyticalModelTest(unittest.TestCase):
             maneuver = ConstantThrustManeuver(t0, dt, f, isp, dV.normalize())
             propagator.addForceModel(maneuver)
 
-        propagator.setEphemerisMode()
+        generator = propagator.getEphemerisGenerator()
         propagator.propagate(t0.shiftedBy(5 * orbit.getKeplerianPeriod()))
-        return propagator.getGeneratedEphemeris()
+        return generator.getGeneratedEphemeris()
 
 
 if __name__ == '__main__':
