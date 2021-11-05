@@ -59,7 +59,7 @@ from jpype import JImplements, JOverride
 class GrazingHandler:
 
     @JOverride
-    def init(self, initialstate, target):
+    def init(self, initialstate, target, detector):
         pass
 
     @JOverride
@@ -73,7 +73,7 @@ class GrazingHandler:
 
         grazingDate = s.getDate().shiftedBy(dt)
         pMaster = s.shiftedBy(dt).getPVCoordinates(frame).getPosition()
-        pSlave = detector.getSlave().getPVCoordinates(grazingDate, frame).getPosition()
+        pSlave = detector.getSecondary().getPVCoordinates(grazingDate, frame).getPosition()
         grazing = earth.getCartesianIntersectionPoint(Line(pMaster, pSlave, 1.0),
                                                       pMaster, frame, grazingDate)
 
@@ -128,14 +128,18 @@ class InterSatDirectViewDetectorTest(unittest.TestCase):
                 pass
 
             @JOverride
-            def handleStep(self, state, isLast):
+            def handleStep(self, state):
                 pos1 = state.getPVCoordinates().getPosition()
                 pos2 = o2.getPVCoordinates(state.getDate(), state.getFrame()).getPosition()
 
                 assert Vector3D.distance(pos1, pos2) > 8100.0
                 assert Vector3D.distance(pos1, pos2) < 16400.0
 
-        p.setMasterMode(10.0, StepHandler())
+            @JOverride
+            def finish(self,s):
+                pass
+
+        p.setStepHandler(10.0, StepHandler())
         p.propagate(o1.getDate().shiftedBy(o1.getKeplerianPeriod()))
         self.assertEqual(0, logger.getLoggedEvents().size())
 

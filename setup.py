@@ -1,15 +1,16 @@
 from setuptools import setup, find_packages
 
+ALL_PYI = [('*/' * depth) + '*.pyi' for depth in range(0, 10)]
 
 setup(
     name='orekit_jpype',
     version='0.1',
-    packages= find_packages(),
+    packages= ['orekit_jpype', 'org-stubs', 'java-stubs',],
     install_requires=[
         'jpype1',
       ],
-    package_dir = {'orekit_jpype':'orekit_jpype'},
-    package_data={'': ['*.xls', '*.txt', '*.jar','*.rst', '*.zip', '*.enaml', '*']},
+    package_dir = {'orekit_jpype':'orekit_jpype', 'org-stubs':'org-stubs', 'java-stubs':'java-stubs'},
+    package_data={'': ['*.xls', '*.txt', '*.jar','*.rst', '*.zip',  '*'], 'java-stubs':ALL_PYI, 'org-stubs':ALL_PYI},
     include_package_data=True,
     license='apache',
     author='Petrus Hyvonen',
