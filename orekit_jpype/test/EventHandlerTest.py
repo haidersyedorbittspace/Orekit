@@ -85,11 +85,11 @@ class EventHandlerTest(unittest.TestCase):
         class myContinueOnEvent(object):
 
             @JOverride
-            def init(self, initialstate, target):
+            def init(self, initialstate, target, detector):
                 pass
 
             @JOverride
-            def eventOccurred(self, s, T, increasing):
+            def eventOccurred(self, s, T, increasing: bool):
                 return Action.CONTINUE
 
             @JOverride

@@ -34,7 +34,7 @@ from jpype import JImplements, JOverride
 
 #from orekit_jpype import JArray_double
 
-from org.orekit.data import DataProvidersManager, ZipJarCrawler
+from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
 from org.orekit.propagation.integration import FieldAdditionalEquations
 from org.orekit.forces.gravity.potential import GravityFieldFactory
 from org.orekit.forces.gravity.potential import SHMFormatReader
@@ -43,7 +43,9 @@ from java.lang import System
 
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus import RealFieldElement
+from org.hipparchus import CalculusFieldElement
+
+
 
 from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
 from org.hipparchus.ode.nonstiff import DormandPrince853FieldIntegrator
@@ -98,7 +100,7 @@ class InitCheckerEquations():  # implements AdditionalEquations
 class FieldAdditionalEquationsTest(unittest.TestCase):
     def setUp(self):
         # Initialize the data sources
-        DM = DataProvidersManager.getInstance()
+        DM = DataContext.getDefault().getDataProvidersManager()
         datafile = File('resources.zip')
         if not datafile.exists():
             print('File :', datafile.absolutePath, ' not found')
@@ -138,7 +140,7 @@ class FieldAdditionalEquationsTest(unittest.TestCase):
         # action
         integrator = DormandPrince853FieldIntegrator(field, 0.001, 200.0, self.tolerance[0],
                                                      self.tolerance[1])
-        integrator.setInitialStepSize(field.getZero().add(60.0))
+        integrator.setInitialStepSize(60.0)
         propagatorNumerical = FieldNumericalPropagator(field, integrator)
         propagatorNumerical.setInitialState(
             FieldSpacecraftState(field, self.initialState).addAdditionalState(checker.getName(),

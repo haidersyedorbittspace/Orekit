@@ -32,7 +32,7 @@ orekit_jpype.initVM()
 
 from jpype import JArray, JDouble
 
-from org.orekit.data import DataProvidersManager, ZipJarCrawler
+from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
 from org.orekit.propagation.integration import AdditionalEquations
 from org.orekit.forces.gravity.potential import GravityFieldFactory
 from org.orekit.forces.gravity.potential import SHMFormatReader
@@ -89,7 +89,7 @@ class InitCheckerEquations:  # implements AdditionalEquations
 class AdditionalEquationsTest(unittest.TestCase):
 
     def setUp(self):
-        DM = DataProvidersManager.getInstance()
+        DM = DataContext.getDefault().getDataProvidersManager()
         datafile = File('resources.zip')
         if not datafile.exists():
             print('File :', datafile.absolutePath, ' not found')

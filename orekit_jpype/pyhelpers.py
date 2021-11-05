@@ -26,9 +26,13 @@ from datetime import datetime
 import math
 import os
 from java.io import File
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DirectoryCrawler, DataContext
+from org.orekit.data import DataProvidersManager, ZipJarCrawler, DirectoryCrawler, DataContext, LazyLoadedDataContext
 from org.orekit.time import TimeScalesFactory, AbsoluteDate
+from org.orekit.frames import FramesFactory
 from org.orekit.utils import ElevationMask
+from org.orekit.bodies import CelestialBodyFactory
+from java.lang.reflect import Modifier
+from java.util import Map
 
 try:
     import urllib.request as urlrequest
@@ -59,6 +63,20 @@ def download_orekit_data_curdir(filename='orekit-data.zip'):
         shutil.copyfileobj(response, out_file)
 
 
+
+def clear_factory_maps(factory_class):
+    for field in factory_class.getDeclaredFields():
+        if Modifier.isStatic(field.getModifiers()) and Map.class_.isAssignableFrom(field.getType()):
+            field.setAccessible(True)
+            field.get(None).clear()
+
+def clear_factories():
+    DataContext.setDefault(LazyLoadedDataContext())
+    clear_factory_maps(CelestialBodyFactory.class_)
+    CelestialBodyFactory.clearCelestialBodyLoaders()
+    clear_factory_maps(FramesFactory.class_)
+
+
 def setup_orekit_curdir(filename='orekit-data.zip'):
     """Setup the java engine with orekit.
 
@@ -80,6 +98,10 @@ def setup_orekit_curdir(filename='orekit-data.zip'):
     """
 
     DM = DataContext.getDefault().getDataProvidersManager()
+    # print(DM.getProviders())
+    #if len(DM.getProviders())>0:
+    #    return      # Already loaded. Problems with loading twice...
+
     datafile = File(filename)
     if not datafile.exists():
         print('File or folder:', datafile.getAbsolutePath(), ' not found')
@@ -107,9 +129,10 @@ def setup_orekit_curdir(filename='orekit-data.zip'):
         crawler = ZipJarCrawler(datafile)
     else:
         print('filename ', filename, ' is neither a file nor a folder')
+    #clear_factories()
     DM.clearProviders()
-    DM.clearLoadedDataNames()
-    DM.clearFilters()
+    #DM.clearLoadedDataNames()
+    #DM.clearFilters()
     DM.addProvider(crawler)
 
 

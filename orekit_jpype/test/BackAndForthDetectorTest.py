@@ -57,7 +57,7 @@ class Visibility(object): # implements EventHandler<ElevationDetector> {
             #super(Visibility, self).__init__()
 
         @JOverride
-        def init(self, initialstate, target):
+        def init(self, initialstate, target, detector):
             pass
 
         @JOverride
