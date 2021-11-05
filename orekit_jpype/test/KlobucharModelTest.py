@@ -23,39 +23,32 @@
 
 """
 
-import unittest, sys, math
-
 # Python orekit specifics
 import orekit_jpype
 orekit_jpype.initVM()
 
-from org.orekit.data import DataProvidersManager, ZipJarCrawler
-from org.orekit.forces.gravity.potential import GravityFieldFactory
-from org.orekit.forces.gravity.potential import SHMFormatReader
-from java.io import File
-from java.lang import System
-
-
-from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus import RealFieldElement
-
-from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
-from org.hipparchus.ode.nonstiff import DormandPrince853FieldIntegrator
-
-from org.orekit.frames import FramesFactory
-from org.orekit.orbits import EquinoctialOrbit
-from org.orekit.orbits import OrbitType
-from org.orekit.propagation import SpacecraftState, FieldSpacecraftState
-from org.orekit.propagation.numerical import NumericalPropagator, FieldNumericalPropagator
-from org.orekit.propagation.semianalytical.dsst import DSSTPropagator
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
-from org.orekit.utils import PVCoordinates
-from org.orekit.bodies import GeodeticPoint, FieldGeodeticPoint
-
-from org.hipparchus.util import MathArrays, Decimal64Field, FastMath, Precision
 
 from org.orekit.models.earth.ionosphere import KlobucharIonoModel, IonosphericModel
+from org.hipparchus.util import MathArrays, Decimal64Field, FastMath, Precision
+from org.orekit.bodies import GeodeticPoint, FieldGeodeticPoint
+from org.orekit.utils import PVCoordinates
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
+from org.orekit.propagation.semianalytical.dsst import DSSTPropagator
+from org.orekit.propagation import SpacecraftState, FieldSpacecraftState
+from org.orekit.orbits import EquinoctialOrbit
+from org.orekit.frames import FramesFactory
+from org.hipparchus.ode.nonstiff import DormandPrince853FieldIntegrator
+from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
 
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from java.lang import System
+from java.io import File
+from org.orekit.forces.gravity.potential import SHMFormatReader
+from org.orekit.forces.gravity.potential import GravityFieldFactory
+from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
+import unittest
+import sys
+import math
 
 
 
@@ -74,7 +67,7 @@ class KlobucharModelTest(unittest.TestCase):
                                         [.1430e+06, 0.0, -.3280e+06, .1130e+06])
 
         # Initialize the data sources
-        DM = DataProvidersManager.getInstance()
+        DM = DataContext.getDefault().getDataProvidersManager()
         datafile = File('resources.zip')
         if not datafile.exists():
             print('File :', datafile.absolutePath, ' not found')
@@ -82,7 +75,6 @@ class KlobucharModelTest(unittest.TestCase):
         crawler = ZipJarCrawler(datafile)
         DM.clearProviders()
         DM.addProvider(crawler)
-
 
         print('Setup Finished ok')
 
@@ -101,33 +93,36 @@ class KlobucharModelTest(unittest.TestCase):
         geo = GeodeticPoint(latitude, longitude, altitude)
 
         delayMeters = self.model.pathDelay(date, geo,
-                                             math.radians(elevation),
-                                             math.radians(azimuth),
-                                             1575.42e6, self.model.getParameters())
+                                           math.radians(elevation),
+                                           math.radians(azimuth),
+                                           1575.42e6, self.model.getParameters())
 
-        self.assertTrue(Precision.compareTo(delayMeters, 12., self.epsilon) < 0)
+        self.assertTrue(Precision.compareTo(
+            delayMeters, 12., self.epsilon) < 0)
         self.assertTrue(Precision.compareTo(delayMeters, 0., self.epsilon) > 0)
 
     def doTestFieldDelay(self, field):
-        zero = field.getZero();
+        zero = field.getZero()
 
-        latitude  = zero.add(FastMath.toRadians(45.0))
+        latitude = zero.add(FastMath.toRadians(45.0))
         longitude = zero.add(FastMath.toRadians(2.0))
-        altitude  = zero.add(500.0)
+        altitude = zero.add(500.0)
         elevation = zero.add(FastMath.toRadians(70.))
-        azimuth   = zero.add(FastMath.toRadians(10.))
+        azimuth = zero.add(FastMath.toRadians(10.))
 
         date = FieldAbsoluteDate(field)
 
         geo = FieldGeodeticPoint(latitude, longitude, altitude)
 
         delayMeters = self.model.pathDelay(date, geo,
-                                        elevation, azimuth,
-                                        1575.42e6,
-                                        self.model.getParameters(field))
+                                           elevation, azimuth,
+                                           1575.42e6,
+                                           self.model.getParameters(field))
 
-        self.assertTrue(Precision.compareTo(delayMeters.getReal(), 12., self.epsilon) < 0)
-        self.assertTrue(Precision.compareTo(delayMeters.getReal(), 0., self.epsilon) > 0)
+        self.assertTrue(Precision.compareTo(
+            delayMeters.getReal(), 12., self.epsilon) < 0)
+        self.assertTrue(Precision.compareTo(
+            delayMeters.getReal(), 0., self.epsilon) > 0)
 
     def testFieldDelay(self):
         self.doTestFieldDelay(Decimal64Field.getInstance())
