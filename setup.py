@@ -1,6 +1,6 @@
 from setuptools import setup, find_packages
 
-ALL_PYI = [('*/' * depth) + '*.pyi' for depth in range(0, 10)]
+ALL_PYI = [('*/' * depth) + '*.pyi' for depth in range(0, 15)]
 
 setup(
     name='orekit_jpype',
