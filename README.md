@@ -1,12 +1,12 @@
 # orekit_jpype
 An alternative implementation of orekit python wrapper based on jpype. The interface is largely similar to the original orekit version.
 
-This is Work In Progress and shall not be used for anything beyond test and evaluation at the moment.
+This is Work In Progress.
 
 The main orekit python wrapper is located at:
 https://gitlab.orekit.org/orekit-labs/python-wrapper/-/wikis/home
 
-Please see the example notebooks and test cases for usage, as well as https://jpype.readthedocs.io/en/latest/index.html
+Please see the repository example notebooks and test cases for usage, as well as jpype documentation https://jpype.readthedocs.io/en/latest/index.html
 
 ## Notes
 
@@ -17,15 +17,15 @@ Each model has advantages and disadvantages.
 
 ### JCC Pro's
 - Can (probably) implement anything that is doable in Java in Python using the special classes (subclassing, interfaces)
-- Stable when compiling
-- Well tested in orekit
+- Stable when a compiled version has been created
+- Well tested with orekit
 - Good support for JCC but mainly one person who maintains and understand the code.
 
 ### JCC Con's
 - Special classes for subclassing.
 - Special classes for interfaces
 - Casting of types for classes with multiple inheritance
-- Lots of mess with getting it to compile (but when it does it is stable)
+- Can be tricky to get it to compile (but when it does it is stable)
 - Poor docstring support
 - Very hard to understand the inner working of the wrapping code
 
@@ -40,7 +40,7 @@ Each model has advantages and disadvantages.
 
 ### JPype Cons
 - No subclassing of Java classes (Abstract classes in orekit cannot be used)
-- Currently some issues with restarting the JVM
+- Issues with restarting the JVM
 - The unknown issues we don't know.
 - Seems to have a slight performance hit (~10% increase in time in some very basic tests)
 
@@ -57,3 +57,6 @@ Each model has advantages and disadvantages.
     
     and command line:
     python -m stubgenj --convert-strings --classpat "orekit_jpype/jars/*.jar" org.orekit  org.hipparchus java
+
+# usage
+See the example notebooks and the package test folder for examples.
