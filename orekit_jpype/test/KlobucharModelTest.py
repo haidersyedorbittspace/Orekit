@@ -45,7 +45,7 @@ from java.lang import System
 from java.io import File
 from org.orekit.forces.gravity.potential import SHMFormatReader
 from org.orekit.forces.gravity.potential import GravityFieldFactory
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
+from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
 import unittest
 import sys
 import math
@@ -68,11 +68,11 @@ class KlobucharModelTest(unittest.TestCase):
 
         # Initialize the data sources
         DM = DataContext.getDefault().getDataProvidersManager()
-        datafile = File('resources.zip')
+        datafile = File('resources')
         if not datafile.exists():
             print('File :', datafile.absolutePath, ' not found')
 
-        crawler = ZipJarCrawler(datafile)
+        crawler = DirectoryCrawler(datafile)
         DM.clearProviders()
         DM.addProvider(crawler)
 
