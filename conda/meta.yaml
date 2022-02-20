@@ -1,4 +1,4 @@
-{% set name = "orekit" %}
+{% set name = "orekit_jpype" %}
 {% set version = "11.1" %}
 
 
