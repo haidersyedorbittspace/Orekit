@@ -46,7 +46,7 @@ import sys
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-setup_orekit_curdir()
+setup_orekit_curdir("resources")
 
 
 class GroundFieldOfViewDetectorTest(unittest.TestCase):
