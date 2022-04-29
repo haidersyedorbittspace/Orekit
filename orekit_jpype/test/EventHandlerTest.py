@@ -47,7 +47,7 @@ import jpype
 
 #%% Setup Orekit
 from orekit_jpype.pyhelpers import setup_orekit_curdir
-setup_orekit_curdir()
+setup_orekit_curdir("resources")
 from jpype import JImplements, JOverride
 
 class EventHandlerTest(unittest.TestCase):

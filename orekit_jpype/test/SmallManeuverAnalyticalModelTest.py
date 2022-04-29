@@ -26,7 +26,7 @@ import orekit_jpype
 orekit_jpype.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
-setup_orekit_curdir()
+setup_orekit_curdir("resources")
 
 from org.orekit.forces.maneuvers import SmallManeuverAnalyticalModel, ConstantThrustManeuver
 

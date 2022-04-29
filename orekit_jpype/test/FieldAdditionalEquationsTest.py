@@ -34,7 +34,7 @@ from jpype import JImplements, JOverride
 
 #from orekit_jpype import JArray_double
 
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
+from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
 from org.orekit.propagation.integration import FieldAdditionalEquations
 from org.orekit.forces.gravity.potential import GravityFieldFactory
 from org.orekit.forces.gravity.potential import SHMFormatReader
@@ -101,11 +101,11 @@ class FieldAdditionalEquationsTest(unittest.TestCase):
     def setUp(self):
         # Initialize the data sources
         DM = DataContext.getDefault().getDataProvidersManager()
-        datafile = File('resources.zip')
+        datafile = File('resources')
         if not datafile.exists():
             print('File :', datafile.absolutePath, ' not found')
 
-        crawler = ZipJarCrawler(datafile)
+        crawler = DirectoryCrawler(datafile)
         DM.clearProviders()
         DM.addProvider(crawler)
         System.setProperty(DataProvidersManager.OREKIT_DATA_PATH, 'potential/shm-format')

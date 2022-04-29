@@ -28,7 +28,7 @@ import orekit_jpype
 orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir, datetime_to_absolutedate
 
-setup_orekit_curdir()
+setup_orekit_curdir("resources")
 
 from org.orekit.time import AbsoluteDate
 import unittest

@@ -4,7 +4,7 @@ ALL_PYI = [('*/' * depth) + '*.pyi' for depth in range(0, 15)]
 
 setup(
     name='orekit_jpype',
-    version='0.1',
+    version='11.1',
     packages= ['orekit_jpype', 'org-stubs', 'java-stubs',],
     install_requires=[
         'jpype1',

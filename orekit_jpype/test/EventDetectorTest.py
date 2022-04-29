@@ -47,7 +47,7 @@ import sys
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-setup_orekit_curdir()
+setup_orekit_curdir("resources")
 from jpype import JImplements, JOverride
 
 
@@ -58,7 +58,6 @@ class MyElevationDetector():
     def __init__(self, elevation, topo):
         self.elevation = elevation
         self.topo = topo
-        # super(MyElevationDetector, self).__init__()
 
     @JOverride
     def init(self, s, T):

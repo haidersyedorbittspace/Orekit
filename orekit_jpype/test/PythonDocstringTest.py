@@ -15,7 +15,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
+ * See the License for the specific language governing permissions and<<<<
  * limitations under the License.
  */
 
@@ -34,7 +34,8 @@ from org.orekit.orbits import KeplerianOrbit, PositionAngle
 from org.orekit.utils import Constants
 from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.utils import IERSConventions
-from org.orekit.propagation.events import ElevationDetector, EventsLogger, FieldOfView, GroundFieldOfViewDetector
+from org.orekit.propagation.events import ElevationDetector, EventsLogger, GroundFieldOfViewDetector
+from org.orekit.geometry.fov import FieldOfView
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 
 from math import radians
@@ -44,7 +45,7 @@ import sys
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-setup_orekit_curdir()
+setup_orekit_curdir("resources")
 
 
 class PythonDocstringTest(unittest.TestCase):

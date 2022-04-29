@@ -23,6 +23,8 @@ Java version translated to Python by Petrus Hyvönen, SSC 2017
 
  """
 
+# TODO: This is outdated use of TLE converter and should be updated.
+
 import orekit_jpype
 
 orekit_jpype.initVM()
@@ -33,7 +35,7 @@ from org.orekit.propagation.conversion import FiniteDifferencePropagatorConverte
 from org.orekit.propagation.conversion import TLEPropagatorBuilder
 from org.orekit.propagation.analytical.tle import TLE
 from org.orekit.propagation.analytical.tle import TLEPropagator
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
+from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
 from java.util import Arrays
 from java.io import File
 
@@ -123,11 +125,11 @@ class TLEConverterTest(unittest.TestCase):
         #setup_orekit_curdir()
 
         DM = DataContext.getDefault().getDataProvidersManager()
-        datafile = File('resources.zip')
+        datafile = File('resources')
         if not datafile.exists():
             print('File :', datafile.absolutePath, ' not found')
 
-        crawler = ZipJarCrawler(datafile)
+        crawler = DirectoryCrawler(datafile)
         DM.clearProviders()
         DM.addProvider(crawler)
 
