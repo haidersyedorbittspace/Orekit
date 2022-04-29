@@ -10,7 +10,7 @@ import typing
 
 class DctNormalization(java.lang.Enum['DctNormalization']):
     """
-    public enum DctNormalization extends Enum<:class:`~org.hipparchus.transform.DctNormalization`>
+    public enum DctNormalization extends :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.transform.DctNormalization`>
     
         This enumeration defines the various types of normalizations that can be applied to discrete cosine transforms (DCT).
         The exact definition of these normalizations is detailed below.
@@ -32,14 +32,14 @@ class DctNormalization(java.lang.Enum['DctNormalization']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -65,7 +65,7 @@ class DctNormalization(java.lang.Enum['DctNormalization']):
 
 class DftNormalization(java.lang.Enum['DftNormalization']):
     """
-    public enum DftNormalization extends Enum<:class:`~org.hipparchus.transform.DftNormalization`>
+    public enum DftNormalization extends :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.transform.DftNormalization`>
     
         This enumeration defines the various types of normalizations that can be applied to discrete Fourier transforms (DFT).
         The exact definition of these normalizations is detailed below.
@@ -87,14 +87,14 @@ class DftNormalization(java.lang.Enum['DftNormalization']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -120,7 +120,7 @@ class DftNormalization(java.lang.Enum['DftNormalization']):
 
 class DstNormalization(java.lang.Enum['DstNormalization']):
     """
-    public enum DstNormalization extends Enum<:class:`~org.hipparchus.transform.DstNormalization`>
+    public enum DstNormalization extends :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.transform.DstNormalization`>
     
         This enumeration defines the various types of normalizations that can be applied to discrete sine transforms (DST). The
         exact definition of these normalizations is detailed below.
@@ -142,14 +142,14 @@ class DstNormalization(java.lang.Enum['DstNormalization']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -175,7 +175,7 @@ class DstNormalization(java.lang.Enum['DstNormalization']):
 
 class FastFourierTransformer(java.io.Serializable):
     """
-    public class FastFourierTransformer extends Object implements Serializable
+    public class FastFourierTransformer extends :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Implements the Fast Fourier Transform for transformation of one-dimensional real or complex data sets. For reference,
         see *Applied Numerical Linear Algebra*, ISBN 0898713897, chapter 6.
@@ -205,12 +205,12 @@ class FastFourierTransformer(java.io.Serializable):
                 the complex transformed array
         
             Raises:
-                : if the length of the data array is not a power of two
+                :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`: if the length of the data array is not a power of two
         
             Returns the (forward, inverse) transform of the specified real function, sampled on the specified interval.
         
             Parameters:
-                f (UnivariateFunction): the function to be sampled and transformed
+                f (:class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`): the function to be sampled and transformed
                 min (double): the (inclusive) lower bound for the interval
                 max (double): the (exclusive) upper bound for the interval
                 n (int): the number of sample points
@@ -220,21 +220,21 @@ class FastFourierTransformer(java.io.Serializable):
                 the complex transformed array
         
             Raises:
-                : if the lower bound is greater than, or equal to the upper bound
-                : if the number of sample points :code:`n` is negative
-                : if the number of sample points :code:`n` is not a power of two
+                :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`: if the lower bound is greater than, or equal to the upper bound
+                :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`: if the number of sample points :code:`n` is negative
+                :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`: if the number of sample points :code:`n` is not a power of two
         
             Returns the (forward, inverse) transform of the specified complex data set.
         
             Parameters:
-                f (Complex[]): the complex data array to be transformed
+                f (:class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`[]): the complex data array to be transformed
                 type (:class:`~org.hipparchus.transform.TransformType`): the type of transform (forward, inverse) to be performed
         
             Returns:
                 the complex transformed array
         
             Raises:
-                : if the length of the data array is not a power of two
+                :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`: if the length of the data array is not a power of two
         
         
         """
@@ -259,8 +259,8 @@ class FastFourierTransformer(java.io.Serializable):
                 type (:class:`~org.hipparchus.transform.TransformType`): the type of transform (forward, inverse) to be performed
         
             Raises:
-                : if the number of rows of the specified array is not two, or the array is not rectangular
-                : if the number of data points is not a power of two
+                :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`: if the number of rows of the specified array is not two, or the array is not rectangular
+                :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`: if the number of data points is not a power of two
         
         
         """
@@ -268,7 +268,7 @@ class FastFourierTransformer(java.io.Serializable):
 
 class LocalizedFFTFormats(java.lang.Enum['LocalizedFFTFormats'], org.hipparchus.exception.Localizable):
     """
-    public enum LocalizedFFTFormats extends Enum<:class:`~org.hipparchus.transform.LocalizedFFTFormats`> implements Localizable
+    public enum LocalizedFFTFormats extends :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.transform.LocalizedFFTFormats`> implements :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`
     
         Enumeration for localized messages formats used in exceptions messages.
     
@@ -286,7 +286,8 @@ class LocalizedFFTFormats(java.lang.Enum['LocalizedFFTFormats'], org.hipparchus.
         """
         
             Specified by:
-                 in interface 
+                :meth:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus` in
+                interface :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`
         
         
         """
@@ -295,7 +296,8 @@ class LocalizedFFTFormats(java.lang.Enum['LocalizedFFTFormats'], org.hipparchus.
         """
         
             Specified by:
-                 in interface 
+                :meth:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus` in
+                interface :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`
         
         
         """
@@ -312,14 +314,14 @@ class LocalizedFFTFormats(java.lang.Enum['LocalizedFFTFormats'], org.hipparchus.
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -352,7 +354,7 @@ class RealTransformer:
         Such transforms include :class:`~org.hipparchus.transform.FastSineTransformer`,
         :class:`~org.hipparchus.transform.FastCosineTransformer` or :class:`~org.hipparchus.transform.FastHadamardTransformer`.
         :class:`~org.hipparchus.transform.FastFourierTransformer` is of a different kind and does not implement this interface
-        since it produces null results instead of real ones.
+        since it produces :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus` results instead of real ones.
     """
     @typing.overload
     def transform(self, doubleArray: typing.List[float], transformType: 'TransformType') -> typing.List[float]: ...
@@ -361,7 +363,7 @@ class RealTransformer:
 
 class TransformType(java.lang.Enum['TransformType']):
     """
-    public enum TransformType extends Enum<:class:`~org.hipparchus.transform.TransformType`>
+    public enum TransformType extends :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.transform.TransformType`>
     
         This enumeration defines the type of transform which is to be computed.
     """
@@ -379,14 +381,14 @@ class TransformType(java.lang.Enum['TransformType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -412,7 +414,7 @@ class TransformType(java.lang.Enum['TransformType']):
 
 class TransformUtils:
     """
-    public class TransformUtils extends Object
+    public class TransformUtils extends :class:`~org.hipparchus.transform.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Useful functions for the implementation of various transforms.
     """
@@ -421,15 +423,16 @@ class TransformUtils:
     @staticmethod
     def createRealImaginaryArray(complexArray: typing.List[org.hipparchus.complex.Complex]) -> typing.List[typing.List[float]]:
         """
-            Builds a new two dimensional array of :code:`double` filled with the real and imaginary parts of the specified null
-            numbers. In the returned array :code:`dataRI`, the data is laid out as follows
+            Builds a new two dimensional array of :code:`double` filled with the real and imaginary parts of the specified
+            :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus` numbers. In the returned array :code:`dataRI`,
+            the data is laid out as follows
         
               - :code:`dataRI[0][i] = dataC[i].getReal()`,
               - :code:`dataRI[1][i] = dataC[i].getImaginary()`.
         
         
             Parameters:
-                dataC (Complex[]): the array of null data to be transformed
+                dataC (:class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`[]): the array of :class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus` data to be transformed
         
             Returns:
                 a two dimensional array filled with the real and imaginary parts of the specified complex input
@@ -455,7 +458,7 @@ class TransformUtils:
             Multiply every component in the given complex array by the given real number. The change is made in place.
         
             Parameters:
-                f (Complex[]): the complex array to be scaled
+                f (:class:`~org.hipparchus.transform.https:.www.hipparchus.org.hipparchus`[]): the complex array to be scaled
                 d (double): the real scaling coefficient
         
             Returns:

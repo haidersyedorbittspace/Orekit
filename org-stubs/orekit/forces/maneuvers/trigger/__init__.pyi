@@ -14,7 +14,7 @@ import typing
 _FieldManeuverTriggersResetter__T = typing.TypeVar('_FieldManeuverTriggersResetter__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldManeuverTriggersResetter(typing.Generic[_FieldManeuverTriggersResetter__T]):
     """
-    public interface FieldManeuverTriggersResetter<T extends CalculusFieldElement<T>>
+    public interface FieldManeuverTriggersResetter<T extends :class:`~org.orekit.forces.maneuvers.trigger.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
     
         Resetter for maneuver triggers.
     
@@ -170,7 +170,7 @@ class ManeuverTriggersResetter:
 
 class AbstractManeuverTriggers(ManeuverTriggers):
     """
-    public abstract class AbstractManeuverTriggers extends Object implements :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+    public abstract class AbstractManeuverTriggers extends :class:`~org.orekit.forces.maneuvers.trigger.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
     
         Base class for triggers.
     
@@ -184,7 +184,7 @@ class AbstractManeuverTriggers(ManeuverTriggers):
             Add a resetter.
         
             Parameters:
-                field (Field<T> field): field to which the state belongs
+                field (:class:`~org.orekit.forces.maneuvers.trigger.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field to which the state belongs
                 resetter (:class:`~org.orekit.forces.maneuvers.trigger.FieldManeuverTriggersResetter`<T> resetter): resetter to add
         
         
@@ -200,16 +200,7 @@ class AbstractManeuverTriggers(ManeuverTriggers):
         
         """
         ...
-    def getFirings(self) -> org.orekit.utils.TimeSpanMap[bool]:
-        """
-            Get the firings detected during last propagation.
-        
-            Returns:
-                firings detected during last propagation
-        
-        
-        """
-        ...
+    def getFirings(self) -> org.orekit.utils.TimeSpanMap[bool]: ...
     _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
@@ -219,8 +210,8 @@ class AbstractManeuverTriggers(ManeuverTriggers):
             The default implementation does nothing.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.init`Â in
-                interfaceÂ :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.init` in
+                interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): initial spacecraft state (at the start of propagation).
@@ -237,8 +228,8 @@ class AbstractManeuverTriggers(ManeuverTriggers):
             The default implementation does nothing.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.init`Â in
-                interfaceÂ :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.init` in
+                interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial spacecraft state (at the start of propagation).
@@ -253,7 +244,8 @@ class AbstractManeuverTriggers(ManeuverTriggers):
             Find out if the maneuver is firing or not.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.isFiring` in
+                interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -270,7 +262,8 @@ class AbstractManeuverTriggers(ManeuverTriggers):
             Find out if the maneuver is firing or not.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.isFiring` in
+                interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<S> date): current date
@@ -285,7 +278,7 @@ class AbstractManeuverTriggers(ManeuverTriggers):
 
 class EventBasedManeuverTriggers(ManeuverTriggers, org.orekit.propagation.events.handlers.EventHandler[org.orekit.propagation.events.EventDetector]):
     """
-    public class EventBasedManeuverTriggers extends Object implements :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`, :class:`~org.orekit.propagation.events.handlers.EventHandler`<:class:`~org.orekit.propagation.events.EventDetector`>
+    public class EventBasedManeuverTriggers extends :class:`~org.orekit.forces.maneuvers.trigger.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`, :class:`~org.orekit.propagation.events.handlers.EventHandler`<:class:`~org.orekit.propagation.events.EventDetector`>
     
         Maneuver triggers based on start and stop detectors. This allow a succession of burn interval. The thruster starts
         firing when the start detector becomes positive. The thruster stops firing when the stop detector becomes positive. The
@@ -306,8 +299,8 @@ class EventBasedManeuverTriggers(ManeuverTriggers, org.orekit.propagation.events
             which would have potential additional data to allow the implementing class to determine the correct return state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.events.handlers.EventHandler.eventOccurred`Â in
-                interfaceÂ :class:`~org.orekit.propagation.events.handlers.EventHandler`
+                :meth:`~org.orekit.propagation.events.handlers.EventHandler.eventOccurred` in
+                interface :class:`~org.orekit.propagation.events.handlers.EventHandler`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): SpaceCraft state to be used in the evaluation
@@ -358,8 +351,8 @@ class EventBasedManeuverTriggers(ManeuverTriggers, org.orekit.propagation.events
             The default implementation does nothing.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.init`Â in
-                interfaceÂ :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.init` in
+                interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial spacecraft state (at the start of propagation).
@@ -375,7 +368,8 @@ class EventBasedManeuverTriggers(ManeuverTriggers, org.orekit.propagation.events
             Find out if the maneuver is firing or not.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.isFiring` in
+                interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -403,7 +397,8 @@ class EventBasedManeuverTriggers(ManeuverTriggers, org.orekit.propagation.events
             Find out if the maneuver is firing or not.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.isFiring` in
+                interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
@@ -510,7 +505,7 @@ class DateBasedManeuverTriggers(IntervalEventTrigger[org.orekit.propagation.even
     """
     DEFAULT_NAME: typing.ClassVar[str] = ...
     """
-    public static final String DEFAULT_NAME
+    public static final :class:`~org.orekit.forces.maneuvers.trigger.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_NAME
     
         Default name for trigger.
     

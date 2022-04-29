@@ -13,7 +13,7 @@ import typing
 _Cluster__T = typing.TypeVar('_Cluster__T', bound='Clusterable')  # <T>
 class Cluster(java.io.Serializable, typing.Generic[_Cluster__T]):
     """
-    public class Cluster<T extends :class:`~org.hipparchus.clustering.Clusterable`> extends Object implements Serializable
+    public class Cluster<T extends :class:`~org.hipparchus.clustering.Clusterable`> extends :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Cluster holding a set of :class:`~org.hipparchus.clustering.Clusterable` points.
     
@@ -53,7 +53,7 @@ class Clusterable:
 _Clusterer__T = typing.TypeVar('_Clusterer__T', bound=Clusterable)  # <T>
 class Clusterer(typing.Generic[_Clusterer__T]):
     """
-    public abstract class Clusterer<T extends :class:`~org.hipparchus.clustering.Clusterable`> extends Object
+    public abstract class Clusterer<T extends :class:`~org.hipparchus.clustering.Clusterable`> extends :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Base class for clustering algorithms.
     """
@@ -71,7 +71,7 @@ class Clusterer(typing.Generic[_Clusterer__T]):
 
 class LocalizedClusteringFormats(java.lang.Enum['LocalizedClusteringFormats'], org.hipparchus.exception.Localizable):
     """
-    public enum LocalizedClusteringFormats extends Enum<:class:`~org.hipparchus.clustering.LocalizedClusteringFormats`> implements Localizable
+    public enum LocalizedClusteringFormats extends :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.clustering.LocalizedClusteringFormats`> implements :class:`~org.hipparchus.clustering.https:.www.hipparchus.org.hipparchus`
     
         Enumeration for localized messages formats used in exceptions messages.
     
@@ -86,7 +86,8 @@ class LocalizedClusteringFormats(java.lang.Enum['LocalizedClusteringFormats'], o
         """
         
             Specified by:
-                 in interface 
+                :meth:`~org.hipparchus.clustering.https:.www.hipparchus.org.hipparchus` in
+                interface :class:`~org.hipparchus.clustering.https:.www.hipparchus.org.hipparchus`
         
         
         """
@@ -95,7 +96,8 @@ class LocalizedClusteringFormats(java.lang.Enum['LocalizedClusteringFormats'], o
         """
         
             Specified by:
-                 in interface 
+                :meth:`~org.hipparchus.clustering.https:.www.hipparchus.org.hipparchus` in
+                interface :class:`~org.hipparchus.clustering.https:.www.hipparchus.org.hipparchus`
         
         
         """
@@ -112,14 +114,14 @@ class LocalizedClusteringFormats(java.lang.Enum['LocalizedClusteringFormats'], o
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -177,7 +179,7 @@ class DBSCANClusterer(Clusterer[_DBSCANClusterer__T], typing.Generic[_DBSCANClus
         The DBSCAN algorithm forms clusters based on the idea of density connectivity, i.e. a point p is density connected to
         another point q, if there exists a chain of points p :sub:`i` , with i = 1 .. n and p :sub:`1` = p and p :sub:`n` = q,
         such that each pair <p :sub:`i` , p :sub:`i+1` > is directly density-reachable. A point q is directly density-reachable
-        from point p if it is in the Îµ-neighborhood of this point.
+        from point p if it is in the ε-neighborhood of this point.
     
         Any point that is not density-reachable from a formed cluster is treated as noise, and will thus not be present in the
         result.
@@ -220,7 +222,7 @@ class DBSCANClusterer(Clusterer[_DBSCANClusterer__T], typing.Generic[_DBSCANClus
 
 class DoublePoint(Clusterable, java.io.Serializable):
     """
-    public class DoublePoint extends Object implements :class:`~org.hipparchus.clustering.Clusterable`, Serializable
+    public class DoublePoint extends :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.clustering.Clusterable`, :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         A simple implementation of :class:`~org.hipparchus.clustering.Clusterable` for points with double coordinates.
     
@@ -235,7 +237,8 @@ class DoublePoint(Clusterable, java.io.Serializable):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -260,7 +263,8 @@ class DoublePoint(Clusterable, java.io.Serializable):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -269,7 +273,8 @@ class DoublePoint(Clusterable, java.io.Serializable):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.clustering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -367,7 +372,7 @@ class FuzzyKMeansClusterer(Clusterer[_FuzzyKMeansClusterer__T], typing.Generic[_
                 the membership matrix
         
             Raises:
-                : if :meth:`~org.hipparchus.clustering.FuzzyKMeansClusterer.cluster` has not been called before
+                :class:`~org.hipparchus.clustering.https:.www.hipparchus.org.hipparchus`: if :meth:`~org.hipparchus.clustering.FuzzyKMeansClusterer.cluster` has not been called before
         
         
         """
@@ -380,7 +385,7 @@ class FuzzyKMeansClusterer(Clusterer[_FuzzyKMeansClusterer__T], typing.Generic[_
                 the objective function evaluation as double value
         
             Raises:
-                : if :meth:`~org.hipparchus.clustering.FuzzyKMeansClusterer.cluster` has not been called before
+                :class:`~org.hipparchus.clustering.https:.www.hipparchus.org.hipparchus`: if :meth:`~org.hipparchus.clustering.FuzzyKMeansClusterer.cluster` has not been called before
         
         
         """

@@ -8,7 +8,7 @@ import typing
 _ClusterEvaluator__T = typing.TypeVar('_ClusterEvaluator__T', bound=org.hipparchus.clustering.Clusterable)  # <T>
 class ClusterEvaluator(typing.Generic[_ClusterEvaluator__T]):
     """
-    public abstract class ClusterEvaluator<T extends :class:`~org.hipparchus.clustering.Clusterable`> extends Object
+    public abstract class ClusterEvaluator<T extends :class:`~org.hipparchus.clustering.Clusterable`> extends :class:`~org.hipparchus.clustering.evaluation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Base class for cluster evaluation methods.
     """

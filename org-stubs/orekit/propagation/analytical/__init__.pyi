@@ -26,45 +26,10 @@ class AbstractAnalyticalGradientConverter(org.orekit.propagation.integration.Abs
         Since:
             11.1
     """
-    def getParameters(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]) -> typing.List[org.hipparchus.analysis.differentiation.Gradient]:
-        """
-            Get the model parameters.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<Gradient> state): state as returned by :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalGradientConverter.getState`
-        
-            Returns:
-                the model parameters
-        
-        
-        """
-        ...
+    def getParameters(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]) -> typing.List[org.hipparchus.analysis.differentiation.Gradient]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    def getPropagator(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient], gradientArray: typing.List[org.hipparchus.analysis.differentiation.Gradient]) -> 'FieldAbstractAnalyticalPropagator'[org.hipparchus.analysis.differentiation.Gradient]:
-        """
-            Get the converted analytical orbit propagator.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<Gradient> state): state as returned by :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalGradientConverter.getState`
-                parameters (Gradient[]): model parameters as returned by
-                    :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalGradientConverter.getParameters`
-        
-            Returns:
-                the converted analytical orbit propagator
-        
-        
-        """
-        ...
-    def getState(self) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]:
-        """
-            Get the state with the number of parameters consistent with the propagation model.
-        
-            Returns:
-                state with the number of parameters consistent with the propagation model
-        
-        
-        """
-        ...
+    def getPropagator(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient], gradientArray: typing.List[org.hipparchus.analysis.differentiation.Gradient]) -> 'FieldAbstractAnalyticalPropagator'[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getState(self) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
 
 class AbstractAnalyticalMatricesHarvester(org.orekit.propagation.AbstractMatricesHarvester):
     """
@@ -82,8 +47,8 @@ class AbstractAnalyticalMatricesHarvester(org.orekit.propagation.AbstractMatrice
             This method is called when propagation starts, i.e. when configuration is completed
         
             Specified by:
-                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.freezeColumnsNames`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractMatricesHarvester`
+                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.freezeColumnsNames` in
+                class :class:`~org.orekit.propagation.AbstractMatricesHarvester`
         
         
         """
@@ -98,35 +63,18 @@ class AbstractAnalyticalMatricesHarvester(org.orekit.propagation.AbstractMatrice
         
         """
         ...
-    def getJacobiansColumnsNames(self) -> java.util.List[str]:
-        """
-            Get the names of the parameters in the matrix returned by
-            :meth:`~org.orekit.propagation.MatricesHarvester.getParametersJacobian`.
-        
-            Beware that the names of the parameters are fully known only once all force models have been set up and their parameters
-            properly selected. Applications that retrieve the matrices harvester first and select the force model parameters to
-            retrieve afterwards (but obviously before starting propagation) must take care to wait until the parameters have been
-            set up before they call this method. Calling the method too early would return wrong results.
-        
-            The names are returned in the Jacobians matrix columns order
-        
-            Returns:
-                names of the parameters (i.e. columns) of the Jacobian matrix
-        
-        
-        """
-        ...
+    def getJacobiansColumnsNames(self) -> java.util.List[str]: ...
     def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
         """
             Get the Jacobian with respect to propagation parameters.
         
             Specified by:
-                :meth:`~org.orekit.propagation.MatricesHarvester.getParametersJacobian`Â in
-                interfaceÂ :class:`~org.orekit.propagation.MatricesHarvester`
+                :meth:`~org.orekit.propagation.MatricesHarvester.getParametersJacobian` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.getParametersJacobian`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractMatricesHarvester`
+                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.getParametersJacobian` in
+                class :class:`~org.orekit.propagation.AbstractMatricesHarvester`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
@@ -142,12 +90,12 @@ class AbstractAnalyticalMatricesHarvester(org.orekit.propagation.AbstractMatrice
             Extract state transition matrix from state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.MatricesHarvester.getStateTransitionMatrix`Â in
-                interfaceÂ :class:`~org.orekit.propagation.MatricesHarvester`
+                :meth:`~org.orekit.propagation.MatricesHarvester.getStateTransitionMatrix` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.getStateTransitionMatrix`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractMatricesHarvester`
+                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.getStateTransitionMatrix` in
+                class :class:`~org.orekit.propagation.AbstractMatricesHarvester`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
@@ -170,12 +118,12 @@ class AbstractAnalyticalMatricesHarvester(org.orekit.propagation.AbstractMatrice
             use it at all.
         
             Specified by:
-                :meth:`~org.orekit.propagation.MatricesHarvester.setReferenceState`Â in
-                interfaceÂ :class:`~org.orekit.propagation.MatricesHarvester`
+                :meth:`~org.orekit.propagation.MatricesHarvester.setReferenceState` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.setReferenceState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractMatricesHarvester`
+                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.setReferenceState` in
+                class :class:`~org.orekit.propagation.AbstractMatricesHarvester`
         
             Parameters:
                 reference (:class:`~org.orekit.propagation.SpacecraftState`): reference state to set
@@ -291,13 +239,14 @@ class AbstractAnalyticalPropagator(org.orekit.propagation.AbstractPropagator):
 _FieldAbstractAnalyticalPropagator__T = typing.TypeVar('_FieldAbstractAnalyticalPropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAbstractAnalyticalPropagator(org.orekit.propagation.FieldAbstractPropagator[_FieldAbstractAnalyticalPropagator__T], typing.Generic[_FieldAbstractAnalyticalPropagator__T]):
     """
-    public abstract class FieldAbstractAnalyticalPropagator<T extends CalculusFieldElement<T>> extends :class:`~org.orekit.propagation.FieldAbstractPropagator`<T>
+    public abstract class FieldAbstractAnalyticalPropagator<T extends :class:`~org.orekit.propagation.analytical.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.FieldAbstractPropagator`<T>
     
         Common handling of :class:`~org.orekit.propagation.FieldPropagator` methods for analytical propagators.
     
         This abstract class allows to provide easily the full set of :class:`~org.orekit.propagation.FieldPropagator` methods,
         including all propagation modes support and discrete events support for any simple propagation method. Only two methods
-        must be implemented by derived classes: null and
+        must be implemented by derived classes:
+        :meth:`~org.orekit.propagation.analytical.FieldAbstractAnalyticalPropagator.propagateOrbit` and
         :meth:`~org.orekit.propagation.analytical.FieldAbstractAnalyticalPropagator.getMass`. The first method should perform
         straightforward propagation starting from some internally stored initial state up to the specified target date.
     """
@@ -362,8 +311,8 @@ class AdapterPropagator(AbstractAnalyticalPropagator):
                 :meth:`~org.orekit.propagation.Propagator.getInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.getInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Returns:
                 initial state
@@ -389,8 +338,8 @@ class AdapterPropagator(AbstractAnalyticalPropagator):
                 :meth:`~org.orekit.propagation.Propagator.resetInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
@@ -421,8 +370,8 @@ class AggregateBoundedPropagator(AbstractAnalyticalPropagator, org.orekit.propag
                 :meth:`~org.orekit.propagation.Propagator.getInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.getInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Returns:
                 initial state
@@ -436,8 +385,8 @@ class AggregateBoundedPropagator(AbstractAnalyticalPropagator, org.orekit.propag
             Get the last date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate`Â in
-                interfaceÂ :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate` in
+                interface :class:`~org.orekit.propagation.BoundedPropagator`
         
             Returns:
                 the last date of the range
@@ -451,8 +400,8 @@ class AggregateBoundedPropagator(AbstractAnalyticalPropagator, org.orekit.propag
             Get the first date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate`Â in
-                interfaceÂ :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate` in
+                interface :class:`~org.orekit.propagation.BoundedPropagator`
         
             Returns:
                 the first date of the range
@@ -466,12 +415,12 @@ class AggregateBoundedPropagator(AbstractAnalyticalPropagator, org.orekit.propag
             Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
         
             Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`Â in
-                interfaceÂ :class:`~org.orekit.utils.PVCoordinatesProvider`
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getPVCoordinates`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.getPVCoordinates` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -492,8 +441,8 @@ class AggregateBoundedPropagator(AbstractAnalyticalPropagator, org.orekit.propag
                 :meth:`~org.orekit.propagation.Propagator.resetInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
@@ -511,7 +460,7 @@ class BrouwerLyddanePropagator(AbstractAnalyticalPropagator):
     
         At the opposite of the :class:`~org.orekit.propagation.analytical.EcksteinHechlerPropagator`, the Brouwer-Lyddane model
         is suited for elliptical orbits, there is no problem having a rather small eccentricity or inclination (Lyddane helped
-        to solve this issue with the Brouwer model). Singularity for the critical inclination i = 63.4Ã‚Â° is avoided using the
+        to solve this issue with the Brouwer model). Singularity for the critical inclination i = 63.4° is avoided using the
         method developed in Warren Phipps' 1992 thesis.
     
         By default, Brouwer-Lyddane model considers only the perturbations due to zonal harmonics. However, for low Earth
@@ -523,7 +472,7 @@ class BrouwerLyddanePropagator(AbstractAnalyticalPropagator):
         parameter for the TLE. If the value of M2 is equal to
         :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
         considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit type. However, the value
-        of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/sÃ‚Â². The along-track effects,
+        of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/s². The along-track effects,
         represented by the secular rates of the mean semi-major axis and eccentricity, are computed following Eq. 2.38, 2.41,
         and 2.45 of Warren Phipps' thesis.
     
@@ -538,7 +487,7 @@ class BrouwerLyddanePropagator(AbstractAnalyticalPropagator):
     """
     M2_NAME: typing.ClassVar[str] = ...
     """
-    public static final String M2_NAME
+    public static final :class:`~org.orekit.propagation.analytical.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` M2_NAME
     
         Parameter name for M2 coefficient.
     
@@ -606,10 +555,10 @@ class BrouwerLyddanePropagator(AbstractAnalyticalPropagator):
         ...
     def getMu(self) -> float:
         """
-            Get the central attraction coefficient Î¼.
+            Get the central attraction coefficient μ.
         
             Returns:
-                mu central attraction coefficient (mÂ³/sÂ²)
+                mu central attraction coefficient (m³/s²)
         
         
         """
@@ -630,8 +579,8 @@ class BrouwerLyddanePropagator(AbstractAnalyticalPropagator):
             Extrapolate an orbit up to a specific target date.
         
             Specified by:
-                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit`Â in
-                classÂ :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
+                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit` in
+                class :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): target date for the orbit
@@ -653,8 +602,8 @@ class BrouwerLyddanePropagator(AbstractAnalyticalPropagator):
                 :meth:`~org.orekit.propagation.Propagator.resetInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
@@ -746,10 +695,10 @@ class EcksteinHechlerPropagator(AbstractAnalyticalPropagator):
         ...
     def getMu(self) -> float:
         """
-            Get the central attraction coefficient Î¼.
+            Get the central attraction coefficient μ.
         
             Returns:
-                mu central attraction coefficient (mÂ³/sÂ²)
+                mu central attraction coefficient (m³/s²)
         
             Since:
                 11.1
@@ -775,8 +724,8 @@ class EcksteinHechlerPropagator(AbstractAnalyticalPropagator):
             Extrapolate an orbit up to a specific target date.
         
             Specified by:
-                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit`Â in
-                classÂ :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
+                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit` in
+                class :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): target date for the orbit
@@ -798,8 +747,8 @@ class EcksteinHechlerPropagator(AbstractAnalyticalPropagator):
                 :meth:`~org.orekit.propagation.Propagator.resetInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
@@ -860,8 +809,8 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
             specified date.
         
             Overrides:
-                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.basicPropagate`Â in
-                classÂ :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
+                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.basicPropagate` in
+                class :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): target date for propagation
@@ -894,8 +843,8 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
                 :meth:`~org.orekit.propagation.Propagator.getFrame` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getFrame`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.getFrame` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Returns:
                 frame in which the orbit is propagated
@@ -914,8 +863,8 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
                 :meth:`~org.orekit.propagation.Propagator.getInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.getInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Returns:
                 initial state
@@ -928,12 +877,12 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
             Get all the names of all managed states.
         
             Specified by:
-                :meth:`~org.orekit.propagation.Propagator.getManagedAdditionalStates`Â in
-                interfaceÂ :class:`~org.orekit.propagation.Propagator`
+                :meth:`~org.orekit.propagation.Propagator.getManagedAdditionalStates` in
+                interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getManagedAdditionalStates`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.getManagedAdditionalStates` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Returns:
                 names of all managed states
@@ -946,8 +895,8 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
             Get the last date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate`Â in
-                interfaceÂ :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate` in
+                interface :class:`~org.orekit.propagation.BoundedPropagator`
         
             Returns:
                 the last date of the range
@@ -960,8 +909,8 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
             Get the first date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate`Â in
-                interfaceÂ :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate` in
+                interface :class:`~org.orekit.propagation.BoundedPropagator`
         
             Returns:
                 the first date of the range
@@ -974,12 +923,12 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
             Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
         
             Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`Â in
-                interfaceÂ :class:`~org.orekit.utils.PVCoordinatesProvider`
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getPVCoordinates`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.getPVCoordinates` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -1006,15 +955,15 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
             and happens to change the unmanaged additional state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.Propagator.isAdditionalStateManaged`Â in
-                interfaceÂ :class:`~org.orekit.propagation.Propagator`
+                :meth:`~org.orekit.propagation.Propagator.isAdditionalStateManaged` in
+                interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.isAdditionalStateManaged`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.isAdditionalStateManaged` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
-                name (String): name of the additional state
+                name (:class:`~org.orekit.propagation.analytical.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
                 true if the additional state is managed
@@ -1032,8 +981,8 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
                 :meth:`~org.orekit.propagation.Propagator.resetInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
@@ -1045,15 +994,15 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
 _FieldBrouwerLyddanePropagator__T = typing.TypeVar('_FieldBrouwerLyddanePropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldBrouwerLyddanePropagator(FieldAbstractAnalyticalPropagator[_FieldBrouwerLyddanePropagator__T], typing.Generic[_FieldBrouwerLyddanePropagator__T]):
     """
-    public class FieldBrouwerLyddanePropagator<T extends CalculusFieldElement<T>> extends :class:`~org.orekit.propagation.analytical.FieldAbstractAnalyticalPropagator`<T>
+    public class FieldBrouwerLyddanePropagator<T extends :class:`~org.orekit.propagation.analytical.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.analytical.FieldAbstractAnalyticalPropagator`<T>
     
         This class propagates a :class:`~org.orekit.propagation.FieldSpacecraftState` using the analytical Brouwer-Lyddane model
         (from J2 to J5 zonal harmonics).
     
         At the opposite of the :class:`~org.orekit.propagation.analytical.FieldEcksteinHechlerPropagator`, the Brouwer-Lyddane
         model is suited for elliptical orbits, there is no problem having a rather small eccentricity or inclination (Lyddane
-        helped to solve this issue with the Brouwer model). Singularity for the critical inclination i = 63.4Ã‚Â° is avoided
-        using the method developed in Warren Phipps' 1992 thesis.
+        helped to solve this issue with the Brouwer model). Singularity for the critical inclination i = 63.4° is avoided using
+        the method developed in Warren Phipps' 1992 thesis.
     
         By default, Brouwer-Lyddane model considers only the perturbations due to zonal harmonics. However, for low Earth
         orbits, the magnitude of the perturbative acceleration due to atmospheric drag can be significant. Warren Phipps' 1992
@@ -1064,7 +1013,7 @@ class FieldBrouwerLyddanePropagator(FieldAbstractAnalyticalPropagator[_FieldBrou
         :meth:`~org.orekit.propagation.analytical.tle.FieldTLE.getBStar` parameter for the TLE. If the value of M2 is equal to
         :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
         considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit type. However, the value
-        of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/sÃ‚Â². The along-track effects,
+        of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/s². The along-track effects,
         represented by the secular rates of the mean semi-major axis and eccentricity, are computed following Eq. 2.38, 2.41,
         and 2.45 of Warren Phipps' thesis.
     
@@ -1122,7 +1071,7 @@ class FieldBrouwerLyddanePropagator(FieldAbstractAnalyticalPropagator[_FieldBrou
 _FieldEcksteinHechlerPropagator__T = typing.TypeVar('_FieldEcksteinHechlerPropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEcksteinHechlerPropagator(FieldAbstractAnalyticalPropagator[_FieldEcksteinHechlerPropagator__T], typing.Generic[_FieldEcksteinHechlerPropagator__T]):
     """
-    public class FieldEcksteinHechlerPropagator<T extends CalculusFieldElement<T>> extends :class:`~org.orekit.propagation.analytical.FieldAbstractAnalyticalPropagator`<T>
+    public class FieldEcksteinHechlerPropagator<T extends :class:`~org.orekit.propagation.analytical.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.analytical.FieldAbstractAnalyticalPropagator`<T>
     
         This class propagates a :class:`~org.orekit.propagation.FieldSpacecraftState` using the analytical Eckstein-Hechler
         model.
@@ -1168,7 +1117,7 @@ class FieldEcksteinHechlerPropagator(FieldAbstractAnalyticalPropagator[_FieldEck
 _FieldKeplerianPropagator__T = typing.TypeVar('_FieldKeplerianPropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldKeplerianPropagator(FieldAbstractAnalyticalPropagator[_FieldKeplerianPropagator__T], typing.Generic[_FieldKeplerianPropagator__T]):
     """
-    public class FieldKeplerianPropagator<T extends CalculusFieldElement<T>> extends :class:`~org.orekit.propagation.analytical.FieldAbstractAnalyticalPropagator`<T>
+    public class FieldKeplerianPropagator<T extends :class:`~org.orekit.propagation.analytical.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.analytical.FieldAbstractAnalyticalPropagator`<T>
     
         Simple Keplerian orbit propagator.
     
@@ -1214,8 +1163,8 @@ class KeplerianPropagator(AbstractAnalyticalPropagator):
                 :meth:`~org.orekit.propagation.Propagator.resetInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
@@ -1226,12 +1175,12 @@ class KeplerianPropagator(AbstractAnalyticalPropagator):
 
 class J2DifferentialEffect(AdapterPropagator.DifferentialEffect):
     """
-    public class J2DifferentialEffect extends Object implements :class:`~org.orekit.propagation.analytical.AdapterPropagator.DifferentialEffect`
+    public class J2DifferentialEffect extends :class:`~org.orekit.propagation.analytical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.analytical.AdapterPropagator.DifferentialEffect`
     
         Analytical model for J2 effect.
     
         This class computes the differential effect of J2 due to an initial orbit offset. A typical case is when an inclination
-        maneuver changes an orbit inclination at time tÃ¢â€šâ‚¬. As ascending node drift rate depends on inclination, the change
+        maneuver changes an orbit inclination at time t₀. As ascending node drift rate depends on inclination, the change
         induces a time-dependent change in ascending node for later dates.
     
         Also see:
@@ -1251,10 +1200,10 @@ class J2DifferentialEffect(AdapterPropagator.DifferentialEffect):
             Compute the effect of the maneuver on an orbit.
         
             Parameters:
-                orbit1 (:class:`~org.orekit.orbits.Orbit`): original orbit at tâ‚�, without maneuver
+                orbit1 (:class:`~org.orekit.orbits.Orbit`): original orbit at t₁, without maneuver
         
             Returns:
-                orbit at tâ‚�, taking the maneuver into account if tâ‚� > tâ‚€
+                orbit at t₁, taking the maneuver into account if t₁ > t₀
         
             Also see:
                 :meth:`~org.orekit.propagation.analytical.J2DifferentialEffect.apply`
@@ -1265,8 +1214,8 @@ class J2DifferentialEffect(AdapterPropagator.DifferentialEffect):
             for time *after* the maneuver occurrence.
         
             Specified by:
-                :meth:`~org.orekit.propagation.analytical.AdapterPropagator.DifferentialEffect.apply`Â in
-                interfaceÂ :class:`~org.orekit.propagation.analytical.AdapterPropagator.DifferentialEffect`
+                :meth:`~org.orekit.propagation.analytical.AdapterPropagator.DifferentialEffect.apply` in
+                interface :class:`~org.orekit.propagation.analytical.AdapterPropagator.DifferentialEffect`
         
             Parameters:
                 state1 (:class:`~org.orekit.propagation.SpacecraftState`): original state *without* the effect

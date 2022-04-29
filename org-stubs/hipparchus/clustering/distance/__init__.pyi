@@ -5,7 +5,7 @@ import typing
 
 class DistanceMeasure(java.io.Serializable):
     """
-    public interface DistanceMeasure extends Serializable
+    public interface DistanceMeasure extends :class:`~org.hipparchus.clustering.distance.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Interface for distance measures of n-dimensional vectors.
     """
@@ -13,7 +13,7 @@ class DistanceMeasure(java.io.Serializable):
 
 class CanberraDistance(DistanceMeasure):
     """
-    public class CanberraDistance extends Object implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
+    public class CanberraDistance extends :class:`~org.hipparchus.clustering.distance.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
     
         Calculates the Canberra distance between two points.
     
@@ -25,7 +25,7 @@ class CanberraDistance(DistanceMeasure):
 
 class ChebyshevDistance(DistanceMeasure):
     """
-    public class ChebyshevDistance extends Object implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
+    public class ChebyshevDistance extends :class:`~org.hipparchus.clustering.distance.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
     
         Calculates the L :sub:`∞` (max of abs) distance between two points.
     
@@ -37,7 +37,7 @@ class ChebyshevDistance(DistanceMeasure):
 
 class EarthMoversDistance(DistanceMeasure):
     """
-    public class EarthMoversDistance extends Object implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
+    public class EarthMoversDistance extends :class:`~org.hipparchus.clustering.distance.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
     
         Calculates the Earh Mover's distance (also known as Wasserstein metric) between two distributions.
     
@@ -49,7 +49,7 @@ class EarthMoversDistance(DistanceMeasure):
 
 class EuclideanDistance(DistanceMeasure):
     """
-    public class EuclideanDistance extends Object implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
+    public class EuclideanDistance extends :class:`~org.hipparchus.clustering.distance.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
     
         Calculates the L :sub:`2` (Euclidean) distance between two points.
     
@@ -61,7 +61,7 @@ class EuclideanDistance(DistanceMeasure):
 
 class ManhattanDistance(DistanceMeasure):
     """
-    public class ManhattanDistance extends Object implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
+    public class ManhattanDistance extends :class:`~org.hipparchus.clustering.distance.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.clustering.distance.DistanceMeasure`
     
         Calculates the L :sub:`1` (sum of abs) distance between two points.
     

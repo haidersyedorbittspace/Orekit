@@ -21,7 +21,7 @@ import typing
 
 class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDerivativesProvider, org.orekit.propagation.integration.AdditionalEquations):
     """
-    public class EpochDerivativesEquations extends Object implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`, :class:`~org.orekit.propagation.integration.AdditionalEquations`
+    public class EpochDerivativesEquations extends :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`, :class:`~org.orekit.propagation.integration.AdditionalEquations`
     
         This class is a copy of :class:`~org.orekit.propagation.numerical.AbsolutePartialDerivativesEquations` The computation
         of the derivatives of the acceleration due to a ThirdBodyAttraction has been added.
@@ -61,7 +61,8 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDer
             during the same propagation.
         
             Specified by:
-                 in interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.computeDerivatives` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional state
@@ -78,8 +79,8 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDer
             Compute the derivatives related to the additional state parameters.
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
@@ -96,8 +97,8 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDer
             Get the dimension of the generated derivative.
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Returns:
                 dimension of the generated
@@ -113,7 +114,8 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDer
                 a mapper between two-dimensional Jacobians and one-dimensional additional state, with the same name as the instance
         
             Also see:
-                :meth:`~org.orekit.propagation.numerical.EpochDerivativesEquations.setInitialJacobians`, null
+                :meth:`~org.orekit.propagation.numerical.EpochDerivativesEquations.setInitialJacobians`,
+                :meth:`~org.orekit.propagation.numerical.EpochDerivativesEquations.setInitialJacobians`
         
         
         """
@@ -123,12 +125,12 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDer
             Get the name of the additional derivatives (which will become state once integrated).
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalEquations.getName`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalEquations`
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.getName` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Returns:
                 name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
@@ -154,12 +156,12 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDer
             Initialize the generator at the start of propagation.
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalEquations.init`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalEquations`
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
@@ -173,7 +175,9 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDer
         """
             Set the initial value of the Jacobian with respect to state and parameter.
         
-            This method is equivalent to call null with dYdY0 set to the identity matrix and dYdP set to a zero matrix.
+            This method is equivalent to call
+            :meth:`~org.orekit.propagation.numerical.EpochDerivativesEquations.setInitialJacobians` with dYdY0 set to the identity
+            matrix and dYdP set to a zero matrix.
         
             The force models parameters for which partial derivatives are desired, *must* have been
             :meth:`~org.orekit.utils.ParameterDriver.setSelected` before this method is called, so proper matrices dimensions are
@@ -207,8 +211,8 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDer
         
             Parameters:
                 s1 (:class:`~org.orekit.propagation.SpacecraftState`): current state
-                dY1dY0 (double[][]): Jacobian of current state at time tâ‚� with respect to state at some previous time tâ‚€ (must be 6x6)
-                dY1dP (double[][]): Jacobian of current state at time tâ‚� with respect to parameters (may be null if no parameters are selected)
+                dY1dY0 (double[][]): Jacobian of current state at time t₁ with respect to state at some previous time t₀ (must be 6x6)
+                dY1dP (double[][]): Jacobian of current state at time t₁ with respect to parameters (may be null if no parameters are selected)
         
             Returns:
                 state with initial Jacobians added
@@ -223,7 +227,7 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDer
 _FieldNumericalPropagator__T = typing.TypeVar('_FieldNumericalPropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractIntegratedPropagator[_FieldNumericalPropagator__T], typing.Generic[_FieldNumericalPropagator__T]):
     """
-    public class FieldNumericalPropagator<T extends CalculusFieldElement<T>> extends :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`<T>
+    public class FieldNumericalPropagator<T extends :class:`~org.orekit.propagation.numerical.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`<T>
     
         This class propagates :class:`~org.orekit.orbits.FieldOrbit` using numerical integration.
     
@@ -267,11 +271,11 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
     
         The state that is seen by the integrator is a simple seven elements double array. The six first elements are either:
     
-          - the :class:`~org.orekit.orbits.FieldEquinoctialOrbit` (a, e :sub:`x` , e :sub:`y` , h :sub:`x` , h :sub:`y` , ÃŽÂ»
-            :sub:`M` or ÃŽÂ» :sub:`E` or ÃŽÂ» :sub:`v` ) in meters and radians,
-          - the :class:`~org.orekit.orbits.FieldKeplerianOrbit` (a, e, i, Ï‰, Î©, M or E or v) in meters and radians,
-          - the :class:`~org.orekit.orbits.FieldCircularOrbit` (a, e :sub:`x` , e :sub:`y` , i, ÃŽÂ©, ÃŽÂ± :sub:`M` or ÃŽÂ± :sub:`E`
-            or ÃŽÂ± :sub:`v` ) in meters and radians,
+          - the :class:`~org.orekit.orbits.FieldEquinoctialOrbit` (a, e :sub:`x` , e :sub:`y` , h :sub:`x` , h :sub:`y` , λ
+            :sub:`M` or λ :sub:`E` or λ :sub:`v` ) in meters and radians,
+          - the :class:`~org.orekit.orbits.FieldKeplerianOrbit` (a, e, i, ω, Ω, M or E or v) in meters and radians,
+          - the :class:`~org.orekit.orbits.FieldCircularOrbit` (a, e :sub:`x` , e :sub:`y` , i, Ω, α :sub:`M` or α :sub:`E` or α
+            :sub:`v` ) in meters and radians,
           - the :class:`~org.orekit.orbits.FieldCartesianOrbit` (x, y, z, v :sub:`x` , v :sub:`y` , v :sub:`z` ) in meters and
             meters per seconds.
     
@@ -332,8 +336,8 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
             Get propagation parameter type.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.getOrbitType`Â in
-                classÂ :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.getOrbitType` in
+                class :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
         
             Returns:
                 orbit type used for propagation
@@ -347,8 +351,8 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
             Get propagation parameter type.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.getPositionAngleType`Â in
-                classÂ :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.getPositionAngleType` in
+                class :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
         
             Returns:
                 angle type to use for propagation
@@ -383,18 +387,18 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
     def setInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldNumericalPropagator__T]) -> None: ...
     def setMu(self, t: _FieldNumericalPropagator__T) -> None:
         """
-            Set the central attraction coefficient Î¼.
+            Set the central attraction coefficient μ.
         
             Setting the central attraction coefficient is equivalent to
             :meth:`~org.orekit.propagation.numerical.FieldNumericalPropagator.addForceModel` a
             :class:`~org.orekit.forces.gravity.NewtonianAttraction` force model.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.setMu`Â in
-                classÂ :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.setMu` in
+                class :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
         
             Parameters:
-                mu (:class:`~org.orekit.propagation.numerical.FieldNumericalPropagator`): central attraction coefficient (mÂ³/sÂ²)
+                mu (:class:`~org.orekit.propagation.numerical.FieldNumericalPropagator`): central attraction coefficient (m³/s²)
         
             Also see:
                 :meth:`~org.orekit.propagation.numerical.FieldNumericalPropagator.addForceModel`,
@@ -408,8 +412,8 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
             Set propagation orbit type.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.setOrbitType`Â in
-                classÂ :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.setOrbitType` in
+                class :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
         
             Parameters:
                 orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use for propagation
@@ -426,8 +430,8 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
             meaningful for propagation in :meth:`~org.orekit.orbits.OrbitType.CARTESIAN` parameters.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.setPositionAngleType`Â in
-                classÂ :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.setPositionAngleType` in
+                class :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
         
             Parameters:
                 positionAngleType (:class:`~org.orekit.orbits.PositionAngle`): angle type to use for propagation
@@ -477,7 +481,7 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
         
             .. code-block: java
             
-             V rÂ² |dV| = mu |dr|
+             V r² |dV| = mu |dr|
              
             So we deduce a scalar velocity error consistent with the position error. From here, we apply orbits Jacobians matrices
             to get consistent errors on orbital parameters.
@@ -500,7 +504,7 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
 _FieldTimeDerivativesEquations__T = typing.TypeVar('_FieldTimeDerivativesEquations__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldTimeDerivativesEquations(typing.Generic[_FieldTimeDerivativesEquations__T]):
     """
-    public interface FieldTimeDerivativesEquations<T extends CalculusFieldElement<T>>
+    public interface FieldTimeDerivativesEquations<T extends :class:`~org.orekit.propagation.numerical.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
     
         Interface summing up the contribution of several forces into orbit and mass derivatives.
     
@@ -536,7 +540,7 @@ class FieldTimeDerivativesEquations(typing.Generic[_FieldTimeDerivativesEquation
                 q (:class:`~org.orekit.propagation.numerical.FieldTimeDerivativesEquations`): the flow rate, must be negative (dm/dt)
         
             Raises:
-                : if flow-rate is positive
+                :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if flow-rate is positive
         
         
         """
@@ -549,7 +553,9 @@ class GLONASSNumericalPropagator(org.orekit.propagation.integration.AbstractInte
     
         This class propagates GLONASS orbits using numerical integration.
     
-        As recommended by the GLONASS Interface Control Document (ICD), a null shall be used to integrate the equations.
+        As recommended by the GLONASS Interface Control Document (ICD), a
+        :class:`~org.orekit.propagation.numerical.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator?is`
+        shall be used to integrate the equations.
     
         Classical used of this orbit propagator is to compute GLONASS satellite coordinates from the navigation message.
     
@@ -590,8 +596,8 @@ class GLONASSNumericalPropagator(org.orekit.propagation.integration.AbstractInte
                 :meth:`~org.orekit.propagation.Propagator.propagate` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.propagate`Â in
-                classÂ :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.propagate` in
+                class :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): target date towards which orbit state should be propagated
@@ -605,7 +611,7 @@ class GLONASSNumericalPropagator(org.orekit.propagation.integration.AbstractInte
 
 class GLONASSNumericalPropagatorBuilder:
     """
-    public class GLONASSNumericalPropagatorBuilder extends Object
+    public class GLONASSNumericalPropagatorBuilder extends :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This nested class aims at building a GLONASSNumericalPropagator.
     
@@ -706,13 +712,15 @@ class JacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMapper
             which can safely be null in this case.
         
             Specified by:
-                 in class :class:`~org.orekit.propagation.integration.AbstractJacobiansMapper`
+                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getParametersJacobian` in
+                class :class:`~org.orekit.propagation.integration.AbstractJacobiansMapper`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
                 dYdP (double[][]): placeholder where to put the Jacobian with respect to parameters
         
             Also see:
+                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getStateJacobian`
         
         
         """
@@ -727,13 +735,15 @@ class JacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMapper
         
         
             Specified by:
-                 in class :class:`~org.orekit.propagation.integration.AbstractJacobiansMapper`
+                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getStateJacobian` in
+                class :class:`~org.orekit.propagation.integration.AbstractJacobiansMapper`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
                 dYdY0 (double[][]): placeholder where to put the Jacobian with respect to state
         
             Also see:
+                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getParametersJacobian`
         
         
         """
@@ -746,15 +756,17 @@ class JacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMapper
             array.
         
             Specified by:
-                 in class :class:`~org.orekit.propagation.integration.AbstractJacobiansMapper`
+                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.setInitialJacobians` in
+                class :class:`~org.orekit.propagation.integration.AbstractJacobiansMapper`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-                dY1dY0 (double[][]): Jacobian of current state at time tâ‚� with respect to state at some previous time tâ‚€
-                dY1dP (double[][]): Jacobian of current state at time tâ‚� with respect to parameters (may be null if there are no parameters)
+                dY1dY0 (double[][]): Jacobian of current state at time t₁ with respect to state at some previous time t₀
+                dY1dP (double[][]): Jacobian of current state at time t₁ with respect to parameters (may be null if there are no parameters)
                 p (double[]): placeholder where to put the one-dimensional additional state
         
             Also see:
+                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getStateJacobian`
         
         
         """
@@ -807,11 +819,11 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
     
         The state that is seen by the integrator is a simple seven elements double array. The six first elements are either:
     
-          - the :class:`~org.orekit.orbits.EquinoctialOrbit` (a, e :sub:`x` , e :sub:`y` , h :sub:`x` , h :sub:`y` , ÃŽÂ» :sub:`M`
-            or ÃŽÂ» :sub:`E` or ÃŽÂ» :sub:`v` ) in meters and radians,
-          - the :class:`~org.orekit.orbits.KeplerianOrbit` (a, e, i, Ï‰, Î©, M or E or v) in meters and radians,
-          - the :class:`~org.orekit.orbits.CircularOrbit` (a, e :sub:`x` , e :sub:`y` , i, ÃŽÂ©, ÃŽÂ± :sub:`M` or ÃŽÂ± :sub:`E` or
-            ÃŽÂ± :sub:`v` ) in meters and radians,
+          - the :class:`~org.orekit.orbits.EquinoctialOrbit` (a, e :sub:`x` , e :sub:`y` , h :sub:`x` , h :sub:`y` , λ :sub:`M` or
+            λ :sub:`E` or λ :sub:`v` ) in meters and radians,
+          - the :class:`~org.orekit.orbits.KeplerianOrbit` (a, e, i, ω, Ω, M or E or v) in meters and radians,
+          - the :class:`~org.orekit.orbits.CircularOrbit` (a, e :sub:`x` , e :sub:`y` , i, Ω, α :sub:`M` or α :sub:`E` or α
+            :sub:`v` ) in meters and radians,
           - the :class:`~org.orekit.orbits.CartesianOrbit` (x, y, z, v :sub:`x` , v :sub:`y` , v :sub:`z` ) in meters and meters per
             seconds.
     
@@ -873,8 +885,8 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             Get propagation parameter type.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.getOrbitType`Â in
-                classÂ :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.getOrbitType` in
+                class :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
         
             Returns:
                 orbit type used for propagation, null for propagating using :class:`~org.orekit.utils.AbsolutePVCoordinates` rather than
@@ -888,12 +900,12 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
         
             Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`Â in
-                interfaceÂ :class:`~org.orekit.utils.PVCoordinatesProvider`
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getPVCoordinates`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.getPVCoordinates` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -910,8 +922,8 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             Get propagation parameter type.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.getPositionAngleType`Â in
-                classÂ :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.getPositionAngleType` in
+                class :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
         
             Returns:
                 angle type to use for propagation
@@ -940,8 +952,8 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
                 :meth:`~org.orekit.propagation.Propagator.resetInitialState` in interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`Â in
-                classÂ :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
@@ -971,18 +983,18 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
         ...
     def setMu(self, double: float) -> None:
         """
-            Set the central attraction coefficient Î¼.
+            Set the central attraction coefficient μ.
         
             Setting the central attraction coefficient is equivalent to
             :meth:`~org.orekit.propagation.numerical.NumericalPropagator.addForceModel` a
             :class:`~org.orekit.forces.gravity.NewtonianAttraction` force model.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.setMu`Â in
-                classÂ :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.setMu` in
+                class :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
         
             Parameters:
-                mu (double): central attraction coefficient (mÂ³/sÂ²)
+                mu (double): central attraction coefficient (m³/s²)
         
             Also see:
                 :meth:`~org.orekit.propagation.numerical.NumericalPropagator.addForceModel`,
@@ -996,8 +1008,8 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             Set propagation orbit type.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.setOrbitType`Â in
-                classÂ :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.setOrbitType` in
+                class :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
         
             Parameters:
                 orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use for propagation, null for propagating using :class:`~org.orekit.utils.AbsolutePVCoordinates` rather
@@ -1015,8 +1027,8 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             meaningful for propagation in :meth:`~org.orekit.orbits.OrbitType.CARTESIAN` parameters.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.setPositionAngleType`Â in
-                classÂ :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
+                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.setPositionAngleType` in
+                class :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
         
             Parameters:
                 positionAngleType (:class:`~org.orekit.orbits.PositionAngle`): angle type to use for propagation
@@ -1064,7 +1076,7 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
         
             .. code-block: java
             
-             V rÂ² |dV| = mu |dr|
+             V r² |dV| = mu |dr|
              
         
             So we deduce a scalar velocity error consistent with the position error. From here, we apply orbits Jacobians matrices
@@ -1107,7 +1119,7 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalD
     """
     Deprecated. 
     as of 11.1, replaced by :meth:`~org.orekit.propagation.Propagator.setupMatricesComputation`
-    @Deprecated public class PartialDerivativesEquations extends Object implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`, :class:`~org.orekit.propagation.integration.AdditionalEquations`
+    :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class PartialDerivativesEquations extends :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`, :class:`~org.orekit.propagation.integration.AdditionalEquations`
     
         :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider` computing the partial derivatives of the
         state (orbit) with respect to initial state and force models parameters.
@@ -1143,7 +1155,8 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalD
             during the same propagation.
         
             Specified by:
-                 in interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.computeDerivatives` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional state
@@ -1161,8 +1174,8 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalD
             Compute the derivatives related to the additional state parameters.
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
@@ -1180,8 +1193,8 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalD
             Get the dimension of the generated derivative.
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Returns:
                 dimension of the generated
@@ -1198,7 +1211,8 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalD
                 a mapper between two-dimensional Jacobians and one-dimensional additional state, with the same name as the instance
         
             Also see:
-                :meth:`~org.orekit.propagation.numerical.PartialDerivativesEquations.setInitialJacobians`, null
+                :meth:`~org.orekit.propagation.numerical.PartialDerivativesEquations.setInitialJacobians`,
+                :meth:`~org.orekit.propagation.numerical.PartialDerivativesEquations.setInitialJacobians`
         
         
         """
@@ -1209,12 +1223,12 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalD
             Get the name of the additional derivatives (which will become state once integrated).
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalEquations.getName`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalEquations`
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.getName` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Returns:
                 name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
@@ -1242,12 +1256,12 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalD
             Initialize the generator at the start of propagation.
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalEquations.init`Â in
-                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalEquations`
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
@@ -1276,7 +1290,9 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalD
             Deprecated. 
             Set the initial value of the Jacobian with respect to state and parameter.
         
-            This method is equivalent to call null with dYdY0 set to the identity matrix and dYdP set to a zero matrix.
+            This method is equivalent to call
+            :meth:`~org.orekit.propagation.numerical.PartialDerivativesEquations.setInitialJacobians` with dYdY0 set to the identity
+            matrix and dYdP set to a zero matrix.
         
             The force models parameters for which partial derivatives are desired, *must* have been
             :meth:`~org.orekit.utils.ParameterDriver.setSelected` before this method is called, so proper matrices dimensions are
@@ -1311,8 +1327,8 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalD
         
             Parameters:
                 s1 (:class:`~org.orekit.propagation.SpacecraftState`): current state
-                dY1dY0 (double[][]): Jacobian of current state at time tâ‚� with respect to state at some previous time tâ‚€ (must be 6x6)
-                dY1dP (double[][]): Jacobian of current state at time tâ‚� with respect to parameters (may be null if no parameters are selected)
+                dY1dY0 (double[][]): Jacobian of current state at time t₁ with respect to state at some previous time t₀ (must be 6x6)
+                dY1dP (double[][]): Jacobian of current state at time t₁ with respect to parameters (may be null if no parameters are selected)
         
             Returns:
                 state with initial Jacobians added
@@ -1362,7 +1378,7 @@ class TimeDerivativesEquations:
                 q (double): the flow rate, must be negative (dm/dt)
         
             Raises:
-                : if flow-rate is positive
+                :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if flow-rate is positive
         
         
         """
@@ -1372,7 +1388,7 @@ class TimeDerivativesEquations:
             Add the contribution of a non-Keplerian acceleration.
         
             Parameters:
-                gamma (Vector3D): acceleration vector in the same inertial frame the spacecraft state is defined in (m/sÂ²)
+                gamma (:class:`~org.orekit.propagation.numerical.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): acceleration vector in the same inertial frame the spacecraft state is defined in (m/s²)
         
             Since:
                 9.0
@@ -1414,7 +1430,7 @@ class AbsolutePartialDerivativesEquations(PartialDerivativesEquations):
     """
     Deprecated. 
     as of 11.1, this class is not used anymore
-    @Deprecated public class AbsolutePartialDerivativesEquations extends :class:`~org.orekit.propagation.numerical.PartialDerivativesEquations`
+    :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class AbsolutePartialDerivativesEquations extends :class:`~org.orekit.propagation.numerical.PartialDerivativesEquations`
     
         :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider` computing the partial derivatives of the
         state (orbit) with respect to initial state and force models parameters.
@@ -1448,14 +1464,15 @@ class AbsolutePartialDerivativesEquations(PartialDerivativesEquations):
             Get a mapper between two-dimensional Jacobians and one-dimensional additional state.
         
             Overrides:
-                :meth:`~org.orekit.propagation.numerical.PartialDerivativesEquations.getMapper`Â in
-                classÂ :class:`~org.orekit.propagation.numerical.PartialDerivativesEquations`
+                :meth:`~org.orekit.propagation.numerical.PartialDerivativesEquations.getMapper` in
+                class :class:`~org.orekit.propagation.numerical.PartialDerivativesEquations`
         
             Returns:
                 a mapper between two-dimensional Jacobians and one-dimensional additional state, with the same name as the instance
         
             Also see:
-                :meth:`~org.orekit.propagation.numerical.PartialDerivativesEquations.setInitialJacobians`, null
+                :meth:`~org.orekit.propagation.numerical.PartialDerivativesEquations.setInitialJacobians`,
+                :meth:`~org.orekit.propagation.numerical.PartialDerivativesEquations.setInitialJacobians`
         
         
         """

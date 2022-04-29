@@ -125,7 +125,7 @@ class EphemerisGenerator:
 _FieldAdditionalStateProvider__T = typing.TypeVar('_FieldAdditionalStateProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAdditionalStateProvider(typing.Generic[_FieldAdditionalStateProvider__T]):
     """
-    public interface FieldAdditionalStateProvider<T extends CalculusFieldElement<T>>
+    public interface FieldAdditionalStateProvider<T extends :class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
     
         This interface represents providers for additional state data beyond :class:`~org.orekit.propagation.SpacecraftState`.
     
@@ -188,7 +188,7 @@ class FieldAdditionalStateProvider(typing.Generic[_FieldAdditionalStateProvider_
 _FieldEphemerisGenerator__T = typing.TypeVar('_FieldEphemerisGenerator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEphemerisGenerator(typing.Generic[_FieldEphemerisGenerator__T]):
     """
-    public interface FieldEphemerisGenerator<T extends CalculusFieldElement<T>>
+    public interface FieldEphemerisGenerator<T extends :class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
     
         Generator for ephemerides.
     
@@ -210,7 +210,7 @@ class FieldEphemerisGenerator(typing.Generic[_FieldEphemerisGenerator__T]):
 _FieldPropagator__T = typing.TypeVar('_FieldPropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldPropagator(org.orekit.utils.FieldPVCoordinatesProvider[_FieldPropagator__T], typing.Generic[_FieldPropagator__T]):
     """
-    public interface FieldPropagator<T extends CalculusFieldElement<T>> extends :class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T>
+    public interface FieldPropagator<T extends :class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T>
     
         This interface provides a way to propagate an orbit at any time.
     
@@ -320,7 +320,7 @@ class FieldPropagator(org.orekit.utils.FieldPVCoordinatesProvider[_FieldPropagat
             occurrence and happens to change the unmanaged additional state.
         
             Parameters:
-                name (String): name of the additional state
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
                 true if the additional state is managed
@@ -351,7 +351,7 @@ class FieldPropagator(org.orekit.utils.FieldPVCoordinatesProvider[_FieldPropagat
 _FieldSpacecraftState__T = typing.TypeVar('_FieldSpacecraftState__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftState__T], org.orekit.time.FieldTimeShiftable['FieldSpacecraftState'[_FieldSpacecraftState__T], _FieldSpacecraftState__T], org.orekit.time.FieldTimeInterpolable['FieldSpacecraftState'[_FieldSpacecraftState__T], _FieldSpacecraftState__T], typing.Generic[_FieldSpacecraftState__T]):
     """
-    public class FieldSpacecraftState<T extends CalculusFieldElement<T>> extends Object implements :class:`~org.orekit.time.FieldTimeStamped`<T>, :class:`~org.orekit.time.FieldTimeShiftable`<:class:`~org.orekit.propagation.FieldSpacecraftState`<T>,T>, :class:`~org.orekit.time.FieldTimeInterpolable`<:class:`~org.orekit.propagation.FieldSpacecraftState`<T>,T>
+    public class FieldSpacecraftState<T extends :class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.FieldTimeStamped`<T>, :class:`~org.orekit.time.FieldTimeShiftable`<:class:`~org.orekit.propagation.FieldSpacecraftState`<T>,T>, :class:`~org.orekit.time.FieldTimeInterpolable`<:class:`~org.orekit.propagation.FieldSpacecraftState`<T>,T>
     
         This class is the representation of a complete state holding orbit, attitude and mass information at a given date.
     
@@ -443,7 +443,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Get an additional state.
         
             Parameters:
-                name (String): name of the additional state
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
                 value of the additional state
@@ -461,7 +461,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Get an additional state derivative.
         
             Parameters:
-                name (String): name of the additional state derivative
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state derivative
         
             Returns:
                 value of the additional state derivative
@@ -502,7 +502,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Get the first component of the eccentricity vector (as per equinoctial parameters).
         
             Returns:
-                e cos(Ã�â€° + ÃŽÂ©), first component of eccentricity vector, or {code Double.NaN} if the state is contains an absolute
+                e cos(ω + Ω), first component of eccentricity vector, or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -516,8 +516,8 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Get the second component of the eccentricity vector (as per equinoctial parameters).
         
             Returns:
-                e sin(Ã�â€° + ÃŽÂ©), second component of the eccentricity vector, or {code Double.NaN} if the state is contains an
-                absolute position-velocity-acceleration rather than an orbit
+                e sin(ω + Ω), second component of the eccentricity vector, or {code Double.NaN} if the state is contains an absolute
+                position-velocity-acceleration rather than an orbit
         
             Also see:
                 :meth:`~org.orekit.propagation.FieldSpacecraftState.getE`
@@ -540,7 +540,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Get the first component of the inclination vector (as per equinoctial parameters).
         
             Returns:
-                tan(i/2) cos(ÃŽÂ©), first component of the inclination vector, or {code Double.NaN} if the state is contains an absolute
+                tan(i/2) cos(Ω), first component of the inclination vector, or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -554,8 +554,8 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Get the second component of the inclination vector (as per equinoctial parameters).
         
             Returns:
-                tan(i/2) sin(ÃŽÂ©), second component of the inclination vector, or {code Double.NaN} if the state is contains an
-                absolute position-velocity-acceleration rather than an orbit
+                tan(i/2) sin(Ω), second component of the inclination vector, or {code Double.NaN} if the state is contains an absolute
+                position-velocity-acceleration rather than an orbit
         
             Also see:
                 :meth:`~org.orekit.propagation.FieldSpacecraftState.getI`
@@ -607,7 +607,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Get the eccentric latitude argument (as per equinoctial parameters).
         
             Returns:
-                E + Ã�â€° + ÃŽÂ© eccentric longitude argument (rad), or {code Double.NaN} if the state is contains an absolute
+                E + ω + Ω eccentric longitude argument (rad), or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -621,7 +621,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Get the mean longitude argument (as per equinoctial parameters).
         
             Returns:
-                M + Ã�â€° + ÃŽÂ© mean latitude argument (rad), or {code Double.NaN} if the state is contains an absolute
+                M + ω + Ω mean latitude argument (rad), or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -635,7 +635,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Get the true latitude argument (as per equinoctial parameters).
         
             Returns:
-                v + Ã�â€° + ÃŽÂ© true longitude argument (rad), or {code Double.NaN} if the state is contains an absolute
+                v + ω + Ω true longitude argument (rad), or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -675,7 +675,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Check if an additional state is available.
         
             Parameters:
-                name (String): name of the additional state
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
                 true if the additional state is available
@@ -693,7 +693,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
             Check if an additional state derivative is available.
         
             Parameters:
-                name (String): name of the additional state derivative
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state derivative
         
             Returns:
                 true if the additional state derivative is available
@@ -743,7 +743,8 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -765,24 +766,7 @@ class MatricesHarvester:
         Since:
             11.1
     """
-    def getJacobiansColumnsNames(self) -> java.util.List[str]:
-        """
-            Get the names of the parameters in the matrix returned by
-            :meth:`~org.orekit.propagation.MatricesHarvester.getParametersJacobian`.
-        
-            Beware that the names of the parameters are fully known only once all force models have been set up and their parameters
-            properly selected. Applications that retrieve the matrices harvester first and select the force model parameters to
-            retrieve afterwards (but obviously before starting propagation) must take care to wait until the parameters have been
-            set up before they call this method. Calling the method too early would return wrong results.
-        
-            The names are returned in the Jacobians matrix columns order
-        
-            Returns:
-                names of the parameters (i.e. columns) of the Jacobian matrix
-        
-        
-        """
-        ...
+    def getJacobiansColumnsNames(self) -> java.util.List[str]: ...
     def getParametersJacobian(self, spacecraftState: 'SpacecraftState') -> org.hipparchus.linear.RealMatrix:
         """
             Get the Jacobian with respect to propagation parameters.
@@ -829,7 +813,7 @@ class MatricesHarvester:
 
 class PropagationType(java.lang.Enum['PropagationType']):
     """
-    public enum PropagationType extends Enum<:class:`~org.orekit.propagation.PropagationType`>
+    public enum PropagationType extends :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.propagation.PropagationType`>
     
         Enumerate to define the propagation type used by the propagator.
     
@@ -850,14 +834,14 @@ class PropagationType(java.lang.Enum['PropagationType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -1084,7 +1068,7 @@ class Propagator(org.orekit.utils.PVCoordinatesProvider):
             and happens to change the unmanaged additional state.
         
             Parameters:
-                name (String): name of the additional state
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
                 true if the additional state is managed
@@ -1201,8 +1185,8 @@ class Propagator(org.orekit.utils.PVCoordinatesProvider):
             The default implementation throws an exception as the method is not supported by all propagators.
         
             Parameters:
-                stmName (String): State Transition Matrix state name
-                initialStm (RealMatrix): initial State Transition Matrix âˆ‚Y/âˆ‚Yâ‚€, if null (which is the most frequent case), assumed to be 6x6 identity
+                stmName (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): State Transition Matrix state name
+                initialStm (:class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.linear.RealMatrix?is`): initial State Transition Matrix ∂Y/∂Y₀, if null (which is the most frequent case), assumed to be 6x6 identity
                 initialJacobianColumns (:class:`~org.orekit.utils.DoubleArrayDictionary`): initial columns of the Jacobians matrix with respect to parameters, if null or if some selected parameters are missing
                     from the dictionary, the corresponding initial column is assumed to be 0
         
@@ -1218,7 +1202,7 @@ class Propagator(org.orekit.utils.PVCoordinatesProvider):
 
 class PropagatorsParallelizer:
     """
-    public class PropagatorsParallelizer extends Object
+    public class PropagatorsParallelizer extends :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This class provides a way to propagate simultaneously several orbits.
     
@@ -1274,7 +1258,7 @@ class PropagatorsParallelizer:
 
 class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['SpacecraftState'], org.orekit.time.TimeInterpolable['SpacecraftState'], java.io.Serializable):
     """
-    public class SpacecraftState extends Object implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.propagation.SpacecraftState`>, :class:`~org.orekit.time.TimeInterpolable`<:class:`~org.orekit.propagation.SpacecraftState`>, Serializable
+    public class SpacecraftState extends :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.propagation.SpacecraftState`>, :class:`~org.orekit.time.TimeInterpolable`<:class:`~org.orekit.propagation.SpacecraftState`>, :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         This class is the representation of a complete state holding orbit, attitude and mass information at a given date.
     
@@ -1355,7 +1339,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             additional state than the original instance.
         
             Parameters:
-                name (String): name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
                 value (double...): value of the additional state
         
             Returns:
@@ -1380,7 +1364,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             more additional state derivative than the original instance.
         
             Parameters:
-                name (String): name of the additional state derivative (names containing "orekit" with any case are reserved for the library internal
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state derivative (names containing "orekit" with any case are reserved for the library internal
                     use)
                 value (double...): value of the additional state derivative
         
@@ -1416,7 +1400,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Get an additional state.
         
             Parameters:
-                name (String): name of the additional state
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
                 value of the additional state
@@ -1434,7 +1418,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Get an additional state derivative.
         
             Parameters:
-                name (String): name of the additional state derivative
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state derivative
         
             Returns:
                 value of the additional state derivative
@@ -1530,7 +1514,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Get the first component of the eccentricity vector (as per equinoctial parameters).
         
             Returns:
-                e cos(Ã�â€° + ÃŽÂ©), first component of eccentricity vector, or {code Double.NaN} if the state is contains an absolute
+                e cos(ω + Ω), first component of eccentricity vector, or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -1544,8 +1528,8 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Get the second component of the eccentricity vector (as per equinoctial parameters).
         
             Returns:
-                e sin(Ã�â€° + ÃŽÂ©), second component of the eccentricity vector, or {code Double.NaN} if the state is contains an
-                absolute position-velocity-acceleration rather than an orbit
+                e sin(ω + Ω), second component of the eccentricity vector, or {code Double.NaN} if the state is contains an absolute
+                position-velocity-acceleration rather than an orbit
         
             Also see:
                 :meth:`~org.orekit.propagation.SpacecraftState.getE`
@@ -1568,7 +1552,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Get the first component of the inclination vector (as per equinoctial parameters).
         
             Returns:
-                tan(i/2) cos(ÃŽÂ©), first component of the inclination vector, or {code Double.NaN} if the state is contains an absolute
+                tan(i/2) cos(Ω), first component of the inclination vector, or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -1582,8 +1566,8 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Get the second component of the inclination vector (as per equinoctial parameters).
         
             Returns:
-                tan(i/2) sin(ÃŽÂ©), second component of the inclination vector, or {code Double.NaN} if the state is contains an
-                absolute position-velocity-acceleration rather than an orbit
+                tan(i/2) sin(Ω), second component of the inclination vector, or {code Double.NaN} if the state is contains an absolute
+                position-velocity-acceleration rather than an orbit
         
             Also see:
                 :meth:`~org.orekit.propagation.SpacecraftState.getI`
@@ -1635,7 +1619,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Get the eccentric latitude argument (as per equinoctial parameters).
         
             Returns:
-                E + Ã�â€° + ÃŽÂ© eccentric longitude argument (rad), or {code Double.NaN} if the state is contains an absolute
+                E + ω + Ω eccentric longitude argument (rad), or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -1649,7 +1633,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Get the mean longitude argument (as per equinoctial parameters).
         
             Returns:
-                M + Ã�â€° + ÃŽÂ© mean latitude argument (rad), or {code Double.NaN} if the state is contains an absolute
+                M + ω + Ω mean latitude argument (rad), or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -1663,7 +1647,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Get the true latitude argument (as per equinoctial parameters).
         
             Returns:
-                v + Ã�â€° + ÃŽÂ© true longitude argument (rad), or {code Double.NaN} if the state is contains an absolute
+                v + ω + Ω true longitude argument (rad), or {code Double.NaN} if the state is contains an absolute
                 position-velocity-acceleration rather than an orbit
         
             Also see:
@@ -1733,7 +1717,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Check if an additional state is available.
         
             Parameters:
-                name (String): name of the additional state
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
                 true if the additional state is available
@@ -1751,7 +1735,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
             Check if an additional state derivative is available.
         
             Parameters:
-                name (String): name of the additional state derivative
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state derivative
         
             Returns:
                 true if the additional state derivative is available
@@ -1817,7 +1801,8 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1838,7 +1823,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
 
 class AbstractMatricesHarvester(MatricesHarvester):
     """
-    public abstract class AbstractMatricesHarvester extends Object implements :class:`~org.orekit.propagation.MatricesHarvester`
+    public abstract class AbstractMatricesHarvester extends :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.MatricesHarvester`
     
         Base harvester between two-dimensional Jacobian matrices and one-dimensional
         :meth:`~org.orekit.propagation.SpacecraftState.getAdditionalState`.
@@ -1870,7 +1855,7 @@ class AbstractMatricesHarvester(MatricesHarvester):
             Get the initial column of Jacobian matrix with respect to named parameter.
         
             Parameters:
-                columnName (String): name of the column
+                columnName (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the column
         
             Returns:
                 initial column of the Jacobian matrix
@@ -1893,8 +1878,8 @@ class AbstractMatricesHarvester(MatricesHarvester):
             Get the Jacobian with respect to propagation parameters.
         
             Specified by:
-                :meth:`~org.orekit.propagation.MatricesHarvester.getParametersJacobian`Â in
-                interfaceÂ :class:`~org.orekit.propagation.MatricesHarvester`
+                :meth:`~org.orekit.propagation.MatricesHarvester.getParametersJacobian` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
@@ -1910,8 +1895,8 @@ class AbstractMatricesHarvester(MatricesHarvester):
             Extract state transition matrix from state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.MatricesHarvester.getStateTransitionMatrix`Â in
-                interfaceÂ :class:`~org.orekit.propagation.MatricesHarvester`
+                :meth:`~org.orekit.propagation.MatricesHarvester.getStateTransitionMatrix` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
@@ -1944,8 +1929,8 @@ class AbstractMatricesHarvester(MatricesHarvester):
             use it at all.
         
             Specified by:
-                :meth:`~org.orekit.propagation.MatricesHarvester.setReferenceState`Â in
-                interfaceÂ :class:`~org.orekit.propagation.MatricesHarvester`
+                :meth:`~org.orekit.propagation.MatricesHarvester.setReferenceState` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
         
             Parameters:
                 reference (:class:`~org.orekit.propagation.SpacecraftState`): reference state to set
@@ -1956,7 +1941,7 @@ class AbstractMatricesHarvester(MatricesHarvester):
 
 class AbstractPropagator(Propagator):
     """
-    public abstract class AbstractPropagator extends Object implements :class:`~org.orekit.propagation.Propagator`
+    public abstract class AbstractPropagator extends :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.Propagator`
     
         Common handling of :class:`~org.orekit.propagation.Propagator` methods for analytical propagators.
     
@@ -1968,8 +1953,8 @@ class AbstractPropagator(Propagator):
             Add a set of user-specified state parameters to be computed along with the orbit propagation.
         
             Specified by:
-                :meth:`~org.orekit.propagation.Propagator.addAdditionalStateProvider`Â in
-                interfaceÂ :class:`~org.orekit.propagation.Propagator`
+                :meth:`~org.orekit.propagation.Propagator.addAdditionalStateProvider` in
+                interface :class:`~org.orekit.propagation.Propagator`
         
             Parameters:
                 provider (:class:`~org.orekit.propagation.AdditionalStateProvider`): provider for additional state
@@ -2028,8 +2013,8 @@ class AbstractPropagator(Propagator):
             Get all the names of all managed states.
         
             Specified by:
-                :meth:`~org.orekit.propagation.Propagator.getManagedAdditionalStates`Â in
-                interfaceÂ :class:`~org.orekit.propagation.Propagator`
+                :meth:`~org.orekit.propagation.Propagator.getManagedAdditionalStates` in
+                interface :class:`~org.orekit.propagation.Propagator`
         
             Returns:
                 names of all managed states
@@ -2055,8 +2040,8 @@ class AbstractPropagator(Propagator):
             Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
         
             Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`Â in
-                interfaceÂ :class:`~org.orekit.utils.PVCoordinatesProvider`
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -2083,11 +2068,11 @@ class AbstractPropagator(Propagator):
             and happens to change the unmanaged additional state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.Propagator.isAdditionalStateManaged`Â in
-                interfaceÂ :class:`~org.orekit.propagation.Propagator`
+                :meth:`~org.orekit.propagation.Propagator.isAdditionalStateManaged` in
+                interface :class:`~org.orekit.propagation.Propagator`
         
             Parameters:
-                name (String): name of the additional state
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
                 true if the additional state is managed
@@ -2157,12 +2142,12 @@ class AbstractPropagator(Propagator):
             The default implementation throws an exception as the method is not supported by all propagators.
         
             Specified by:
-                :meth:`~org.orekit.propagation.Propagator.setupMatricesComputation`Â in
-                interfaceÂ :class:`~org.orekit.propagation.Propagator`
+                :meth:`~org.orekit.propagation.Propagator.setupMatricesComputation` in
+                interface :class:`~org.orekit.propagation.Propagator`
         
             Parameters:
-                stmName (String): State Transition Matrix state name
-                initialStm (RealMatrix): initial State Transition Matrix âˆ‚Y/âˆ‚Yâ‚€, if null (which is the most frequent case), assumed to be 6x6 identity
+                stmName (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): State Transition Matrix state name
+                initialStm (:class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.linear.RealMatrix?is`): initial State Transition Matrix ∂Y/∂Y₀, if null (which is the most frequent case), assumed to be 6x6 identity
                 initialJacobianColumns (:class:`~org.orekit.utils.DoubleArrayDictionary`): initial columns of the Jacobians matrix with respect to parameters, if null or if some selected parameters are missing
                     from the dictionary, the corresponding initial column is assumed to be 0
         
@@ -2207,7 +2192,7 @@ class BoundedPropagator(Propagator):
 _FieldAbstractPropagator__T = typing.TypeVar('_FieldAbstractPropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAbstractPropagator(FieldPropagator[_FieldAbstractPropagator__T], typing.Generic[_FieldAbstractPropagator__T]):
     """
-    public abstract class FieldAbstractPropagator<T extends CalculusFieldElement<T>> extends Object implements :class:`~org.orekit.propagation.FieldPropagator`<T>
+    public abstract class FieldAbstractPropagator<T extends :class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.FieldPropagator`<T>
     
         Common handling of :class:`~org.orekit.propagation.Propagator` methods for analytical propagators.
     
@@ -2221,8 +2206,8 @@ class FieldAbstractPropagator(FieldPropagator[_FieldAbstractPropagator__T], typi
             Get attitude provider.
         
             Specified by:
-                :meth:`~org.orekit.propagation.FieldPropagator.getAttitudeProvider`Â in
-                interfaceÂ :class:`~org.orekit.propagation.FieldPropagator`
+                :meth:`~org.orekit.propagation.FieldPropagator.getAttitudeProvider` in
+                interface :class:`~org.orekit.propagation.FieldPropagator`
         
             Returns:
                 attitude provider
@@ -2256,8 +2241,8 @@ class FieldAbstractPropagator(FieldPropagator[_FieldAbstractPropagator__T], typi
             Get all the names of all managed states.
         
             Specified by:
-                :meth:`~org.orekit.propagation.FieldPropagator.getManagedAdditionalStates`Â in
-                interfaceÂ :class:`~org.orekit.propagation.FieldPropagator`
+                :meth:`~org.orekit.propagation.FieldPropagator.getManagedAdditionalStates` in
+                interface :class:`~org.orekit.propagation.FieldPropagator`
         
             Returns:
                 names of all managed states
@@ -2286,11 +2271,11 @@ class FieldAbstractPropagator(FieldPropagator[_FieldAbstractPropagator__T], typi
             occurrence and happens to change the unmanaged additional state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.FieldPropagator.isAdditionalStateManaged`Â in
-                interfaceÂ :class:`~org.orekit.propagation.FieldPropagator`
+                :meth:`~org.orekit.propagation.FieldPropagator.isAdditionalStateManaged` in
+                interface :class:`~org.orekit.propagation.FieldPropagator`
         
             Parameters:
-                name (String): name of the additional state
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
                 true if the additional state is managed
@@ -2308,8 +2293,8 @@ class FieldAbstractPropagator(FieldPropagator[_FieldAbstractPropagator__T], typi
             Set attitude provider.
         
             Specified by:
-                :meth:`~org.orekit.propagation.FieldPropagator.setAttitudeProvider`Â in
-                interfaceÂ :class:`~org.orekit.propagation.FieldPropagator`
+                :meth:`~org.orekit.propagation.FieldPropagator.setAttitudeProvider` in
+                interface :class:`~org.orekit.propagation.FieldPropagator`
         
             Parameters:
                 attitudeProvider (:class:`~org.orekit.attitudes.AttitudeProvider`): attitude provider
@@ -2321,7 +2306,7 @@ class FieldAbstractPropagator(FieldPropagator[_FieldAbstractPropagator__T], typi
 _FieldBoundedPropagator__T = typing.TypeVar('_FieldBoundedPropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldBoundedPropagator(FieldPropagator[_FieldBoundedPropagator__T], typing.Generic[_FieldBoundedPropagator__T]):
     """
-    public interface FieldBoundedPropagator<T extends CalculusFieldElement<T>> extends :class:`~org.orekit.propagation.FieldPropagator`<T>
+    public interface FieldBoundedPropagator<T extends :class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.FieldPropagator`<T>
     
         This interface is intended for ephemerides valid only during a time range.
     
