@@ -2,7 +2,6 @@ import java.io
 import java.lang
 import java.util
 import org.hipparchus.geometry
-import org.hipparchus.geometry.enclosing.class-use
 import typing
 
 
@@ -18,13 +17,13 @@ class Encloser(typing.Generic[_Encloser__S, _Encloser__P]):
         Also see:
             :class:`~org.hipparchus.geometry.enclosing.EnclosingBall`
     """
-    def enclose(self, iterable: java.lang.Iterable[_Encloser__P]) -> 'EnclosingBall'[_Encloser__S, _Encloser__P]: ...
+    def enclose(self, iterable: typing.Union[java.lang.Iterable[_Encloser__P], typing.Sequence[_Encloser__P], typing.Set[_Encloser__P]]) -> 'EnclosingBall'[_Encloser__S, _Encloser__P]: ...
 
 _EnclosingBall__S = typing.TypeVar('_EnclosingBall__S', bound=org.hipparchus.geometry.Space)  # <S>
 _EnclosingBall__P = typing.TypeVar('_EnclosingBall__P', bound=org.hipparchus.geometry.Point)  # <P>
 class EnclosingBall(java.io.Serializable, typing.Generic[_EnclosingBall__S, _EnclosingBall__P]):
     """
-    public class EnclosingBall<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>> extends :class:`~org.hipparchus.geometry.enclosing.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.enclosing.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class EnclosingBall<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>> extends Object implements Serializable
     
         This class represents a ball enclosing some points.
     
@@ -32,7 +31,7 @@ class EnclosingBall(java.io.Serializable, typing.Generic[_EnclosingBall__S, _Enc
             :class:`~org.hipparchus.geometry.Space`, :class:`~org.hipparchus.geometry.Point`,
             :class:`~org.hipparchus.geometry.enclosing.Encloser`, :meth:`~serialized`
     """
-    def __init__(self, p: _EnclosingBall__P, double: float, pArray: typing.List[_EnclosingBall__P]): ...
+    def __init__(self, p: _EnclosingBall__P, double: float, *p2: _EnclosingBall__P): ...
     @typing.overload
     def contains(self, p: _EnclosingBall__P) -> bool:
         """
@@ -118,21 +117,21 @@ _WelzlEncloser__S = typing.TypeVar('_WelzlEncloser__S', bound=org.hipparchus.geo
 _WelzlEncloser__P = typing.TypeVar('_WelzlEncloser__P', bound=org.hipparchus.geometry.Point)  # <P>
 class WelzlEncloser(Encloser[_WelzlEncloser__S, _WelzlEncloser__P], typing.Generic[_WelzlEncloser__S, _WelzlEncloser__P]):
     """
-    public class WelzlEncloser<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>> extends :class:`~org.hipparchus.geometry.enclosing.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.enclosing.Encloser`<S,P>
+    public class WelzlEncloser<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>> extends Object implements :class:`~org.hipparchus.geometry.enclosing.Encloser`<S,P>
     
         Class implementing Emo Welzl algorithm to find the smallest enclosing ball in linear time.
     
         The class implements the algorithm described in paper `Smallest Enclosing Disks (Balls and Ellipsoids)
         <http://www.inf.ethz.ch/personal/emo/PublFiles/SmallEnclDisk_LNCS555_91.pdf>` by Emo Welzl, Lecture Notes in Computer
         Science 555 (1991) 359-370. The pivoting improvement published in the paper `Fast and Robust Smallest Enclosing Balls
-        <http://www.inf.ethz.ch/personal/gaertner/texts/own_work/esa99_final.pdf>`, by Bernd Gärtner and further modified in
+        <http://www.inf.ethz.ch/personal/gaertner/texts/own_work/esa99_final.pdf>`, by Bernd GÃƒÂ¤rtner and further modified in
         paper ` Efficient Computation of Smallest Enclosing Balls in Three Dimensions
-        <http://www.idt.mdh.se/kurser/ct3340/ht12/MINICONFERENCE/FinalPapers/ircse12_submission_30.pdf>` by Linus Källberg to
+        <http://www.idt.mdh.se/kurser/ct3340/ht12/MINICONFERENCE/FinalPapers/ircse12_submission_30.pdf>` by Linus KÃƒÂ¤llberg to
         avoid performing local copies of data have been included.
     """
     def __init__(self, double: float, supportBallGenerator: SupportBallGenerator[_WelzlEncloser__S, _WelzlEncloser__P]): ...
-    def enclose(self, iterable: java.lang.Iterable[_WelzlEncloser__P]) -> EnclosingBall[_WelzlEncloser__S, _WelzlEncloser__P]: ...
-    def selectFarthest(self, iterable: java.lang.Iterable[_WelzlEncloser__P], enclosingBall: EnclosingBall[_WelzlEncloser__S, _WelzlEncloser__P]) -> _WelzlEncloser__P: ...
+    def enclose(self, iterable: typing.Union[java.lang.Iterable[_WelzlEncloser__P], typing.Sequence[_WelzlEncloser__P], typing.Set[_WelzlEncloser__P]]) -> EnclosingBall[_WelzlEncloser__S, _WelzlEncloser__P]: ...
+    def selectFarthest(self, iterable: typing.Union[java.lang.Iterable[_WelzlEncloser__P], typing.Sequence[_WelzlEncloser__P], typing.Set[_WelzlEncloser__P]], enclosingBall: EnclosingBall[_WelzlEncloser__S, _WelzlEncloser__P]) -> _WelzlEncloser__P: ...
 
 
 class __module_protocol__(typing.Protocol):
@@ -142,4 +141,3 @@ class __module_protocol__(typing.Protocol):
     EnclosingBall: typing.Type[EnclosingBall]
     SupportBallGenerator: typing.Type[SupportBallGenerator]
     WelzlEncloser: typing.Type[WelzlEncloser]
-    class-use: org.hipparchus.geometry.enclosing.class-use.__module_protocol__

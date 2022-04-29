@@ -2,7 +2,6 @@ import java.io
 import java.util
 import org
 import org.hipparchus.geometry.euclidean.twod
-import org.hipparchus.geometry.euclidean.twod.hull.class-use
 import org.hipparchus.geometry.hull
 import org.hipparchus.geometry.partitioning
 import typing
@@ -11,7 +10,7 @@ import typing
 
 class AklToussaintHeuristic:
     """
-    public final class AklToussaintHeuristic extends :class:`~org.hipparchus.geometry.euclidean.twod.hull.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public final class AklToussaintHeuristic extends Object
     
         A simple heuristic to improve the performance of convex hull algorithms.
     
@@ -26,11 +25,11 @@ class AklToussaintHeuristic:
             ` Akl-Toussaint heuristic (Wikipedia) <http://en.wikipedia.org/wiki/Convex_hull_algorithms#Akl-Toussaint_heuristic>`
     """
     @staticmethod
-    def reducePoints(collection: typing.Union[java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D], typing.Sequence[org.hipparchus.geometry.euclidean.twod.Vector2D]]) -> java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D]: ...
+    def reducePoints(collection: typing.Union[java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D], typing.Sequence[org.hipparchus.geometry.euclidean.twod.Vector2D], typing.Set[org.hipparchus.geometry.euclidean.twod.Vector2D]]) -> java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D]: ...
 
 class ConvexHull2D(org.hipparchus.geometry.hull.ConvexHull[org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D], java.io.Serializable):
     """
-    public class ConvexHull2D extends :class:`~org.hipparchus.geometry.euclidean.twod.hull.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.hull.ConvexHull`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`,:class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`>, :class:`~org.hipparchus.geometry.euclidean.twod.hull.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class ConvexHull2D extends Object implements :class:`~org.hipparchus.geometry.hull.ConvexHull`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`,:class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`>, Serializable
     
         This class represents a convex hull in an two-dimensional euclidean space.
     
@@ -54,8 +53,8 @@ class ConvexHull2D(org.hipparchus.geometry.hull.ConvexHull[org.hipparchus.geomet
             Get the vertices of the convex hull.
         
             Specified by:
-                :meth:`~org.hipparchus.geometry.hull.ConvexHull.getVertices` in
-                interface :class:`~org.hipparchus.geometry.hull.ConvexHull`
+                :meth:`~org.hipparchus.geometry.hull.ConvexHull.getVertices`Â in
+                interfaceÂ :class:`~org.hipparchus.geometry.hull.ConvexHull`
         
             Returns:
                 vertices of the convex hull
@@ -70,11 +69,11 @@ class ConvexHullGenerator2D(org.hipparchus.geometry.hull.ConvexHullGenerator[org
     
         Interface for convex hull generators in the two-dimensional euclidean space.
     """
-    def generate(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D], typing.Sequence[org.hipparchus.geometry.euclidean.twod.Vector2D]]) -> ConvexHull2D: ...
+    def generate(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D], typing.Sequence[org.hipparchus.geometry.euclidean.twod.Vector2D], typing.Set[org.hipparchus.geometry.euclidean.twod.Vector2D]]) -> ConvexHull2D: ...
 
 class MonotoneChain(org.hipparchus.geometry.euclidean.twod.hull.AbstractConvexHullGenerator2D):
     """
-    public class MonotoneChain extends :class:`~org.hipparchus.geometry.euclidean.twod.hull.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class MonotoneChain extends Object
     
         Implements Andrew's monotone chain method to generate the convex hull of a finite set of points in the two-dimensional
         euclidean space.
@@ -100,7 +99,7 @@ class MonotoneChain(org.hipparchus.geometry.euclidean.twod.hull.AbstractConvexHu
     def __init__(self, boolean: bool): ...
     @typing.overload
     def __init__(self, boolean: bool, double: float): ...
-    def findHullVertices(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D], typing.Sequence[org.hipparchus.geometry.euclidean.twod.Vector2D]]) -> java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D]: ...
+    def findHullVertices(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D], typing.Sequence[org.hipparchus.geometry.euclidean.twod.Vector2D], typing.Set[org.hipparchus.geometry.euclidean.twod.Vector2D]]) -> java.util.Collection[org.hipparchus.geometry.euclidean.twod.Vector2D]: ...
 
 class AbstractConvexHullGenerator2D: ...
 
@@ -113,4 +112,3 @@ class __module_protocol__(typing.Protocol):
     ConvexHull2D: typing.Type[ConvexHull2D]
     ConvexHullGenerator2D: typing.Type[ConvexHullGenerator2D]
     MonotoneChain: typing.Type[MonotoneChain]
-    class-use: org.hipparchus.geometry.euclidean.twod.hull.class-use.__module_protocol__

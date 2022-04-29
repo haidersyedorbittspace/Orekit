@@ -1,18 +1,17 @@
 import java.io
 import java.util
 import org.hipparchus.analysis
-import org.hipparchus.fitting.class-use
 import typing
 
 
 
 class AbstractCurveFitter:
     def __init__(self): ...
-    def fit(self, collection: typing.Union[java.util.Collection['WeightedObservedPoint'], typing.Sequence['WeightedObservedPoint']]) -> typing.List[float]: ...
+    def fit(self, collection: typing.Union[java.util.Collection['WeightedObservedPoint'], typing.Sequence['WeightedObservedPoint'], typing.Set['WeightedObservedPoint']]) -> typing.List[float]: ...
 
 class WeightedObservedPoint(java.io.Serializable):
     """
-    public class WeightedObservedPoint extends :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class WeightedObservedPoint extends Object implements Serializable
     
         This class is a simple container for weighted observed point in :class:`~org.hipparchus.fitting.AbstractCurveFitter`.
     
@@ -55,7 +54,7 @@ class WeightedObservedPoint(java.io.Serializable):
 
 class WeightedObservedPoints(java.io.Serializable):
     """
-    public class WeightedObservedPoints extends :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class WeightedObservedPoints extends Object implements Serializable
     
         Simple container for weighted observed points used in :class:`~org.hipparchus.fitting.AbstractCurveFitter` algorithms.
     
@@ -120,7 +119,7 @@ class GaussianCurveFitter(AbstractCurveFitter):
     def withMaxIterations(self, int: int) -> 'GaussianCurveFitter': ...
     def withStartPoint(self, doubleArray: typing.List[float]) -> 'GaussianCurveFitter': ...
     class ParameterGuesser:
-        def __init__(self, collection: typing.Union[java.util.Collection[WeightedObservedPoint], typing.Sequence[WeightedObservedPoint]]): ...
+        def __init__(self, collection: typing.Union[java.util.Collection[WeightedObservedPoint], typing.Sequence[WeightedObservedPoint], typing.Set[WeightedObservedPoint]]): ...
         def guess(self) -> typing.List[float]: ...
 
 class HarmonicCurveFitter(AbstractCurveFitter):
@@ -129,7 +128,7 @@ class HarmonicCurveFitter(AbstractCurveFitter):
     def withMaxIterations(self, int: int) -> 'HarmonicCurveFitter': ...
     def withStartPoint(self, doubleArray: typing.List[float]) -> 'HarmonicCurveFitter': ...
     class ParameterGuesser:
-        def __init__(self, collection: typing.Union[java.util.Collection[WeightedObservedPoint], typing.Sequence[WeightedObservedPoint]]): ...
+        def __init__(self, collection: typing.Union[java.util.Collection[WeightedObservedPoint], typing.Sequence[WeightedObservedPoint], typing.Set[WeightedObservedPoint]]): ...
         def guess(self) -> typing.List[float]: ...
 
 class PolynomialCurveFitter(AbstractCurveFitter):
@@ -142,16 +141,15 @@ class SimpleCurveFitter(AbstractCurveFitter):
     """
     public class SimpleCurveFitter extends :class:`~org.hipparchus.fitting.AbstractCurveFitter`
     
-        Fits points to a user-defined :class:`~org.hipparchus.fitting.https:.www.hipparchus.org.hipparchus`.
+        Fits points to a user-defined null.
     """
     @staticmethod
     def create(parametricUnivariateFunction: org.hipparchus.analysis.ParametricUnivariateFunction, doubleArray: typing.List[float]) -> 'SimpleCurveFitter':
         """
-            Creates a curve fitter. The maximum number of iterations of the optimization algorithm is set to
-            :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.html?is`.
+            Creates a curve fitter. The maximum number of iterations of the optimization algorithm is set to null.
         
             Parameters:
-                f (:class:`~org.hipparchus.fitting.https:.www.hipparchus.org.hipparchus`): Function to fit.
+                f (ParametricUnivariateFunction): Function to fit.
                 start (double[]): Initial guess for the parameters. Cannot be :code:`null`. Its length must be consistent with the number of parameters of
                     the function to fit.
         
@@ -159,8 +157,7 @@ class SimpleCurveFitter(AbstractCurveFitter):
                 a curve fitter.
         
             Also see:
-                :meth:`~org.hipparchus.fitting.SimpleCurveFitter.withStartPoint`,
-                :meth:`~org.hipparchus.fitting.SimpleCurveFitter.withMaxIterations`
+                null, :meth:`~org.hipparchus.fitting.SimpleCurveFitter.withMaxIterations`
         
         
         """
@@ -203,4 +200,3 @@ class __module_protocol__(typing.Protocol):
     SimpleCurveFitter: typing.Type[SimpleCurveFitter]
     WeightedObservedPoint: typing.Type[WeightedObservedPoint]
     WeightedObservedPoints: typing.Type[WeightedObservedPoints]
-    class-use: org.hipparchus.fitting.class-use.__module_protocol__

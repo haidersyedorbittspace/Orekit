@@ -2,7 +2,6 @@ import java.io
 import java.lang
 import java.util
 import org.hipparchus.exception
-import org.hipparchus.stat.class-use
 import org.hipparchus.stat.correlation
 import org.hipparchus.stat.descriptive
 import org.hipparchus.stat.fitting
@@ -17,7 +16,7 @@ import typing
 _Frequency__T = typing.TypeVar('_Frequency__T', bound=java.lang.Comparable)  # <T>
 class Frequency(java.io.Serializable, typing.Generic[_Frequency__T]):
     """
-    public class Frequency<T extends :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<T>> extends :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class Frequency<T extends Comparable<T>> extends Object implements Serializable
     
         Maintains a frequency distribution of Comparable values.
     
@@ -51,8 +50,7 @@ class Frequency(java.io.Serializable, typing.Generic[_Frequency__T]):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -141,8 +139,7 @@ class Frequency(java.io.Serializable, typing.Generic[_Frequency__T]):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -159,7 +156,7 @@ class Frequency(java.io.Serializable, typing.Generic[_Frequency__T]):
         """
         ...
     @typing.overload
-    def merge(self, collection: typing.Union[java.util.Collection['Frequency'[_Frequency__T]], typing.Sequence['Frequency'[_Frequency__T]]]) -> None: ...
+    def merge(self, collection: typing.Union[java.util.Collection['Frequency'[_Frequency__T]], typing.Sequence['Frequency'[_Frequency__T]], typing.Set['Frequency'[_Frequency__T]]]) -> None: ...
     @typing.overload
     def merge(self, frequency: 'Frequency'[_Frequency__T]) -> None: ...
     def toString(self) -> str:
@@ -167,8 +164,7 @@ class Frequency(java.io.Serializable, typing.Generic[_Frequency__T]):
             Return a string representation of this frequency distribution.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 a string representation.
@@ -180,7 +176,7 @@ class Frequency(java.io.Serializable, typing.Generic[_Frequency__T]):
 
 class LocalizedStatFormats(java.lang.Enum['LocalizedStatFormats'], org.hipparchus.exception.Localizable):
     """
-    public enum LocalizedStatFormats extends :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.stat.LocalizedStatFormats`> implements :class:`~org.hipparchus.stat.https:.www.hipparchus.org.hipparchus`
+    public enum LocalizedStatFormats extends Enum<:class:`~org.hipparchus.stat.LocalizedStatFormats`> implements Localizable
     
         Enumeration for localized messages formats used in exceptions messages.
     
@@ -209,8 +205,7 @@ class LocalizedStatFormats(java.lang.Enum['LocalizedStatFormats'], org.hipparchu
         """
         
             Specified by:
-                :meth:`~org.hipparchus.stat.https:.www.hipparchus.org.hipparchus` in
-                interface :class:`~org.hipparchus.stat.https:.www.hipparchus.org.hipparchus`
+                 in interface 
         
         
         """
@@ -219,8 +214,7 @@ class LocalizedStatFormats(java.lang.Enum['LocalizedStatFormats'], org.hipparchu
         """
         
             Specified by:
-                :meth:`~org.hipparchus.stat.https:.www.hipparchus.org.hipparchus` in
-                interface :class:`~org.hipparchus.stat.https:.www.hipparchus.org.hipparchus`
+                 in interface 
         
         
         """
@@ -237,14 +231,14 @@ class LocalizedStatFormats(java.lang.Enum['LocalizedStatFormats'], org.hipparchu
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -270,25 +264,25 @@ class LocalizedStatFormats(java.lang.Enum['LocalizedStatFormats'], org.hipparchu
 
 class StatUtils:
     """
-    public final class StatUtils extends :class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public final class StatUtils extends Object
     
         StatUtils provides static methods for computing statistics based on data stored in double[] arrays.
     """
     @typing.overload
     @staticmethod
-    def geometricMean(doubleArray: typing.List[float]) -> float: ...
+    def geometricMean(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def geometricMean(doubleArray: typing.List[float], int: int, int2: int) -> float: ...
     @typing.overload
     @staticmethod
-    def max(doubleArray: typing.List[float]) -> float: ...
+    def max(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def max(doubleArray: typing.List[float], int: int, int2: int) -> float: ...
     @typing.overload
     @staticmethod
-    def mean(doubleArray: typing.List[float]) -> float: ...
+    def mean(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def mean(doubleArray: typing.List[float], int: int, int2: int) -> float: ...
@@ -296,13 +290,13 @@ class StatUtils:
     def meanDifference(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> float: ...
     @typing.overload
     @staticmethod
-    def min(doubleArray: typing.List[float]) -> float: ...
+    def min(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def min(doubleArray: typing.List[float], int: int, int2: int) -> float: ...
     @typing.overload
     @staticmethod
-    def mode(doubleArray: typing.List[float]) -> typing.List[float]: ...
+    def mode(*double: float) -> typing.List[float]: ...
     @typing.overload
     @staticmethod
     def mode(doubleArray: typing.List[float], int: int, int2: int) -> typing.List[float]:
@@ -328,13 +322,13 @@ class StatUtils:
                 array of array of the most frequently occurring element(s) sorted in ascending order.
         
             Raises:
-                :class:`~org.hipparchus.stat.https:.www.hipparchus.org.hipparchus`: if the indices are invalid or the array is null
+                : if the indices are invalid or the array is null
         
         
         """
         ...
     @staticmethod
-    def normalize(doubleArray: typing.List[float]) -> typing.List[float]:
+    def normalize(*double: float) -> typing.List[float]:
         """
             Normalize (standardize) the sample, so it is has a mean of 0 and a standard deviation of 1.
         
@@ -355,7 +349,7 @@ class StatUtils:
     def percentile(doubleArray: typing.List[float], int: int, int2: int, double2: float) -> float: ...
     @typing.overload
     @staticmethod
-    def populationVariance(doubleArray: typing.List[float]) -> float: ...
+    def populationVariance(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def populationVariance(doubleArray: typing.List[float], double2: float) -> float: ...
@@ -367,13 +361,13 @@ class StatUtils:
     def populationVariance(doubleArray: typing.List[float], int: int, int2: int) -> float: ...
     @typing.overload
     @staticmethod
-    def product(doubleArray: typing.List[float]) -> float: ...
+    def product(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def product(doubleArray: typing.List[float], int: int, int2: int) -> float: ...
     @typing.overload
     @staticmethod
-    def sum(doubleArray: typing.List[float]) -> float: ...
+    def sum(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def sum(doubleArray: typing.List[float], int: int, int2: int) -> float: ...
@@ -381,19 +375,19 @@ class StatUtils:
     def sumDifference(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> float: ...
     @typing.overload
     @staticmethod
-    def sumLog(doubleArray: typing.List[float]) -> float: ...
+    def sumLog(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def sumLog(doubleArray: typing.List[float], int: int, int2: int) -> float: ...
     @typing.overload
     @staticmethod
-    def sumSq(doubleArray: typing.List[float]) -> float: ...
+    def sumSq(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def sumSq(doubleArray: typing.List[float], int: int, int2: int) -> float: ...
     @typing.overload
     @staticmethod
-    def variance(doubleArray: typing.List[float]) -> float: ...
+    def variance(*double: float) -> float: ...
     @typing.overload
     @staticmethod
     def variance(doubleArray: typing.List[float], double2: float) -> float: ...
@@ -408,7 +402,7 @@ class StatUtils:
 
 class LongFrequency(Frequency[int]):
     """
-    public class LongFrequency extends :class:`~org.hipparchus.stat.Frequency`<:class:`~org.hipparchus.stat.https:.docs.oracle.com.javase.8.docs.api.java.lang.Long?is`>
+    public class LongFrequency extends :class:`~org.hipparchus.stat.Frequency`<Long>
     
         Maintains a frequency distribution of Long values.
     
@@ -534,7 +528,6 @@ class __module_protocol__(typing.Protocol):
     LocalizedStatFormats: typing.Type[LocalizedStatFormats]
     LongFrequency: typing.Type[LongFrequency]
     StatUtils: typing.Type[StatUtils]
-    class-use: org.hipparchus.stat.class-use.__module_protocol__
     correlation: org.hipparchus.stat.correlation.__module_protocol__
     descriptive: org.hipparchus.stat.descriptive.__module_protocol__
     fitting: org.hipparchus.stat.fitting.__module_protocol__

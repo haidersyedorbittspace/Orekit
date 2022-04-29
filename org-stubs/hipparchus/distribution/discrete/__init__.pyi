@@ -1,7 +1,6 @@
 import java.io
 import java.util
 import org.hipparchus.distribution
-import org.hipparchus.distribution.discrete.class-use
 import org.hipparchus.util
 import typing
 
@@ -9,7 +8,7 @@ import typing
 
 class AbstractIntegerDistribution(org.hipparchus.distribution.IntegerDistribution, java.io.Serializable):
     """
-    public abstract class AbstractIntegerDistribution extends :class:`~org.hipparchus.distribution.discrete.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.distribution.IntegerDistribution`, :class:`~org.hipparchus.distribution.discrete.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public abstract class AbstractIntegerDistribution extends Object implements :class:`~org.hipparchus.distribution.IntegerDistribution`, Serializable
     
         Base class for integer-valued discrete distributions.
     
@@ -31,8 +30,8 @@ class AbstractIntegerDistribution(org.hipparchus.distribution.IntegerDistributio
             The default implementation simply computes the logarithm of :code:`probability(x)`.
         
             Specified by:
-                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability` in
-                interface :class:`~org.hipparchus.distribution.IntegerDistribution`
+                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability`Â in
+                interfaceÂ :class:`~org.hipparchus.distribution.IntegerDistribution`
         
             Parameters:
                 x (int): the point at which the PMF is evaluated
@@ -166,12 +165,12 @@ class BinomialDistribution(AbstractIntegerDistribution):
             The default implementation simply computes the logarithm of :code:`probability(x)`.
         
             Specified by:
-                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability` in
-                interface :class:`~org.hipparchus.distribution.IntegerDistribution`
+                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability`Â in
+                interfaceÂ :class:`~org.hipparchus.distribution.IntegerDistribution`
         
             Overrides:
-                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability` in
-                class :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability`Â in
+                classÂ :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
         
             Parameters:
                 x (int): the point at which the PMF is evaluated
@@ -420,12 +419,12 @@ class GeometricDistribution(AbstractIntegerDistribution):
             The default implementation simply computes the logarithm of :code:`probability(x)`.
         
             Specified by:
-                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability` in
-                interface :class:`~org.hipparchus.distribution.IntegerDistribution`
+                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability`Â in
+                interfaceÂ :class:`~org.hipparchus.distribution.IntegerDistribution`
         
             Overrides:
-                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability` in
-                class :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability`Â in
+                classÂ :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
         
             Parameters:
                 x (int): the point at which the PMF is evaluated
@@ -584,12 +583,12 @@ class HypergeometricDistribution(AbstractIntegerDistribution):
             The default implementation simply computes the logarithm of :code:`probability(x)`.
         
             Specified by:
-                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability` in
-                interface :class:`~org.hipparchus.distribution.IntegerDistribution`
+                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability`Â in
+                interfaceÂ :class:`~org.hipparchus.distribution.IntegerDistribution`
         
             Overrides:
-                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability` in
-                class :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability`Â in
+                classÂ :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
         
             Parameters:
                 x (int): the point at which the PMF is evaluated
@@ -785,12 +784,12 @@ class PoissonDistribution(AbstractIntegerDistribution):
             The default implementation simply computes the logarithm of :code:`probability(x)`.
         
             Specified by:
-                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability` in
-                interface :class:`~org.hipparchus.distribution.IntegerDistribution`
+                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability`Â in
+                interfaceÂ :class:`~org.hipparchus.distribution.IntegerDistribution`
         
             Overrides:
-                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability` in
-                class :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability`Â in
+                classÂ :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
         
             Parameters:
                 x (int): the point at which the PMF is evaluated
@@ -960,9 +959,7 @@ class ZipfDistribution(AbstractIntegerDistribution):
     
     
         Also see:
-            :class:`~org.hipparchus.distribution.discrete.https:.en.wikipedia.org.wiki.Zipf's_law`,
-            :meth:`~org.hipparchus.distribution.discrete.https:.en.wikipedia.org.wiki.Harmonic_number#Generalized_harmonic_numbers`,
-            :meth:`~serialized`
+            Zipf's law (Wikipedia), Generalized harmonic numbers, :meth:`~serialized`
     """
     def __init__(self, int: int, double: float): ...
     def cumulativeProbability(self, int: int) -> float:
@@ -1081,12 +1078,12 @@ class ZipfDistribution(AbstractIntegerDistribution):
             The default implementation simply computes the logarithm of :code:`probability(x)`.
         
             Specified by:
-                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability` in
-                interface :class:`~org.hipparchus.distribution.IntegerDistribution`
+                :meth:`~org.hipparchus.distribution.IntegerDistribution.logProbability`Â in
+                interfaceÂ :class:`~org.hipparchus.distribution.IntegerDistribution`
         
             Overrides:
-                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability` in
-                class :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+                :meth:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution.logProbability`Â in
+                classÂ :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
         
             Parameters:
                 x (int): the point at which the PMF is evaluated
@@ -1128,4 +1125,3 @@ class __module_protocol__(typing.Protocol):
     PoissonDistribution: typing.Type[PoissonDistribution]
     UniformIntegerDistribution: typing.Type[UniformIntegerDistribution]
     ZipfDistribution: typing.Type[ZipfDistribution]
-    class-use: org.hipparchus.distribution.discrete.class-use.__module_protocol__

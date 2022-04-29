@@ -1,7 +1,6 @@
 import org.hipparchus.analysis
 import org.hipparchus.linear
 import org.hipparchus.optim
-import org.hipparchus.optim.nonlinear.vector.leastsquares.class-use
 import org.hipparchus.util
 import typing
 
@@ -9,7 +8,7 @@ import typing
 
 class EvaluationRmsChecker(org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation']):
     """
-    public class EvaluationRmsChecker extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.ConvergenceChecker`<:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation`>
+    public class EvaluationRmsChecker extends Object implements :class:`~org.hipparchus.optim.ConvergenceChecker`<:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation`>
     
         Check if an optimization has converged based on the change in computed RMS.
     """
@@ -22,8 +21,8 @@ class EvaluationRmsChecker(org.hipparchus.optim.ConvergenceChecker['LeastSquares
             Check if the optimization algorithm has converged.
         
             Specified by:
-                :meth:`~org.hipparchus.optim.ConvergenceChecker.converged` in
-                interface :class:`~org.hipparchus.optim.ConvergenceChecker`
+                :meth:`~org.hipparchus.optim.ConvergenceChecker.converged`Â in
+                interfaceÂ :class:`~org.hipparchus.optim.ConvergenceChecker`
         
             Parameters:
                 iteration (int): Current iteration.
@@ -39,7 +38,7 @@ class EvaluationRmsChecker(org.hipparchus.optim.ConvergenceChecker['LeastSquares
 
 class LeastSquaresBuilder:
     """
-    public class LeastSquaresBuilder extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class LeastSquaresBuilder extends Object
     
         A mutable builder for :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`s.
     
@@ -105,8 +104,8 @@ class LeastSquaresBuilder:
             Configure the model function.
         
             Parameters:
-                value (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the model function value
-                jacobian (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the Jacobian of :code:`value`
+                value (MultivariateVectorFunction): the model function value
+                jacobian (MultivariateMatrixFunction): the Jacobian of :code:`value`
         
             Returns:
                 this
@@ -146,7 +145,7 @@ class LeastSquaresBuilder:
             Configure the initial guess.
         
             Parameters:
-                newStart (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the initial guess.
+                newStart (RealVector): the initial guess.
         
             Returns:
                 this
@@ -170,7 +169,7 @@ class LeastSquaresBuilder:
             Configure the observed data.
         
             Parameters:
-                newTarget (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the observed data.
+                newTarget (RealVector): the observed data.
         
             Returns:
                 this
@@ -193,7 +192,7 @@ class LeastSquaresBuilder:
             Configure the weight matrix.
         
             Parameters:
-                newWeight (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the weight matrix
+                newWeight (RealMatrix): the weight matrix
         
             Returns:
                 this
@@ -204,7 +203,7 @@ class LeastSquaresBuilder:
 
 class LeastSquaresFactory:
     """
-    public class LeastSquaresFactory extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class LeastSquaresFactory extends Object
     
         A Factory for creating :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`s.
     """
@@ -217,7 +216,7 @@ class LeastSquaresFactory:
         
             Parameters:
                 problem (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`): the problem to track.
-                counter (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the counter to increment.
+                counter (Incrementor): the counter to increment.
         
             Returns:
                 a least squares problem that tracks evaluations
@@ -242,13 +241,12 @@ class LeastSquaresFactory:
     @staticmethod
     def model(multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, multivariateMatrixFunction: org.hipparchus.analysis.MultivariateMatrixFunction) -> 'MultivariateJacobianFunction':
         """
-            Combine a :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus` with a
-            :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus` to produce a
+            Combine a null with a null to produce a
             :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.MultivariateJacobianFunction`.
         
             Parameters:
-                value (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the vector value function
-                jacobian (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the Jacobian function
+                value (MultivariateVectorFunction): the vector value function
+                jacobian (MultivariateMatrixFunction): the Jacobian function
         
             Returns:
                 a function that computes both at the same time
@@ -263,7 +261,7 @@ class LeastSquaresFactory:
         
             Parameters:
                 problem (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`): the unweighted problem
-                weights (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the diagonal of the weight matrix
+                weights (RealVector): the diagonal of the weight matrix
         
             Returns:
                 a new :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem` with the weights applied. The
@@ -279,7 +277,7 @@ class LeastSquaresFactory:
         
             Parameters:
                 problem (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`): the unweighted problem
-                weights (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the matrix of weights
+                weights (RealMatrix): the matrix of weights
         
             Returns:
                 a new :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem` with the weights applied. The
@@ -313,13 +311,13 @@ class LeastSquaresProblem(org.hipparchus.optim.OptimizationProblem['LeastSquares
             Evaluate the model at the specified point.
         
             Parameters:
-                point (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): the parameter values.
+                point (RealVector): the parameter values.
         
             Returns:
                 the model's value and derivative at the given point.
         
             Raises:
-                :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`: if the maximal number of evaluations (of the model vector function) is exceeded.
+                : if the maximal number of evaluations (of the model vector function) is exceeded.
         
         
         """
@@ -371,7 +369,19 @@ class MultivariateJacobianFunction:
     
         A interface for functions that compute a vector of values and can compute their derivatives (Jacobian).
     """
-    def value(self, realVector: org.hipparchus.linear.RealVector) -> org.hipparchus.util.Pair[org.hipparchus.linear.RealVector, org.hipparchus.linear.RealMatrix]: ...
+    def value(self, realVector: org.hipparchus.linear.RealVector) -> org.hipparchus.util.Pair[org.hipparchus.linear.RealVector, org.hipparchus.linear.RealMatrix]:
+        """
+            Compute the function value and its Jacobian.
+        
+            Parameters:
+                point (RealVector): the abscissae
+        
+            Returns:
+                the values and their Jacobian of this vector valued function.
+        
+        
+        """
+        ...
 
 class ParameterValidator:
     """
@@ -384,7 +394,7 @@ class ParameterValidator:
             Validates the set of parameters.
         
             Parameters:
-                params (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): Input parameters.
+                params (RealVector): Input parameters.
         
             Returns:
                 the validated values.
@@ -404,7 +414,7 @@ class AbstractEvaluation(LeastSquaresProblem.Evaluation):
 
 class LeastSquaresAdapter(LeastSquaresProblem):
     """
-    public class LeastSquaresAdapter extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
+    public class LeastSquaresAdapter extends Object implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
     
         An adapter that delegates to another implementation of
         :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`.
@@ -415,11 +425,11 @@ class LeastSquaresAdapter(LeastSquaresProblem):
             Evaluate the model at the specified point.
         
             Specified by:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.evaluate` in
-                interface :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
+                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.evaluate`Â in
+                interfaceÂ :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
         
             Parameters:
-                point (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus`): 
+                point (RealVector): 
             Returns:
                 the model's value and derivative at the given point.
         
@@ -432,8 +442,8 @@ class LeastSquaresAdapter(LeastSquaresProblem):
             Get a independent Incrementor that counts up to the maximum number of evaluations and then throws an exception.
         
             Specified by:
-                :meth:`~org.hipparchus.optim.OptimizationProblem.getEvaluationCounter` in
-                interface :class:`~org.hipparchus.optim.OptimizationProblem`
+                :meth:`~org.hipparchus.optim.OptimizationProblem.getEvaluationCounter`Â in
+                interfaceÂ :class:`~org.hipparchus.optim.OptimizationProblem`
         
             Returns:
                 a counter for the evaluations.
@@ -446,8 +456,8 @@ class LeastSquaresAdapter(LeastSquaresProblem):
             Get a independent Incrementor that counts up to the maximum number of iterations and then throws an exception.
         
             Specified by:
-                :meth:`~org.hipparchus.optim.OptimizationProblem.getIterationCounter` in
-                interface :class:`~org.hipparchus.optim.OptimizationProblem`
+                :meth:`~org.hipparchus.optim.OptimizationProblem.getIterationCounter`Â in
+                interfaceÂ :class:`~org.hipparchus.optim.OptimizationProblem`
         
             Returns:
                 a counter for the evaluations.
@@ -460,8 +470,8 @@ class LeastSquaresAdapter(LeastSquaresProblem):
             Get the number of observations (rows in the Jacobian) in this problem.
         
             Specified by:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.getObservationSize` in
-                interface :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
+                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.getObservationSize`Â in
+                interfaceÂ :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
         
             Returns:
                 the number of scalar observations
@@ -474,8 +484,8 @@ class LeastSquaresAdapter(LeastSquaresProblem):
             Get the number of parameters (columns in the Jacobian) in this problem.
         
             Specified by:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.getParameterSize` in
-                interface :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
+                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.getParameterSize`Â in
+                interfaceÂ :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
         
             Returns:
                 the number of scalar parameters
@@ -488,8 +498,8 @@ class LeastSquaresAdapter(LeastSquaresProblem):
             Gets the initial guess.
         
             Specified by:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.getStart` in
-                interface :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
+                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.getStart`Â in
+                interfaceÂ :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
         
             Returns:
                 the initial guess values.
@@ -570,7 +580,7 @@ class GaussNewtonOptimizer(LeastSquaresOptimizer):
 
 class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
     """
-    public class LevenbergMarquardtOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
+    public class LevenbergMarquardtOptimizer extends Object implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
     
         This class solves a least-squares problem using the Levenberg-Marquardt algorithm.
     
@@ -581,7 +591,7 @@ class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
         The resolution engine is a simple translation of the MINPACK `lmder <http://www.netlib.org/minpack/lmder.f>` routine
         with minor changes. The changes include the over-determined resolution, the use of inherited convergence checker and the
         Q.R. decomposition which has been rewritten following the algorithm described in the P. Lascaux and R. Theodor book
-        *Analyse numérique matricielle appliquée à l'art de l'ingénieur*, Masson 1986.
+        *Analyse numÃ©rique matricielle appliquÃ©e Ã  l'art de l'ingÃ©nieur*, Masson 1986.
     
         The authors of the original fortran version are:
     
@@ -667,8 +677,8 @@ class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
             Solve the non-linear least squares problem.
         
             Specified by:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer.optimize` in
-                interface :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
+                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer.optimize`Â in
+                interfaceÂ :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
         
             Parameters:
                 problem (:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`): the problem definition, including model function and convergence criteria.
@@ -777,4 +787,3 @@ class __module_protocol__(typing.Protocol):
     ParameterValidator: typing.Type[ParameterValidator]
     SequentialGaussNewtonOptimizer: typing.Type[SequentialGaussNewtonOptimizer]
     ValueAndJacobianFunction: typing.Type[ValueAndJacobianFunction]
-    class-use: org.hipparchus.optim.nonlinear.vector.leastsquares.class-use.__module_protocol__

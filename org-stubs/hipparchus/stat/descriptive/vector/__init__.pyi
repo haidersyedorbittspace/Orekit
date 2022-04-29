@@ -1,14 +1,13 @@
 import java.io
 import org.hipparchus.linear
 import org.hipparchus.stat.descriptive
-import org.hipparchus.stat.descriptive.vector.class-use
 import typing
 
 
 
 class VectorialCovariance(java.io.Serializable):
     """
-    public class VectorialCovariance extends :class:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class VectorialCovariance extends Object implements Serializable
     
         Returns the covariance matrix of the available vectors.
     
@@ -26,8 +25,7 @@ class VectorialCovariance(java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -56,8 +54,7 @@ class VectorialCovariance(java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -66,7 +63,7 @@ class VectorialCovariance(java.io.Serializable):
 
 class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMultivariateStatistic, java.io.Serializable):
     """
-    public class VectorialStorelessStatistic extends :class:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`, :class:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class VectorialStorelessStatistic extends Object implements :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`, Serializable
     
         Uses an independent :class:`~org.hipparchus.stat.descriptive.StorelessUnivariateStatistic` instance for each component
         of a vector.
@@ -80,8 +77,8 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
             Clears the internal state of the statistic.
         
             Specified by:
-                :meth:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic.clear` in
-                interface :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
+                :meth:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic.clear`Â in
+                interfaceÂ :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
         
         
         """
@@ -90,8 +87,7 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
         """
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -101,8 +97,8 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
             Returns the dimension of the statistic.
         
             Specified by:
-                :meth:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic.getDimension` in
-                interface :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
+                :meth:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic.getDimension`Â in
+                interfaceÂ :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
         
             Returns:
                 the dimension of the statistic
@@ -115,8 +111,8 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
             Returns the number of values that have been added.
         
             Specified by:
-                :meth:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic.getN` in
-                interface :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
+                :meth:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic.getN`Â in
+                interfaceÂ :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
         
             Returns:
                 the number of values.
@@ -129,8 +125,8 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
             Returns the current value of the Statistic.
         
             Specified by:
-                :meth:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic.getResult` in
-                interface :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
+                :meth:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic.getResult`Â in
+                interfaceÂ :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
         
             Returns:
                 value of the statistic, :code:`Double.NaN` if it has been cleared or just instantiated.
@@ -142,8 +138,7 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
         """
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.stat.descriptive.vector.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -153,8 +148,7 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
             Updates the internal state of the statistic to reflect the addition of the new value.
         
             Specified by:
-                :meth:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic.increment` in
-                interface :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
+                 in interface :class:`~org.hipparchus.stat.descriptive.StorelessMultivariateStatistic`
         
             Parameters:
                 d (double[]): the new value
@@ -169,4 +163,3 @@ class __module_protocol__(typing.Protocol):
 
     VectorialCovariance: typing.Type[VectorialCovariance]
     VectorialStorelessStatistic: typing.Type[VectorialStorelessStatistic]
-    class-use: org.hipparchus.stat.descriptive.vector.class-use.__module_protocol__

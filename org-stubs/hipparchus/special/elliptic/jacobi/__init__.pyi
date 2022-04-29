@@ -1,15 +1,14 @@
 import org.hipparchus
 import org.hipparchus.complex
-import org.hipparchus.special.elliptic.jacobi.class-use
 import typing
 
 
 
 class CopolarC:
     """
-    public class CopolarC extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CopolarC extends Object
     
-        Copolar trio with pole at point c in Glaisher’s Notation.
+        Copolar trio with pole at point c in Glaisherâ€™s Notation.
     
         This is a container for the three subsidiary Jacobi elliptic functions :code:`dc(u|m)`, :code:`nc(u|m)`, and
         :code:`sc(u|m)`.
@@ -50,9 +49,9 @@ class CopolarC:
 
 class CopolarD:
     """
-    public class CopolarD extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CopolarD extends Object
     
-        Copolar trio with pole at point d in Glaisher’s Notation.
+        Copolar trio with pole at point d in Glaisherâ€™s Notation.
     
         This is a container for the three subsidiary Jacobi elliptic functions :code:`nd(u|m)`, :code:`sd(u|m)`, and
         :code:`cd(u|m)`.
@@ -93,9 +92,9 @@ class CopolarD:
 
 class CopolarN:
     """
-    public class CopolarN extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CopolarN extends Object
     
-        Copolar trio with pole at point n in Glaisher’s Notation.
+        Copolar trio with pole at point n in Glaisherâ€™s Notation.
     
         This is a container for the three principal Jacobi elliptic functions :code:`sn(u|m)`, :code:`cn(u|m)`, and
         :code:`dn(u|m)`.
@@ -136,9 +135,9 @@ class CopolarN:
 
 class CopolarS:
     """
-    public class CopolarS extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CopolarS extends Object
     
-        Copolar trio with pole at point s in Glaisher’s Notation.
+        Copolar trio with pole at point s in Glaisherâ€™s Notation.
     
         This is a container for the three subsidiary Jacobi elliptic functions :code:`cs(u|m)`, :code:`ds(u|m)` and
         :code:`ns(u|m)`.
@@ -180,9 +179,9 @@ class CopolarS:
 _FieldCopolarC__T = typing.TypeVar('_FieldCopolarC__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCopolarC(typing.Generic[_FieldCopolarC__T]):
     """
-    public class FieldCopolarC<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldCopolarC<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object
     
-        Copolar trio with pole at point c in Glaisher’s Notation.
+        Copolar trio with pole at point c in Glaisherâ€™s Notation.
     
         This is a container for the three subsidiary Jacobi elliptic functions :code:`dc(u|m)`, :code:`nc(u|m)`, and
         :code:`sc(u|m)`.
@@ -224,9 +223,9 @@ class FieldCopolarC(typing.Generic[_FieldCopolarC__T]):
 _FieldCopolarD__T = typing.TypeVar('_FieldCopolarD__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCopolarD(typing.Generic[_FieldCopolarD__T]):
     """
-    public class FieldCopolarD<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldCopolarD<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object
     
-        Copolar trio with pole at point d in Glaisher’s Notation.
+        Copolar trio with pole at point d in Glaisherâ€™s Notation.
     
         This is a container for the three subsidiary Jacobi elliptic functions :code:`nd(u|m)`, :code:`sd(u|m)`, and
         :code:`cd(u|m)`.
@@ -268,9 +267,9 @@ class FieldCopolarD(typing.Generic[_FieldCopolarD__T]):
 _FieldCopolarN__T = typing.TypeVar('_FieldCopolarN__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCopolarN(typing.Generic[_FieldCopolarN__T]):
     """
-    public class FieldCopolarN<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldCopolarN<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object
     
-        Copolar trio with pole at point n in Glaisher’s Notation.
+        Copolar trio with pole at point n in Glaisherâ€™s Notation.
     
         This is a container for the three principal Jacobi elliptic functions :code:`sn(u|m)`, :code:`cn(u|m)`, and
         :code:`dn(u|m)`.
@@ -312,9 +311,9 @@ class FieldCopolarN(typing.Generic[_FieldCopolarN__T]):
 _FieldCopolarS__T = typing.TypeVar('_FieldCopolarS__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCopolarS(typing.Generic[_FieldCopolarS__T]):
     """
-    public class FieldCopolarS<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldCopolarS<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object
     
-        Copolar trio with pole at point s in Glaisher’s Notation.
+        Copolar trio with pole at point s in Glaisherâ€™s Notation.
     
         This is a container for the three subsidiary Jacobi elliptic functions :code:`cs(u|m)`, :code:`ds(u|m)` and
         :code:`ns(u|m)`.
@@ -356,13 +355,373 @@ class FieldCopolarS(typing.Generic[_FieldCopolarS__T]):
 _FieldJacobiElliptic__T = typing.TypeVar('_FieldJacobiElliptic__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldJacobiElliptic(typing.Generic[_FieldJacobiElliptic__T]):
     """
-    public abstract class FieldJacobiElliptic<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract class FieldJacobiElliptic<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object
     
         Computation of Jacobi elliptic functions. The Jacobi elliptic functions are related to elliptic integrals.
     
         Since:
             2.0
     """
+    @typing.overload
+    def arccd(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function cd.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`cd(u|m)`
+        
+            Returns:
+                u such that :code:`x=cd(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function cd.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`cd(u|m)`
+        
+            Returns:
+                u such that :code:`x=cd(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arccd(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arccn(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function cn.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`cn(u|m)`
+        
+            Returns:
+                u such that :code:`x=cn(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function cn.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`cn(u|m)`
+        
+            Returns:
+                u such that :code:`x=cn(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arccn(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arccs(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function cs.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`cs(u|m)`
+        
+            Returns:
+                u such that :code:`x=cs(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function cs.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`cs(u|m)`
+        
+            Returns:
+                u such that :code:`x=cs(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arccs(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arcdc(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function dc.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`dc(u|m)`
+        
+            Returns:
+                u such that :code:`x=dc(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function dc.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`dc(u|m)`
+        
+            Returns:
+                u such that :code:`x=dc(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arcdc(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arcdn(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function dn.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`dn(u|m)`
+        
+            Returns:
+                u such that :code:`x=dn(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function dn.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`dn(u|m)`
+        
+            Returns:
+                u such that :code:`x=dn(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arcdn(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arcds(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function ds.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`ds(u|m)`
+        
+            Returns:
+                u such that :code:`x=ds(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function ds.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`ds(u|m)`
+        
+            Returns:
+                u such that :code:`x=ds(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arcds(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arcnc(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function nc.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`nc(u|m)`
+        
+            Returns:
+                u such that :code:`x=nc(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function nc.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`nc(u|m)`
+        
+            Returns:
+                u such that :code:`x=nc(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arcnc(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arcnd(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function nd.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`nd(u|m)`
+        
+            Returns:
+                u such that :code:`x=nd(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function nd.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`nd(u|m)`
+        
+            Returns:
+                u such that :code:`x=nd(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arcnd(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arcns(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function ns.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`ns(u|m)`
+        
+            Returns:
+                u such that :code:`x=ns(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function ns.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`ns(u|m)`
+        
+            Returns:
+                u such that :code:`x=ns(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arcns(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arcsc(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function sc.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`sc(u|m)`
+        
+            Returns:
+                u such that :code:`x=sc(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function sc.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`sc(u|m)`
+        
+            Returns:
+                u such that :code:`x=sc(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arcsc(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arcsd(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function sd.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`sd(u|m)`
+        
+            Returns:
+                u such that :code:`x=sd(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function sd.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`sd(u|m)`
+        
+            Returns:
+                u such that :code:`x=sd(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arcsd(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
+    @typing.overload
+    def arcsn(self, double: float) -> _FieldJacobiElliptic__T:
+        """
+            Evaluate inverse of Jacobi elliptic function sn.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`): value of Jacobi elliptic function :code:`sn(u|m)`
+        
+            Returns:
+                u such that :code:`x=sn(u|m)`
+        
+            Since:
+                2.1
+        
+            Evaluate inverse of Jacobi elliptic function sn.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`sn(u|m)`
+        
+            Returns:
+                u such that :code:`x=sn(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def arcsn(self, t: _FieldJacobiElliptic__T) -> _FieldJacobiElliptic__T: ...
     def getM(self) -> _FieldJacobiElliptic__T:
         """
             Get the parameter of the function.
@@ -393,7 +752,7 @@ class FieldJacobiElliptic(typing.Generic[_FieldJacobiElliptic__T]):
 _FieldJacobiTheta__T = typing.TypeVar('_FieldJacobiTheta__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldJacobiTheta(typing.Generic[_FieldJacobiTheta__T]):
     """
-    public class FieldJacobiTheta<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldJacobiTheta<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object
     
         Algorithm computing Jacobi theta functions.
     
@@ -416,11 +775,11 @@ class FieldJacobiTheta(typing.Generic[_FieldJacobiTheta__T]):
 _FieldTheta__T = typing.TypeVar('_FieldTheta__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldTheta(typing.Generic[_FieldTheta__T]):
     """
-    public class FieldTheta<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldTheta<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object
     
         Values of :class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiTheta` functions.
     
-        This is a container for the four Jacobi theta functions θ₁(z|τ), θ₂(z|τ), θ₃(z|τ), and θ₄(z|τ).
+        This is a container for the four Jacobi theta functions Î¸â‚�(z|Ï„), Î¸â‚‚(z|Ï„), Î¸â‚ƒ(z|Ï„), and Î¸â‚„(z|Ï„).
     
         Since:
             2.0
@@ -430,40 +789,40 @@ class FieldTheta(typing.Generic[_FieldTheta__T]):
     """
     def theta1(self) -> _FieldTheta__T:
         """
-            Get the value of the θ₁(z|τ) function.
+            Get the value of the Î¸â‚�(z|Ï„) function.
         
             Returns:
-                θ₁(z|τ)
+                Î¸â‚�(z|Ï„)
         
         
         """
         ...
     def theta2(self) -> _FieldTheta__T:
         """
-            Get the value of the θ₂(z|τ) function.
+            Get the value of the Î¸â‚‚(z|Ï„) function.
         
             Returns:
-                θ₂(z|τ)
+                Î¸â‚‚(z|Ï„)
         
         
         """
         ...
     def theta3(self) -> _FieldTheta__T:
         """
-            Get the value of the θ₃(z|τ) function.
+            Get the value of the Î¸â‚ƒ(z|Ï„) function.
         
             Returns:
-                θ₃(z|τ)
+                Î¸â‚ƒ(z|Ï„)
         
         
         """
         ...
     def theta4(self) -> _FieldTheta__T:
         """
-            Get the value of the θ₄(z|τ) function.
+            Get the value of the Î¸â‚„(z|Ï„) function.
         
             Returns:
-                θ₄(z|τ)
+                Î¸â‚„(z|Ï„)
         
         
         """
@@ -471,13 +830,205 @@ class FieldTheta(typing.Generic[_FieldTheta__T]):
 
 class JacobiElliptic:
     """
-    public abstract class JacobiElliptic extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract class JacobiElliptic extends Object
     
         Algorithm computing Jacobi elliptic functions.
     
         Since:
             2.0
     """
+    def arccd(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function cd.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`cd(u|m)`
+        
+            Returns:
+                u such that :code:`x=cd(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arccn(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function cn.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`cn(u|m)`
+        
+            Returns:
+                u such that :code:`x=cn(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arccs(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function cs.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`cs(u|m)`
+        
+            Returns:
+                u such that :code:`x=cs(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arcdc(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function dc.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`dc(u|m)`
+        
+            Returns:
+                u such that :code:`x=dc(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arcdn(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function dn.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`dn(u|m)`
+        
+            Returns:
+                u such that :code:`x=dn(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arcds(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function ds.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`ds(u|m)`
+        
+            Returns:
+                u such that :code:`x=ds(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arcnc(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function nc.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`nc(u|m)`
+        
+            Returns:
+                u such that :code:`x=nc(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arcnd(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function nd.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`nd(u|m)`
+        
+            Returns:
+                u such that :code:`x=nd(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arcns(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function ns.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`ns(u|m)`
+        
+            Returns:
+                u such that :code:`x=ns(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arcsc(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function sc.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`sc(u|m)`
+        
+            Returns:
+                u such that :code:`x=sc(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arcsd(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function sd.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`sd(u|m)`
+        
+            Returns:
+                u such that :code:`x=sd(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
+    def arcsn(self, double: float) -> float:
+        """
+            Evaluate inverse of Jacobi elliptic function sn.
+        
+            Parameters:
+                x (double): value of Jacobi elliptic function :code:`sn(u|m)`
+        
+            Returns:
+                u such that :code:`x=sn(u|m)`
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
     def getM(self) -> float:
         """
             Get the parameter of the function.
@@ -490,7 +1041,7 @@ class JacobiElliptic:
         ...
     def valuesC(self, double: float) -> CopolarC:
         """
-            Evaluate the three subsidiary Jacobi elliptic functions with pole at point c in Glaisher’s Notation.
+            Evaluate the three subsidiary Jacobi elliptic functions with pole at point c in Glaisherâ€™s Notation.
         
             Parameters:
                 u (double): argument of the functions
@@ -504,7 +1055,7 @@ class JacobiElliptic:
         ...
     def valuesD(self, double: float) -> CopolarD:
         """
-            Evaluate the three subsidiary Jacobi elliptic functions with pole at point d in Glaisher’s Notation.
+            Evaluate the three subsidiary Jacobi elliptic functions with pole at point d in Glaisherâ€™s Notation.
         
             Parameters:
                 u (double): argument of the functions
@@ -518,7 +1069,7 @@ class JacobiElliptic:
         ...
     def valuesN(self, double: float) -> CopolarN:
         """
-            Evaluate the three principal Jacobi elliptic functions with pole at point n in Glaisher’s Notation.
+            Evaluate the three principal Jacobi elliptic functions with pole at point n in Glaisherâ€™s Notation.
         
             Parameters:
                 u (double): argument of the functions
@@ -532,7 +1083,7 @@ class JacobiElliptic:
         ...
     def valuesS(self, double: float) -> CopolarS:
         """
-            Evaluate the three subsidiary Jacobi elliptic functions with pole at point s in Glaisher’s Notation.
+            Evaluate the three subsidiary Jacobi elliptic functions with pole at point s in Glaisherâ€™s Notation.
         
             Parameters:
                 u (double): argument of the functions
@@ -547,15 +1098,15 @@ class JacobiElliptic:
 
 class JacobiEllipticBuilder:
     """
-    public class JacobiEllipticBuilder extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class JacobiEllipticBuilder extends Object
     
         Builder for algorithms compmuting Jacobi elliptic functions.
     
         The Jacobi elliptic functions are related to elliptic integrals.
     
         There are different conventions to interpret the arguments of Jacobi elliptic functions. The first argument may be the
-        amplitude φ, but is more often the variable u (with sn(u) = sin(φ) and cn(u) = cos(φ)). The second argument is either
-        the modulus k or the parameter m with m = k². In Hipparchus, we adopted the convention to use u and m.
+        amplitude Ã�â€ , but is more often the variable u (with sn(u) = sin(Ã�â€ ) and cn(u) = cos(Ã�â€ )). The second argument
+        is either the modulus k or the parameter m with m = kÃ‚Â². In Hipparchus, we adopted the convention to use u and m.
     
         Since:
             2.0
@@ -620,7 +1171,7 @@ class JacobiEllipticBuilder:
 
 class JacobiTheta:
     """
-    public class JacobiTheta extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class JacobiTheta extends Object
     
         Algorithm computing Jacobi theta functions.
     
@@ -646,7 +1197,7 @@ class JacobiTheta:
                 z (:class:`~org.hipparchus.complex.Complex`): argument of the functions
         
             Returns:
-                container for the four Jacobi theta functions θ₁(z|τ), θ₂(z|τ), θ₃(z|τ), and θ₄(z|τ)
+                container for the four Jacobi theta functions Î¸â‚�(z|Ï„), Î¸â‚‚(z|Ï„), Î¸â‚ƒ(z|Ï„), and Î¸â‚„(z|Ï„)
         
         
         """
@@ -654,11 +1205,11 @@ class JacobiTheta:
 
 class Theta:
     """
-    public class Theta extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class Theta extends Object
     
         Values of :class:`~org.hipparchus.special.elliptic.jacobi.JacobiTheta` functions.
     
-        This is a container for the four Jacobi theta functions θ₁(z|τ), θ₂(z|τ), θ₃(z|τ), and θ₄(z|τ).
+        This is a container for the four Jacobi theta functions Î¸â‚�(z|Ï„), Î¸â‚‚(z|Ï„), Î¸â‚ƒ(z|Ï„), and Î¸â‚„(z|Ï„).
     
         Since:
             2.0
@@ -668,40 +1219,40 @@ class Theta:
     """
     def theta1(self) -> org.hipparchus.complex.Complex:
         """
-            Get the value of the θ₁(z|τ) function.
+            Get the value of the Î¸â‚�(z|Ï„) function.
         
             Returns:
-                θ₁(z|τ)
+                Î¸â‚�(z|Ï„)
         
         
         """
         ...
     def theta2(self) -> org.hipparchus.complex.Complex:
         """
-            Get the value of the θ₂(z|τ) function.
+            Get the value of the Î¸â‚‚(z|Ï„) function.
         
             Returns:
-                θ₂(z|τ)
+                Î¸â‚‚(z|Ï„)
         
         
         """
         ...
     def theta3(self) -> org.hipparchus.complex.Complex:
         """
-            Get the value of the θ₃(z|τ) function.
+            Get the value of the Î¸â‚ƒ(z|Ï„) function.
         
             Returns:
-                θ₃(z|τ)
+                Î¸â‚ƒ(z|Ï„)
         
         
         """
         ...
     def theta4(self) -> org.hipparchus.complex.Complex:
         """
-            Get the value of the θ₄(z|τ) function.
+            Get the value of the Î¸â‚„(z|Ï„) function.
         
             Returns:
-                θ₄(z|τ)
+                Î¸â‚„(z|Ï„)
         
         
         """
@@ -726,4 +1277,3 @@ class __module_protocol__(typing.Protocol):
     JacobiEllipticBuilder: typing.Type[JacobiEllipticBuilder]
     JacobiTheta: typing.Type[JacobiTheta]
     Theta: typing.Type[Theta]
-    class-use: org.hipparchus.special.elliptic.jacobi.class-use.__module_protocol__

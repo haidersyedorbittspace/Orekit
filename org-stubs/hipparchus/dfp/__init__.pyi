@@ -1,6 +1,5 @@
 import java.lang
 import org.hipparchus
-import org.hipparchus.dfp.class-use
 import org.hipparchus.util
 import typing
 
@@ -155,7 +154,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
 
 class DfpField(org.hipparchus.Field[Dfp]):
     """
-    public class DfpField extends :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.dfp.Dfp`>
+    public class DfpField extends Object implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.dfp.Dfp`>
     
         Field for Decimal floating point instances.
     """
@@ -273,8 +272,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
             Two fields are considered equals if they have the same number of radix digits and the same rounding mode.
         
             Overrides:
-                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -534,8 +532,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -596,7 +593,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
             Create a :class:`~org.hipparchus.dfp.Dfp` given a String representation.
         
             Parameters:
-                s (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string representation of the instance
+                s (String): string representation of the instance
         
             Returns:
                 a new :class:`~org.hipparchus.dfp.Dfp` parsed from specified string
@@ -693,7 +690,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
 
 class DfpMath:
     """
-    public class DfpMath extends :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class DfpMath extends Object
     
         Mathematical routines for use with :class:`~org.hipparchus.dfp.Dfp`. The constants are defined in
         :class:`~org.hipparchus.dfp.DfpField`
@@ -760,7 +757,7 @@ class DfpMath:
     def exp(dfp: Dfp) -> Dfp:
         """
             Computes e to the given power. a is broken into two parts, such that a = n+m where n is an integer. We use pow() to
-            compute e :sup:`n` and a Taylor series to compute e :sup:`m` . We return e* :sup:`n` × e :sup:`m`
+            compute e :sup:`n` and a Taylor series to compute e :sup:`m` . We return e* :sup:`n` Ã— e :sup:`m`
         
             Parameters:
                 a (:class:`~org.hipparchus.dfp.Dfp`): power at which e should be raised
@@ -989,7 +986,7 @@ class DfpDec(Dfp):
                 :meth:`~org.hipparchus.dfp.Dfp.newInstance` in class :class:`~org.hipparchus.dfp.Dfp`
         
             Parameters:
-                s (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string representation of the instance
+                s (String): string representation of the instance
         
             Returns:
                 a new instance parsed from specified string
@@ -1033,4 +1030,3 @@ class __module_protocol__(typing.Protocol):
     DfpDec: typing.Type[DfpDec]
     DfpField: typing.Type[DfpField]
     DfpMath: typing.Type[DfpMath]
-    class-use: org.hipparchus.dfp.class-use.__module_protocol__

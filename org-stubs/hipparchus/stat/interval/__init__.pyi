@@ -1,11 +1,10 @@
-import org.hipparchus.stat.interval.class-use
 import typing
 
 
 
 class BinomialProportion:
     """
-    public class BinomialProportion extends :class:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class BinomialProportion extends Object
     
         Utility methods to generate confidence intervals for a binomial proportion.
     
@@ -24,7 +23,7 @@ class BinomialProportion:
 
 class ConfidenceInterval:
     """
-    public class ConfidenceInterval extends :class:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class ConfidenceInterval extends Object
     
         Represents an interval estimate of a population parameter.
     """
@@ -60,8 +59,7 @@ class ConfidenceInterval:
         """
         
             Overrides:
-                :meth:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 String representation of the confidence interval
@@ -76,4 +74,3 @@ class __module_protocol__(typing.Protocol):
 
     BinomialProportion: typing.Type[BinomialProportion]
     ConfidenceInterval: typing.Type[ConfidenceInterval]
-    class-use: org.hipparchus.stat.interval.class-use.__module_protocol__

@@ -1,7 +1,6 @@
 import java.io
 import java.util
 import org.hipparchus.geometry
-import org.hipparchus.geometry.hull.class-use
 import org.hipparchus.geometry.partitioning
 import typing
 
@@ -11,7 +10,7 @@ _ConvexHull__S = typing.TypeVar('_ConvexHull__S', bound=org.hipparchus.geometry.
 _ConvexHull__P = typing.TypeVar('_ConvexHull__P', bound=org.hipparchus.geometry.Point)  # <P>
 class ConvexHull(java.io.Serializable, typing.Generic[_ConvexHull__S, _ConvexHull__P]):
     """
-    public interface ConvexHull<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>> extends :class:`~org.hipparchus.geometry.hull.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interface ConvexHull<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>> extends Serializable
     
         This class represents a convex hull.
     """
@@ -39,7 +38,7 @@ class ConvexHullGenerator(typing.Generic[_ConvexHullGenerator__S, _ConvexHullGen
             `Convex Hull (Wikipedia) <http://en.wikipedia.org/wiki/Convex_hull>`, `Convex Hull (MathWorld)
             <http://mathworld.wolfram.com/ConvexHull.html>`
     """
-    def generate(self, collection: typing.Union[java.util.Collection[_ConvexHullGenerator__P], typing.Sequence[_ConvexHullGenerator__P]]) -> ConvexHull[_ConvexHullGenerator__S, _ConvexHullGenerator__P]: ...
+    def generate(self, collection: typing.Union[java.util.Collection[_ConvexHullGenerator__P], typing.Sequence[_ConvexHullGenerator__P], typing.Set[_ConvexHullGenerator__P]]) -> ConvexHull[_ConvexHullGenerator__S, _ConvexHullGenerator__P]: ...
 
 
 class __module_protocol__(typing.Protocol):
@@ -47,4 +46,3 @@ class __module_protocol__(typing.Protocol):
 
     ConvexHull: typing.Type[ConvexHull]
     ConvexHullGenerator: typing.Type[ConvexHullGenerator]
-    class-use: org.hipparchus.geometry.hull.class-use.__module_protocol__

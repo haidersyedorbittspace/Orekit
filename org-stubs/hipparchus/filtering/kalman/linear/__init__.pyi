@@ -1,5 +1,4 @@
 import org.hipparchus.filtering.kalman
-import org.hipparchus.filtering.kalman.linear.class-use
 import org.hipparchus.linear
 import typing
 
@@ -7,7 +6,7 @@ import typing
 
 class LinearEvolution:
     """
-    public class LinearEvolution extends :class:`~org.hipparchus.filtering.kalman.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class LinearEvolution extends Object
     
         Container for :class:`~org.hipparchus.filtering.kalman.linear.LinearProcess` evolution data.
     
@@ -133,4 +132,3 @@ class __module_protocol__(typing.Protocol):
     LinearEvolution: typing.Type[LinearEvolution]
     LinearKalmanFilter: typing.Type[LinearKalmanFilter]
     LinearProcess: typing.Type[LinearProcess]
-    class-use: org.hipparchus.filtering.kalman.linear.class-use.__module_protocol__

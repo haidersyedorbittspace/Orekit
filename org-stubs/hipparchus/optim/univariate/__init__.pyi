@@ -2,7 +2,6 @@ import java.io
 import org.hipparchus.analysis
 import org.hipparchus.optim
 import org.hipparchus.optim.nonlinear.scalar
-import org.hipparchus.optim.univariate.class-use
 import org.hipparchus.random
 import typing
 
@@ -10,7 +9,7 @@ import typing
 
 class BracketFinder:
     """
-    public class BracketFinder extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class BracketFinder extends Object
     
         Provide an interval that brackets a local optimum of a function. This code is based on a Python implementation (from
         *SciPy*, module :code:`optimize.py` v0.5).
@@ -108,13 +107,13 @@ class BracketFinder:
             Search new points that bracket a local optimum of the function.
         
             Parameters:
-                func (:class:`~org.hipparchus.optim.univariate.https:.www.hipparchus.org.hipparchus`): Function whose optimum should be bracketed.
+                func (UnivariateFunction): Function whose optimum should be bracketed.
                 goal (:class:`~org.hipparchus.optim.nonlinear.scalar.GoalType`): :class:`~org.hipparchus.optim.nonlinear.scalar.GoalType`.
                 xA (double): Initial point.
                 xB (double): Initial point.
         
             Raises:
-                :class:`~org.hipparchus.optim.univariate.https:.www.hipparchus.org.hipparchus`: if the maximum number of evaluations is exceeded.
+                : if the maximum number of evaluations is exceeded.
         
         
         """
@@ -138,7 +137,7 @@ class SimpleUnivariateValueChecker(org.hipparchus.optim.AbstractConvergenceCheck
 
 class UnivariateObjectiveFunction(org.hipparchus.optim.OptimizationData):
     """
-    public class UnivariateObjectiveFunction extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class UnivariateObjectiveFunction extends Object implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Scalar function to be optimized.
     """
@@ -199,11 +198,11 @@ class UnivariateOptimizer(org.hipparchus.optim.BaseOptimizer['UnivariatePointVal
     @typing.overload
     def optimize(self) -> typing.Any: ...
     @typing.overload
-    def optimize(self, optimizationDataArray: typing.List[org.hipparchus.optim.OptimizationData]) -> 'UnivariatePointValuePair': ...
+    def optimize(self, *optimizationData: org.hipparchus.optim.OptimizationData) -> 'UnivariatePointValuePair': ...
 
 class UnivariatePointValuePair(java.io.Serializable):
     """
-    public class UnivariatePointValuePair extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class UnivariatePointValuePair extends Object implements Serializable
     
         This class holds a point and the value of an objective function at this point. This is a simple immutable container.
     
@@ -245,7 +244,7 @@ class MultiStartUnivariateOptimizer(UnivariateOptimizer):
     @typing.overload
     def optimize(self) -> typing.Any: ...
     @typing.overload
-    def optimize(self, optimizationDataArray: typing.List[org.hipparchus.optim.OptimizationData]) -> UnivariatePointValuePair: ...
+    def optimize(self, *optimizationData: org.hipparchus.optim.OptimizationData) -> UnivariatePointValuePair: ...
 
 
 class __module_protocol__(typing.Protocol):
@@ -259,4 +258,3 @@ class __module_protocol__(typing.Protocol):
     UnivariateObjectiveFunction: typing.Type[UnivariateObjectiveFunction]
     UnivariateOptimizer: typing.Type[UnivariateOptimizer]
     UnivariatePointValuePair: typing.Type[UnivariatePointValuePair]
-    class-use: org.hipparchus.optim.univariate.class-use.__module_protocol__

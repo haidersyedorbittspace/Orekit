@@ -1,6 +1,5 @@
 import java.io
 import java.util
-import org.hipparchus.distribution.class-use
 import org.hipparchus.distribution.continuous
 import org.hipparchus.distribution.discrete
 import org.hipparchus.distribution.multivariate
@@ -12,7 +11,7 @@ import typing
 _EnumeratedDistribution__T = typing.TypeVar('_EnumeratedDistribution__T')  # <T>
 class EnumeratedDistribution(java.io.Serializable, typing.Generic[_EnumeratedDistribution__T]):
     """
-    public class EnumeratedDistribution<T> extends :class:`~org.hipparchus.distribution.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.distribution.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class EnumeratedDistribution<T> extends Object implements Serializable
     
         A generic implementation of a ` discrete probability distribution (Wikipedia)
         <http://en.wikipedia.org/wiki/Probability_distribution#Discrete_probability_distribution>` over a finite sample space,
@@ -401,7 +400,6 @@ class __module_protocol__(typing.Protocol):
     IntegerDistribution: typing.Type[IntegerDistribution]
     MultivariateRealDistribution: typing.Type[MultivariateRealDistribution]
     RealDistribution: typing.Type[RealDistribution]
-    class-use: org.hipparchus.distribution.class-use.__module_protocol__
     continuous: org.hipparchus.distribution.continuous.__module_protocol__
     discrete: org.hipparchus.distribution.discrete.__module_protocol__
     multivariate: org.hipparchus.distribution.multivariate.__module_protocol__
