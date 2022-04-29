@@ -4,7 +4,6 @@ import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
 import org.orekit.forces
-import org.orekit.forces.gravity.class-use
 import org.orekit.forces.gravity.potential
 import org.orekit.frames
 import org.orekit.propagation
@@ -784,9 +783,9 @@ class SolidTides(org.orekit.forces.AbstractForceModel):
     
     """
     @typing.overload
-    def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, boolean: bool, double3: float, int: int, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, celestialBodyArray: typing.List[org.orekit.bodies.CelestialBody]): ...
+    def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, boolean: bool, double3: float, int: int, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, *celestialBody: org.orekit.bodies.CelestialBody): ...
     @typing.overload
-    def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, celestialBodyArray: typing.List[org.orekit.bodies.CelestialBody]): ...
+    def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, *celestialBody: org.orekit.bodies.CelestialBody): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.List[_acceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
@@ -938,5 +937,4 @@ class __module_protocol__(typing.Protocol):
     SolidTides: typing.Type[SolidTides]
     ThirdBodyAttraction: typing.Type[ThirdBodyAttraction]
     ThirdBodyAttractionEpoch: typing.Type[ThirdBodyAttractionEpoch]
-    class-use: org.orekit.forces.gravity.class-use.__module_protocol__
     potential: org.orekit.forces.gravity.potential.__module_protocol__

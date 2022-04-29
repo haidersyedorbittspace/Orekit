@@ -2,7 +2,6 @@ import java.io
 import java.lang
 import java.util
 import org.orekit.data
-import org.orekit.forces.gravity.potential.class-use
 import org.orekit.time
 import typing
 
@@ -939,9 +938,6 @@ class GRGSFormatReader(PotentialCoefficientsReader):
             Returns:
                 a new provider
         
-            Since:
-                6.0
-        
             Also see:
                 :meth:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader.getConstantProvider`
         
@@ -961,22 +957,13 @@ class ICGEMFormatReader(PotentialCoefficientsReader):
         be found `here <http://op.gfz-potsdam.de/grace/results/grav/g005_ICGEM-Format.pdf>` and the 2011-06-07 version of this
         paper can be found `here <http://icgem.gfz-potsdam.de/ICGEM-Format-2011.pdf>`. These versions differ in time-dependent
         coefficients, which are linear-only prior to 2011 (up to eigen-5 model) and have also harmonic effects after that date
-        (starting with eigen-6 model). Both versions are supported by the class.
+        (starting with eigen-6 model). A third (undocumented as of 2018-05-14) version of the file format also adds a time-span
+        for time-dependent coefficients, allowing for piecewise models. All three versions are supported by the class.
     
         This reader uses relaxed check on the gravity constant key so any key ending in gravity_constant is accepted and not
         only earth_gravity_constant as specified in the previous documents. This allows to read also non Earth gravity fields as
         found in `ICGEM - Gravity Field Models of other Celestial Bodies <http://icgem.gfz-potsdam.de/tom_celestial>` page to be
         read.
-    
-        In order to simplify implementation, some design choices have been made: the reference date and the periods of harmonic
-        pulsations are stored globally and not on a per-coefficient basis. This has the following implications:
-    
-          - all time-stamped coefficients must share the same reference date, otherwise an error will be triggered during parsing,
-          - in order to avoid too large memory and CPU consumption, only a few different periods should appear in the file,
-          - only one occurrence of each coefficient may appear in the file, otherwise an error will be triggered during parsing.
-            Multiple occurrences with different time stamps are forbidden (both because they correspond to a duplicated entry and
-            because they define two different reference dates as per previous design choice).
-    
     
         The proper way to use this class is to call the :class:`~org.orekit.forces.gravity.potential.GravityFieldFactory` which
         will determine which reader to use with the selected gravity field file.
@@ -992,8 +979,6 @@ class ICGEMFormatReader(PotentialCoefficientsReader):
         """
             Get a provider for read spherical harmonics coefficients.
         
-            ICGEM fields do include time-dependent parts which are taken into account in the returned provider.
-        
             Specified by:
                 :meth:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader.getProvider` in
                 class :class:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader`
@@ -1005,9 +990,6 @@ class ICGEMFormatReader(PotentialCoefficientsReader):
         
             Returns:
                 a new provider
-        
-            Since:
-                6.0
         
             Also see:
                 :meth:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader.getConstantProvider`
@@ -1409,6 +1391,7 @@ class SphericalHarmonicsProvider(TideSystemProvider):
         ...
     def getOffset(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
+            Deprecated. as of 11.1, this method is only called by deprecated methods
             Get the offset from :meth:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider.getReferenceDate` for the
             harmonics.
         
@@ -1426,8 +1409,10 @@ class SphericalHarmonicsProvider(TideSystemProvider):
         """
             Get the reference date for the harmonics.
         
+            For piecewise models, the latest reference date is returned.
+        
             Returns:
-                reference date for the harmonics
+                reference date for the harmonics (may be null if no reference date is defined)
         
         
         """
@@ -1520,7 +1505,7 @@ class UnnormalizedSphericalHarmonicsProvider(SphericalHarmonicsProvider):
             Get the un-normalized spherical harmonic coefficients at a specific instance in time.
         
             Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): of evaluation
+                date (:class:`~org.orekit.time.AbsoluteDate`): of evaluation (may be null if model is not time-dependent)
         
             Returns:
                 un-normalized coefficients on :code:`date`.
@@ -1611,6 +1596,7 @@ class CachedNormalizedSphericalHarmonicsProvider(NormalizedSphericalHarmonicsPro
         ...
     def getOffset(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
+            Deprecated. 
             Get the offset from :meth:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider.getReferenceDate` for the
             harmonics.
         
@@ -1632,12 +1618,14 @@ class CachedNormalizedSphericalHarmonicsProvider(NormalizedSphericalHarmonicsPro
         """
             Get the reference date for the harmonics.
         
+            For piecewise models, the latest reference date is returned.
+        
             Specified by:
                 :meth:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider.getReferenceDate` in
                 interface :class:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider`
         
             Returns:
-                reference date for the harmonics
+                reference date for the harmonics (may be null if no reference date is defined)
         
         
         """
@@ -1699,4 +1687,3 @@ class __module_protocol__(typing.Protocol):
     TideSystem: typing.Type[TideSystem]
     TideSystemProvider: typing.Type[TideSystemProvider]
     UnnormalizedSphericalHarmonicsProvider: typing.Type[UnnormalizedSphericalHarmonicsProvider]
-    class-use: org.orekit.forces.gravity.potential.class-use.__module_protocol__

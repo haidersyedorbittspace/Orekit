@@ -12,7 +12,6 @@ import org.orekit.models
 import org.orekit.models.earth
 import org.orekit.orbits
 import org.orekit.propagation
-import org.orekit.propagation.events.class-use
 import org.orekit.propagation.events.handlers
 import org.orekit.propagation.sampling
 import org.orekit.time
@@ -1543,7 +1542,7 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
     """
     @typing.overload
     @staticmethod
-    def andCombine(collection: typing.Union[java.util.Collection[EventDetector], typing.Sequence[EventDetector]]) -> 'BooleanDetector':
+    def andCombine(collection: typing.Union[java.util.Collection[EventDetector], typing.Sequence[EventDetector], typing.Set[EventDetector]]) -> 'BooleanDetector':
         """
             Create a new event detector that is the logical AND of the given event detectors.
         
@@ -1600,7 +1599,7 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
         ...
     @typing.overload
     @staticmethod
-    def andCombine(eventDetectorArray: typing.List[EventDetector]) -> 'BooleanDetector': ...
+    def andCombine(*eventDetector: EventDetector) -> 'BooleanDetector': ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Description copied from class: :meth:`~org.orekit.propagation.events.AbstractDetector.g`
@@ -1681,9 +1680,9 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
         ...
     @typing.overload
     @staticmethod
-    def orCombine(collection: typing.Union[java.util.Collection[EventDetector], typing.Sequence[EventDetector]]) -> 'BooleanDetector':
+    def orCombine(collection: typing.Union[java.util.Collection[EventDetector], typing.Sequence[EventDetector], typing.Set[EventDetector]]) -> 'BooleanDetector':
         """
-            Create a new event detector that is the logical OR or the given event detectors.
+            Create a new event detector that is the logical OR of the given event detectors.
         
             The created event detector's g function is positive if and only if at least one of g functions of the event detectors in
             :code:`detectors` is positive.
@@ -1709,7 +1708,7 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
         
         public static :class:`~org.orekit.propagation.events.BooleanDetector` orCombine(:class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.util.Collection?is`<? extends :class:`~org.orekit.propagation.events.EventDetector`> detectors)
         
-            Create a new event detector that is the logical OR or the given event detectors.
+            Create a new event detector that is the logical OR of the given event detectors.
         
             The created event detector's g function is positive if and only if at least one of g functions of the event detectors in
             :code:`detectors` is positive.
@@ -1738,7 +1737,7 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
         ...
     @typing.overload
     @staticmethod
-    def orCombine(eventDetectorArray: typing.List[EventDetector]) -> 'BooleanDetector': ...
+    def orCombine(*eventDetector: EventDetector) -> 'BooleanDetector': ...
 
 class DateDetector(AbstractDetector['DateDetector'], org.orekit.time.TimeStamped):
     """
@@ -1765,7 +1764,7 @@ class DateDetector(AbstractDetector['DateDetector'], org.orekit.time.TimeStamped
             :meth:`~org.orekit.propagation.Propagator.addEventDetector`
     """
     @typing.overload
-    def __init__(self, double: float, double2: float, timeStampedArray: typing.List[org.orekit.time.TimeStamped]): ...
+    def __init__(self, double: float, double2: float, *timeStamped: org.orekit.time.TimeStamped): ...
     @typing.overload
     def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate): ...
     def addEventDate(self, absoluteDate: org.orekit.time.AbsoluteDate) -> None: ...
@@ -1804,6 +1803,7 @@ class DateDetector(AbstractDetector['DateDetector'], org.orekit.time.TimeStamped
         
         """
         ...
+    def getDates(self) -> java.util.List[org.orekit.time.TimeStamped]: ...
 
 class EclipseDetector(AbstractDetector['EclipseDetector']):
     """
@@ -2225,6 +2225,19 @@ class EventEnablingPredicateFilter(AbstractDetector['EventEnablingPredicateFilte
         
         """
         ...
+    def getDetector(self) -> EventDetector:
+        """
+            Get the wrapped raw detector.
+        
+            Returns:
+                the wrapped raw detector
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialize event handler at the start of a propagation.
@@ -2300,6 +2313,19 @@ class EventShifter(AbstractDetector['EventShifter'[_EventShifter__T]], typing.Ge
         
             Returns:
                 decreasing events time shift
+        
+        
+        """
+        ...
+    def getDetector(self) -> EventDetector:
+        """
+            Get the detector for the raw unshifted event.
+        
+            Returns:
+                the detector for the raw unshifted event
+        
+            Since:
+                11.1
         
         
         """
@@ -2393,6 +2419,19 @@ class EventSlopeFilter(AbstractDetector['EventSlopeFilter'[_EventSlopeFilter__T]
         
             Returns:
                 value of the switching function
+        
+        
+        """
+        ...
+    def getDetector(self) -> EventDetector:
+        """
+            Get the wrapped raw detector.
+        
+            Returns:
+                the wrapped raw detector
+        
+            Since:
+                11.1
         
         
         """
@@ -2530,7 +2569,7 @@ class FieldDateDetector(FieldAbstractDetector['FieldDateDetector'[_FieldDateDete
             :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`
     """
     @typing.overload
-    def __init__(self, t: _FieldDateDetector__T, t2: _FieldDateDetector__T, fieldTimeStampedArray: typing.List[org.orekit.time.FieldTimeStamped[_FieldDateDetector__T]]): ...
+    def __init__(self, t: _FieldDateDetector__T, t2: _FieldDateDetector__T, *fieldTimeStamped: org.orekit.time.FieldTimeStamped[_FieldDateDetector__T]): ...
     @typing.overload
     def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldDateDetector__T]): ...
     def addEventDate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldDateDetector__T]) -> None: ...
@@ -2875,6 +2914,137 @@ class FieldOfViewDetector(AbstractDetector['FieldOfViewDetector']):
         
             Returns:
                 the position/velocity provider of the target
+        
+        
+        """
+        ...
+
+_FieldParameterDrivenDateIntervalDetector__T = typing.TypeVar('_FieldParameterDrivenDateIntervalDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldParameterDrivenDateIntervalDetector(FieldAbstractDetector['FieldParameterDrivenDateIntervalDetector'[_FieldParameterDrivenDateIntervalDetector__T], _FieldParameterDrivenDateIntervalDetector__T], typing.Generic[_FieldParameterDrivenDateIntervalDetector__T]):
+    """
+    public class FieldParameterDrivenDateIntervalDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector`<T>,T>
+    
+        Detector for date intervals that may be offset thanks to parameter drivers.
+    
+        Two dual views can be used for date intervals: either start date/stop date or median date/duration.
+        :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getStartDriver`/:meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getStopDriver`
+        drivers and
+        :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getMedianDriver`/:meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getDurationDriver`
+        drivers work in pair. Both drivers in one pair can be selected and their changes will be propagated to the other pair,
+        but attempting to select drivers in both pairs at the same time will trigger an exception. Changing the value of a
+        driver that is not selected should be avoided as it leads to inconsistencies between the pairs.
+    
+        Since:
+            11.1
+    
+        Also see:
+            :meth:`~org.orekit.propagation.Propagator.addEventDetector`
+    """
+    START_SUFFIX: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` START_SUFFIX
+    
+        Default suffix for start driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    STOP_SUFFIX: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` STOP_SUFFIX
+    
+        Default suffix for stop driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    MEDIAN_SUFFIX: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEDIAN_SUFFIX
+    
+        Default suffix for median driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    DURATION_SUFFIX: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DURATION_SUFFIX
+    
+        Default suffix for duration driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldParameterDrivenDateIntervalDetector__T], string: str, absoluteDate: org.orekit.time.AbsoluteDate, double: float): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldParameterDrivenDateIntervalDetector__T], string: str, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate): ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldParameterDrivenDateIntervalDetector__T]) -> _FieldParameterDrivenDateIntervalDetector__T: ...
+    def getDurationDriver(self) -> org.orekit.utils.ParameterDriver:
+        """
+            Get the driver for duration.
+        
+            Note that the duration is automatically adjusted if either
+            :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getStartDriver` start date or
+            :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getStopDriver` are
+            :meth:`~org.orekit.utils.ParameterDriver.isSelected` changed.
+        
+            Returns:
+                driver for duration
+        
+        
+        """
+        ...
+    def getMedianDriver(self) -> org.orekit.utils.DateDriver:
+        """
+            Get the driver for median date.
+        
+            Note that the median date is automatically adjusted if either
+            :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getStartDriver` start date or
+            :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getStopDriver` are
+            :meth:`~org.orekit.utils.ParameterDriver.isSelected` changed.
+        
+            Returns:
+                driver for median date
+        
+        
+        """
+        ...
+    def getStartDriver(self) -> org.orekit.utils.DateDriver:
+        """
+            Get the driver for start date.
+        
+            Note that the start date is automatically adjusted if either
+            :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getMedianDriver` or
+            :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getDurationDriver` are
+            :meth:`~org.orekit.utils.ParameterDriver.isSelected` and changed.
+        
+            Returns:
+                driver for start date
+        
+        
+        """
+        ...
+    def getStopDriver(self) -> org.orekit.utils.DateDriver:
+        """
+            Get the driver for stop date.
+        
+            Note that the stop date is automatically adjusted if either
+            :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getMedianDriver` or
+            :meth:`~org.orekit.propagation.events.FieldParameterDrivenDateIntervalDetector.getDurationDriver` are
+            :meth:`~org.orekit.utils.ParameterDriver.isSelected` changed.
+        
+            Returns:
+                driver for stop date
         
         
         """
@@ -3794,6 +3964,160 @@ class NodeDetector(AbstractDetector['NodeDetector']):
         """
         ...
 
+class ParameterDrivenDateIntervalDetector(AbstractDetector['ParameterDrivenDateIntervalDetector']):
+    """
+    public class ParameterDrivenDateIntervalDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector`>
+    
+        Detector for date intervals that may be offset thanks to parameter drivers.
+    
+        Two dual views can be used for date intervals: either start date/stop date or median date/duration.
+        :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getStartDriver`/:meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getStopDriver`
+        drivers and
+        :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getMedianDriver`/:meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getDurationDriver`
+        drivers work in pair. Both drivers in one pair can be selected and their changes will be propagated to the other pair,
+        but attempting to select drivers in both pairs at the same time will trigger an exception. Changing the value of a
+        driver that is not selected should be avoided as it leads to inconsistencies between the pairs.
+    
+        Since:
+            11.1
+    
+        Also see:
+            :meth:`~org.orekit.propagation.Propagator.addEventDetector`
+    """
+    START_SUFFIX: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` START_SUFFIX
+    
+        Default suffix for start driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    STOP_SUFFIX: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` STOP_SUFFIX
+    
+        Default suffix for stop driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    MEDIAN_SUFFIX: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEDIAN_SUFFIX
+    
+        Default suffix for median driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    DURATION_SUFFIX: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DURATION_SUFFIX
+    
+        Default suffix for duration driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    @typing.overload
+    def __init__(self, string: str, absoluteDate: org.orekit.time.AbsoluteDate, double: float): ...
+    @typing.overload
+    def __init__(self, string: str, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate): ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Compute the value of the switching function.
+        
+            The function is positive for dates within the interval defined by applying the parameter drivers shifts to reference
+            dates, and negative for dates outside of this interval. Note that if Δt_start - Δt_stop is less than
+            ref_stop.durationFrom(ref_start), then the interval degenerates to empty and the function never reaches positive values.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.g` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.g` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                value of the switching function
+        
+        
+        """
+        ...
+    def getDurationDriver(self) -> org.orekit.utils.ParameterDriver:
+        """
+            Get the driver for duration.
+        
+            Note that the duration is automatically adjusted if either
+            :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getStartDriver` start date or
+            :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getStopDriver` are
+            :meth:`~org.orekit.utils.ParameterDriver.isSelected` changed.
+        
+            Returns:
+                driver for duration
+        
+        
+        """
+        ...
+    def getMedianDriver(self) -> org.orekit.utils.DateDriver:
+        """
+            Get the driver for median date.
+        
+            Note that the median date is automatically adjusted if either
+            :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getStartDriver` start date or
+            :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getStopDriver` are
+            :meth:`~org.orekit.utils.ParameterDriver.isSelected` changed.
+        
+            Returns:
+                driver for median date
+        
+        
+        """
+        ...
+    def getStartDriver(self) -> org.orekit.utils.DateDriver:
+        """
+            Get the driver for start date.
+        
+            Note that the start date is automatically adjusted if either
+            :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getMedianDriver` or
+            :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getDurationDriver` are
+            :meth:`~org.orekit.utils.ParameterDriver.isSelected` and changed.
+        
+            Returns:
+                driver for start date
+        
+        
+        """
+        ...
+    def getStopDriver(self) -> org.orekit.utils.DateDriver:
+        """
+            Get the driver for stop date.
+        
+            Note that the stop date is automatically adjusted if either
+            :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getMedianDriver` or
+            :meth:`~org.orekit.propagation.events.ParameterDrivenDateIntervalDetector.getDurationDriver` are
+            :meth:`~org.orekit.utils.ParameterDriver.isSelected` changed.
+        
+            Returns:
+                driver for stop date
+        
+        
+        """
+        ...
+
 class PositionAngleDetector(AbstractDetector['PositionAngleDetector']):
     """
     public class PositionAngleDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.PositionAngleDetector`>
@@ -3934,6 +4258,7 @@ class __module_protocol__(typing.Protocol):
     FieldLatitudeCrossingDetector: typing.Type[FieldLatitudeCrossingDetector]
     FieldNodeDetector: typing.Type[FieldNodeDetector]
     FieldOfViewDetector: typing.Type[FieldOfViewDetector]
+    FieldParameterDrivenDateIntervalDetector: typing.Type[FieldParameterDrivenDateIntervalDetector]
     FilterType: typing.Type[FilterType]
     FootprintOverlapDetector: typing.Type[FootprintOverlapDetector]
     FunctionalDetector: typing.Type[FunctionalDetector]
@@ -3949,7 +4274,7 @@ class __module_protocol__(typing.Protocol):
     MagneticFieldDetector: typing.Type[MagneticFieldDetector]
     NegateDetector: typing.Type[NegateDetector]
     NodeDetector: typing.Type[NodeDetector]
+    ParameterDrivenDateIntervalDetector: typing.Type[ParameterDrivenDateIntervalDetector]
     PositionAngleDetector: typing.Type[PositionAngleDetector]
     VisibilityTrigger: typing.Type[VisibilityTrigger]
-    class-use: org.orekit.propagation.events.class-use.__module_protocol__
     handlers: org.orekit.propagation.events.handlers.__module_protocol__

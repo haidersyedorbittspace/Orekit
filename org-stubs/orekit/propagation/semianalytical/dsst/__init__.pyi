@@ -1,16 +1,184 @@
 import java.util
 import org.hipparchus
+import org.hipparchus.linear
 import org.hipparchus.ode
 import org.orekit.attitudes
 import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.integration
-import org.orekit.propagation.semianalytical.dsst.class-use
 import org.orekit.propagation.semianalytical.dsst.forces
 import org.orekit.propagation.semianalytical.dsst.utilities
+import org.orekit.time
 import typing
 
 
+
+class DSSTHarvester(org.orekit.propagation.AbstractMatricesHarvester):
+    """
+    public class DSSTHarvester extends :class:`~org.orekit.propagation.AbstractMatricesHarvester`
+    
+        Harvester between two-dimensional Jacobian matrices and one-dimensional
+        :meth:`~org.orekit.propagation.SpacecraftState.getAdditionalState`.
+    
+        Since:
+            11.1
+    """
+    def freezeColumnsNames(self) -> None:
+        """
+            Freeze the names of the Jacobian columns.
+        
+            This method is called when proagation starts, i.e. when configuration is completed
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.freezeColumnsNames` in
+                class :class:`~org.orekit.propagation.AbstractMatricesHarvester`
+        
+        
+        """
+        ...
+    def getB1(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the Jacobian matrix B1 (B1 = ∂εη/∂Y).
+        
+            B1 represents the partial derivatives of the short period motion with respect to the mean equinoctial elements.
+        
+            Returns:
+                the B1 jacobian matrix
+        
+        
+        """
+        ...
+    def getB2(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the Jacobian matrix B2 (B2 = ∂Y/∂Y₀).
+        
+            B2 represents the partial derivatives of the mean equinoctial elements with respect to the initial ones.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
+        
+            Returns:
+                the B2 jacobian matrix
+        
+        
+        """
+        ...
+    def getB3(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the Jacobian matrix B3 (B3 = ∂Y/∂P).
+        
+            B3 represents the partial derivatives of the mean equinoctial elements with respect to the estimated propagation
+            parameters.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
+        
+            Returns:
+                the B3 jacobian matrix
+        
+        
+        """
+        ...
+    def getB4(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the Jacobian matrix B4 (B4 = ∂εη/∂c).
+        
+            B4 represents the partial derivatives of the short period motion with respect to the estimated propagation parameters.
+        
+            Returns:
+                the B4 jacobian matrix
+        
+        
+        """
+        ...
+    def getJacobiansColumnsNames(self) -> java.util.List[str]: ...
+    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the Jacobian with respect to propagation parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.MatricesHarvester.getParametersJacobian` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.getParametersJacobian` in
+                class :class:`~org.orekit.propagation.AbstractMatricesHarvester`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
+        
+            Returns:
+                Jacobian with respect to propagation parameters, or null if there are no parameters
+        
+        
+        """
+        ...
+    def getStateTransitionMatrix(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
+        """
+            Extract state transition matrix from state.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.MatricesHarvester.getStateTransitionMatrix` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.getStateTransitionMatrix` in
+                class :class:`~org.orekit.propagation.AbstractMatricesHarvester`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
+        
+            Returns:
+                state transition matrix, with semantics consistent with propagation, or null if no state transition matrix is available
+                :class:`~org.orekit.orbits.OrbitType`.
+        
+        
+        """
+        ...
+    def initializeFieldShortPeriodTerms(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+        """
+            Initialize the short periodic terms for the "field" elements.
+        
+            Parameters:
+                reference (:class:`~org.orekit.propagation.SpacecraftState`): current mean spacecraft state
+        
+        
+        """
+        ...
+    def setReferenceState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+        """
+            Set up reference state.
+        
+            This method is called whenever the global propagation reference state changes. This corresponds to the start of
+            propagation in batch least squares orbit determination or at prediction step for each measurement in Kalman filtering.
+            Its goal is to allow the harvester to compute some internal data. Analytical models like TLE use it to compute
+            analytical derivatives, semi-analytical models like DSST use it to compute short periodic terms, numerical models do not
+            use it at all.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.MatricesHarvester.setReferenceState` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.AbstractMatricesHarvester.setReferenceState` in
+                class :class:`~org.orekit.propagation.AbstractMatricesHarvester`
+        
+            Parameters:
+                reference (:class:`~org.orekit.propagation.SpacecraftState`): reference state to set
+        
+        
+        """
+        ...
+    def updateFieldShortPeriodTerms(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+        """
+            Update the short periodic terms for the "field" elements.
+        
+            Parameters:
+                reference (:class:`~org.orekit.propagation.SpacecraftState`): current mean spacecraft state
+        
+        
+        """
+        ...
 
 class DSSTJacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMapper):
     """
@@ -40,7 +208,8 @@ class DSSTJacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMa
     
     
     """
-    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None:
+    @typing.overload
+    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
         """
             Get the Jacobian with respect to parameters from a one-dimensional additional state array.
         
@@ -63,16 +232,14 @@ class DSSTJacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMa
         
         """
         ...
+    @typing.overload
+    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None: ...
     def getStateJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None:
         """
             Get the Jacobian with respect to state from a one-dimensional additional state array.
         
             This method extract the data from the :code:`state` and put it in the :code:`dYdY0` array.
         
-            For :class:`~org.orekit.propagation.numerical.JacobiansMapper` and
-            :class:`~org.orekit.propagation.analytical.tle.TLEJacobiansMapper`, the method provides the Jacobian with respect to
-            Cartesian elements. For :class:`~org.orekit.propagation.semianalytical.dsst.DSSTJacobiansMapper` the method provides the
-            Jacobian with respect to Equinoctial elements.
         
             Specified by:
                 :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getStateJacobian` in
@@ -108,8 +275,34 @@ class DSSTJacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMa
         
         """
         ...
+    def setReferenceState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+        """
+            Set up reference state.
+        
+            This method is called whenever the global propagation reference state changes. This corresponds to the start of
+            propagation in batch least squares orbit determination or at prediction step for each measurement in Kalman filtering.
+            Its goal is to allow the harvester to compute some internal data. Analytical models like TLE use it to compute
+            analytical derivatives, semi-analytical models like DSST use it to compute short periodic terms, numerical models do not
+            use it at all.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.MatricesHarvester.setReferenceState` in
+                interface :class:`~org.orekit.propagation.MatricesHarvester`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.setReferenceState` in
+                class :class:`~org.orekit.propagation.integration.AbstractJacobiansMapper`
+        
+            Parameters:
+                reference (:class:`~org.orekit.propagation.SpacecraftState`): reference state to set
+        
+        
+        """
+        ...
     def setShortPeriodJacobians(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
+            Deprecated. as of 11.1, replaced by
+            :meth:`~org.orekit.propagation.semianalytical.dsst.DSSTJacobiansMapper.setReferenceState`
             Compute the derivatives of the short period terms related to the additional state parameters.
         
             Parameters:
@@ -119,12 +312,14 @@ class DSSTJacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMa
         """
         ...
 
-class DSSTPartialDerivativesEquations(org.orekit.propagation.integration.AdditionalEquations):
+class DSSTPartialDerivativesEquations(org.orekit.propagation.integration.AdditionalDerivativesProvider, org.orekit.propagation.integration.AdditionalEquations):
     """
-    public class DSSTPartialDerivativesEquations extends :class:`~org.orekit.propagation.semianalytical.dsst.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalEquations`
+    Deprecated. 
+    as of 11.1, replaced by :meth:`~org.orekit.propagation.Propagator.setupMatricesComputation`
+    :class:`~org.orekit.propagation.semianalytical.dsst.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class DSSTPartialDerivativesEquations extends :class:`~org.orekit.propagation.semianalytical.dsst.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`, :class:`~org.orekit.propagation.integration.AdditionalEquations`
     
-        Set of :class:`~org.orekit.propagation.integration.AdditionalEquations` computing the partial derivatives of the state
-        (orbit) with respect to initial state and force models parameters.
+        :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider` computing the partial derivatives of the
+        state (orbit) with respect to initial state and force models parameters.
     
         This set of equations are automatically added to a :class:`~org.orekit.propagation.semianalytical.dsst.DSSTPropagator`
         in order to compute partial derivatives of the orbit along with the orbit itself. This is useful for example in orbit
@@ -145,6 +340,7 @@ class DSSTPartialDerivativesEquations(org.orekit.propagation.integration.Additio
     def __init__(self, string: str, dSSTPropagator: 'DSSTPropagator', propagationType: org.orekit.propagation.PropagationType): ...
     def computeDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> typing.List[float]:
         """
+            Deprecated. 
             Compute the derivatives related to the additional state parameters.
         
             When this method is called, the spacecraft state contains the main state (orbit, attitude and mass), all the states
@@ -166,8 +362,43 @@ class DSSTPartialDerivativesEquations(org.orekit.propagation.integration.Additio
         
         """
         ...
+    def derivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+        """
+            Deprecated. 
+            Compute the derivatives related to the additional state parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
+                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yield` method)
+        
+            Returns:
+                computed derivatives
+        
+        
+        """
+        ...
+    def getDimension(self) -> int:
+        """
+            Deprecated. 
+            Get the dimension of the generated derivative.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Returns:
+                dimension of the generated
+        
+        
+        """
+        ...
     def getMapper(self) -> DSSTJacobiansMapper:
         """
+            Deprecated. 
             Get a mapper between two-dimensional Jacobians and one-dimensional additional state.
         
             Returns:
@@ -182,14 +413,39 @@ class DSSTPartialDerivativesEquations(org.orekit.propagation.integration.Additio
         ...
     def getName(self) -> str:
         """
-            Get the name of the additional state.
+            Deprecated. 
+            Get the name of the additional derivatives (which will become state once integrated).
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Specified by:
                 :meth:`~org.orekit.propagation.integration.AdditionalEquations.getName` in
                 interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Returns:
-                name of the additional state
+                name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
+        
+        
+        """
+        ...
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Deprecated. 
+            Initialize the generator at the start of propagation.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation
         
         
         """
@@ -197,6 +453,7 @@ class DSSTPartialDerivativesEquations(org.orekit.propagation.integration.Additio
     @typing.overload
     def setInitialJacobians(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.propagation.SpacecraftState:
         """
+            Deprecated. 
             Set the initial value of the Jacobian with respect to state and parameter.
         
             This method is equivalent to call
@@ -218,6 +475,7 @@ class DSSTPartialDerivativesEquations(org.orekit.propagation.integration.Additio
     @typing.overload
     def setInitialJacobians(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]]) -> org.orekit.propagation.SpacecraftState:
         """
+            Deprecated. 
             Set the initial value of the Jacobian with respect to state and parameter.
         
             The returned state must be added to the propagator (it is not done automatically, as the user may need to add more
@@ -310,12 +568,12 @@ class DSSTPropagator(org.orekit.propagation.integration.AbstractIntegratedPropag
         ...
     @typing.overload
     @staticmethod
-    def computeMeanState(spacecraftState: org.orekit.propagation.SpacecraftState, attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]]) -> org.orekit.propagation.SpacecraftState: ...
+    def computeMeanState(spacecraftState: org.orekit.propagation.SpacecraftState, attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Set[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]]) -> org.orekit.propagation.SpacecraftState: ...
     @typing.overload
     @staticmethod
-    def computeMeanState(spacecraftState: org.orekit.propagation.SpacecraftState, attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]], double: float, int: int) -> org.orekit.propagation.SpacecraftState: ...
+    def computeMeanState(spacecraftState: org.orekit.propagation.SpacecraftState, attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Set[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]], double: float, int: int) -> org.orekit.propagation.SpacecraftState: ...
     @staticmethod
-    def computeOsculatingState(spacecraftState: org.orekit.propagation.SpacecraftState, attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]]) -> org.orekit.propagation.SpacecraftState: ...
+    def computeOsculatingState(spacecraftState: org.orekit.propagation.SpacecraftState, attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Set[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]]) -> org.orekit.propagation.SpacecraftState: ...
     def getAllForceModels(self) -> java.util.List[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]: ...
     def getOrbitType(self) -> org.orekit.orbits.OrbitType:
         """
@@ -356,6 +614,23 @@ class DSSTPropagator(org.orekit.propagation.integration.AbstractIntegratedPropag
         """
         ...
     def getSelectedCoefficients(self) -> java.util.Set[str]: ...
+    def getShortPeriodTerms(self) -> java.util.List[org.orekit.propagation.semianalytical.dsst.forces.ShortPeriodTerms]: ...
+    def getShortPeriodTermsValue(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+        """
+            Get the short period terms value.
+        
+            Parameters:
+                meanState (:class:`~org.orekit.propagation.SpacecraftState`): the mean state
+        
+            Returns:
+                shortPeriodTerms short period terms
+        
+            Since:
+                7.1
+        
+        
+        """
+        ...
     def initialIsOsculating(self) -> bool:
         """
             Check if the initial state is provided in osculating elements.
@@ -512,6 +787,7 @@ class DSSTPropagator(org.orekit.propagation.integration.AbstractIntegratedPropag
         """
         ...
     def setSelectedCoefficients(self, set: java.util.Set[str]) -> None: ...
+    def setShortPeriodTerms(self, list: java.util.List[org.orekit.propagation.semianalytical.dsst.forces.ShortPeriodTerms]) -> None: ...
     @typing.overload
     @staticmethod
     def tolerances(double: float, double2: float, orbit: org.orekit.orbits.Orbit) -> typing.List[typing.List[float]]:
@@ -551,7 +827,7 @@ class DSSTPropagator(org.orekit.propagation.integration.AbstractIntegratedPropag
         
             .. code-block: java
             
-              V² r |dV| = mu |dr|
+              V r² |dV| = mu |dr|
               
         
             So we deduce a scalar velocity error consistent with the position error. From here, we apply orbits Jacobians matrices
@@ -651,13 +927,13 @@ class FieldDSSTPropagator(org.orekit.propagation.integration.FieldAbstractIntegr
     _computeMeanState_1__T = typing.TypeVar('_computeMeanState_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def computeMeanState(fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_computeMeanState_0__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]]) -> org.orekit.propagation.FieldSpacecraftState[_computeMeanState_0__T]: ...
+    def computeMeanState(fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_computeMeanState_0__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Set[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]]) -> org.orekit.propagation.FieldSpacecraftState[_computeMeanState_0__T]: ...
     @typing.overload
     @staticmethod
-    def computeMeanState(fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_computeMeanState_1__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]], double: float, int: int) -> org.orekit.propagation.FieldSpacecraftState[_computeMeanState_1__T]: ...
+    def computeMeanState(fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_computeMeanState_1__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Set[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]], double: float, int: int) -> org.orekit.propagation.FieldSpacecraftState[_computeMeanState_1__T]: ...
     _computeOsculatingState__T = typing.TypeVar('_computeOsculatingState__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def computeOsculatingState(fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_computeOsculatingState__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]]) -> org.orekit.propagation.FieldSpacecraftState[_computeOsculatingState__T]: ...
+    def computeOsculatingState(fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_computeOsculatingState__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, collection: typing.Union[java.util.Collection[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Sequence[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel], typing.Set[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]]) -> org.orekit.propagation.FieldSpacecraftState[_computeOsculatingState__T]: ...
     def getAllForceModels(self) -> java.util.List[org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel]: ...
     def getOrbitType(self) -> org.orekit.orbits.OrbitType:
         """
@@ -867,7 +1143,7 @@ class FieldDSSTPropagator(org.orekit.propagation.integration.FieldAbstractIntegr
         
             .. code-block: java
             
-              V² r |dV| = mu |dr|
+              V r² |dV| = mu |dr|
               
         
             So we deduce a scalar velocity error consistent with the position error. From here, we apply orbits Jacobians matrices
@@ -891,10 +1167,10 @@ class FieldDSSTPropagator(org.orekit.propagation.integration.FieldAbstractIntegr
 class __module_protocol__(typing.Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.semianalytical.dsst")``.
 
+    DSSTHarvester: typing.Type[DSSTHarvester]
     DSSTJacobiansMapper: typing.Type[DSSTJacobiansMapper]
     DSSTPartialDerivativesEquations: typing.Type[DSSTPartialDerivativesEquations]
     DSSTPropagator: typing.Type[DSSTPropagator]
     FieldDSSTPropagator: typing.Type[FieldDSSTPropagator]
-    class-use: org.orekit.propagation.semianalytical.dsst.class-use.__module_protocol__
     forces: org.orekit.propagation.semianalytical.dsst.forces.__module_protocol__
     utilities: org.orekit.propagation.semianalytical.dsst.utilities.__module_protocol__

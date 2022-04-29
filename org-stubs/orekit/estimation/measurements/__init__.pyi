@@ -5,7 +5,6 @@ import org.hipparchus
 import org.hipparchus.analysis.differentiation
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
-import org.orekit.estimation.measurements.class-use
 import org.orekit.estimation.measurements.filtering
 import org.orekit.estimation.measurements.generation
 import org.orekit.estimation.measurements.gnss
@@ -380,7 +379,7 @@ class GroundStation:
     @typing.overload
     def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
     @typing.overload
-    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame, eOPHistory: org.orekit.frames.EOPHistory, stationDisplacementArray: typing.List[org.orekit.models.earth.displacement.StationDisplacement]): ...
+    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame, eOPHistory: org.orekit.frames.EOPHistory, *stationDisplacement: org.orekit.models.earth.displacement.StationDisplacement): ...
     def getBaseFrame(self) -> org.orekit.frames.TopocentricFrame:
         """
             Get the base frame associated with the station.
@@ -893,7 +892,7 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         
         """
         ...
-    def setEstimatedValue(self, doubleArray: typing.List[float]) -> None:
+    def setEstimatedValue(self, *double: float) -> None:
         """
             Set the estimated value.
         
@@ -903,7 +902,7 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         
         """
         ...
-    def setParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, doubleArray: typing.List[float]) -> None:
+    def setParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, *double: float) -> None:
         """
             Set the partial derivatives of the :meth:`~org.orekit.estimation.measurements.EstimatedMeasurement.getEstimatedValue`
             with respect to parameter.
@@ -915,7 +914,7 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         
         """
         ...
-    def setStateDerivatives(self, int: int, doubleArray: typing.List[typing.List[float]]) -> None: ...
+    def setStateDerivatives(self, int: int, *doubleArray: typing.List[float]) -> None: ...
     def setStatus(self, status: 'EstimatedMeasurement.Status') -> None:
         """
             Set the status.
@@ -1609,7 +1608,6 @@ class __module_protocol__(typing.Protocol):
     Range: typing.Type[Range]
     RangeRate: typing.Type[RangeRate]
     TurnAroundRange: typing.Type[TurnAroundRange]
-    class-use: org.orekit.estimation.measurements.class-use.__module_protocol__
     filtering: org.orekit.estimation.measurements.filtering.__module_protocol__
     generation: org.orekit.estimation.measurements.generation.__module_protocol__
     gnss: org.orekit.estimation.measurements.gnss.__module_protocol__

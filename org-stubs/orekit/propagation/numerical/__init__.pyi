@@ -1,6 +1,7 @@
 import java.util
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
+import org.hipparchus.linear
 import org.hipparchus.ode
 import org.hipparchus.ode.nonstiff
 import org.orekit.attitudes
@@ -11,7 +12,6 @@ import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.analytical.gnss.data
 import org.orekit.propagation.integration
-import org.orekit.propagation.numerical.class-use
 import org.orekit.propagation.numerical.cr3bp
 import org.orekit.time
 import org.orekit.utils
@@ -19,14 +19,14 @@ import typing
 
 
 
-class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalEquations):
+class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalDerivativesProvider, org.orekit.propagation.integration.AdditionalEquations):
     """
-    public class EpochDerivativesEquations extends :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalEquations`
+    public class EpochDerivativesEquations extends :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`, :class:`~org.orekit.propagation.integration.AdditionalEquations`
     
         This class is a copy of :class:`~org.orekit.propagation.numerical.AbsolutePartialDerivativesEquations` The computation
-        of the derivatives of the acceleration due to a ThirdBodyAttraction has been added. Set of
-        :class:`~org.orekit.propagation.integration.AdditionalEquations` computing the partial derivatives of the state (orbit)
-        with respect to initial state and force models parameters.
+        of the derivatives of the acceleration due to a ThirdBodyAttraction has been added.
+        :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider` computing the partial derivatives of the
+        state (orbit) with respect to initial state and force models parameters.
     
         This set of equations are automatically added to a :class:`~org.orekit.propagation.numerical.NumericalPropagator` in
         order to compute partial derivatives of the orbit along with the orbit itself. This is useful for example in orbit
@@ -74,6 +74,38 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalEqu
         
         """
         ...
+    def derivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+        """
+            Compute the derivatives related to the additional state parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
+                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yield` method)
+        
+            Returns:
+                computed derivatives
+        
+        
+        """
+        ...
+    def getDimension(self) -> int:
+        """
+            Get the dimension of the generated derivative.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Returns:
+                dimension of the generated
+        
+        
+        """
+        ...
     def getMapper(self) -> 'AbsoluteJacobiansMapper':
         """
             Get a mapper between two-dimensional Jacobians and one-dimensional additional state.
@@ -90,14 +122,18 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalEqu
         ...
     def getName(self) -> str:
         """
-            Get the name of the additional state.
+            Get the name of the additional derivatives (which will become state once integrated).
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Specified by:
                 :meth:`~org.orekit.propagation.integration.AdditionalEquations.getName` in
                 interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Returns:
-                name of the additional state
+                name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
         
         
         """
@@ -111,6 +147,25 @@ class EpochDerivativesEquations(org.orekit.propagation.integration.AdditionalEqu
         
             Returns:
                 selected parameters, in Jacobian matrix column order which is lexicographic order
+        
+        
+        """
+        ...
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Initialize the generator at the start of propagation.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation
         
         
         """
@@ -426,7 +481,7 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
         
             .. code-block: java
             
-             V² r |dV| = mu |dr|
+             V r² |dV| = mu |dr|
              
             So we deduce a scalar velocity error consistent with the position error. From here, we apply orbits Jacobians matrices
             to get consistent errors on orbital parameters.
@@ -629,7 +684,6 @@ class JacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMapper
         This class does not hold the states by itself. Instances of this class are guaranteed to be immutable.
     
         Also see:
-            :class:`~org.orekit.propagation.numerical.PartialDerivativesEquations`,
             :class:`~org.orekit.propagation.numerical.NumericalPropagator`,
             :meth:`~org.orekit.propagation.SpacecraftState.getAdditionalState`, :class:`~org.orekit.propagation.AbstractPropagator`
     """
@@ -647,7 +701,8 @@ class JacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMapper
     
     
     """
-    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None:
+    @typing.overload
+    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
         """
             Get the Jacobian with respect to parameters from a one-dimensional additional state array.
         
@@ -670,16 +725,14 @@ class JacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMapper
         
         """
         ...
+    @typing.overload
+    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None: ...
     def getStateJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None:
         """
             Get the Jacobian with respect to state from a one-dimensional additional state array.
         
             This method extract the data from the :code:`state` and put it in the :code:`dYdY0` array.
         
-            For :class:`~org.orekit.propagation.numerical.JacobiansMapper` and
-            :class:`~org.orekit.propagation.analytical.tle.TLEJacobiansMapper`, the method provides the Jacobian with respect to
-            Cartesian elements. For :class:`~org.orekit.propagation.semianalytical.dsst.DSSTJacobiansMapper` the method provides the
-            Jacobian with respect to Equinoctial elements.
         
             Specified by:
                 :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getStateJacobian` in
@@ -742,9 +795,11 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             (:meth:`~org.orekit.propagation.numerical.NumericalPropagator.setOrbitType`),
           - the :class:`~org.orekit.orbits.PositionAngle` of position angle to be used in orbital parameters to be used for
             propagation where it is relevant (:meth:`~org.orekit.propagation.numerical.NumericalPropagator.setPositionAngleType`),
-          - whether :class:`~org.orekit.propagation.integration.AdditionalEquations` (for example
-            :class:`~org.orekit.propagation.numerical.PartialDerivativesEquations`) should be propagated along with orbital state
-            (:meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.addAdditionalEquations`),
+          - whether :class:`~org.orekit.propagation.MatricesHarvester` should be propagated along with orbital state
+            (:meth:`~org.orekit.propagation.AbstractPropagator.setupMatricesComputation`),
+          - whether :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider` should be propagated along with
+            orbital state
+            (:meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.addAdditionalDerivativesProvider`),
           - the discrete events that should be triggered during propagation
             (:meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.addEventDetector`,
             :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.clearEventsDetectors`)
@@ -773,7 +828,7 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             seconds.
     
     
-        The last element is the mass in kilograms.
+        The last element is the mass in kilograms and changes only during thrusters firings
     
         The following code snippet shows a typical setting for Low Earth Orbit propagation in equinoctial parameters and true
         longitude argument:
@@ -1021,7 +1076,7 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
         
             .. code-block: java
             
-             V² r |dV| = mu |dr|
+             V r² |dV| = mu |dr|
              
         
             So we deduce a scalar velocity error consistent with the position error. From here, we apply orbits Jacobians matrices
@@ -1060,12 +1115,14 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
         """
         ...
 
-class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalEquations):
+class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalDerivativesProvider, org.orekit.propagation.integration.AdditionalEquations):
     """
-    public class PartialDerivativesEquations extends :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalEquations`
+    Deprecated. 
+    as of 11.1, replaced by :meth:`~org.orekit.propagation.Propagator.setupMatricesComputation`
+    :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class PartialDerivativesEquations extends :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`, :class:`~org.orekit.propagation.integration.AdditionalEquations`
     
-        Set of :class:`~org.orekit.propagation.integration.AdditionalEquations` computing the partial derivatives of the state
-        (orbit) with respect to initial state and force models parameters.
+        :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider` computing the partial derivatives of the
+        state (orbit) with respect to initial state and force models parameters.
     
         This set of equations are automatically added to a :class:`~org.orekit.propagation.numerical.NumericalPropagator` in
         order to compute partial derivatives of the orbit along with the orbit itself. This is useful for example in orbit
@@ -1089,6 +1146,7 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalE
     def __init__(self, string: str, numericalPropagator: NumericalPropagator): ...
     def computeDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> typing.List[float]:
         """
+            Deprecated. 
             Compute the derivatives related to the additional state parameters.
         
             When this method is called, the spacecraft state contains the main state (orbit, attitude and mass), all the states
@@ -1110,8 +1168,43 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalE
         
         """
         ...
+    def derivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+        """
+            Deprecated. 
+            Compute the derivatives related to the additional state parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
+                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yield` method)
+        
+            Returns:
+                computed derivatives
+        
+        
+        """
+        ...
+    def getDimension(self) -> int:
+        """
+            Deprecated. 
+            Get the dimension of the generated derivative.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Returns:
+                dimension of the generated
+        
+        
+        """
+        ...
     def getMapper(self) -> JacobiansMapper:
         """
+            Deprecated. 
             Get a mapper between two-dimensional Jacobians and one-dimensional additional state.
         
             Returns:
@@ -1126,20 +1219,26 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalE
         ...
     def getName(self) -> str:
         """
-            Get the name of the additional state.
+            Deprecated. 
+            Get the name of the additional derivatives (which will become state once integrated).
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Specified by:
                 :meth:`~org.orekit.propagation.integration.AdditionalEquations.getName` in
                 interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Returns:
-                name of the additional state
+                name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
         
         
         """
         ...
     def getSelectedParameters(self) -> org.orekit.utils.ParameterDriversList:
         """
+            Deprecated. 
             Get the selected parameters, in Jacobian matrix column order.
         
             The force models parameters for which partial derivatives are desired, *must* have been
@@ -1151,8 +1250,29 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalE
         
         """
         ...
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Deprecated. 
+            Initialize the generator at the start of propagation.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation
+        
+        
+        """
+        ...
     def isInitialize(self) -> bool:
         """
+            Deprecated. 
             Get the flag for the initialization of the state jacobian.
         
             Returns:
@@ -1167,6 +1287,7 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalE
     @typing.overload
     def setInitialJacobians(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.propagation.SpacecraftState:
         """
+            Deprecated. 
             Set the initial value of the Jacobian with respect to state and parameter.
         
             This method is equivalent to call
@@ -1194,6 +1315,7 @@ class PartialDerivativesEquations(org.orekit.propagation.integration.AdditionalE
     @typing.overload
     def setInitialJacobians(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]]) -> org.orekit.propagation.SpacecraftState:
         """
+            Deprecated. 
             Set the initial value of the Jacobian with respect to state and parameter.
         
             The returned state must be added to the propagator (it is not done automatically, as the user may need to add more
@@ -1288,7 +1410,6 @@ class AbsoluteJacobiansMapper(JacobiansMapper):
             10.2
     
         Also see:
-            :class:`~org.orekit.propagation.numerical.PartialDerivativesEquations`,
             :class:`~org.orekit.propagation.numerical.NumericalPropagator`,
             :meth:`~org.orekit.propagation.SpacecraftState.getAdditionalState`, :class:`~org.orekit.propagation.AbstractPropagator`
     """
@@ -1307,10 +1428,12 @@ class AbsoluteJacobiansMapper(JacobiansMapper):
 
 class AbsolutePartialDerivativesEquations(PartialDerivativesEquations):
     """
-    public class AbsolutePartialDerivativesEquations extends :class:`~org.orekit.propagation.numerical.PartialDerivativesEquations`
+    Deprecated. 
+    as of 11.1, this class is not used anymore
+    :class:`~org.orekit.propagation.numerical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class AbsolutePartialDerivativesEquations extends :class:`~org.orekit.propagation.numerical.PartialDerivativesEquations`
     
-        Set of :class:`~org.orekit.propagation.integration.AdditionalEquations` computing the partial derivatives of the state
-        (orbit) with respect to initial state and force models parameters.
+        :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider` computing the partial derivatives of the
+        state (orbit) with respect to initial state and force models parameters.
     
         This set of equations are automatically added to a :class:`~org.orekit.propagation.numerical.NumericalPropagator` in
         order to compute partial derivatives of the orbit along with the orbit itself. This is useful for example in orbit
@@ -1337,6 +1460,7 @@ class AbsolutePartialDerivativesEquations(PartialDerivativesEquations):
     def __init__(self, string: str, numericalPropagator: NumericalPropagator): ...
     def getMapper(self) -> AbsoluteJacobiansMapper:
         """
+            Deprecated. 
             Get a mapper between two-dimensional Jacobians and one-dimensional additional state.
         
             Overrides:
@@ -1369,5 +1493,4 @@ class __module_protocol__(typing.Protocol):
     NumericalPropagator: typing.Type[NumericalPropagator]
     PartialDerivativesEquations: typing.Type[PartialDerivativesEquations]
     TimeDerivativesEquations: typing.Type[TimeDerivativesEquations]
-    class-use: org.orekit.propagation.numerical.class-use.__module_protocol__
     cr3bp: org.orekit.propagation.numerical.cr3bp.__module_protocol__

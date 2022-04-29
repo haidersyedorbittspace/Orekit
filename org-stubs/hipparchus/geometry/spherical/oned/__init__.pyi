@@ -5,7 +5,6 @@ import org.hipparchus.exception
 import org.hipparchus.geometry
 import org.hipparchus.geometry.euclidean.twod
 import org.hipparchus.geometry.partitioning
-import org.hipparchus.geometry.spherical.oned.class-use
 import typing
 
 
@@ -133,7 +132,7 @@ class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'S
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float): ...
     @typing.overload
-    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane['Sphere1D']], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane['Sphere1D']]], double: float): ...
+    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane['Sphere1D']], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane['Sphere1D']], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane['Sphere1D']]], double: float): ...
     @typing.overload
     def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree['Sphere1D'], double: float): ...
     def asList(self) -> java.util.List[Arc]: ...
@@ -343,13 +342,13 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
     def distance(s1Point: 'S1Point', s1Point2: 'S1Point') -> float: ...
     def equals(self, object: typing.Any) -> bool:
         """
-            Test for the equality of two points on the 2-sphere.
+            Test for the equality of two points on the 1-sphere.
         
             If all coordinates of two points are exactly the same, and none are :code:`Double.NaN`, the two points are considered to
             be equal.
         
-            :code:`NaN` coordinates are considered to affect globally the vector and be equals to each other - i.e, if either (or
-            all) coordinates of the 2D vector are equal to :code:`Double.NaN`, the 2D vector is equal to
+            :code:`NaN` coordinates are considered to affect globally the point and be equals to each other - i.e, if either (or
+            all) coordinates of the point are equal to :code:`Double.NaN`, the point is equal to
             :meth:`~org.hipparchus.geometry.spherical.oned.S1Point.NaN`.
         
             Overrides:
@@ -360,8 +359,33 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
                 other (:class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
         
             Returns:
-                true if two points on the 2-sphere objects are equal, false if object is null, not an instance of S2Point, or not equal
-                to this S2Point instance
+                true if two points on the 1-sphere objects are equal, false if object is null, not an instance of S1Point, or not equal
+                to this S1Point instance
+        
+        
+        """
+        ...
+    def equalsIeee754(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two points on the 1-sphere.
+        
+            If all coordinates of two points are exactly the same, and none are :code:`Double.NaN`, the two points are considered to
+            be equal.
+        
+            In compliance with IEEE754 handling, if any coordinates of any of the two points are :code:`NaN`, then the points are
+            considered different. This implies that
+            :meth:`~org.hipparchus.geometry.spherical.oned.S1Point.NaN`.equals(:meth:`~org.hipparchus.geometry.spherical.oned.S1Point.NaN`)
+            returns :code:`false` despite the instance is checked against itself.
+        
+            Parameters:
+                other (:class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+        
+            Returns:
+                true if two points objects are equal, false if object is null, not an instance of S1Point, or not equal to this S1Point
+                instance
+        
+            Since:
+                2.1
         
         
         """
@@ -404,7 +428,7 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
         ...
     def hashCode(self) -> int:
         """
-            Get a hashCode for the 2D vector.
+            Get a hashCode for the point.
         
             All NaN values have the same hash code.
         
@@ -544,4 +568,3 @@ class __module_protocol__(typing.Protocol):
     S1Point: typing.Type[S1Point]
     Sphere1D: typing.Type[Sphere1D]
     SubLimitAngle: typing.Type[SubLimitAngle]
-    class-use: org.hipparchus.geometry.spherical.oned.class-use.__module_protocol__

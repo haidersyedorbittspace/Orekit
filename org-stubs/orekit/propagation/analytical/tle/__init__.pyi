@@ -2,12 +2,12 @@ import java.io
 import java.util
 import org
 import org.hipparchus
+import org.hipparchus.linear
 import org.orekit.attitudes
 import org.orekit.frames
 import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.analytical
-import org.orekit.propagation.analytical.tle.class-use
 import org.orekit.propagation.integration
 import org.orekit.time
 import org.orekit.utils
@@ -882,6 +882,22 @@ class TLE(org.orekit.time.TimeStamped, java.io.Serializable):
         
         """
         ...
+    def getParameterDriver(self, string: str) -> org.orekit.utils.ParameterDriver:
+        """
+            Get parameter driver from its name.
+        
+            Parameters:
+                name (:class:`~org.orekit.propagation.analytical.tle.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter name
+        
+            Returns:
+                parameter driver
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def getPerigeeArgument(self) -> float:
         """
@@ -1536,22 +1552,21 @@ class TLEJacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMap
     def __init__(self, string: str, parameterDriversList: org.orekit.utils.ParameterDriversList, tLEPropagator: 'TLEPropagator'): ...
     def analyticalDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
-            Compute the derivatives needed by analytical orbit determination methods.
-        
-            Analytical derivatives are used to calculate state transition matrix of analytical orbit propagators and short period
-            derivatives of DSST orbit propagator. In other word, this method does nothing for the numerical propagator.
+            Deprecated. as of 11.1, not used anymore
+            Not used anymore.
         
             Overrides:
                 :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.analyticalDerivatives` in
                 class :class:`~org.orekit.propagation.integration.AbstractJacobiansMapper`
         
             Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state with respect to which calculate derivatives
+                s (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
         
         
         """
         ...
-    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None:
+    @typing.overload
+    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
         """
             Get the Jacobian with respect to parameters from a one-dimensional additional state array.
         
@@ -1574,16 +1589,14 @@ class TLEJacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMap
         
         """
         ...
+    @typing.overload
+    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None: ...
     def getStateJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None:
         """
             Get the Jacobian with respect to state from a one-dimensional additional state array.
         
             This method extract the data from the :code:`state` and put it in the :code:`dYdY0` array.
         
-            For :class:`~org.orekit.propagation.numerical.JacobiansMapper` and
-            :class:`~org.orekit.propagation.analytical.tle.TLEJacobiansMapper`, the method provides the Jacobian with respect to
-            Cartesian elements. For :class:`~org.orekit.propagation.semianalytical.dsst.DSSTJacobiansMapper` the method provides the
-            Jacobian with respect to Equinoctial elements.
         
             Specified by:
                 :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getStateJacobian` in
@@ -1622,10 +1635,10 @@ class TLEJacobiansMapper(org.orekit.propagation.integration.AbstractJacobiansMap
 
 class TLEPartialDerivativesEquations:
     """
-    public class TLEPartialDerivativesEquations extends :class:`~org.orekit.propagation.analytical.tle.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    Deprecated.
+    :class:`~org.orekit.propagation.analytical.tle.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class TLEPartialDerivativesEquations extends :class:`~org.orekit.propagation.analytical.tle.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
-        Set of :class:`~org.orekit.propagation.integration.AdditionalEquations` computing the partial derivatives of the state
-        (orbit) with respect to initial state.
+        Set of additional equations computing the partial derivatives of the state (orbit) with respect to initial state.
     
         This set of equations are automatically added to an
         :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator` in order to compute partial derivatives of the
@@ -1639,6 +1652,7 @@ class TLEPartialDerivativesEquations:
     def __init__(self, string: str, tLEPropagator: 'TLEPropagator'): ...
     def getMapper(self) -> TLEJacobiansMapper:
         """
+            Deprecated. 
             Get a mapper between two-dimensional Jacobians and one-dimensional additional state.
         
             Returns:
@@ -1653,6 +1667,7 @@ class TLEPartialDerivativesEquations:
         ...
     def getName(self) -> str:
         """
+            Deprecated. 
             Get the name of the additional state.
         
             Returns:
@@ -1664,6 +1679,7 @@ class TLEPartialDerivativesEquations:
     @typing.overload
     def setInitialJacobians(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.propagation.SpacecraftState:
         """
+            Deprecated. 
             Set the initial value of the Jacobian with respect to state and parameter.
         
             This method is equivalent to call
@@ -1685,6 +1701,7 @@ class TLEPartialDerivativesEquations:
     @typing.overload
     def setInitialJacobians(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]]) -> org.orekit.propagation.SpacecraftState:
         """
+            Deprecated. 
             Set the initial value of the Jacobian with respect to state and parameter.
         
             The returned state must be added to the propagator (it is not done automatically, as the user may need to add more
@@ -1968,4 +1985,3 @@ class __module_protocol__(typing.Protocol):
     TLEJacobiansMapper: typing.Type[TLEJacobiansMapper]
     TLEPartialDerivativesEquations: typing.Type[TLEPartialDerivativesEquations]
     TLEPropagator: typing.Type[TLEPropagator]
-    class-use: org.orekit.propagation.analytical.tle.class-use.__module_protocol__

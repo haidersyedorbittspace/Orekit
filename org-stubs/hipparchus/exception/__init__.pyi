@@ -1,7 +1,6 @@
 import java.io
 import java.lang
 import java.util
-import org.hipparchus.exception.class-use
 import typing
 
 
@@ -420,9 +419,9 @@ class MathRuntimeException(java.lang.RuntimeException, LocalizedException):
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, throwable: java.lang.Throwable, localizable: Localizable, objectArray: typing.List[typing.Any]): ...
+    def __init__(self, throwable: java.lang.Throwable, localizable: Localizable, *object: typing.Any): ...
     @typing.overload
-    def __init__(self, localizable: Localizable, objectArray: typing.List[typing.Any]): ...
+    def __init__(self, localizable: Localizable, *object: typing.Any): ...
     @typing.overload
     @staticmethod
     def createInternalError() -> 'MathRuntimeException':
@@ -535,7 +534,7 @@ class NullArgumentException(java.lang.NullPointerException, LocalizedException):
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, localizable: Localizable, objectArray: typing.List[typing.Any]): ...
+    def __init__(self, localizable: Localizable, *object: typing.Any): ...
     def getLocalizedMessage(self) -> str:
         """
         
@@ -615,9 +614,9 @@ class MathIllegalArgumentException(MathRuntimeException):
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, throwable: java.lang.Throwable, localizable: Localizable, objectArray: typing.List[typing.Any]): ...
+    def __init__(self, throwable: java.lang.Throwable, localizable: Localizable, *object: typing.Any): ...
     @typing.overload
-    def __init__(self, localizable: Localizable, objectArray: typing.List[typing.Any]): ...
+    def __init__(self, localizable: Localizable, *object: typing.Any): ...
 
 class MathIllegalStateException(MathRuntimeException):
     """
@@ -630,9 +629,9 @@ class MathIllegalStateException(MathRuntimeException):
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, throwable: java.lang.Throwable, localizable: Localizable, objectArray: typing.List[typing.Any]): ...
+    def __init__(self, throwable: java.lang.Throwable, localizable: Localizable, *object: typing.Any): ...
     @typing.overload
-    def __init__(self, localizable: Localizable, objectArray: typing.List[typing.Any]): ...
+    def __init__(self, localizable: Localizable, *object: typing.Any): ...
 
 
 class __module_protocol__(typing.Protocol):
@@ -647,4 +646,3 @@ class __module_protocol__(typing.Protocol):
     MathRuntimeException: typing.Type[MathRuntimeException]
     NullArgumentException: typing.Type[NullArgumentException]
     UTF8Control: typing.Type[UTF8Control]
-    class-use: org.hipparchus.exception.class-use.__module_protocol__

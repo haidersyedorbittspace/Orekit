@@ -6,7 +6,6 @@ import org.hipparchus
 import org.hipparchus.geometry
 import org.hipparchus.geometry.enclosing
 import org.hipparchus.geometry.euclidean.oned
-import org.hipparchus.geometry.euclidean.twod.class-use
 import org.hipparchus.geometry.euclidean.twod.hull
 import org.hipparchus.geometry.partitioning
 import typing
@@ -1145,9 +1144,9 @@ class PolygonsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean2
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float): ...
     @typing.overload
-    def __init__(self, double: float, vector2DArray: typing.List['Vector2D']): ...
+    def __init__(self, double: float, *vector2D: 'Vector2D'): ...
     @typing.overload
-    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean2D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean2D]]], double: float): ...
+    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean2D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean2D]], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean2D]]], double: float): ...
     @typing.overload
     def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean2D], double: float): ...
     def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean2D]) -> 'PolygonsSet': ...
@@ -1518,6 +1517,31 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
         
         """
         ...
+    def equalsIeee754(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two 2D vectors.
+        
+            If all coordinates of two 2D vectors are exactly the same, and none are :code:`NaN`, the two 2D vectors are considered
+            to be equal.
+        
+            In compliance with IEEE754 handling, if any coordinates of any of the two vectors are :code:`NaN`, then the vectors are
+            considered different. This implies that
+            :meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.NaN`.equals(:meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.NaN`)
+            returns :code:`false` despite the instance is checked against itself.
+        
+            Parameters:
+                other (:class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+        
+            Returns:
+                true if two 2D vector objects are equal, false if object is null, not an instance of Vector2D, or not equal to this
+                Vector2D instance
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
     def getNorm(self) -> float:
         """
             Get the L :sub:`2` norm for the vector.
@@ -1861,5 +1885,4 @@ class __module_protocol__(typing.Protocol):
     SubLine: typing.Type[SubLine]
     Vector2D: typing.Type[Vector2D]
     Vector2DFormat: typing.Type[Vector2DFormat]
-    class-use: org.hipparchus.geometry.euclidean.twod.class-use.__module_protocol__
     hull: org.hipparchus.geometry.euclidean.twod.hull.__module_protocol__

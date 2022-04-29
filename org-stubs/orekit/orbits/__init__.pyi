@@ -6,9 +6,7 @@ import org.hipparchus
 import org.orekit.attitudes
 import org.orekit.bodies
 import org.orekit.frames
-import org.orekit.orbits.class-use
 import org.orekit.propagation
-import org.orekit.propagation.numerical.cr3bp
 import org.orekit.time
 import org.orekit.utils
 import typing
@@ -45,12 +43,9 @@ class CR3BPDifferentialCorrection:
         
         """
         ...
-    def computeLyapunov(self, sTMEquations: org.orekit.propagation.numerical.cr3bp.STMEquations) -> org.orekit.utils.PVCoordinates:
+    def computeLyapunov(self) -> org.orekit.utils.PVCoordinates:
         """
             Return the real starting PVCoordinates on the Lyapunov orbit after differential correction from a first guess.
-        
-            Parameters:
-                stm (:class:`~org.orekit.propagation.numerical.cr3bp.STMEquations`): additional equations
         
             Returns:
                 pv Position-Velocity of the starting point on the Lyapunov Orbit
@@ -477,6 +472,7 @@ class LibrationOrbit:
     @typing.overload
     def applyDifferentialCorrection(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider, timeScale: org.orekit.time.TimeScale) -> None:
         """
+            Deprecated. as of 11.1, replaced by :meth:`~org.orekit.orbits.LibrationOrbit.applyDifferentialCorrection`
             Apply differential correction.
         
             This will update :meth:`~org.orekit.orbits.LibrationOrbit.initialPV` and
@@ -1555,6 +1551,32 @@ class OrbitType(java.lang.Enum['OrbitType']):
         
         """
         ...
+    _normalize_0__T = typing.TypeVar('_normalize_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def normalize(self, fieldOrbit: FieldOrbit[_normalize_0__T], fieldOrbit2: FieldOrbit[_normalize_0__T]) -> FieldOrbit[_normalize_0__T]: ...
+    @typing.overload
+    def normalize(self, orbit: Orbit, orbit2: Orbit) -> Orbit:
+        """
+            Normalize one orbit with respect to a reference one.
+        
+            Given a, angular component ζ of an orbit and the corresponding angular component ζᵣ in the reference orbit, the
+            angular component ζₙ of the normalized orbit will be ζₙ = ζ + 2kπ where k is chosen such that ζᵣ - π ≤
+            ζₙ ≤ ζᵣ + π. This is intended to avoid too large discontinuities and is particularly useful for normalizing the
+            orbit after an impulsive maneuver with respect to the reference picked up before the maneuver.
+        
+            Parameters:
+                orbit (:class:`~org.orekit.orbits.Orbit`): orbit to normalize
+                reference (:class:`~org.orekit.orbits.Orbit`): reference orbit
+        
+            Returns:
+                normalized orbit (the type is guaranteed to match :class:`~org.orekit.orbits.OrbitType`)
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
     _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
     @typing.overload
     @staticmethod
@@ -2157,7 +2179,7 @@ class CartesianOrbit(Orbit):
         """
         ...
     @typing.overload
-    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
+    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable], typing.Set[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
     @typing.overload
     def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, stream: java.util.stream.Stream[Orbit]) -> 'CartesianOrbit': ...
     def shiftedBy(self, double: float) -> 'CartesianOrbit':
@@ -2806,7 +2828,7 @@ class CircularOrbit(Orbit):
         """
         ...
     @typing.overload
-    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
+    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable], typing.Set[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
     @typing.overload
     def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, stream: java.util.stream.Stream[Orbit]) -> 'CircularOrbit': ...
     @staticmethod
@@ -3335,7 +3357,7 @@ class EquinoctialOrbit(Orbit):
         """
         ...
     @typing.overload
-    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
+    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable], typing.Set[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
     @typing.overload
     def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, stream: java.util.stream.Stream[Orbit]) -> 'EquinoctialOrbit': ...
     @staticmethod
@@ -3783,7 +3805,7 @@ class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_F
         """
         ...
     @typing.overload
-    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldCartesianOrbit__T], typing.Sequence[_FieldCartesianOrbit__T]]) -> _FieldCartesianOrbit__T: ...
+    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldCartesianOrbit__T], typing.Sequence[_FieldCartesianOrbit__T], typing.Set[_FieldCartesianOrbit__T]]) -> _FieldCartesianOrbit__T: ...
     @typing.overload
     def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCartesianOrbit__T], stream: java.util.stream.Stream[FieldOrbit[_FieldCartesianOrbit__T]]) -> 'FieldCartesianOrbit'[_FieldCartesianOrbit__T]: ...
     @typing.overload
@@ -4377,7 +4399,7 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], typing.Generic[_Fie
         """
         ...
     @typing.overload
-    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldCircularOrbit__T], typing.Sequence[_FieldCircularOrbit__T]]) -> _FieldCircularOrbit__T: ...
+    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldCircularOrbit__T], typing.Sequence[_FieldCircularOrbit__T], typing.Set[_FieldCircularOrbit__T]]) -> _FieldCircularOrbit__T: ...
     @typing.overload
     def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCircularOrbit__T], stream: java.util.stream.Stream[FieldOrbit[_FieldCircularOrbit__T]]) -> 'FieldCircularOrbit'[_FieldCircularOrbit__T]: ...
     _meanToEccentric__T = typing.TypeVar('_meanToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -4885,7 +4907,7 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], typing.Generi
         """
         ...
     @typing.overload
-    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldEquinoctialOrbit__T], typing.Sequence[_FieldEquinoctialOrbit__T]]) -> _FieldEquinoctialOrbit__T: ...
+    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldEquinoctialOrbit__T], typing.Sequence[_FieldEquinoctialOrbit__T], typing.Set[_FieldEquinoctialOrbit__T]]) -> _FieldEquinoctialOrbit__T: ...
     @typing.overload
     def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEquinoctialOrbit__T], stream: java.util.stream.Stream[FieldOrbit[_FieldEquinoctialOrbit__T]]) -> 'FieldEquinoctialOrbit'[_FieldEquinoctialOrbit__T]: ...
     _meanToEccentric__T = typing.TypeVar('_meanToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -5538,7 +5560,7 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], typing.Generic[_F
         """
         ...
     @typing.overload
-    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldKeplerianOrbit__T], typing.Sequence[_FieldKeplerianOrbit__T]]) -> _FieldKeplerianOrbit__T: ...
+    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldKeplerianOrbit__T], typing.Sequence[_FieldKeplerianOrbit__T], typing.Set[_FieldKeplerianOrbit__T]]) -> _FieldKeplerianOrbit__T: ...
     @typing.overload
     def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldKeplerianOrbit__T], stream: java.util.stream.Stream[FieldOrbit[_FieldKeplerianOrbit__T]]) -> 'FieldKeplerianOrbit'[_FieldKeplerianOrbit__T]: ...
     _meanToEllipticEccentric__T = typing.TypeVar('_meanToEllipticEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -6273,7 +6295,7 @@ class KeplerianOrbit(Orbit):
         """
         ...
     @typing.overload
-    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
+    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable], typing.Set[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
     @typing.overload
     def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, stream: java.util.stream.Stream[Orbit]) -> 'KeplerianOrbit': ...
     @staticmethod
@@ -6424,4 +6446,3 @@ class __module_protocol__(typing.Protocol):
     OrbitType: typing.Type[OrbitType]
     PositionAngle: typing.Type[PositionAngle]
     RichardsonExpansion: typing.Type[RichardsonExpansion]
-    class-use: org.orekit.orbits.class-use.__module_protocol__

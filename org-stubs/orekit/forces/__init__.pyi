@@ -2,7 +2,6 @@ import java.util
 import java.util.stream
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
-import org.orekit.forces.class-use
 import org.orekit.forces.drag
 import org.orekit.forces.empirical
 import org.orekit.forces.gravity
@@ -353,6 +352,24 @@ class ForceModel:
         """
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Initialize the force model at the start of propagation. This method will be called before any calls to
+            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`,
+            :meth:`~org.orekit.forces.ForceModel.acceleration` or :meth:`~org.orekit.forces.ForceModel.acceleration`
+        
+            The default implementation of this method does nothing.
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): spacecraft state at the start of propagation.
+                target (:class:`~org.orekit.time.FieldAbsoluteDate`<T> target): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+        
+        """
+        ...
+    @typing.overload
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialize the force model at the start of propagation. This method will be called before any calls to
@@ -364,7 +381,6 @@ class ForceModel:
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
                 target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
-        
         
         """
         ...
@@ -442,7 +458,6 @@ class __module_protocol__(typing.Protocol):
     AbstractForceModel: typing.Type[AbstractForceModel]
     BoxAndSolarArraySpacecraft: typing.Type[BoxAndSolarArraySpacecraft]
     ForceModel: typing.Type[ForceModel]
-    class-use: org.orekit.forces.class-use.__module_protocol__
     drag: org.orekit.forces.drag.__module_protocol__
     empirical: org.orekit.forces.empirical.__module_protocol__
     gravity: org.orekit.forces.gravity.__module_protocol__

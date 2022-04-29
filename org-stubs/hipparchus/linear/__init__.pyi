@@ -7,7 +7,6 @@ import org.hipparchus
 import org.hipparchus.analysis
 import org.hipparchus.complex
 import org.hipparchus.fraction
-import org.hipparchus.linear.class-use
 import org.hipparchus.util
 import typing
 
@@ -216,6 +215,67 @@ class DecompositionSolver:
     def solve(self, realMatrix: 'RealMatrix') -> 'RealMatrix': ...
     @typing.overload
     def solve(self, realVector: 'RealVector') -> 'RealVector': ...
+
+class DependentVectorsHandler(java.lang.Enum['DependentVectorsHandler']):
+    """
+    public enum DependentVectorsHandler extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.linear.DependentVectorsHandler`>
+    
+        Enumerate to specify how dependent vectors should be handled in
+        :meth:`~org.hipparchus.linear.MatrixUtils.orthonormalize` and :meth:`~org.hipparchus.linear.MatrixUtils.orthonormalize`.
+    
+        Since:
+            2.1
+    """
+    GENERATE_EXCEPTION: typing.ClassVar['DependentVectorsHandler'] = ...
+    ADD_ZERO_VECTOR: typing.ClassVar['DependentVectorsHandler'] = ...
+    REDUCE_BASE_TO_SPAN: typing.ClassVar['DependentVectorsHandler'] = ...
+    _manageDependent_1__T = typing.TypeVar('_manageDependent_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def manageDependent(self, int: int, list: java.util.List['RealVector']) -> int: ...
+    @typing.overload
+    def manageDependent(self, field: org.hipparchus.Field[_manageDependent_1__T], int: int, list: java.util.List['FieldVector'[_manageDependent_1__T]]) -> int: ...
+    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
+    @typing.overload
+    @staticmethod
+    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+    @typing.overload
+    @staticmethod
+    def valueOf(string: str) -> 'DependentVectorsHandler':
+        """
+            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
+            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
+        
+            Parameters:
+                name (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+        
+            Returns:
+                the enum constant with the specified name
+        
+            Raises:
+                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+        
+        
+        """
+        ...
+    @staticmethod
+    def values() -> typing.List['DependentVectorsHandler']:
+        """
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (DependentVectorsHandler c : DependentVectorsHandler.values())
+                System.out.println(c);
+            
+        
+            Returns:
+                an array containing the constants of this enum type, in the order they are declared
+        
+        
+        """
+        ...
 
 class EigenDecomposition:
     """
@@ -1461,6 +1521,13 @@ class MatrixUtils:
         
         """
         ...
+    _orthonormalize_1__T = typing.TypeVar('_orthonormalize_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    @staticmethod
+    def orthonormalize(list: java.util.List['RealVector'], double: float, dependentVectorsHandler: DependentVectorsHandler) -> java.util.List['RealVector']: ...
+    @typing.overload
+    @staticmethod
+    def orthonormalize(field: org.hipparchus.Field[_orthonormalize_1__T], list: java.util.List[FieldVector[_orthonormalize_1__T]], t: _orthonormalize_1__T, dependentVectorsHandler: DependentVectorsHandler) -> java.util.List[FieldVector[_orthonormalize_1__T]]: ...
     @staticmethod
     def serializeRealMatrix(realMatrix: 'RealMatrix', objectOutputStream: java.io.ObjectOutputStream) -> None: ...
     @staticmethod
@@ -7991,6 +8058,7 @@ class __module_protocol__(typing.Protocol):
     DefaultIterativeLinearSolverEvent: typing.Type[DefaultIterativeLinearSolverEvent]
     DefaultRealMatrixChangingVisitor: typing.Type[DefaultRealMatrixChangingVisitor]
     DefaultRealMatrixPreservingVisitor: typing.Type[DefaultRealMatrixPreservingVisitor]
+    DependentVectorsHandler: typing.Type[DependentVectorsHandler]
     DiagonalMatrix: typing.Type[DiagonalMatrix]
     EigenDecomposition: typing.Type[EigenDecomposition]
     FieldDecompositionSolver: typing.Type[FieldDecompositionSolver]
@@ -8036,4 +8104,3 @@ class __module_protocol__(typing.Protocol):
     SparseRealMatrix: typing.Type[SparseRealMatrix]
     SparseRealVector: typing.Type[SparseRealVector]
     SymmLQ: typing.Type[SymmLQ]
-    class-use: org.hipparchus.linear.class-use.__module_protocol__

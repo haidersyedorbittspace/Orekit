@@ -2,7 +2,6 @@ import java.io
 import java.lang
 import java.util
 import org.hipparchus.fraction
-import org.orekit.utils.units.class-use
 import typing
 
 
@@ -313,6 +312,13 @@ class Unit(java.io.Serializable):
         Total Electron Content Unit.
     
     """
+    EARTH_RADII: typing.ClassVar['Unit'] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` EARTH_RADII
+    
+        Earth Radii used as Bstar unit in CCSDS OMM.
+    
+    """
     def __init__(self, string: str, double: float, fraction: org.hipparchus.fraction.Fraction, fraction2: org.hipparchus.fraction.Fraction, fraction3: org.hipparchus.fraction.Fraction, fraction4: org.hipparchus.fraction.Fraction, fraction5: org.hipparchus.fraction.Fraction): ...
     def alias(self, string: str) -> 'Unit':
         """
@@ -494,22 +500,25 @@ class Unit(java.io.Serializable):
             year
               the accepted non-SI unit for Julian year is "a" but we also accept "yr"
         
+            day
+              the accepted non-SI unit for day is "d" but we also accept "day"
+        
             dimensionless
               both "1" and "#" (U+0023, NUMBER SIGN) are accepted
         
             mass
-              "g" is the standard symbol, despite the unit is "kg" (its the only unit that has a prefix in its name, so all multiples
-                must be based on "g")
+              "g" is the standard symbol, despite the unit is "kg" (it is the only unit that has a prefix in its name, so all
+                multiples must be based on "g")
         
             degrees
               the base symbol for degrees is "°" (U+00B0, DEGREE SIGN), but we also accept "◦" (U+25E6, WHITE BULLET) and "deg"
         
             arcminute
-              The base symbol for is "′" (U+2032, PRIME) but we also accept "'" (U+0027, APOSTROPHE)
+              The base symbol for arcminute is "′" (U+2032, PRIME) but we also accept "'" (U+0027, APOSTROPHE)
         
             arcsecond
-              The base symbol for is "″" (U+2033, DOUBLE PRIME) but we also accept "''" (two occurrences of U+0027, APOSTROPHE),
-                "\"" (U+0022, QUOTATION MARK) and "as"
+              The base symbol for arcsecond is "″" (U+2033, DOUBLE PRIME) but we also accept "''" (two occurrences of U+0027,
+                APOSTROPHE), "\"" (U+0022, QUOTATION MARK) and "as"
         
         
             All the SI prefix (from "y", yocto, to "Y", Yotta) are accepted, as well as integer prefixes. The standard symbol for
@@ -544,7 +553,7 @@ class Unit(java.io.Serializable):
               - as a pair of parentheses surrounding two integers separated by a solidus or fraction slash, as in "Pa^(11/12)"
         
             For integer exponents, the digits must be ASCII digits from the Basic Latin block from unicode if explicit exponent
-            maker "**" or "^" was used, or using unicode superscript digits if implicit exponentiation (i.e. no markers at all) is
+            marker "**" or "^" is used, or using unicode superscript digits if implicit exponentiation (i.e. no markers at all) is
             used. Unicode superscripts are not allowed for fractional exponents because unicode does not provide a superscript
             solidus. Negative exponents can be used too.
         
@@ -814,4 +823,3 @@ class __module_protocol__(typing.Protocol):
     Unit: typing.Type[Unit]
     UnitsCache: typing.Type[UnitsCache]
     UnitsConverter: typing.Type[UnitsConverter]
-    class-use: org.orekit.utils.units.class-use.__module_protocol__

@@ -14,7 +14,6 @@ import org.orekit.propagation
 import org.orekit.propagation.integration
 import org.orekit.propagation.numerical
 import org.orekit.time
-import org.orekit.utils.class-use
 import org.orekit.utils.units
 import typing
 
@@ -1524,6 +1523,153 @@ class Differentiation:
     @staticmethod
     def differentiate(stateFunction: 'StateFunction', int: int, attitudeProvider: org.orekit.attitudes.AttitudeProvider, orbitType: org.orekit.orbits.OrbitType, positionAngle: org.orekit.orbits.PositionAngle, double: float, int2: int) -> 'StateJacobian': ...
 
+class DoubleArrayDictionary(java.io.Serializable):
+    """
+    public class DoubleArrayDictionary extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    
+        String → double[] mapping, for small number of keys.
+    
+        This class is a low overhead for a very small number of keys. It is based on simple array and string comparison. It
+        plays the same role a :code:`Map<String, double[]>` but with reduced features and not intended for large number of keys.
+        For such needs the regular :code:`Map<String, double[]>` should be preferred.
+    
+        Since:
+            11.1
+    
+        Also see:
+            :meth:`~serialized`
+    """
+    @typing.overload
+    def __init__(self): ...
+    @typing.overload
+    def __init__(self, int: int): ...
+    @typing.overload
+    def __init__(self, map: typing.Union[java.util.Map[str, typing.List[float]], typing.Mapping[str, typing.List[float]]]): ...
+    @typing.overload
+    def __init__(self, doubleArrayDictionary: 'DoubleArrayDictionary'): ...
+    def clear(self) -> None:
+        """
+            Remove all entries.
+        
+        """
+        ...
+    def get(self, string: str) -> typing.List[float]:
+        """
+            Get the value corresponding to a key.
+        
+            Parameters:
+                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
+        
+            Returns:
+                copy of the value corresponding to the key or null if key not present
+        
+        
+        """
+        ...
+    def getData(self) -> java.util.List['DoubleArrayDictionary.Entry']: ...
+    def getEntry(self, string: str) -> 'DoubleArrayDictionary.Entry':
+        """
+            Get a complete entry.
+        
+            Parameters:
+                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
+        
+            Returns:
+                entry with key if it exists, null otherwise
+        
+        
+        """
+        ...
+    def put(self, string: str, doubleArray: typing.List[float]) -> None:
+        """
+            Add an entry.
+        
+            If an entry with the same key already exists, it will be removed first.
+        
+            The new entry is always put at the end.
+        
+            Parameters:
+                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
+                value (double[]): entry value
+        
+        
+        """
+        ...
+    @typing.overload
+    def putAll(self, map: typing.Union[java.util.Map[str, typing.List[float]], typing.Mapping[str, typing.List[float]]]) -> None:
+        """
+            Put all the entries from another dictionary.
+        
+            Parameters:
+                dictionary (:class:`~org.orekit.utils.DoubleArrayDictionary`): dictionary to copy into the instance
+        
+        
+        """
+        ...
+    @typing.overload
+    def putAll(self, doubleArrayDictionary: 'DoubleArrayDictionary') -> None: ...
+    def remove(self, string: str) -> bool:
+        """
+            Remove an entry.
+        
+            Parameters:
+                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): key of the entry to remove
+        
+            Returns:
+                true if an entry has been removed, false if the key was not present
+        
+        
+        """
+        ...
+    def size(self) -> int:
+        """
+            Get the number of dictionary entries.
+        
+            Returns:
+                number of dictionary entries
+        
+        
+        """
+        ...
+    def toMap(self) -> java.util.Map[str, typing.List[float]]: ...
+    def toString(self) -> str:
+        """
+            Get a string representation of the dictionary.
+        
+            This string representation is intended for improving displays in debuggers only.
+        
+            Overrides:
+                :meth:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+        
+            Returns:
+                string representation of the dictionary
+        
+        
+        """
+        ...
+    def unmodifiableView(self) -> 'DoubleArrayDictionary':
+        """
+            Get an unmodifiable view of the dictionary.
+        
+            The return dictionary is backed by the original instance and offers :code:`read-only` access to it, but all operations
+            that modify it throw an
+            :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.UnsupportedOperationException?is`.
+        
+            Returns:
+                unmodifiable view of the dictionary
+        
+        
+        """
+        ...
+    class Entry(java.io.Serializable):
+        def getKey(self) -> str: ...
+        def getValue(self) -> typing.List[float]: ...
+        def increment(self, doubleArray: typing.List[float]) -> None: ...
+        def scaledIncrement(self, double: float, entry: 'DoubleArrayDictionary.Entry') -> None: ...
+        def size(self) -> int: ...
+        def zero(self) -> None: ...
+
 class ElevationMask(java.io.Serializable):
     """
     public class ElevationMask extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
@@ -1710,6 +1856,149 @@ class FieldAngularCoordinates(typing.Generic[_FieldAngularCoordinates__T]):
     def toDerivativeStructureRotation(self, int: int) -> org.hipparchus.geometry.euclidean.threed.FieldRotation[org.hipparchus.analysis.differentiation.FieldDerivativeStructure[_FieldAngularCoordinates__T]]: ...
     def toUnivariateDerivative1Rotation(self) -> org.hipparchus.geometry.euclidean.threed.FieldRotation[org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1[_FieldAngularCoordinates__T]]: ...
     def toUnivariateDerivative2Rotation(self) -> org.hipparchus.geometry.euclidean.threed.FieldRotation[org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2[_FieldAngularCoordinates__T]]: ...
+
+_FieldArrayDictionary__T = typing.TypeVar('_FieldArrayDictionary__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldArrayDictionary(typing.Generic[_FieldArrayDictionary__T]):
+    """
+    public class FieldArrayDictionary<T extends :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        String → CalculusFieldElement[] mapping, for small number of keys.
+    
+        This class is a low overhead for a very small number of keys. It is based on simple array and string comparison. It
+        plays the same role a :code:`Map<String, T[]>` but with reduced features and not intended for large number of keys. For
+        such needs the regular :code:`Map<String, T[]>` should be preferred.
+    
+        Since:
+            11.1
+    """
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldArrayDictionary__T]): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldArrayDictionary__T], int: int): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldArrayDictionary__T], map: typing.Union[java.util.Map[str, typing.List[_FieldArrayDictionary__T]], typing.Mapping[str, typing.List[_FieldArrayDictionary__T]]]): ...
+    @typing.overload
+    def __init__(self, fieldArrayDictionary: 'FieldArrayDictionary'[_FieldArrayDictionary__T]): ...
+    def clear(self) -> None:
+        """
+            Remove all entries.
+        
+        """
+        ...
+    def get(self, string: str) -> typing.List[_FieldArrayDictionary__T]:
+        """
+            Get the value corresponding to a key.
+        
+            Parameters:
+                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
+        
+            Returns:
+                copy of the value corresponding to the key or null if key not present
+        
+        
+        """
+        ...
+    def getData(self) -> java.util.List['FieldArrayDictionary.Entry']: ...
+    def getEntry(self, string: str) -> 'FieldArrayDictionary.Entry':
+        """
+            Get a complete entry.
+        
+            Parameters:
+                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
+        
+            Returns:
+                entry with key if it exists, null otherwise
+        
+        
+        """
+        ...
+    def getField(self) -> org.hipparchus.Field[_FieldArrayDictionary__T]: ...
+    @typing.overload
+    def put(self, string: str, doubleArray: typing.List[float]) -> None:
+        """
+            Add an entry.
+        
+            If an entry with the same key already exists, it will be removed first.
+        
+            The new entry is always put at the end.
+        
+            Parameters:
+                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
+                value (:class:`~org.orekit.utils.FieldArrayDictionary`[]): entry value
+        
+            Add an entry.
+        
+            If an entry with the same key already exists, it will be removed first.
+        
+            The new entry is always put at the end.
+        
+            Parameters:
+                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
+                value (double[]): entry value
+        
+        
+        """
+        ...
+    @typing.overload
+    def put(self, string: str, tArray: typing.List[_FieldArrayDictionary__T]) -> None: ...
+    @typing.overload
+    def putAll(self, map: typing.Union[java.util.Map[str, typing.List[_FieldArrayDictionary__T]], typing.Mapping[str, typing.List[_FieldArrayDictionary__T]]]) -> None: ...
+    @typing.overload
+    def putAll(self, fieldArrayDictionary: 'FieldArrayDictionary'[_FieldArrayDictionary__T]) -> None: ...
+    def remove(self, string: str) -> bool:
+        """
+            remove an entry.
+        
+            Parameters:
+                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): key of the entry to remove
+        
+            Returns:
+                true if an entry has been removed, false if the key was not present
+        
+        
+        """
+        ...
+    def size(self) -> int:
+        """
+            Get the number of dictionary entries.
+        
+            Returns:
+                number of dictionary entries
+        
+        
+        """
+        ...
+    def toMap(self) -> java.util.Map[str, typing.List[_FieldArrayDictionary__T]]: ...
+    def toString(self) -> str:
+        """
+            Get a string representation of the dictionary.
+        
+            This string representation is intended for improving displays in debuggers only.
+        
+            Overrides:
+                :meth:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+        
+            Returns:
+                string representation of the dictionary
+        
+        
+        """
+        ...
+    def unmodifiableView(self) -> 'FieldArrayDictionary'[_FieldArrayDictionary__T]: ...
+    class Entry:
+        def getKey(self) -> str: ...
+        def getValue(self) -> typing.List[_FieldArrayDictionary__T]: ...
+        @typing.overload
+        def increment(self, doubleArray: typing.List[float]) -> None: ...
+        @typing.overload
+        def increment(self, tArray: typing.List[_FieldArrayDictionary__T]) -> None: ...
+        @typing.overload
+        def scaledIncrement(self, double: float, fieldArrayDictionary: 'FieldArrayDictionary.Entry') -> None: ...
+        @typing.overload
+        def scaledIncrement(self, t: _FieldArrayDictionary__T, fieldArrayDictionary: 'FieldArrayDictionary.Entry') -> None: ...
+        def size(self) -> int: ...
+        def zero(self) -> None: ...
 
 _FieldLegendrePolynomials__T = typing.TypeVar('_FieldLegendrePolynomials__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldLegendrePolynomials(typing.Generic[_FieldLegendrePolynomials__T]):
@@ -3679,7 +3968,7 @@ class SecularAndHarmonic:
     
         This class allows conversion from osculating parameters to mean parameters.
     """
-    def __init__(self, int: int, doubleArray: typing.List[float]): ...
+    def __init__(self, int: int, *double: float): ...
     def addPoint(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float) -> None:
         """
             Add a fitting point.
@@ -3846,7 +4135,7 @@ class SecularAndHarmonic:
         
         """
         ...
-    def resetFitting(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float]) -> None:
+    def resetFitting(self, absoluteDate: org.orekit.time.AbsoluteDate, *double: float) -> None:
         """
             Reset fitting.
         
@@ -3950,53 +4239,140 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
     
         Container for objects that apply to spans of time.
     
+        Time span maps can be seen either as an ordered collection of :class:`~org.orekit.utils.TimeSpanMap.Span` or as an
+        ordered collection of :class:`~org.orekit.utils.TimeSpanMap.Transition`. Both views are dual one to each other. A time
+        span extends from one transition to the next one, and a transition separates one time span from the next one. Each time
+        span contains one entry that is valid during the time span; this entry may be null if nothing is valid during this time
+        span.
+    
+        Typical uses of :class:`~org.orekit.utils.TimeSpanMap` are to hold piecewise data, like for example an orbit count that
+        changes at ascending nodes (in which case the entry would be an
+        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`), or a visibility status
+        between several objects (in which case the entry would be a
+        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Boolean?is`) or a drag coefficient that is
+        expected to be estimated daily or three-hourly (this is how :class:`~org.orekit.forces.drag.TimeSpanDragForce` is
+        implemented).
+    
+        Time span maps are built progressively. At first, they contain one :class:`~org.orekit.utils.TimeSpanMap.Span` only
+        whose validity extends from past infinity to future infinity. Then new entries are added one at a time, associated with
+        transition dates, in order to build up the complete map. The transition dates can be either the start of validity (when
+        calling :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter`), or the end of the validity (when calling
+        :meth:`~org.orekit.utils.TimeSpanMap.addValidBefore`). Entries are often added at one end only (and mainly in
+        chronological order), but this is not required. It is possible for example to first set up a map that cover a large
+        range (say one day), and then to insert intermediate dates using for example propagation and event detectors to carve
+        out some parts. This is akin to the way Binary Space Partitioning Trees work.
+    
+        Since 11.1, this class is thread-safe
+    
         Since:
             7.1
     """
     def __init__(self, t: _TimeSpanMap__T): ...
+    @typing.overload
+    def addValidAfter(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
+    @typing.overload
     def addValidAfter(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
+            Deprecated. as of 11.1, replaced by :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter`
             Add an entry valid after a limit date.
         
-            As an entry is valid, it truncates the validity of the neighboring entries already present in the map.
-        
-            The transition dates should be entered only once, either by a call to this method or by a call to
-            :meth:`~org.orekit.utils.TimeSpanMap.addValidBefore`. Repeating a transition date will lead to unexpected result and is
-            not supported.
-        
-            Using addValidAfter(entry, t) will make 'entry' valid [t, +∞[ (note the closed bracket).
+            Calling this method is equivalent to call :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter`.
         
             Parameters:
                 entry (:class:`~org.orekit.utils.TimeSpanMap`): entry to add
-                earliestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date after which the entry is valid (must be different from *all* dates already used for transitions)
+                earliestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date after which the entry is valid
+        
+        public :class:`~org.orekit.utils.TimeSpanMap.Span`<:class:`~org.orekit.utils.TimeSpanMap`> addValidAfter(:class:`~org.orekit.utils.TimeSpanMap` entry, :class:`~org.orekit.time.AbsoluteDate` earliestValidityDate, boolean erasesLater)
+        
+            Add an entry valid after a limit date.
+        
+            As an entry is valid, it truncates or overrides the validity of the neighboring entries already present in the map.
+        
+            If the map already contains transitions that occur earlier than :code:`earliestValidityDate`, the :code:`erasesEarlier`
+            parameter controls what to do with them. Lets consider the time span [tₖ ; tₖ₊₁[ associated with entry eₖ that
+            would have been valid at time :code:`earliestValidityDate` prior to the call to the method (i.e. tₖ <
+            :code:`earliestValidityDate` < tₖ₊₁).
+        
+              - if :code:`erasesEarlier` is :code:`true`, then all earlier transitions up to and including tₖ are erased, and the
+                :code:`entry` will be valid from past infinity to :code:`earliestValidityDate`
+              - if :code:`erasesEarlier` is :code:`false`, then all earlier transitions are preserved, and the :code:`entry` will be
+                valid from tₖ to :code:`earliestValidityDate`
+        
+        
+            In both cases, the existing entry eₖ time span will be truncated and will be valid only from
+            :code:`earliestValidityDate` to tₖ₊₁.
+        
+            Parameters:
+                entry (:class:`~org.orekit.utils.TimeSpanMap`): entry to add
+                earliestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date after which the entry is valid
+                erasesLater (boolean): if true, the entry erases all existing transitions that are later than :code:`earliestValidityDate`
+        
+            Returns:
+                span with added entry
+        
+            Since:
+                11.1
         
         
         """
         ...
+    @typing.overload
+    def addValidBefore(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
+    @typing.overload
     def addValidBefore(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
+            Deprecated. as of 11.1, replaced by :meth:`~org.orekit.utils.TimeSpanMap.addValidBefore`
             Add an entry valid before a limit date.
         
-            As an entry is valid, it truncates the validity of the neighboring entries already present in the map.
-        
-            The transition dates should be entered only once, either by a call to this method or by a call to
-            :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter`. Repeating a transition date will lead to unexpected result and is
-            not supported.
-        
-            Using addValidBefore(entry, t) will make 'entry' valid in ]-∞, t[ (note the open bracket).
+            Calling this method is equivalent to call :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter`.
         
             Parameters:
                 entry (:class:`~org.orekit.utils.TimeSpanMap`): entry to add
-                latestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date before which the entry is valid (must be different from *all* dates already used for transitions)
+                latestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date before which the entry is valid
+        
+        public :class:`~org.orekit.utils.TimeSpanMap.Span`<:class:`~org.orekit.utils.TimeSpanMap`> addValidBefore(:class:`~org.orekit.utils.TimeSpanMap` entry, :class:`~org.orekit.time.AbsoluteDate` latestValidityDate, boolean erasesEarlier)
+        
+            Add an entry valid before a limit date.
+        
+            As an entry is valid, it truncates or overrides the validity of the neighboring entries already present in the map.
+        
+            If the map already contains transitions that occur earlier than :code:`latestValidityDate`, the :code:`erasesEarlier`
+            parameter controls what to do with them. Lets consider the time span [tₖ ; tₖ₊₁[ associated with entry eₖ that
+            would have been valid at time :code:`latestValidityDate` prior to the call to the method (i.e. tₖ <
+            :code:`latestValidityDate` < tₖ₊₁).
+        
+              - if :code:`erasesEarlier` is :code:`true`, then all earlier transitions up to and including tₖ are erased, and the
+                :code:`entry` will be valid from past infinity to :code:`latestValidityDate`
+              - if :code:`erasesEarlier` is :code:`false`, then all earlier transitions are preserved, and the :code:`entry` will be
+                valid from tₖ to :code:`latestValidityDate`
+        
+        
+            In both cases, the existing entry eₖ time span will be truncated and will be valid only from
+            :code:`latestValidityDate` to tₖ₊₁.
+        
+            Parameters:
+                entry (:class:`~org.orekit.utils.TimeSpanMap`): entry to add
+                latestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date before which the entry is valid
+                erasesEarlier (boolean): if true, the entry erases all existing transitions that are earlier than :code:`latestValidityDate`
+        
+            Returns:
+                span with added entry
+        
+            Since:
+                11.1
         
         
         """
         ...
+    def addValidBetween(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
     def extractRange(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> 'TimeSpanMap'[_TimeSpanMap__T]: ...
     def forEach(self, consumer: typing.Union[java.util.function.Consumer[_TimeSpanMap__T], typing.Callable[[_TimeSpanMap__T], None]]) -> None: ...
     def get(self, absoluteDate: org.orekit.time.AbsoluteDate) -> _TimeSpanMap__T:
         """
             Get the entry valid at a specified date.
+        
+            The expected complexity is O(1) for successive calls with neighboring dates, which is the more frequent use in
+            propagation or orbit determination applications, and O(n) for random calls.
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): date at which the entry must be valid
@@ -4004,19 +4380,49 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
             Returns:
                 valid entry at specified date
         
+            Also see:
+                :meth:`~org.orekit.utils.TimeSpanMap.getSpan`
+        
         
         """
         ...
+    def getFirstSpan(self) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
+    def getFirstTransition(self) -> 'TimeSpanMap.Transition'[_TimeSpanMap__T]: ...
+    def getLastSpan(self) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
+    def getLastTransition(self) -> 'TimeSpanMap.Transition'[_TimeSpanMap__T]: ...
     def getSpan(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
+    def getSpansNumber(self) -> int:
+        """
+            Get the number of spans.
+        
+            The number of spans is always at least 1. The number of transitions is always 1 less than the number of spans.
+        
+            Returns:
+                number of spans
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
     def getTransitions(self) -> java.util.NavigableSet['TimeSpanMap.Transition'[_TimeSpanMap__T]]: ...
     class Span(typing.Generic[_TimeSpanMap__Span__S]):
         def getData(self) -> _TimeSpanMap__Span__S: ...
         def getEnd(self) -> org.orekit.time.AbsoluteDate: ...
+        def getEndTransition(self) -> 'TimeSpanMap.Transition'[_TimeSpanMap__Span__S]: ...
         def getStart(self) -> org.orekit.time.AbsoluteDate: ...
+        def getStartTransition(self) -> 'TimeSpanMap.Transition'[_TimeSpanMap__Span__S]: ...
+        def next(self) -> 'TimeSpanMap.Span'[_TimeSpanMap__Span__S]: ...
+        def previous(self) -> 'TimeSpanMap.Span'[_TimeSpanMap__Span__S]: ...
     class Transition(org.orekit.time.TimeStamped, typing.Generic[_TimeSpanMap__Transition__S]):
         def getAfter(self) -> _TimeSpanMap__Transition__S: ...
         def getBefore(self) -> _TimeSpanMap__Transition__S: ...
         def getDate(self) -> org.orekit.time.AbsoluteDate: ...
+        def getSpanAfter(self) -> 'TimeSpanMap.Span'[_TimeSpanMap__Transition__S]: ...
+        def getSpanBefore(self) -> 'TimeSpanMap.Span'[_TimeSpanMap__Transition__S]: ...
+        def next(self) -> 'TimeSpanMap.Transition'[_TimeSpanMap__Transition__S]: ...
+        def previous(self) -> 'TimeSpanMap.Transition'[_TimeSpanMap__Transition__S]: ...
 
 _TimeStampedCache__T = typing.TypeVar('_TimeStampedCache__T', bound=org.orekit.time.TimeStamped)  # <T>
 class TimeStampedCache(typing.Generic[_TimeStampedCache__T]):
@@ -4128,6 +4534,50 @@ class AbstractMultipleShooting(MultipleShooting):
                 patchNumber (int): Patch point with constraint
                 componentIndex (int): Component of the patch points which are constrained.
                 isFree (boolean): constraint value
+        
+        
+        """
+        ...
+
+class DateDriver(ParameterDriver, org.orekit.time.TimeStamped):
+    """
+    public class DateDriver extends :class:`~org.orekit.utils.ParameterDriver` implements :class:`~org.orekit.time.TimeStamped`
+    
+        :class:`~org.orekit.utils.ParameterDriver` allowing to drive a date.
+    
+        Since:
+            11.1
+    """
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, string: str, boolean: bool): ...
+    def getBaseDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the base (unshifted) date.
+        
+            Returns:
+                base (unshifted) date
+        
+        
+        """
+        ...
+    def getDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the shifted date.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
+        
+            Returns:
+                shifted date
+        
+        
+        """
+        ...
+    def isStart(self) -> bool:
+        """
+            Check if driver corresponds to a start date.
+        
+            Returns:
+                true if driver corresponds to a start date
         
         
         """
@@ -4322,7 +4772,7 @@ class ImmutableTimeStampedCache(TimeStampedCache[_ImmutableTimeStampedCache__T],
         suitable when all of the cached data is stored in memory. (For example, :class:`~org.orekit.time.UTCScale`) This class
         then provides convenient methods for accessing the data.
     """
-    def __init__(self, int: int, collection: typing.Union[java.util.Collection[_ImmutableTimeStampedCache__T], typing.Sequence[_ImmutableTimeStampedCache__T]]): ...
+    def __init__(self, int: int, collection: typing.Union[java.util.Collection[_ImmutableTimeStampedCache__T], typing.Sequence[_ImmutableTimeStampedCache__T], typing.Set[_ImmutableTimeStampedCache__T]]): ...
     _emptyCache__TS = typing.TypeVar('_emptyCache__TS', bound=org.orekit.time.TimeStamped)  # <TS>
     @staticmethod
     def emptyCache() -> 'ImmutableTimeStampedCache'[_emptyCache__TS]: ...
@@ -4523,7 +4973,7 @@ class TimeStampedAngularCoordinates(AngularCoordinates, org.orekit.time.TimeStam
         """
         ...
     @staticmethod
-    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, angularDerivativesFilter: AngularDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedAngularCoordinates'], typing.Sequence['TimeStampedAngularCoordinates']]) -> 'TimeStampedAngularCoordinates': ...
+    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, angularDerivativesFilter: AngularDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedAngularCoordinates'], typing.Sequence['TimeStampedAngularCoordinates'], typing.Set['TimeStampedAngularCoordinates']]) -> 'TimeStampedAngularCoordinates': ...
     def revert(self) -> 'TimeStampedAngularCoordinates':
         """
             Revert a rotation/rotation rate pair. Build a pair which reverse the effect of another pair.
@@ -4619,10 +5069,10 @@ class TimeStampedFieldAngularCoordinates(FieldAngularCoordinates[_TimeStampedFie
     _interpolate_1__T = typing.TypeVar('_interpolate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, angularDerivativesFilter: AngularDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedFieldAngularCoordinates'[_interpolate_0__T]], typing.Sequence['TimeStampedFieldAngularCoordinates'[_interpolate_0__T]]]) -> 'TimeStampedFieldAngularCoordinates'[_interpolate_0__T]: ...
+    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, angularDerivativesFilter: AngularDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedFieldAngularCoordinates'[_interpolate_0__T]], typing.Sequence['TimeStampedFieldAngularCoordinates'[_interpolate_0__T]], typing.Set['TimeStampedFieldAngularCoordinates'[_interpolate_0__T]]]) -> 'TimeStampedFieldAngularCoordinates'[_interpolate_0__T]: ...
     @typing.overload
     @staticmethod
-    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_1__T], angularDerivativesFilter: AngularDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedFieldAngularCoordinates'[_interpolate_1__T]], typing.Sequence['TimeStampedFieldAngularCoordinates'[_interpolate_1__T]]]) -> 'TimeStampedFieldAngularCoordinates'[_interpolate_1__T]: ...
+    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_1__T], angularDerivativesFilter: AngularDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedFieldAngularCoordinates'[_interpolate_1__T]], typing.Sequence['TimeStampedFieldAngularCoordinates'[_interpolate_1__T]], typing.Set['TimeStampedFieldAngularCoordinates'[_interpolate_1__T]]]) -> 'TimeStampedFieldAngularCoordinates'[_interpolate_1__T]: ...
     def revert(self) -> 'TimeStampedFieldAngularCoordinates'[_TimeStampedFieldAngularCoordinates__T]: ...
     @typing.overload
     def shiftedBy(self, double: float) -> 'TimeStampedFieldAngularCoordinates'[_TimeStampedFieldAngularCoordinates__T]: ...
@@ -4710,7 +5160,7 @@ class TimeStampedFieldPVCoordinates(FieldPVCoordinates[_TimeStampedFieldPVCoordi
     _interpolate_1__T = typing.TypeVar('_interpolate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_0__T], cartesianDerivativesFilter: CartesianDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedFieldPVCoordinates'[_interpolate_0__T]], typing.Sequence['TimeStampedFieldPVCoordinates'[_interpolate_0__T]]]) -> 'TimeStampedFieldPVCoordinates'[_interpolate_0__T]: ...
+    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_0__T], cartesianDerivativesFilter: CartesianDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedFieldPVCoordinates'[_interpolate_0__T]], typing.Sequence['TimeStampedFieldPVCoordinates'[_interpolate_0__T]], typing.Set['TimeStampedFieldPVCoordinates'[_interpolate_0__T]]]) -> 'TimeStampedFieldPVCoordinates'[_interpolate_0__T]: ...
     @typing.overload
     @staticmethod
     def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_1__T], cartesianDerivativesFilter: CartesianDerivativesFilter, stream: java.util.stream.Stream['TimeStampedFieldPVCoordinates'[_interpolate_1__T]]) -> 'TimeStampedFieldPVCoordinates'[_interpolate_1__T]: ...
@@ -4809,7 +5259,7 @@ class TimeStampedPVCoordinates(PVCoordinates, org.orekit.time.TimeStamped):
         ...
     @typing.overload
     @staticmethod
-    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: CartesianDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedPVCoordinates'], typing.Sequence['TimeStampedPVCoordinates']]) -> 'TimeStampedPVCoordinates': ...
+    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: CartesianDerivativesFilter, collection: typing.Union[java.util.Collection['TimeStampedPVCoordinates'], typing.Sequence['TimeStampedPVCoordinates'], typing.Set['TimeStampedPVCoordinates']]) -> 'TimeStampedPVCoordinates': ...
     @typing.overload
     @staticmethod
     def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: CartesianDerivativesFilter, stream: java.util.stream.Stream['TimeStampedPVCoordinates']) -> 'TimeStampedPVCoordinates': ...
@@ -4970,7 +5420,7 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
     @typing.overload
     def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> TimeStampedPVCoordinates: ...
     @typing.overload
-    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
+    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable], typing.Set[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
     @typing.overload
     def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, stream: java.util.stream.Stream['AbsolutePVCoordinates']) -> 'AbsolutePVCoordinates': ...
     @typing.overload
@@ -4978,7 +5428,7 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
     def interpolate(frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: CartesianDerivativesFilter, stream: java.util.stream.Stream['AbsolutePVCoordinates']) -> 'AbsolutePVCoordinates': ...
     @typing.overload
     @staticmethod
-    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: CartesianDerivativesFilter, collection: typing.Union[java.util.Collection[TimeStampedPVCoordinates], typing.Sequence[TimeStampedPVCoordinates]]) -> TimeStampedPVCoordinates: ...
+    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: CartesianDerivativesFilter, collection: typing.Union[java.util.Collection[TimeStampedPVCoordinates], typing.Sequence[TimeStampedPVCoordinates], typing.Set[TimeStampedPVCoordinates]]) -> TimeStampedPVCoordinates: ...
     @typing.overload
     @staticmethod
     def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: CartesianDerivativesFilter, stream: java.util.stream.Stream[TimeStampedPVCoordinates]) -> TimeStampedPVCoordinates: ...
@@ -5074,7 +5524,7 @@ class FieldAbsolutePVCoordinates(TimeStampedFieldPVCoordinates[_FieldAbsolutePVC
     _interpolate_3__T = typing.TypeVar('_interpolate_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _interpolate_4__T = typing.TypeVar('_interpolate_4__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldAbsolutePVCoordinates__T], typing.Sequence[_FieldAbsolutePVCoordinates__T]]) -> _FieldAbsolutePVCoordinates__T: ...
+    def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], collection: typing.Union[java.util.Collection[_FieldAbsolutePVCoordinates__T], typing.Sequence[_FieldAbsolutePVCoordinates__T], typing.Set[_FieldAbsolutePVCoordinates__T]]) -> _FieldAbsolutePVCoordinates__T: ...
     @typing.overload
     def interpolate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbsolutePVCoordinates__T], stream: java.util.stream.Stream['FieldAbsolutePVCoordinates'[_FieldAbsolutePVCoordinates__T]]) -> 'FieldAbsolutePVCoordinates'[_FieldAbsolutePVCoordinates__T]: ...
     @typing.overload
@@ -5082,7 +5532,7 @@ class FieldAbsolutePVCoordinates(TimeStampedFieldPVCoordinates[_FieldAbsolutePVC
     def interpolate(frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_2__T], cartesianDerivativesFilter: CartesianDerivativesFilter, stream: java.util.stream.Stream['FieldAbsolutePVCoordinates'[_interpolate_2__T]]) -> 'FieldAbsolutePVCoordinates'[_interpolate_2__T]: ...
     @typing.overload
     @staticmethod
-    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_3__T], cartesianDerivativesFilter: CartesianDerivativesFilter, collection: typing.Union[java.util.Collection[TimeStampedFieldPVCoordinates[_interpolate_3__T]], typing.Sequence[TimeStampedFieldPVCoordinates[_interpolate_3__T]]]) -> TimeStampedFieldPVCoordinates[_interpolate_3__T]: ...
+    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_3__T], cartesianDerivativesFilter: CartesianDerivativesFilter, collection: typing.Union[java.util.Collection[TimeStampedFieldPVCoordinates[_interpolate_3__T]], typing.Sequence[TimeStampedFieldPVCoordinates[_interpolate_3__T]], typing.Set[TimeStampedFieldPVCoordinates[_interpolate_3__T]]]) -> TimeStampedFieldPVCoordinates[_interpolate_3__T]: ...
     @typing.overload
     @staticmethod
     def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_4__T], cartesianDerivativesFilter: CartesianDerivativesFilter, stream: java.util.stream.Stream[TimeStampedFieldPVCoordinates[_interpolate_4__T]]) -> TimeStampedFieldPVCoordinates[_interpolate_4__T]: ...
@@ -5115,7 +5565,10 @@ class MultipleShooter(AbstractMultipleShooting):
             "TRAJECTORY DESIGN AND ORBIT MAINTENANCE STRATEGIES IN MULTI-BODY DYNAMICAL REGIMES by Thomas A. Pavlak, Purdue
             University"
     """
+    @typing.overload
     def __init__(self, list: java.util.List[org.orekit.propagation.SpacecraftState], list2: java.util.List[org.orekit.propagation.numerical.NumericalPropagator], list3: java.util.List[org.orekit.propagation.integration.AdditionalEquations], double: float, double2: float): ...
+    @typing.overload
+    def __init__(self, list: java.util.List[org.orekit.propagation.SpacecraftState], list2: java.util.List[org.orekit.propagation.numerical.NumericalPropagator], list3: java.util.List[org.orekit.propagation.numerical.EpochDerivativesEquations], double: float, double2: float, int: int): ...
 
 
 class __module_protocol__(typing.Protocol):
@@ -5128,11 +5581,14 @@ class __module_protocol__(typing.Protocol):
     AngularDerivativesFilter: typing.Type[AngularDerivativesFilter]
     CartesianDerivativesFilter: typing.Type[CartesianDerivativesFilter]
     Constants: typing.Type[Constants]
+    DateDriver: typing.Type[DateDriver]
     Differentiation: typing.Type[Differentiation]
+    DoubleArrayDictionary: typing.Type[DoubleArrayDictionary]
     ElevationMask: typing.Type[ElevationMask]
     ExtendedPVCoordinatesProvider: typing.Type[ExtendedPVCoordinatesProvider]
     FieldAbsolutePVCoordinates: typing.Type[FieldAbsolutePVCoordinates]
     FieldAngularCoordinates: typing.Type[FieldAngularCoordinates]
+    FieldArrayDictionary: typing.Type[FieldArrayDictionary]
     FieldLegendrePolynomials: typing.Type[FieldLegendrePolynomials]
     FieldPVCoordinates: typing.Type[FieldPVCoordinates]
     FieldPVCoordinatesProvider: typing.Type[FieldPVCoordinatesProvider]
@@ -5163,5 +5619,4 @@ class __module_protocol__(typing.Protocol):
     TimeStampedFieldPVCoordinates: typing.Type[TimeStampedFieldPVCoordinates]
     TimeStampedGenerator: typing.Type[TimeStampedGenerator]
     TimeStampedPVCoordinates: typing.Type[TimeStampedPVCoordinates]
-    class-use: org.orekit.utils.class-use.__module_protocol__
     units: org.orekit.utils.units.__module_protocol__

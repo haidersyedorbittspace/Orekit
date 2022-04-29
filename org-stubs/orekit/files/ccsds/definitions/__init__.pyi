@@ -2,7 +2,6 @@ import java.lang
 import java.util
 import org.orekit.bodies
 import org.orekit.data
-import org.orekit.files.ccsds.definitions.class-use
 import org.orekit.files.ccsds.utils
 import org.orekit.frames
 import org.orekit.time
@@ -89,6 +88,19 @@ class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
         
             Since:
                 10.1
+        
+        
+        """
+        ...
+    def getName(self) -> str:
+        """
+            Get the name of celestial body frame.
+        
+            Returns:
+                the name of celestial body frame
+        
+            Since:
+                11.1
         
         
         """
@@ -1238,6 +1250,13 @@ class Units:
         Hertz per second unit.
     
     """
+    ONE_PER_ER: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` ONE_PER_ER
+    
+        Earth radii reciprocal unit.
+    
+    """
 
 
 class __module_protocol__(typing.Protocol):
@@ -1258,4 +1277,3 @@ class __module_protocol__(typing.Protocol):
     TimeConverter: typing.Type[TimeConverter]
     TimeSystem: typing.Type[TimeSystem]
     Units: typing.Type[Units]
-    class-use: org.orekit.files.ccsds.definitions.class-use.__module_protocol__

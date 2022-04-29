@@ -3,7 +3,6 @@ import java.util.stream
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.forces
-import org.orekit.forces.drag.class-use
 import org.orekit.frames
 import org.orekit.models.earth.atmosphere
 import org.orekit.propagation
@@ -292,6 +291,7 @@ class TimeSpanDragForce(AbstractDragForceModel):
     def getEventsDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
     _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]: ...
+    def getFirstSpan(self) -> org.orekit.utils.TimeSpanMap.Span[DragSensitive]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def getTransitions(self) -> java.util.NavigableSet[org.orekit.utils.TimeSpanMap.Transition[DragSensitive]]: ...
 
@@ -304,4 +304,3 @@ class __module_protocol__(typing.Protocol):
     DragSensitive: typing.Type[DragSensitive]
     IsotropicDrag: typing.Type[IsotropicDrag]
     TimeSpanDragForce: typing.Type[TimeSpanDragForce]
-    class-use: org.orekit.forces.drag.class-use.__module_protocol__

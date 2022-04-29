@@ -2,7 +2,6 @@ import java.util
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.attitudes
-import org.orekit.forces.maneuvers.propulsion.class-use
 import org.orekit.frames
 import org.orekit.propagation
 import org.orekit.time
@@ -93,6 +92,23 @@ class PropulsionModel:
         """
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Initialization method. Called in when Maneuver.init(...) is called (from ForceModel.init(...))
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): initial spacecraft state (at the start of propagation).
+                target (:class:`~org.orekit.time.FieldAbsoluteDate`<T> target): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
+    @typing.overload
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialization method. Called in when Maneuver.init(...) is called (from ForceModel.init(...))
@@ -100,7 +116,6 @@ class PropulsionModel:
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial spacecraft state (at the start of propagation).
                 target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
-        
         
         """
         ...
@@ -1084,4 +1099,3 @@ class __module_protocol__(typing.Protocol):
     ThrustDirectionAndAttitudeProvider: typing.Type[ThrustDirectionAndAttitudeProvider]
     ThrustDirectionProvider: typing.Type[ThrustDirectionProvider]
     ThrustPropulsionModel: typing.Type[ThrustPropulsionModel]
-    class-use: org.orekit.forces.maneuvers.propulsion.class-use.__module_protocol__

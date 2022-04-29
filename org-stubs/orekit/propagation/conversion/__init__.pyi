@@ -10,8 +10,8 @@ import org.orekit.forces.gravity.potential
 import org.orekit.frames
 import org.orekit.orbits
 import org.orekit.propagation
+import org.orekit.propagation.analytical
 import org.orekit.propagation.analytical.tle
-import org.orekit.propagation.conversion.class-use
 import org.orekit.propagation.integration
 import org.orekit.propagation.numerical
 import org.orekit.propagation.semianalytical.dsst
@@ -202,7 +202,7 @@ class PropagatorConverter:
             6.0
     """
     @typing.overload
-    def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, stringArray: typing.List[str]) -> org.orekit.propagation.Propagator:
+    def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, *string: str) -> org.orekit.propagation.Propagator:
         """
             Convert a propagator into another one.
         
@@ -247,7 +247,7 @@ class PropagatorConverter:
     @typing.overload
     def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, list2: java.util.List[str]) -> org.orekit.propagation.Propagator: ...
     @typing.overload
-    def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, stringArray: typing.List[str]) -> org.orekit.propagation.Propagator: ...
+    def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, *string: str) -> org.orekit.propagation.Propagator: ...
     @typing.overload
     def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, list: java.util.List[str]) -> org.orekit.propagation.Propagator: ...
 
@@ -260,8 +260,23 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
         Since:
             7.1
     """
+    def addAdditionalDerivativesProvider(self, additionalDerivativesProvider: org.orekit.propagation.integration.AdditionalDerivativesProvider) -> None:
+        """
+            Add a set of user-specified equations to be integrated along with the orbit propagation (author Shiva Iyer).
+        
+            Parameters:
+                provider (:class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`): provider for additional derivatives
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
     def addAdditionalEquations(self, additionalEquations: org.orekit.propagation.integration.AdditionalEquations) -> None:
         """
+            Deprecated. as of 11.1, replaced by
+            :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.addAdditionalDerivativesProvider`
             Add a set of user-specified equations to be integrated along with the orbit propagation (author Shiva Iyer).
         
             Parameters:
@@ -466,11 +481,11 @@ class AbstractPropagatorConverter(PropagatorConverter):
             6.0
     """
     @typing.overload
-    def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, stringArray: typing.List[str]) -> org.orekit.propagation.Propagator: ...
+    def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, *string: str) -> org.orekit.propagation.Propagator: ...
     @typing.overload
     def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, list2: java.util.List[str]) -> org.orekit.propagation.Propagator: ...
     @typing.overload
-    def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, stringArray: typing.List[str]) -> org.orekit.propagation.Propagator: ...
+    def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, *string: str) -> org.orekit.propagation.Propagator: ...
     @typing.overload
     def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, list: java.util.List[str]) -> org.orekit.propagation.Propagator: ...
     def getAdaptedPropagator(self) -> org.orekit.propagation.Propagator:
@@ -874,6 +889,63 @@ class ThreeEighthesIntegratorBuilder(ODEIntegratorBuilder):
         """
         ...
 
+class BrouwerLyddanePropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagatorBuilder):
+    """
+    public class BrouwerLyddanePropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder` implements :class:`~org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder`
+    
+        Builder for Brouwer-Lyddane propagator.
+    
+        By default, Brouwer-Lyddane model considers only the perturbations due to zonal harmonics. However, for low Earth
+        orbits, the magnitude of the perturbative acceleration due to atmospheric drag can be significant. Warren Phipps' 1992
+        thesis considered the atmospheric drag by time derivatives of the *mean* mean anomaly using the catch-all coefficient
+        M2. Usually, M2 is adjusted during an orbit determination process and it represents the combination of all unmodeled
+        secular along-track effects (i.e. not just the atmospheric drag). The behavior of M2 is closed to the
+        :meth:`~org.orekit.propagation.analytical.tle.TLE.getBStar` parameter for the TLE. If the value of M2 is equal to
+        :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
+        considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit type. However, the value
+        of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/s².
+    
+        To estimate the M2 parameter, it is necessary to call the
+        :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.getPropagationParametersDrivers` method as follow:
+    
+        .. code-block: java
+        
+          for (ParameterDriver driver : builder.getPropagationParametersDrivers().getDrivers()) {
+             if (BrouwerLyddanePropagator.M2_NAME.equals(driver.getName())) {
+                driver.setSelected(true);
+             }
+          }
+         
+    
+        Since:
+            11.1
+    """
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, double3: float, double4: float, double5: float, double6: float, orbitType: org.orekit.orbits.OrbitType, positionAngle: org.orekit.orbits.PositionAngle, double7: float, double8: float): ...
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngle: org.orekit.orbits.PositionAngle, double: float, double2: float): ...
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngle: org.orekit.orbits.PositionAngle, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider, double2: float): ...
+    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
+    def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
+    def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.analytical.BrouwerLyddanePropagator:
+        """
+            Build a propagator.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator` in
+                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+        
+            Parameters:
+                normalizedParameters (double[]): normalized values for the selected parameters
+        
+            Returns:
+                an initialized propagator
+        
+        
+        """
+        ...
+
 class DSSTPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagatorBuilder):
     """
     public class DSSTPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder` implements :class:`~org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder`
@@ -899,7 +971,7 @@ class DSSTPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropaga
         
         """
         ...
-    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.DSSTKalmanModel: ...
+    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
     def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.DSSTBatchLSModel: ...
     def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.semianalytical.dsst.DSSTPropagator:
         """
@@ -949,6 +1021,40 @@ class DSSTPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropaga
         
         """
         ...
+    def getPropagationType(self) -> org.orekit.propagation.PropagationType:
+        """
+            Get the type of the orbit used for the propagation (mean or osculating).
+        
+            Returns:
+                the type of the orbit used for the propagation
+        
+        
+        """
+        ...
+    def getStateType(self) -> org.orekit.propagation.PropagationType:
+        """
+            Get the type of the elements used to define the orbital state (mean or osculating).
+        
+            Returns:
+                the type of the elements used to define the orbital state
+        
+        
+        """
+        ...
+    @typing.overload
+    def resetOrbit(self, orbit: org.orekit.orbits.Orbit) -> None:
+        """
+            Reset the orbit in the propagator builder.
+        
+            Parameters:
+                newOrbit (:class:`~org.orekit.orbits.Orbit`): newOrbit New orbit to set in the propagator builder
+                orbitType (:class:`~org.orekit.propagation.PropagationType`): orbit type (MEAN or OSCULATING)
+        
+        
+        """
+        ...
+    @typing.overload
+    def resetOrbit(self, orbit: org.orekit.orbits.Orbit, propagationType: org.orekit.propagation.PropagationType) -> None: ...
     def setMass(self, double: float) -> None:
         """
             Set the initial mass.
@@ -960,9 +1066,9 @@ class DSSTPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropaga
         """
         ...
 
-class EcksteinHechlerPropagatorBuilder(AbstractPropagatorBuilder):
+class EcksteinHechlerPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagatorBuilder):
     """
-    public class EcksteinHechlerPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+    public class EcksteinHechlerPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder` implements :class:`~org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder`
     
         Builder for Eckstein-Hechler propagator.
     
@@ -975,9 +1081,15 @@ class EcksteinHechlerPropagatorBuilder(AbstractPropagatorBuilder):
     def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngle: org.orekit.orbits.PositionAngle, double: float): ...
     @typing.overload
     def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngle: org.orekit.orbits.PositionAngle, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
+    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
+    def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
     def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.Propagator:
         """
             Build a propagator.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator` in
+                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Parameters:
                 normalizedParameters (double[]): normalized values for the selected parameters
@@ -1011,9 +1123,9 @@ class JacobianPropagatorConverter(AbstractPropagatorConverter):
     """
     def __init__(self, numericalPropagatorBuilder: 'NumericalPropagatorBuilder', double: float, int: int): ...
 
-class KeplerianPropagatorBuilder(AbstractPropagatorBuilder):
+class KeplerianPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagatorBuilder):
     """
-    public class KeplerianPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+    public class KeplerianPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder` implements :class:`~org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder`
     
         Builder for Keplerian propagator.
     
@@ -1024,9 +1136,15 @@ class KeplerianPropagatorBuilder(AbstractPropagatorBuilder):
     def __init__(self, orbit: org.orekit.orbits.Orbit, positionAngle: org.orekit.orbits.PositionAngle, double: float): ...
     @typing.overload
     def __init__(self, orbit: org.orekit.orbits.Orbit, positionAngle: org.orekit.orbits.PositionAngle, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
+    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
+    def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
     def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.Propagator:
         """
             Build a propagator.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator` in
+                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Parameters:
                 normalizedParameters (double[]): normalized values for the selected parameters
@@ -1142,7 +1260,11 @@ class TLEPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagat
     @typing.overload
     def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngle: org.orekit.orbits.PositionAngle, double: float): ...
     @typing.overload
+    def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngle: org.orekit.orbits.PositionAngle, double: float, double2: float, int: int): ...
+    @typing.overload
     def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngle: org.orekit.orbits.PositionAngle, double: float, dataContext: org.orekit.data.DataContext): ...
+    @typing.overload
+    def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngle: org.orekit.orbits.PositionAngle, double: float, dataContext: org.orekit.data.DataContext, double2: float, int: int): ...
     def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
     def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
     def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.analytical.tle.TLEPropagator:
@@ -1181,6 +1303,7 @@ class __module_protocol__(typing.Protocol):
     AbstractPropagatorConverter: typing.Type[AbstractPropagatorConverter]
     AdamsBashforthIntegratorBuilder: typing.Type[AdamsBashforthIntegratorBuilder]
     AdamsMoultonIntegratorBuilder: typing.Type[AdamsMoultonIntegratorBuilder]
+    BrouwerLyddanePropagatorBuilder: typing.Type[BrouwerLyddanePropagatorBuilder]
     ClassicalRungeKuttaIntegratorBuilder: typing.Type[ClassicalRungeKuttaIntegratorBuilder]
     DSSTPropagatorBuilder: typing.Type[DSSTPropagatorBuilder]
     DormandPrince54IntegratorBuilder: typing.Type[DormandPrince54IntegratorBuilder]
@@ -1203,4 +1326,3 @@ class __module_protocol__(typing.Protocol):
     PropagatorConverter: typing.Type[PropagatorConverter]
     TLEPropagatorBuilder: typing.Type[TLEPropagatorBuilder]
     ThreeEighthesIntegratorBuilder: typing.Type[ThreeEighthesIntegratorBuilder]
-    class-use: org.orekit.propagation.conversion.class-use.__module_protocol__

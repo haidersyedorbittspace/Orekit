@@ -5,7 +5,6 @@ import org.hipparchus.exception
 import org.orekit.data
 import org.orekit.errors
 import org.orekit.models.earth.atmosphere
-import org.orekit.models.earth.atmosphere.data.class-use
 import org.orekit.time
 import typing
 
@@ -333,7 +332,7 @@ class CssiSpaceWeatherDataLoader(org.orekit.data.DataLoader):
         def getLine(self) -> str: ...
         def getLineNumber(self) -> int: ...
         def readLine(self) -> str: ...
-        def readLineOrThrow(self, localizable: org.hipparchus.exception.Localizable, objectArray: typing.List[typing.Any]) -> str: ...
+        def readLineOrThrow(self, localizable: org.hipparchus.exception.Localizable, *object: typing.Any) -> str: ...
         def unableToParseLine(self, throwable: java.lang.Throwable) -> org.orekit.errors.OrekitException: ...
 
 class MarshallSolarActivityFutureEstimation(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.DataLoader, org.orekit.models.earth.atmosphere.DTM2000InputParameters, org.orekit.models.earth.atmosphere.NRLMSISE00InputParameters):
@@ -655,4 +654,3 @@ class __module_protocol__(typing.Protocol):
     CssiSpaceWeatherData: typing.Type[CssiSpaceWeatherData]
     CssiSpaceWeatherDataLoader: typing.Type[CssiSpaceWeatherDataLoader]
     MarshallSolarActivityFutureEstimation: typing.Type[MarshallSolarActivityFutureEstimation]
-    class-use: org.orekit.models.earth.atmosphere.data.class-use.__module_protocol__

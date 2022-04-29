@@ -6,7 +6,6 @@ import org.hipparchus
 import org.hipparchus.geometry
 import org.hipparchus.geometry.enclosing
 import org.hipparchus.geometry.euclidean.oned
-import org.hipparchus.geometry.euclidean.threed.class-use
 import org.hipparchus.geometry.euclidean.twod
 import org.hipparchus.geometry.partitioning
 import typing
@@ -1689,7 +1688,7 @@ class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclide
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float): ...
     @typing.overload
-    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]]], double: float): ...
+    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]]], double: float): ...
     @typing.overload
     def __init__(self, list: java.util.List['Vector3D'], list2: java.util.List[typing.List[int]], double: float): ...
     @typing.overload
@@ -2412,6 +2411,31 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D]
         
         """
         ...
+    def equalsIeee754(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two 3D vectors.
+        
+            If all coordinates of two 3D vectors are exactly the same, and none are :code:`NaN`, the two 3D vectors are considered
+            to be equal.
+        
+            In compliance with IEEE754 handling, if any coordinates of any of the two vectors are :code:`NaN`, then the vectors are
+            considered different. This implies that
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.NaN`.equals(:meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.NaN`)
+            returns :code:`false` despite the instance is checked against itself.
+        
+            Parameters:
+                other (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+        
+            Returns:
+                true if two 3D vector objects are equal, false if object is null, not an instance of Vector3D, or not equal to this
+                Vector3D instance
+        
+            Since:
+                2.1
+        
+        
+        """
+        ...
     def getAlpha(self) -> float:
         """
             Get the azimuth of the vector.
@@ -2784,4 +2808,3 @@ class __module_protocol__(typing.Protocol):
     SubPlane: typing.Type[SubPlane]
     Vector3D: typing.Type[Vector3D]
     Vector3DFormat: typing.Type[Vector3DFormat]
-    class-use: org.hipparchus.geometry.euclidean.threed.class-use.__module_protocol__

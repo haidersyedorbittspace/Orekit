@@ -3,12 +3,10 @@ import org.hipparchus.linear
 import org.hipparchus.optim
 import org.hipparchus.optim.nonlinear.vector.leastsquares
 import org.hipparchus.util
-import org.orekit.estimation.leastsquares.class-use
 import org.orekit.estimation.measurements
 import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.conversion
-import org.orekit.propagation.integration
 import org.orekit.utils
 import typing
 
@@ -24,7 +22,10 @@ class AbstractBatchLSModel(org.hipparchus.optim.nonlinear.vector.leastsquares.Mu
         Since:
             11.0
     """
-    def __init__(self, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, abstractJacobiansMapperArray: typing.List[org.orekit.propagation.integration.AbstractJacobiansMapper], modelObserver: 'ModelObserver'): ...
+    @typing.overload
+    def __init__(self, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: 'ModelObserver'): ...
+    @typing.overload
+    def __init__(self, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, matricesHarvesterArray: typing.List[org.orekit.propagation.MatricesHarvester], modelObserver: 'ModelObserver'): ...
     def createPropagators(self, realVector: org.hipparchus.linear.RealVector) -> typing.List[org.orekit.propagation.Propagator]:
         """
             Create the propagators and parameters corresponding to an evaluation point.
@@ -65,6 +66,22 @@ class AbstractBatchLSModel(org.hipparchus.optim.nonlinear.vector.leastsquares.Mu
         
             Returns:
                 iterations count
+        
+        
+        """
+        ...
+    def getSelectedOrbitalParametersDriversForBuilder(self, int: int) -> org.orekit.utils.ParameterDriversList:
+        """
+            Get the selected orbital drivers for a propagatorBuilder.
+        
+            Parameters:
+                iBuilder (int): index of the builder in the builders' array
+        
+            Returns:
+                the list of selected orbital drivers for propagatorBuilder of index iBuilder
+        
+            Since:
+                11.1
         
         
         """
@@ -127,7 +144,7 @@ class BatchLSEstimator:
         Since:
             8.0
     """
-    def __init__(self, leastSquaresOptimizer: org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder]): ...
+    def __init__(self, leastSquaresOptimizer: org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer, *orbitDeterminationPropagatorBuilder: org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder): ...
     def addMeasurement(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]) -> None:
         """
             Add a measurement.
@@ -511,17 +528,16 @@ class SequentialBatchLSEstimator(BatchLSEstimator):
         Since:
             11.0
     """
-    def __init__(self, sequentialGaussNewtonOptimizer: org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder]): ...
+    def __init__(self, sequentialGaussNewtonOptimizer: org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer, *orbitDeterminationPropagatorBuilder: org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder): ...
 
 class TLEBatchLSModel(AbstractBatchLSModel):
     """
-    public class TLEBatchLSModel extends :class:`~org.orekit.estimation.leastsquares.AbstractBatchLSModel`
+    Deprecated. 
+    as of 11.1, replaced by :class:`~org.orekit.estimation.leastsquares.BatchLSModel`
+    :class:`~org.orekit.estimation.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class TLEBatchLSModel extends :class:`~org.orekit.estimation.leastsquares.AbstractBatchLSModel`
     
         Bridge between :class:`~org.orekit.estimation.measurements.ObservedMeasurement` and
         :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem?is`.
-    
-        This class is an adaption of the :class:`~org.orekit.estimation.leastsquares.BatchLSModel` class but for the
-        :class:`~org.orekit.propagation.analytical.tle.TLEPropagator`.
     
         Since:
             11.0
@@ -540,4 +556,3 @@ class __module_protocol__(typing.Protocol):
     ModelObserver: typing.Type[ModelObserver]
     SequentialBatchLSEstimator: typing.Type[SequentialBatchLSEstimator]
     TLEBatchLSModel: typing.Type[TLEBatchLSModel]
-    class-use: org.orekit.estimation.leastsquares.class-use.__module_protocol__

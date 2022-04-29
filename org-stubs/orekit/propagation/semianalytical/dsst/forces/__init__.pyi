@@ -10,7 +10,6 @@ import org.orekit.models.earth.atmosphere
 import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.events
-import org.orekit.propagation.semianalytical.dsst.forces.class-use
 import org.orekit.propagation.semianalytical.dsst.utilities
 import org.orekit.time
 import org.orekit.utils
@@ -128,6 +127,25 @@ class DSSTForceModel:
         """
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Initialize the force model at the start of propagation.
+        
+            The default implementation of this method does nothing.
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): spacecraft state at the start of propagation.
+                target (:class:`~org.orekit.time.FieldAbsoluteDate`<T> target): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
+    @typing.overload
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialize the force model at the start of propagation.
@@ -140,7 +158,6 @@ class DSSTForceModel:
         
             Since:
                 11.0
-        
         
         """
         ...
@@ -163,7 +180,7 @@ class DSSTForceModel:
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -191,7 +208,7 @@ class DSSTForceModel:
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], fieldSpacecraftStateArray: typing.List[org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 _FieldForceModelContext__T = typing.TypeVar('_FieldForceModelContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldForceModelContext(typing.Generic[_FieldForceModelContext__T]):
@@ -404,6 +421,26 @@ class AbstractGaussianContribution(DSSTForceModel):
         """
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Initialize the force model at the start of propagation.
+        
+            The default implementation of this method does nothing.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.init` in
+                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): spacecraft state at the start of propagation.
+                target (:class:`~org.orekit.time.FieldAbsoluteDate`<T> target): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+        
+        """
+        ...
+    @typing.overload
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialize the force model at the start of propagation.
@@ -417,7 +454,6 @@ class AbstractGaussianContribution(DSSTForceModel):
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
                 target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
-        
         
         """
         ...
@@ -444,7 +480,7 @@ class AbstractGaussianContribution(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -480,7 +516,7 @@ class AbstractGaussianContribution(DSSTForceModel):
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], fieldSpacecraftStateArray: typing.List[org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class AbstractGaussianContributionContext(ForceModelContext):
     """
@@ -705,7 +741,7 @@ class DSSTNewtonianAttraction(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -741,7 +777,7 @@ class DSSTNewtonianAttraction(DSSTForceModel):
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], fieldSpacecraftStateArray: typing.List[org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class DSSTNewtonianAttractionContext(ForceModelContext):
     """
@@ -909,7 +945,7 @@ class DSSTTesseral(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -945,7 +981,7 @@ class DSSTTesseral(DSSTForceModel):
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], fieldSpacecraftStateArray: typing.List[org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class DSSTTesseralContext(ForceModelContext):
     """
@@ -1241,7 +1277,7 @@ class DSSTThirdBody(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -1277,7 +1313,7 @@ class DSSTThirdBody(DSSTForceModel):
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], fieldSpacecraftStateArray: typing.List[org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class DSSTThirdBodyContext(ForceModelContext):
     """
@@ -1642,7 +1678,7 @@ class DSSTZonal(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -1678,7 +1714,7 @@ class DSSTZonal(DSSTForceModel):
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], fieldSpacecraftStateArray: typing.List[org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class DSSTZonalContext(ForceModelContext):
     """
@@ -2812,4 +2848,3 @@ class __module_protocol__(typing.Protocol):
     FieldShortPeriodTerms: typing.Type[FieldShortPeriodTerms]
     ForceModelContext: typing.Type[ForceModelContext]
     ShortPeriodTerms: typing.Type[ShortPeriodTerms]
-    class-use: org.orekit.propagation.semianalytical.dsst.forces.class-use.__module_protocol__

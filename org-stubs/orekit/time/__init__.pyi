@@ -7,7 +7,6 @@ import org.hipparchus
 import org.orekit.data
 import org.orekit.frames
 import org.orekit.gnss
-import org.orekit.time.class-use
 import org.orekit.utils
 import typing
 
@@ -544,6 +543,7 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
         
             Also see:
                 :meth:`~org.orekit.time.DateTimeComponents.toStringRfc3339`,
+                :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`,
                 :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`
         
         
@@ -571,6 +571,7 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
         
         """
         ...
+    @typing.overload
     def toStringWithoutUtcOffset(self) -> str:
         """
             Get a string representation of the date-time without the offset from UTC. The format used is ISO6801, except without the
@@ -580,7 +581,34 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
                 a string representation of the date-time.
         
             Also see:
+                :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`,
                 :meth:`~org.orekit.time.DateTimeComponents.toString`, :meth:`~org.orekit.time.DateTimeComponents.toStringRfc3339`
+        
+        """
+        ...
+    @typing.overload
+    def toStringWithoutUtcOffset(self, int: int, int2: int) -> str:
+        """
+            Return a string representation of this date-time, rounded to the given precision.
+        
+            The format used is ISO8601 without the UTC offset.
+        
+            Parameters:
+                minuteDuration (int): 59, 60, 61, or 62 seconds depending on the date being close to a leap second introduction and the magnitude of the leap
+                    second.
+                fractionDigits (int): the number of digits to include after the decimal point in the string representation of the seconds. The date and time
+                    is first rounded as necessary. :code:`fractionDigits` must be greater than or equal to :code:`0`.
+        
+            Returns:
+                string representation of this date, time, and UTC offset
+        
+            Since:
+                11.1
+        
+            Also see:
+                :meth:`~org.orekit.time.DateTimeComponents.toStringRfc3339`,
+                :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`,
+                :meth:`~org.orekit.time.DateTimeComponents.toString`
         
         
         """
@@ -615,7 +643,7 @@ class FieldTimeInterpolable(typing.Generic[_FieldTimeInterpolable__T, _FieldTime
     @typing.overload
     def interpolate(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldTimeInterpolable__KK], stream: java.util.stream.Stream[_FieldTimeInterpolable__T]) -> _FieldTimeInterpolable__T: ...
     @typing.overload
-    def interpolate(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldTimeInterpolable__KK], collection: typing.Union[java.util.Collection[_FieldTimeInterpolable__T], typing.Sequence[_FieldTimeInterpolable__T]]) -> _FieldTimeInterpolable__T: ...
+    def interpolate(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldTimeInterpolable__KK], collection: typing.Union[java.util.Collection[_FieldTimeInterpolable__T], typing.Sequence[_FieldTimeInterpolable__T], typing.Set[_FieldTimeInterpolable__T]]) -> _FieldTimeInterpolable__T: ...
 
 _FieldTimeShiftable__T = typing.TypeVar('_FieldTimeShiftable__T', bound=FieldTimeInterpolable)  # <T>
 _FieldTimeShiftable__KK = typing.TypeVar('_FieldTimeShiftable__KK', bound=org.hipparchus.CalculusFieldElement)  # <KK>
@@ -1187,7 +1215,7 @@ class TimeInterpolable(typing.Generic[_TimeInterpolable__T]):
     @typing.overload
     def interpolate(self, absoluteDate: 'AbsoluteDate', stream: java.util.stream.Stream[_TimeInterpolable__T]) -> _TimeInterpolable__T: ...
     @typing.overload
-    def interpolate(self, absoluteDate: 'AbsoluteDate', collection: typing.Union[java.util.Collection[_TimeInterpolable__T], typing.Sequence[_TimeInterpolable__T]]) -> _TimeInterpolable__T: ...
+    def interpolate(self, absoluteDate: 'AbsoluteDate', collection: typing.Union[java.util.Collection[_TimeInterpolable__T], typing.Sequence[_TimeInterpolable__T], typing.Set[_TimeInterpolable__T]]) -> _TimeInterpolable__T: ...
 
 class TimeScalarFunction:
     """
@@ -1792,7 +1820,7 @@ class TimeScales:
         """
         ...
     @staticmethod
-    def of(collection: typing.Union[java.util.Collection[OffsetModel], typing.Sequence[OffsetModel]], biFunction: typing.Union[java.util.function.BiFunction[org.orekit.utils.IERSConventions, 'TimeScales', java.util.Collection[org.orekit.frames.EOPEntry]], typing.Callable[[org.orekit.utils.IERSConventions, 'TimeScales'], java.util.Collection[org.orekit.frames.EOPEntry]]]) -> 'TimeScales': ...
+    def of(collection: typing.Union[java.util.Collection[OffsetModel], typing.Sequence[OffsetModel], typing.Set[OffsetModel]], biFunction: typing.Union[java.util.function.BiFunction[org.orekit.utils.IERSConventions, 'TimeScales', java.util.Collection[org.orekit.frames.EOPEntry]], typing.Callable[[org.orekit.utils.IERSConventions, 'TimeScales'], java.util.Collection[org.orekit.frames.EOPEntry]]]) -> 'TimeScales': ...
 
 class TimeScalesFactory(java.io.Serializable):
     """
@@ -2923,6 +2951,35 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
                 :meth:`~org.orekit.time.https:.tools.ietf.org.html.rfc3339#page`,
                 :meth:`~org.orekit.time.DateTimeComponents.toStringRfc3339`, :meth:`~org.orekit.time.AbsoluteDate.toString`,
                 :meth:`~org.orekit.time.AbsoluteDate.getComponents`
+        
+        
+        """
+        ...
+    def toStringWithoutUtcOffset(self, timeScale: TimeScale, int: int) -> str:
+        """
+            Return a string representation of this date-time, rounded to the given precision.
+        
+            The format used is ISO8601 without the UTC offset.
+        
+            Calling :code:`toStringWithoutUtcOffset(DataContext.getDefault().getTimeScales().getUTC(), 3)` will emulate the behavior
+            of :meth:`~org.orekit.time.AbsoluteDate.toString` in Orekit 10 and earlier. Note this method is more accurate as it
+            correctly handles rounding during leap seconds.
+        
+            Parameters:
+                timeScale (:class:`~org.orekit.time.TimeScale`): to use to compute components.
+                fractionDigits (int): the number of digits to include after the decimal point in the string representation of the seconds. The date and time
+                    is first rounded as necessary. :code:`fractionDigits` must be greater than or equal to :code:`0`.
+        
+            Returns:
+                string representation of this date, time, and UTC offset
+        
+            Since:
+                11.1
+        
+            Also see:
+                :meth:`~org.orekit.time.AbsoluteDate.toString`, :meth:`~org.orekit.time.AbsoluteDate.toStringRfc3339`,
+                :meth:`~org.orekit.time.DateTimeComponents.toString`,
+                :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`
         
         
         """
@@ -6406,4 +6463,3 @@ class __module_protocol__(typing.Protocol):
     UTCTAIHistoryFilesLoader: typing.Type[UTCTAIHistoryFilesLoader]
     UTCTAIOffset: typing.Type[UTCTAIOffset]
     UTCTAIOffsetsLoader: typing.Type[UTCTAIOffsetsLoader]
-    class-use: org.orekit.time.class-use.__module_protocol__

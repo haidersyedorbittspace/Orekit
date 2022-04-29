@@ -2,8 +2,8 @@ import java.lang
 import java.util
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.data
-import org.orekit.files.sinex.class-use
 import org.orekit.time
+import org.orekit.utils
 import typing
 
 
@@ -49,10 +49,51 @@ class Station:
     
         Station model.
     
+        Since Orekit 11.1, this class handles multiple site antenna eccentricity. The
+        :meth:`~org.orekit.files.sinex.Station.getEccentricities` method provides the last known eccentricity values. The
+        :meth:`~org.orekit.files.sinex.Station.getEccentricities` method can be used to access the site antenna eccentricity
+        values for a given epoch.
+    
         Since:
             10.3
     """
     def __init__(self): ...
+    def addStationEccentricitiesValidAfter(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Add a station eccentricity vector entry valid after a limit date.
+        
+        
+            Using :code:`addStationEccentricitiesValidAfter(entry, t)` will make :code:`entry` valid in [t, +∞[ (note the closed
+            bracket).
+        
+            Parameters:
+                entry (:class:`~org.orekit.files.sinex.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): station eccentricity vector entry
+                earliestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date after which the entry is valid (must be different from **all** dates already used for transitions)
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
+    def addStationEccentricitiesValidBefore(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Add a station eccentricity vector entry valid before a limit date.
+        
+        
+            Using :code:`addStationEccentricitiesValidBefore(entry, t)` will make :code:`entry` valid in ]-∞, t[ (note the open
+            bracket).
+        
+            Parameters:
+                entry (:class:`~org.orekit.files.sinex.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): station eccentricity vector entry
+                latestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date before which the entry is valid (must be different from **all** dates already used for transitions)
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
     def getDomes(self) -> str:
         """
             Get the site DOMES number.
@@ -73,18 +114,41 @@ class Station:
         
         """
         ...
+    @typing.overload
     def getEccentricities(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
-            Get the station antenna eccentricities.
+            Get the last known station antenna eccentricities.
         
-            Vector convention: X-Y-Z or UP-NORTH-EAST
+            Vector convention: X-Y-Z or UP-NORTH-EAST. See :meth:`~org.orekit.files.sinex.Station.getEccRefSystem` method.
         
             Returns:
                 station antenna eccentricities (m)
         
+        """
+        ...
+    @typing.overload
+    def getEccentricities(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the station antenna eccentricities for the given epoch.
+        
+            Vector convention: X-Y-Z or UP-NORTH-EAST. See :meth:`~org.orekit.files.sinex.Station.getEccRefSystem` method.
+        
+            If there is no eccentricity values for the given epoch, an exception is thrown. It is possible to access the last known
+            values using the :meth:`~org.orekit.files.sinex.Station.getEccentricities` method.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): epoch
+        
+            Returns:
+                station antenna eccentricities (m)
+        
+            Since:
+                11.1
+        
         
         """
         ...
+    def getEccentricitiesTimeSpanMap(self) -> org.orekit.utils.TimeSpanMap[org.hipparchus.geometry.euclidean.threed.Vector3D]: ...
     def getEpoch(self) -> org.orekit.time.AbsoluteDate:
         """
             Get the coordinates reference epoch.
@@ -167,7 +231,7 @@ class Station:
         ...
     def setEccentricities(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> None:
         """
-            Set the station antenna eccentricities.
+            Set the last known station antenna eccentricities.
         
             Parameters:
                 eccentricities (:class:`~org.orekit.files.sinex.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the eccenticities to set (m)
@@ -257,4 +321,3 @@ class __module_protocol__(typing.Protocol):
 
     SinexLoader: typing.Type[SinexLoader]
     Station: typing.Type[Station]
-    class-use: org.orekit.files.sinex.class-use.__module_protocol__

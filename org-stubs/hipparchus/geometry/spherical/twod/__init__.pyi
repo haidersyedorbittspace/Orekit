@@ -5,7 +5,6 @@ import org.hipparchus.geometry.enclosing
 import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.geometry.partitioning
 import org.hipparchus.geometry.spherical.oned
-import org.hipparchus.geometry.spherical.twod.class-use
 import typing
 
 
@@ -441,8 +440,8 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D']):
             If all coordinates of two points are exactly the same, and none are :code:`Double.NaN`, the two points are considered to
             be equal.
         
-            :code:`NaN` coordinates are considered to affect globally the vector and be equals to each other - i.e, if either (or
-            all) coordinates of the 2D vector are equal to :code:`Double.NaN`, the 2D vector is equal to
+            :code:`NaN` coordinates are considered to affect globally the point and be equals to each other - i.e, if either (or
+            all) coordinates of the point are equal to :code:`Double.NaN`, the point is equal to
             :meth:`~org.hipparchus.geometry.spherical.twod.S2Point.NaN`.
         
             Overrides:
@@ -455,6 +454,31 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D']):
             Returns:
                 true if two points on the 2-sphere objects are equal, false if object is null, not an instance of S2Point, or not equal
                 to this S2Point instance
+        
+        
+        """
+        ...
+    def equalsIeee754(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two points on the 2-sphere.
+        
+            If all coordinates of two points are exactly the same, and none are :code:`Double.NaN`, the two points are considered to
+            be equal.
+        
+            In compliance with IEEE754 handling, if any coordinates of any of the two points are :code:`NaN`, then the points are
+            considered different. This implies that
+            :meth:`~org.hipparchus.geometry.spherical.twod.S2Point.NaN`.equals(:meth:`~org.hipparchus.geometry.spherical.twod.S2Point.NaN`)
+            returns :code:`false` despite the instance is checked against itself.
+        
+            Parameters:
+                other (:class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+        
+            Returns:
+                true if two points objects are equal, false if object is null, not an instance of S2Point, or not equal to this S2Point
+                instance
+        
+            Since:
+                2.1
         
         
         """
@@ -510,7 +534,7 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D']):
         ...
     def hashCode(self) -> int:
         """
-            Get a hashCode for the 2D vector.
+            Get a hashCode for the point.
         
             All NaN values have the same hash code.
         
@@ -635,9 +659,9 @@ class SphericalPolygonsSet(org.hipparchus.geometry.partitioning.AbstractRegion[S
     @typing.overload
     def __init__(self, double: float): ...
     @typing.overload
-    def __init__(self, double: float, s2PointArray: typing.List[S2Point]): ...
+    def __init__(self, double: float, *s2Point: S2Point): ...
     @typing.overload
-    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Sphere2D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Sphere2D]]], double: float): ...
+    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Sphere2D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Sphere2D]], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane[Sphere2D]]], double: float): ...
     @typing.overload
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
     @typing.overload
@@ -709,4 +733,3 @@ class __module_protocol__(typing.Protocol):
     SphericalPolygonsSet: typing.Type[SphericalPolygonsSet]
     SubCircle: typing.Type[SubCircle]
     Vertex: typing.Type[Vertex]
-    class-use: org.hipparchus.geometry.spherical.twod.class-use.__module_protocol__

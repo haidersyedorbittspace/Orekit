@@ -6,7 +6,6 @@ import java.util.regex
 import jpype.protocol
 import org.hipparchus
 import org.orekit.bodies
-import org.orekit.data.class-use
 import org.orekit.forces.gravity.potential
 import org.orekit.frames
 import org.orekit.models.earth
@@ -881,7 +880,7 @@ class PoissonSeries:
     """
     def __init__(self, polynomialNutation: 'PolynomialNutation', map: typing.Union[java.util.Map[int, 'SeriesTerm'], typing.Mapping[int, 'SeriesTerm']]): ...
     @staticmethod
-    def compile(poissonSeriesArray: typing.List['PoissonSeries']) -> 'PoissonSeries.CompiledSeries': ...
+    def compile(*poissonSeries: 'PoissonSeries') -> 'PoissonSeries.CompiledSeries': ...
     def getNonPolynomialSize(self) -> int:
         """
             Get the number of different terms in the non-polynomial part.
@@ -1240,7 +1239,7 @@ class PolynomialNutation(java.io.Serializable):
         Also see:
             :class:`~org.orekit.data.PoissonSeries`, :meth:`~serialized`
     """
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, *double: float): ...
     _derivative_1__T = typing.TypeVar('_derivative_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def derivative(self, double: float) -> float:
@@ -1642,9 +1641,9 @@ class ClasspathCrawler(DataProvider):
             :class:`~org.orekit.data.DataProvidersManager`
     """
     @typing.overload
-    def __init__(self, classLoader: java.lang.ClassLoader, stringArray: typing.List[str]): ...
+    def __init__(self, classLoader: java.lang.ClassLoader, *string: str): ...
     @typing.overload
-    def __init__(self, stringArray: typing.List[str]): ...
+    def __init__(self, *string: str): ...
     def feed(self, pattern: java.util.regex.Pattern, dataLoader: DataLoader, dataProvidersManager: DataProvidersManager) -> bool:
         """
             Feed a data file loader by browsing the data collection.
@@ -2366,7 +2365,7 @@ class FilesListCrawler(AbstractListCrawler[java.io.File]):
         Also see:
             :class:`~org.orekit.data.DataProvidersManager`
     """
-    def __init__(self, fileArray: typing.List[java.io.File]): ...
+    def __init__(self, *file: typing.Union[java.io.File, jpype.protocol.SupportsPath]): ...
 
 class NetworkCrawler(AbstractListCrawler[java.net.URL]):
     """
@@ -2403,7 +2402,7 @@ class NetworkCrawler(AbstractListCrawler[java.net.URL]):
         Also see:
             :class:`~org.orekit.data.DataProvidersManager`
     """
-    def __init__(self, uRLArray: typing.List[java.net.URL]): ...
+    def __init__(self, *uRL: java.net.URL): ...
     def setTimeout(self, int: int) -> None:
         """
             Set the timeout for connection.
@@ -2449,4 +2448,3 @@ class __module_protocol__(typing.Protocol):
     SimpleTimeStampedTableParser: typing.Type[SimpleTimeStampedTableParser]
     UnixCompressFilter: typing.Type[UnixCompressFilter]
     ZipJarCrawler: typing.Type[ZipJarCrawler]
-    class-use: org.orekit.data.class-use.__module_protocol__

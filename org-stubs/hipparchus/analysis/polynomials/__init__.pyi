@@ -2,7 +2,6 @@ import java.io
 import org.hipparchus
 import org.hipparchus.analysis
 import org.hipparchus.analysis.differentiation
-import org.hipparchus.analysis.polynomials.class-use
 import typing
 
 
@@ -469,8 +468,8 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
     def value(self, t: _value_2__T) -> _value_2__T: ...
     class Parametric(org.hipparchus.analysis.ParametricUnivariateFunction):
         def __init__(self): ...
-        def gradient(self, double: float, doubleArray: typing.List[float]) -> typing.List[float]: ...
-        def value(self, double: float, doubleArray: typing.List[float]) -> float: ...
+        def gradient(self, double: float, *double2: float) -> typing.List[float]: ...
+        def value(self, double: float, *double2: float) -> float: ...
 
 class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction):
     """
@@ -944,4 +943,3 @@ class __module_protocol__(typing.Protocol):
     PolynomialFunctionNewtonForm: typing.Type[PolynomialFunctionNewtonForm]
     PolynomialSplineFunction: typing.Type[PolynomialSplineFunction]
     PolynomialsUtils: typing.Type[PolynomialsUtils]
-    class-use: org.hipparchus.analysis.polynomials.class-use.__module_protocol__

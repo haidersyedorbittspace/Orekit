@@ -3,7 +3,6 @@ import java.util
 import org.orekit.data
 import org.orekit.files.ccsds.ndm
 import org.orekit.files.ccsds.ndm.odm
-import org.orekit.files.ccsds.ndm.odm.oem.class-use
 import org.orekit.files.ccsds.section
 import org.orekit.files.ccsds.utils
 import org.orekit.files.ccsds.utils.generation
@@ -921,7 +920,12 @@ class StreamingOemWriter(java.lang.AutoCloseable):
             :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.public.ccsds.org.Pubs.500x0g4.pdf`,
             :class:`~org.orekit.files.ccsds.ndm.odm.oem.OemWriter`
     """
+    @typing.overload
     def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, oemWriter: OemWriter, header: org.orekit.files.ccsds.section.Header, oemMetadata: OemMetadata): ...
+    @typing.overload
+    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, oemWriter: OemWriter, header: org.orekit.files.ccsds.section.Header, oemMetadata: OemMetadata, boolean: bool): ...
+    @typing.overload
+    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, oemWriter: OemWriter, header: org.orekit.files.ccsds.section.Header, oemMetadata: OemMetadata, boolean: bool, boolean2: bool): ...
     def close(self) -> None: ...
     def newSegment(self) -> 'StreamingOemWriter.SegmentWriter':
         """
@@ -957,4 +961,3 @@ class __module_protocol__(typing.Protocol):
     OemSegment: typing.Type[OemSegment]
     OemWriter: typing.Type[OemWriter]
     StreamingOemWriter: typing.Type[StreamingOemWriter]
-    class-use: org.orekit.files.ccsds.ndm.odm.oem.class-use.__module_protocol__

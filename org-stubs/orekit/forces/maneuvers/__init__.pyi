@@ -4,7 +4,7 @@ import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.attitudes
 import org.orekit.forces
-import org.orekit.forces.maneuvers.class-use
+import org.orekit.forces.maneuvers.jacobians
 import org.orekit.forces.maneuvers.propulsion
 import org.orekit.forces.maneuvers.trigger
 import org.orekit.frames
@@ -281,6 +281,24 @@ class Maneuver(org.orekit.forces.AbstractForceModel):
         
         """
         ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Initialize the force model at the start of propagation. This method will be called before any calls to
+            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`,
+            :meth:`~org.orekit.forces.ForceModel.acceleration` or :meth:`~org.orekit.forces.ForceModel.acceleration`
+        
+            The default implementation of this method does nothing.
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): spacecraft state at the start of propagation.
+                target (:class:`~org.orekit.time.FieldAbsoluteDate`<T> target): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+        
+        """
+        ...
+    @typing.overload
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialize the force model at the start of propagation. This method will be called before any calls to
@@ -292,7 +310,6 @@ class Maneuver(org.orekit.forces.AbstractForceModel):
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
                 target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
-        
         
         """
         ...
@@ -455,6 +472,9 @@ class ConfigurableLowThrustManeuver(Maneuver):
         Since:
             10.2
     """
+    @typing.overload
+    def __init__(self, thrustDirectionAndAttitudeProvider: org.orekit.forces.maneuvers.propulsion.ThrustDirectionAndAttitudeProvider, maneuverTriggers: org.orekit.forces.maneuvers.trigger.ManeuverTriggers, double: float, double2: float): ...
+    @typing.overload
     def __init__(self, thrustDirectionAndAttitudeProvider: org.orekit.forces.maneuvers.propulsion.ThrustDirectionAndAttitudeProvider, abstractDetector: org.orekit.propagation.events.AbstractDetector[org.orekit.propagation.events.EventDetector], abstractDetector2: org.orekit.propagation.events.AbstractDetector[org.orekit.propagation.events.EventDetector], double: float, double2: float): ...
     def getISP(self) -> float:
         """
@@ -659,6 +679,6 @@ class __module_protocol__(typing.Protocol):
     ImpulseManeuver: typing.Type[ImpulseManeuver]
     Maneuver: typing.Type[Maneuver]
     SmallManeuverAnalyticalModel: typing.Type[SmallManeuverAnalyticalModel]
-    class-use: org.orekit.forces.maneuvers.class-use.__module_protocol__
+    jacobians: org.orekit.forces.maneuvers.jacobians.__module_protocol__
     propulsion: org.orekit.forces.maneuvers.propulsion.__module_protocol__
     trigger: org.orekit.forces.maneuvers.trigger.__module_protocol__

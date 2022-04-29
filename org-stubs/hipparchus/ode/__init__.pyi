@@ -6,7 +6,6 @@ import org.hipparchus.analysis
 import org.hipparchus.analysis.solvers
 import org.hipparchus.complex
 import org.hipparchus.exception
-import org.hipparchus.ode.class-use
 import org.hipparchus.ode.events
 import org.hipparchus.ode.nonstiff
 import org.hipparchus.ode.sampling
@@ -1818,7 +1817,7 @@ class VariationalEquation:
     @typing.overload
     def __init__(self, expandableODE: ExpandableODE, oDEJacobiansProvider: 'ODEJacobiansProvider'): ...
     @typing.overload
-    def __init__(self, expandableODE: ExpandableODE, ordinaryDifferentialEquation: OrdinaryDifferentialEquation, doubleArray: typing.List[float], parametersController: 'ParametersController', parameterConfigurationArray: typing.List[ParameterConfiguration]): ...
+    def __init__(self, expandableODE: ExpandableODE, ordinaryDifferentialEquation: OrdinaryDifferentialEquation, doubleArray: typing.List[float], parametersController: 'ParametersController', *parameterConfiguration: ParameterConfiguration): ...
     def extractMainSetJacobian(self, oDEState: ODEState) -> typing.List[typing.List[float]]:
         """
             Extract the Jacobian matrix with respect to state.
@@ -2580,7 +2579,6 @@ class __module_protocol__(typing.Protocol):
     SecondOrderODE: typing.Type[SecondOrderODE]
     SecondaryODE: typing.Type[SecondaryODE]
     VariationalEquation: typing.Type[VariationalEquation]
-    class-use: org.hipparchus.ode.class-use.__module_protocol__
     events: org.hipparchus.ode.events.__module_protocol__
     nonstiff: org.hipparchus.ode.nonstiff.__module_protocol__
     sampling: org.hipparchus.ode.sampling.__module_protocol__

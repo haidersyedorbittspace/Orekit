@@ -3,7 +3,6 @@ import org.hipparchus
 import org.hipparchus.ode.events
 import org.orekit.propagation
 import org.orekit.propagation.events
-import org.orekit.propagation.events.handlers.class-use
 import org.orekit.time
 import typing
 
@@ -94,7 +93,10 @@ class FieldEventHandler(typing.Generic[_FieldEventHandler__KK, _FieldEventHandle
             6.1
     """
     def eventOccurred(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventHandler__T], kK: _FieldEventHandler__KK, boolean: bool) -> org.hipparchus.ode.events.Action: ...
+    @typing.overload
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventHandler__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventHandler__T]) -> None: ...
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventHandler__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventHandler__T], kK: _FieldEventHandler__KK) -> None: ...
     def resetState(self, kK: _FieldEventHandler__KK, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventHandler__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldEventHandler__T]: ...
 
 _ContinueOnEvent__T = typing.TypeVar('_ContinueOnEvent__T', bound=org.orekit.propagation.events.EventDetector)  # <T>
@@ -156,7 +158,7 @@ class EventMultipleHandler(EventHandler[_EventMultipleHandler__D], typing.Generi
     """
     def __init__(self): ...
     def addHandler(self, eventHandler: EventHandler[_EventMultipleHandler__D]) -> 'EventMultipleHandler'[_EventMultipleHandler__D]: ...
-    def addHandlers(self, eventHandlerArray: typing.List[EventHandler[_EventMultipleHandler__D]]) -> 'EventMultipleHandler'[_EventMultipleHandler__D]: ...
+    def addHandlers(self, *eventHandler: EventHandler[_EventMultipleHandler__D]) -> 'EventMultipleHandler'[_EventMultipleHandler__D]: ...
     def eventOccurred(self, spacecraftState: org.orekit.propagation.SpacecraftState, d: _EventMultipleHandler__D, boolean: bool) -> org.hipparchus.ode.events.Action:
         """
             eventOccurred method mirrors the same interface method as in :class:`~org.orekit.propagation.events.EventDetector` and
@@ -528,4 +530,3 @@ class __module_protocol__(typing.Protocol):
     StopOnDecreasing: typing.Type[StopOnDecreasing]
     StopOnEvent: typing.Type[StopOnEvent]
     StopOnIncreasing: typing.Type[StopOnIncreasing]
-    class-use: org.orekit.propagation.events.handlers.class-use.__module_protocol__
