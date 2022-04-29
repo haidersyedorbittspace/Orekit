@@ -1,5 +1,5 @@
 import org.hipparchus.analysis
-import org.hipparchus.class-use
+import org.hipparchus.clustering
 import org.hipparchus.complex
 import org.hipparchus.dfp
 import org.hipparchus.distribution
@@ -14,6 +14,7 @@ import org.hipparchus.optim
 import org.hipparchus.random
 import org.hipparchus.special
 import org.hipparchus.stat
+import org.hipparchus.transform
 import org.hipparchus.util
 import typing
 
@@ -36,7 +37,7 @@ class Field(typing.Generic[_Field__T]):
             Get the multiplicative identity of the field.
         
             The multiplicative identity is the element e :sub:`1` of the field such that for all elements a of the field, the
-            equalities a × e :sub:`1` = e :sub:`1` × a = a hold.
+            equalities a Ã— e :sub:`1` = e :sub:`1` Ã— a = a hold.
         
             Returns:
                 multiplicative identity of the field
@@ -376,12 +377,12 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         ...
     def getPi(self) -> _CalculusFieldElement__T:
         """
-            Get the Archimedes constant π.
+            Get the Archimedes constant Ï€.
         
             Archimedes constant is the ratio of a circle's circumference to its diameter.
         
             Returns:
-                Archimedes constant π
+                Archimedes constant Ï€
         
             Since:
                 2.0
@@ -862,7 +863,7 @@ class __module_protocol__(typing.Protocol):
     Field: typing.Type[Field]
     FieldElement: typing.Type[FieldElement]
     analysis: org.hipparchus.analysis.__module_protocol__
-    class-use: org.hipparchus.class-use.__module_protocol__
+    clustering: org.hipparchus.clustering.__module_protocol__
     complex: org.hipparchus.complex.__module_protocol__
     dfp: org.hipparchus.dfp.__module_protocol__
     distribution: org.hipparchus.distribution.__module_protocol__
@@ -877,4 +878,5 @@ class __module_protocol__(typing.Protocol):
     random: org.hipparchus.random.__module_protocol__
     special: org.hipparchus.special.__module_protocol__
     stat: org.hipparchus.stat.__module_protocol__
+    transform: org.hipparchus.transform.__module_protocol__
     util: org.hipparchus.util.__module_protocol__

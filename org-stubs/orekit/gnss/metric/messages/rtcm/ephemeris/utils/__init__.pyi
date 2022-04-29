@@ -1,4 +1,3 @@
-import org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.class-use
 import typing
 
 
@@ -25,7 +24,7 @@ class AccuracyProvider:
 
 class GlonassUserRangeAccuracy(AccuracyProvider):
     """
-    public class GlonassUserRangeAccuracy extends :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
+    public class GlonassUserRangeAccuracy extends Object implements :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
     
         Enumerate for GLONASS User Range Accuracy.
     
@@ -38,8 +37,8 @@ class GlonassUserRangeAccuracy(AccuracyProvider):
             Get the accuracy of the ephemeris data from an accuracy index.
         
             Specified by:
-                :meth:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider.getAccuracy` in
-                interface :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
+                :meth:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider.getAccuracy`Â in
+                interfaceÂ :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
         
             Returns:
                 accuracy in meters
@@ -50,7 +49,7 @@ class GlonassUserRangeAccuracy(AccuracyProvider):
 
 class SignalInSpaceAccuracy(AccuracyProvider):
     """
-    public class SignalInSpaceAccuracy extends :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
+    public class SignalInSpaceAccuracy extends Object implements :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
     
         Signal-In-Space Accuracy (SISA).
     
@@ -66,8 +65,8 @@ class SignalInSpaceAccuracy(AccuracyProvider):
             Get the accuracy of the ephemeris data from an accuracy index.
         
             Specified by:
-                :meth:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider.getAccuracy` in
-                interface :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
+                :meth:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider.getAccuracy`Â in
+                interfaceÂ :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
         
             Returns:
                 accuracy in meters
@@ -78,7 +77,7 @@ class SignalInSpaceAccuracy(AccuracyProvider):
 
 class UserRangeAccuracy(AccuracyProvider):
     """
-    public class UserRangeAccuracy extends :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
+    public class UserRangeAccuracy extends Object implements :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
     
         User Range Accuracy.
     
@@ -94,8 +93,8 @@ class UserRangeAccuracy(AccuracyProvider):
             Get the accuracy of the ephemeris data from an accuracy index.
         
             Specified by:
-                :meth:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider.getAccuracy` in
-                interface :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
+                :meth:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider.getAccuracy`Â in
+                interfaceÂ :class:`~org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.AccuracyProvider`
         
             Returns:
                 accuracy in meters
@@ -112,4 +111,3 @@ class __module_protocol__(typing.Protocol):
     GlonassUserRangeAccuracy: typing.Type[GlonassUserRangeAccuracy]
     SignalInSpaceAccuracy: typing.Type[SignalInSpaceAccuracy]
     UserRangeAccuracy: typing.Type[UserRangeAccuracy]
-    class-use: org.orekit.gnss.metric.messages.rtcm.ephemeris.utils.class-use.__module_protocol__

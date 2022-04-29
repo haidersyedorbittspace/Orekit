@@ -8,7 +8,6 @@ import org.orekit.data
 import org.orekit.estimation.measurements.gnss
 import org.orekit.gnss.antenna
 import org.orekit.gnss.attitude
-import org.orekit.gnss.class-use
 import org.orekit.gnss.clock
 import org.orekit.gnss.metric
 import org.orekit.gnss.navigation
@@ -22,7 +21,7 @@ import typing
 
 class AppliedDCBS:
     """
-    public class AppliedDCBS extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class AppliedDCBS extends Object
     
         Corrections of Differential Code Biases (DCBs) applied. Contains information on the programs used to correct the
         observations in RINEX or clock files for differential code biases.
@@ -61,7 +60,7 @@ class AppliedDCBS:
 
 class AppliedPCVS:
     """
-    public class AppliedPCVS extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class AppliedPCVS extends Object
     
         Corrections of antenna phase center variations (PCVs) applied. Contains information on the programs used to correct the
         observations in RINEX or clock files for antenna phase center variations.
@@ -100,7 +99,7 @@ class AppliedPCVS:
 
 class CombinedObservationData:
     """
-    public class CombinedObservationData extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CombinedObservationData extends Object
     
         Combined observation data.
     
@@ -154,7 +153,7 @@ class CombinedObservationData:
 
 class CombinedObservationDataSet(org.orekit.time.TimeStamped):
     """
-    public class CombinedObservationDataSet extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`
+    public class CombinedObservationDataSet extends Object implements :class:`~org.orekit.time.TimeStamped`
     
         Combined observation data set.
     
@@ -222,7 +221,7 @@ class CombinedObservationDataSet(org.orekit.time.TimeStamped):
 
 class DOP:
     """
-    public class DOP extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class DOP extends Object
     
         This class is a container for the result of a single DOP computation.
     
@@ -316,7 +315,7 @@ class DOP:
 
 class DOPComputer:
     """
-    public class DOPComputer extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class DOPComputer extends Object
     
         This class aims at computing the dilution of precision.
     
@@ -330,7 +329,7 @@ class DOPComputer:
     """
     public static final double DOP_MIN_ELEVATION
     
-        Minimum elevation : 0°.
+        Minimum elevation : 0Â°.
     
         Also see:
             :meth:`~constant`
@@ -343,7 +342,7 @@ class DOPComputer:
         """
             Creates a DOP computer for one location.
         
-            A minimum elevation of 0° is taken into account to compute visibility between the location and the GNSS spacecrafts.
+            A minimum elevation of 0Â° is taken into account to compute visibility between the location and the GNSS spacecrafts.
         
             Parameters:
                 shape (:class:`~org.orekit.bodies.OneAxisEllipsoid`): the body shape on which the location is defined
@@ -414,7 +413,7 @@ class DOPComputer:
 
 class Frequency(java.lang.Enum['Frequency']):
     """
-    public enum Frequency extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.Frequency`>
+    public enum Frequency extends Enum<:class:`~org.orekit.gnss.Frequency`>
     
         Enumerate for GNSS frequencies.
     
@@ -441,6 +440,9 @@ class Frequency(java.lang.Enum['Frequency']):
     B01: typing.ClassVar['Frequency'] = ...
     B02: typing.ClassVar['Frequency'] = ...
     B03: typing.ClassVar['Frequency'] = ...
+    B04: typing.ClassVar['Frequency'] = ...
+    B05: typing.ClassVar['Frequency'] = ...
+    B08: typing.ClassVar['Frequency'] = ...
     J01: typing.ClassVar['Frequency'] = ...
     J02: typing.ClassVar['Frequency'] = ...
     J05: typing.ClassVar['Frequency'] = ...
@@ -535,14 +537,14 @@ class Frequency(java.lang.Enum['Frequency']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -568,7 +570,7 @@ class Frequency(java.lang.Enum['Frequency']):
 
 class HatanakaCompressFilter(org.orekit.data.DataFilter):
     """
-    public class HatanakaCompressFilter extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.data.DataFilter`
+    public class HatanakaCompressFilter extends Object implements :class:`~org.orekit.data.DataFilter`
     
         Decompression filter for Hatanaka compressed RINEX files.
     
@@ -616,7 +618,7 @@ class HatanakaCompressFilter(org.orekit.data.DataFilter):
 
 class MeasurementType(java.lang.Enum['MeasurementType']):
     """
-    public enum MeasurementType extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.MeasurementType`>
+    public enum MeasurementType extends Enum<:class:`~org.orekit.gnss.MeasurementType`>
     
         Enumerate for measurement type.
     
@@ -640,14 +642,14 @@ class MeasurementType(java.lang.Enum['MeasurementType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -673,7 +675,7 @@ class MeasurementType(java.lang.Enum['MeasurementType']):
 
 class ObservationData:
     """
-    public class ObservationData extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class ObservationData extends Object
     
         Observation Data.
     
@@ -724,7 +726,7 @@ class ObservationData:
 
 class ObservationDataSet(org.orekit.time.TimeStamped):
     """
-    public class ObservationDataSet extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`
+    public class ObservationDataSet extends Object implements :class:`~org.orekit.time.TimeStamped`
     
         Observation Data set.
     
@@ -792,7 +794,7 @@ class ObservationDataSet(org.orekit.time.TimeStamped):
 
 class ObservationType(java.lang.Enum['ObservationType']):
     """
-    public enum ObservationType extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.ObservationType`>
+    public enum ObservationType extends Enum<:class:`~org.orekit.gnss.ObservationType`>
     
         Enumerate for all the Observation Types for Rinex 2 and 3. For Rinex 2, there is an two-character enumerate composed of
         the Observation Code (C,P,L,D,S) and the Frequency code (1,2,5,6,7,8). For Rinex 3 there is a three-character enumerate
@@ -832,6 +834,7 @@ class ObservationType(java.lang.Enum['ObservationType']):
     C1A: typing.ClassVar['ObservationType'] = ...
     C1B: typing.ClassVar['ObservationType'] = ...
     C1C: typing.ClassVar['ObservationType'] = ...
+    C1D: typing.ClassVar['ObservationType'] = ...
     C1I: typing.ClassVar['ObservationType'] = ...
     C1L: typing.ClassVar['ObservationType'] = ...
     C1M: typing.ClassVar['ObservationType'] = ...
@@ -873,15 +876,20 @@ class ObservationType(java.lang.Enum['ObservationType']):
     C6C: typing.ClassVar['ObservationType'] = ...
     C6E: typing.ClassVar['ObservationType'] = ...
     C6I: typing.ClassVar['ObservationType'] = ...
-    C6Q: typing.ClassVar['ObservationType'] = ...
     C6L: typing.ClassVar['ObservationType'] = ...
+    C6Q: typing.ClassVar['ObservationType'] = ...
     C6S: typing.ClassVar['ObservationType'] = ...
     C6X: typing.ClassVar['ObservationType'] = ...
     C6Z: typing.ClassVar['ObservationType'] = ...
+    C7D: typing.ClassVar['ObservationType'] = ...
     C7I: typing.ClassVar['ObservationType'] = ...
+    C7P: typing.ClassVar['ObservationType'] = ...
     C7Q: typing.ClassVar['ObservationType'] = ...
     C7X: typing.ClassVar['ObservationType'] = ...
+    C7Z: typing.ClassVar['ObservationType'] = ...
+    C8D: typing.ClassVar['ObservationType'] = ...
     C8I: typing.ClassVar['ObservationType'] = ...
+    C8P: typing.ClassVar['ObservationType'] = ...
     C8Q: typing.ClassVar['ObservationType'] = ...
     C8X: typing.ClassVar['ObservationType'] = ...
     C9A: typing.ClassVar['ObservationType'] = ...
@@ -896,6 +904,7 @@ class ObservationType(java.lang.Enum['ObservationType']):
     D1A: typing.ClassVar['ObservationType'] = ...
     D1B: typing.ClassVar['ObservationType'] = ...
     D1C: typing.ClassVar['ObservationType'] = ...
+    D1D: typing.ClassVar['ObservationType'] = ...
     D1I: typing.ClassVar['ObservationType'] = ...
     D1L: typing.ClassVar['ObservationType'] = ...
     D1M: typing.ClassVar['ObservationType'] = ...
@@ -943,10 +952,15 @@ class ObservationType(java.lang.Enum['ObservationType']):
     D6S: typing.ClassVar['ObservationType'] = ...
     D6X: typing.ClassVar['ObservationType'] = ...
     D6Z: typing.ClassVar['ObservationType'] = ...
+    D7D: typing.ClassVar['ObservationType'] = ...
     D7I: typing.ClassVar['ObservationType'] = ...
+    D7P: typing.ClassVar['ObservationType'] = ...
     D7Q: typing.ClassVar['ObservationType'] = ...
     D7X: typing.ClassVar['ObservationType'] = ...
+    D7Z: typing.ClassVar['ObservationType'] = ...
+    D8D: typing.ClassVar['ObservationType'] = ...
     D8I: typing.ClassVar['ObservationType'] = ...
+    D8P: typing.ClassVar['ObservationType'] = ...
     D8Q: typing.ClassVar['ObservationType'] = ...
     D8X: typing.ClassVar['ObservationType'] = ...
     D9A: typing.ClassVar['ObservationType'] = ...
@@ -961,6 +975,7 @@ class ObservationType(java.lang.Enum['ObservationType']):
     L1A: typing.ClassVar['ObservationType'] = ...
     L1B: typing.ClassVar['ObservationType'] = ...
     L1C: typing.ClassVar['ObservationType'] = ...
+    L1D: typing.ClassVar['ObservationType'] = ...
     L1I: typing.ClassVar['ObservationType'] = ...
     L1L: typing.ClassVar['ObservationType'] = ...
     L1M: typing.ClassVar['ObservationType'] = ...
@@ -1008,10 +1023,15 @@ class ObservationType(java.lang.Enum['ObservationType']):
     L6S: typing.ClassVar['ObservationType'] = ...
     L6X: typing.ClassVar['ObservationType'] = ...
     L6Z: typing.ClassVar['ObservationType'] = ...
+    L7D: typing.ClassVar['ObservationType'] = ...
     L7I: typing.ClassVar['ObservationType'] = ...
+    L7P: typing.ClassVar['ObservationType'] = ...
     L7Q: typing.ClassVar['ObservationType'] = ...
     L7X: typing.ClassVar['ObservationType'] = ...
+    L7Z: typing.ClassVar['ObservationType'] = ...
+    L8D: typing.ClassVar['ObservationType'] = ...
     L8I: typing.ClassVar['ObservationType'] = ...
+    L8P: typing.ClassVar['ObservationType'] = ...
     L8Q: typing.ClassVar['ObservationType'] = ...
     L8X: typing.ClassVar['ObservationType'] = ...
     L9A: typing.ClassVar['ObservationType'] = ...
@@ -1022,6 +1042,7 @@ class ObservationType(java.lang.Enum['ObservationType']):
     S1A: typing.ClassVar['ObservationType'] = ...
     S1B: typing.ClassVar['ObservationType'] = ...
     S1C: typing.ClassVar['ObservationType'] = ...
+    S1D: typing.ClassVar['ObservationType'] = ...
     S1I: typing.ClassVar['ObservationType'] = ...
     S1L: typing.ClassVar['ObservationType'] = ...
     S1M: typing.ClassVar['ObservationType'] = ...
@@ -1069,10 +1090,15 @@ class ObservationType(java.lang.Enum['ObservationType']):
     S6S: typing.ClassVar['ObservationType'] = ...
     S6X: typing.ClassVar['ObservationType'] = ...
     S6Z: typing.ClassVar['ObservationType'] = ...
+    S7D: typing.ClassVar['ObservationType'] = ...
     S7I: typing.ClassVar['ObservationType'] = ...
+    S7P: typing.ClassVar['ObservationType'] = ...
     S7Q: typing.ClassVar['ObservationType'] = ...
     S7X: typing.ClassVar['ObservationType'] = ...
+    S7Z: typing.ClassVar['ObservationType'] = ...
+    S8D: typing.ClassVar['ObservationType'] = ...
     S8I: typing.ClassVar['ObservationType'] = ...
+    S8P: typing.ClassVar['ObservationType'] = ...
     S8Q: typing.ClassVar['ObservationType'] = ...
     S8X: typing.ClassVar['ObservationType'] = ...
     S9A: typing.ClassVar['ObservationType'] = ...
@@ -1129,14 +1155,14 @@ class ObservationType(java.lang.Enum['ObservationType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1162,7 +1188,7 @@ class ObservationType(java.lang.Enum['ObservationType']):
 
 class RinexObservationHeader:
     """
-    public class RinexObservationHeader extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class RinexObservationHeader extends Object
     
         Container for Rinex observation file header.
     
@@ -1489,7 +1515,7 @@ class RinexObservationHeader:
 
 class RinexObservationLoader:
     """
-    public class RinexObservationLoader extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class RinexObservationLoader extends Object
     
         Loader for Rinex measurements files.
     
@@ -1499,20 +1525,13 @@ class RinexObservationLoader:
             9.2
     
         Also see:
-            :class:`~org.orekit.gnss.ftp:.igs.org.pub.data.format.rinex2.txt`,
-            :class:`~org.orekit.gnss.ftp:.igs.org.pub.data.format.rinex210.txt`,
-            :class:`~org.orekit.gnss.ftp:.igs.org.pub.data.format.rinex211.txt`, `unofficial rinex 2.12
-            <http://www.aiub.unibe.ch/download/rinex/rinex212.txt>`, `unofficial rinex 2.20
-            <http://www.aiub.unibe.ch/download/rinex/rnx_leo.txt>`,
-            :class:`~org.orekit.gnss.ftp:.igs.org.pub.data.format.rinex300.pdf`,
-            :class:`~org.orekit.gnss.ftp:.igs.org.pub.data.format.rinex301.pdf`,
-            :class:`~org.orekit.gnss.ftp:.igs.org.pub.data.format.rinex302.pdf`,
-            :class:`~org.orekit.gnss.ftp:.igs.org.pub.data.format.rinex303.pdf`,
-            :class:`~org.orekit.gnss.ftp:.igs.org.pub.data.format.rinex304.pdf`
+            rinex 2.0, rinex 2.10, rinex 2.11, `unofficial rinex 2.12 <http://www.aiub.unibe.ch/download/rinex/rinex212.txt>`,
+            `unofficial rinex 2.20 <http://www.aiub.unibe.ch/download/rinex/rnx_leo.txt>`, rinex 3.00, rinex 3.01, rinex 3.02, rinex
+            3.03, rinex 3.04
     """
     DEFAULT_RINEX_2_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_RINEX_2_SUPPORTED_NAMES
+    public static final String DEFAULT_RINEX_2_SUPPORTED_NAMES
     
         Default supported files name pattern for rinex 2 observation files.
     
@@ -1523,7 +1542,7 @@ class RinexObservationLoader:
     """
     DEFAULT_RINEX_3_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_RINEX_3_SUPPORTED_NAMES
+    public static final String DEFAULT_RINEX_3_SUPPORTED_NAMES
     
         Default supported files name pattern for rinex 3 observation files.
     
@@ -1565,8 +1584,7 @@ class SEMParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.DataL
         <http://www.navcen.uscg.gov/?pageName=gpsSem>`.
     
         The format of the files holding SEM almanacs is not precisely specified, so the parsing rules have been deduced from the
-        downloadable files at `NAVCEN <http://www.navcen.uscg.gov/?pageName=gpsAlmanacs>` and at
-        :class:`~org.orekit.gnss.https:.celestrak.com.GPS.almanac.SEM`.
+        downloadable files at `NAVCEN <http://www.navcen.uscg.gov/?pageName=gpsAlmanacs>` and at CelesTrak.
     
         Since:
             8.0
@@ -1576,15 +1594,24 @@ class SEMParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.DataL
     @typing.overload
     def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScales: org.orekit.time.TimeScales): ...
     def getAlmanacs(self) -> java.util.List[org.orekit.propagation.analytical.gnss.data.GPSAlmanac]: ...
-    def getPRNNumbers(self) -> java.util.List[int]: ...
+    def getPRNNumbers(self) -> java.util.List[int]:
+        """
+            Gets the PRN numbers of all the :class:`~org.orekit.propagation.analytical.gnss.data.GPSAlmanac` read from the file.
+        
+            Returns:
+                the PRN numbers of all the :class:`~org.orekit.propagation.analytical.gnss.data.GPSAlmanac` read from the file
+        
+        
+        """
+        ...
     def getSupportedNames(self) -> str:
         """
             Description copied from class: :meth:`~org.orekit.data.AbstractSelfFeedingLoader.getSupportedNames`
             Get the supported names regular expression.
         
             Overrides:
-                :meth:`~org.orekit.data.AbstractSelfFeedingLoader.getSupportedNames` in
-                class :class:`~org.orekit.data.AbstractSelfFeedingLoader`
+                :meth:`~org.orekit.data.AbstractSelfFeedingLoader.getSupportedNames`Â in
+                classÂ :class:`~org.orekit.data.AbstractSelfFeedingLoader`
         
             Returns:
                 the supported names.
@@ -1604,7 +1631,7 @@ class SEMParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.DataL
         
             This feature is useful when the file selection is already set up by the :class:`~org.orekit.data.DataProvidersManager`
             configuration.
-        public void loadData(:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.io.InputStream?is` input, :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` name) throws :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.io.IOException?is`, :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.text.ParseException?is`, :class:`~org.orekit.errors.OrekitException`
+        public void loadData(InputStream input, String name) throws IOException, ParseException, :class:`~org.orekit.errors.OrekitException`
         
             Description copied from interface: :meth:`~org.orekit.data.DataLoader.loadData`
             Load data from a stream.
@@ -1613,12 +1640,12 @@ class SEMParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.DataL
                 :meth:`~org.orekit.data.DataLoader.loadData` in interface :class:`~org.orekit.data.DataLoader`
         
             Parameters:
-                input (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.io.InputStream?is`): data input stream
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the file (or zip entry)
+                input (InputStream): data input stream
+                name (String): name of the file (or zip entry)
         
             Raises:
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.io.IOException?is`: if data can't be read
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.text.ParseException?is`: if data can't be parsed or if some loader specific error occurs
+                : if data can't be read
+                : if data can't be parsed or if some loader specific error occurs
                 :class:`~org.orekit.errors.OrekitException`: 
         
         """
@@ -1647,7 +1674,7 @@ class SEMParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.DataL
 
 class SatelliteSystem(java.lang.Enum['SatelliteSystem']):
     """
-    public enum SatelliteSystem extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.SatelliteSystem`>
+    public enum SatelliteSystem extends Enum<:class:`~org.orekit.gnss.SatelliteSystem`>
     
         Enumerate for satellite system.
     
@@ -1699,14 +1726,14 @@ class SatelliteSystem(java.lang.Enum['SatelliteSystem']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1732,7 +1759,7 @@ class SatelliteSystem(java.lang.Enum['SatelliteSystem']):
 
 class SignalCode(java.lang.Enum['SignalCode']):
     """
-    public enum SignalCode extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.SignalCode`>
+    public enum SignalCode extends Enum<:class:`~org.orekit.gnss.SignalCode`>
     
         Enumerate for satellite signal code.
     
@@ -1747,6 +1774,7 @@ class SignalCode(java.lang.Enum['SignalCode']):
     I: typing.ClassVar['SignalCode'] = ...
     L: typing.ClassVar['SignalCode'] = ...
     M: typing.ClassVar['SignalCode'] = ...
+    N: typing.ClassVar['SignalCode'] = ...
     P: typing.ClassVar['SignalCode'] = ...
     Q: typing.ClassVar['SignalCode'] = ...
     S: typing.ClassVar['SignalCode'] = ...
@@ -1767,14 +1795,14 @@ class SignalCode(java.lang.Enum['SignalCode']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1800,7 +1828,7 @@ class SignalCode(java.lang.Enum['SignalCode']):
 
 class TimeSystem(java.lang.Enum['TimeSystem']):
     """
-    public enum TimeSystem extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.TimeSystem`>
+    public enum TimeSystem extends Enum<:class:`~org.orekit.gnss.TimeSystem`>
     
         Enumerate for the time systems used in navigation files.
     
@@ -1853,14 +1881,14 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1894,8 +1922,7 @@ class YUMAParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.Data
         <http://www.navcen.uscg.gov/?pageName=gpsYuma>`.
     
         The format of the files holding Yuma almanacs is not precisely specified, so the parsing rules have been deduced from
-        the downloadable files at `NAVCEN <http://www.navcen.uscg.gov/?pageName=gpsAlmanacs>` and at
-        :class:`~org.orekit.gnss.https:.celestrak.com.GPS.almanac.Yuma`.
+        the downloadable files at `NAVCEN <http://www.navcen.uscg.gov/?pageName=gpsAlmanacs>` and at CelesTrak.
     
         Since:
             8.0
@@ -1905,15 +1932,24 @@ class YUMAParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.Data
     @typing.overload
     def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScales: org.orekit.time.TimeScales): ...
     def getAlmanacs(self) -> java.util.List[org.orekit.propagation.analytical.gnss.data.GPSAlmanac]: ...
-    def getPRNNumbers(self) -> java.util.List[int]: ...
+    def getPRNNumbers(self) -> java.util.List[int]:
+        """
+            Gets the PRN numbers of all the :class:`~org.orekit.propagation.analytical.gnss.data.GPSAlmanac` read from the file.
+        
+            Returns:
+                the PRN numbers of all the :class:`~org.orekit.propagation.analytical.gnss.data.GPSAlmanac` read from the file
+        
+        
+        """
+        ...
     def getSupportedNames(self) -> str:
         """
             Description copied from class: :meth:`~org.orekit.data.AbstractSelfFeedingLoader.getSupportedNames`
             Get the supported names regular expression.
         
             Overrides:
-                :meth:`~org.orekit.data.AbstractSelfFeedingLoader.getSupportedNames` in
-                class :class:`~org.orekit.data.AbstractSelfFeedingLoader`
+                :meth:`~org.orekit.data.AbstractSelfFeedingLoader.getSupportedNames`Â in
+                classÂ :class:`~org.orekit.data.AbstractSelfFeedingLoader`
         
             Returns:
                 the supported names.
@@ -1933,7 +1969,7 @@ class YUMAParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.Data
         
             This feature is useful when the file selection is already set up by the :class:`~org.orekit.data.DataProvidersManager`
             configuration.
-        public void loadData(:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.io.InputStream?is` input, :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` name) throws :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.io.IOException?is`, :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.text.ParseException?is`, :class:`~org.orekit.errors.OrekitException`
+        public void loadData(InputStream input, String name) throws IOException, ParseException, :class:`~org.orekit.errors.OrekitException`
         
             Description copied from interface: :meth:`~org.orekit.data.DataLoader.loadData`
             Load data from a stream.
@@ -1942,12 +1978,12 @@ class YUMAParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.Data
                 :meth:`~org.orekit.data.DataLoader.loadData` in interface :class:`~org.orekit.data.DataLoader`
         
             Parameters:
-                input (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.io.InputStream?is`): data input stream
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the file (or zip entry)
+                input (InputStream): data input stream
+                name (String): name of the file (or zip entry)
         
             Raises:
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.io.IOException?is`: if data can't be read
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.text.ParseException?is`: if data can't be parsed or if some loader specific error occurs
+                : if data can't be read
+                : if data can't be parsed or if some loader specific error occurs
                 :class:`~org.orekit.errors.OrekitException`: 
         
         """
@@ -1999,7 +2035,6 @@ class __module_protocol__(typing.Protocol):
     YUMAParser: typing.Type[YUMAParser]
     antenna: org.orekit.gnss.antenna.__module_protocol__
     attitude: org.orekit.gnss.attitude.__module_protocol__
-    class-use: org.orekit.gnss.class-use.__module_protocol__
     clock: org.orekit.gnss.clock.__module_protocol__
     metric: org.orekit.gnss.metric.__module_protocol__
     navigation: org.orekit.gnss.navigation.__module_protocol__

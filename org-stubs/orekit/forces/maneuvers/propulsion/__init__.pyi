@@ -2,7 +2,6 @@ import java.util
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.attitudes
-import org.orekit.forces.maneuvers.propulsion.class-use
 import org.orekit.frames
 import org.orekit.propagation
 import org.orekit.time
@@ -93,6 +92,23 @@ class PropulsionModel:
         """
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Initialization method. Called in when Maneuver.init(...) is called (from ForceModel.init(...))
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): initial spacecraft state (at the start of propagation).
+                target (:class:`~org.orekit.time.FieldAbsoluteDate`<T> target): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
+    @typing.overload
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialization method. Called in when Maneuver.init(...) is called (from ForceModel.init(...))
@@ -101,13 +117,12 @@ class PropulsionModel:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial spacecraft state (at the start of propagation).
                 target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
         
-        
         """
         ...
 
 class ThrustDirectionAndAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
     """
-    public class ThrustDirectionAndAttitudeProvider extends :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.attitudes.AttitudeProvider`
+    public class ThrustDirectionAndAttitudeProvider extends Object implements :class:`~org.orekit.attitudes.AttitudeProvider`
     
         This class is used in to both manage the attitude of the satellite and the direction of thrust. It is used in
         ConfigurableLowThrustManeuver to set the spacecraft attitude according to the expected thrust direction. The direction
@@ -125,7 +140,7 @@ class ThrustDirectionAndAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
         
             Parameters:
                 attitudeProvider (:class:`~org.orekit.attitudes.AttitudeProvider`): the object that provide the satellite attitude
-                direction (:class:`~org.orekit.forces.maneuvers.propulsion.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): thruster axis in satellite frame
+                direction (Vector3D): thruster axis in satellite frame
         
             Returns:
                 a new instance
@@ -141,7 +156,7 @@ class ThrustDirectionAndAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
             Parameters:
                 thrustDirectionFrame (:class:`~org.orekit.frames.Frame`): reference frame for thrust direction
                 variableDirectionInFrame (:class:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider`): the object providing the thrust direction
-                thrusterAxisInSatelliteFrame (:class:`~org.orekit.forces.maneuvers.propulsion.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): thruster axis in satellite frame
+                thrusterAxisInSatelliteFrame (Vector3D): thruster axis in satellite frame
         
             Returns:
                 a new instance
@@ -157,7 +172,7 @@ class ThrustDirectionAndAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
             Parameters:
                 thrustDirectionLofType (:class:`~org.orekit.frames.LOFType`): Local Orbital Frame type
                 variableDirectionInFrame (:class:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider`): the object providing the thrust direction
-                thrusterAxisInSatelliteFrame (:class:`~org.orekit.forces.maneuvers.propulsion.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): thruster axis in satellite frame
+                thrusterAxisInSatelliteFrame (Vector3D): thruster axis in satellite frame
         
             Returns:
                 a new instance
@@ -172,7 +187,7 @@ class ThrustDirectionAndAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
             be managed by this object
         
             Parameters:
-                direction (:class:`~org.orekit.forces.maneuvers.propulsion.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): constant direction in the satellite frame
+                direction (Vector3D): constant direction in the satellite frame
         
             Returns:
                 a new instance
@@ -266,7 +281,7 @@ class ThrustDirectionProvider:
 
 class ConstantThrustDirectionProvider(ThrustDirectionProvider):
     """
-    public class ConstantThrustDirectionProvider extends :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider`
+    public class ConstantThrustDirectionProvider extends Object implements :class:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider`
     
         Simple implementation of VariableThrustDirectionVector, providing a constant direction.
     
@@ -277,12 +292,12 @@ class ConstantThrustDirectionProvider(ThrustDirectionProvider):
     def computeThrustDirection(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Description copied from
-            interface: :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider.computeThrustDirection`
+            interface:Â :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider.computeThrustDirection`
             Compute the thrust direction corresponding to an orbital state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider.computeThrustDirection` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider`
+                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider.computeThrustDirection`Â in
+                interfaceÂ :class:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider`
         
             Parameters:
                 pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): local position-velocity provider around current date
@@ -313,8 +328,7 @@ class ThrustPropulsionModel(PropulsionModel):
             thrust vector in S/C frame.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel.getAcceleration` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
+                 in interface :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current spacecraft state
@@ -334,8 +348,7 @@ class ThrustPropulsionModel(PropulsionModel):
             thrust vector in S/C frame.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel.getAcceleration` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
+                 in interface :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current spacecraft state
@@ -421,8 +434,7 @@ class ThrustPropulsionModel(PropulsionModel):
             flow rate value.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel.getMassDerivatives` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
+                 in interface :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current spacecraft state
@@ -440,8 +452,7 @@ class ThrustPropulsionModel(PropulsionModel):
             flow rate value.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel.getMassDerivatives` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
+                 in interface :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current spacecraft state
@@ -509,7 +520,7 @@ class ThrustPropulsionModel(PropulsionModel):
 
 class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
     """
-    public abstract class AbstractConstantThrustPropulsionModel extends :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
+    public abstract class AbstractConstantThrustPropulsionModel extends Object implements :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
     
         This abstract class simply serve as a container for a constant thrust maneuver. It re-writes all spacecraft dependent
         methods from :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel` and removes their dependencies to
@@ -551,8 +562,8 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
             Get the flow rate (kg/s). Here the flow rate do not depend on current S/C state
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel.getFlowRate` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
+                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel.getFlowRate`Â in
+                interfaceÂ :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current spacecraft state
@@ -563,8 +574,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
             Get the flow rate (kg/s). Here the flow rate do not depend on current S/C state
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel.getFlowRate` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
+                 in interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current spacecraft state
@@ -581,7 +591,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
             Returns:
                 flow rate (kg/s)
         
-        public abstract <T extends :class:`~org.orekit.forces.maneuvers.propulsion.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T getFlowRate(T[] parameters)
+        public abstract <T extends CalculusFieldElement<T>> T getFlowRate(T[] parameters)
         
             Get the flow rate (kg/s). Here it does not depend on current S/C state.
         
@@ -606,8 +616,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
             Get the flow rate (kg/s). Here the flow rate do not depend on current S/C state
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel.getFlowRate` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
+                 in interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current spacecraft state
@@ -636,8 +645,8 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
             Get the maneuver name.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel.getName` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
+                :meth:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel.getName`Â in
+                interfaceÂ :class:`~org.orekit.forces.maneuvers.propulsion.PropulsionModel`
         
             Returns:
                 the maneuver name
@@ -678,8 +687,8 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
             Get the thrust vector in spacecraft frame (N). Here the thrust vector do not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel.getThrustVector` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
+                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel.getThrustVector`Â in
+                interfaceÂ :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current spacecraft state
@@ -690,8 +699,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
             Get the thrust vector in spacecraft frame (N). Here the thrust vector do not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel.getThrustVector` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
+                 in interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current spacecraft state
@@ -707,8 +715,6 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
         
             Returns:
                 thrust vector in spacecraft frame (N)
-        
-        public abstract <T extends :class:`~org.orekit.forces.maneuvers.propulsion.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> :class:`~org.orekit.forces.maneuvers.propulsion.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> getThrustVector(T[] parameters)
         
             Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
         
@@ -727,8 +733,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
             Get the thrust vector in spacecraft frame (N). Here the thrust vector do not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel.getThrustVector` in
-                interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
+                 in interface :class:`~org.orekit.forces.maneuvers.propulsion.ThrustPropulsionModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current spacecraft state
@@ -757,7 +762,7 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
     """
     THRUST: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` THRUST
+    public static final String THRUST
     
         Parameter name for thrust.
     
@@ -768,7 +773,7 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
     """
     FLOW_RATE: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` FLOW_RATE
+    public static final String FLOW_RATE
     
         Parameter name for flow rate.
     
@@ -804,8 +809,7 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
             Get the flow rate (kg/s). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                 in class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Parameters:
                 parameters (double[]): propulsion model parameters
@@ -823,8 +827,8 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
             Get the flow rate (kg/s). Here it does not depend on current S/C.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate`Â in
+                classÂ :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Returns:
                 flow rate (kg/s)
@@ -841,8 +845,7 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
             Get the flow rate (kg/s). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                 in class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Parameters:
                 parameters (T[]): propulsion model parameters
@@ -864,8 +867,7 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
             Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                 in class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Parameters:
                 parameters (T[]): propulsion model parameters
@@ -882,8 +884,7 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
             Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                 in class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Parameters:
                 parameters (double[]): propulsion model parameters
@@ -901,8 +902,8 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
             Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector`Â in
+                classÂ :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Returns:
                 thrust vector in spacecraft frame (N)
@@ -924,7 +925,7 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
     """
     THRUSTX_SCALE_FACTOR: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` THRUSTX_SCALE_FACTOR
+    public static final String THRUSTX_SCALE_FACTOR
     
         Parameter name for the scale factor on the X component of the thrust in S/C frame.
     
@@ -935,7 +936,7 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
     """
     THRUSTY_SCALE_FACTOR: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` THRUSTY_SCALE_FACTOR
+    public static final String THRUSTY_SCALE_FACTOR
     
         Parameter name for the scale factor on the Y component of the thrust in S/C frame.
     
@@ -946,7 +947,7 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
     """
     THRUSTZ_SCALE_FACTOR: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` THRUSTZ_SCALE_FACTOR
+    public static final String THRUSTZ_SCALE_FACTOR
     
         Parameter name for the scale factor on the Z component of the thrust in S/C frame.
     
@@ -964,8 +965,7 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
             Get the flow rate (kg/s). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                 in class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Parameters:
                 parameters (double[]): propulsion model parameters
@@ -983,8 +983,8 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
             Get the flow rate (kg/s). Here it does not depend on current S/C.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate`Â in
+                classÂ :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Returns:
                 flow rate (kg/s)
@@ -1001,8 +1001,7 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
             Get the flow rate (kg/s). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                 in class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Parameters:
                 parameters (T[]): propulsion model parameters
@@ -1024,8 +1023,7 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
             Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                 in class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Parameters:
                 parameters (T[]): propulsion model parameters
@@ -1042,8 +1040,7 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
             Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                 in class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Parameters:
                 parameters (double[]): propulsion model parameters
@@ -1061,8 +1058,8 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
             Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
         
             Specified by:
-                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
-                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector`Â in
+                classÂ :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
         
             Returns:
                 thrust vector in spacecraft frame (N)
@@ -1084,4 +1081,3 @@ class __module_protocol__(typing.Protocol):
     ThrustDirectionAndAttitudeProvider: typing.Type[ThrustDirectionAndAttitudeProvider]
     ThrustDirectionProvider: typing.Type[ThrustDirectionProvider]
     ThrustPropulsionModel: typing.Type[ThrustPropulsionModel]
-    class-use: org.orekit.forces.maneuvers.propulsion.class-use.__module_protocol__

@@ -1,7 +1,6 @@
 import java.util
 import org.hipparchus
 import org.orekit.propagation
-import org.orekit.propagation.sampling.class-use
 import org.orekit.time
 import typing
 
@@ -10,7 +9,7 @@ import typing
 _FieldOrekitFixedStepHandler__T = typing.TypeVar('_FieldOrekitFixedStepHandler__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldOrekitFixedStepHandler(typing.Generic[_FieldOrekitFixedStepHandler__T]):
     """
-    public interface FieldOrekitFixedStepHandler<T extends :class:`~org.orekit.propagation.sampling.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
+    public interface FieldOrekitFixedStepHandler<T extends CalculusFieldElement<T>>
     
         This interface is a space-dynamics aware fixed size step handler.
     
@@ -24,7 +23,7 @@ class FieldOrekitFixedStepHandler(typing.Generic[_FieldOrekitFixedStepHandler__T
 _FieldOrekitStepHandler__T = typing.TypeVar('_FieldOrekitStepHandler__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldOrekitStepHandler(typing.Generic[_FieldOrekitStepHandler__T]):
     """
-    public interface FieldOrekitStepHandler<T extends :class:`~org.orekit.propagation.sampling.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
+    public interface FieldOrekitStepHandler<T extends CalculusFieldElement<T>>
     
         This interface is a space-dynamics aware step handler.
     
@@ -38,7 +37,7 @@ class FieldOrekitStepHandler(typing.Generic[_FieldOrekitStepHandler__T]):
 _FieldOrekitStepInterpolator__T = typing.TypeVar('_FieldOrekitStepInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldOrekitStepInterpolator(typing.Generic[_FieldOrekitStepInterpolator__T]):
     """
-    public interface FieldOrekitStepInterpolator<T extends :class:`~org.orekit.propagation.sampling.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
+    public interface FieldOrekitStepInterpolator<T extends CalculusFieldElement<T>>
     
         This interface is a space-dynamics aware step interpolator.
     
@@ -77,12 +76,12 @@ class MultiSatStepHandler:
 
 class OrekitFixedStepHandler:
     """
-    :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface OrekitFixedStepHandler
+    @FunctionalInterface public interface OrekitFixedStepHandler
     
         This interface is a space-dynamics aware fixed size step handler.
     
-        It mirrors the :code:`FixedStepHandler` interface from :class:`~org.orekit.propagation.sampling.https:.hipparchus.org`
-        but provides a space-dynamics interface to the methods.
+        It mirrors the :code:`FixedStepHandler` interface from Hipparchus but provides a space-dynamics interface to the
+        methods.
     """
     def finish(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
@@ -132,8 +131,7 @@ class OrekitStepHandler:
     
         This interface is a space-dynamics aware step handler.
     
-        It mirrors the :code:`StepHandler` interface from :class:`~org.orekit.propagation.sampling.https:.hipparchus.org` but
-        provides a space-dynamics interface to the methods.
+        It mirrors the :code:`StepHandler` interface from Hipparchus but provides a space-dynamics interface to the methods.
     """
     def finish(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
@@ -181,8 +179,8 @@ class OrekitStepInterpolator:
     
         This interface is a space-dynamics aware step interpolator.
     
-        It mirrors the :code:`ODEStateInterpolator` interface from
-        :class:`~org.orekit.propagation.sampling.https:.hipparchus.org` but provides a space-dynamics interface to the methods.
+        It mirrors the :code:`ODEStateInterpolator` interface from Hipparchus but provides a space-dynamics interface to the
+        methods.
     """
     def getCurrentState(self) -> org.orekit.propagation.SpacecraftState:
         """
@@ -286,7 +284,7 @@ class OrekitStepInterpolator:
 _FieldOrekitStepNormalizer__T = typing.TypeVar('_FieldOrekitStepNormalizer__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldOrekitStepNormalizer(FieldOrekitStepHandler[_FieldOrekitStepNormalizer__T], typing.Generic[_FieldOrekitStepNormalizer__T]):
     """
-    public class FieldOrekitStepNormalizer<T extends :class:`~org.orekit.propagation.sampling.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.FieldOrekitStepHandler`<T>
+    public class FieldOrekitStepNormalizer<T extends CalculusFieldElement<T>> extends Object implements :class:`~org.orekit.propagation.sampling.FieldOrekitStepHandler`<T>
     
         This class wraps an object implementing :class:`~org.orekit.propagation.sampling.OrekitFixedStepHandler` into a
         :class:`~org.orekit.propagation.sampling.OrekitStepHandler`.
@@ -327,7 +325,7 @@ class FieldOrekitStepNormalizer(FieldOrekitStepHandler[_FieldOrekitStepNormalize
 _FieldStepHandlerMultiplexer__T = typing.TypeVar('_FieldStepHandlerMultiplexer__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldStepHandlerMultiplexer(FieldOrekitStepHandler[_FieldStepHandlerMultiplexer__T], typing.Generic[_FieldStepHandlerMultiplexer__T]):
     """
-    public class FieldStepHandlerMultiplexer<T extends :class:`~org.orekit.propagation.sampling.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.FieldOrekitStepHandler`<T>
+    public class FieldStepHandlerMultiplexer<T extends CalculusFieldElement<T>> extends Object implements :class:`~org.orekit.propagation.sampling.FieldOrekitStepHandler`<T>
     
         This class gathers several :class:`~org.orekit.propagation.sampling.OrekitStepHandler` instances into one.
     """
@@ -363,13 +361,12 @@ class FieldStepHandlerMultiplexer(FieldOrekitStepHandler[_FieldStepHandlerMultip
 
 class OrekitStepNormalizer(OrekitStepHandler):
     """
-    public class OrekitStepNormalizer extends :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+    public class OrekitStepNormalizer extends Object implements :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
     
         This class wraps an object implementing :class:`~org.orekit.propagation.sampling.OrekitFixedStepHandler` into a
         :class:`~org.orekit.propagation.sampling.OrekitStepHandler`.
     
-        It mirrors the :code:`StepNormalizer` interface from :class:`~org.orekit.propagation.sampling.https:.hipparchus.org` but
-        provides a space-dynamics interface to the methods.
+        It mirrors the :code:`StepNormalizer` interface from Hipparchus but provides a space-dynamics interface to the methods.
     """
     def __init__(self, double: float, orekitFixedStepHandler: typing.Union[OrekitFixedStepHandler, typing.Callable]): ...
     def finish(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
@@ -377,8 +374,8 @@ class OrekitStepNormalizer(OrekitStepHandler):
             Finalize propagation.
         
             Specified by:
-                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.finish` in
-                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.finish`Â in
+                interfaceÂ :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
         
             Parameters:
                 finalState (:class:`~org.orekit.propagation.SpacecraftState`): state at propagation end
@@ -417,8 +414,8 @@ class OrekitStepNormalizer(OrekitStepHandler):
             Handle the last accepted step.
         
             Specified by:
-                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.handleStep` in
-                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.handleStep`Â in
+                interfaceÂ :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
         
             Parameters:
                 interpolator (:class:`~org.orekit.propagation.sampling.OrekitStepInterpolator`): interpolator for the last accepted step. For efficiency purposes, the various propagators reuse the same object on each
@@ -439,8 +436,8 @@ class OrekitStepNormalizer(OrekitStepHandler):
             The default method does nothing
         
             Specified by:
-                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.init` in
-                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.init`Â in
+                interfaceÂ :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
         
             Parameters:
                 s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
@@ -463,7 +460,7 @@ class OrekitStepNormalizer(OrekitStepHandler):
 
 class StepHandlerMultiplexer(OrekitStepHandler):
     """
-    public class StepHandlerMultiplexer extends :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+    public class StepHandlerMultiplexer extends Object implements :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
     
         This class gathers several :class:`~org.orekit.propagation.sampling.OrekitStepHandler` instances into one.
     """
@@ -524,8 +521,8 @@ class StepHandlerMultiplexer(OrekitStepHandler):
             Finalize propagation.
         
             Specified by:
-                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.finish` in
-                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.finish`Â in
+                interfaceÂ :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
         
             Parameters:
                 finalState (:class:`~org.orekit.propagation.SpacecraftState`): state at propagation end
@@ -539,8 +536,8 @@ class StepHandlerMultiplexer(OrekitStepHandler):
             Handle the current step.
         
             Specified by:
-                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.handleStep` in
-                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.handleStep`Â in
+                interfaceÂ :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
         
             Parameters:
                 interpolator (:class:`~org.orekit.propagation.sampling.OrekitStepInterpolator`): interpolator set up for the current step
@@ -558,8 +555,8 @@ class StepHandlerMultiplexer(OrekitStepHandler):
             The default method does nothing
         
             Specified by:
-                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.init` in
-                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.init`Â in
+                interfaceÂ :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
         
             Parameters:
                 s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
@@ -618,4 +615,3 @@ class __module_protocol__(typing.Protocol):
     OrekitStepInterpolator: typing.Type[OrekitStepInterpolator]
     OrekitStepNormalizer: typing.Type[OrekitStepNormalizer]
     StepHandlerMultiplexer: typing.Type[StepHandlerMultiplexer]
-    class-use: org.orekit.propagation.sampling.class-use.__module_protocol__

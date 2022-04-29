@@ -2,7 +2,6 @@ import java.lang
 import java.util
 import org.orekit.bodies
 import org.orekit.data
-import org.orekit.files.ccsds.definitions.class-use
 import org.orekit.files.ccsds.utils
 import org.orekit.frames
 import org.orekit.time
@@ -14,7 +13,7 @@ import typing
 
 class BodyFacade:
     """
-    public class BodyFacade extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class BodyFacade extends Object
     
         Facade in front of several center bodies in CCSDS messages.
     
@@ -45,7 +44,7 @@ class BodyFacade:
 
 class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
     """
-    public enum CelestialBodyFrame extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.CelestialBodyFrame`>
+    public enum CelestialBodyFrame extends Enum<:class:`~org.orekit.files.ccsds.definitions.CelestialBodyFrame`>
     
         Frames used in CCSDS Orbit Data Messages.
     
@@ -93,6 +92,19 @@ class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
         
         """
         ...
+    def getName(self) -> str:
+        """
+            Get the name of celestial body frame.
+        
+            Returns:
+                the name of celestial body frame
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
     @staticmethod
     def guessFrame(frame: org.orekit.frames.Frame) -> str:
         """
@@ -133,7 +145,7 @@ class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
             Parse a CCSDS frame.
         
             Parameters:
-                frameName (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the frame, as the value of a CCSDS key=value line
+                frameName (String): name of the frame, as the value of a CCSDS key=value line
         
             Returns:
                 CCSDS frame corresponding to the name
@@ -153,14 +165,14 @@ class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -186,7 +198,7 @@ class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
 
 class CenterName(java.lang.Enum['CenterName']):
     """
-    public enum CenterName extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.CenterName`>
+    public enum CenterName extends Enum<:class:`~org.orekit.files.ccsds.definitions.CenterName`>
     
         Orbit central bodies for which a Celestial body can be created.
     
@@ -278,14 +290,14 @@ class CenterName(java.lang.Enum['CenterName']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -311,7 +323,7 @@ class CenterName(java.lang.Enum['CenterName']):
 
 class DutyCycleType(java.lang.Enum['DutyCycleType']):
     """
-    public enum DutyCycleType extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.DutyCycleType`>
+    public enum DutyCycleType extends Enum<:class:`~org.orekit.files.ccsds.definitions.DutyCycleType`>
     
         Type of duty cycle used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -333,14 +345,14 @@ class DutyCycleType(java.lang.Enum['DutyCycleType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -366,7 +378,7 @@ class DutyCycleType(java.lang.Enum['DutyCycleType']):
 
 class ElementsType(java.lang.Enum['ElementsType']):
     """
-    public enum ElementsType extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.ElementsType`>
+    public enum ElementsType extends Enum<:class:`~org.orekit.files.ccsds.definitions.ElementsType`>
     
         Orbit element set type used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -374,7 +386,7 @@ class ElementsType(java.lang.Enum['ElementsType']):
             11.0
     
         Also see:
-            :class:`~org.orekit.files.ccsds.definitions.https:.sanaregistry.org.r.orbital_elements`
+            SANA registry for orbital elements
     """
     ADBARV: typing.ClassVar['ElementsType'] = ...
     CARTP: typing.ClassVar['ElementsType'] = ...
@@ -400,7 +412,7 @@ class ElementsType(java.lang.Enum['ElementsType']):
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): elements date
                 elements (double[]): elements values
-                mu (double): gravitational parameter in m³/s²
+                mu (double): gravitational parameter in mÂ³/sÂ²
         
             Returns:
                 Cartesian coordinates
@@ -412,8 +424,7 @@ class ElementsType(java.lang.Enum['ElementsType']):
         """
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum.html?is` in
-                class :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`
+                 in class 
         
         
         """
@@ -430,14 +441,14 @@ class ElementsType(java.lang.Enum['ElementsType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -463,7 +474,7 @@ class ElementsType(java.lang.Enum['ElementsType']):
 
 class FrameFacade:
     """
-    public class FrameFacade extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FrameFacade extends Object
     
         Facade in front of several frames types in CCSDS messages.
     
@@ -547,7 +558,7 @@ class FrameFacade:
             Simple constructor.
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the frame
+                name (String): name of the frame
                 conventions (:class:`~org.orekit.utils.IERSConventions`): IERS conventions to use
                 simpleEOP (boolean): if true, tidal effects are ignored when interpolating EOP
                 dataContext (:class:`~org.orekit.data.DataContext`): to use when creating the frame
@@ -595,7 +606,7 @@ class ModifiedFrame(org.orekit.frames.Frame):
 
 class OdMethodFacade:
     """
-    public class OdMethodFacade extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class OdMethodFacade extends Object
     
         Facade in front of several orbit determination methods in CCSDS messages.
     
@@ -639,7 +650,7 @@ class OdMethodFacade:
             Parse a string from OCM.
         
             Parameters:
-                s (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string to parse
+                s (String): string to parse
         
             Returns:
                 OD method facade
@@ -650,7 +661,7 @@ class OdMethodFacade:
 
 class OdMethodType(java.lang.Enum['OdMethodType']):
     """
-    public enum OdMethodType extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.OdMethodType`>
+    public enum OdMethodType extends Enum<:class:`~org.orekit.files.ccsds.definitions.OdMethodType`>
     
         Type of orbit determination method used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -674,14 +685,14 @@ class OdMethodType(java.lang.Enum['OdMethodType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -707,7 +718,7 @@ class OdMethodType(java.lang.Enum['OdMethodType']):
 
 class OnOff(java.lang.Enum['OnOff']):
     """
-    public enum OnOff extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.OnOff`>
+    public enum OnOff extends Enum<:class:`~org.orekit.files.ccsds.definitions.OnOff`>
     
         On/Off status for various elements.
     
@@ -738,14 +749,14 @@ class OnOff(java.lang.Enum['OnOff']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -771,7 +782,7 @@ class OnOff(java.lang.Enum['OnOff']):
 
 class OrbitRelativeFrame(java.lang.Enum['OrbitRelativeFrame']):
     """
-    public enum OrbitRelativeFrame extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.OrbitRelativeFrame`>
+    public enum OrbitRelativeFrame extends Enum<:class:`~org.orekit.files.ccsds.definitions.OrbitRelativeFrame`>
     
         Frames used in CCSDS Orbit Data Messages.
     
@@ -834,14 +845,14 @@ class OrbitRelativeFrame(java.lang.Enum['OrbitRelativeFrame']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -867,7 +878,7 @@ class OrbitRelativeFrame(java.lang.Enum['OrbitRelativeFrame']):
 
 class SpacecraftBodyFrame:
     """
-    public class SpacecraftBodyFrame extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class SpacecraftBodyFrame extends Object
     
         Frames used in CCSDS Attitude Data Messages for the spacecraft body.
     
@@ -903,7 +914,7 @@ class SpacecraftBodyFrame:
             Normalized strings have '_' characters replaced by spaces, and multiple spaces collapsed as one space only.
         
             Parameters:
-                descriptor (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): normalized descriptor
+                descriptor (String): normalized descriptor
         
             Returns:
                 parsed body frame
@@ -918,8 +929,7 @@ class SpacecraftBodyFrame:
             and the :meth:`~org.orekit.files.ccsds.definitions.SpacecraftBodyFrame.getLabel`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 CCSDS composite name
@@ -957,7 +967,7 @@ class SpacecraftBodyFrame:
 
 class TimeConverter:
     """
-    public class TimeConverter extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class TimeConverter extends Object
     
         Dates reader/writer.
     
@@ -1006,7 +1016,7 @@ class TimeConverter:
             Parse a relative or absolute date.
         
             Parameters:
-                s (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string to parse
+                s (String): string to parse
         
             Returns:
                 parsed date
@@ -1017,7 +1027,7 @@ class TimeConverter:
 
 class TimeSystem(java.lang.Enum['TimeSystem']):
     """
-    public enum TimeSystem extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.TimeSystem`>
+    public enum TimeSystem extends Enum<:class:`~org.orekit.files.ccsds.definitions.TimeSystem`>
     
         The set of time systems defined in CCSDS standards (ADM, ODM, NDM).
     """
@@ -1055,7 +1065,7 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
             Parse a value from a key=value entry.
         
             Parameters:
-                value (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): value to parse
+                value (String): value to parse
         
             Returns:
                 CCSDS time system corresponding to the value
@@ -1075,14 +1085,14 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1108,7 +1118,7 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
 
 class Units:
     """
-    public class Units extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class Units extends Object
     
         Units used in CCSDS messages.
     """
@@ -1123,21 +1133,21 @@ class Units:
     """
     public static final :class:`~org.orekit.utils.units.Unit` KG_M2
     
-        kg.m² unit.
+        kg.mÂ² unit.
     
     """
     KM3_PER_S2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` KM3_PER_S2
     
-        km³/s² unit.
+        kmÂ³/sÂ² unit.
     
     """
     M2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` M2
     
-        m² unit.
+        mÂ² unit.
     
     """
     NB_PER_Y: typing.ClassVar[org.orekit.utils.units.Unit] = ...
@@ -1238,6 +1248,13 @@ class Units:
         Hertz per second unit.
     
     """
+    ONE_PER_ER: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` ONE_PER_ER
+    
+        Earth radii reciprocal unit.
+    
+    """
 
 
 class __module_protocol__(typing.Protocol):
@@ -1258,4 +1275,3 @@ class __module_protocol__(typing.Protocol):
     TimeConverter: typing.Type[TimeConverter]
     TimeSystem: typing.Type[TimeSystem]
     Units: typing.Type[Units]
-    class-use: org.orekit.files.ccsds.definitions.class-use.__module_protocol__

@@ -4,7 +4,6 @@ import java.util
 import java.util.function
 import org.orekit.frames
 import org.orekit.gnss
-import org.orekit.gnss.clock.class-use
 import org.orekit.time
 import org.orekit.utils
 import typing
@@ -13,7 +12,7 @@ import typing
 
 class RinexClock:
     """
-    public class RinexClock extends :class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class RinexClock extends Object
     
         Represents a parsed clock file from the IGS.
     
@@ -31,9 +30,7 @@ class RinexClock:
             11.0
     
         Also see:
-            :class:`~org.orekit.gnss.clock.ftp:.igs.org.pub.data.format.rinex_clock300.txt`,
-            :class:`~org.orekit.gnss.clock.ftp:.igs.org.pub.data.format.rinex_clock302.txt`,
-            :class:`~org.orekit.gnss.clock.ftp:.igs.org.pub.data.format.rinex_clock304.txt`
+            3.00 clock file format, 3.02 clock file format, 3.04 clock file format
     """
     def __init__(self, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]]): ...
     def addAppliedDCBS(self, appliedDCBS: org.orekit.gnss.AppliedDCBS) -> None:
@@ -61,7 +58,7 @@ class RinexClock:
             Add a clock data line to a specified receiver/satellite.
         
             Parameters:
-                id (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the satellite system to add observation type
+                id (String): the satellite system to add observation type
                 clockDataLine (:class:`~org.orekit.gnss.clock.RinexClock.ClockDataLine`): the clock data line to add
         
         
@@ -82,7 +79,7 @@ class RinexClock:
             Add a comment line.
         
             Parameters:
-                comment (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the comment line to add
+                comment (String): the comment line to add
         
         
         """
@@ -103,7 +100,7 @@ class RinexClock:
             Add a new satellite with a given identifier to the list of stored satellites.
         
             Parameters:
-                satId (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the satellite identifier
+                satId (String): the satellite identifier
         
         
         """
@@ -315,7 +312,16 @@ class RinexClock:
         
         """
         ...
-    def getSatellites(self) -> java.util.List[str]: ...
+    def getSatellites(self) -> java.util.List[str]:
+        """
+            Getter for the satellites.
+        
+            Returns:
+                the list of the satellites
+        
+        
+        """
+        ...
     def getStationIdentifier(self) -> str:
         """
             Getter for the station identifier.
@@ -385,7 +391,7 @@ class RinexClock:
             Setter for the agency name.
         
             Parameters:
-                agencyName (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the agency name to set
+                agencyName (String): the agency name to set
         
         
         """
@@ -395,7 +401,7 @@ class RinexClock:
             Setter for the analysis center ID.
         
             Parameters:
-                analysisCenterID (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the analysis center ID to set
+                analysisCenterID (String): the analysis center ID to set
         
         
         """
@@ -405,7 +411,7 @@ class RinexClock:
             Setter for the analysis center name.
         
             Parameters:
-                analysisCenterName (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the analysis center name to set
+                analysisCenterName (String): the analysis center name to set
         
         
         """
@@ -425,7 +431,7 @@ class RinexClock:
             Setter for the creation date as a string.
         
             Parameters:
-                creationDateString (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the creation date as a string to set
+                creationDateString (String): the creation date as a string to set
         
         
         """
@@ -435,7 +441,7 @@ class RinexClock:
             Setter for the creation time as a string.
         
             Parameters:
-                creationTimeString (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the creation time as a string to set
+                creationTimeString (String): the creation time as a string to set
         
         
         """
@@ -445,7 +451,7 @@ class RinexClock:
             Setter for the creation time zone.
         
             Parameters:
-                creationTimeZoneString (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the creation time zone as a string to set
+                creationTimeZoneString (String): the creation time zone as a string to set
         
         
         """
@@ -455,7 +461,7 @@ class RinexClock:
             Setter for the external clock reference.
         
             Parameters:
-                externalClockReference (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the external clock reference to set
+                externalClockReference (String): the external clock reference to set
         
         
         """
@@ -475,7 +481,7 @@ class RinexClock:
             Setter for the frame name.
         
             Parameters:
-                frameName (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the frame name to set
+                frameName (String): the frame name to set
         
         
         """
@@ -505,7 +511,7 @@ class RinexClock:
             Setter for the program name.
         
             Parameters:
-                programName (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the program name to set
+                programName (String): the program name to set
         
         
         """
@@ -525,7 +531,7 @@ class RinexClock:
             Setter for the station identifier.
         
             Parameters:
-                stationIdentifier (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the station identifier to set
+                stationIdentifier (String): the station identifier to set
         
         
         """
@@ -535,7 +541,7 @@ class RinexClock:
             Setter for the station name.
         
             Parameters:
-                stationName (:class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the station name to set
+                stationName (String): the station name to set
         
         
         """
@@ -610,7 +616,7 @@ class RinexClock:
 
 class RinexClockParser:
     """
-    public class RinexClockParser extends :class:`~org.orekit.gnss.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class RinexClockParser extends Object
     
         A parser for the clock file from the IGS. This parser handles versions 2.0 to 3.04 of the RINEX clock files.
     
@@ -627,9 +633,7 @@ class RinexClockParser:
             11.0
     
         Also see:
-            :class:`~org.orekit.gnss.clock.https:.files.igs.org.pub.data.format.rinex_clock300.txt`,
-            :class:`~org.orekit.gnss.clock.https:.files.igs.org.pub.data.format.rinex_clock302.txt`,
-            :class:`~org.orekit.gnss.clock.https:.files.igs.org.pub.data.format.rinex_clock304.txt`
+            3.00 clock file format, 3.02 clock file format, 3.04 clock file format
     """
     @typing.overload
     def __init__(self): ...
@@ -650,4 +654,3 @@ class __module_protocol__(typing.Protocol):
 
     RinexClock: typing.Type[RinexClock]
     RinexClockParser: typing.Type[RinexClockParser]
-    class-use: org.orekit.gnss.clock.class-use.__module_protocol__

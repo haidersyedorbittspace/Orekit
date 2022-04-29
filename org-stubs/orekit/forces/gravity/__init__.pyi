@@ -4,7 +4,6 @@ import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
 import org.orekit.forces
-import org.orekit.forces.gravity.class-use
 import org.orekit.forces.gravity.potential
 import org.orekit.frames
 import org.orekit.propagation
@@ -33,7 +32,7 @@ class DeSitterRelativity(org.orekit.forces.AbstractForceModel):
     """
     ATTRACTION_COEFFICIENT_SUFFIX: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ATTRACTION_COEFFICIENT_SUFFIX
+    public static final String ATTRACTION_COEFFICIENT_SUFFIX
     
         Suffix for parameter name for attraction coefficient enabling Jacobian processing.
     
@@ -119,9 +118,9 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.AbstractForceModel, or
         This class represents the gravitational field of a celestial body.
     
         The algorithm implemented in this class has been designed by S. A. Holmes and W. E. Featherstone from Department of
-        Spatial Sciences, Curtin University of Technology, Perth, Australia. It is described in their 2002 paper:
-        :class:`~org.orekit.forces.gravity.https:.www.researchgate.net.publication.226460594_A_unified_approach_to_the_Clenshaw_summation_and_the_recursive_computation_of_very_high_degree_and_order_normalised_associated_Legendre_functions`
-        (Journal of Geodesy (2002) 76: 279–299).
+        Spatial Sciences, Curtin University of Technology, Perth, Australia. It is described in their 2002 paper: A unified
+        approach to he Clenshaw summation and the recursive computation of very high degree and order normalised associated
+        Legendre functions (Journal of Geodesy (2002) 76: 279Ã¢â‚¬â€œ299).
     
         This model directly uses normalized coefficients and stable recursion algorithms so it is more suited to high degree
         gravity fields than the classical Cunningham Droziner models which use un-normalized coefficients.
@@ -143,7 +142,7 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.AbstractForceModel, or
             Compute acceleration.
         
             Specified by:
-                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+                 in interface :class:`~org.orekit.forces.ForceModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current state information: date, kinematics, attitude
@@ -161,7 +160,7 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.AbstractForceModel, or
             Compute acceleration.
         
             Specified by:
-                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+                 in interface :class:`~org.orekit.forces.ForceModel`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
@@ -191,10 +190,10 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.AbstractForceModel, or
     def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]: ...
     def getMu(self) -> float:
         """
-            Get the central attraction coefficient μ.
+            Get the central attraction coefficient Î¼.
         
             Returns:
-                mu central attraction coefficient (m³/s²)
+                mu central attraction coefficient (mÂ³/sÂ²)
         
         
         """
@@ -205,8 +204,8 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.AbstractForceModel, or
             Get the :class:`~org.orekit.forces.gravity.potential.TideSystem` used in the gravity field.
         
             Specified by:
-                :meth:`~org.orekit.forces.gravity.potential.TideSystemProvider.getTideSystem` in
-                interface :class:`~org.orekit.forces.gravity.potential.TideSystemProvider`
+                :meth:`~org.orekit.forces.gravity.potential.TideSystemProvider.getTideSystem`Â in
+                interfaceÂ :class:`~org.orekit.forces.gravity.potential.TideSystemProvider`
         
             Returns:
                 tide system used in the gravity field
@@ -222,7 +221,7 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.AbstractForceModel, or
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                position (:class:`~org.orekit.forces.gravity.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position at which gravity field is desired in body frame
+                position (Vector3D): position at which gravity field is desired in body frame
                 mu (double): central attraction coefficient to use
         
             Returns:
@@ -237,7 +236,7 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.AbstractForceModel, or
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-                position (:class:`~org.orekit.forces.gravity.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position at which gravity field is desired in body frame
+                position (FieldVector3D<T> position): position at which gravity field is desired in body frame
                 mu (T): central attraction coefficient to use
         
             Returns:
@@ -252,7 +251,7 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.AbstractForceModel, or
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                position (:class:`~org.orekit.forces.gravity.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position at which gravity field is desired in body frame
+                position (Vector3D): position at which gravity field is desired in body frame
                 mu (double): central attraction coefficient to use
         
             Returns:
@@ -267,7 +266,7 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.AbstractForceModel, or
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                position (:class:`~org.orekit.forces.gravity.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position at which gravity field is desired in body frame
+                position (Vector3D): position at which gravity field is desired in body frame
                 mu (double): central attraction coefficient to use
         
             Returns:
@@ -348,7 +347,7 @@ class NewtonianAttraction(org.orekit.forces.AbstractForceModel):
     """
     CENTRAL_ATTRACTION_COEFFICIENT: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` CENTRAL_ATTRACTION_COEFFICIENT
+    public static final String CENTRAL_ATTRACTION_COEFFICIENT
     
         Name of the single parameter of this model: the central attraction coefficient.
     
@@ -406,8 +405,7 @@ class NewtonianAttraction(org.orekit.forces.AbstractForceModel):
         """
             Compute the contribution of the force model to the perturbing acceleration.
         
-            The default implementation simply adds the :meth:`~org.orekit.forces.ForceModel.acceleration` as a non-Keplerian
-            acceleration.
+            The default implementation simply adds the null as a non-Keplerian acceleration.
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
@@ -433,23 +431,23 @@ class NewtonianAttraction(org.orekit.forces.AbstractForceModel):
     @typing.overload
     def getMu(self) -> float:
         """
-            Get the central attraction coefficient μ.
+            Get the central attraction coefficient Î¼.
         
             Returns:
-                mu central attraction coefficient (m³/s²)
+                mu central attraction coefficient (mÂ³/sÂ²)
         
         """
         ...
     @typing.overload
     def getMu(self, field: org.hipparchus.Field[_getMu_1__T]) -> _getMu_1__T:
         """
-            Get the central attraction coefficient μ.
+            Get the central attraction coefficient Î¼.
         
             Parameters:
-                field (:class:`~org.orekit.forces.gravity.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field to which the state belongs
+                field (Field<T> field): field to which the state belongs
         
             Returns:
-                mu central attraction coefficient (m³/s²)
+                mu central attraction coefficient (mÂ³/sÂ²)
         
         
         """
@@ -632,7 +630,7 @@ class SingleBodyAbsoluteAttraction(org.orekit.forces.AbstractForceModel):
     """
     ATTRACTION_COEFFICIENT_SUFFIX: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ATTRACTION_COEFFICIENT_SUFFIX
+    public static final String ATTRACTION_COEFFICIENT_SUFFIX
     
         Suffix for parameter name for attraction coefficient enabling Jacobian processing.
     
@@ -696,7 +694,7 @@ class SingleBodyRelativeAttraction(org.orekit.forces.AbstractForceModel):
     """
     ATTRACTION_COEFFICIENT_SUFFIX: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ATTRACTION_COEFFICIENT_SUFFIX
+    public static final String ATTRACTION_COEFFICIENT_SUFFIX
     
         Suffix for parameter name for attraction coefficient enabling Jacobian processing.
     
@@ -784,9 +782,9 @@ class SolidTides(org.orekit.forces.AbstractForceModel):
     
     """
     @typing.overload
-    def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, boolean: bool, double3: float, int: int, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, celestialBodyArray: typing.List[org.orekit.bodies.CelestialBody]): ...
+    def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, boolean: bool, double3: float, int: int, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, *celestialBody: org.orekit.bodies.CelestialBody): ...
     @typing.overload
-    def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, celestialBodyArray: typing.List[org.orekit.bodies.CelestialBody]): ...
+    def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, *celestialBody: org.orekit.bodies.CelestialBody): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.List[_acceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
@@ -841,7 +839,7 @@ class ThirdBodyAttraction(org.orekit.forces.AbstractForceModel):
     """
     ATTRACTION_COEFFICIENT_SUFFIX: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ATTRACTION_COEFFICIENT_SUFFIX
+    public static final String ATTRACTION_COEFFICIENT_SUFFIX
     
         Suffix for parameter name for attraction coefficient enabling Jacobian processing.
     
@@ -938,5 +936,4 @@ class __module_protocol__(typing.Protocol):
     SolidTides: typing.Type[SolidTides]
     ThirdBodyAttraction: typing.Type[ThirdBodyAttraction]
     ThirdBodyAttractionEpoch: typing.Type[ThirdBodyAttractionEpoch]
-    class-use: org.orekit.forces.gravity.class-use.__module_protocol__
     potential: org.orekit.forces.gravity.potential.__module_protocol__

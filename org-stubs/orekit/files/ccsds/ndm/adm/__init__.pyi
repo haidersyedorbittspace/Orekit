@@ -7,7 +7,6 @@ import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.ndm
 import org.orekit.files.ccsds.ndm.adm.aem
 import org.orekit.files.ccsds.ndm.adm.apm
-import org.orekit.files.ccsds.ndm.adm.class-use
 import org.orekit.files.ccsds.section
 import org.orekit.files.ccsds.utils
 import org.orekit.files.ccsds.utils.lexical
@@ -116,7 +115,7 @@ class AdmMetadata(org.orekit.files.ccsds.section.Metadata):
             Set the spacecraft ID for which the attitude data are provided.
         
             Parameters:
-                objectID (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the spacecraft ID to be set
+                objectID (String): the spacecraft ID to be set
         
         
         """
@@ -126,7 +125,7 @@ class AdmMetadata(org.orekit.files.ccsds.section.Metadata):
             Set the spacecraft name for which the attitude data are provided.
         
             Parameters:
-                objectName (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the spacecraft name to be set
+                objectName (String): the spacecraft name to be set
         
         
         """
@@ -152,7 +151,7 @@ class AdmMetadata(org.orekit.files.ccsds.section.Metadata):
 
 class AdmMetadataKey(java.lang.Enum['AdmMetadataKey']):
     """
-    public enum AdmMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.adm.AdmMetadataKey`>
+    public enum AdmMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.adm.AdmMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.adm.AdmMetadata` entries.
     
@@ -189,14 +188,14 @@ class AdmMetadataKey(java.lang.Enum['AdmMetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -261,8 +260,7 @@ class AdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[_
     @staticmethod
     def processRotationOrder(parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken, rotationOrderConsumer: 'AdmParser.RotationOrderConsumer') -> bool:
         """
-            Process a CCSDS Euler angles sequence as a
-            :class:`~org.orekit.files.ccsds.ndm.adm.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.RotationOrder?is`.
+            Process a CCSDS Euler angles sequence as a null.
         
             Parameters:
                 sequence (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken`): Euler angles sequence token
@@ -279,7 +277,7 @@ class AdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[_
 
 class AttitudeEndoints(org.orekit.attitudes.AttitudeBuilder):
     """
-    public class AttitudeEndoints extends :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.attitudes.AttitudeBuilder`
+    public class AttitudeEndoints extends Object implements :class:`~org.orekit.attitudes.AttitudeBuilder`
     
         Endpoints for attitude definition.
     
@@ -296,9 +294,9 @@ class AttitudeEndoints(org.orekit.attitudes.AttitudeBuilder):
     """
     A2B: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` A2B
+    public static final String A2B
     
-        Constant for A → B diraction.
+        Constant for A â†’ B diraction.
     
         Also see:
             :meth:`~constant`
@@ -307,9 +305,9 @@ class AttitudeEndoints(org.orekit.attitudes.AttitudeBuilder):
     """
     B2A: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` B2A
+    public static final String B2A
     
-        Constant for A ← B direction.
+        Constant for A â†� B direction.
     
         Also see:
             :meth:`~constant`
@@ -360,8 +358,8 @@ class AttitudeEndoints(org.orekit.attitudes.AttitudeBuilder):
             Check external frame is properly initialized.
         
             Parameters:
-                aKey (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<?> aKey): key for frame A
-                bKey (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<?> bKey): key for frame B
+                aKey (Enum<?> aKey): key for frame A
+                bKey (Enum<?> bKey): key for frame B
         
         
         """
@@ -375,9 +373,9 @@ class AttitudeEndoints(org.orekit.attitudes.AttitudeBuilder):
             This method should throw an exception if some mandatory entry is missing
         
             Parameters:
-                aKey (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<?> aKey): key for frame A
-                bKey (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<?> bKey): key for frame B
-                dirKey (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<?> dirKey): key for direction
+                aKey (Enum<?> aKey): key for frame A
+                bKey (Enum<?> bKey): key for frame B
+                dirKey (Enum<?> dirKey): key for direction
         
         
         """
@@ -498,8 +496,7 @@ class AttitudeEndoints(org.orekit.attitudes.AttitudeBuilder):
         """
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -507,7 +504,7 @@ class AttitudeEndoints(org.orekit.attitudes.AttitudeBuilder):
 
 class AttitudeType(java.lang.Enum['AttitudeType']):
     """
-    public enum AttitudeType extends :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.adm.AttitudeType`>
+    public enum AttitudeType extends Enum<:class:`~org.orekit.files.ccsds.ndm.adm.AttitudeType`>
     
         Enumerate for ADM attitude type.
     
@@ -521,14 +518,14 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
     EULER_ANGLE_RATE: typing.ClassVar['AttitudeType'] = ...
     SPIN: typing.ClassVar['AttitudeType'] = ...
     SPIN_NUTATION: typing.ClassVar['AttitudeType'] = ...
-    def build(self, boolean: bool, boolean2: bool, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, boolean3: bool, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float]) -> org.orekit.utils.TimeStampedAngularCoordinates:
+    def build(self, boolean: bool, boolean2: bool, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, boolean3: bool, absoluteDate: org.orekit.time.AbsoluteDate, *double: float) -> org.orekit.utils.TimeStampedAngularCoordinates:
         """
             Get the angular coordinates corresponding to the attitude data.
         
             Parameters:
                 isFirst (boolean): if true the first quaternion component is the scalar component
                 isExternal2SpacecraftBody (boolean): true attitude is from external frame to spacecraft body frame
-                eulerRotSequence (:class:`~org.orekit.files.ccsds.ndm.adm.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.RotationOrder?is`): sequance of Euler angles
+                eulerRotSequence (RotationOrder): sequance of Euler angles
                 isSpacecraftBodyRate (boolean): if true Euler rates are specified in spacecraft body frame
                 date (:class:`~org.orekit.time.AbsoluteDate`): entry date
                 components (double...): entry components with CCSDS units (i.e. angles *must* still be in degrees here), semantic depends on attitude type
@@ -544,12 +541,12 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
         """
             Get the attitude data fields corresponding to the attitude type.
         
-            This method returns the components in CCSDS units (i.e. degrees, degrees per seconds…).
+            This method returns the components in CCSDS units (i.e. degrees, degrees per secondsâ€¦).
         
             Parameters:
                 isFirst (boolean): if true the first quaternion component is the scalar component
                 isExternal2SpacecraftBody (boolean): true attitude is from external frame to spacecraft body frame
-                eulerRotSequence (:class:`~org.orekit.files.ccsds.ndm.adm.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.RotationOrder?is`): sequance of Euler angles
+                eulerRotSequence (RotationOrder): sequance of Euler angles
                 isSpacecraftBodyRate (boolean): if true Euler rates are specified in spacecraft body frame
                 attitude (:class:`~org.orekit.utils.TimeStampedAngularCoordinates`): angular coordinates, using :class:`~org.orekit.attitudes.Attitude` convention (i.e. from inertial frame to spacecraft
                     frame)
@@ -579,10 +576,10 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
             Parameters:
                 isFirst (boolean): if true the first quaternion component is the scalar component
                 isExternal2SpacecraftBody (boolean): true attitude is from external frame to spacecraft body frame
-                eulerRotSequence (:class:`~org.orekit.files.ccsds.ndm.adm.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.RotationOrder?is`): sequance of Euler angles
+                eulerRotSequence (RotationOrder): sequance of Euler angles
                 isSpacecraftBodyRate (boolean): if true Euler rates are specified in spacecraft body frame
                 context (:class:`~org.orekit.files.ccsds.utils.ContextBinding`): context binding
-                fields (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`[]): raw data fields
+                fields (String[]): raw data fields
         
             Returns:
                 the angular coordinates, using :class:`~org.orekit.attitudes.Attitude` convention (i.e. from inertial frame to
@@ -597,7 +594,7 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
             Parse an attitude type.
         
             Parameters:
-                type (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): unnormalized type name
+                type (String): unnormalized type name
         
             Returns:
                 parsed type
@@ -609,8 +606,7 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
         """
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum.html?is` in
-                class :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`
+                 in class 
         
         
         """
@@ -627,14 +623,14 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -660,7 +656,7 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
 
 class RotationXmlTokenBuilder(org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder):
     """
-    public class RotationXmlTokenBuilder extends :class:`~org.orekit.files.ccsds.ndm.adm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder`
+    public class RotationXmlTokenBuilder extends Object implements :class:`~org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder`
     
         Builder for rotation angles and rates.
     
@@ -685,4 +681,3 @@ class __module_protocol__(typing.Protocol):
     RotationXmlTokenBuilder: typing.Type[RotationXmlTokenBuilder]
     aem: org.orekit.files.ccsds.ndm.adm.aem.__module_protocol__
     apm: org.orekit.files.ccsds.ndm.adm.apm.__module_protocol__
-    class-use: org.orekit.files.ccsds.ndm.adm.class-use.__module_protocol__

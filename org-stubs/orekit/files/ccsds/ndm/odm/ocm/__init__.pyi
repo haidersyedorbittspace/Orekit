@@ -8,7 +8,6 @@ import org.orekit.data
 import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.ndm
 import org.orekit.files.ccsds.ndm.odm
-import org.orekit.files.ccsds.ndm.odm.ocm.class-use
 import org.orekit.files.ccsds.ndm.odm.oem
 import org.orekit.files.ccsds.section
 import org.orekit.files.ccsds.utils
@@ -25,7 +24,7 @@ import typing
 
 class Covariance(org.orekit.time.TimeStamped):
     """
-    public class Covariance extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`
+    public class Covariance extends Object implements :class:`~org.orekit.time.TimeStamped`
     
         Covariance entry.
     
@@ -69,7 +68,7 @@ class Covariance(org.orekit.time.TimeStamped):
 
 class CovarianceHistory:
     """
-    public class CovarianceHistory extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CovarianceHistory extends Object
     
         Covariance history.
     
@@ -223,7 +222,7 @@ class CovarianceHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer
             Set basis of this covariance time history data.
         
             Parameters:
-                covBasis (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): basis of this covariance time history data
+                covBasis (String): basis of this covariance time history data
         
         
         """
@@ -233,7 +232,7 @@ class CovarianceHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer
             Set identification number of the orbit determination or simulation upon which this covariance is based.
         
             Parameters:
-                covBasisID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number of the orbit determination or simulation upon which this covariance is based
+                covBasisID (String): identification number of the orbit determination or simulation upon which this covariance is based
         
         
         """
@@ -263,7 +262,7 @@ class CovarianceHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer
             Set covariance identification number.
         
             Parameters:
-                covID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): covariance identification number
+                covID (String): covariance identification number
         
         
         """
@@ -273,7 +272,7 @@ class CovarianceHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer
             Set identification number of next covariance.
         
             Parameters:
-                covNextID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number of next covariance
+                covNextID (String): identification number of next covariance
         
         
         """
@@ -293,7 +292,7 @@ class CovarianceHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer
             Set identification number of previous covariance.
         
             Parameters:
-                covPrevID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number of previous covariance
+                covPrevID (String): identification number of previous covariance
         
         
         """
@@ -349,8 +348,8 @@ class CovarianceHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -361,7 +360,7 @@ class CovarianceHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer
 
 class CovarianceHistoryMetadataKey(java.lang.Enum['CovarianceHistoryMetadataKey']):
     """
-    public enum CovarianceHistoryMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.CovarianceHistoryMetadataKey`>
+    public enum CovarianceHistoryMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.CovarianceHistoryMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.ocm.CovarianceHistoryMetadata` entries.
     
@@ -409,14 +408,14 @@ class CovarianceHistoryMetadataKey(java.lang.Enum['CovarianceHistoryMetadataKey'
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -442,7 +441,7 @@ class CovarianceHistoryMetadataKey(java.lang.Enum['CovarianceHistoryMetadataKey'
 
 class ManBasis(java.lang.Enum['ManBasis']):
     """
-    public enum ManBasis extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ManBasis`>
+    public enum ManBasis extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ManBasis`>
     
         Basis of maneuver used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -468,14 +467,14 @@ class ManBasis(java.lang.Enum['ManBasis']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -501,7 +500,7 @@ class ManBasis(java.lang.Enum['ManBasis']):
 
 class Maneuver(org.orekit.time.TimeStamped):
     """
-    public class Maneuver extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`
+    public class Maneuver extends Object implements :class:`~org.orekit.time.TimeStamped`
     
         Maneuver entry.
     
@@ -521,10 +520,10 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def getAccelerationDirectionSigma(self) -> float:
         """
-            Get one σ angular off-nominal acceleration direction.
+            Get one Ïƒ angular off-nominal acceleration direction.
         
             Returns:
-                one σ angular off-nominal acceleration direction
+                one Ïƒ angular off-nominal acceleration direction
         
         
         """
@@ -541,10 +540,10 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def getAccelerationMagnitudeSigma(self) -> float:
         """
-            Get one σ percent error on acceleration magnitude.
+            Get one Ïƒ percent error on acceleration magnitude.
         
             Returns:
-                one σ percent error on acceleration magnitude
+                one Ïƒ percent error on acceleration magnitude
         
         
         """
@@ -574,10 +573,10 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def getDeployDirSigma(self) -> float:
         """
-            Get one σ angular off-nominal deployment vector direction.
+            Get one Ïƒ angular off-nominal deployment vector direction.
         
             Returns:
-                one σ angular off-nominal deployment vector direction
+                one Ïƒ angular off-nominal deployment vector direction
         
         
         """
@@ -604,20 +603,20 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def getDeployDvRatio(self) -> float:
         """
-            Get ratio of child-to-host ΔV vectors.
+            Get ratio of child-to-host Î”V vectors.
         
             Returns:
-                ratio of child-to-host ΔV vectors
+                ratio of child-to-host Î”V vectors
         
         
         """
         ...
     def getDeployDvSigma(self) -> float:
         """
-            Get one σ percent error on deployment ΔV magnitude.
+            Get one Ïƒ percent error on deployment Î”V magnitude.
         
             Returns:
-                one σ percent error on deployment ΔV magnitude
+                one Ïƒ percent error on deployment Î”V magnitude
         
         
         """
@@ -637,7 +636,7 @@ class Maneuver(org.orekit.time.TimeStamped):
             Get decrement in host mass as a result of deployment.
         
             Returns:
-                decrement in host mass as a result of deployment (shall be ≤ 0)
+                decrement in host mass as a result of deployment (shall be â‰¤ 0)
         
         
         """
@@ -664,20 +663,20 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def getDvDirSigma(self) -> float:
         """
-            Get one σ angular off-nominal ΔV direction.
+            Get one Ïƒ angular off-nominal Î”V direction.
         
             Returns:
-                one σ angular off-nominal ΔV direction
+                one Ïƒ angular off-nominal Î”V direction
         
         
         """
         ...
     def getDvMagSigma(self) -> float:
         """
-            Get one σ percent error on ΔV magnitude.
+            Get one Ïƒ percent error on Î”V magnitude.
         
             Returns:
-                one σ percent error on ΔV magnitude
+                one Ïƒ percent error on Î”V magnitude
         
         
         """
@@ -694,20 +693,20 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def getThrustDirectionSigma(self) -> float:
         """
-            Get one σ angular off-nominal thrust direction.
+            Get one Ïƒ angular off-nominal thrust direction.
         
             Returns:
-                one σ angular off-nominal thrust direction
+                one Ïƒ angular off-nominal thrust direction
         
         
         """
         ...
     def getThrustEfficiency(self) -> float:
         """
-            Get thrust efficiency η.
+            Get thrust efficiency Î·.
         
             Returns:
-                thrust efficiency η (typically between 0.0 and 1.0)
+                thrust efficiency Î· (typically between 0.0 and 1.0)
         
         
         """
@@ -734,10 +733,10 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def getThrustMagnitudeSigma(self) -> float:
         """
-            Get one σ percent error on thrust magnitude.
+            Get one Ïƒ percent error on thrust magnitude.
         
             Returns:
-                one σ percent error on thrust magnitude
+                one Ïƒ percent error on thrust magnitude
         
         
         """
@@ -755,10 +754,10 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def setAccelerationDirectionSigma(self, double: float) -> None:
         """
-            Set one σ angular off-nominal acceleration direction.
+            Set one Ïƒ angular off-nominal acceleration direction.
         
             Parameters:
-                accelerationDirectionSigma (double): one σ angular off-nominal acceleration direction
+                accelerationDirectionSigma (double): one Ïƒ angular off-nominal acceleration direction
         
         
         """
@@ -775,10 +774,10 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def setAccelerationMagnitudeSigma(self, double: float) -> None:
         """
-            Set one σ percent error on acceleration magnitude.
+            Set one Ïƒ percent error on acceleration magnitude.
         
             Parameters:
-                accelerationMagnitudeSigma (double): one σ percent error on acceleration magnitude
+                accelerationMagnitudeSigma (double): one Ïƒ percent error on acceleration magnitude
         
         
         """
@@ -805,10 +804,10 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def setDeployDirSigma(self, double: float) -> None:
         """
-            Set one σ angular off-nominal deployment vector direction.
+            Set one Ïƒ angular off-nominal deployment vector direction.
         
             Parameters:
-                deployDirSigma (double): one σ angular off-nominal deployment vector direction
+                deployDirSigma (double): one Ïƒ angular off-nominal deployment vector direction
         
         
         """
@@ -836,20 +835,20 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def setDeployDvRatio(self, double: float) -> None:
         """
-            Set ratio of child-to-host ΔV vectors.
+            Set ratio of child-to-host Î”V vectors.
         
             Parameters:
-                deployDvRatio (double): ratio of child-to-host ΔV vectors
+                deployDvRatio (double): ratio of child-to-host Î”V vectors
         
         
         """
         ...
     def setDeployDvSigma(self, double: float) -> None:
         """
-            Set one σ percent error on deployment ΔV magnitude.
+            Set one Ïƒ percent error on deployment Î”V magnitude.
         
             Parameters:
-                deployDvSigma (double): one σ percent error on deployment ΔV magnitude
+                deployDvSigma (double): one Ïƒ percent error on deployment Î”V magnitude
         
         
         """
@@ -859,7 +858,7 @@ class Maneuver(org.orekit.time.TimeStamped):
             Set identifier of resulting "child" object deployed from this host.
         
             Parameters:
-                deployId (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identifier of resulting "child" object deployed from this host
+                deployId (String): identifier of resulting "child" object deployed from this host
         
         
         """
@@ -869,7 +868,7 @@ class Maneuver(org.orekit.time.TimeStamped):
             Set decrement in host mass as a result of deployment.
         
             Parameters:
-                deployMass (double): decrement in host mass as a result of deployment (shall be ≤ 0)
+                deployMass (double): decrement in host mass as a result of deployment (shall be â‰¤ 0)
         
         
         """
@@ -897,20 +896,20 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def setDvDirSigma(self, double: float) -> None:
         """
-            Set one σ angular off-nominal ΔV direction.
+            Set one Ïƒ angular off-nominal Î”V direction.
         
             Parameters:
-                dvDirSigma (double): one σ angular off-nominal ΔV direction
+                dvDirSigma (double): one Ïƒ angular off-nominal Î”V direction
         
         
         """
         ...
     def setDvMagSigma(self, double: float) -> None:
         """
-            Set one σ percent error on ΔV magnitude.
+            Set one Ïƒ percent error on Î”V magnitude.
         
             Parameters:
-                dvMagSigma (double): one σ percent error on ΔV magnitude
+                dvMagSigma (double): one Ïƒ percent error on Î”V magnitude
         
         
         """
@@ -928,20 +927,20 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def setThrustDirectionSigma(self, double: float) -> None:
         """
-            Set one σ angular off-nominal thrust direction.
+            Set one Ïƒ angular off-nominal thrust direction.
         
             Parameters:
-                thrustDirectionSigma (double): one σ angular off-nominal thrust direction
+                thrustDirectionSigma (double): one Ïƒ angular off-nominal thrust direction
         
         
         """
         ...
     def setThrustEfficiency(self, double: float) -> None:
         """
-            Set thrust efficiency η.
+            Set thrust efficiency Î·.
         
             Parameters:
-                thrustEfficiency (double): thrust efficiency η (typically between 0.0 and 1.0)
+                thrustEfficiency (double): thrust efficiency Î· (typically between 0.0 and 1.0)
         
         
         """
@@ -968,10 +967,10 @@ class Maneuver(org.orekit.time.TimeStamped):
         ...
     def setThrustMagnitudeSigma(self, double: float) -> None:
         """
-            Set one σ percent error on thrust magnitude.
+            Set one Ïƒ percent error on thrust magnitude.
         
             Parameters:
-                thrustMagnitudeSigma (double): one σ percent error on thrust magnitude
+                thrustMagnitudeSigma (double): one Ïƒ percent error on thrust magnitude
         
         
         """
@@ -979,7 +978,7 @@ class Maneuver(org.orekit.time.TimeStamped):
 
 class ManeuverFieldType(java.lang.Enum['ManeuverFieldType']):
     """
-    public enum ManeuverFieldType extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ManeuverFieldType`>
+    public enum ManeuverFieldType extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ManeuverFieldType`>
     
         Maneuver field type used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -1067,11 +1066,11 @@ class ManeuverFieldType(java.lang.Enum['ManeuverFieldType']):
             Process one field.
         
             Parameters:
-                field (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): field to process
+                field (String): field to process
                 context (:class:`~org.orekit.files.ccsds.utils.ContextBinding`): context binding
                 maneuver (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.Maneuver`): maneuver to fill
                 lineNumber (int): line number at which the field occurs
-                fileName (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the file in which the field occurs
+                fileName (String): name of the file in which the field occurs
         
         
         """
@@ -1088,14 +1087,14 @@ class ManeuverFieldType(java.lang.Enum['ManeuverFieldType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1121,7 +1120,7 @@ class ManeuverFieldType(java.lang.Enum['ManeuverFieldType']):
 
 class ManeuverHistory:
     """
-    public class ManeuverHistory extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class ManeuverHistory extends Object
     
         Maneuver history.
     
@@ -1414,7 +1413,16 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def getManPurpose(self) -> java.util.List[str]: ...
+    def getManPurpose(self) -> java.util.List[str]:
+        """
+            Get the purposes of the maneuver.
+        
+            Returns:
+                purposes of the maneuver
+        
+        
+        """
+        ...
     def getManReferenceFrame(self) -> org.orekit.files.ccsds.definitions.FrameFacade:
         """
             Get reference frame of the maneuver.
@@ -1444,7 +1452,7 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
             cycle.
         
             Parameters:
-                dcBodyTrigger (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): direction in :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.ManeuverHistoryMetadata.getDcBodyFrame` for triggering duty
+                dcBodyTrigger (Vector3D): direction in :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.ManeuverHistoryMetadata.getDcBodyFrame` for triggering duty
                     cycle
         
         
@@ -1515,7 +1523,7 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
             Set reference direction for triggering duty cycle.
         
             Parameters:
-                dcRefDir (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): reference direction for triggering duty cycle
+                dcRefDir (Vector3D): reference direction for triggering duty cycle
         
         
         """
@@ -1605,7 +1613,7 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
             Set identification number of the orbit determination or simulation upon which this maneuver is based.
         
             Parameters:
-                manBasisID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number of the orbit determination or simulation upon which this maneuver is based
+                manBasisID (String): identification number of the orbit determination or simulation upon which this maneuver is based
         
         
         """
@@ -1616,7 +1624,7 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
             Set identifier of the device used for this maneuver.
         
             Parameters:
-                manDeviceID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identifier of the device used for this maneuver
+                manDeviceID (String): identifier of the device used for this maneuver
         
         
         """
@@ -1636,7 +1644,7 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
             Set maneuver identification number.
         
             Parameters:
-                manID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): maneuver identification number
+                manID (String): maneuver identification number
         
         
         """
@@ -1656,7 +1664,7 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
             Set identification number of next maneuver.
         
             Parameters:
-                manNextID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number of next maneuver
+                manNextID (String): identification number of next maneuver
         
         
         """
@@ -1666,7 +1674,7 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
             Set prediction source on which this maneuver is based.
         
             Parameters:
-                manPredSource (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): prediction source on which this maneuver is based
+                manPredSource (String): prediction source on which this maneuver is based
         
         
         """
@@ -1686,12 +1694,21 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
             Set identification number of previous maneuver.
         
             Parameters:
-                manPrevID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number of previous maneuver
+                manPrevID (String): identification number of previous maneuver
         
         
         """
         ...
-    def setManPurpose(self, list: java.util.List[str]) -> None: ...
+    def setManPurpose(self, list: java.util.List[str]) -> None:
+        """
+            Set the purposes of the maneuver.
+        
+            Parameters:
+                manPurpose (List<String> manPurpose): purposes of the maneuver
+        
+        
+        """
+        ...
     def setManReferenceFrame(self, frameFacade: org.orekit.files.ccsds.definitions.FrameFacade) -> None:
         """
             Set reference frame of the maneuver.
@@ -1713,8 +1730,8 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -1725,7 +1742,7 @@ class ManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContainer):
 
 class ManeuverHistoryMetadataKey(java.lang.Enum['ManeuverHistoryMetadataKey']):
     """
-    public enum ManeuverHistoryMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ManeuverHistoryMetadataKey`>
+    public enum ManeuverHistoryMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ManeuverHistoryMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.ocm.ManeuverHistoryMetadata` entries.
     
@@ -1790,14 +1807,14 @@ class ManeuverHistoryMetadataKey(java.lang.Enum['ManeuverHistoryMetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1823,7 +1840,7 @@ class ManeuverHistoryMetadataKey(java.lang.Enum['ManeuverHistoryMetadataKey']):
 
 class ObjectType(java.lang.Enum['ObjectType']):
     """
-    public enum ObjectType extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ObjectType`>
+    public enum ObjectType extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ObjectType`>
     
         Object type used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -1847,14 +1864,14 @@ class ObjectType(java.lang.Enum['ObjectType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1889,7 +1906,7 @@ class Ocm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     ROOT: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ROOT
+    public static final String ROOT
     
         Root element for XML messages.
     
@@ -1900,7 +1917,7 @@ class Ocm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     FORMAT_VERSION_KEY: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` FORMAT_VERSION_KEY
+    public static final String FORMAT_VERSION_KEY
     
         Key for format version.
     
@@ -1911,7 +1928,7 @@ class Ocm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     TRAJ_LINE: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` TRAJ_LINE
+    public static final String TRAJ_LINE
     
         Trajectory line element for XML messages.
     
@@ -1922,7 +1939,7 @@ class Ocm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     COV_LINE: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` COV_LINE
+    public static final String COV_LINE
     
         Covariance line element for XML messages.
     
@@ -1933,7 +1950,7 @@ class Ocm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     MAN_LINE: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MAN_LINE
+    public static final String MAN_LINE
     
         Maneuver line element for XML messages.
     
@@ -1944,7 +1961,7 @@ class Ocm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     UNKNOWN_OBJECT: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` UNKNOWN_OBJECT
+    public static final String UNKNOWN_OBJECT
     
         Default name for unknown object.
     
@@ -1978,7 +1995,7 @@ class Ocm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
 
 class OcmData(org.orekit.files.ccsds.section.Data):
     """
-    public class OcmData extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.section.Data`
+    public class OcmData extends Object implements :class:`~org.orekit.files.ccsds.section.Data`
     
         Data container for Orbit Comprehensive Messages.
     
@@ -2047,7 +2064,7 @@ class OcmData(org.orekit.files.ccsds.section.Data):
 
 class OcmDataSubStructureKey(java.lang.Enum['OcmDataSubStructureKey']):
     """
-    public enum OcmDataSubStructureKey extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmDataSubStructureKey`>
+    public enum OcmDataSubStructureKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmDataSubStructureKey`>
     
         Keywords for OCM data sub-structure.
     
@@ -2094,14 +2111,14 @@ class OcmDataSubStructureKey(java.lang.Enum['OcmDataSubStructureKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -2144,7 +2161,16 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
         
         """
         ...
-    def getAlternateNames(self) -> java.util.List[str]: ...
+    def getAlternateNames(self) -> java.util.List[str]:
+        """
+            Get the alternate names for this space object.
+        
+            Returns:
+                alternate names
+        
+        
+        """
+        ...
     def getCatalogName(self) -> str:
         """
             Get the specification of satellite catalog source.
@@ -2285,7 +2311,16 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
         
         """
         ...
-    def getOcmDataElements(self) -> java.util.List[str]: ...
+    def getOcmDataElements(self) -> java.util.List[str]:
+        """
+            Get the list of elements of information data blocks included in this message.
+        
+            Returns:
+                list of elements of information data blocks included in this message
+        
+        
+        """
+        ...
     def getOperator(self) -> str:
         """
             Get the operator of the space object.
@@ -2448,10 +2483,11 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
         ...
     def getTaimutcT0(self) -> float:
         """
-            Get the difference (TAI – UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`.
+            Get the difference (TAI Ã¢â‚¬â€œ UTC) in seconds at epoch
+            :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`.
         
             Returns:
-                difference (TAI – UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`
+                difference (TAI â€“ UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`
         
         
         """
@@ -2528,10 +2564,11 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
         ...
     def getUt1mutcT0(self) -> float:
         """
-            Get the difference (UT1 – UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`.
+            Get the difference (UT1 Ã¢â‚¬â€œ UTC) in seconds at epoch
+            :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`.
         
             Returns:
-                difference (UT1 – UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`
+                difference (UT1 â€“ UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`
         
         
         """
@@ -2541,18 +2578,27 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the Unique identifier of Attitude Data Message linked to this Orbit Data Message.
         
             Parameters:
-                admMessageLink (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): Unique identifier of Attitude Data Message linked to this Orbit Data Message
+                admMessageLink (String): Unique identifier of Attitude Data Message linked to this Orbit Data Message
         
         
         """
         ...
-    def setAlternateNames(self, list: java.util.List[str]) -> None: ...
+    def setAlternateNames(self, list: java.util.List[str]) -> None:
+        """
+            Set the alternate names for this space object.
+        
+            Parameters:
+                alternateNames (List<String> alternateNames): alternate names
+        
+        
+        """
+        ...
     def setCatalogName(self, string: str) -> None:
         """
             Set the specification of satellite catalog source.
         
             Parameters:
-                catalogName (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): specification of satellite catalog source
+                catalogName (String): specification of satellite catalog source
         
         
         """
@@ -2562,7 +2608,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the Unique identifier of Conjunction Data Message linked to this Orbit Data Message.
         
             Parameters:
-                cdmMessageLink (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): Unique identifier of Conjunction Data Message linked to this Orbit Data Message
+                cdmMessageLink (String): Unique identifier of Conjunction Data Message linked to this Orbit Data Message
         
         
         """
@@ -2572,7 +2618,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the source and version of celestial body (e.g. Sun/Earth/Planetary).
         
             Parameters:
-                celestialSource (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): source and version of celestial body (e.g. Sun/Earth/Planetary)
+                celestialSource (String): source and version of celestial body (e.g. Sun/Earth/Planetary)
         
         
         """
@@ -2582,7 +2628,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the message classification.
         
             Parameters:
-                classification (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): message classification
+                classification (String): message classification
         
         
         """
@@ -2592,7 +2638,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the name of the constellation this space object belongs to.
         
             Parameters:
-                constellation (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the constellation this space object belongs to
+                constellation (String): name of the constellation this space object belongs to
         
         
         """
@@ -2602,7 +2648,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the name of the country where the space object owner is based.
         
             Parameters:
-                country (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the country where the space object owner is based
+                country (String): name of the country where the space object owner is based
         
         
         """
@@ -2612,7 +2658,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the source and version of Earth Orientation Parameters.
         
             Parameters:
-                eopSource (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): source and version of Earth Orientation Parameters
+                eopSource (String): source and version of Earth Orientation Parameters
         
         
         """
@@ -2632,7 +2678,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the international designator for the object.
         
             Parameters:
-                internationalDesignator (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): international designator for the object
+                internationalDesignator (String): international designator for the object
         
         
         """
@@ -2642,7 +2688,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the interpolation method for Earth Orientation Parameters.
         
             Parameters:
-                interpMethodEOP (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): interpolation method for Earth Orientation Parameters
+                interpMethodEOP (String): interpolation method for Earth Orientation Parameters
         
         
         """
@@ -2662,7 +2708,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the unique ID identifying next message from a given originator.
         
             Parameters:
-                nextMessageID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): unique ID identifying next message from a given originator
+                nextMessageID (String): unique ID identifying next message from a given originator
         
         
         """
@@ -2672,7 +2718,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the unique satellite identification designator for the object.
         
             Parameters:
-                objectDesignator (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): unique satellite identification designator for the object
+                objectDesignator (String): unique satellite identification designator for the object
         
         
         """
@@ -2687,13 +2733,22 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
         
         """
         ...
-    def setOcmDataElements(self, list: java.util.List[str]) -> None: ...
+    def setOcmDataElements(self, list: java.util.List[str]) -> None:
+        """
+            Set the list of elements of information data blocks included in this message.
+        
+            Parameters:
+                ocmDataElements (List<String> ocmDataElements): list of elements of information data blocks included in this message
+        
+        
+        """
+        ...
     def setOperator(self, string: str) -> None:
         """
             Set the operator of the space object.
         
             Parameters:
-                operator (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): operator of the space object
+                operator (String): operator of the space object
         
         
         """
@@ -2723,7 +2778,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the address of Programmatic Point Of Contact at originator.
         
             Parameters:
-                originatorAddress (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): address of Programmatic Point Of Contact at originator
+                originatorAddress (String): address of Programmatic Point Of Contact at originator
         
         
         """
@@ -2733,7 +2788,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the programmatic Point Of Contact at originator.
         
             Parameters:
-                originatorPOC (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): programmatic Point Of Contact at originator
+                originatorPOC (String): programmatic Point Of Contact at originator
         
         
         """
@@ -2743,7 +2798,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             GSet the phone number of Programmatic Point Of Contact at originator.
         
             Parameters:
-                originatorPhone (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): phone number of Programmatic Point Of Contact at originator
+                originatorPhone (String): phone number of Programmatic Point Of Contact at originator
         
         
         """
@@ -2753,7 +2808,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the position of Programmatic Point Of Contact at originator.
         
             Parameters:
-                originatorPosition (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): position of Programmatic Point Of Contact at originator
+                originatorPosition (String): position of Programmatic Point Of Contact at originator
         
         
         """
@@ -2763,7 +2818,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the owner of the space object.
         
             Parameters:
-                owner (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): owner of the space object
+                owner (String): owner of the space object
         
         
         """
@@ -2783,7 +2838,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the unique ID identifying previous message from a given originator.
         
             Parameters:
-                previousMessageID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): unique ID identifying previous message from a given originator
+                previousMessageID (String): unique ID identifying previous message from a given originator
         
         
         """
@@ -2793,7 +2848,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the Unique identifier of Pointing Request Message linked to this Orbit Data Message.
         
             Parameters:
-                prmMessageLink (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): Unique identifier of Pointing Request Message linked to this Orbit Data Message
+                prmMessageLink (String): Unique identifier of Pointing Request Message linked to this Orbit Data Message
         
         
         """
@@ -2803,7 +2858,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the Unique identifier of Reentry Data Message linked to this Orbit Data Message.
         
             Parameters:
-                rdmMessageLink (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): Unique identifier of Reentry Data Message linked to this Orbit Data Message
+                rdmMessageLink (String): Unique identifier of Reentry Data Message linked to this Orbit Data Message
         
         
         """
@@ -2850,10 +2905,11 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
         ...
     def setTaimutcT0(self, double: float) -> None:
         """
-            Set the difference (TAI – UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`.
+            Set the difference (TAI Ã¢â‚¬â€œ UTC) in seconds at epoch
+            :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`.
         
             Parameters:
-                taimutcT0 (double): difference (TAI – UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`
+                taimutcT0 (double): difference (TAI â€“ UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`
         
         
         """
@@ -2863,7 +2919,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the Unique identifier of Tracking Data Message linked to this Orbit Data Message.
         
             Parameters:
-                tdmMessageLink (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): Unique identifier of Tracking Data Message linked to this Orbit Data Message
+                tdmMessageLink (String): Unique identifier of Tracking Data Message linked to this Orbit Data Message
         
         
         """
@@ -2873,7 +2929,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the address of Technical Point Of Contact at originator.
         
             Parameters:
-                techAddress (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): address of Technical Point Of Contact at originator
+                techAddress (String): address of Technical Point Of Contact at originator
         
         
         """
@@ -2883,7 +2939,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the creating agency or operator.
         
             Parameters:
-                techOrg (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): creating agency or operator
+                techOrg (String): creating agency or operator
         
         
         """
@@ -2893,7 +2949,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the Technical Point Of Contact at originator.
         
             Parameters:
-                techPOC (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): Technical Point Of Contact at originator
+                techPOC (String): Technical Point Of Contact at originator
         
         
         """
@@ -2903,7 +2959,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the phone number of Technical Point Of Contact at originator.
         
             Parameters:
-                techPhone (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): phone number of Technical Point Of Contact at originator
+                techPhone (String): phone number of Technical Point Of Contact at originator
         
         
         """
@@ -2913,7 +2969,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
             Set the position of Technical Point Of Contact at originator.
         
             Parameters:
-                techPosition (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): position of Technical Point Of Contact at originator
+                techPosition (String): position of Technical Point Of Contact at originator
         
         
         """
@@ -2930,10 +2986,11 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
         ...
     def setUt1mutcT0(self, double: float) -> None:
         """
-            Set the difference (UT1 – UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`.
+            Set the difference (UT1 Ã¢â‚¬â€œ UTC) in seconds at epoch
+            :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`.
         
             Parameters:
-                ut1mutcT0 (double): difference (UT1 – UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`
+                ut1mutcT0 (double): difference (UT1 â€“ UTC) in seconds at epoch :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata.getEpochT0`
         
         
         """
@@ -2959,7 +3016,7 @@ class OcmMetadata(org.orekit.files.ccsds.ndm.odm.OdmMetadata):
 
 class OcmMetadataKey(java.lang.Enum['OcmMetadataKey']):
     """
-    public enum OcmMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadataKey`>
+    public enum OcmMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmMetadata` entries.
     
@@ -3035,14 +3092,14 @@ class OcmMetadataKey(java.lang.Enum['OcmMetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -3086,8 +3143,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Build the file from parsed entries.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.build` in
-                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.build`Â in
+                interfaceÂ :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
         
             Returns:
                 parsed file
@@ -3100,8 +3157,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Finalize data after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -3114,8 +3171,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Finalize header after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -3128,8 +3185,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Finalize metadata after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -3142,8 +3199,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Get file header to fill.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 file header to fill
@@ -3157,8 +3214,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Acknowledge data parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -3171,8 +3228,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Acknowledge header parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -3185,8 +3242,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Acknowledge metada parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -3199,8 +3256,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Parse an ephemeris file from a data source.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFileParser.parse` in
-                interface :class:`~org.orekit.files.general.EphemerisFileParser`
+                :meth:`~org.orekit.files.general.EphemerisFileParser.parse`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFileParser`
         
             Parameters:
                 source (:class:`~org.orekit.data.DataSource`): source providing the data to parse
@@ -3216,8 +3273,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Prepare data for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -3230,8 +3287,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Prepare header for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -3244,8 +3301,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Prepare metadata for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -3258,8 +3315,8 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
             Reset parser to initial state before parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.reset` in
-                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.reset`Â in
+                interfaceÂ :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
         
             Parameters:
                 fileFormat (:class:`~org.orekit.files.ccsds.utils.FileFormat`): format of the file ready to be parsed
@@ -3270,7 +3327,7 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
 
 class OcmSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphemeris[org.orekit.utils.TimeStampedPVCoordinates, 'TrajectoryStateHistory']):
     """
-    public class OcmSatelliteEphemeris extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`,:class:`~org.orekit.files.ccsds.ndm.odm.ocm.TrajectoryStateHistory`>
+    public class OcmSatelliteEphemeris extends Object implements :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`,:class:`~org.orekit.files.ccsds.ndm.odm.ocm.TrajectoryStateHistory`>
     
         OCM ephemeris blocks for a single satellite.
     
@@ -3283,8 +3340,8 @@ class OcmSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphe
             Get the satellite ID. The satellite ID is unique only within the same ephemeris file.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getId` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
+                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getId`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
         
             Returns:
                 the satellite's ID, never :code:`null`.
@@ -3297,12 +3354,12 @@ class OcmSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphe
             Get the standard gravitational parameter for the satellite.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getMu` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
+                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getMu`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
         
             Returns:
                 the gravitational parameter used in :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getPropagator`, in
-                m³/s².
+                mÃ‚Â³/sÃ‚Â².
         
         
         """
@@ -3315,8 +3372,8 @@ class OcmSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphe
             The date returned by this method is equivalent to :code:`getPropagator().getMinDate()`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getStart` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
+                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getStart`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
         
             Returns:
                 ephemeris start date.
@@ -3331,8 +3388,8 @@ class OcmSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphe
             The date returned by this method is equivalent to :code:`getPropagator().getMaxDate()`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getStop` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
+                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getStop`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
         
             Returns:
                 ephemeris end date.
@@ -3377,7 +3434,7 @@ class OcmWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[or
 
 class OpsStatus(java.lang.Enum['OpsStatus']):
     """
-    public enum OpsStatus extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OpsStatus`>
+    public enum OpsStatus extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OpsStatus`>
     
         Operational status used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -3397,8 +3454,7 @@ class OpsStatus(java.lang.Enum['OpsStatus']):
         """
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum.html?is` in
-                class :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`
+                 in class 
         
         
         """
@@ -3415,14 +3471,14 @@ class OpsStatus(java.lang.Enum['OpsStatus']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -3448,7 +3504,7 @@ class OpsStatus(java.lang.Enum['OpsStatus']):
 
 class OrbitCategory(java.lang.Enum['OrbitCategory']):
     """
-    public enum OrbitCategory extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OrbitCategory`>
+    public enum OrbitCategory extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OrbitCategory`>
     
         Orbit category used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -3474,8 +3530,7 @@ class OrbitCategory(java.lang.Enum['OrbitCategory']):
         """
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum.html?is` in
-                class :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`
+                 in class 
         
         
         """
@@ -3492,14 +3547,14 @@ class OrbitCategory(java.lang.Enum['OrbitCategory']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -3562,8 +3617,26 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def getConsiderParameters(self) -> java.util.List[str]: ...
-    def getDataTypes(self) -> java.util.List[str]: ...
+    def getConsiderParameters(self) -> java.util.List[str]:
+        """
+            Get description of consider parameters.
+        
+            Returns:
+                description of consider parameters
+        
+        
+        """
+        ...
+    def getDataTypes(self) -> java.util.List[str]:
+        """
+            Get observation data types used.
+        
+            Returns:
+                observation data types used
+        
+        
+        """
+        ...
     def getEpoch(self) -> org.orekit.time.AbsoluteDate:
         """
             Get time tag for orbit determination solved-for state.
@@ -3576,30 +3649,30 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getEpochEigenMaj(self) -> float:
         """
-            Get positional error ellipsoid 1σ major eigenvalue at the epoch of OD.
+            Get positional error ellipsoid 1Ïƒ major eigenvalue at the epoch of OD.
         
             Returns:
-                positional error ellipsoid 1σ major eigenvalue at the epoch of OD
+                positional error ellipsoid 1Ïƒ major eigenvalue at the epoch of OD
         
         
         """
         ...
     def getEpochEigenMed(self) -> float:
         """
-            Get positional error ellipsoid 1σ intermediate eigenvalue at the epoch of OD.
+            Get positional error ellipsoid 1Ïƒ intermediate eigenvalue at the epoch of OD.
         
             Returns:
-                positional error ellipsoid 1σ intermediate eigenvalue at the epoch of OD
+                positional error ellipsoid 1Ïƒ intermediate eigenvalue at the epoch of OD
         
         
         """
         ...
     def getEpochEigenMin(self) -> float:
         """
-            Get positional error ellipsoid 1σ minor eigenvalue at the epoch of OD.
+            Get positional error ellipsoid 1Ïƒ minor eigenvalue at the epoch of OD.
         
             Returns:
-                positional error ellipsoid 1σ minor eigenvalue at the epoch of OD
+                positional error ellipsoid 1Ïƒ minor eigenvalue at the epoch of OD
         
         
         """
@@ -3626,10 +3699,10 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getMaxPredictedEigenMaj(self) -> float:
         """
-            Get maximum predicted major eigenvalue of 1σ positional error ellipsoid over entire time span of the OCM.
+            Get maximum predicted major eigenvalue of 1Ïƒ positional error ellipsoid over entire time span of the OCM.
         
             Returns:
-                maximum predicted major eigenvalue of 1σ positional error ellipsoid over entire time span of the OCM
+                maximum predicted major eigenvalue of 1Ïƒ positional error ellipsoid over entire time span of the OCM
         
         
         """
@@ -3656,10 +3729,10 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getMinPredictedEigenMin(self) -> float:
         """
-            Get minimum predicted minor eigenvalue of 1σ positional error ellipsoid over entire time span of the OCM.
+            Get minimum predicted minor eigenvalue of 1Ïƒ positional error ellipsoid over entire time span of the OCM.
         
             Returns:
-                minimum predicted v eigenvalue of 1σ positional error ellipsoid over entire time span of the OCM
+                minimum predicted v eigenvalue of 1Ïƒ positional error ellipsoid over entire time span of the OCM
         
         
         """
@@ -3704,7 +3777,16 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def getSensors(self) -> java.util.List[str]: ...
+    def getSensors(self) -> java.util.List[str]:
+        """
+            Get description of sensors used.
+        
+            Returns:
+                description of sensors used
+        
+        
+        """
+        ...
     def getSensorsN(self) -> int:
         """
             Get number of sensors used.
@@ -3725,7 +3807,16 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def getSolveStates(self) -> java.util.List[str]: ...
+    def getSolveStates(self) -> java.util.List[str]:
+        """
+            Get description of state elements solved-for.
+        
+            Returns:
+                description of state elements solved-for
+        
+        
+        """
+        ...
     def getTimeSinceFirstObservation(self) -> float:
         """
             Get time elapsed between first accepted observation on epoch.
@@ -3806,8 +3897,26 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def setConsiderParameters(self, list: java.util.List[str]) -> None: ...
-    def setDataTypes(self, list: java.util.List[str]) -> None: ...
+    def setConsiderParameters(self, list: java.util.List[str]) -> None:
+        """
+            Set description of consider parameters.
+        
+            Parameters:
+                considerParameters (List<String> considerParameters): description of consider parameters
+        
+        
+        """
+        ...
+    def setDataTypes(self, list: java.util.List[str]) -> None:
+        """
+            Set observation data types used.
+        
+            Parameters:
+                dataTypes (List<String> dataTypes): observation data types used
+        
+        
+        """
+        ...
     def setEpoch(self, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Set time tag for orbit determination solved-for state.
@@ -3820,30 +3929,30 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setEpochEigenMaj(self, double: float) -> None:
         """
-            Set positional error ellipsoid 1σ major eigenvalue at the epoch of OD.
+            Set positional error ellipsoid 1Ïƒ major eigenvalue at the epoch of OD.
         
             Parameters:
-                epochEigenMaj (double): positional error ellipsoid 1σ major eigenvalue at the epoch of OD
+                epochEigenMaj (double): positional error ellipsoid 1Ïƒ major eigenvalue at the epoch of OD
         
         
         """
         ...
     def setEpochEigenMed(self, double: float) -> None:
         """
-            Set positional error ellipsoid 1σ intermediate eigenvalue at the epoch of OD.
+            Set positional error ellipsoid 1Ïƒ intermediate eigenvalue at the epoch of OD.
         
             Parameters:
-                epochEigenMed (double): positional error ellipsoid 1σ intermediate eigenvalue at the epoch of OD
+                epochEigenMed (double): positional error ellipsoid 1Ïƒ intermediate eigenvalue at the epoch of OD
         
         
         """
         ...
     def setEpochEigenMin(self, double: float) -> None:
         """
-            Set positional error ellipsoid 1σ minor eigenvalue at the epoch of OD.
+            Set positional error ellipsoid 1Ïƒ minor eigenvalue at the epoch of OD.
         
             Parameters:
-                epochEigenMin (double): positional error ellipsoid 1σ minor eigenvalue at the epoch of OD
+                epochEigenMin (double): positional error ellipsoid 1Ïƒ minor eigenvalue at the epoch of OD
         
         
         """
@@ -3863,17 +3972,17 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
             Set identification number.
         
             Parameters:
-                id (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number
+                id (String): identification number
         
         
         """
         ...
     def setMaxPredictedEigenMaj(self, double: float) -> None:
         """
-            Set maximum predicted major eigenvalue of 1σ positional error ellipsoid over entire time span of the OCM.
+            Set maximum predicted major eigenvalue of 1Ïƒ positional error ellipsoid over entire time span of the OCM.
         
             Parameters:
-                maxPredictedEigenMaj (double): maximum predicted major eigenvalue of 1σ positional error ellipsoid over entire time span of the OCM
+                maxPredictedEigenMaj (double): maximum predicted major eigenvalue of 1Ïƒ positional error ellipsoid over entire time span of the OCM
         
         
         """
@@ -3900,10 +4009,10 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setMinPredictedEigenMin(self, double: float) -> None:
         """
-            Set minimum predicted minor eigenvalue of 1σ positional error ellipsoid over entire time span of the OCM.
+            Set minimum predicted minor eigenvalue of 1Ïƒ positional error ellipsoid over entire time span of the OCM.
         
             Parameters:
-                minPredictedEigenMin (double): minimum predicted minor eigenvalue of 1σ positional error ellipsoid over entire time span of the OCM
+                minPredictedEigenMin (double): minimum predicted minor eigenvalue of 1Ïƒ positional error ellipsoid over entire time span of the OCM
         
         
         """
@@ -3933,7 +4042,7 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
             Set identification of previous orbit determination.
         
             Parameters:
-                prevId (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification of previous orbit determination
+                prevId (String): identification of previous orbit determination
         
         
         """
@@ -3948,7 +4057,16 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def setSensors(self, list: java.util.List[str]) -> None: ...
+    def setSensors(self, list: java.util.List[str]) -> None:
+        """
+            Set description of sensors used.
+        
+            Parameters:
+                sensors (List<String> sensors): description of sensors used
+        
+        
+        """
+        ...
     def setSensorsN(self, int: int) -> None:
         """
             Set number of sensors used.
@@ -3969,7 +4087,16 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def setSolveStates(self, list: java.util.List[str]) -> None: ...
+    def setSolveStates(self, list: java.util.List[str]) -> None:
+        """
+            Set description of state elements solved-for.
+        
+            Parameters:
+                solveStates (List<String> solveStates): description of state elements solved-for
+        
+        
+        """
+        ...
     def setTimeSinceFirstObservation(self, double: float) -> None:
         """
             Set time elapsed between first accepted observation on epoch.
@@ -4030,8 +4157,8 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -4042,7 +4169,7 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
 
 class OrbitDeterminationKey(java.lang.Enum['OrbitDeterminationKey']):
     """
-    public enum OrbitDeterminationKey extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OrbitDeterminationKey`>
+    public enum OrbitDeterminationKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OrbitDeterminationKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.ocm.OrbitDetermination` entries.
     
@@ -4105,14 +4232,14 @@ class OrbitDeterminationKey(java.lang.Enum['OrbitDeterminationKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -4138,7 +4265,7 @@ class OrbitDeterminationKey(java.lang.Enum['OrbitDeterminationKey']):
 
 class Ordering(java.lang.Enum['Ordering']):
     """
-    public enum Ordering extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ordering`>
+    public enum Ordering extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ordering`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Covariance` elements ordering.
     
@@ -4162,14 +4289,14 @@ class Ordering(java.lang.Enum['Ordering']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -4275,10 +4402,10 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getFixedGeomagneticAp(self) -> float:
         """
-            Get fixed (time invariant) value of the planetary 3-hour-range geomagnetic index aₚ.
+            Get fixed (time invariant) value of the planetary 3-hour-range geomagnetic index aâ‚š.
         
             Returns:
-                fixed (time invariant) value of the planetary 3-hour-range geomagnetic index aₚ
+                fixed (time invariant) value of the planetary 3-hour-range geomagnetic index aâ‚š
         
         
         """
@@ -4295,10 +4422,10 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getFixedGeomagneticKp(self) -> float:
         """
-            Get fixed (time invariant) value of the planetary 3-hour-range geomagnetic index Kₚ.
+            Get fixed (time invariant) value of the planetary 3-hour-range geomagnetic index Kâ‚š.
         
             Returns:
-                fixed (time invariant) value of the planetary 3-hour-range geomagnetic index Kₚ
+                fixed (time invariant) value of the planetary 3-hour-range geomagnetic index Kâ‚š
         
         
         """
@@ -4510,7 +4637,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
             Set albedo model.
         
             Parameters:
-                albedoModel (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): albedo model
+                albedoModel (String): albedo model
         
         
         """
@@ -4520,7 +4647,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
             Set name of atmospheric model.
         
             Parameters:
-                atmosphericModel (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of atmospheric model
+                atmosphericModel (String): name of atmospheric model
         
         
         """
@@ -4567,10 +4694,10 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setFixedGeomagneticAp(self, double: float) -> None:
         """
-            Set fixed (time invariant) value of the planetary 3-hour-range geomagnetic index aₚ.
+            Set fixed (time invariant) value of the planetary 3-hour-range geomagnetic index aâ‚š.
         
             Parameters:
-                fixedGeomagneticAp (double): fixed (time invariant) value of the planetary 3-hour-range geomagnetic index aₚ
+                fixedGeomagneticAp (double): fixed (time invariant) value of the planetary 3-hour-range geomagnetic index aâ‚š
         
         
         """
@@ -4587,10 +4714,10 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setFixedGeomagneticKp(self, double: float) -> None:
         """
-            Set fixed (time invariant) value of the planetary 3-hour-range geomagnetic index Kₚ.
+            Set fixed (time invariant) value of the planetary 3-hour-range geomagnetic index Kâ‚š.
         
             Parameters:
-                fixedGeomagneticKp (double): fixed (time invariant) value of the planetary 3-hour-range geomagnetic index Kₚ
+                fixedGeomagneticKp (double): fixed (time invariant) value of the planetary 3-hour-range geomagnetic index Kâ‚š
         
         
         """
@@ -4670,7 +4797,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
             Set gravity model.
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the model
+                name (String): name of the model
                 degree (int): degree of the model
                 order (int): order of the model
         
@@ -4682,7 +4809,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
             Set the interpolation method for Space Weather data.
         
             Parameters:
-                interpMethodSW (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): interpolation method for Space Weather data
+                interpMethodSW (String): interpolation method for Space Weather data
         
         
         """
@@ -4703,7 +4830,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
             Set ocean tides model.
         
             Parameters:
-                oceanTidesModel (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): ocean tides model
+                oceanTidesModel (String): ocean tides model
         
         
         """
@@ -4713,7 +4840,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
             Set reduction theory used for precession and nutation modeling.
         
             Parameters:
-                reductionTheory (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): reduction theory used for precession and nutation modeling
+                reductionTheory (String): reduction theory used for precession and nutation modeling
         
         
         """
@@ -4734,7 +4861,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
             Set solid tides model.
         
             Parameters:
-                solidTidesModel (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): solid tides model
+                solidTidesModel (String): solid tides model
         
         
         """
@@ -4754,7 +4881,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
             Set Space Weather data source.
         
             Parameters:
-                spaceWeatherSource (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): Space Weather data source
+                spaceWeatherSource (String): Space Weather data source
         
         
         """
@@ -4764,7 +4891,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
             Set Solar Radiation Pressure model.
         
             Parameters:
-                srpModel (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): Solar Radiation Pressure model
+                srpModel (String): Solar Radiation Pressure model
         
         
         """
@@ -4772,7 +4899,7 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
 
 class PerturbationsKey(java.lang.Enum['PerturbationsKey']):
     """
-    public enum PerturbationsKey extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.PerturbationsKey`>
+    public enum PerturbationsKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.PerturbationsKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Perturbations` entries.
     
@@ -4836,14 +4963,14 @@ class PerturbationsKey(java.lang.Enum['PerturbationsKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -4928,10 +5055,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getBolDv(self) -> float:
         """
-            Get the total ΔV capability at beginning of life.
+            Get the total Î”V capability at beginning of life.
         
             Returns:
-                total ΔV capability at beginning of life
+                total Î”V capability at beginning of life
         
         
         """
@@ -4946,7 +5073,16 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def getDockedWith(self) -> java.util.List[str]: ...
+    def getDockedWith(self) -> java.util.List[str]:
+        """
+            Get the other space objects this object is docked to.
+        
+            Returns:
+                the oother space objects this object is docked to
+        
+        
+        """
+        ...
     def getDragCoefficient(self) -> float:
         """
             Get the nominal drag coefficient.
@@ -4969,10 +5105,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getDragUncertainty(self) -> float:
         """
-            Get the drag coefficient 1σ uncertainty.
+            Get the drag coefficient 1Ïƒ uncertainty.
         
             Returns:
-                drag coefficient 1σ uncertainty (in %)
+                drag coefficient 1Ïƒ uncertainty (in %)
         
         
         """
@@ -5199,10 +5335,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getRemainingDv(self) -> float:
         """
-            Get the total ΔV remaining for spacecraft.
+            Get the total Î”V remaining for spacecraft.
         
             Returns:
-                total ΔV remaining for spacecraft
+                total Î”V remaining for spacecraft
         
         
         """
@@ -5229,10 +5365,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getSrpUncertainty(self) -> float:
         """
-            Get the SRP coefficient 1σ uncertainty.
+            Get the SRP coefficient 1Ïƒ uncertainty.
         
             Returns:
-                SRP coefficient 1σ uncertainty
+                SRP coefficient 1Ïƒ uncertainty
         
         
         """
@@ -5289,10 +5425,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getWetMass(self) -> float:
         """
-            Get the total mass at T₀.
+            Get the total mass at Tâ‚€.
         
             Returns:
-                total mass at T₀
+                total mass at Tâ‚€
         
         
         """
@@ -5302,7 +5438,7 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
             Set the type of actuator for attitude control.
         
             Parameters:
-                attitudeActuatorType (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): type of actuator for attitude control
+                attitudeActuatorType (String): type of actuator for attitude control
         
         
         """
@@ -5322,7 +5458,7 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
             Set the attitude control mode.
         
             Parameters:
-                attitudeControlMode (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): attitude control mode
+                attitudeControlMode (String): attitude control mode
         
         
         """
@@ -5349,10 +5485,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setBolDv(self, double: float) -> None:
         """
-            Set the total ΔV capability at beginning of life.
+            Set the total Î”V capability at beginning of life.
         
             Parameters:
-                bolDv (double): total ΔV capability at beginning of life
+                bolDv (double): total Î”V capability at beginning of life
         
         
         """
@@ -5362,12 +5498,21 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
             Set the bus model name.
         
             Parameters:
-                busModel (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): bus model name
+                busModel (String): bus model name
         
         
         """
         ...
-    def setDockedWith(self, list: java.util.List[str]) -> None: ...
+    def setDockedWith(self, list: java.util.List[str]) -> None:
+        """
+            Set the other space objects this object is docked to.
+        
+            Parameters:
+                dockedWith (List<String> dockedWith): the other space objects this object is docked to
+        
+        
+        """
+        ...
     def setDragCoefficient(self, double: float) -> None:
         """
             Set the the nominal drag coefficient.
@@ -5390,10 +5535,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setDragUncertainty(self, double: float) -> None:
         """
-            Set the drag coefficient 1σ uncertainty.
+            Set the drag coefficient 1Ïƒ uncertainty.
         
             Parameters:
-                dragUncertainty (double): drag coefficient 1σ uncertainty (in %)
+                dragUncertainty (double): drag coefficient 1Ïƒ uncertainty (in %)
         
         
         """
@@ -5447,7 +5592,7 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
             Set manufacturer name.
         
             Parameters:
-                manufacturer (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): manufacturer name
+                manufacturer (String): manufacturer name
         
         
         """
@@ -5615,10 +5760,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setRemainingDv(self, double: float) -> None:
         """
-            Set the total ΔV remaining for spacecraft.
+            Set the total Î”V remaining for spacecraft.
         
             Parameters:
-                remainingDv (double): total ΔV remaining for spacecraft
+                remainingDv (double): total Î”V remaining for spacecraft
         
         
         """
@@ -5645,10 +5790,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setSrpUncertainty(self, double: float) -> None:
         """
-            Set the SRP coefficient 1σ uncertainty.
+            Set the SRP coefficient 1Ïƒ uncertainty.
         
             Parameters:
-                srpUncertainty (double): SRP coefficient 1σ uncertainty.
+                srpUncertainty (double): SRP coefficient 1Ïƒ uncertainty.
         
         
         """
@@ -5705,10 +5850,10 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setWetMass(self, double: float) -> None:
         """
-            Set the total mass at T₀.
+            Set the total mass at Tâ‚€.
         
             Parameters:
-                wetMass (double): total mass at T₀
+                wetMass (double): total mass at Tâ‚€
         
         
         """
@@ -5716,7 +5861,7 @@ class PhysicalProperties(org.orekit.files.ccsds.section.CommentsContainer):
 
 class PhysicalPropertiesKey(java.lang.Enum['PhysicalPropertiesKey']):
     """
-    public enum PhysicalPropertiesKey extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.PhysicalPropertiesKey`>
+    public enum PhysicalPropertiesKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.PhysicalPropertiesKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.ocm.PhysicalProperties` entries.
     
@@ -5801,14 +5946,14 @@ class PhysicalPropertiesKey(java.lang.Enum['PhysicalPropertiesKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -5834,7 +5979,7 @@ class PhysicalPropertiesKey(java.lang.Enum['PhysicalPropertiesKey']):
 
 class ShadowModel(java.lang.Enum['ShadowModel']):
     """
-    public enum ShadowModel extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ShadowModel`>
+    public enum ShadowModel extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.ShadowModel`>
     
         Shadow model for solar radiation pressure.
     
@@ -5857,14 +6002,14 @@ class ShadowModel(java.lang.Enum['ShadowModel']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -5890,7 +6035,7 @@ class ShadowModel(java.lang.Enum['ShadowModel']):
 
 class TrajectoryState(org.orekit.time.TimeStamped):
     """
-    public class TrajectoryState extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`
+    public class TrajectoryState extends Object implements :class:`~org.orekit.time.TimeStamped`
     
         Trajectory state entry.
     
@@ -5946,7 +6091,7 @@ class TrajectoryState(org.orekit.time.TimeStamped):
             Convert to Cartesian coordinates.
         
             Parameters:
-                mu (double): gravitational parameter in m³/s²
+                mu (double): gravitational parameter in mÂ³/sÂ²
         
             Returns:
                 Cartesian coordinates
@@ -5957,7 +6102,7 @@ class TrajectoryState(org.orekit.time.TimeStamped):
 
 class TrajectoryStateHistory(org.orekit.files.general.EphemerisFile.EphemerisSegment[org.orekit.utils.TimeStampedPVCoordinates]):
     """
-    public class TrajectoryStateHistory extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`>
+    public class TrajectoryStateHistory extends Object implements :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`>
     
         Trajectory state history.
     
@@ -5973,8 +6118,8 @@ class TrajectoryStateHistory(org.orekit.files.general.EphemerisFile.EphemerisSeg
             valid.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getAvailableDerivatives` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getAvailableDerivatives`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 a value indicating if the file contains velocity and/or acceleration data.
@@ -5989,8 +6134,8 @@ class TrajectoryStateHistory(org.orekit.files.general.EphemerisFile.EphemerisSeg
             :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getCoordinates`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getFrame` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getFrame`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 the reference frame for this segment. Never :code:`null`.
@@ -6003,8 +6148,8 @@ class TrajectoryStateHistory(org.orekit.files.general.EphemerisFile.EphemerisSeg
             Get the number of samples to use in interpolation.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getInterpolationSamples` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getInterpolationSamples`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 the number of points to use for interpolation.
@@ -6027,12 +6172,12 @@ class TrajectoryStateHistory(org.orekit.files.general.EphemerisFile.EphemerisSeg
             Get the standard gravitational parameter for the satellite.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getMu` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getMu`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 the gravitational parameter used in :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getPropagator`, in
-                m³/s².
+                mÃ‚Â³/sÃ‚Â².
         
         
         """
@@ -6044,8 +6189,8 @@ class TrajectoryStateHistory(org.orekit.files.general.EphemerisFile.EphemerisSeg
             The date returned by this method is equivalent to :code:`getPropagator().getMinDate()`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getStart` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getStart`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 ephemeris segment start date.
@@ -6060,8 +6205,8 @@ class TrajectoryStateHistory(org.orekit.files.general.EphemerisFile.EphemerisSeg
             The date returned by this method is equivalent to :code:`getPropagator().getMaxDate()`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getStop` in
-                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getStop`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 ephemeris segment end date.
@@ -6278,7 +6423,7 @@ class TrajectoryStateHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
             Set type of averaging (Osculating, mean Brouwer, other.
         
             Parameters:
-                orbAveraging (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): type of averaging (Osculating, mean Brouwer, other .).
+                orbAveraging (String): type of averaging (Osculating, mean Brouwer, other .).
         
         
         """
@@ -6310,7 +6455,7 @@ class TrajectoryStateHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
             Set basis of this trajectory state time history data.
         
             Parameters:
-                trajBasis (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): basis of this trajectory state time history data
+                trajBasis (String): basis of this trajectory state time history data
         
         
         """
@@ -6320,7 +6465,7 @@ class TrajectoryStateHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
             Set identification number of the orbit determination or simulation upon which this trajectory is based.
         
             Parameters:
-                trajBasisID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number of the orbit determination or simulation upon which this trajectory is based
+                trajBasisID (String): identification number of the orbit determination or simulation upon which this trajectory is based
         
         
         """
@@ -6340,7 +6485,7 @@ class TrajectoryStateHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
             Set trajectory identification number.
         
             Parameters:
-                trajID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): trajectory identification number
+                trajID (String): trajectory identification number
         
         
         """
@@ -6350,7 +6495,7 @@ class TrajectoryStateHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
             Set identification number of next trajectory.
         
             Parameters:
-                trajNextID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number of next trajectory
+                trajNextID (String): identification number of next trajectory
         
         
         """
@@ -6360,7 +6505,7 @@ class TrajectoryStateHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
             Set identification number of previous trajectory.
         
             Parameters:
-                trajPrevID (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): identification number of previous trajectory
+                trajPrevID (String): identification number of previous trajectory
         
         
         """
@@ -6416,8 +6561,8 @@ class TrajectoryStateHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -6428,7 +6573,7 @@ class TrajectoryStateHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
 
 class TrajectoryStateHistoryMetadataKey(java.lang.Enum['TrajectoryStateHistoryMetadataKey']):
     """
-    public enum TrajectoryStateHistoryMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.TrajectoryStateHistoryMetadataKey`>
+    public enum TrajectoryStateHistoryMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.ocm.TrajectoryStateHistoryMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.ocm.TrajectoryStateHistoryMetadata` entries.
     
@@ -6480,14 +6625,14 @@ class TrajectoryStateHistoryMetadataKey(java.lang.Enum['TrajectoryStateHistoryMe
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -6548,4 +6693,3 @@ class __module_protocol__(typing.Protocol):
     TrajectoryStateHistory: typing.Type[TrajectoryStateHistory]
     TrajectoryStateHistoryMetadata: typing.Type[TrajectoryStateHistoryMetadata]
     TrajectoryStateHistoryMetadataKey: typing.Type[TrajectoryStateHistoryMetadataKey]
-    class-use: org.orekit.files.ccsds.ndm.odm.ocm.class-use.__module_protocol__

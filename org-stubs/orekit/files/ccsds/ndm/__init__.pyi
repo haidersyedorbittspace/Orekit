@@ -4,7 +4,6 @@ import org.orekit.data
 import org.orekit.files.ccsds.ndm.adm
 import org.orekit.files.ccsds.ndm.adm.aem
 import org.orekit.files.ccsds.ndm.adm.apm
-import org.orekit.files.ccsds.ndm.class-use
 import org.orekit.files.ccsds.ndm.odm
 import org.orekit.files.ccsds.ndm.odm.ocm
 import org.orekit.files.ccsds.ndm.odm.oem
@@ -26,7 +25,7 @@ import typing
 _AbstractBuilder__T = typing.TypeVar('_AbstractBuilder__T', bound='AbstractBuilder')  # <T>
 class AbstractBuilder(typing.Generic[_AbstractBuilder__T]):
     """
-    public abstract class AbstractBuilder<T extends AbstractBuilder<T>> extends :class:`~org.orekit.files.ccsds.ndm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract class AbstractBuilder<T extends AbstractBuilder<T>> extends Object
     
         Abstract builder for all :class:`~org.orekit.files.ccsds.ndm.NdmConstituent` files parsers/writers.
     
@@ -134,7 +133,7 @@ class AbstractBuilder(typing.Generic[_AbstractBuilder__T]):
 
 class Ndm:
     """
-    public class Ndm extends :class:`~org.orekit.files.ccsds.ndm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class Ndm extends Object
     
         CCSDS Navigation Data Message. This class is a container for comments and
         :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`.
@@ -143,17 +142,26 @@ class Ndm:
             11.0
     """
     def __init__(self, list: java.util.List[str], list2: java.util.List['NdmConstituent'[typing.Any, typing.Any]]): ...
-    def getComments(self) -> java.util.List[str]: ...
+    def getComments(self) -> java.util.List[str]:
+        """
+            Get an unmodifiable view of the comments.
+        
+            Returns:
+                unmodifiable view of the comment
+        
+        
+        """
+        ...
     def getConstituents(self) -> java.util.List['NdmConstituent'[typing.Any, typing.Any]]: ...
 
 _NdmConstituent__H = typing.TypeVar('_NdmConstituent__H', bound=org.orekit.files.ccsds.section.Header)  # <H>
 _NdmConstituent__S = typing.TypeVar('_NdmConstituent__S', bound=org.orekit.files.ccsds.section.Segment)  # <S>
 class NdmConstituent(typing.Generic[_NdmConstituent__H, _NdmConstituent__S]):
     """
-    public abstract class NdmConstituent<H extends :class:`~org.orekit.files.ccsds.section.Header`,S extends :class:`~org.orekit.files.ccsds.section.Segment`<?,?>> extends :class:`~org.orekit.files.ccsds.ndm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract class NdmConstituent<H extends :class:`~org.orekit.files.ccsds.section.Header`,S extends :class:`~org.orekit.files.ccsds.section.Segment`<?,?>> extends Object
     
         Constituents of a CCSDS Navigation Data Message. Constituents may be Attitude Data Message (ADM), Orbit Data Message
-        (ODM), Tracking Data Message (TDM)… Each constituent has its own header and a list of segments.
+        (ODM), Tracking Data Message (TDM)Ã¢â‚¬Â¦ Each constituent has its own header and a list of segments.
     
         Since:
             10.2
@@ -219,7 +227,7 @@ class NdmParser(org.orekit.files.ccsds.utils.parsing.AbstractMessageParser[Ndm])
             Comments are accepted only at start. Once other content is stored in the same section, comments are refused.
         
             Parameters:
-                comment (:class:`~org.orekit.files.ccsds.ndm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): comment line
+                comment (String): comment line
         
             Returns:
                 true if comment was accepted
@@ -251,7 +259,7 @@ class NdmParser(org.orekit.files.ccsds.utils.parsing.AbstractMessageParser[Ndm])
 
 class NdmWriter:
     """
-    public class NdmWriter extends :class:`~org.orekit.files.ccsds.ndm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class NdmWriter extends Object
     
         Writer for CCSDS Navigation Data Message.
     
@@ -268,7 +276,7 @@ class NdmWriter:
 
 class ParsedUnitsBehavior(java.lang.Enum['ParsedUnitsBehavior']):
     """
-    public enum ParsedUnitsBehavior extends :class:`~org.orekit.files.ccsds.ndm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.ParsedUnitsBehavior`>
+    public enum ParsedUnitsBehavior extends Enum<:class:`~org.orekit.files.ccsds.ndm.ParsedUnitsBehavior`>
     
         Behavior adopted for units that have been parsed from a CCSDS message.
     
@@ -304,14 +312,14 @@ class ParsedUnitsBehavior(java.lang.Enum['ParsedUnitsBehavior']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -662,6 +670,5 @@ class __module_protocol__(typing.Protocol):
     ParserBuilder: typing.Type[ParserBuilder]
     WriterBuilder: typing.Type[WriterBuilder]
     adm: org.orekit.files.ccsds.ndm.adm.__module_protocol__
-    class-use: org.orekit.files.ccsds.ndm.class-use.__module_protocol__
     odm: org.orekit.files.ccsds.ndm.odm.__module_protocol__
     tdm: org.orekit.files.ccsds.ndm.tdm.__module_protocol__

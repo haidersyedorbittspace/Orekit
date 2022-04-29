@@ -2,7 +2,6 @@ import java.lang
 import java.util
 import org.hipparchus.random
 import org.orekit.estimation.measurements
-import org.orekit.estimation.measurements.generation.class-use
 import org.orekit.estimation.measurements.gnss
 import org.orekit.frames
 import org.orekit.propagation
@@ -15,7 +14,7 @@ import typing
 
 class Generator:
     """
-    public class Generator extends :class:`~org.orekit.estimation.measurements.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class Generator extends Object
     
         Main generator for :class:`~org.orekit.estimation.measurements.ObservedMeasurement`.
     
@@ -130,7 +129,7 @@ class Scheduler(typing.Generic[_Scheduler__T]):
 
 class SignSemantic(java.lang.Enum['SignSemantic']):
     """
-    public enum SignSemantic extends :class:`~org.orekit.estimation.measurements.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.estimation.measurements.generation.SignSemantic`>
+    public enum SignSemantic extends Enum<:class:`~org.orekit.estimation.measurements.generation.SignSemantic`>
     
         Enumerate for the semantic of the :code:`g` function sign during measurements generation.
     
@@ -167,14 +166,14 @@ class SignSemantic(java.lang.Enum['SignSemantic']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.estimation.measurements.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.estimation.measurements.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.estimation.measurements.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -201,7 +200,7 @@ class SignSemantic(java.lang.Enum['SignSemantic']):
 _AbstractMeasurementBuilder__T = typing.TypeVar('_AbstractMeasurementBuilder__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
 class AbstractMeasurementBuilder(MeasurementBuilder[_AbstractMeasurementBuilder__T], typing.Generic[_AbstractMeasurementBuilder__T]):
     """
-    public abstract class AbstractMeasurementBuilder<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.generation.MeasurementBuilder`<T>
+    public abstract class AbstractMeasurementBuilder<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends Object implements :class:`~org.orekit.estimation.measurements.generation.MeasurementBuilder`<T>
     
         Base class for :class:`~org.orekit.estimation.measurements.generation.MeasurementBuilder`.
     
@@ -220,8 +219,8 @@ class AbstractMeasurementBuilder(MeasurementBuilder[_AbstractMeasurementBuilder_
             This implementation stores the time span of the measurements generation.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.generation.MeasurementBuilder.init` in
-                interface :class:`~org.orekit.estimation.measurements.generation.MeasurementBuilder`
+                :meth:`~org.orekit.estimation.measurements.generation.MeasurementBuilder.init`Â in
+                interfaceÂ :class:`~org.orekit.estimation.measurements.generation.MeasurementBuilder`
         
             Parameters:
                 start (:class:`~org.orekit.time.AbsoluteDate`): start of the measurements time span
@@ -234,7 +233,7 @@ class AbstractMeasurementBuilder(MeasurementBuilder[_AbstractMeasurementBuilder_
 _AbstractScheduler__T = typing.TypeVar('_AbstractScheduler__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
 class AbstractScheduler(Scheduler[_AbstractScheduler__T], typing.Generic[_AbstractScheduler__T]):
     """
-    public abstract class AbstractScheduler<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.generation.Scheduler`<T>
+    public abstract class AbstractScheduler<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends Object implements :class:`~org.orekit.estimation.measurements.generation.Scheduler`<T>
     
         Base implementation of :class:`~org.orekit.estimation.measurements.generation.Scheduler` managing
         :class:`~org.orekit.time.DatesSelector`.
@@ -263,8 +262,8 @@ class AbstractScheduler(Scheduler[_AbstractScheduler__T], typing.Generic[_Abstra
             This implementation initialize the measurement builder.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.generation.Scheduler.init` in
-                interface :class:`~org.orekit.estimation.measurements.generation.Scheduler`
+                :meth:`~org.orekit.estimation.measurements.generation.Scheduler.init`Â in
+                interfaceÂ :class:`~org.orekit.estimation.measurements.generation.Scheduler`
         
             Parameters:
                 start (:class:`~org.orekit.time.AbsoluteDate`): start of the measurements time span
@@ -557,4 +556,3 @@ class __module_protocol__(typing.Protocol):
     Scheduler: typing.Type[Scheduler]
     SignSemantic: typing.Type[SignSemantic]
     TurnAroundRangeBuilder: typing.Type[TurnAroundRangeBuilder]
-    class-use: org.orekit.estimation.measurements.generation.class-use.__module_protocol__

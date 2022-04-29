@@ -4,7 +4,6 @@ import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.attitudes
 import org.orekit.forces
-import org.orekit.forces.empirical.class-use
 import org.orekit.propagation
 import org.orekit.propagation.events
 import org.orekit.time
@@ -150,11 +149,15 @@ class ParametricAcceleration(org.orekit.forces.AbstractForceModel):
     _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None: ...
+    @typing.overload
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialize the force model at the start of propagation. This method will be called before any calls to
-            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`,
-            :meth:`~org.orekit.forces.ForceModel.acceleration` or :meth:`~org.orekit.forces.ForceModel.acceleration`
+            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`, null or
+            null
         
             The default implementation of this method does nothing.
         
@@ -192,13 +195,18 @@ class TimeSpanParametricAcceleration(org.orekit.forces.AbstractForceModel):
     def getEventsDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
     _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]: ...
+    def getFirstSpan(self) -> org.orekit.utils.TimeSpanMap.Span[AccelerationModel]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def getTransitions(self) -> java.util.NavigableSet[org.orekit.utils.TimeSpanMap.Transition[AccelerationModel]]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None: ...
+    @typing.overload
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None: ...
 
 class HarmonicAccelerationModel(AccelerationModel):
     """
-    public class HarmonicAccelerationModel extends :class:`~org.orekit.forces.empirical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.empirical.AccelerationModel`
+    public class HarmonicAccelerationModel extends Object implements :class:`~org.orekit.forces.empirical.AccelerationModel`
     
         Harmonic acceleration model.
     
@@ -214,8 +222,8 @@ class HarmonicAccelerationModel(AccelerationModel):
             The default implementation of this method does nothing
         
             Specified by:
-                :meth:`~org.orekit.forces.empirical.AccelerationModel.init` in
-                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                :meth:`~org.orekit.forces.empirical.AccelerationModel.init`Â in
+                interfaceÂ :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
@@ -234,8 +242,7 @@ class HarmonicAccelerationModel(AccelerationModel):
             acceleratin is towards the opposite of the direction specified at construction.
         
             Specified by:
-                :meth:`~org.orekit.forces.empirical.AccelerationModel.signedAmplitude` in
-                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                 in interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
@@ -255,8 +262,7 @@ class HarmonicAccelerationModel(AccelerationModel):
             acceleratin is towards the opposite of the direction specified at construction.
         
             Specified by:
-                :meth:`~org.orekit.forces.empirical.AccelerationModel.signedAmplitude` in
-                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                 in interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
@@ -271,7 +277,7 @@ class HarmonicAccelerationModel(AccelerationModel):
 
 class PolynomialAccelerationModel(AccelerationModel):
     """
-    public class PolynomialAccelerationModel extends :class:`~org.orekit.forces.empirical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.empirical.AccelerationModel`
+    public class PolynomialAccelerationModel extends Object implements :class:`~org.orekit.forces.empirical.AccelerationModel`
     
         Polynomial acceleration model.
     
@@ -287,8 +293,8 @@ class PolynomialAccelerationModel(AccelerationModel):
             The default implementation of this method does nothing
         
             Specified by:
-                :meth:`~org.orekit.forces.empirical.AccelerationModel.init` in
-                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                :meth:`~org.orekit.forces.empirical.AccelerationModel.init`Â in
+                interfaceÂ :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
@@ -307,8 +313,7 @@ class PolynomialAccelerationModel(AccelerationModel):
             acceleratin is towards the opposite of the direction specified at construction.
         
             Specified by:
-                :meth:`~org.orekit.forces.empirical.AccelerationModel.signedAmplitude` in
-                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                 in interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
@@ -328,8 +333,7 @@ class PolynomialAccelerationModel(AccelerationModel):
             acceleratin is towards the opposite of the direction specified at construction.
         
             Specified by:
-                :meth:`~org.orekit.forces.empirical.AccelerationModel.signedAmplitude` in
-                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                 in interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
@@ -351,4 +355,3 @@ class __module_protocol__(typing.Protocol):
     ParametricAcceleration: typing.Type[ParametricAcceleration]
     PolynomialAccelerationModel: typing.Type[PolynomialAccelerationModel]
     TimeSpanParametricAcceleration: typing.Type[TimeSpanParametricAcceleration]
-    class-use: org.orekit.forces.empirical.class-use.__module_protocol__

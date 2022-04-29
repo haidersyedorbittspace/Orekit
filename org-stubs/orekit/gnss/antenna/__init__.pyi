@@ -4,7 +4,6 @@ import org.hipparchus.geometry.euclidean.threed
 import org.orekit.data
 import org.orekit.frames
 import org.orekit.gnss
-import org.orekit.gnss.antenna.class-use
 import org.orekit.gnss.attitude
 import org.orekit.time
 import org.orekit.utils
@@ -14,7 +13,7 @@ import typing
 
 class Antenna:
     """
-    public class Antenna extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class Antenna extends Object
     
         GNSS antenna model.
     
@@ -22,7 +21,7 @@ class Antenna:
             9.2
     
         Also see:
-            :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
+            ANTEX: The Antenna Exchange Format, Version 1.4
     """
     def getEccentricities(self, frequency: org.orekit.gnss.Frequency) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
@@ -44,7 +43,7 @@ class Antenna:
         
             Parameters:
                 frequency (:class:`~org.orekit.gnss.Frequency`): frequency of the signal to consider
-                direction (:class:`~org.orekit.gnss.antenna.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): signal direction in antenna reference frame
+                direction (Vector3D): signal direction in antenna reference frame
         
             Returns:
                 value of the phase center variation (m)
@@ -75,19 +74,18 @@ class Antenna:
 
 class AntexLoader:
     """
-    public class AntexLoader extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class AntexLoader extends Object
     
         Factory for GNSS antennas (both receiver and satellite).
     
-        The factory creates antennas by parsing an
-        :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt` file.
+        The factory creates antennas by parsing an ANTEX file.
     
         Since:
             9.2
     """
     DEFAULT_ANTEX_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_ANTEX_SUPPORTED_NAMES
+    public static final String DEFAULT_ANTEX_SUPPORTED_NAMES
     
         Default supported files name pattern for antex files.
     
@@ -106,7 +104,7 @@ class AntexLoader:
 
 class FrequencyPattern:
     """
-    public class FrequencyPattern extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FrequencyPattern extends Object
     
         Pattern for GNSS antenna model on one frequency.
     
@@ -114,7 +112,7 @@ class FrequencyPattern:
             9.2
     
         Also see:
-            :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
+            ANTEX: The Antenna Exchange Format, Version 1.4
     """
     def getEccentricities(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
@@ -131,7 +129,7 @@ class FrequencyPattern:
             Get the value of the phase center variation in a signal direction.
         
             Parameters:
-                direction (:class:`~org.orekit.gnss.antenna.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): signal direction in antenna reference frame
+                direction (Vector3D): signal direction in antenna reference frame
         
             Returns:
                 value of the phase center variation
@@ -166,7 +164,7 @@ class PhaseCenterVariationFunction:
 
 class SatelliteType(java.lang.Enum['SatelliteType']):
     """
-    public enum SatelliteType extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.antenna.SatelliteType`>
+    public enum SatelliteType extends Enum<:class:`~org.orekit.gnss.antenna.SatelliteType`>
     
         Enumerate for satellite types.
     
@@ -245,14 +243,14 @@ class SatelliteType(java.lang.Enum['SatelliteType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -286,7 +284,7 @@ class ReceiverAntenna(Antenna):
             9.2
     
         Also see:
-            :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
+            ANTEX: The Antenna Exchange Format, Version 1.4
     """
     def __init__(self, string: str, string2: str, map: typing.Union[java.util.Map[org.orekit.gnss.Frequency, FrequencyPattern], typing.Mapping[org.orekit.gnss.Frequency, FrequencyPattern]], string3: str): ...
     def getSerialNumber(self) -> str:
@@ -310,7 +308,7 @@ class SatelliteAntenna(Antenna):
             9.2
     
         Also see:
-            :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
+            ANTEX: The Antenna Exchange Format, Version 1.4
     """
     def __init__(self, string: str, string2: str, map: typing.Union[java.util.Map[org.orekit.gnss.Frequency, FrequencyPattern], typing.Mapping[org.orekit.gnss.Frequency, FrequencyPattern]], satelliteSystem: org.orekit.gnss.SatelliteSystem, int: int, satelliteType: SatelliteType, int2: int, string3: str, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate): ...
     def getCosparID(self) -> str:
@@ -398,4 +396,3 @@ class __module_protocol__(typing.Protocol):
     ReceiverAntenna: typing.Type[ReceiverAntenna]
     SatelliteAntenna: typing.Type[SatelliteAntenna]
     SatelliteType: typing.Type[SatelliteType]
-    class-use: org.orekit.gnss.antenna.class-use.__module_protocol__

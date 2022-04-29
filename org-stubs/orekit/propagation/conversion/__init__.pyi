@@ -10,8 +10,8 @@ import org.orekit.forces.gravity.potential
 import org.orekit.frames
 import org.orekit.orbits
 import org.orekit.propagation
+import org.orekit.propagation.analytical
 import org.orekit.propagation.analytical.tle
-import org.orekit.propagation.conversion.class-use
 import org.orekit.propagation.integration
 import org.orekit.propagation.numerical
 import org.orekit.propagation.semianalytical.dsst
@@ -48,7 +48,7 @@ class ODEIntegratorBuilder:
 
 class OsculatingToMeanElementsConverter:
     """
-    public class OsculatingToMeanElementsConverter extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class OsculatingToMeanElementsConverter extends Object
     
         This class converts osculating orbital elements into mean elements.
     
@@ -116,18 +116,16 @@ class PropagatorBuilder:
         ...
     def getOrbitType(self) -> org.orekit.orbits.OrbitType:
         """
-            Get the orbit type expected for the 6 first parameters in
-            :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`.
+            Get the orbit type expected for the 6 first parameters in null.
         
             Returns:
-                orbit type to use in :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`
+                orbit type to use in null
         
             Since:
                 7.1
         
             Also see:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`,
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getPositionAngle`
+                null, :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getPositionAngle`
         
         
         """
@@ -147,18 +145,16 @@ class PropagatorBuilder:
         ...
     def getPositionAngle(self) -> org.orekit.orbits.PositionAngle:
         """
-            Get the position angle type expected for the 6 first parameters in
-            :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`.
+            Get the position angle type expected for the 6 first parameters in null.
         
             Returns:
-                position angle type to use in :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`
+                position angle type to use in null
         
             Since:
                 7.1
         
             Also see:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`,
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getOrbitType`
+                null, :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getOrbitType`
         
         
         """
@@ -202,7 +198,7 @@ class PropagatorConverter:
             6.0
     """
     @typing.overload
-    def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, stringArray: typing.List[str]) -> org.orekit.propagation.Propagator:
+    def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, *string: str) -> org.orekit.propagation.Propagator:
         """
             Convert a propagator into another one.
         
@@ -210,33 +206,44 @@ class PropagatorConverter:
                 source (:class:`~org.orekit.propagation.Propagator`): propagator to convert
                 timeSpan (double): time span considered for conversion
                 nbPoints (int): number of points for sampling over the time span
-                freeParameters (:class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`...): names of the free parameters
+                freeParameters (List<String> freeParameters): names of the free parameters
         
             Returns:
                 adapted propagator
         
-        :class:`~org.orekit.propagation.Propagator` convert(:class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.util.List?is`<:class:`~org.orekit.propagation.SpacecraftState`> states, boolean positionOnly, :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.util.List?is`<:class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`> freeParameters)
+            Convert a propagator into another one.
+        
+            Parameters:
+                source (:class:`~org.orekit.propagation.Propagator`): propagator to convert
+                timeSpan (double): time span considered for conversion
+                nbPoints (int): number of points for sampling over the time span
+                freeParameters (String...): names of the free parameters
+        
+            Returns:
+                adapted propagator
+        
+        :class:`~org.orekit.propagation.Propagator` convert(List<:class:`~org.orekit.propagation.SpacecraftState`> states, boolean positionOnly, List<String> freeParameters)
         
             Find the propagator that minimize the mean square error for a sample of
             :class:`~org.orekit.propagation.SpacecraftState`.
         
             Parameters:
-                states (:class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.util.List?is`<:class:`~org.orekit.propagation.SpacecraftState`> states): spacecraft states sample to fit
+                states (List<:class:`~org.orekit.propagation.SpacecraftState`> states): spacecraft states sample to fit
                 positionOnly (boolean): if true, consider only position data otherwise both position and velocity are used
-                freeParameters (:class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.util.List?is`<:class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`> freeParameters): names of the free parameters
+                freeParameters (List<String> freeParameters): names of the free parameters
         
             Returns:
                 adapted propagator
         
-        :class:`~org.orekit.propagation.Propagator` convert(:class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.util.List?is`<:class:`~org.orekit.propagation.SpacecraftState`> states, boolean positionOnly, :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`... freeParameters)
+        :class:`~org.orekit.propagation.Propagator` convert(List<:class:`~org.orekit.propagation.SpacecraftState`> states, boolean positionOnly, String... freeParameters)
         
             Find the propagator that minimize the mean square error for a sample of
             :class:`~org.orekit.propagation.SpacecraftState`.
         
             Parameters:
-                states (:class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.util.List?is`<:class:`~org.orekit.propagation.SpacecraftState`> states): spacecraft states sample to fit
+                states (List<:class:`~org.orekit.propagation.SpacecraftState`> states): spacecraft states sample to fit
                 positionOnly (boolean): if true, consider only position data otherwise both position and velocity are used
-                freeParameters (:class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`...): names of the free parameters
+                freeParameters (String...): names of the free parameters
         
             Returns:
                 adapted propagator
@@ -247,32 +254,33 @@ class PropagatorConverter:
     @typing.overload
     def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, list2: java.util.List[str]) -> org.orekit.propagation.Propagator: ...
     @typing.overload
-    def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, stringArray: typing.List[str]) -> org.orekit.propagation.Propagator: ...
+    def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, *string: str) -> org.orekit.propagation.Propagator: ...
     @typing.overload
     def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, list: java.util.List[str]) -> org.orekit.propagation.Propagator: ...
 
 class AbstractPropagatorBuilder(PropagatorBuilder):
     """
-    public abstract class AbstractPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+    public abstract class AbstractPropagatorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
     
         Base class for propagator builders.
     
         Since:
             7.1
     """
-    def addAdditionalEquations(self, additionalEquations: org.orekit.propagation.integration.AdditionalEquations) -> None:
+    def addAdditionalDerivativesProvider(self, additionalDerivativesProvider: org.orekit.propagation.integration.AdditionalDerivativesProvider) -> None:
         """
             Add a set of user-specified equations to be integrated along with the orbit propagation (author Shiva Iyer).
         
             Parameters:
-                additional (:class:`~org.orekit.propagation.integration.AdditionalEquations`): additional equations
+                provider (:class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`): provider for additional derivatives
         
             Since:
-                10.1
+                11.1
         
         
         """
         ...
+    def addAdditionalEquations(self, additionalEquations: org.orekit.propagation.integration.AdditionalEquations) -> None: ...
     def deselectDynamicParameters(self) -> None:
         """
             Deselects orbital and propagation drivers.
@@ -297,8 +305,8 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
             Get the frame in which the orbit is propagated.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getFrame` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getFrame`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Returns:
                 frame in which the orbit is propagated
@@ -311,8 +319,8 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
             Get the date of the initial orbit.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getInitialOrbitDate` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getInitialOrbitDate`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Returns:
                 date of the initial orbit
@@ -322,10 +330,10 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
         ...
     def getMu(self) -> float:
         """
-            Get the central attraction coefficient (µ - m³/s²) value.
+            Get the central attraction coefficient (Âµ - mÂ³/sÂ²) value.
         
             Returns:
-                the central attraction coefficient (µ - m³/s²) value
+                the central attraction coefficient (Âµ - mÂ³/sÂ²) value
         
             Since:
                 9.2
@@ -335,19 +343,17 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
         ...
     def getOrbitType(self) -> org.orekit.orbits.OrbitType:
         """
-            Get the orbit type expected for the 6 first parameters in
-            :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`.
+            Get the orbit type expected for the 6 first parameters in null.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getOrbitType` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getOrbitType`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Returns:
-                orbit type to use in :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`
+                orbit type to use in null
         
             Also see:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`,
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getPositionAngle`
+                null, :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getPositionAngle`
         
         
         """
@@ -357,8 +363,8 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
             Get the drivers for the configurable orbital parameters.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getOrbitalParametersDrivers` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getOrbitalParametersDrivers`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Returns:
                 drivers for the configurable orbital parameters
@@ -368,19 +374,17 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
         ...
     def getPositionAngle(self) -> org.orekit.orbits.PositionAngle:
         """
-            Get the position angle type expected for the 6 first parameters in
-            :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`.
+            Get the position angle type expected for the 6 first parameters in null.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getPositionAngle` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getPositionAngle`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Returns:
-                position angle type to use in :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`
+                position angle type to use in null
         
             Also see:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator`,
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getOrbitType`
+                null, :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getOrbitType`
         
         
         """
@@ -402,8 +406,8 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
             The parameters typically correspond to force models.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getPropagationParametersDrivers` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getPropagationParametersDrivers`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Returns:
                 drivers for the configurable propagation parameters
@@ -416,8 +420,8 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
             Get the current value of selected normalized parameters.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getSelectedNormalizedParameters` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.getSelectedNormalizedParameters`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Returns:
                 current value of selected normalized parameters
@@ -451,26 +455,25 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
 
 class AbstractPropagatorConverter(PropagatorConverter):
     """
-    public abstract class AbstractPropagatorConverter extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.PropagatorConverter`
+    public abstract class AbstractPropagatorConverter extends Object implements :class:`~org.orekit.propagation.conversion.PropagatorConverter`
     
         Common handling of :class:`~org.orekit.propagation.conversion.PropagatorConverter` methods for propagators conversions.
     
         This abstract class factors the common code for propagators conversion. Only one method must be implemented by derived
         classes: :meth:`~org.orekit.propagation.conversion.AbstractPropagatorConverter.getObjectiveFunction`.
     
-        The converter uses the LevenbergMarquardtOptimizer from the
-        :class:`~org.orekit.propagation.conversion.https:.hipparchus.org` library. Different implementations correspond to
+        The converter uses the LevenbergMarquardtOptimizer from the Hipparchus library. Different implementations correspond to
         different methods for computing the Jacobian.
     
         Since:
             6.0
     """
     @typing.overload
-    def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, stringArray: typing.List[str]) -> org.orekit.propagation.Propagator: ...
+    def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, *string: str) -> org.orekit.propagation.Propagator: ...
     @typing.overload
     def convert(self, list: java.util.List[org.orekit.propagation.SpacecraftState], boolean: bool, list2: java.util.List[str]) -> org.orekit.propagation.Propagator: ...
     @typing.overload
-    def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, stringArray: typing.List[str]) -> org.orekit.propagation.Propagator: ...
+    def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, *string: str) -> org.orekit.propagation.Propagator: ...
     @typing.overload
     def convert(self, propagator: org.orekit.propagation.Propagator, double: float, int: int, list: java.util.List[str]) -> org.orekit.propagation.Propagator: ...
     def getAdaptedPropagator(self) -> org.orekit.propagation.Propagator:
@@ -506,7 +509,7 @@ class AbstractPropagatorConverter(PropagatorConverter):
 
 class AdamsBashforthIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class AdamsBashforthIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class AdamsBashforthIntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for AdamsBashforthIntegrator.
     
@@ -519,8 +522,8 @@ class AdamsBashforthIntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -535,7 +538,7 @@ class AdamsBashforthIntegratorBuilder(ODEIntegratorBuilder):
 
 class AdamsMoultonIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class AdamsMoultonIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class AdamsMoultonIntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for AdamsMoultonIntegrator.
     
@@ -548,8 +551,8 @@ class AdamsMoultonIntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -564,7 +567,7 @@ class AdamsMoultonIntegratorBuilder(ODEIntegratorBuilder):
 
 class ClassicalRungeKuttaIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class ClassicalRungeKuttaIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class ClassicalRungeKuttaIntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for ClassicalRungeKuttaIntegrator.
     
@@ -577,8 +580,8 @@ class ClassicalRungeKuttaIntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -593,7 +596,7 @@ class ClassicalRungeKuttaIntegratorBuilder(ODEIntegratorBuilder):
 
 class DormandPrince54IntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class DormandPrince54IntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class DormandPrince54IntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for DormandPrince54Integrator.
     
@@ -606,8 +609,8 @@ class DormandPrince54IntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -622,7 +625,7 @@ class DormandPrince54IntegratorBuilder(ODEIntegratorBuilder):
 
 class DormandPrince853IntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class DormandPrince853IntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class DormandPrince853IntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for DormandPrince853Integrator.
     
@@ -635,8 +638,8 @@ class DormandPrince853IntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -651,7 +654,7 @@ class DormandPrince853IntegratorBuilder(ODEIntegratorBuilder):
 
 class EulerIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class EulerIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class EulerIntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for EulerIntegrator.
     
@@ -664,8 +667,8 @@ class EulerIntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -680,7 +683,7 @@ class EulerIntegratorBuilder(ODEIntegratorBuilder):
 
 class GillIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class GillIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class GillIntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for GillIntegrator.
     
@@ -693,8 +696,8 @@ class GillIntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -709,7 +712,7 @@ class GillIntegratorBuilder(ODEIntegratorBuilder):
 
 class GraggBulirschStoerIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class GraggBulirschStoerIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class GraggBulirschStoerIntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for GraggBulirschStoerIntegrator.
     
@@ -722,8 +725,8 @@ class GraggBulirschStoerIntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -738,7 +741,7 @@ class GraggBulirschStoerIntegratorBuilder(ODEIntegratorBuilder):
 
 class HighamHall54IntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class HighamHall54IntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class HighamHall54IntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for HighamHall54Integrator.
     
@@ -751,8 +754,8 @@ class HighamHall54IntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -767,7 +770,7 @@ class HighamHall54IntegratorBuilder(ODEIntegratorBuilder):
 
 class LutherIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class LutherIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class LutherIntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for LutherIntegrator.
     
@@ -780,8 +783,8 @@ class LutherIntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -796,7 +799,7 @@ class LutherIntegratorBuilder(ODEIntegratorBuilder):
 
 class MidpointIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class MidpointIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class MidpointIntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for MidpointIntegrator.
     
@@ -809,8 +812,8 @@ class MidpointIntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -847,7 +850,7 @@ class OrbitDeterminationPropagatorBuilder(PropagatorBuilder):
 
 class ThreeEighthesIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class ThreeEighthesIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public class ThreeEighthesIntegratorBuilder extends Object implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
         Builder for ThreeEighthesIntegrator.
     
@@ -860,8 +863,8 @@ class ThreeEighthesIntegratorBuilder(ODEIntegratorBuilder):
             Build a first order integrator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator`Â in
+                interfaceÂ :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
         
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
@@ -869,6 +872,62 @@ class ThreeEighthesIntegratorBuilder(ODEIntegratorBuilder):
         
             Returns:
                 a first order integrator ready to use
+        
+        
+        """
+        ...
+
+class BrouwerLyddanePropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagatorBuilder):
+    """
+    public class BrouwerLyddanePropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder` implements :class:`~org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder`
+    
+        Builder for Brouwer-Lyddane propagator.
+    
+        By default, Brouwer-Lyddane model considers only the perturbations due to zonal harmonics. However, for low Earth
+        orbits, the magnitude of the perturbative acceleration due to atmospheric drag can be significant. Warren Phipps' 1992
+        thesis considered the atmospheric drag by time derivatives of the *mean* mean anomaly using the catch-all coefficient
+        M2. Usually, M2 is adjusted during an orbit determination process and it represents the combination of all unmodeled
+        secular along-track effects (i.e. not just the atmospheric drag). The behavior of M2 is closed to the
+        :meth:`~org.orekit.propagation.analytical.tle.TLE.getBStar` parameter for the TLE. If the value of M2 is equal to
+        :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
+        considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit type. However, the value
+        of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/sÃ‚Â².
+    
+        To estimate the M2 parameter, it is necessary to call the
+        :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.getPropagationParametersDrivers` method as follow:
+    
+        .. code-block: java
+        
+          for (ParameterDriver driver : builder.getPropagationParametersDrivers().getDrivers()) {
+             if (BrouwerLyddanePropagator.M2_NAME.equals(driver.getName())) {
+                driver.setSelected(true);
+             }
+          }
+         
+    
+        Since:
+            11.1
+    """
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, double3: float, double4: float, double5: float, double6: float, orbitType: org.orekit.orbits.OrbitType, positionAngle: org.orekit.orbits.PositionAngle, double7: float, double8: float): ...
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngle: org.orekit.orbits.PositionAngle, double: float, double2: float): ...
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngle: org.orekit.orbits.PositionAngle, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider, double2: float): ...
+    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
+    def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
+    def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.analytical.BrouwerLyddanePropagator:
+        """
+            Build a propagator.
+        
+            Specified by:
+                 in interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+        
+            Parameters:
+                normalizedParameters (double[]): normalized values for the selected parameters
+        
+            Returns:
+                an initialized propagator
         
         
         """
@@ -899,15 +958,14 @@ class DSSTPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropaga
         
         """
         ...
-    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.DSSTKalmanModel: ...
+    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
     def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.DSSTBatchLSModel: ...
     def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.semianalytical.dsst.DSSTPropagator:
         """
             Build a propagator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                 in interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Parameters:
                 normalizedParameters (double[]): normalized values for the selected parameters
@@ -949,6 +1007,40 @@ class DSSTPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropaga
         
         """
         ...
+    def getPropagationType(self) -> org.orekit.propagation.PropagationType:
+        """
+            Get the type of the orbit used for the propagation (mean or osculating).
+        
+            Returns:
+                the type of the orbit used for the propagation
+        
+        
+        """
+        ...
+    def getStateType(self) -> org.orekit.propagation.PropagationType:
+        """
+            Get the type of the elements used to define the orbital state (mean or osculating).
+        
+            Returns:
+                the type of the elements used to define the orbital state
+        
+        
+        """
+        ...
+    @typing.overload
+    def resetOrbit(self, orbit: org.orekit.orbits.Orbit) -> None:
+        """
+            Reset the orbit in the propagator builder.
+        
+            Parameters:
+                newOrbit (:class:`~org.orekit.orbits.Orbit`): newOrbit New orbit to set in the propagator builder
+                orbitType (:class:`~org.orekit.propagation.PropagationType`): orbit type (MEAN or OSCULATING)
+        
+        
+        """
+        ...
+    @typing.overload
+    def resetOrbit(self, orbit: org.orekit.orbits.Orbit, propagationType: org.orekit.propagation.PropagationType) -> None: ...
     def setMass(self, double: float) -> None:
         """
             Set the initial mass.
@@ -960,9 +1052,9 @@ class DSSTPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropaga
         """
         ...
 
-class EcksteinHechlerPropagatorBuilder(AbstractPropagatorBuilder):
+class EcksteinHechlerPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagatorBuilder):
     """
-    public class EcksteinHechlerPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+    public class EcksteinHechlerPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder` implements :class:`~org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder`
     
         Builder for Eckstein-Hechler propagator.
     
@@ -975,9 +1067,14 @@ class EcksteinHechlerPropagatorBuilder(AbstractPropagatorBuilder):
     def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngle: org.orekit.orbits.PositionAngle, double: float): ...
     @typing.overload
     def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngle: org.orekit.orbits.PositionAngle, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
+    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
+    def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
     def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.Propagator:
         """
             Build a propagator.
+        
+            Specified by:
+                 in interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Parameters:
                 normalizedParameters (double[]): normalized values for the selected parameters
@@ -1011,9 +1108,9 @@ class JacobianPropagatorConverter(AbstractPropagatorConverter):
     """
     def __init__(self, numericalPropagatorBuilder: 'NumericalPropagatorBuilder', double: float, int: int): ...
 
-class KeplerianPropagatorBuilder(AbstractPropagatorBuilder):
+class KeplerianPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagatorBuilder):
     """
-    public class KeplerianPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+    public class KeplerianPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder` implements :class:`~org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder`
     
         Builder for Keplerian propagator.
     
@@ -1024,9 +1121,14 @@ class KeplerianPropagatorBuilder(AbstractPropagatorBuilder):
     def __init__(self, orbit: org.orekit.orbits.Orbit, positionAngle: org.orekit.orbits.PositionAngle, double: float): ...
     @typing.overload
     def __init__(self, orbit: org.orekit.orbits.Orbit, positionAngle: org.orekit.orbits.PositionAngle, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
+    def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
+    def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
     def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.Propagator:
         """
             Build a propagator.
+        
+            Specified by:
+                 in interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Parameters:
                 normalizedParameters (double[]): normalized values for the selected parameters
@@ -1070,8 +1172,7 @@ class NumericalPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPr
             Build a propagator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                 in interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Parameters:
                 normalizedParameters (double[]): normalized values for the selected parameters
@@ -1142,7 +1243,11 @@ class TLEPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagat
     @typing.overload
     def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngle: org.orekit.orbits.PositionAngle, double: float): ...
     @typing.overload
+    def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngle: org.orekit.orbits.PositionAngle, double: float, double2: float, int: int): ...
+    @typing.overload
     def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngle: org.orekit.orbits.PositionAngle, double: float, dataContext: org.orekit.data.DataContext): ...
+    @typing.overload
+    def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngle: org.orekit.orbits.PositionAngle, double: float, dataContext: org.orekit.data.DataContext, double2: float, int: int): ...
     def buildKalmanModel(self, list: java.util.List[OrbitDeterminationPropagatorBuilder], list2: java.util.List[org.orekit.estimation.sequential.CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: org.orekit.estimation.sequential.CovarianceMatrixProvider) -> org.orekit.estimation.sequential.AbstractKalmanModel: ...
     def buildLSModel(self, orbitDeterminationPropagatorBuilderArray: typing.List[OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: org.orekit.estimation.leastsquares.ModelObserver) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
     def buildPropagator(self, doubleArray: typing.List[float]) -> org.orekit.propagation.analytical.tle.TLEPropagator:
@@ -1150,8 +1255,7 @@ class TLEPropagatorBuilder(AbstractPropagatorBuilder, OrbitDeterminationPropagat
             Build a propagator.
         
             Specified by:
-                :meth:`~org.orekit.propagation.conversion.PropagatorBuilder.buildPropagator` in
-                interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
+                 in interface :class:`~org.orekit.propagation.conversion.PropagatorBuilder`
         
             Parameters:
                 normalizedParameters (double[]): normalized values for the selected parameters
@@ -1181,6 +1285,7 @@ class __module_protocol__(typing.Protocol):
     AbstractPropagatorConverter: typing.Type[AbstractPropagatorConverter]
     AdamsBashforthIntegratorBuilder: typing.Type[AdamsBashforthIntegratorBuilder]
     AdamsMoultonIntegratorBuilder: typing.Type[AdamsMoultonIntegratorBuilder]
+    BrouwerLyddanePropagatorBuilder: typing.Type[BrouwerLyddanePropagatorBuilder]
     ClassicalRungeKuttaIntegratorBuilder: typing.Type[ClassicalRungeKuttaIntegratorBuilder]
     DSSTPropagatorBuilder: typing.Type[DSSTPropagatorBuilder]
     DormandPrince54IntegratorBuilder: typing.Type[DormandPrince54IntegratorBuilder]
@@ -1203,4 +1308,3 @@ class __module_protocol__(typing.Protocol):
     PropagatorConverter: typing.Type[PropagatorConverter]
     TLEPropagatorBuilder: typing.Type[TLEPropagatorBuilder]
     ThreeEighthesIntegratorBuilder: typing.Type[ThreeEighthesIntegratorBuilder]
-    class-use: org.orekit.propagation.conversion.class-use.__module_protocol__

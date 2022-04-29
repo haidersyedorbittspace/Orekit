@@ -1,5 +1,4 @@
 import org.orekit.estimation.measurements
-import org.orekit.estimation.measurements.filtering.class-use
 import org.orekit.propagation
 import typing
 
@@ -28,7 +27,7 @@ class MeasurementFilter(typing.Generic[_MeasurementFilter__T]):
 _ElevationFilter__T = typing.TypeVar('_ElevationFilter__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
 class ElevationFilter(MeasurementFilter[_ElevationFilter__T], typing.Generic[_ElevationFilter__T]):
     """
-    public class ElevationFilter<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.filtering.MeasurementFilter`<T>
+    public class ElevationFilter<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends Object implements :class:`~org.orekit.estimation.measurements.filtering.MeasurementFilter`<T>
     
         Elevation pre-processing filter.
     
@@ -41,7 +40,7 @@ class ElevationFilter(MeasurementFilter[_ElevationFilter__T], typing.Generic[_El
 _ResidualFilter__T = typing.TypeVar('_ResidualFilter__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
 class ResidualFilter(MeasurementFilter[_ResidualFilter__T], typing.Generic[_ResidualFilter__T]):
     """
-    public class ResidualFilter<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.filtering.MeasurementFilter`<T>
+    public class ResidualFilter<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends Object implements :class:`~org.orekit.estimation.measurements.filtering.MeasurementFilter`<T>
     
         Residual pre-processing filter.
     
@@ -61,4 +60,3 @@ class __module_protocol__(typing.Protocol):
     ElevationFilter: typing.Type[ElevationFilter]
     MeasurementFilter: typing.Type[MeasurementFilter]
     ResidualFilter: typing.Type[ResidualFilter]
-    class-use: org.orekit.estimation.measurements.filtering.class-use.__module_protocol__

@@ -3,7 +3,6 @@ import java.util.function
 import org.orekit.data
 import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.ndm
-import org.orekit.files.ccsds.utils.class-use
 import org.orekit.files.ccsds.utils.generation
 import org.orekit.files.ccsds.utils.lexical
 import org.orekit.files.ccsds.utils.parsing
@@ -15,7 +14,7 @@ import typing
 
 class ContextBinding:
     """
-    public class ContextBinding extends :class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class ContextBinding extends Object
     
         Context for parsing/writing Navigation Data Message.
     
@@ -111,7 +110,7 @@ class ContextBinding:
 
 class FileFormat(java.lang.Enum['FileFormat']):
     """
-    public enum FileFormat extends :class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.utils.FileFormat`>
+    public enum FileFormat extends Enum<:class:`~org.orekit.files.ccsds.utils.FileFormat`>
     
         Enumerate for file format.
     
@@ -132,14 +131,14 @@ class FileFormat(java.lang.Enum['FileFormat']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -169,7 +168,6 @@ class __module_protocol__(typing.Protocol):
 
     ContextBinding: typing.Type[ContextBinding]
     FileFormat: typing.Type[FileFormat]
-    class-use: org.orekit.files.ccsds.utils.class-use.__module_protocol__
     generation: org.orekit.files.ccsds.utils.generation.__module_protocol__
     lexical: org.orekit.files.ccsds.utils.lexical.__module_protocol__
     parsing: org.orekit.files.ccsds.utils.parsing.__module_protocol__

@@ -7,7 +7,6 @@ import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
 import org.orekit.data
-import org.orekit.frames.class-use
 import org.orekit.time
 import org.orekit.utils
 import typing
@@ -24,7 +23,7 @@ class AbstractEopLoader(org.orekit.data.AbstractSelfFeedingLoader):
 
 class EOPEntry(org.orekit.time.TimeStamped, java.io.Serializable):
     """
-    public class EOPEntry extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class EOPEntry extends Object implements :class:`~org.orekit.time.TimeStamped`, Serializable
     
         This class holds an Earth Orientation Parameters entry.
     
@@ -47,20 +46,20 @@ class EOPEntry(org.orekit.time.TimeStamped, java.io.Serializable):
         ...
     def getDdEps(self) -> float:
         """
-            Get the correction for nutation in obliquity δΔε.
+            Get the correction for nutation in obliquity Î´Î”Îµ.
         
             Returns:
-                correction for nutation in obliquity δΔε
+                correction for nutation in obliquity Î´Î”Îµ
         
         
         """
         ...
     def getDdPsi(self) -> float:
         """
-            Get the correction for nutation in longitude δΔΨ.
+            Get the correction for nutation in longitude Î´Î”Î¨.
         
             Returns:
-                correction for nutation in longitude δΔΨ
+                correction for nutation in longitude Î´Î”Î¨
         
         
         """
@@ -154,14 +153,14 @@ class EOPEntry(org.orekit.time.TimeStamped, java.io.Serializable):
 
 class EOPHistory(java.io.Serializable):
     """
-    public class EOPHistory extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class EOPHistory extends Object implements Serializable
     
         This class loads any kind of Earth Orientation Parameter data throughout a large time range.
     
         Also see:
             :meth:`~serialized`
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, collection: typing.Union[java.util.Collection[EOPEntry], typing.Sequence[EOPEntry]], boolean: bool, timeScales: org.orekit.time.TimeScales): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, collection: typing.Union[java.util.Collection[EOPEntry], typing.Sequence[EOPEntry], typing.Set[EOPEntry]], boolean: bool, timeScales: org.orekit.time.TimeScales): ...
     def checkEOPContinuity(self, double: float) -> None:
         """
             Check Earth orientation parameters continuity.
@@ -205,7 +204,7 @@ class EOPHistory(java.io.Serializable):
                 date (:class:`~org.orekit.time.AbsoluteDate`): date at which the correction is desired
         
             Returns:
-                nutation correction in longitude ΔΨ and in obliquity Δε (zero if date is outside covered range)
+                nutation correction in longitude Î”Î¨ and in obliquity Î”Îµ (zero if date is outside covered range)
         
         """
         ...
@@ -220,7 +219,7 @@ class EOPHistory(java.io.Serializable):
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which the correction is desired
         
             Returns:
-                nutation correction in longitude ΔΨ and in obliquity Δε (zero if date is outside covered range)
+                nutation correction in longitude Î”Î¨ and in obliquity Î”Îµ (zero if date is outside covered range)
         
         
         """
@@ -298,7 +297,7 @@ class EOPHistory(java.io.Serializable):
                 date (:class:`~org.orekit.time.AbsoluteDate`): date at which the correction is desired
         
             Returns:
-                nutation correction in Celestial Intermediat Pole coordinates δX and δY (zero if date is outside covered range)
+                nutation correction in Celestial Intermediat Pole coordinates Î´X and Î´Y (zero if date is outside covered range)
         
         """
         ...
@@ -313,7 +312,7 @@ class EOPHistory(java.io.Serializable):
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which the correction is desired
         
             Returns:
-                nutation correction in Celestial Intermediat Pole coordinates δX and δY (zero if date is outside covered range)
+                nutation correction in Celestial Intermediat Pole coordinates Î´X and Î´Y (zero if date is outside covered range)
         
         
         """
@@ -453,7 +452,7 @@ class EOPHistoryLoader:
 _FieldPoleCorrection__T = typing.TypeVar('_FieldPoleCorrection__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldPoleCorrection(typing.Generic[_FieldPoleCorrection__T]):
     """
-    public class FieldPoleCorrection<T extends :class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldPoleCorrection<T extends CalculusFieldElement<T>> extends Object
     
         Simple container class for pole correction parameters.
     
@@ -487,7 +486,7 @@ class FieldPoleCorrection(typing.Generic[_FieldPoleCorrection__T]):
 _FieldTransform__T = typing.TypeVar('_FieldTransform__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldTransform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['FieldTransform'[_FieldTransform__T]], typing.Generic[_FieldTransform__T]):
     """
-    public class FieldTransform<T extends :class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.frames.FieldTransform`<T>>
+    public class FieldTransform<T extends CalculusFieldElement<T>> extends Object implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.frames.FieldTransform`<T>>
     
         Transformation class in three dimensional space.
     
@@ -599,7 +598,7 @@ class FieldTransform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable[
             Get the identity transform.
         
             Parameters:
-                field (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field for the components
+                field (Field<T> field): field for the components
         
             Returns:
                 identity transform
@@ -617,9 +616,9 @@ class FieldTransform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable[
             :class:`~org.orekit.utils.FieldPVCoordinates` in method
             :meth:`~org.orekit.frames.FieldTransform.transformPVCoordinates`.
         
-            This definition implies that if we define position-velocity coordinates :code:`PV₁ =
-            transform.transformPVCoordinates(PV₀)` then their differentials dPV₁ and dPV₀ will obey the following relation
-            where J is the matrix computed by this method: :code:`dPV₁ = J × dPV₀`
+            This definition implies that if we define position-velocity coordinates :code:`PVÃ¢â€šï¿½ =
+            transform.transformPVCoordinates(PVÃ¢â€šâ‚¬)` then their differentials dPVÃ¢â€šï¿½ and dPVÃ¢â€šâ‚¬ will obey the
+            following relation where J is the matrix computed by this method: :code:`dPVÃ¢â€šï¿½ = J Ã— dPVÃ¢â€šâ‚¬`
         
             Parameters:
                 selector (:class:`~org.orekit.utils.CartesianDerivativesFilter`): selector specifying the size of the upper left corner that must be filled (either 3x3 for positions only, 6x6 for
@@ -639,10 +638,10 @@ class FieldTransform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable[
     _interpolate_2__T = typing.TypeVar('_interpolate_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_0__T], collection: typing.Union[java.util.Collection['FieldTransform'[_interpolate_0__T]], typing.Sequence['FieldTransform'[_interpolate_0__T]]]) -> 'FieldTransform'[_interpolate_0__T]: ...
+    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_0__T], collection: typing.Union[java.util.Collection['FieldTransform'[_interpolate_0__T]], typing.Sequence['FieldTransform'[_interpolate_0__T]], typing.Set['FieldTransform'[_interpolate_0__T]]]) -> 'FieldTransform'[_interpolate_0__T]: ...
     @typing.overload
     @staticmethod
-    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_1__T], cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, collection: typing.Union[java.util.Collection['FieldTransform'[_interpolate_1__T]], typing.Sequence['FieldTransform'[_interpolate_1__T]]]) -> 'FieldTransform'[_interpolate_1__T]: ...
+    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_1__T], cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, collection: typing.Union[java.util.Collection['FieldTransform'[_interpolate_1__T]], typing.Sequence['FieldTransform'[_interpolate_1__T]], typing.Set['FieldTransform'[_interpolate_1__T]]]) -> 'FieldTransform'[_interpolate_1__T]: ...
     @typing.overload
     @staticmethod
     def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_2__T], cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, stream: java.util.stream.Stream['FieldTransform'[_interpolate_2__T]]) -> 'FieldTransform'[_interpolate_2__T]: ...
@@ -674,7 +673,7 @@ class FieldTransform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable[
 _FieldTransformGenerator__T = typing.TypeVar('_FieldTransformGenerator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldTransformGenerator(org.orekit.utils.TimeStampedGenerator[FieldTransform[_FieldTransformGenerator__T]], typing.Generic[_FieldTransformGenerator__T]):
     """
-    public class FieldTransformGenerator<T extends :class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.TimeStampedGenerator`<:class:`~org.orekit.frames.FieldTransform`<T>>
+    public class FieldTransformGenerator<T extends CalculusFieldElement<T>> extends Object implements :class:`~org.orekit.utils.TimeStampedGenerator`<:class:`~org.orekit.frames.FieldTransform`<T>>
     
         Generator to use field transforms in :class:`~org.orekit.utils.GenericTimeStampedCache`.
     
@@ -689,7 +688,7 @@ class FieldTransformGenerator(org.orekit.utils.TimeStampedGenerator[FieldTransfo
 
 class Frame(java.io.Serializable):
     """
-    public class Frame extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class Frame extends Object implements Serializable
     
         Tridimensional references frames class.
     
@@ -754,7 +753,7 @@ class Frame(java.io.Serializable):
             Parameters:
                 reference (:class:`~org.orekit.frames.Frame`): frame with respect to which the instance will be frozen
                 freezingDate (:class:`~org.orekit.time.AbsoluteDate`): freezing date
-                frozenName (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the frozen frame
+                frozenName (String): name of the frozen frame
         
             Returns:
                 a frozen version of the instance
@@ -865,8 +864,7 @@ class Frame(java.io.Serializable):
             New definition of the java.util toString() method.
         
             Overrides:
-                :meth:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 the name
@@ -1015,7 +1013,7 @@ class ItrfVersionProvider:
             Get the ITRF version configuration defined by a given file at specified date.
         
             Parameters:
-                name (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): EOP file name
+                name (String): EOP file name
                 mjd (int): date of the EOP in modified Julian day
         
             Returns:
@@ -1027,7 +1025,7 @@ class ItrfVersionProvider:
 
 class LOFType(java.lang.Enum['LOFType']):
     """
-    public enum LOFType extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.frames.LOFType`>
+    public enum LOFType extends Enum<:class:`~org.orekit.frames.LOFType`>
     
         Enumerate for different types of Local Orbital Frames.
     """
@@ -1057,7 +1055,7 @@ class LOFType(java.lang.Enum['LOFType']):
             Returns:
                 rotation from inertial frame to local orbital frame
         
-        public abstract <T extends :class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> :class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotationFromInertial(:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field, :class:`~org.orekit.utils.FieldPVCoordinates`<T> pv)
+        public abstract <T extends CalculusFieldElement<T>> FieldRotation<T> rotationFromInertial(Field<T> field, :class:`~org.orekit.utils.FieldPVCoordinates`<T> pv)
         
             Get the rotation from inertial frame to local orbital frame.
         
@@ -1066,7 +1064,7 @@ class LOFType(java.lang.Enum['LOFType']):
             transform must be extracted from it.
         
             Parameters:
-                field (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field to which the elements belong
+                field (Field<T> field): field to which the elements belong
                 pv (:class:`~org.orekit.utils.FieldPVCoordinates`<T> pv): position-velocity of the spacecraft in some inertial frame
         
             Returns:
@@ -1123,14 +1121,14 @@ class LOFType(java.lang.Enum['LOFType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1156,7 +1154,7 @@ class LOFType(java.lang.Enum['LOFType']):
 
 class LazyLoadedEop:
     """
-    public class LazyLoadedEop extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class LazyLoadedEop extends Object
     
         Loads Earth Orientation Parameters (EOP) from a configured set of :class:`~org.orekit.frames.EOPHistoryLoader`s on
         demand. Methods are synchronized so it is safe for access from multiple threads.
@@ -1248,7 +1246,7 @@ class LazyLoadedEop:
 
 class OrphanFrame(java.io.Serializable):
     """
-    public class OrphanFrame extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class OrphanFrame extends Object implements Serializable
     
         Prototype frame that can be built from leaf to roots and later attached to a tree.
     
@@ -1331,8 +1329,7 @@ class OrphanFrame(java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -1340,7 +1337,7 @@ class OrphanFrame(java.io.Serializable):
 
 class PoleCorrection(java.io.Serializable):
     """
-    public class PoleCorrection extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class PoleCorrection extends Object implements Serializable
     
         Simple container class for pole correction parameters.
     
@@ -1380,7 +1377,7 @@ class PoleCorrection(java.io.Serializable):
 
 class Predefined(java.lang.Enum['Predefined']):
     """
-    public enum Predefined extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.frames.Predefined`>
+    public enum Predefined extends Enum<:class:`~org.orekit.frames.Predefined`>
     
         Predefined frames provided by :class:`~org.orekit.frames.Frames`.
     """
@@ -1457,14 +1454,14 @@ class Predefined(java.lang.Enum['Predefined']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1490,7 +1487,7 @@ class Predefined(java.lang.Enum['Predefined']):
 
 class Transform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Transform'], org.orekit.time.TimeInterpolable['Transform'], java.io.Serializable):
     """
-    public class Transform extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.frames.Transform`>, :class:`~org.orekit.time.TimeInterpolable`<:class:`~org.orekit.frames.Transform`>, :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class Transform extends Object implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.frames.Transform`>, :class:`~org.orekit.time.TimeInterpolable`<:class:`~org.orekit.frames.Transform`>, Serializable
     
         Transformation class in three dimensional space.
     
@@ -1677,14 +1674,14 @@ class Transform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Tran
         
             .. code-block: java
             
-             PV₁ = transform.transformPVCoordinates(PV₀), then
+             PVâ‚� = transform.transformPVCoordinates(PVâ‚€), then
              
         
-            their differentials dPV₁ and dPV₀ will obey the following relation where J is the matrix computed by this method:
+            their differentials dPVâ‚� and dPVâ‚€ will obey the following relation where J is the matrix computed by this method:
         
             .. code-block: java
             
-             dPV₁ = J × dPV₀
+             dPVâ‚� = J × dPVâ‚€
              
         
             Parameters:
@@ -1774,12 +1771,12 @@ class Transform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Tran
         """
         ...
     @typing.overload
-    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
+    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, collection: typing.Union[java.util.Collection[org.orekit.time.TimeInterpolable], typing.Sequence[org.orekit.time.TimeInterpolable], typing.Set[org.orekit.time.TimeInterpolable]]) -> org.orekit.time.TimeInterpolable: ...
     @typing.overload
     def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, stream: java.util.stream.Stream['Transform']) -> 'Transform': ...
     @typing.overload
     @staticmethod
-    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, collection: typing.Union[java.util.Collection['Transform'], typing.Sequence['Transform']]) -> 'Transform': ...
+    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, collection: typing.Union[java.util.Collection['Transform'], typing.Sequence['Transform'], typing.Set['Transform']]) -> 'Transform': ...
     def shiftedBy(self, double: float) -> 'Transform':
         """
             Get a time-shifted instance.
@@ -1801,7 +1798,7 @@ class Transform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Tran
             Transform a line.
         
             Parameters:
-                line (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): to transform
+                line (Line): to transform
         
             Returns:
                 transformed line
@@ -1883,7 +1880,7 @@ class Transform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Tran
             Transform a position vector (including translation effects).
         
             Parameters:
-                position (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): vector to transform
+                position (FieldVector3D<T> position): vector to transform
         
             Returns:
                 transformed position
@@ -1897,7 +1894,7 @@ class Transform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Tran
             Transform a position vector (including translation effects).
         
             Parameters:
-                position (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): vector to transform
+                position (Vector3D): vector to transform
         
             Returns:
                 transformed position
@@ -1911,7 +1908,7 @@ class Transform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Tran
             Transform a vector (ignoring translation effects).
         
             Parameters:
-                vector (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> vector): vector to transform
+                vector (FieldVector3D<T> vector): vector to transform
         
             Returns:
                 transformed vector
@@ -1925,7 +1922,7 @@ class Transform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Tran
             Transform a vector (ignoring translation effects).
         
             Parameters:
-                vector (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): vector to transform
+                vector (Vector3D): vector to transform
         
             Returns:
                 transformed vector
@@ -1935,7 +1932,7 @@ class Transform(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Tran
 
 class TransformGenerator(org.orekit.utils.TimeStampedGenerator[Transform]):
     """
-    public class TransformGenerator extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.TimeStampedGenerator`<:class:`~org.orekit.frames.Transform`>
+    public class TransformGenerator extends Object implements :class:`~org.orekit.utils.TimeStampedGenerator`<:class:`~org.orekit.frames.Transform`>
     
         Generator to use transforms in :class:`~org.orekit.utils.GenericTimeStampedCache`.
     
@@ -1950,7 +1947,7 @@ class TransformGenerator(org.orekit.utils.TimeStampedGenerator[Transform]):
 
 class TransformProvider(java.io.Serializable):
     """
-    public interface TransformProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interface TransformProvider extends Serializable
     
         Interface for Transform providers.
     
@@ -1990,7 +1987,7 @@ class TransformProvider(java.io.Serializable):
 
 class TransformProviderUtils:
     """
-    public class TransformProviderUtils extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class TransformProviderUtils extends Object
     
         Utility for Transform providers.
     
@@ -2125,7 +2122,7 @@ class EOPBasedTransformProvider(TransformProvider):
 
 class EclipticProvider(TransformProvider):
     """
-    public class EclipticProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.TransformProvider`
+    public class EclipticProvider extends Object implements :class:`~org.orekit.frames.TransformProvider`
     
         An inertial frame aligned with the ecliptic.
     
@@ -2205,7 +2202,7 @@ class FactoryManagedFrame(Frame):
 
 class FixedTransformProvider(TransformProvider):
     """
-    public class FixedTransformProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.TransformProvider`
+    public class FixedTransformProvider extends Object implements :class:`~org.orekit.frames.TransformProvider`
     
         Transform provider using fixed transform.
     
@@ -2250,7 +2247,7 @@ class FixedTransformProvider(TransformProvider):
 
 class HelmertTransformation(TransformProvider):
     """
-    public class HelmertTransformation extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.TransformProvider`
+    public class HelmertTransformation extends Object implements :class:`~org.orekit.frames.TransformProvider`
     
         Transformation class for geodetic systems.
     
@@ -2360,7 +2357,7 @@ class HelmertTransformation(TransformProvider):
 
 class ITRFVersion(java.lang.Enum['ITRFVersion']):
     """
-    public enum ITRFVersion extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.frames.ITRFVersion`>
+    public enum ITRFVersion extends Enum<:class:`~org.orekit.frames.ITRFVersion`>
     
         Enumerate for ITRF versions.
     
@@ -2421,7 +2418,7 @@ class ITRFVersion(java.lang.Enum['ITRFVersion']):
             Find an ITRF version from its name.
         
             Parameters:
-                name (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the frame version (case is ignored)
+                name (String): name of the frame version (case is ignored)
         
             Returns:
                 ITRF version
@@ -2464,14 +2461,14 @@ class ITRFVersion(java.lang.Enum['ITRFVersion']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -2505,7 +2502,7 @@ class ITRFVersion(java.lang.Enum['ITRFVersion']):
 
 class ITRFVersionLoader(ItrfVersionProvider):
     """
-    public class ITRFVersionLoader extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.ItrfVersionProvider`
+    public class ITRFVersionLoader extends Object implements :class:`~org.orekit.frames.ItrfVersionProvider`
     
         Loader for ITRF version configuration file.
     
@@ -2527,7 +2524,7 @@ class ITRFVersionLoader(ItrfVersionProvider):
     """
     SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SUPPORTED_NAMES
+    public static final String SUPPORTED_NAMES
     
         Regular expression for supported files names.
     
@@ -2548,11 +2545,11 @@ class ITRFVersionLoader(ItrfVersionProvider):
             Get the ITRF version configuration defined by a given file at specified date.
         
             Specified by:
-                :meth:`~org.orekit.frames.ItrfVersionProvider.getConfiguration` in
-                interface :class:`~org.orekit.frames.ItrfVersionProvider`
+                :meth:`~org.orekit.frames.ItrfVersionProvider.getConfiguration`Â in
+                interfaceÂ :class:`~org.orekit.frames.ItrfVersionProvider`
         
             Parameters:
-                name (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): EOP file name
+                name (String): EOP file name
                 mjd (int): date of the EOP in modified Julian day
         
             Returns:
@@ -2569,7 +2566,7 @@ class ITRFVersionLoader(ItrfVersionProvider):
 
 class InterpolatingTransformProvider(TransformProvider):
     """
-    public class InterpolatingTransformProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.TransformProvider`
+    public class InterpolatingTransformProvider extends Object implements :class:`~org.orekit.frames.TransformProvider`
     
         Transform provider using thread-safe interpolation on transforms sample.
     
@@ -2661,7 +2658,7 @@ class L1Frame(Frame):
 
 class L1TransformProvider(TransformProvider):
     """
-    public class L1TransformProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.TransformProvider`
+    public class L1TransformProvider extends Object implements :class:`~org.orekit.frames.TransformProvider`
     
         L1 Transform provider for a frame on the L1 Lagrange point of two celestial bodies.
     
@@ -2734,7 +2731,7 @@ class LocalOrbitalFrame(Frame):
 
 class ShiftingTransformProvider(TransformProvider):
     """
-    public class ShiftingTransformProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.TransformProvider`
+    public class ShiftingTransformProvider extends Object implements :class:`~org.orekit.frames.TransformProvider`
     
         Transform provider using thread-safe shifts on transforms sample.
     
@@ -2861,7 +2858,7 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
             direction from local point to given point. Azimuth angles are counted clockwise, i.e positive towards the East.
         
             Parameters:
-                extPoint (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point for which elevation shall be computed
+                extPoint (Vector3D): point for which elevation shall be computed
                 frame (:class:`~org.orekit.frames.Frame`): frame in which the point is defined
                 date (:class:`~org.orekit.time.AbsoluteDate`): computation date
         
@@ -2879,7 +2876,7 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
             direction from local point to given point. Azimuth angles are counted clockwise, i.e positive towards the East.
         
             Parameters:
-                extPoint (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> extPoint): point for which elevation shall be computed
+                extPoint (FieldVector3D<T> extPoint): point for which elevation shall be computed
                 frame (:class:`~org.orekit.frames.Frame`): frame in which the point is defined
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): computation date
         
@@ -2916,7 +2913,7 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
             The elevation is the angle between the local horizontal and the direction from local point to given point.
         
             Parameters:
-                extPoint (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point for which elevation shall be computed
+                extPoint (Vector3D): point for which elevation shall be computed
                 frame (:class:`~org.orekit.frames.Frame`): frame in which the point is defined
                 date (:class:`~org.orekit.time.AbsoluteDate`): computation date
         
@@ -2933,7 +2930,7 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
             The elevation is the angle between the local horizontal and the direction from local point to given point.
         
             Parameters:
-                extPoint (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> extPoint): point for which elevation shall be computed
+                extPoint (FieldVector3D<T> extPoint): point for which elevation shall be computed
                 frame (:class:`~org.orekit.frames.Frame`): frame in which the point is defined
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): computation date
         
@@ -2981,8 +2978,8 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
             Get the :class:`~org.orekit.utils.PVCoordinates` of the topocentric frame origin in the selected frame.
         
             Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`Â in
+                interfaceÂ :class:`~org.orekit.utils.PVCoordinatesProvider`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -3011,7 +3008,7 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
             Get the surface point defining the origin of the frame.
         
             Parameters:
-                field (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): of the elements
+                field (Field<T> field): of the elements
         
             Returns:
                 surface point defining the origin of the frame
@@ -3039,7 +3036,7 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
             Get the range of a point with regards to the topocentric frame center point.
         
             Parameters:
-                extPoint (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point for which range shall be computed
+                extPoint (Vector3D): point for which range shall be computed
                 frame (:class:`~org.orekit.frames.Frame`): frame in which the point is defined
                 date (:class:`~org.orekit.time.AbsoluteDate`): computation date
         
@@ -3054,7 +3051,7 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
             Get the range of a point with regards to the topocentric frame center point.
         
             Parameters:
-                extPoint (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> extPoint): point for which range shall be computed
+                extPoint (FieldVector3D<T> extPoint): point for which range shall be computed
                 frame (:class:`~org.orekit.frames.Frame`): frame in which the point is defined
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): computation date
         
@@ -3292,7 +3289,7 @@ class VersionedITRF(Frame):
 
 class GTODProvider(EOPBasedTransformProvider):
     """
-    public class GTODProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.EOPBasedTransformProvider`
+    public class GTODProvider extends Object implements :class:`~org.orekit.frames.EOPBasedTransformProvider`
     
         Greenwich True Of Date Frame, also known as True of Date Rotating frame (TDR) or Greenwich Rotating Coordinate frame
         (GCR).
@@ -3311,8 +3308,8 @@ class GTODProvider(EOPBasedTransformProvider):
             Get the EOP history.
         
             Specified by:
-                :meth:`~org.orekit.frames.EOPBasedTransformProvider.getEOPHistory` in
-                interface :class:`~org.orekit.frames.EOPBasedTransformProvider`
+                :meth:`~org.orekit.frames.EOPBasedTransformProvider.getEOPHistory`Â in
+                interfaceÂ :class:`~org.orekit.frames.EOPBasedTransformProvider`
         
             Returns:
                 EOP history
@@ -3331,8 +3328,8 @@ class GTODProvider(EOPBasedTransformProvider):
             is desired, or for testing purposes. It should be used with care, as doing the full computation is *really* costly.
         
             Specified by:
-                :meth:`~org.orekit.frames.EOPBasedTransformProvider.getNonInterpolatingProvider` in
-                interface :class:`~org.orekit.frames.EOPBasedTransformProvider`
+                :meth:`~org.orekit.frames.EOPBasedTransformProvider.getNonInterpolatingProvider`Â in
+                interfaceÂ :class:`~org.orekit.frames.EOPBasedTransformProvider`
         
             Returns:
                 version of the provider that does *not* cache tidal corrections
@@ -3400,12 +3397,12 @@ class LazyLoadedFrames(AbstractFrames):
             :meth:`~org.orekit.utils.IERSConventions.IERS_1996` conventions.
         
             Parameters:
-                rapidDataColumnsSupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported rapid data columns EOP files names (may be null if the default IERS file names are
+                rapidDataColumnsSupportedNames (String): regular expression for supported rapid data columns EOP files names (may be null if the default IERS file names are
                     used)
-                rapidDataXMLSupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported rapid data XML EOP files names (may be null if the default IERS file names are used)
-                eopC04SupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported EOP C04 files names (may be null if the default IERS file names are used)
-                bulletinBSupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported bulletin B files names (may be null if the default IERS file names are used)
-                bulletinASupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported bulletin A files names (may be null if the default IERS file names are used)
+                rapidDataXMLSupportedNames (String): regular expression for supported rapid data XML EOP files names (may be null if the default IERS file names are used)
+                eopC04SupportedNames (String): regular expression for supported EOP C04 files names (may be null if the default IERS file names are used)
+                bulletinBSupportedNames (String): regular expression for supported bulletin B files names (may be null if the default IERS file names are used)
+                bulletinASupportedNames (String): regular expression for supported bulletin A files names (may be null if the default IERS file names are used)
         
             Also see:
                 `IERS EOP C04 files <http://hpiers.obspm.fr/eoppc/eop/eopc04/>`,
@@ -3424,12 +3421,12 @@ class LazyLoadedFrames(AbstractFrames):
             :meth:`~org.orekit.utils.IERSConventions.IERS_2003` and :meth:`~org.orekit.utils.IERSConventions.IERS_2010` conventions.
         
             Parameters:
-                rapidDataColumnsSupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported rapid data columns EOP files names (may be null if the default IERS file names are
+                rapidDataColumnsSupportedNames (String): regular expression for supported rapid data columns EOP files names (may be null if the default IERS file names are
                     used)
-                rapidDataXMLSupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported rapid data XML EOP files names (may be null if the default IERS file names are used)
-                eopC04SupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported EOP C04 files names (may be null if the default IERS file names are used)
-                bulletinBSupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported bulletin B files names (may be null if the default IERS file names are used)
-                bulletinASupportedNames (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported bulletin A files names (may be null if the default IERS file names are used)
+                rapidDataXMLSupportedNames (String): regular expression for supported rapid data XML EOP files names (may be null if the default IERS file names are used)
+                eopC04SupportedNames (String): regular expression for supported EOP C04 files names (may be null if the default IERS file names are used)
+                bulletinBSupportedNames (String): regular expression for supported bulletin B files names (may be null if the default IERS file names are used)
+                bulletinASupportedNames (String): regular expression for supported bulletin A files names (may be null if the default IERS file names are used)
         
             Also see:
                 `IERS EOP C04 files <http://hpiers.obspm.fr/eoppc/eop/eopc04/>`,
@@ -3550,4 +3547,3 @@ class __module_protocol__(typing.Protocol):
     TwoBodiesBaryFrame: typing.Type[TwoBodiesBaryFrame]
     UpdatableFrame: typing.Type[UpdatableFrame]
     VersionedITRF: typing.Type[VersionedITRF]
-    class-use: org.orekit.frames.class-use.__module_protocol__

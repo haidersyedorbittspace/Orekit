@@ -2,15 +2,15 @@ import java.lang
 import java.util
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.data
-import org.orekit.files.sinex.class-use
 import org.orekit.time
+import org.orekit.utils
 import typing
 
 
 
 class SinexLoader:
     """
-    public class SinexLoader extends :class:`~org.orekit.files.sinex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class SinexLoader extends Object
     
         Loader for Solution INdependent EXchange (SINEX) files.
     
@@ -33,7 +33,7 @@ class SinexLoader:
             Get the station corresponding to the given site code.
         
             Parameters:
-                siteCode (:class:`~org.orekit.files.sinex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): site code
+                siteCode (String): site code
         
             Returns:
                 the corresponding station
@@ -45,14 +45,55 @@ class SinexLoader:
 
 class Station:
     """
-    public class Station extends :class:`~org.orekit.files.sinex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class Station extends Object
     
         Station model.
+    
+        Since Orekit 11.1, this class handles multiple site antenna eccentricity. The
+        :meth:`~org.orekit.files.sinex.Station.getEccentricities` method provides the last known eccentricity values. The
+        :meth:`~org.orekit.files.sinex.Station.getEccentricities` method can be used to access the site antenna eccentricity
+        values for a given epoch.
     
         Since:
             10.3
     """
     def __init__(self): ...
+    def addStationEccentricitiesValidAfter(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Add a station eccentricity vector entry valid after a limit date.
+        
+        
+            Using :code:`addStationEccentricitiesValidAfter(entry, t)` will make :code:`entry` valid in [t, +Ã¢Ë†Å¾[ (note the
+            closed bracket).
+        
+            Parameters:
+                entry (Vector3D): station eccentricity vector entry
+                earliestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date after which the entry is valid (must be different from **all** dates already used for transitions)
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
+    def addStationEccentricitiesValidBefore(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Add a station eccentricity vector entry valid before a limit date.
+        
+        
+            Using :code:`addStationEccentricitiesValidBefore(entry, t)` will make :code:`entry` valid in ]-Ã¢Ë†Å¾, t[ (note the open
+            bracket).
+        
+            Parameters:
+                entry (Vector3D): station eccentricity vector entry
+                latestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date before which the entry is valid (must be different from **all** dates already used for transitions)
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
     def getDomes(self) -> str:
         """
             Get the site DOMES number.
@@ -73,14 +114,49 @@ class Station:
         
         """
         ...
+    @typing.overload
     def getEccentricities(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
-            Get the station antenna eccentricities.
+            Get the last known station antenna eccentricities.
         
-            Vector convention: X-Y-Z or UP-NORTH-EAST
+            Vector convention: X-Y-Z or UP-NORTH-EAST. See :meth:`~org.orekit.files.sinex.Station.getEccRefSystem` method.
         
             Returns:
                 station antenna eccentricities (m)
+        
+        """
+        ...
+    @typing.overload
+    def getEccentricities(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the station antenna eccentricities for the given epoch.
+        
+            Vector convention: X-Y-Z or UP-NORTH-EAST. See :meth:`~org.orekit.files.sinex.Station.getEccRefSystem` method.
+        
+            If there is no eccentricity values for the given epoch, an exception is thrown. It is possible to access the last known
+            values using the :meth:`~org.orekit.files.sinex.Station.getEccentricities` method.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): epoch
+        
+            Returns:
+                station antenna eccentricities (m)
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
+    def getEccentricitiesTimeSpanMap(self) -> org.orekit.utils.TimeSpanMap[org.hipparchus.geometry.euclidean.threed.Vector3D]:
+        """
+            Get the TimeSpanMap of site antenna eccentricities.
+        
+            Returns:
+                the TimeSpanMap of site antenna eccentricities
+        
+            Since:
+                11.1
         
         
         """
@@ -150,7 +226,7 @@ class Station:
             Set the DOMES number.
         
             Parameters:
-                domes (:class:`~org.orekit.files.sinex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the DOMES number to set
+                domes (String): the DOMES number to set
         
         
         """
@@ -167,10 +243,10 @@ class Station:
         ...
     def setEccentricities(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> None:
         """
-            Set the station antenna eccentricities.
+            Set the last known station antenna eccentricities.
         
             Parameters:
-                eccentricities (:class:`~org.orekit.files.sinex.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the eccenticities to set (m)
+                eccentricities (Vector3D): the eccenticities to set (m)
         
         
         """
@@ -190,7 +266,7 @@ class Station:
             Set the station position.
         
             Parameters:
-                position (:class:`~org.orekit.files.sinex.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the position to set
+                position (Vector3D): the position to set
         
         
         """
@@ -200,7 +276,7 @@ class Station:
             Set the site code (station identifier).
         
             Parameters:
-                siteCode (:class:`~org.orekit.files.sinex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the site code to set
+                siteCode (String): the site code to set
         
         
         """
@@ -230,7 +306,7 @@ class Station:
             Set the station velocity.
         
             Parameters:
-                velocity (:class:`~org.orekit.files.sinex.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the velocity to set
+                velocity (Vector3D): the velocity to set
         
         
         """
@@ -257,4 +333,3 @@ class __module_protocol__(typing.Protocol):
 
     SinexLoader: typing.Type[SinexLoader]
     Station: typing.Type[Station]
-    class-use: org.orekit.files.sinex.class-use.__module_protocol__

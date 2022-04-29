@@ -4,7 +4,6 @@ import java.util.function
 import org.hipparchus.linear
 import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.ndm
-import org.orekit.files.ccsds.ndm.odm.class-use
 import org.orekit.files.ccsds.ndm.odm.ocm
 import org.orekit.files.ccsds.ndm.odm.oem
 import org.orekit.files.ccsds.ndm.odm.omm
@@ -105,8 +104,8 @@ class CartesianCovariance(org.orekit.files.ccsds.section.CommentsContainer, org.
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -117,7 +116,7 @@ class CartesianCovariance(org.orekit.files.ccsds.section.CommentsContainer, org.
 
 class CartesianCovarianceKey(java.lang.Enum['CartesianCovarianceKey']):
     """
-    public enum CartesianCovarianceKey extends :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.CartesianCovarianceKey`>
+    public enum CartesianCovarianceKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.CartesianCovarianceKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.CartesianCovariance` entries.
     
@@ -175,14 +174,14 @@ class CartesianCovarianceKey(java.lang.Enum['CartesianCovarianceKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -219,7 +218,7 @@ class CartesianCovarianceWriter(org.orekit.files.ccsds.section.AbstractWriter):
 
 class CommonMetadataKey(java.lang.Enum['CommonMetadataKey']):
     """
-    public enum CommonMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.CommonMetadataKey`>
+    public enum CommonMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.CommonMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.CommonMetadata` entries.
     
@@ -257,14 +256,14 @@ class CommonMetadataKey(java.lang.Enum['CommonMetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -534,8 +533,8 @@ class KeplerianElements(org.orekit.files.ccsds.section.CommentsContainer, org.or
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -546,7 +545,7 @@ class KeplerianElements(org.orekit.files.ccsds.section.CommentsContainer, org.or
 
 class KeplerianElementsKey(java.lang.Enum['KeplerianElementsKey']):
     """
-    public enum KeplerianElementsKey extends :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.KeplerianElementsKey`>
+    public enum KeplerianElementsKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.KeplerianElementsKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.KeplerianElements` entries.
     
@@ -591,14 +590,14 @@ class KeplerianElementsKey(java.lang.Enum['KeplerianElementsKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -646,7 +645,7 @@ class OdmMetadata(org.orekit.files.ccsds.section.Metadata):
             Set the spacecraft name for which the orbit state is provided.
         
             Parameters:
-                objectName (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the spacecraft name to be set
+                objectName (String): the spacecraft name to be set
         
         
         """
@@ -654,7 +653,7 @@ class OdmMetadata(org.orekit.files.ccsds.section.Metadata):
 
 class OdmMetadataKey(java.lang.Enum['OdmMetadataKey']):
     """
-    public enum OdmMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.OdmMetadataKey`>
+    public enum OdmMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.OdmMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.OdmMetadata` entries.
     
@@ -689,14 +688,14 @@ class OdmMetadataKey(java.lang.Enum['OdmMetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -882,8 +881,8 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer, org
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -894,7 +893,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer, org
 
 class SpacecraftParametersKey(java.lang.Enum['SpacecraftParametersKey']):
     """
-    public enum SpacecraftParametersKey extends :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.SpacecraftParametersKey`>
+    public enum SpacecraftParametersKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.SpacecraftParametersKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.SpacecraftParameters` entries.
     
@@ -934,14 +933,14 @@ class SpacecraftParametersKey(java.lang.Enum['SpacecraftParametersKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1069,8 +1068,8 @@ class StateVector(org.orekit.files.ccsds.section.CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -1081,7 +1080,7 @@ class StateVector(org.orekit.files.ccsds.section.CommentsContainer):
 
 class StateVectorKey(java.lang.Enum['StateVectorKey']):
     """
-    public enum StateVectorKey extends :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.StateVectorKey`>
+    public enum StateVectorKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.StateVectorKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.StateVector` entries.
     
@@ -1126,14 +1125,14 @@ class StateVectorKey(java.lang.Enum['StateVectorKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1179,7 +1178,7 @@ class UserDefined(org.orekit.files.ccsds.section.CommentsContainer):
     """
     USER_DEFINED_XML_TAG: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` USER_DEFINED_XML_TAG
+    public static final String USER_DEFINED_XML_TAG
     
         Tag name for user defined parameters keys.
     
@@ -1190,7 +1189,7 @@ class UserDefined(org.orekit.files.ccsds.section.CommentsContainer):
     """
     USER_DEFINED_XML_ATTRIBUTE: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` USER_DEFINED_XML_ATTRIBUTE
+    public static final String USER_DEFINED_XML_ATTRIBUTE
     
         Attribute name for user defined parameters keys.
     
@@ -1201,7 +1200,7 @@ class UserDefined(org.orekit.files.ccsds.section.CommentsContainer):
     """
     USER_DEFINED_PREFIX: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` USER_DEFINED_PREFIX
+    public static final String USER_DEFINED_PREFIX
     
         Prefix for user defined parameters keys.
     
@@ -1216,13 +1215,24 @@ class UserDefined(org.orekit.files.ccsds.section.CommentsContainer):
             Add a key/value entry.
         
             Parameters:
-                key (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter key, with the :meth:`~org.orekit.files.ccsds.ndm.odm.UserDefined.USER_DEFINED_PREFIX` stripped away
-                value (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter value
+                key (String): parameter key, with the :meth:`~org.orekit.files.ccsds.ndm.odm.UserDefined.USER_DEFINED_PREFIX` stripped away
+                value (String): parameter value
         
         
         """
         ...
-    def getParameters(self) -> java.util.Map[str, str]: ...
+    def getParameters(self) -> java.util.Map[str, str]:
+        """
+            Get all user defined parameters.
+        
+            The :meth:`~org.orekit.files.ccsds.ndm.odm.UserDefined.USER_DEFINED_PREFIX` has been stripped away from the keys.
+        
+            Returns:
+                unmodifiable view of the map containing all user defined parameters
+        
+        
+        """
+        ...
 
 class UserDefinedWriter(org.orekit.files.ccsds.section.AbstractWriter):
     """
@@ -1369,7 +1379,7 @@ class CommonMetadata(OdmMetadata):
             Set epoch of reference frame, if not intrinsic to the definition of the reference frame.
         
             Parameters:
-                frameEpochString (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the epoch of reference frame to be set
+                frameEpochString (String): the epoch of reference frame to be set
         
         
         """
@@ -1379,7 +1389,7 @@ class CommonMetadata(OdmMetadata):
             Set the spacecraft ID for which the orbit state is provided.
         
             Parameters:
-                objectID (:class:`~org.orekit.files.ccsds.ndm.odm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the spacecraft ID to be set
+                objectID (String): the spacecraft ID to be set
         
         
         """
@@ -1437,7 +1447,6 @@ class __module_protocol__(typing.Protocol):
     StateVectorWriter: typing.Type[StateVectorWriter]
     UserDefined: typing.Type[UserDefined]
     UserDefinedWriter: typing.Type[UserDefinedWriter]
-    class-use: org.orekit.files.ccsds.ndm.odm.class-use.__module_protocol__
     ocm: org.orekit.files.ccsds.ndm.odm.ocm.__module_protocol__
     oem: org.orekit.files.ccsds.ndm.odm.oem.__module_protocol__
     omm: org.orekit.files.ccsds.ndm.odm.omm.__module_protocol__

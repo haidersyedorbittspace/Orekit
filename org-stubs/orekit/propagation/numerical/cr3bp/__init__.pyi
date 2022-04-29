@@ -10,7 +10,6 @@ import org.orekit.propagation
 import org.orekit.propagation.events
 import org.orekit.propagation.integration
 import org.orekit.propagation.numerical
-import org.orekit.propagation.numerical.cr3bp.class-use
 import org.orekit.time
 import org.orekit.utils
 import typing
@@ -19,7 +18,7 @@ import typing
 
 class CR3BPConstants:
     """
-    public class CR3BPConstants extends :class:`~org.orekit.propagation.numerical.cr3bp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CR3BPConstants extends Object
     
         Set of useful physical CR3BP constants using JPL data.
     
@@ -82,7 +81,7 @@ class CR3BPForceModel(org.orekit.forces.AbstractForceModel):
     """
     MASS_RATIO_SUFFIX: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.propagation.numerical.cr3bp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MASS_RATIO_SUFFIX
+    public static final String MASS_RATIO_SUFFIX
     
         Suffix for parameter name for Mass Ratio enabling Jacobian processing.
     
@@ -149,11 +148,6 @@ class CR3BPForceModel(org.orekit.forces.AbstractForceModel):
             Returns:
                 Spacecraft Potential
         
-        """
-        ...
-    @typing.overload
-    def getPotential(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getPotential_1__T]) -> org.hipparchus.analysis.differentiation.FieldDerivativeStructure[_getPotential_1__T]:
-        """
             Calculate spacecraft potential.
         
             Parameters:
@@ -165,6 +159,8 @@ class CR3BPForceModel(org.orekit.forces.AbstractForceModel):
         
         """
         ...
+    @typing.overload
+    def getPotential(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getPotential_1__T]) -> org.hipparchus.analysis.differentiation.FieldDerivativeStructure[_getPotential_1__T]: ...
 
 class CR3BPMultipleShooter(org.orekit.utils.AbstractMultipleShooting):
     """
@@ -176,11 +172,14 @@ class CR3BPMultipleShooter(org.orekit.utils.AbstractMultipleShooting):
             "TRAJECTORY DESIGN AND ORBIT MAINTENANCE STRATEGIES IN MULTI-BODY DYNAMICAL REGIMES by Thomas A. Pavlak, Purdue
             University"
     """
+    @typing.overload
     def __init__(self, list: java.util.List[org.orekit.propagation.SpacecraftState], list2: java.util.List[org.orekit.propagation.numerical.NumericalPropagator], list3: java.util.List[org.orekit.propagation.integration.AdditionalEquations], double: float, double2: float): ...
+    @typing.overload
+    def __init__(self, list: java.util.List[org.orekit.propagation.SpacecraftState], list2: java.util.List[org.orekit.propagation.numerical.NumericalPropagator], list3: java.util.List['STMEquations'], double: float, double2: float, int: int): ...
 
-class STMEquations(org.orekit.propagation.integration.AdditionalEquations):
+class STMEquations(org.orekit.propagation.integration.AdditionalDerivativesProvider, org.orekit.propagation.integration.AdditionalEquations):
     """
-    public class STMEquations extends :class:`~org.orekit.propagation.numerical.cr3bp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalEquations`
+    public class STMEquations extends Object implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`, :class:`~org.orekit.propagation.integration.AdditionalEquations`
     
         Class calculating the state transition matrix coefficient for CR3BP Computation.
     
@@ -201,12 +200,11 @@ class STMEquations(org.orekit.propagation.integration.AdditionalEquations):
             during the same propagation.
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalEquations.computeDerivatives` in
-                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
+                 in interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional state
-                dPhi (double[]): placeholder where the derivatives of the additional parameters should be put
+                pDot (double[]): placeholder where the derivatives of the additional parameters should be put
         
             Returns:
                 cumulative effect of the equations on the main state (may be null if equations do not change main state at all)
@@ -214,16 +212,52 @@ class STMEquations(org.orekit.propagation.integration.AdditionalEquations):
         
         """
         ...
-    def getName(self) -> str:
+    def derivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
         """
-            Get the name of the additional state.
+            Compute the derivatives related to the additional state parameters.
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalEquations.getName` in
-                interface :class:`~org.orekit.propagation.integration.AdditionalEquations`
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives`Â in
+                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
+                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yield` method)
         
             Returns:
-                name of the additional state
+                computed derivatives
+        
+        
+        """
+        ...
+    def getDimension(self) -> int:
+        """
+            Get the dimension of the generated derivative.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension`Â in
+                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Returns:
+                dimension of the generated
+        
+        
+        """
+        ...
+    def getName(self) -> str:
+        """
+            Get the name of the additional derivatives (which will become state once integrated).
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName`Â in
+                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.getName`Â in
+                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalEquations`
+        
+            Returns:
+                name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
         
         
         """
@@ -237,6 +271,25 @@ class STMEquations(org.orekit.propagation.integration.AdditionalEquations):
         
             Returns:
                 phiM State Transition Matrix
+        
+        
+        """
+        ...
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Initialize the generator at the start of propagation.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init`Â in
+                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalEquations.init`Â in
+                interfaceÂ :class:`~org.orekit.propagation.integration.AdditionalEquations`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation
         
         
         """
@@ -263,4 +316,3 @@ class __module_protocol__(typing.Protocol):
     CR3BPForceModel: typing.Type[CR3BPForceModel]
     CR3BPMultipleShooter: typing.Type[CR3BPMultipleShooter]
     STMEquations: typing.Type[STMEquations]
-    class-use: org.orekit.propagation.numerical.cr3bp.class-use.__module_protocol__

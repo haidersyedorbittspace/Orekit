@@ -1,6 +1,5 @@
 import java.util
 import org.orekit.gnss.metric.messages
-import org.orekit.gnss.metric.messages.rtcm.class-use
 import org.orekit.gnss.metric.messages.rtcm.ephemeris
 import typing
 
@@ -8,7 +7,7 @@ import typing
 
 class RtcmData:
     """
-    public class RtcmData extends :class:`~org.orekit.gnss.metric.messages.rtcm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class RtcmData extends Object
     
         Container for common data in RTCM message.
     
@@ -36,5 +35,4 @@ class __module_protocol__(typing.Protocol):
 
     RtcmData: typing.Type[RtcmData]
     RtcmMessage: typing.Type[RtcmMessage]
-    class-use: org.orekit.gnss.metric.messages.rtcm.class-use.__module_protocol__
     ephemeris: org.orekit.gnss.metric.messages.rtcm.ephemeris.__module_protocol__

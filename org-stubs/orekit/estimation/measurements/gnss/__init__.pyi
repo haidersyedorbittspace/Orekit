@@ -5,7 +5,6 @@ import org.hipparchus.linear
 import org.hipparchus.random
 import org.orekit.estimation.measurements
 import org.orekit.estimation.measurements.generation
-import org.orekit.estimation.measurements.gnss.class-use
 import org.orekit.gnss
 import org.orekit.propagation
 import org.orekit.time
@@ -53,7 +52,7 @@ class AmbiguityAcceptance:
 
 class AmbiguitySolver:
     """
-    public class AmbiguitySolver extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class AmbiguitySolver extends Object
     
         Class for solving integer ambiguity problems.
     
@@ -79,7 +78,7 @@ class AmbiguitySolver:
 
 class CombinationType(java.lang.Enum['CombinationType']):
     """
-    public enum CombinationType extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.estimation.measurements.gnss.CombinationType`>
+    public enum CombinationType extends Enum<:class:`~org.orekit.estimation.measurements.gnss.CombinationType`>
     
         Enumerate for combination of measurements types.
     
@@ -115,14 +114,14 @@ class CombinationType(java.lang.Enum['CombinationType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -148,7 +147,7 @@ class CombinationType(java.lang.Enum['CombinationType']):
 
 class CycleSlipDetectorResults:
     """
-    public class CycleSlipDetectorResults extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CycleSlipDetectorResults extends Object
     
         This class is used to contains all the data computed within cycle-slip detector. All these parameters are what user can
         get from the detectors.
@@ -210,7 +209,7 @@ class CycleSlipDetectors:
 
 class IntegerLeastSquareComparator(java.util.Comparator['IntegerLeastSquareSolution'], java.io.Serializable):
     """
-    public class IntegerLeastSquareComparator extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator?is`<:class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolution`>, :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class IntegerLeastSquareComparator extends Object implements Comparator<:class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolution`>, Serializable
     
         Comparator for :class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolution` instance.
     
@@ -226,9 +225,7 @@ class IntegerLeastSquareComparator(java.util.Comparator['IntegerLeastSquareSolut
             The comparison is based on the squared distance to the float solution.
         
             Specified by:
-                
-                meth:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator.html?is` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator?is`
+                 in interface 
         
         
         """
@@ -236,7 +233,7 @@ class IntegerLeastSquareComparator(java.util.Comparator['IntegerLeastSquareSolut
 
 class IntegerLeastSquareSolution:
     """
-    public class IntegerLeastSquareSolution extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class IntegerLeastSquareSolution extends Object
     
         Class holding a solution to an Integer Least Square problem.
     
@@ -285,7 +282,7 @@ class IntegerLeastSquareSolver:
                 nbSol (int): number of solutions to search for
                 floatAmbiguities (double[]): float estimates of ambiguities
                 indirection (int[]): indirection array to extract ambiguity covariances from global covariance matrix
-                covariance (:class:`~org.orekit.estimation.measurements.gnss.https:.www.hipparchus.org.apidocs.org.hipparchus.linear.RealMatrix?is`): global covariance matrix (includes ambiguities among other parameters)
+                covariance (RealMatrix): global covariance matrix (includes ambiguities among other parameters)
         
             Returns:
                 at most :code:`nbSol` solutions a to the Integer Least Square problem, in increasing squared distance order
@@ -309,7 +306,7 @@ class InterSatellitesPhase(org.orekit.estimation.measurements.AbstractMeasuremen
     """
     AMBIGUITY_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
+    public static final String AMBIGUITY_NAME
     
         Name for ambiguity driver.
     
@@ -375,7 +372,7 @@ class MeasurementCombination:
 
 class MeasurementCombinationFactory:
     """
-    public class MeasurementCombinationFactory extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class MeasurementCombinationFactory extends Object
     
         Factory for predefined combination of measurements.
     
@@ -429,13 +426,13 @@ class MeasurementCombinationFactory:
     @staticmethod
     def getMelbourneWubbenaCombination(satelliteSystem: org.orekit.gnss.SatelliteSystem) -> 'MelbourneWubbenaCombination':
         """
-            Get the Melbourne-Wübbena combination of measurements.
+            Get the Melbourne-WÃ¼bbena combination of measurements.
         
             Parameters:
                 system (:class:`~org.orekit.gnss.SatelliteSystem`): satellite system
         
             Returns:
-                Melbourne-Wübbena combination
+                Melbourne-WÃ¼bbena combination
         
         
         """
@@ -504,7 +501,7 @@ class OneWayGNSSPhase(org.orekit.estimation.measurements.AbstractMeasurement['On
     """
     AMBIGUITY_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
+    public static final String AMBIGUITY_NAME
     
         Name for ambiguity driver.
     
@@ -572,7 +569,7 @@ class Phase(org.orekit.estimation.measurements.AbstractMeasurement['Phase']):
     """
     AMBIGUITY_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
+    public static final String AMBIGUITY_NAME
     
         Name for ambiguity driver.
     
@@ -642,7 +639,7 @@ class PhaseBuilder(org.orekit.estimation.measurements.generation.AbstractMeasure
 
 class WindUp(org.orekit.estimation.measurements.EstimationModifier[Phase]):
     """
-    public class WindUp extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.Phase`>
+    public class WindUp extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.Phase`>
     
         Modifier for wind-up effect in GNSS :class:`~org.orekit.estimation.measurements.gnss.Phase`.
     
@@ -650,15 +647,14 @@ class WindUp(org.orekit.estimation.measurements.EstimationModifier[Phase]):
             10.1
     
         Also see:
-            :class:`~org.orekit.estimation.measurements.gnss.https:.gssc.esa.int.navipedia.index.php.Carrier_Phase_Wind`,
-            :class:`~org.orekit.estimation.measurements.gnss.WindUpFactory`
+            Carrier Phase Wind-up Effect, :class:`~org.orekit.estimation.measurements.gnss.WindUpFactory`
     """
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[Phase]) -> None: ...
 
 class WindUpFactory:
     """
-    public class WindUpFactory extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class WindUpFactory extends Object
     
         Factory for :class:`~org.orekit.estimation.measurements.gnss.WindUp` modifiers.
     
@@ -676,7 +672,7 @@ class WindUpFactory:
             Parameters:
                 system (:class:`~org.orekit.gnss.SatelliteSystem`): system the satellite belongs to
                 prnNumber (int): PRN number
-                receiverName (:class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the receiver
+                receiverName (String): name of the receiver
         
             Returns:
                 modifier for the satellite/receiver pair
@@ -687,7 +683,7 @@ class WindUpFactory:
 
 class AbstractCycleSlipDetector(CycleSlipDetectors):
     """
-    public abstract class AbstractCycleSlipDetector extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.gnss.CycleSlipDetectors`
+    public abstract class AbstractCycleSlipDetector extends Object implements :class:`~org.orekit.estimation.measurements.gnss.CycleSlipDetectors`
     
         Base class for cycle-slip detectors.
     
@@ -698,7 +694,7 @@ class AbstractCycleSlipDetector(CycleSlipDetectors):
 
 class AbstractDualFrequencyCombination(MeasurementCombination):
     """
-    public abstract class AbstractDualFrequencyCombination extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
+    public abstract class AbstractDualFrequencyCombination extends Object implements :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
     
         Base class for dual frequency combination of measurements.
     
@@ -736,8 +732,8 @@ class AbstractDualFrequencyCombination(MeasurementCombination):
             Combines observation data using a combination of measurements.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.combine` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
+                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.combine`Â in
+                interfaceÂ :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
         
             Parameters:
                 observations (:class:`~org.orekit.gnss.ObservationDataSet`): observation data set
@@ -753,8 +749,8 @@ class AbstractDualFrequencyCombination(MeasurementCombination):
             Get the name of the combination of measurements.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.getName` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
+                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.getName`Â in
+                interfaceÂ :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
         
             Returns:
                 name of the combination of measurements
@@ -765,14 +761,12 @@ class AbstractDualFrequencyCombination(MeasurementCombination):
 
 class AbstractLambdaMethod(IntegerLeastSquareSolver):
     """
-    public abstract class AbstractLambdaMethod extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolver`
+    public abstract class AbstractLambdaMethod extends Object implements :class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolver`
     
         Base class for decorrelation/reduction engine for LAMBDA type methods.
     
-        This class is based on both the 1996 paper
-        :class:`~org.orekit.estimation.measurements.gnss.https:.www.researchgate.net.publication.2790708_The_LAMBDA_method_for_integer_ambiguity_estimation_implementation_aspects`
-        by Paul de Jonge and Christian Tiberius and on the 2005 paper
-        :class:`~org.orekit.estimation.measurements.gnss.https:.www.researchgate.net.publication.225518977_MLAMBDA_a_modified_LAMBDA_method_for_integer_least`
+        This class is based on both the 1996 paper The LAMBDA method for integer ambiguity estimation: implementation aspects by
+        Paul de Jonge and Christian Tiberius and on the 2005 paper A modified LAMBDA method for integer least-squares estimation
         by X.-W Chang, X. Yang and T. Zhou, Journal of Geodesy 79(9):552-565, DOI: 10.1007/s00190-005-0004-x
     
         Since:
@@ -784,14 +778,13 @@ class AbstractLambdaMethod(IntegerLeastSquareSolver):
             Find the best solutions to an Integer Least Square problem.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolver.solveILS` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolver`
+                 in interface :class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolver`
         
             Parameters:
                 nbSol (int): number of solutions to search for
                 floatAmbiguities (double[]): float estimates of ambiguities
                 indirection (int[]): indirection array to extract ambiguity covariances from global covariance matrix
-                covariance (:class:`~org.orekit.estimation.measurements.gnss.https:.www.hipparchus.org.apidocs.org.hipparchus.linear.RealMatrix?is`): global covariance matrix (includes ambiguities among other parameters)
+                covariance (RealMatrix): global covariance matrix (includes ambiguities among other parameters)
         
             Returns:
                 at most :code:`nbSol` solutions a to the Integer Least Square problem, in increasing squared distance order
@@ -802,7 +795,7 @@ class AbstractLambdaMethod(IntegerLeastSquareSolver):
 
 class AbstractSingleFrequencyCombination(MeasurementCombination):
     """
-    public abstract class AbstractSingleFrequencyCombination extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
+    public abstract class AbstractSingleFrequencyCombination extends Object implements :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
     
         Base class for single frequency combination of measurements.
     
@@ -830,8 +823,8 @@ class AbstractSingleFrequencyCombination(MeasurementCombination):
             Combines observation data using a combination of measurements.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.combine` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
+                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.combine`Â in
+                interfaceÂ :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
         
             Parameters:
                 observations (:class:`~org.orekit.gnss.ObservationDataSet`): observation data set
@@ -846,8 +839,8 @@ class AbstractSingleFrequencyCombination(MeasurementCombination):
             Get the name of the combination of measurements.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.getName` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
+                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.getName`Â in
+                interfaceÂ :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
         
             Returns:
                 name of the combination of measurements
@@ -858,27 +851,27 @@ class AbstractSingleFrequencyCombination(MeasurementCombination):
 
 class MelbourneWubbenaCombination(MeasurementCombination):
     """
-    public class MelbourneWubbenaCombination extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
+    public class MelbourneWubbenaCombination extends Object implements :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
     
-        Melbourne-Wübbena combination.
+        Melbourne-WÃ¼bbena combination.
     
         This combination allows, thanks to the wide-lane combination, a larger wavelength than each signal individually.
         Moreover, the measurement noise is reduced by the narrow-lane combination of code measurements.
     
         .. code-block: java
         
-            mMW =  ΦWL- RNL
-            mMW =  λWL * NWL+ b + ε
+            mMW =  Î¦WL- RNL
+            mMW =  Î»WL * NWL+ b + Îµ
          
         With:
     
-          - mMW : Melbourne-Wübbena measurement.
-          - ΦWL : Wide-Lane phase measurement.
+          - mMW : Melbourne-WÃ¼bbena measurement.
+          - Î¦WL : Wide-Lane phase measurement.
           - RNL : Narrow-Lane code measurement.
-          - λWL : Wide-Lane wavelength.
+          - Î»WL : Wide-Lane wavelength.
           - NWL : Wide-Lane ambiguity (Nf1 - Nf2).
           - b : Satellite and receiver instrumental delays.
-          - ε : Measurement noise.
+          - Îµ : Measurement noise.
     
     
         :class:`~org.orekit.estimation.measurements.gnss.NarrowLaneCombination` and
@@ -889,16 +882,16 @@ class MelbourneWubbenaCombination(MeasurementCombination):
             10.1
     
         Also see:
-            "Detector based in code and carrier phase data: The Melbourne-Wübbena combination, J. Sanz Subirana, J.M. Juan Zornoza
-            and M. Hernández-Pajares, 2011"
+            "Detector based in code and carrier phase data: The Melbourne-WÃƒÂ¼bbena combination, J. Sanz Subirana, J.M. Juan
+            Zornoza and M. HernÃƒÂ¡ndez-Pajares, 2011"
     """
     def combine(self, observationDataSet: org.orekit.gnss.ObservationDataSet) -> org.orekit.gnss.CombinedObservationDataSet:
         """
             Combines observation data using a combination of measurements.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.combine` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
+                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.combine`Â in
+                interfaceÂ :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
         
             Parameters:
                 observations (:class:`~org.orekit.gnss.ObservationDataSet`): observation data set
@@ -914,8 +907,8 @@ class MelbourneWubbenaCombination(MeasurementCombination):
             Get the name of the combination of measurements.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.getName` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
+                :meth:`~org.orekit.estimation.measurements.gnss.MeasurementCombination.getName`Â in
+                interfaceÂ :class:`~org.orekit.estimation.measurements.gnss.MeasurementCombination`
         
             Returns:
                 name of the combination of measurements
@@ -926,7 +919,7 @@ class MelbourneWubbenaCombination(MeasurementCombination):
 
 class SimpleRatioAmbiguityAcceptance(AmbiguityAcceptance):
     """
-    public class SimpleRatioAmbiguityAcceptance extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance`
+    public class SimpleRatioAmbiguityAcceptance extends Object implements :class:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance`
     
         Ambiguity acceptance test based on a ratio of the two best candidates.
     
@@ -945,8 +938,7 @@ class SimpleRatioAmbiguityAcceptance(AmbiguityAcceptance):
             :code:`candidate[0]` will be accepted
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance.accept` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance`
+                 in interface :class:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance`
         
             Parameters:
                 candidates (:class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolution`[]): candidate solutions of the Integer Least Squares problem, in increasing squared distance order (the array contains at
@@ -963,8 +955,8 @@ class SimpleRatioAmbiguityAcceptance(AmbiguityAcceptance):
             Get the number of candidate solutions to search for.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance.numberOfCandidates` in
-                interface :class:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance`
+                :meth:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance.numberOfCandidates`Â in
+                interfaceÂ :class:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance`
         
             Returns:
                 number of candidate solutions to search for
@@ -983,12 +975,12 @@ class GRAPHICCombination(AbstractSingleFrequencyCombination):
     
         .. code-block: java
         
-            mf =  0.5 * (Φf + Rf)
+            mf =  0.5 * (Î¦f + Rf)
          
         With:
     
           - mf : GRAPHIC measurement.
-          - Φf : Phase measurement.
+          - Î¦f : Phase measurement.
           - Rf : Code measurement.
           - f : Frequency.
     
@@ -1030,10 +1022,10 @@ class GeometryFreeCycleSlipDetector(AbstractCycleSlipDetector):
     """
     public class GeometryFreeCycleSlipDetector extends :class:`~org.orekit.estimation.measurements.gnss.AbstractCycleSlipDetector`
     
-        Geometry free cycle slip detectors. The detector is based the algorithm given in
-        :class:`~org.orekit.estimation.measurements.gnss.https:.gssc.esa.int.navipedia.index.php.Detector_based_in_carrier_phase_data:_The_geometry`
-        by Zornoza and M. Hernández-Pajares. Within this class a second order polynomial is used to smooth the data. We
-        consider a cycle-slip occurring if the current measurement is too far from the one predicted with the polynomial.
+        Geometry free cycle slip detectors. The detector is based the algorithm given in Detector based in carrier phase data:
+        The geometry-free combination by Zornoza and M. HernÃƒÂ¡ndez-Pajares. Within this class a second order polynomial is
+        used to smooth the data. We consider a cycle-slip occurring if the current measurement is too far from the one predicted
+        with the polynomial.
     
         For building the detector, one should give a threshold and a gap time limit. After construction of the detectors, one
         can have access to a List of CycleData. Each CycleDate represents a link between the station (define by the RINEX file)
@@ -1056,9 +1048,9 @@ class IonosphereFreeCombination(AbstractDualFrequencyCombination):
     
         .. code-block: java
         
-                     f1² * m1 - f2² * m2
+                     f1Â² * m1 - f2Â² * m2
             mIF =  -----------------------
-                          f1² - f2²
+                          f1Â² - f2Â²
          
         With:
     
@@ -1084,11 +1076,9 @@ class LambdaMethod(AbstractLambdaMethod):
         Decorrelation/reduction engine for LAMBDA method.
     
         This class implements PJG Teunissen Least Square Ambiguity Decorrelation Adjustment (LAMBDA) method, as described in
-        both the 1996 paper
-        :class:`~org.orekit.estimation.measurements.gnss.https:.www.researchgate.net.publication.2790708_The_LAMBDA_method_for_integer_ambiguity_estimation_implementation_aspects`
-        by Paul de Jonge and Christian Tiberius and on the 2005 paper
-        :class:`~org.orekit.estimation.measurements.gnss.https:.www.researchgate.net.publication.225518977_MLAMBDA_a_modified_LAMBDA_method_for_integer_least`
-        by X.-W Chang, X. Yang and T. Zhou, Journal of Geodesy 79(9):552-565, DOI: 10.1007/s00190-005-0004-x
+        both the 1996 paper The LAMBDA method for integer ambiguity estimation: implementation aspects by Paul de Jonge and
+        Christian Tiberius and on the 2005 paper A modified LAMBDA method for integer least-squares estimation by X.-W Chang, X.
+        Yang and T. Zhou, Journal of Geodesy 79(9):552-565, DOI: 10.1007/s00190-005-0004-x
     
         It slightly departs on the original LAMBDA method as it does implement the following improvements proposed in the de
         Jonge and Tiberius 1996 paper that vastly speed up the search:
@@ -1111,9 +1101,9 @@ class ModifiedLambdaMethod(AbstractLambdaMethod):
     
         Decorrelation/reduction engine for Modified LAMBDA method.
     
-        This class implements Modified Least Square Ambiguity Decorrelation Adjustment (MLAMBDA) method, as described in
-        :class:`~org.orekit.estimation.measurements.gnss.https:.www.researchgate.net.publication.225518977_MLAMBDA_a_modified_LAMBDA_method_for_integer_least`
-        by X.-W Chang, X. Yang and T. Zhou, Journal of Geodesy 79(9):552-565, DOI: 10.1007/s00190-005-0004-x
+        This class implements Modified Least Square Ambiguity Decorrelation Adjustment (MLAMBDA) method, as described in A
+        modified LAMBDA method for integer least-squares estimation by X.-W Chang, X. Yang and T. Zhou, Journal of Geodesy
+        79(9):552-565, DOI: 10.1007/s00190-005-0004-x
     
         Since:
             10.2
@@ -1165,12 +1155,12 @@ class PhaseMinusCodeCombination(AbstractSingleFrequencyCombination):
     
         .. code-block: java
         
-            mf =  Φf - Rf
+            mf =  Î¦f - Rf
          
         With:
     
           - mf : Phase minus Code measurement.
-          - Φf : Phase measurement.
+          - Î¦f : Phase measurement.
           - Rf : Code measurement.
           - f : Frequency.
     
@@ -1184,11 +1174,10 @@ class PhaseMinusCodeCycleSlipDetector(AbstractCycleSlipDetector):
     """
     public class PhaseMinusCodeCycleSlipDetector extends :class:`~org.orekit.estimation.measurements.gnss.AbstractCycleSlipDetector`
     
-        Phase minus code cycle slip detectors. The detector is based the algorithm given in
-        :class:`~org.orekit.estimation.measurements.gnss.https:.gssc.esa.int.navipedia.index.php.Examples_of_single_frequency_Cycle`
-        by Zornoza and M. Hernández-Pajares. Within this class a polynomial is used to smooth the data. We consider a
-        cycle_slip occurring if the current measurement is too far from the one predicted with the polynomial (algorithm 1 on
-        Navipedia).
+        Phase minus code cycle slip detectors. The detector is based the algorithm given in Examples of single frequency
+        Cycle-Slip Detectors by Zornoza and M. HernÃƒÂ¡ndez-Pajares. Within this class a polynomial is used to smooth the data.
+        We consider a cycle_slip occurring if the current measurement is too far from the one predicted with the polynomial
+        (algorithm 1 on Navipedia).
     
         For building the detector, one should give a threshold and a gap time limit. After construction of the detectors, one
         can have access to a List of CycleData. Each CycleDate represents a link between the station (define by the RINEX file)
@@ -1237,11 +1226,9 @@ class IntegerBootstrapping(LambdaMethod):
     """
     public class IntegerBootstrapping extends :class:`~org.orekit.estimation.measurements.gnss.LambdaMethod`
     
-        Bootstrapping engine for ILS problem solving. This method is base on the following paper:
-        :class:`~org.orekit.estimation.measurements.gnss.https:.www.researchgate.net.publication.225773077_Success_probability_of_integer_GPS_ambiguity_rounding_and_bootstrapping`
-        by P. J. G. Teunissen 1998 and
-        :class:`~org.orekit.estimation.measurements.gnss.https:.repository.tudelft.nl.islandora.object.uuid%3A1a5b8a6e` by P. J.
-        G. Teunissen 2006.
+        Bootstrapping engine for ILS problem solving. This method is base on the following paper: Success probability of integer
+        GPs ambiguity rounding and bootstrapping by P. J. G. Teunissen 1998 and Influence of ambiguity precision on the success
+        rate of GNSS integer ambiguity bootstrapping by P. J. G. Teunissen 2006.
     
         This method is really faster for integer ambiguity resolution than LAMBDA or MLAMBDA method but its success rate is
         really smaller. The method extends LambdaMethod as it uses LDL' factorization and reduction methods from LAMBDA method.
@@ -1295,4 +1282,3 @@ class __module_protocol__(typing.Protocol):
     WideLaneCombination: typing.Type[WideLaneCombination]
     WindUp: typing.Type[WindUp]
     WindUpFactory: typing.Type[WindUpFactory]
-    class-use: org.orekit.estimation.measurements.gnss.class-use.__module_protocol__

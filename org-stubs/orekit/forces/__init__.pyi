@@ -2,7 +2,6 @@ import java.util
 import java.util.stream
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
-import org.orekit.forces.class-use
 import org.orekit.forces.drag
 import org.orekit.forces.empirical
 import org.orekit.forces.gravity
@@ -21,7 +20,7 @@ import typing
 
 class BoxAndSolarArraySpacecraft(org.orekit.forces.radiation.RadiationSensitive, org.orekit.forces.drag.DragSensitive):
     """
-    public class BoxAndSolarArraySpacecraft extends :class:`~org.orekit.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.radiation.RadiationSensitive`, :class:`~org.orekit.forces.drag.DragSensitive`
+    public class BoxAndSolarArraySpacecraft extends Object implements :class:`~org.orekit.forces.radiation.RadiationSensitive`, :class:`~org.orekit.forces.drag.DragSensitive`
     
         Class representing the features of a classical satellite with a convex body shape and rotating flat solar arrays.
     
@@ -70,21 +69,20 @@ class BoxAndSolarArraySpacecraft(org.orekit.forces.radiation.RadiationSensitive,
             The computation includes all spacecraft specific characteristics like shape, area and coefficients.
         
             Specified by:
-                :meth:`~org.orekit.forces.drag.DragSensitive.dragAcceleration` in
-                interface :class:`~org.orekit.forces.drag.DragSensitive`
+                 in interface :class:`~org.orekit.forces.drag.DragSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
+                position (FieldVector3D<T> position): position of spacecraft in reference frame
+                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (T): current mass
                 density (T): atmospheric density at spacecraft position
-                relativeVelocity (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> relativeVelocity): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
+                relativeVelocity (FieldVector3D<T> relativeVelocity): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         
         """
@@ -97,21 +95,20 @@ class BoxAndSolarArraySpacecraft(org.orekit.forces.radiation.RadiationSensitive,
             The computation includes all spacecraft specific characteristics like shape, area and coefficients.
         
             Specified by:
-                :meth:`~org.orekit.forces.drag.DragSensitive.dragAcceleration` in
-                interface :class:`~org.orekit.forces.drag.DragSensitive`
+                 in interface :class:`~org.orekit.forces.drag.DragSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): orientation (attitude) of the spacecraft with respect to reference frame
+                position (Vector3D): position of spacecraft in reference frame
+                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (double): current mass
                 density (double): atmospheric density at spacecraft position
-                relativeVelocity (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
+                relativeVelocity (Vector3D): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         """
         ...
@@ -125,8 +122,8 @@ class BoxAndSolarArraySpacecraft(org.orekit.forces.radiation.RadiationSensitive,
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
+                position (FieldVector3D<T> position): position of spacecraft in reference frame
+                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
         
             Returns:
                 solar array normal in spacecraft frame
@@ -142,8 +139,8 @@ class BoxAndSolarArraySpacecraft(org.orekit.forces.radiation.RadiationSensitive,
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): orientation (attitude) of the spacecraft with respect to reference frame
+                position (Vector3D): position of spacecraft in reference frame
+                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
         
             Returns:
                 solar array normal in spacecraft frame
@@ -158,20 +155,19 @@ class BoxAndSolarArraySpacecraft(org.orekit.forces.radiation.RadiationSensitive,
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
-                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
+                position (FieldVector3D<T> position): position of spacecraft in reference frame
+                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (T): current mass
-                flux (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                flux (FieldVector3D<T> flux): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         
         """
@@ -182,20 +178,19 @@ class BoxAndSolarArraySpacecraft(org.orekit.forces.radiation.RadiationSensitive,
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
-                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): orientation (attitude) of the spacecraft with respect to reference frame
+                position (Vector3D): position of spacecraft in reference frame
+                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (double): current mass
-                flux (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
+                flux (Vector3D): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         """
         ...
@@ -279,8 +274,7 @@ class ForceModel:
         """
             Compute the contribution of the force model to the perturbing acceleration.
         
-            The default implementation simply adds the :meth:`~org.orekit.forces.ForceModel.acceleration` as a non-Keplerian
-            acceleration.
+            The default implementation simply adds the null as a non-Keplerian acceleration.
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
@@ -310,7 +304,7 @@ class ForceModel:
             Get parameter value from its name.
         
             Parameters:
-                name (:class:`~org.orekit.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter name
+                name (String): parameter name
         
             Returns:
                 parameter value
@@ -341,7 +335,7 @@ class ForceModel:
             Get force model parameters.
         
             Parameters:
-                field (:class:`~org.orekit.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field to which the elements belong
+                field (Field<T> field): field to which the elements belong
         
             Returns:
                 force model parameters
@@ -353,18 +347,35 @@ class ForceModel:
         """
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Initialize the force model at the start of propagation. This method will be called before any calls to
+            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`, null or
+            null
+        
+            The default implementation of this method does nothing.
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): spacecraft state at the start of propagation.
+                target (:class:`~org.orekit.time.FieldAbsoluteDate`<T> target): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+        
+        """
+        ...
+    @typing.overload
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialize the force model at the start of propagation. This method will be called before any calls to
-            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`,
-            :meth:`~org.orekit.forces.ForceModel.acceleration` or :meth:`~org.orekit.forces.ForceModel.acceleration`
+            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`, null or
+            null
         
             The default implementation of this method does nothing.
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
                 target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
-        
         
         """
         ...
@@ -375,7 +386,7 @@ class ForceModel:
             Supported parameters are those listed by :meth:`~org.orekit.forces.ForceModel.getParametersDrivers`.
         
             Parameters:
-                name (:class:`~org.orekit.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter name to check
+                name (String): parameter name to check
         
             Returns:
                 true if the parameter is supported
@@ -389,7 +400,7 @@ class ForceModel:
 
 class AbstractForceModel(ForceModel):
     """
-    public abstract class AbstractForceModel extends :class:`~org.orekit.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.ForceModel`
+    public abstract class AbstractForceModel extends Object implements :class:`~org.orekit.forces.ForceModel`
     
         Base class for force models.
     
@@ -405,7 +416,7 @@ class AbstractForceModel(ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.getParameterDriver` in interface :class:`~org.orekit.forces.ForceModel`
         
             Parameters:
-                name (:class:`~org.orekit.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter name
+                name (String): parameter name
         
             Returns:
                 parameter value
@@ -423,7 +434,7 @@ class AbstractForceModel(ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.isSupported` in interface :class:`~org.orekit.forces.ForceModel`
         
             Parameters:
-                name (:class:`~org.orekit.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter name to check
+                name (String): parameter name to check
         
             Returns:
                 true if the parameter is supported
@@ -442,7 +453,6 @@ class __module_protocol__(typing.Protocol):
     AbstractForceModel: typing.Type[AbstractForceModel]
     BoxAndSolarArraySpacecraft: typing.Type[BoxAndSolarArraySpacecraft]
     ForceModel: typing.Type[ForceModel]
-    class-use: org.orekit.forces.class-use.__module_protocol__
     drag: org.orekit.forces.drag.__module_protocol__
     empirical: org.orekit.forces.empirical.__module_protocol__
     gravity: org.orekit.forces.gravity.__module_protocol__

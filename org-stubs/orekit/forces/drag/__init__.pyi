@@ -3,7 +3,6 @@ import java.util.stream
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.forces
-import org.orekit.forces.drag.class-use
 import org.orekit.frames
 import org.orekit.models.earth.atmosphere
 import org.orekit.propagation
@@ -49,7 +48,7 @@ class DragSensitive:
     """
     DRAG_COEFFICIENT: typing.ClassVar[str] = ...
     """
-    static final :class:`~org.orekit.forces.drag.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DRAG_COEFFICIENT
+    static final String DRAG_COEFFICIENT
     
         Parameter name for drag coefficient enabling Jacobian processing.
     
@@ -60,7 +59,7 @@ class DragSensitive:
     """
     LIFT_RATIO: typing.ClassVar[str] = ...
     """
-    static final :class:`~org.orekit.forces.drag.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` LIFT_RATIO
+    static final String LIFT_RATIO
     
         Parameter name for lift ration enabling Jacobian processing.
     
@@ -87,15 +86,15 @@ class DragSensitive:
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
+                position (FieldVector3D<T> position): position of spacecraft in reference frame
+                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (T): current mass
                 density (T): atmospheric density at spacecraft position
-                relativeVelocity (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> relativeVelocity): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
+                relativeVelocity (FieldVector3D<T> relativeVelocity): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
             Since:
                 9.0
@@ -113,15 +112,15 @@ class DragSensitive:
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): orientation (attitude) of the spacecraft with respect to reference frame
+                position (Vector3D): position of spacecraft in reference frame
+                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (double): current mass
                 density (double): atmospheric density at spacecraft position
-                relativeVelocity (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
+                relativeVelocity (Vector3D): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         """
         ...
@@ -131,7 +130,7 @@ class DragForce(AbstractDragForceModel):
     """
     public class DragForce extends :class:`~org.orekit.forces.drag.AbstractDragForceModel`
     
-        Atmospheric drag force model. The drag acceleration is computed as follows : γ = (1/2 * ρ * V² * S / Mass) *
+        Atmospheric drag force model. The drag acceleration is computed as follows : ÃŽÂ³ = (1/2 * Ã�ï¿½ * VÃ‚Â² * S / Mass) *
         DragCoefVector With DragCoefVector = {C :sub:`x` , C :sub:`y` , C :sub:`z` } and S given by the user through the
         interface :class:`~org.orekit.forces.drag.DragSensitive`
     """
@@ -193,7 +192,7 @@ class DragForce(AbstractDragForceModel):
 
 class IsotropicDrag(DragSensitive):
     """
-    public class IsotropicDrag extends :class:`~org.orekit.forces.drag.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.drag.DragSensitive`
+    public class IsotropicDrag extends Object implements :class:`~org.orekit.forces.drag.DragSensitive`
     
         This class models isotropic drag effects.
     
@@ -220,21 +219,20 @@ class IsotropicDrag(DragSensitive):
             The computation includes all spacecraft specific characteristics like shape, area and coefficients.
         
             Specified by:
-                :meth:`~org.orekit.forces.drag.DragSensitive.dragAcceleration` in
-                interface :class:`~org.orekit.forces.drag.DragSensitive`
+                 in interface :class:`~org.orekit.forces.drag.DragSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
+                position (FieldVector3D<T> position): position of spacecraft in reference frame
+                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (T): current mass
                 density (T): atmospheric density at spacecraft position
-                relativeVelocity (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> relativeVelocity): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
+                relativeVelocity (FieldVector3D<T> relativeVelocity): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         
         """
@@ -247,21 +245,20 @@ class IsotropicDrag(DragSensitive):
             The computation includes all spacecraft specific characteristics like shape, area and coefficients.
         
             Specified by:
-                :meth:`~org.orekit.forces.drag.DragSensitive.dragAcceleration` in
-                interface :class:`~org.orekit.forces.drag.DragSensitive`
+                 in interface :class:`~org.orekit.forces.drag.DragSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): orientation (attitude) of the spacecraft with respect to reference frame
+                position (Vector3D): position of spacecraft in reference frame
+                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (double): current mass
                 density (double): atmospheric density at spacecraft position
-                relativeVelocity (:class:`~org.orekit.forces.drag.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
+                relativeVelocity (Vector3D): relative velocity of atmosphere with respect to spacecraft, in the same inertial frame as spacecraft orbit (m/s)
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         """
         ...
@@ -292,6 +289,7 @@ class TimeSpanDragForce(AbstractDragForceModel):
     def getEventsDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
     _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]: ...
+    def getFirstSpan(self) -> org.orekit.utils.TimeSpanMap.Span[DragSensitive]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def getTransitions(self) -> java.util.NavigableSet[org.orekit.utils.TimeSpanMap.Transition[DragSensitive]]: ...
 
@@ -304,4 +302,3 @@ class __module_protocol__(typing.Protocol):
     DragSensitive: typing.Type[DragSensitive]
     IsotropicDrag: typing.Type[IsotropicDrag]
     TimeSpanDragForce: typing.Type[TimeSpanDragForce]
-    class-use: org.orekit.forces.drag.class-use.__module_protocol__

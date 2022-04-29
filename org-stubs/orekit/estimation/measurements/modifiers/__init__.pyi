@@ -5,7 +5,6 @@ import org.hipparchus.geometry.euclidean.threed
 import org.orekit.attitudes
 import org.orekit.estimation.measurements
 import org.orekit.estimation.measurements.gnss
-import org.orekit.estimation.measurements.modifiers.class-use
 import org.orekit.models
 import org.orekit.models.earth.ionosphere
 import org.orekit.models.earth.troposphere
@@ -18,7 +17,7 @@ import typing
 
 class AbstractAmbiguityModifier:
     """
-    public class AbstractAmbiguityModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class AbstractAmbiguityModifier extends Object
     
         Base class for phase ambiguity modifier.
     
@@ -29,7 +28,7 @@ class AbstractAmbiguityModifier:
 
 class AbstractRelativisticClockModifier:
     """
-    public class AbstractRelativisticClockModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class AbstractRelativisticClockModifier extends Object
     
         Class modifying theoretical measurements with relativistic clock correction.
     
@@ -47,7 +46,7 @@ class AbstractRelativisticClockModifier:
 
 class AbstractShapiroBaseModifier:
     """
-    public class AbstractShapiroBaseModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class AbstractShapiroBaseModifier extends Object
     
         Class modifying theoretical range measurement with Shapiro time delay.
     
@@ -60,7 +59,7 @@ class AbstractShapiroBaseModifier:
 
 class AngularIonosphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.AngularAzEl]):
     """
-    public class AngularIonosphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.AngularAzEl`>
+    public class AngularIonosphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.AngularAzEl`>
     
         Class modifying theoretical angular measurement with ionospheric delay. The effect of ionospheric correction on the
         angular measurement is computed through the computation of the ionospheric delay. The spacecraft state is shifted by the
@@ -79,7 +78,7 @@ class AngularIonosphericDelayModifier(org.orekit.estimation.measurements.Estimat
 
 class AngularRadioRefractionModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.AngularAzEl]):
     """
-    public class AngularRadioRefractionModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.AngularAzEl`>
+    public class AngularRadioRefractionModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.AngularAzEl`>
     
         Class modifying theoretical angular measurement with ionospheric radio refractive index. A radio ray passing through the
         lower (non-ionized) layer of the atmosphere undergoes bending caused by the gradient of the relative index. Since the
@@ -96,7 +95,7 @@ class AngularRadioRefractionModifier(org.orekit.estimation.measurements.Estimati
 
 class AngularTroposphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.AngularAzEl]):
     """
-    public class AngularTroposphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.AngularAzEl`>
+    public class AngularTroposphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.AngularAzEl`>
     
         Class modifying theoretical angular measurement with tropospheric delay. The effect of tropospheric correction on the
         angular is computed through the computation of the tropospheric delay.The spacecraft state is shifted by the computed
@@ -114,7 +113,7 @@ class AngularTroposphericDelayModifier(org.orekit.estimation.measurements.Estima
 _Bias__T = typing.TypeVar('_Bias__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
 class Bias(org.orekit.estimation.measurements.EstimationModifier[_Bias__T], typing.Generic[_Bias__T]):
     """
-    public class Bias<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<T>
+    public class Bias<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<T>
     
         Class modeling a measurement bias.
     
@@ -140,8 +139,8 @@ class IonosphericGradientConverter(org.orekit.propagation.integration.AbstractGr
             Get the number of free state parameters.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getFreeStateParameters` in
-                class :class:`~org.orekit.propagation.integration.AbstractGradientConverter`
+                :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getFreeStateParameters`Â in
+                classÂ :class:`~org.orekit.propagation.integration.AbstractGradientConverter`
         
             Returns:
                 number of free state parameters
@@ -149,12 +148,37 @@ class IonosphericGradientConverter(org.orekit.propagation.integration.AbstractGr
         
         """
         ...
-    def getParameters(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient], ionosphericModel: org.orekit.models.earth.ionosphere.IonosphericModel) -> typing.List[org.hipparchus.analysis.differentiation.Gradient]: ...
-    def getState(self, ionosphericModel: org.orekit.models.earth.ionosphere.IonosphericModel) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getParameters(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient], ionosphericModel: org.orekit.models.earth.ionosphere.IonosphericModel) -> typing.List[org.hipparchus.analysis.differentiation.Gradient]:
+        """
+            Get the ionospheric model parameters.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<Gradient> state): state as returned by :meth:`~org.orekit.estimation.measurements.modifiers.IonosphericGradientConverter.getState`
+                ionoModel (:class:`~org.orekit.models.earth.ionosphere.IonosphericModel`): ionospheric model associated with the parameters
+        
+            Returns:
+                ionospheric model parameters
+        
+        
+        """
+        ...
+    def getState(self, ionosphericModel: org.orekit.models.earth.ionosphere.IonosphericModel) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]:
+        """
+            Get the state with the number of parameters consistent with ionospheric model.
+        
+            Parameters:
+                ionoModel (:class:`~org.orekit.models.earth.ionosphere.IonosphericModel`): ionospheric model
+        
+            Returns:
+                state with the number of parameters consistent with ionospheric model
+        
+        
+        """
+        ...
 
 class OnBoardAntennaInterSatellitesPhaseModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.InterSatellitesPhase]):
     """
-    public class OnBoardAntennaInterSatellitesPhaseModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase`>
+    public class OnBoardAntennaInterSatellitesPhaseModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase`>
     
         On-board antenna offset effect on inter-satellites phase measurements.
     
@@ -167,7 +191,7 @@ class OnBoardAntennaInterSatellitesPhaseModifier(org.orekit.estimation.measureme
 
 class OnBoardAntennaInterSatellitesRangeModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.InterSatellitesRange]):
     """
-    public class OnBoardAntennaInterSatellitesRangeModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.InterSatellitesRange`>
+    public class OnBoardAntennaInterSatellitesRangeModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.InterSatellitesRange`>
     
         On-board antenna offset effect on inter-satellites range measurements.
     
@@ -180,7 +204,7 @@ class OnBoardAntennaInterSatellitesRangeModifier(org.orekit.estimation.measureme
 
 class OnBoardAntennaOneWayGNSSPhaseModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.OneWayGNSSPhase]):
     """
-    public class OnBoardAntennaOneWayGNSSPhaseModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSPhase`>
+    public class OnBoardAntennaOneWayGNSSPhaseModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSPhase`>
     
         On-board antenna offset effect on one-way GNSS phase measurements.
     
@@ -193,7 +217,7 @@ class OnBoardAntennaOneWayGNSSPhaseModifier(org.orekit.estimation.measurements.E
 
 class OnBoardAntennaOneWayGNSSRangeModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.OneWayGNSSRange]):
     """
-    public class OnBoardAntennaOneWayGNSSRangeModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSRange`>
+    public class OnBoardAntennaOneWayGNSSRangeModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSRange`>
     
         On-board antenna offset effect on one-way GNSS range measurements.
     
@@ -206,7 +230,7 @@ class OnBoardAntennaOneWayGNSSRangeModifier(org.orekit.estimation.measurements.E
 
 class OnBoardAntennaPhaseModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.Phase]):
     """
-    public class OnBoardAntennaPhaseModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.Phase`>
+    public class OnBoardAntennaPhaseModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.Phase`>
     
         On-board antenna offset effect on phase measurements.
     
@@ -219,7 +243,7 @@ class OnBoardAntennaPhaseModifier(org.orekit.estimation.measurements.EstimationM
 
 class OnBoardAntennaRangeModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.Range]):
     """
-    public class OnBoardAntennaRangeModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.Range`>
+    public class OnBoardAntennaRangeModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.Range`>
     
         On-board antenna offset effect on range measurements.
     
@@ -232,7 +256,7 @@ class OnBoardAntennaRangeModifier(org.orekit.estimation.measurements.EstimationM
 
 class OnBoardAntennaTurnAroundRangeModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.TurnAroundRange]):
     """
-    public class OnBoardAntennaTurnAroundRangeModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.TurnAroundRange`>
+    public class OnBoardAntennaTurnAroundRangeModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.TurnAroundRange`>
     
         On-board antenna offset effect on turn around range measurements.
     
@@ -246,7 +270,7 @@ class OnBoardAntennaTurnAroundRangeModifier(org.orekit.estimation.measurements.E
 _OutlierFilter__T = typing.TypeVar('_OutlierFilter__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
 class OutlierFilter(org.orekit.estimation.measurements.EstimationModifier[_OutlierFilter__T], typing.Generic[_OutlierFilter__T]):
     """
-    public class OutlierFilter<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<T>
+    public class OutlierFilter<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<T>
     
         Modifier that sets estimated measurement weight to 0 if residual is too far from expected domain.
     
@@ -259,7 +283,7 @@ class OutlierFilter(org.orekit.estimation.measurements.EstimationModifier[_Outli
 
 class PhaseIonosphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.Phase]):
     """
-    public class PhaseIonosphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.Phase`>
+    public class PhaseIonosphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.Phase`>
     
         Class modifying theoretical phase measurement with ionospheric delay. The effect of ionospheric correction on the phase
         is directly computed through the computation of the ionospheric delay.
@@ -273,7 +297,7 @@ class PhaseIonosphericDelayModifier(org.orekit.estimation.measurements.Estimatio
 
 class PhaseTroposphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.Phase]):
     """
-    public class PhaseTroposphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.Phase`>
+    public class PhaseTroposphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.Phase`>
     
         Class modifying theoretical phase measurement with tropospheric delay. The effect of tropospheric correction on the
         phase is directly computed through the computation of the tropospheric delay.
@@ -287,7 +311,7 @@ class PhaseTroposphericDelayModifier(org.orekit.estimation.measurements.Estimati
 
 class RangeIonosphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.Range]):
     """
-    public class RangeIonosphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.Range`>
+    public class RangeIonosphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.Range`>
     
         Class modifying theoretical range measurement with ionospheric delay. The effect of ionospheric correction on the range
         is directly computed through the computation of the ionospheric delay. The ionospheric delay depends on the frequency of
@@ -305,7 +329,7 @@ class RangeIonosphericDelayModifier(org.orekit.estimation.measurements.Estimatio
 
 class RangeRateIonosphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.RangeRate]):
     """
-    public class RangeRateIonosphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.RangeRate`>
+    public class RangeRateIonosphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.RangeRate`>
     
         Class modifying theoretical range-rate measurement with ionospheric delay. The effect of ionospheric correction on the
         range-rate is directly computed through the computation of the ionospheric delay difference with respect to time. The
@@ -323,7 +347,7 @@ class RangeRateIonosphericDelayModifier(org.orekit.estimation.measurements.Estim
 
 class RangeRateTroposphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.RangeRate]):
     """
-    public class RangeRateTroposphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.RangeRate`>
+    public class RangeRateTroposphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.RangeRate`>
     
         Class modifying theoretical range-rate measurements with tropospheric delay. The effect of tropospheric correction on
         the range-rate is directly computed through the computation of the tropospheric delay difference with respect to time.
@@ -370,7 +394,7 @@ class RangeRateTroposphericDelayModifier(org.orekit.estimation.measurements.Esti
 
 class RangeTroposphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.Range]):
     """
-    public class RangeTroposphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.Range`>
+    public class RangeTroposphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.Range`>
     
         Class modifying theoretical range measurement with tropospheric delay. The effect of tropospheric correction on the
         range is directly computed through the computation of the tropospheric delay. In general, for GNSS, VLBI, ... there is
@@ -398,8 +422,8 @@ class TroposphericGradientConverter(org.orekit.propagation.integration.AbstractG
             Get the number of free state parameters.
         
             Overrides:
-                :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getFreeStateParameters` in
-                class :class:`~org.orekit.propagation.integration.AbstractGradientConverter`
+                :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getFreeStateParameters`Â in
+                classÂ :class:`~org.orekit.propagation.integration.AbstractGradientConverter`
         
             Returns:
                 number of free state parameters
@@ -407,12 +431,37 @@ class TroposphericGradientConverter(org.orekit.propagation.integration.AbstractG
         
         """
         ...
-    def getParameters(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient], discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel) -> typing.List[org.hipparchus.analysis.differentiation.Gradient]: ...
-    def getState(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getParameters(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient], discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel) -> typing.List[org.hipparchus.analysis.differentiation.Gradient]:
+        """
+            Get the tropospheric model parameters.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<Gradient> state): state as returned by :meth:`~org.orekit.estimation.measurements.modifiers.TroposphericGradientConverter.getState`
+                tropoModel (:class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`): tropospheric model associated with the parameters
+        
+            Returns:
+                tropospheric model parameters
+        
+        
+        """
+        ...
+    def getState(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]:
+        """
+            Get the state with the number of parameters consistent with tropospheric model.
+        
+            Parameters:
+                tropoModel (:class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`): tropospheric model
+        
+            Returns:
+                state with the number of parameters consistent with tropospheric model
+        
+        
+        """
+        ...
 
 class TurnAroundRangeIonosphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.TurnAroundRange]):
     """
-    public class TurnAroundRangeIonosphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.TurnAroundRange`>
+    public class TurnAroundRangeIonosphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.TurnAroundRange`>
     
         Class modifying theoretical TurnAroundRange measurement with ionospheric delay. The effect of ionospheric correction on
         the TurnAroundRange is directly computed through the computation of the ionospheric delay. The ionospheric delay depends
@@ -430,7 +479,7 @@ class TurnAroundRangeIonosphericDelayModifier(org.orekit.estimation.measurements
 
 class TurnAroundRangeTroposphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.TurnAroundRange]):
     """
-    public class TurnAroundRangeTroposphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.TurnAroundRange`>
+    public class TurnAroundRangeTroposphericDelayModifier extends Object implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.TurnAroundRange`>
     
         Class modifying theoretical turn-around TurnAroundRange measurement with tropospheric delay. The effect of tropospheric
         correction on the TurnAroundRange is directly computed through the computation of the tropospheric delay. In general,
@@ -796,4 +845,3 @@ class __module_protocol__(typing.Protocol):
     TroposphericGradientConverter: typing.Type[TroposphericGradientConverter]
     TurnAroundRangeIonosphericDelayModifier: typing.Type[TurnAroundRangeIonosphericDelayModifier]
     TurnAroundRangeTroposphericDelayModifier: typing.Type[TurnAroundRangeTroposphericDelayModifier]
-    class-use: org.orekit.estimation.measurements.modifiers.class-use.__module_protocol__

@@ -1,7 +1,6 @@
 import java.util
 import org.orekit.data
 import org.orekit.gnss
-import org.orekit.gnss.navigation.class-use
 import org.orekit.propagation.analytical.gnss.data
 import org.orekit.time
 import typing
@@ -10,7 +9,7 @@ import typing
 
 class RinexNavigation:
     """
-    public class RinexNavigation extends :class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class RinexNavigation extends Object
     
         Represents a parsed RINEX navigation messages files.
     
@@ -33,7 +32,7 @@ class RinexNavigation:
             Add a comment line.
         
             Parameters:
-                comment (:class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the comment line to add
+                comment (String): the comment line to add
         
         
         """
@@ -302,7 +301,7 @@ class RinexNavigation:
             Setter for the agency name.
         
             Parameters:
-                agencyName (:class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the agency name to set
+                agencyName (String): the agency name to set
         
         
         """
@@ -322,7 +321,7 @@ class RinexNavigation:
             Setter for the creation date as a string.
         
             Parameters:
-                creationDateString (:class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the creation date as a string to set
+                creationDateString (String): the creation date as a string to set
         
         
         """
@@ -332,7 +331,7 @@ class RinexNavigation:
             Setter for the creation time as a string.
         
             Parameters:
-                creationTimeString (:class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the creation time as a string to set
+                creationTimeString (String): the creation time as a string to set
         
         
         """
@@ -342,7 +341,7 @@ class RinexNavigation:
             Setter for the creation time zone.
         
             Parameters:
-                creationTimeZoneString (:class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the creation time zone as a string to set
+                creationTimeZoneString (String): the creation time zone as a string to set
         
         
         """
@@ -352,7 +351,7 @@ class RinexNavigation:
             Setter for the file type.
         
             Parameters:
-                fileType (:class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): must be 'N' for navigation data
+                fileType (String): must be 'N' for navigation data
         
         
         """
@@ -372,7 +371,7 @@ class RinexNavigation:
             Setter for the ionospheric correction type.
         
             Parameters:
-                ionosphericCorrectionType (:class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the ionospheric correction type to set
+                ionosphericCorrectionType (String): the ionospheric correction type to set
         
         
         """
@@ -422,7 +421,7 @@ class RinexNavigation:
             Setter for the program name.
         
             Parameters:
-                programName (:class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the program name to set
+                programName (String): the program name to set
         
         
         """
@@ -447,7 +446,7 @@ class RinexNavigation:
 
 class RinexNavigationParser:
     """
-    public class RinexNavigationParser extends :class:`~org.orekit.gnss.navigation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class RinexNavigationParser extends Object
     
         Parser for RINEX navigation messages files.
     
@@ -457,11 +456,8 @@ class RinexNavigationParser:
             11.0
     
         Also see:
-            :class:`~org.orekit.gnss.navigation.https:.files.igs.org.pub.data.format.rinex301.pdf`,
-            :class:`~org.orekit.gnss.navigation.https:.files.igs.org.pub.data.format.rinex302.pdf`,
-            :class:`~org.orekit.gnss.navigation.https:.files.igs.org.pub.data.format.rinex303.pdf`,
-            :class:`~org.orekit.gnss.navigation.https:.files.igs.org.pub.data.format.rinex304.pdf`,
-            :class:`~org.orekit.gnss.navigation.https:.files.igs.org.pub.data.format.rinex305.pdf`
+            3.01 navigation messages file format, 3.02 navigation messages file format, 3.03 navigation messages file format, 3.04
+            navigation messages file format, 3.05 navigation messages file format
     """
     @typing.overload
     def __init__(self): ...
@@ -475,4 +471,3 @@ class __module_protocol__(typing.Protocol):
 
     RinexNavigation: typing.Type[RinexNavigation]
     RinexNavigationParser: typing.Type[RinexNavigationParser]
-    class-use: org.orekit.gnss.navigation.class-use.__module_protocol__

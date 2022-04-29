@@ -3,7 +3,6 @@ import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
 import org.orekit.data
 import org.orekit.frames
-import org.orekit.models.earth.displacement.class-use
 import org.orekit.utils
 import typing
 
@@ -11,7 +10,7 @@ import typing
 
 class OceanLoadingCoefficients:
     """
-    public class OceanLoadingCoefficients extends :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class OceanLoadingCoefficients extends Object
     
         Site specific coefficients for ocean loading.
     
@@ -196,7 +195,7 @@ class OceanLoadingCoefficientsBLQFactory(org.orekit.data.AbstractSelfFeedingLoad
     """
     DEFAULT_BLQ_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_BLQ_SUPPORTED_NAMES
+    public static final String DEFAULT_BLQ_SUPPORTED_NAMES
     
         Default supported files name pattern for Onsala Space Observatory files in BLQ format.
     
@@ -214,7 +213,7 @@ class OceanLoadingCoefficientsBLQFactory(org.orekit.data.AbstractSelfFeedingLoad
             Get the coefficients for a given site.
         
             Parameters:
-                site (:class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): site name (as it appears in the Onsala Space Observatory files in BLQ format), ignoring case
+                site (String): site name (as it appears in the Onsala Space Observatory files in BLQ format), ignoring case
         
             Returns:
                 coefficients for the site
@@ -222,7 +221,16 @@ class OceanLoadingCoefficientsBLQFactory(org.orekit.data.AbstractSelfFeedingLoad
         
         """
         ...
-    def getSites(self) -> java.util.List[str]: ...
+    def getSites(self) -> java.util.List[str]:
+        """
+            Get the list of sites for which we have found coefficients, in lexicographic order ignoring case.
+        
+            Returns:
+                list of sites for which we have found coefficients, in lexicographic order ignoring case
+        
+        
+        """
+        ...
 
 class StationDisplacement:
     """
@@ -240,7 +248,7 @@ class StationDisplacement:
             Parameters:
                 elements (:class:`~org.orekit.data.BodiesElements`): elements affecting Earth orientation
                 earthFrame (:class:`~org.orekit.frames.Frame`): Earth frame in which reference point is defined
-                referencePoint (:class:`~org.orekit.models.earth.displacement.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): reference point position in :code:`earthFrame`
+                referencePoint (Vector3D): reference point position in :code:`earthFrame`
         
             Returns:
                 displacement vector to be *added* to :code:`referencePoint`
@@ -251,7 +259,7 @@ class StationDisplacement:
 
 class Tide:
     """
-    public class Tide extends :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class Tide extends Object
     
         Class representing a tide.
     
@@ -262,56 +270,56 @@ class Tide:
     """
     public static final :class:`~org.orekit.models.earth.displacement.Tide` M2
     
-        M₂ tide.
+        Mâ‚‚ tide.
     
     """
     S2: typing.ClassVar['Tide'] = ...
     """
     public static final :class:`~org.orekit.models.earth.displacement.Tide` S2
     
-        S₂ tide.
+        Sâ‚‚ tide.
     
     """
     N2: typing.ClassVar['Tide'] = ...
     """
     public static final :class:`~org.orekit.models.earth.displacement.Tide` N2
     
-        N₂ tide.
+        Nâ‚‚ tide.
     
     """
     K2: typing.ClassVar['Tide'] = ...
     """
     public static final :class:`~org.orekit.models.earth.displacement.Tide` K2
     
-        K₂ tide.
+        Kâ‚‚ tide.
     
     """
     K1: typing.ClassVar['Tide'] = ...
     """
     public static final :class:`~org.orekit.models.earth.displacement.Tide` K1
     
-        K₁ tide.
+        Kâ‚� tide.
     
     """
     O1: typing.ClassVar['Tide'] = ...
     """
     public static final :class:`~org.orekit.models.earth.displacement.Tide` O1
     
-        O₁ tide.
+        Oâ‚� tide.
     
     """
     P1: typing.ClassVar['Tide'] = ...
     """
     public static final :class:`~org.orekit.models.earth.displacement.Tide` P1
     
-        P₁ tide.
+        Pâ‚� tide.
     
     """
     Q1: typing.ClassVar['Tide'] = ...
     """
     public static final :class:`~org.orekit.models.earth.displacement.Tide` Q1
     
-        Q₁ tide.
+        Qâ‚� tide.
     
     """
     MF: typing.ClassVar['Tide'] = ...
@@ -343,31 +351,30 @@ class Tide:
         """
         
             Overrides:
-                :meth:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
         ...
     def getDelaunayMultipliers(self) -> typing.List[int]:
         """
-            Get the multipliers for Delaunay arguments (l, l', F, D, Ω).
+            Get the multipliers for Delaunay arguments (l, l', F, D, Î©).
         
             Beware that for tides the multipliers for Delaunay arguments have an opposite sign with respect to the convention used
             for nutation computation! Here, we obey the tides convention.
         
             Returns:
-                multipliers for Delaunay arguments (l, l', F, D, Ω)
+                multipliers for Delaunay arguments (l, l', F, D, Î©)
         
         
         """
         ...
     def getDoodsonMultipliers(self) -> typing.List[int]:
         """
-            Get the multipliers for Doodson arguments (τ, s, h, p, N', ps).
+            Get the multipliers for Doodson arguments (Ï„, s, h, p, N', ps).
         
             Returns:
-                multipliers for Doodson arguments (τ, s, h, p, N', ps)
+                multipliers for Doodson arguments (Ï„, s, h, p, N', ps)
         
         
         """
@@ -410,12 +417,12 @@ class Tide:
         ...
     def getTauMultiplier(self) -> int:
         """
-            Get the multiplier for the τ Doodson argument.
+            Get the multiplier for the Ï„ Doodson argument.
         
             This multiplier identifies semi-diurnal tides (2), diurnal tides (1) and long period tides (0)
         
             Returns:
-                multiplier for the τ Doodson argument
+                multiplier for the Ï„ Doodson argument
         
         
         """
@@ -424,8 +431,7 @@ class Tide:
         """
         
             Overrides:
-                :meth:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -433,15 +439,15 @@ class Tide:
 
 class OceanLoading(StationDisplacement):
     """
-    public class OceanLoading extends :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.displacement.StationDisplacement`
+    public class OceanLoading extends Object implements :class:`~org.orekit.models.earth.displacement.StationDisplacement`
     
         Modeling of displacement of reference points due to ocean loading.
     
         This class implements the same model as IERS HARDIP.F program. For a given site, this model uses a set of amplitudes and
-        phases for the 11 main tides (M₂, S₂, N₂, K₂, K₁, O₁, P₁, Q₁, Mf, Mm, and Ssa) in BLQ format as provided
-        by the `Bos-Scherneck web site <http://holt.oso.chalmers.se/loading/>` at Onsala Space Observatory. From these elements,
-        additional admittances are derived using spline interpolation based on tides frequencies for a total of 342 tides,
-        including the 11 main tides.
+        phases for the 11 main tides (MÃ¢â€šâ€š, SÃ¢â€šâ€š, NÃ¢â€šâ€š, KÃ¢â€šâ€š, KÃ¢â€šï¿½, OÃ¢â€šï¿½, PÃ¢â€šï¿½, QÃ¢â€šï¿½,
+        Mf, Mm, and Ssa) in BLQ format as provided by the `Bos-Scherneck web site <http://holt.oso.chalmers.se/loading/>` at
+        Onsala Space Observatory. From these elements, additional admittances are derived using spline interpolation based on
+        tides frequencies for a total of 342 tides, including the 11 main tides.
     
         This implementation is a complete rewrite of the original HARDISP.F program developed by Duncan Agnew and copyright 2008
         IERS Conventions center. This derived work is not endorsed by the IERS conventions center. What remains from the
@@ -545,13 +551,13 @@ class OceanLoading(StationDisplacement):
             Compute displacement of a ground reference point.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.displacement.StationDisplacement.displacement` in
-                interface :class:`~org.orekit.models.earth.displacement.StationDisplacement`
+                :meth:`~org.orekit.models.earth.displacement.StationDisplacement.displacement`Â in
+                interfaceÂ :class:`~org.orekit.models.earth.displacement.StationDisplacement`
         
             Parameters:
                 elements (:class:`~org.orekit.data.BodiesElements`): elements affecting Earth orientation
                 earthFrame (:class:`~org.orekit.frames.Frame`): Earth frame in which reference point is defined
-                referencePoint (:class:`~org.orekit.models.earth.displacement.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): reference point position in :code:`earthFrame`
+                referencePoint (Vector3D): reference point position in :code:`earthFrame`
         
             Returns:
                 displacement vector to be *added* to :code:`referencePoint`
@@ -562,7 +568,7 @@ class OceanLoading(StationDisplacement):
 
 class TidalDisplacement(StationDisplacement):
     """
-    public class TidalDisplacement extends :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.displacement.StationDisplacement`
+    public class TidalDisplacement extends Object implements :class:`~org.orekit.models.earth.displacement.StationDisplacement`
     
         Modeling of displacement of reference points due to tidal effects.
     
@@ -588,13 +594,13 @@ class TidalDisplacement(StationDisplacement):
             Compute displacement of a ground reference point.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.displacement.StationDisplacement.displacement` in
-                interface :class:`~org.orekit.models.earth.displacement.StationDisplacement`
+                :meth:`~org.orekit.models.earth.displacement.StationDisplacement.displacement`Â in
+                interfaceÂ :class:`~org.orekit.models.earth.displacement.StationDisplacement`
         
             Parameters:
                 elements (:class:`~org.orekit.data.BodiesElements`): elements affecting Earth orientation
                 earthFrame (:class:`~org.orekit.frames.Frame`): Earth frame in which reference point is defined
-                referencePoint (:class:`~org.orekit.models.earth.displacement.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): reference point position in :code:`earthFrame`
+                referencePoint (Vector3D): reference point position in :code:`earthFrame`
         
             Returns:
                 displacement vector to be *added* to :code:`referencePoint`
@@ -613,4 +619,3 @@ class __module_protocol__(typing.Protocol):
     StationDisplacement: typing.Type[StationDisplacement]
     TidalDisplacement: typing.Type[TidalDisplacement]
     Tide: typing.Type[Tide]
-    class-use: org.orekit.models.earth.displacement.class-use.__module_protocol__

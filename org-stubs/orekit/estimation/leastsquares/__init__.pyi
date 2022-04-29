@@ -3,12 +3,10 @@ import org.hipparchus.linear
 import org.hipparchus.optim
 import org.hipparchus.optim.nonlinear.vector.leastsquares
 import org.hipparchus.util
-import org.orekit.estimation.leastsquares.class-use
 import org.orekit.estimation.measurements
 import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.conversion
-import org.orekit.propagation.integration
 import org.orekit.utils
 import typing
 
@@ -16,21 +14,23 @@ import typing
 
 class AbstractBatchLSModel(org.hipparchus.optim.nonlinear.vector.leastsquares.MultivariateJacobianFunction):
     """
-    public abstract class AbstractBatchLSModel extends :class:`~org.orekit.estimation.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.MultivariateJacobianFunction?is`
+    public abstract class AbstractBatchLSModel extends Object implements MultivariateJacobianFunction
     
-        Bridge between :class:`~org.orekit.estimation.measurements.ObservedMeasurement` and
-        :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem?is`.
+        Bridge between :class:`~org.orekit.estimation.measurements.ObservedMeasurement` and null.
     
         Since:
             11.0
     """
-    def __init__(self, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, abstractJacobiansMapperArray: typing.List[org.orekit.propagation.integration.AbstractJacobiansMapper], modelObserver: 'ModelObserver'): ...
+    @typing.overload
+    def __init__(self, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: 'ModelObserver'): ...
+    @typing.overload
+    def __init__(self, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, matricesHarvesterArray: typing.List[org.orekit.propagation.MatricesHarvester], modelObserver: 'ModelObserver'): ...
     def createPropagators(self, realVector: org.hipparchus.linear.RealVector) -> typing.List[org.orekit.propagation.Propagator]:
         """
             Create the propagators and parameters corresponding to an evaluation point.
         
             Parameters:
-                point (:class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.linear.RealVector?is`): evaluation point
+                point (RealVector): evaluation point
         
             Returns:
                 an array of new propagators
@@ -69,6 +69,22 @@ class AbstractBatchLSModel(org.hipparchus.optim.nonlinear.vector.leastsquares.Mu
         
         """
         ...
+    def getSelectedOrbitalParametersDriversForBuilder(self, int: int) -> org.orekit.utils.ParameterDriversList:
+        """
+            Get the selected orbital drivers for a propagatorBuilder.
+        
+            Parameters:
+                iBuilder (int): index of the builder in the builders' array
+        
+            Returns:
+                the list of selected orbital drivers for propagatorBuilder of index iBuilder
+        
+            Since:
+                11.1
+        
+        
+        """
+        ...
     def getSelectedPropagationDriversForBuilder(self, int: int) -> org.orekit.utils.ParameterDriversList:
         """
             Get the selected propagation drivers for a propagatorBuilder.
@@ -97,7 +113,7 @@ class AbstractBatchLSModel(org.hipparchus.optim.nonlinear.vector.leastsquares.Mu
             Set the counter for evaluations.
         
             Parameters:
-                evaluationsCounter (:class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.util.Incrementor?is`): counter for evaluations
+                evaluationsCounter (Incrementor): counter for evaluations
         
         
         """
@@ -107,16 +123,24 @@ class AbstractBatchLSModel(org.hipparchus.optim.nonlinear.vector.leastsquares.Mu
             Set the counter for iterations.
         
             Parameters:
-                iterationsCounter (:class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.util.Incrementor?is`): counter for iterations
+                iterationsCounter (Incrementor): counter for iterations
         
         
         """
         ...
-    def value(self, realVector: org.hipparchus.linear.RealVector) -> org.hipparchus.util.Pair[org.hipparchus.linear.RealVector, org.hipparchus.linear.RealMatrix]: ...
+    def value(self, realVector: org.hipparchus.linear.RealVector) -> org.hipparchus.util.Pair[org.hipparchus.linear.RealVector, org.hipparchus.linear.RealMatrix]:
+        """
+        
+            Specified by:
+                 in interface 
+        
+        
+        """
+        ...
 
 class BatchLSEstimator:
     """
-    public class BatchLSEstimator extends :class:`~org.orekit.estimation.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class BatchLSEstimator extends Object
     
         Least squares estimator for orbit determination.
     
@@ -127,7 +151,7 @@ class BatchLSEstimator:
         Since:
             8.0
     """
-    def __init__(self, leastSquaresOptimizer: org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder]): ...
+    def __init__(self, leastSquaresOptimizer: org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer, *orbitDeterminationPropagatorBuilder: org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder): ...
     def addMeasurement(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]) -> None:
         """
             Add a measurement.
@@ -164,8 +188,8 @@ class BatchLSEstimator:
             values.
         
             For even more in-depth information, the :meth:`~org.orekit.estimation.leastsquares.BatchLSEstimator.getOptimum` method
-            provides detailed elements (covariance matrix, estimated parameters standard deviation, weighted Jacobian, RMS, χ²,
-            residuals and more).
+            provides detailed elements (covariance matrix, estimated parameters standard deviation, weighted Jacobian, RMS,
+            Ã�â€¡Ã‚Â², residuals and more).
         
             Returns:
                 propagators configured with estimated orbits as initial states, and all propagators estimated parameters also set
@@ -217,10 +241,8 @@ class BatchLSEstimator:
         """
             Get the optimum found.
         
-            The
-            :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer.Optimum?is`
-            object contains detailed elements (covariance matrix, estimated parameters standard deviation, weighted Jacobian, RMS,
-            χ², residuals and more).
+            The null object contains detailed elements (covariance matrix, estimated parameters standard deviation, weighted
+            Jacobian, RMS, Ã�â€¡Ã‚Â², residuals and more).
         
             Beware that the returned object is the raw view from the underlying mathematical library. At this raw level, parameters
             have :meth:`~org.orekit.utils.ParameterDriver.getNormalizedValue` whereas the space flight parameters have
@@ -255,10 +277,8 @@ class BatchLSEstimator:
         """
             Get the covariances matrix in space flight dynamics physical units.
         
-            This method retrieve the
-            :meth:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation.html?is`
-            from the [@link :meth:`~org.orekit.estimation.leastsquares.BatchLSEstimator.getOptimum` and applies the scaling factors
-            to it in order to convert it from raw normalized values back to physical values.
+            This method retrieve the null from the [@link :meth:`~org.orekit.estimation.leastsquares.BatchLSEstimator.getOptimum`
+            and applies the scaling factors to it in order to convert it from raw normalized values back to physical values.
         
             Parameters:
                 threshold (double): threshold to identify matrix singularity
@@ -285,7 +305,26 @@ class BatchLSEstimator:
         
         """
         ...
-    def setConvergenceChecker(self, convergenceChecker: org.hipparchus.optim.ConvergenceChecker[org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation]) -> None: ...
+    def setConvergenceChecker(self, convergenceChecker: org.hipparchus.optim.ConvergenceChecker[org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation]) -> None:
+        """
+            Set a custom convergence checker.
+        
+            Calling this method overrides any checker that could have been set beforehand by calling
+            :meth:`~org.orekit.estimation.leastsquares.BatchLSEstimator.setParametersConvergenceThreshold`. Both methods are
+            mutually exclusive.
+        
+            Parameters:
+                convergenceChecker (ConvergenceChecker<LeastSquaresProblem.Evaluation> convergenceChecker): convergence checker to set
+        
+            Since:
+                10.1
+        
+            Also see:
+                :meth:`~org.orekit.estimation.leastsquares.BatchLSEstimator.setParametersConvergenceThreshold`
+        
+        
+        """
+        ...
     def setMaxEvaluations(self, int: int) -> None:
         """
             Set the maximum number of model evaluations.
@@ -293,12 +332,9 @@ class BatchLSEstimator:
             The evaluations correspond to the orbit propagations and measurements estimations performed with a set of estimated
             parameters.
         
-            For
-            :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.GaussNewtonOptimizer?is`
-            there is one evaluation at each iteration, so the maximum numbers may be set to the same value. For
-            :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer?is`,
-            there can be several evaluations at some iterations (typically for the first couple of iterations), so the maximum
-            number of evaluations may be set to a higher value than the maximum number of iterations.
+            For null there is one evaluation at each iteration, so the maximum numbers may be set to the same value. For null, there
+            can be several evaluations at some iterations (typically for the first couple of iterations), so the maximum number of
+            evaluations may be set to a higher value than the maximum number of iterations.
         
             Parameters:
                 maxEvaluations (int): maximum number of model evaluations
@@ -314,8 +350,7 @@ class BatchLSEstimator:
         """
             Set the maximum number of iterations.
         
-            The iterations correspond to the top level iterations of the
-            :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer?is`.
+            The iterations correspond to the top level iterations of the null.
         
             Parameters:
                 maxIterations (int): maxIterations maximum number of iterations
@@ -351,7 +386,7 @@ class BatchLSEstimator:
         
             So the convergence threshold specified here can be considered as a multiplication factor applied to scale. Since for all
             parameters the scale is often small (typically about 1 m for orbital positions for example), then the threshold should
-            not be too small. A value of 10⁻³ is often quite accurate.
+            not be too small. A value of 10Ã¢ï¿½Â»Ã‚Â³ is often quite accurate.
         
             Calling this method overrides any checker that could have been set beforehand by calling
             :meth:`~org.orekit.estimation.leastsquares.BatchLSEstimator.setConvergenceChecker`. Both methods are mutually exclusive.
@@ -360,8 +395,7 @@ class BatchLSEstimator:
                 parametersConvergenceThreshold (double): convergence threshold on normalized parameters (dimensionless, related to parameters scales)
         
             Also see:
-                :meth:`~org.orekit.estimation.leastsquares.BatchLSEstimator.setConvergenceChecker`,
-                :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.EvaluationRmsChecker?is`
+                :meth:`~org.orekit.estimation.leastsquares.BatchLSEstimator.setConvergenceChecker`, null
         
         
         """
@@ -391,8 +425,7 @@ class BatchLSObserver:
                 estimatedMeasurementsParameters (:class:`~org.orekit.utils.ParameterDriversList`): estimated measurements parameters
                 evaluationsProvider (:class:`~org.orekit.estimation.measurements.EstimationsProvider`): provider for measurements evaluations resulting from the current estimated orbit (this is an unmodifiable view of the
                     current evaluations, its content is changed at each iteration)
-                lspEvaluation (:class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation?is`): current evaluation of the underlying
-                    :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem?is`
+                lspEvaluation (LeastSquaresProblem.Evaluation): current evaluation of the underlying null
         
         
         """
@@ -417,8 +450,7 @@ class BatchLSModel(AbstractBatchLSModel):
     """
     public class BatchLSModel extends :class:`~org.orekit.estimation.leastsquares.AbstractBatchLSModel`
     
-        Bridge between :class:`~org.orekit.estimation.measurements.ObservedMeasurement` and
-        :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem?is`.
+        Bridge between :class:`~org.orekit.estimation.measurements.ObservedMeasurement` and null.
     
         Since:
             8.0
@@ -429,8 +461,7 @@ class DSSTBatchLSModel(AbstractBatchLSModel):
     """
     public class DSSTBatchLSModel extends :class:`~org.orekit.estimation.leastsquares.AbstractBatchLSModel`
     
-        Bridge between :class:`~org.orekit.estimation.measurements.ObservedMeasurement` and
-        :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem?is`.
+        Bridge between :class:`~org.orekit.estimation.measurements.ObservedMeasurement` and null.
     
         This class is an adaption of the :class:`~org.orekit.estimation.leastsquares.BatchLSModel` class but for the
         :class:`~org.orekit.propagation.semianalytical.dsst.DSSTPropagator`.
@@ -451,11 +482,8 @@ class SequentialBatchLSEstimator(BatchLSEstimator):
         not be taken into account. Thus, a sequential estimator is used to estimate the orbit, which uses the old results of the
         estimation and the new measurements.
     
-        In order to perform a sequential optimization, the user must configure a
-        :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer?is`.
-        Depending if its input data are an empty
-        :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation?is`,
-        a complete :code:`Evaluation` or an a priori state and covariance, different configuration are possible.
+        In order to perform a sequential optimization, the user must configure a null. Depending if its input data are an empty
+        null, a complete :code:`Evaluation` or an a priori state and covariance, different configuration are possible.
     
         **1. No input data from a previous estimation**
     
@@ -465,17 +493,11 @@ class SequentialBatchLSEstimator(BatchLSEstimator):
     
         :code:`final SequentialGaussNewtonOptimizer optimizer = new SequentialGaussNewtonOptimizer();`
     
-        By default, a
-        :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.linear.QRDecomposer?is` is
-        used as decomposition algorithm. In addition, normal equations are not form. It is possible to update these two default
-        configurations by using:
+        By default, a null is used as decomposition algorithm. In addition, normal equations are not form. It is possible to
+        update these two default configurations by using:
     
-          - 
-            meth:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer.html?is`
-            method: :code:`optimizer.withDecomposer(newDecomposer);`
-          - 
-            meth:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer.html?is`
-            method: :code:`optimizer.withFormNormalEquations(newFormNormalEquations);`
+          - null method: :code:`optimizer.withDecomposer(newDecomposer);`
+          - null method: :code:`optimizer.withFormNormalEquations(newFormNormalEquations);`
     
     
         **2. Initialization using a previous :code:`Evalutation`**
@@ -503,25 +525,21 @@ class SequentialBatchLSEstimator(BatchLSEstimator):
         The MatrixDecomposer and the flag about normal equations can again be updated using the two previous presented methods.
         The a priori state and covariance matrix can be set using:
     
-          - 
-            meth:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer.html?is`
-            method: :code:`optimizer.withAPrioriData(aPrioriState, aPrioriCovariance);`
+          - null method: :code:`optimizer.withAPrioriData(aPrioriState, aPrioriCovariance);`
     
     
         Since:
             11.0
     """
-    def __init__(self, sequentialGaussNewtonOptimizer: org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer, orbitDeterminationPropagatorBuilderArray: typing.List[org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder]): ...
+    def __init__(self, sequentialGaussNewtonOptimizer: org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer, *orbitDeterminationPropagatorBuilder: org.orekit.propagation.conversion.OrbitDeterminationPropagatorBuilder): ...
 
 class TLEBatchLSModel(AbstractBatchLSModel):
     """
-    public class TLEBatchLSModel extends :class:`~org.orekit.estimation.leastsquares.AbstractBatchLSModel`
+    Deprecated. 
+    as of 11.1, replaced by :class:`~org.orekit.estimation.leastsquares.BatchLSModel`
+    @Deprecated public class TLEBatchLSModel extends :class:`~org.orekit.estimation.leastsquares.AbstractBatchLSModel`
     
-        Bridge between :class:`~org.orekit.estimation.measurements.ObservedMeasurement` and
-        :class:`~org.orekit.estimation.leastsquares.https:.www.hipparchus.org.apidocs.org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem?is`.
-    
-        This class is an adaption of the :class:`~org.orekit.estimation.leastsquares.BatchLSModel` class but for the
-        :class:`~org.orekit.propagation.analytical.tle.TLEPropagator`.
+        Bridge between :class:`~org.orekit.estimation.measurements.ObservedMeasurement` and null.
     
         Since:
             11.0
@@ -540,4 +558,3 @@ class __module_protocol__(typing.Protocol):
     ModelObserver: typing.Type[ModelObserver]
     SequentialBatchLSEstimator: typing.Type[SequentialBatchLSEstimator]
     TLEBatchLSModel: typing.Type[TLEBatchLSModel]
-    class-use: org.orekit.estimation.leastsquares.class-use.__module_protocol__

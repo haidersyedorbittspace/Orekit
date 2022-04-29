@@ -7,7 +7,6 @@ import org.orekit.data
 import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.ndm
 import org.orekit.files.ccsds.ndm.adm
-import org.orekit.files.ccsds.ndm.adm.apm.class-use
 import org.orekit.files.ccsds.section
 import org.orekit.files.ccsds.utils
 import org.orekit.files.ccsds.utils.generation
@@ -31,7 +30,7 @@ class Apm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     ROOT: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ROOT
+    public static final String ROOT
     
         Root element for XML files.
     
@@ -42,7 +41,7 @@ class Apm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     FORMAT_VERSION_KEY: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` FORMAT_VERSION_KEY
+    public static final String FORMAT_VERSION_KEY
     
         Key for format version.
     
@@ -96,7 +95,7 @@ class Apm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
 
 class ApmData(org.orekit.files.ccsds.section.Data):
     """
-    public class ApmData extends :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.section.Data`
+    public class ApmData extends Object implements :class:`~org.orekit.files.ccsds.section.Data`
     
         Container for Attitude Parameter Message data.
     
@@ -114,7 +113,16 @@ class ApmData(org.orekit.files.ccsds.section.Data):
         
         """
         ...
-    def getComments(self) -> java.util.List[str]: ...
+    def getComments(self) -> java.util.List[str]:
+        """
+            Get the comments.
+        
+            Returns:
+                comments
+        
+        
+        """
+        ...
     def getEulerBlock(self) -> 'Euler':
         """
             Get the Euler angles logical block.
@@ -230,8 +238,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Finalize data after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -244,8 +252,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Finalize header after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -258,8 +266,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Finalize metadata after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -272,8 +280,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Get file header to fill.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 file header to fill
@@ -286,8 +294,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Acknowledge data parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -300,8 +308,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Acknowledge header parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -314,8 +322,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Acknowledge metada parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -328,8 +336,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Prepare data for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -342,8 +350,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Prepare header for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -356,8 +364,8 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
             Prepare metadata for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata` in
-                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata`Â in
+                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -378,7 +386,7 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
 
 class ApmQuaternion(org.orekit.files.ccsds.section.Section):
     """
-    public class ApmQuaternion extends :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.section.Section`
+    public class ApmQuaternion extends Object implements :class:`~org.orekit.files.ccsds.section.Section`
     
         Container for Attitude Parameter Message quaternion logical block.
     
@@ -501,7 +509,7 @@ class ApmQuaternion(org.orekit.files.ccsds.section.Section):
 
 class ApmQuaternionKey(java.lang.Enum['ApmQuaternionKey']):
     """
-    public enum ApmQuaternionKey extends :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.adm.apm.ApmQuaternionKey`>
+    public enum ApmQuaternionKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.adm.apm.ApmQuaternionKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.adm.apm.ApmQuaternion` entries.
     
@@ -549,14 +557,14 @@ class ApmQuaternionKey(java.lang.Enum['ApmQuaternionKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -702,7 +710,7 @@ class Euler(org.orekit.files.ccsds.section.CommentsContainer):
             Set the rotation order for Euler angles.
         
             Parameters:
-                eulerRotSeq (:class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.RotationOrder?is`): order to be set
+                eulerRotSeq (RotationOrder): order to be set
         
         
         """
@@ -759,8 +767,8 @@ class Euler(org.orekit.files.ccsds.section.CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -771,7 +779,7 @@ class Euler(org.orekit.files.ccsds.section.CommentsContainer):
 
 class EulerKey(java.lang.Enum['EulerKey']):
     """
-    public enum EulerKey extends :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.adm.apm.EulerKey`>
+    public enum EulerKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.adm.apm.EulerKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.adm.apm.ApmData` entries.
     
@@ -819,14 +827,14 @@ class EulerKey(java.lang.Enum['EulerKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -935,7 +943,7 @@ class Maneuver(org.orekit.files.ccsds.section.CommentsContainer):
             Set Coordinate system for the torque vector, for absolute frames.
         
             Parameters:
-                refFrameString (:class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): coordinate system for the torque vector, for absolute frames
+                refFrameString (String): coordinate system for the torque vector, for absolute frames
         
         
         """
@@ -961,8 +969,8 @@ class Maneuver(org.orekit.files.ccsds.section.CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -973,7 +981,7 @@ class Maneuver(org.orekit.files.ccsds.section.CommentsContainer):
 
 class ManeuverKey(java.lang.Enum['ManeuverKey']):
     """
-    public enum ManeuverKey extends :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.adm.apm.ManeuverKey`>
+    public enum ManeuverKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.adm.apm.ManeuverKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.adm.apm.Maneuver` entries.
     
@@ -1014,14 +1022,14 @@ class ManeuverKey(java.lang.Enum['ManeuverKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1057,7 +1065,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
     def __init__(self): ...
     def getI11(self) -> float:
         """
-            Get the moment of Inertia about the 1-axis (N.m²).
+            Get the moment of Inertia about the 1-axis (N.mÂ²).
         
             Returns:
                 the moment of Inertia about the 1-axis.
@@ -1067,7 +1075,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getI12(self) -> float:
         """
-            Get the moment of Inertia about the 1 and 2 axes (N.m²).
+            Get the moment of Inertia about the 1 and 2 axes (N.mÂ²).
         
             Returns:
                 the moment of Inertia about the 1 and 2 axes.
@@ -1077,7 +1085,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getI13(self) -> float:
         """
-            Get the moment of Inertia about the 1 and 3 axes (N.m²).
+            Get the moment of Inertia about the 1 and 3 axes (N.mÂ²).
         
             Returns:
                 the moment of Inertia about the 1 and 3 axes.
@@ -1087,7 +1095,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getI22(self) -> float:
         """
-            Get the moment of Inertia about the 2-axis (N.m²).
+            Get the moment of Inertia about the 2-axis (N.mÂ²).
         
             Returns:
                 the moment of Inertia about the 2-axis.
@@ -1097,7 +1105,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getI23(self) -> float:
         """
-            Get the moment of Inertia about the 2 and 3 axes (N.m²).
+            Get the moment of Inertia about the 2 and 3 axes (N.mÂ²).
         
             Returns:
                 the moment of Inertia about the 2 and 3 axes.
@@ -1107,7 +1115,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getI33(self) -> float:
         """
-            Get the moment of Inertia about the 3-axis (N.m²).
+            Get the moment of Inertia about the 3-axis (N.mÂ²).
         
             Returns:
                 the moment of Inertia about the 3-axis.
@@ -1127,7 +1135,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setI11(self, double: float) -> None:
         """
-            Set the moment of Inertia about the 1-axis (N.m²).
+            Set the moment of Inertia about the 1-axis (N.mÂ²).
         
             Parameters:
                 i11 (double): moment of Inertia about the 1-axis
@@ -1137,7 +1145,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setI12(self, double: float) -> None:
         """
-            Set the moment of Inertia about the 1 and 2 axes (N.m²).
+            Set the moment of Inertia about the 1 and 2 axes (N.mÂ²).
         
             Parameters:
                 i12 (double): moment of Inertia about the 1 and 2 axes
@@ -1147,7 +1155,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setI13(self, double: float) -> None:
         """
-            Set the moment of Inertia about the 1 and 3 axes (N.m²).
+            Set the moment of Inertia about the 1 and 3 axes (N.mÂ²).
         
             Parameters:
                 i13 (double): moment of Inertia about the 1 and 3 axes
@@ -1157,7 +1165,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setI22(self, double: float) -> None:
         """
-            Set the moment of Inertia about the 2-axis (N.m²).
+            Set the moment of Inertia about the 2-axis (N.mÂ²).
         
             Parameters:
                 i22 (double): moment of Inertia about the 2-axis
@@ -1167,7 +1175,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setI23(self, double: float) -> None:
         """
-            Set the moment of Inertia about the 2 and 3 axes (N.m²).
+            Set the moment of Inertia about the 2 and 3 axes (N.mÂ²).
         
             Parameters:
                 i23 (double): moment of Inertia about the 2 and 3 axes
@@ -1177,7 +1185,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setI33(self, double: float) -> None:
         """
-            Set the moment of Inertia about the 3-axis (N.m²).
+            Set the moment of Inertia about the 3-axis (N.mÂ²).
         
             Parameters:
                 i33 (double): moment of Inertia about the 3-axis
@@ -1205,8 +1213,8 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -1217,7 +1225,7 @@ class SpacecraftParameters(org.orekit.files.ccsds.section.CommentsContainer):
 
 class SpacecraftParametersKey(java.lang.Enum['SpacecraftParametersKey']):
     """
-    public enum SpacecraftParametersKey extends :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.adm.apm.SpacecraftParametersKey`>
+    public enum SpacecraftParametersKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.adm.apm.SpacecraftParametersKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.adm.apm.SpacecraftParameters` entries.
     
@@ -1259,14 +1267,14 @@ class SpacecraftParametersKey(java.lang.Enum['SpacecraftParametersKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1460,8 +1468,8 @@ class SpinStabilized(org.orekit.files.ccsds.section.CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
-                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
+                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -1472,7 +1480,7 @@ class SpinStabilized(org.orekit.files.ccsds.section.CommentsContainer):
 
 class SpinStabilizedKey(java.lang.Enum['SpinStabilizedKey']):
     """
-    public enum SpinStabilizedKey extends :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.adm.apm.SpinStabilizedKey`>
+    public enum SpinStabilizedKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.adm.apm.SpinStabilizedKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.adm.apm.SpinStabilized` entries.
     
@@ -1517,14 +1525,14 @@ class SpinStabilizedKey(java.lang.Enum['SpinStabilizedKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.files.ccsds.ndm.adm.apm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -1566,4 +1574,3 @@ class __module_protocol__(typing.Protocol):
     SpacecraftParametersKey: typing.Type[SpacecraftParametersKey]
     SpinStabilized: typing.Type[SpinStabilized]
     SpinStabilizedKey: typing.Type[SpinStabilizedKey]
-    class-use: org.orekit.files.ccsds.ndm.adm.apm.class-use.__module_protocol__

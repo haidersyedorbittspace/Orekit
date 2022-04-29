@@ -3,7 +3,6 @@ import java.util
 import org.orekit.attitudes
 import org.orekit.bodies
 import org.orekit.data
-import org.orekit.files.general.class-use
 import org.orekit.frames
 import org.orekit.propagation
 import org.orekit.time
@@ -188,7 +187,7 @@ class EphemerisFileWriter:
 
 class OrekitAttitudeEphemerisFile(AttitudeEphemerisFile[org.orekit.utils.TimeStampedAngularCoordinates, 'OrekitAttitudeEphemerisFile.OrekitAttitudeEphemerisSegment']):
     """
-    public class OrekitAttitudeEphemerisFile extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFile`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`,:class:`~org.orekit.files.general.OrekitAttitudeEphemerisFile.OrekitAttitudeEphemerisSegment`>
+    public class OrekitAttitudeEphemerisFile extends Object implements :class:`~org.orekit.files.general.AttitudeEphemerisFile`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`,:class:`~org.orekit.files.general.OrekitAttitudeEphemerisFile.OrekitAttitudeEphemerisSegment`>
     
         A class for encapsulating Orekit propagators within an :class:`~org.orekit.files.general.AttitudeEphemerisFile`
         complaint object that makes for easy serialization to external ephemeris formats like AEM.
@@ -202,7 +201,7 @@ class OrekitAttitudeEphemerisFile(AttitudeEphemerisFile[org.orekit.utils.TimeSta
             Adds a new satellite to this object.
         
             Parameters:
-                id (:class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): ID to use for this satellite
+                id (String): ID to use for this satellite
         
             Returns:
                 the new satellite object
@@ -233,7 +232,7 @@ class OrekitAttitudeEphemerisFile(AttitudeEphemerisFile[org.orekit.utils.TimeSta
 
 class OrekitEphemerisFile(EphemerisFile[org.orekit.utils.TimeStampedPVCoordinates, 'OrekitEphemerisFile.OrekitEphemerisSegment']):
     """
-    public class OrekitEphemerisFile extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFile`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`,:class:`~org.orekit.files.general.OrekitEphemerisFile.OrekitEphemerisSegment`>
+    public class OrekitEphemerisFile extends Object implements :class:`~org.orekit.files.general.EphemerisFile`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`,:class:`~org.orekit.files.general.OrekitEphemerisFile.OrekitEphemerisSegment`>
     
         A class for encapsulating Orekit propagators within an :class:`~org.orekit.files.general.EphemerisFile` complaint object
         that makes for easy serialization to external ephemeris formats like OEM.
@@ -247,7 +246,7 @@ class OrekitEphemerisFile(EphemerisFile[org.orekit.utils.TimeStampedPVCoordinate
             Adds a new satellite to this object.
         
             Parameters:
-                id (:class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): ID to use for this satellite
+                id (String): ID to use for this satellite
         
             Returns:
                 the new satellite object
@@ -295,4 +294,3 @@ class __module_protocol__(typing.Protocol):
     EphemerisFileWriter: typing.Type[EphemerisFileWriter]
     OrekitAttitudeEphemerisFile: typing.Type[OrekitAttitudeEphemerisFile]
     OrekitEphemerisFile: typing.Type[OrekitEphemerisFile]
-    class-use: org.orekit.files.general.class-use.__module_protocol__

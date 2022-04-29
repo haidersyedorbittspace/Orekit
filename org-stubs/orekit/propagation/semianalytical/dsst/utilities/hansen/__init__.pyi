@@ -1,6 +1,5 @@
 import org.hipparchus
 import org.hipparchus.analysis.polynomials
-import org.orekit.propagation.semianalytical.dsst.utilities.hansen.class-use
 import typing
 
 
@@ -8,7 +7,7 @@ import typing
 _FieldHansenTesseralLinear__T = typing.TypeVar('_FieldHansenTesseralLinear__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldHansenTesseralLinear(typing.Generic[_FieldHansenTesseralLinear__T]):
     """
-    public class FieldHansenTesseralLinear<T extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldHansenTesseralLinear<T extends CalculusFieldElement<T>> extends Object
     
         Hansen coefficients K(t,n,s) for t!=0 and n < 0.
     
@@ -22,23 +21,23 @@ class FieldHansenTesseralLinear(typing.Generic[_FieldHansenTesseralLinear__T]):
             Compute the values for the first four coefficients and their derivatives by means of series.
         
             Parameters:
-                e2 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenTesseralLinear`): e²
+                e2 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenTesseralLinear`): eÂ²
                 chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenTesseralLinear`): Χ
-                chi2 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenTesseralLinear`): Χ²
+                chi2 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenTesseralLinear`): ΧÂ²
         
         
         """
         ...
     def getDerivative(self, int: int, t: _FieldHansenTesseralLinear__T) -> _FieldHansenTesseralLinear__T:
         """
-            Compute the value of the derivative dK :sub:`j` :sup:`-n-1, s` / de².
+            Compute the value of the derivative dK :sub:`j` :sup:`-n-1, s` / deÂ².
         
             Parameters:
                 mnm1 (int): -n-1
-                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenTesseralLinear`): χ
+                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenTesseralLinear`): Ï‡
         
             Returns:
-                the derivative dK :sub:`j` :sup:`-n-1, s` / de²
+                the derivative dK :sub:`j` :sup:`-n-1, s` / deÂ²
         
         
         """
@@ -49,7 +48,7 @@ class FieldHansenTesseralLinear(typing.Generic[_FieldHansenTesseralLinear__T]):
         
             Parameters:
                 mnm1 (int): -n-1
-                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenTesseralLinear`): χ
+                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenTesseralLinear`): Ï‡
         
             Returns:
                 the coefficient K :sub:`j` :sup:`-n-1, s`
@@ -61,7 +60,7 @@ class FieldHansenTesseralLinear(typing.Generic[_FieldHansenTesseralLinear__T]):
 _FieldHansenThirdBodyLinear__T = typing.TypeVar('_FieldHansenThirdBodyLinear__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldHansenThirdBodyLinear(typing.Generic[_FieldHansenThirdBodyLinear__T]):
     """
-    public class FieldHansenThirdBodyLinear<T extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldHansenThirdBodyLinear<T extends CalculusFieldElement<T>> extends Object
     
         Hansen coefficients K(t,n,s) for t=0 and n > 0.
     
@@ -74,44 +73,44 @@ class FieldHansenThirdBodyLinear(typing.Generic[_FieldHansenThirdBodyLinear__T])
         """
             Compute the initial values (see Collins, 4-255, 4-256 and 4.259)
         
-            K₀ :sup:`s, s` = (-1) :sup:`s` * ( (2*s+1)!! / (s+1)! )
+            Kâ‚€ :sup:`s, s` = (-1) :sup:`s` * ( (2*s+1)!! / (s+1)! )
         
-            K₀ :sup:`s+1, s` = (-1) :sup:`s` * ( (2*s+1)!! / (s+2)! ) * (2*s+3 - χ :sup:`-2` )
+            Kâ‚€ :sup:`s+1, s` = (-1) :sup:`s` * ( (2*s+1)!! / (s+2)! ) * (2*s+3 - Ï‡ :sup:`-2` )
         
-            dK₀ :sup:`s+1, s` / dχ = = (-1) :sup:`s` * 2 * ( (2*s+1)!! / (s+2)! ) * χ :sup:`-3`
+            dKâ‚€ :sup:`s+1, s` / dÏ‡ = = (-1) :sup:`s` * 2 * ( (2*s+1)!! / (s+2)! ) * Ï‡ :sup:`-3`
         
             Parameters:
-                chitm1 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): sqrt(1 - e²)
-                chitm2 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): sqrt(1 - e²)²
-                chitm3 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): sqrt(1 - e²)³
+                chitm1 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): sqrt(1 - eÂ²)
+                chitm2 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): sqrt(1 - eÂ²)Â²
+                chitm3 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): sqrt(1 - eÂ²)Â³
         
         
         """
         ...
     def getDerivative(self, int: int, t: _FieldHansenThirdBodyLinear__T) -> _FieldHansenThirdBodyLinear__T:
         """
-            Compute the value of the Hansen coefficient dK₀ :sup:`n, s` / dΧ.
+            Compute the value of the Hansen coefficient dKâ‚€ :sup:`n, s` / dΧ.
         
             Parameters:
                 n (int): n value
-                chitm1 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): χ :sup:`-1`
+                chitm1 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): Ï‡ :sup:`-1`
         
             Returns:
-                the coefficient dK₀ :sup:`n, s` / dΧ
+                the coefficient dKâ‚€ :sup:`n, s` / dΧ
         
         
         """
         ...
     def getValue(self, int: int, t: _FieldHansenThirdBodyLinear__T) -> _FieldHansenThirdBodyLinear__T:
         """
-            Compute the value of the Hansen coefficient K₀ :sup:`n, s` .
+            Compute the value of the Hansen coefficient Kâ‚€ :sup:`n, s` .
         
             Parameters:
                 n (int): n value
-                chitm1 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): χ :sup:`-1`
+                chitm1 (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenThirdBodyLinear`): Ï‡ :sup:`-1`
         
             Returns:
-                the coefficient K₀ :sup:`n, s`
+                the coefficient Kâ‚€ :sup:`n, s`
         
         
         """
@@ -120,7 +119,7 @@ class FieldHansenThirdBodyLinear(typing.Generic[_FieldHansenThirdBodyLinear__T])
 _FieldHansenZonalLinear__T = typing.TypeVar('_FieldHansenZonalLinear__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldHansenZonalLinear(typing.Generic[_FieldHansenZonalLinear__T]):
     """
-    public class FieldHansenZonalLinear<T extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldHansenZonalLinear<T extends CalculusFieldElement<T>> extends Object
     
         Hansen coefficients K(t,n,s) for t=0 and n < 0.
     
@@ -134,39 +133,39 @@ class FieldHansenZonalLinear(typing.Generic[_FieldHansenZonalLinear__T]):
             Compute the roots for the Hansen coefficients and their derivatives.
         
             Parameters:
-                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenZonalLinear`): 1 / sqrt(1 - e²)
+                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenZonalLinear`): 1 / sqrt(1 - eÂ²)
         
         
         """
         ...
     def getDerivative(self, int: int, t: _FieldHansenZonalLinear__T) -> _FieldHansenZonalLinear__T:
         """
-            Get the dK₀ :sup:`-n-1,s` / dΧ coefficient derivative.
+            Get the dKâ‚€ :sup:`-n-1,s` / dΧ coefficient derivative.
         
             The s value is given in the class constructor.
         
             Parameters:
                 mnm1 (int): (-n-1) coefficient
-                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenZonalLinear`): The value of χ
+                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenZonalLinear`): The value of Ï‡
         
             Returns:
-                dK₀ :sup:`-n-1,s` / dΧ
+                dKâ‚€ :sup:`-n-1,s` / dΧ
         
         
         """
         ...
     def getValue(self, int: int, t: _FieldHansenZonalLinear__T) -> _FieldHansenZonalLinear__T:
         """
-            Get the K₀ :sup:`-n-1,s` coefficient value.
+            Get the Kâ‚€ :sup:`-n-1,s` coefficient value.
         
             The s value is given in the class constructor
         
             Parameters:
                 mnm1 (int): (-n-1) coefficient
-                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenZonalLinear`): The value of χ
+                chi (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.FieldHansenZonalLinear`): The value of Ï‡
         
             Returns:
-                K₀ :sup:`-n-1,s`
+                Kâ‚€ :sup:`-n-1,s`
         
         
         """
@@ -174,7 +173,7 @@ class FieldHansenZonalLinear(typing.Generic[_FieldHansenZonalLinear__T]):
 
 class HansenTesseralLinear:
     """
-    public class HansenTesseralLinear extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class HansenTesseralLinear extends Object
     
         Hansen coefficients K(t,n,s) for t!=0 and n < 0.
     
@@ -188,23 +187,23 @@ class HansenTesseralLinear:
             Compute the values for the first four coefficients and their derivatives by means of series.
         
             Parameters:
-                e2 (double): e²
+                e2 (double): eÂ²
                 chi (double): Χ
-                chi2 (double): Χ²
+                chi2 (double): ΧÂ²
         
         
         """
         ...
     def getDerivative(self, int: int, double: float) -> float:
         """
-            Compute the value of the derivative dK :sub:`j` :sup:`-n-1, s` / de².
+            Compute the value of the derivative dK :sub:`j` :sup:`-n-1, s` / deÂ².
         
             Parameters:
                 mnm1 (int): -n-1
-                chi (double): χ
+                chi (double): Ï‡
         
             Returns:
-                the derivative dK :sub:`j` :sup:`-n-1, s` / de²
+                the derivative dK :sub:`j` :sup:`-n-1, s` / deÂ²
         
         
         """
@@ -215,7 +214,7 @@ class HansenTesseralLinear:
         
             Parameters:
                 mnm1 (int): -n-1
-                chi (double): χ
+                chi (double): Ï‡
         
             Returns:
                 the coefficient K :sub:`j` :sup:`-n-1, s`
@@ -226,7 +225,7 @@ class HansenTesseralLinear:
 
 class HansenThirdBodyLinear:
     """
-    public class HansenThirdBodyLinear extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class HansenThirdBodyLinear extends Object
     
         Hansen coefficients K(t,n,s) for t=0 and n > 0.
     
@@ -239,44 +238,44 @@ class HansenThirdBodyLinear:
         """
             Compute the initial values (see Collins, 4-255, 4-256 and 4.259)
         
-            K₀ :sup:`s, s` = (-1) :sup:`s` * ( (2*s+1)!! / (s+1)! )
+            Kâ‚€ :sup:`s, s` = (-1) :sup:`s` * ( (2*s+1)!! / (s+1)! )
         
-            K₀ :sup:`s+1, s` = (-1) :sup:`s` * ( (2*s+1)!! / (s+2)! ) * (2*s+3 - χ :sup:`-2` )
+            Kâ‚€ :sup:`s+1, s` = (-1) :sup:`s` * ( (2*s+1)!! / (s+2)! ) * (2*s+3 - Ï‡ :sup:`-2` )
         
-            dK₀ :sup:`s+1, s` / dχ = = (-1) :sup:`s` * 2 * ( (2*s+1)!! / (s+2)! ) * χ :sup:`-3`
+            dKâ‚€ :sup:`s+1, s` / dÏ‡ = = (-1) :sup:`s` * 2 * ( (2*s+1)!! / (s+2)! ) * Ï‡ :sup:`-3`
         
             Parameters:
-                chitm1 (double): sqrt(1 - e²)
-                chitm2 (double): sqrt(1 - e²)²
-                chitm3 (double): sqrt(1 - e²)³
+                chitm1 (double): sqrt(1 - eÂ²)
+                chitm2 (double): sqrt(1 - eÂ²)Â²
+                chitm3 (double): sqrt(1 - eÂ²)Â³
         
         
         """
         ...
     def getDerivative(self, int: int, double: float) -> float:
         """
-            Compute the value of the Hansen coefficient dK₀ :sup:`n, s` / dΧ.
+            Compute the value of the Hansen coefficient dKâ‚€ :sup:`n, s` / dΧ.
         
             Parameters:
                 n (int): n value
-                chitm1 (double): χ :sup:`-1`
+                chitm1 (double): Ï‡ :sup:`-1`
         
             Returns:
-                the coefficient dK₀ :sup:`n, s` / dΧ
+                the coefficient dKâ‚€ :sup:`n, s` / dΧ
         
         
         """
         ...
     def getValue(self, int: int, double: float) -> float:
         """
-            Compute the value of the Hansen coefficient K₀ :sup:`n, s` .
+            Compute the value of the Hansen coefficient Kâ‚€ :sup:`n, s` .
         
             Parameters:
                 n (int): n value
-                chitm1 (double): χ :sup:`-1`
+                chitm1 (double): Ï‡ :sup:`-1`
         
             Returns:
-                the coefficient K₀ :sup:`n, s`
+                the coefficient Kâ‚€ :sup:`n, s`
         
         
         """
@@ -284,20 +283,20 @@ class HansenThirdBodyLinear:
 
 class HansenUtilities:
     """
-    public class HansenUtilities extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class HansenUtilities extends Object
     
         Utilities class.
     """
     ONE: typing.ClassVar[org.hipparchus.analysis.polynomials.PolynomialFunction] = ...
     """
-    public static final :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is` ONE
+    public static final PolynomialFunction ONE
     
         1 represented as a polynomial.
     
     """
     ZERO: typing.ClassVar[org.hipparchus.analysis.polynomials.PolynomialFunction] = ...
     """
-    public static final :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is` ZERO
+    public static final PolynomialFunction ZERO
     
         0 represented as a polynomial.
     
@@ -310,7 +309,7 @@ class HansenUtilities:
             .. code-block: java
             
                    / 1   0 \
-              I₂ = |       |
+              Iâ‚‚ = |       |
                    \ 0   1 /
              
         
@@ -330,7 +329,7 @@ class HansenUtilities:
                    / 1  0  0  0 \
                    |            |
                    | 0  1  0  0 |
-              I₄ = |            |
+              Iâ‚„ = |            |
                    | 0  0  1  0 |
                    |            |
                    \ 0  0  0  1 /
@@ -350,7 +349,7 @@ class HansenUtilities:
             .. code-block: java
             
                    / 0   0 \
-              E₂ = |       |
+              Eâ‚‚ = |       |
                    \ 0   0 /
              
         
@@ -370,7 +369,7 @@ class HansenUtilities:
                    / 0  0  0  0 \
                    |            |
                    | 0  0  0  0 |
-              E₄ = |            |
+              Eâ‚„ = |            |
                    | 0  0  0  0 |
                    |            |
                    \ 0  0  0  0 /
@@ -385,7 +384,7 @@ class HansenUtilities:
 
 class HansenZonalLinear:
     """
-    public class HansenZonalLinear extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class HansenZonalLinear extends Object
     
         Hansen coefficients K(t,n,s) for t=0 and n < 0.
     
@@ -399,39 +398,39 @@ class HansenZonalLinear:
             Compute the roots for the Hansen coefficients and their derivatives.
         
             Parameters:
-                chi (double): 1 / sqrt(1 - e²)
+                chi (double): 1 / sqrt(1 - eÂ²)
         
         
         """
         ...
     def getDerivative(self, int: int, double: float) -> float:
         """
-            Get the dK₀ :sup:`-n-1,s` / dΧ coefficient derivative.
+            Get the dKâ‚€ :sup:`-n-1,s` / dΧ coefficient derivative.
         
             The s value is given in the class constructor.
         
             Parameters:
                 mnm1 (int): (-n-1) coefficient
-                chi (double): The value of χ
+                chi (double): The value of Ï‡
         
             Returns:
-                dK₀ :sup:`-n-1,s` / dΧ
+                dKâ‚€ :sup:`-n-1,s` / dΧ
         
         
         """
         ...
     def getValue(self, int: int, double: float) -> float:
         """
-            Get the K₀ :sup:`-n-1,s` coefficient value.
+            Get the Kâ‚€ :sup:`-n-1,s` coefficient value.
         
             The s value is given in the class constructor
         
             Parameters:
                 mnm1 (int): (-n-1) coefficient
-                chi (double): The value of χ
+                chi (double): The value of Ï‡
         
             Returns:
-                K₀ :sup:`-n-1,s`
+                Kâ‚€ :sup:`-n-1,s`
         
         
         """
@@ -439,10 +438,9 @@ class HansenZonalLinear:
 
 class PolynomialFunctionMatrix:
     """
-    public class PolynomialFunctionMatrix extends :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class PolynomialFunctionMatrix extends Object
     
-        A quadratic matrix of
-        :class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`.
+        A quadratic matrix of null.
     """
     def add(self, polynomialFunctionMatrix: 'PolynomialFunctionMatrix') -> 'PolynomialFunctionMatrix':
         """
@@ -504,7 +502,7 @@ class PolynomialFunctionMatrix:
             Parameters:
                 line (int): the line
                 column (int): the column
-                value (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`): the value
+                value (PolynomialFunction): the value
         
         
         """
@@ -514,7 +512,7 @@ class PolynomialFunctionMatrix:
             Set values for all elements.
         
             Parameters:
-                polynomials (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`[][]): the values that will be used for the matrix
+                polynomials (PolynomialFunction[][]): the values that will be used for the matrix
         
         
         """
@@ -525,7 +523,7 @@ class PolynomialFunctionMatrix:
         
             Parameters:
                 line (int): the line number
-                polynomials (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`[]): the values to set
+                polynomials (PolynomialFunction[]): the values to set
         
         
         """
@@ -543,4 +541,3 @@ class __module_protocol__(typing.Protocol):
     HansenUtilities: typing.Type[HansenUtilities]
     HansenZonalLinear: typing.Type[HansenZonalLinear]
     PolynomialFunctionMatrix: typing.Type[PolynomialFunctionMatrix]
-    class-use: org.orekit.propagation.semianalytical.dsst.utilities.hansen.class-use.__module_protocol__

@@ -3,7 +3,6 @@ import java.util.stream
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.forces
-import org.orekit.forces.inertia.class-use
 import org.orekit.frames
 import org.orekit.propagation
 import org.orekit.propagation.events
@@ -87,11 +86,11 @@ class InertialForces(org.orekit.forces.AbstractForceModel):
                 :meth:`~org.orekit.forces.ForceModel.getParameterDriver` in interface :class:`~org.orekit.forces.ForceModel`
         
             Overrides:
-                :meth:`~org.orekit.forces.AbstractForceModel.getParameterDriver` in
-                class :class:`~org.orekit.forces.AbstractForceModel`
+                :meth:`~org.orekit.forces.AbstractForceModel.getParameterDriver`Â in
+                classÂ :class:`~org.orekit.forces.AbstractForceModel`
         
             Parameters:
-                name (:class:`~org.orekit.forces.inertia.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter name
+                name (String): parameter name
         
             Returns:
                 parameter value
@@ -106,4 +105,3 @@ class __module_protocol__(typing.Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.inertia")``.
 
     InertialForces: typing.Type[InertialForces]
-    class-use: org.orekit.forces.inertia.class-use.__module_protocol__

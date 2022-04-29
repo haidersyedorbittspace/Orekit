@@ -7,7 +7,6 @@ import org.hipparchus
 import org.orekit.data
 import org.orekit.frames
 import org.orekit.gnss
-import org.orekit.time.class-use
 import org.orekit.utils
 import typing
 
@@ -15,7 +14,7 @@ import typing
 
 class ChronologicalComparator(java.util.Comparator['TimeStamped'], java.io.Serializable):
     """
-    public class ChronologicalComparator extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator?is`<:class:`~org.orekit.time.TimeStamped`>, :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class ChronologicalComparator extends Object implements Comparator<:class:`~org.orekit.time.TimeStamped`>, Serializable
     
         Comparator for :class:`~org.orekit.time.TimeStamped` instance.
     
@@ -28,8 +27,7 @@ class ChronologicalComparator(java.util.Comparator['TimeStamped'], java.io.Seria
             Compare two time-stamped instances.
         
             Specified by:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator.html?is` in
-                interface :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator?is`
+                 in interface 
         
             Parameters:
                 timeStamped1 (:class:`~org.orekit.time.TimeStamped`): first time-stamped instance
@@ -44,7 +42,7 @@ class ChronologicalComparator(java.util.Comparator['TimeStamped'], java.io.Seria
 
 class DateComponents(java.io.Serializable, java.lang.Comparable['DateComponents']):
     """
-    public class DateComponents extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.orekit.time.DateComponents`>
+    public class DateComponents extends Object implements Serializable, Comparable<:class:`~org.orekit.time.DateComponents`>
     
         Class representing a date broken up as year, month and day components.
     
@@ -192,8 +190,7 @@ class DateComponents(java.io.Serializable, java.lang.Comparable['DateComponents'
         """
         
             Specified by:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
-                interface :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
+                 in interface 
         
         
         """
@@ -204,8 +201,7 @@ class DateComponents(java.io.Serializable, java.lang.Comparable['DateComponents'
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -314,8 +310,7 @@ class DateComponents(java.io.Serializable, java.lang.Comparable['DateComponents'
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -342,13 +337,13 @@ class DateComponents(java.io.Serializable, java.lang.Comparable['DateComponents'
             date or the basic format ordinal date depending on the number of digits.
         
             Parameters:
-                string (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string to parse
+                string (String): string to parse
         
             Returns:
                 a parsed date
         
             Raises:
-                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if string cannot be parsed
+                : if string cannot be parsed
         
         
         """
@@ -358,8 +353,7 @@ class DateComponents(java.io.Serializable, java.lang.Comparable['DateComponents'
             Get a string representation (ISO-8601) of the date.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 string representation of the date.
@@ -370,7 +364,7 @@ class DateComponents(java.io.Serializable, java.lang.Comparable['DateComponents'
 
 class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeComponents']):
     """
-    public class DateTimeComponents extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.orekit.time.DateTimeComponents`>
+    public class DateTimeComponents extends Object implements Serializable, Comparable<:class:`~org.orekit.time.DateTimeComponents`>
     
         Holder for date and time components.
     
@@ -409,8 +403,7 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
         """
         
             Specified by:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
-                interface :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
+                 in interface 
         
         
         """
@@ -419,8 +412,7 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -449,8 +441,7 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -482,13 +473,13 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
             1976W186T210000.
         
             Parameters:
-                string (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string to parse
+                string (String): string to parse
         
             Returns:
                 a parsed date/time
         
             Raises:
-                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if string cannot be parsed
+                : if string cannot be parsed
         
         
         """
@@ -501,8 +492,7 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
             The format used is ISO8601 including the UTC offset.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 string representation of this pair
@@ -544,6 +534,7 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
         
             Also see:
                 :meth:`~org.orekit.time.DateTimeComponents.toStringRfc3339`,
+                :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`,
                 :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`
         
         
@@ -564,13 +555,13 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
                 RFC 3339 format string.
         
             Also see:
-                :meth:`~org.orekit.time.https:.tools.ietf.org.html.rfc3339#page`, :meth:`~org.orekit.time.AbsoluteDate.toStringRfc3339`,
-                :meth:`~org.orekit.time.DateTimeComponents.toString`,
+                RFC 3339, :meth:`~org.orekit.time.AbsoluteDate.toStringRfc3339`, :meth:`~org.orekit.time.DateTimeComponents.toString`,
                 :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`
         
         
         """
         ...
+    @typing.overload
     def toStringWithoutUtcOffset(self) -> str:
         """
             Get a string representation of the date-time without the offset from UTC. The format used is ISO6801, except without the
@@ -580,7 +571,34 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
                 a string representation of the date-time.
         
             Also see:
+                :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`,
                 :meth:`~org.orekit.time.DateTimeComponents.toString`, :meth:`~org.orekit.time.DateTimeComponents.toStringRfc3339`
+        
+        """
+        ...
+    @typing.overload
+    def toStringWithoutUtcOffset(self, int: int, int2: int) -> str:
+        """
+            Return a string representation of this date-time, rounded to the given precision.
+        
+            The format used is ISO8601 without the UTC offset.
+        
+            Parameters:
+                minuteDuration (int): 59, 60, 61, or 62 seconds depending on the date being close to a leap second introduction and the magnitude of the leap
+                    second.
+                fractionDigits (int): the number of digits to include after the decimal point in the string representation of the seconds. The date and time
+                    is first rounded as necessary. :code:`fractionDigits` must be greater than or equal to :code:`0`.
+        
+            Returns:
+                string representation of this date, time, and UTC offset
+        
+            Since:
+                11.1
+        
+            Also see:
+                :meth:`~org.orekit.time.DateTimeComponents.toStringRfc3339`,
+                :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`,
+                :meth:`~org.orekit.time.DateTimeComponents.toString`
         
         
         """
@@ -608,20 +626,20 @@ _FieldTimeInterpolable__T = typing.TypeVar('_FieldTimeInterpolable__T', bound='F
 _FieldTimeInterpolable__KK = typing.TypeVar('_FieldTimeInterpolable__KK', bound=org.hipparchus.CalculusFieldElement)  # <KK>
 class FieldTimeInterpolable(typing.Generic[_FieldTimeInterpolable__T, _FieldTimeInterpolable__KK]):
     """
-    public interface FieldTimeInterpolable<T extends FieldTimeInterpolable<T,KK>,KK extends :class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<KK>>
+    public interface FieldTimeInterpolable<T extends FieldTimeInterpolable<T,KK>,KK extends CalculusFieldElement<KK>>
     
         This interface represents objects that can be interpolated in time.
     """
     @typing.overload
     def interpolate(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldTimeInterpolable__KK], stream: java.util.stream.Stream[_FieldTimeInterpolable__T]) -> _FieldTimeInterpolable__T: ...
     @typing.overload
-    def interpolate(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldTimeInterpolable__KK], collection: typing.Union[java.util.Collection[_FieldTimeInterpolable__T], typing.Sequence[_FieldTimeInterpolable__T]]) -> _FieldTimeInterpolable__T: ...
+    def interpolate(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldTimeInterpolable__KK], collection: typing.Union[java.util.Collection[_FieldTimeInterpolable__T], typing.Sequence[_FieldTimeInterpolable__T], typing.Set[_FieldTimeInterpolable__T]]) -> _FieldTimeInterpolable__T: ...
 
 _FieldTimeShiftable__T = typing.TypeVar('_FieldTimeShiftable__T', bound=FieldTimeInterpolable)  # <T>
 _FieldTimeShiftable__KK = typing.TypeVar('_FieldTimeShiftable__KK', bound=org.hipparchus.CalculusFieldElement)  # <KK>
 class FieldTimeShiftable(typing.Generic[_FieldTimeShiftable__T, _FieldTimeShiftable__KK]):
     """
-    public interface FieldTimeShiftable<T extends :class:`~org.orekit.time.FieldTimeInterpolable`<T,KK>,KK extends :class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<KK>>
+    public interface FieldTimeShiftable<T extends :class:`~org.orekit.time.FieldTimeInterpolable`<T,KK>,KK extends CalculusFieldElement<KK>>
     
         This interface represents objects that can be shifted in time.
     
@@ -656,7 +674,7 @@ class FieldTimeShiftable(typing.Generic[_FieldTimeShiftable__T, _FieldTimeShifta
 _FieldTimeStamped__T = typing.TypeVar('_FieldTimeStamped__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldTimeStamped(typing.Generic[_FieldTimeStamped__T]):
     """
-    public interface FieldTimeStamped<T extends :class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
+    public interface FieldTimeStamped<T extends CalculusFieldElement<T>>
     
         This interface represents objects that have a :class:`~org.orekit.time.AbsoluteDate` date attached to them.
     
@@ -684,7 +702,7 @@ class FieldTimeStamped(typing.Generic[_FieldTimeStamped__T]):
 
 class Month(java.lang.Enum['Month']):
     """
-    public enum Month extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.time.Month`>
+    public enum Month extends Enum<:class:`~org.orekit.time.Month`>
     
         Enumerate representing a calendar month.
     
@@ -758,7 +776,7 @@ class Month(java.lang.Enum['Month']):
                 the month corresponding to the string
         
             Raises:
-                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if the string does not correspond to a month
+                : if the string does not correspond to a month
         
         
         """
@@ -802,13 +820,13 @@ class Month(java.lang.Enum['Month']):
             of the specified string and trims surrounding blanks.
         
             Parameters:
-                s (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string to parse
+                s (String): string to parse
         
             Returns:
                 the month corresponding to the string
         
             Raises:
-                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if the string does not correspond to a month
+                : if the string does not correspond to a month
         
         
         """
@@ -825,14 +843,14 @@ class Month(java.lang.Enum['Month']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (String): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                : if this enum type has no constant with the specified name
+                : if the argument is null
         
         
         """
@@ -858,7 +876,7 @@ class Month(java.lang.Enum['Month']):
 
 class OffsetModel:
     """
-    public class OffsetModel extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class OffsetModel extends Object
     
         TAI UTC offset model.
     
@@ -915,7 +933,7 @@ class OffsetModel:
 
 class TimeComponents(java.io.Serializable, java.lang.Comparable['TimeComponents']):
     """
-    public class TimeComponents extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.orekit.time.TimeComponents`>
+    public class TimeComponents extends Object implements Serializable, Comparable<:class:`~org.orekit.time.TimeComponents`>
     
         Class representing a time within the day broken up as hour, minute and second components.
     
@@ -950,8 +968,7 @@ class TimeComponents(java.io.Serializable, java.lang.Comparable['TimeComponents'
         """
         
             Specified by:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
-                interface :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
+                 in interface 
         
         
         """
@@ -960,8 +977,7 @@ class TimeComponents(java.io.Serializable, java.lang.Comparable['TimeComponents'
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -1110,8 +1126,7 @@ class TimeComponents(java.io.Serializable, java.lang.Comparable['TimeComponents'
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -1134,13 +1149,13 @@ class TimeComponents(java.io.Serializable, java.lang.Comparable['TimeComponents'
             neither expended representations nor representations with reduced accuracy are supported.
         
             Parameters:
-                string (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string to parse
+                string (String): string to parse
         
             Returns:
                 a parsed time
         
             Raises:
-                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if string cannot be parsed
+                : if string cannot be parsed
         
         
         """
@@ -1150,8 +1165,7 @@ class TimeComponents(java.io.Serializable, java.lang.Comparable['TimeComponents'
             Get a string representation of the time including the offset from UTC.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 string representation of the time in an ISO 8601 like format including the UTC offset.
@@ -1187,7 +1201,7 @@ class TimeInterpolable(typing.Generic[_TimeInterpolable__T]):
     @typing.overload
     def interpolate(self, absoluteDate: 'AbsoluteDate', stream: java.util.stream.Stream[_TimeInterpolable__T]) -> _TimeInterpolable__T: ...
     @typing.overload
-    def interpolate(self, absoluteDate: 'AbsoluteDate', collection: typing.Union[java.util.Collection[_TimeInterpolable__T], typing.Sequence[_TimeInterpolable__T]]) -> _TimeInterpolable__T: ...
+    def interpolate(self, absoluteDate: 'AbsoluteDate', collection: typing.Union[java.util.Collection[_TimeInterpolable__T], typing.Sequence[_TimeInterpolable__T], typing.Set[_TimeInterpolable__T]]) -> _TimeInterpolable__T: ...
 
 class TimeScalarFunction:
     """
@@ -1226,7 +1240,7 @@ class TimeScalarFunction:
 
 class TimeScale(java.io.Serializable):
     """
-    public interface TimeScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interface TimeScale extends Serializable
     
         Interface for time scales.
     
@@ -1792,11 +1806,11 @@ class TimeScales:
         """
         ...
     @staticmethod
-    def of(collection: typing.Union[java.util.Collection[OffsetModel], typing.Sequence[OffsetModel]], biFunction: typing.Union[java.util.function.BiFunction[org.orekit.utils.IERSConventions, 'TimeScales', java.util.Collection[org.orekit.frames.EOPEntry]], typing.Callable[[org.orekit.utils.IERSConventions, 'TimeScales'], java.util.Collection[org.orekit.frames.EOPEntry]]]) -> 'TimeScales': ...
+    def of(collection: typing.Union[java.util.Collection[OffsetModel], typing.Sequence[OffsetModel], typing.Set[OffsetModel]], biFunction: typing.Union[java.util.function.BiFunction[org.orekit.utils.IERSConventions, 'TimeScales', java.util.Collection[org.orekit.frames.EOPEntry]], typing.Callable[[org.orekit.utils.IERSConventions, 'TimeScales'], java.util.Collection[org.orekit.frames.EOPEntry]]]) -> 'TimeScales': ...
 
 class TimeScalesFactory(java.io.Serializable):
     """
-    public class TimeScalesFactory extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class TimeScalesFactory extends Object implements Serializable
     
         Factory for predefined time scales.
     
@@ -1964,11 +1978,11 @@ class AGILeapSecondFilesLoader(org.orekit.data.AbstractSelfFeedingLoader, UTCTAI
             10.3
     
         Also see:
-            :class:`~org.orekit.time.ftp:.ftp.agi.com.pub.STKData.Astro.LeapSecond.dat`
+            LeapSecond.dat
     """
     DEFAULT_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_SUPPORTED_NAMES
+    public static final String DEFAULT_SUPPORTED_NAMES
     
         Default supported files name pattern.
     
@@ -1988,7 +2002,7 @@ class AGILeapSecondFilesLoader(org.orekit.data.AbstractSelfFeedingLoader, UTCTAI
 
 class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Comparable['AbsoluteDate'], java.io.Serializable):
     """
-    public class AbsoluteDate extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.time.AbsoluteDate`>, :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.orekit.time.AbsoluteDate`>, :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class AbsoluteDate extends Object implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.time.AbsoluteDate`>, Comparable<:class:`~org.orekit.time.AbsoluteDate`>, Serializable
     
         This class represents a specific instant in time.
     
@@ -2018,19 +2032,17 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
     
             locations represent the coordinate of one event with respect to a :class:`~org.orekit.time.TimeScale`. The related
             methods are :meth:`~org.orekit.time.AbsoluteDate.AbsoluteDate`, :meth:`~org.orekit.time.AbsoluteDate.AbsoluteDate`,
-            :meth:`~org.orekit.time.AbsoluteDate.AbsoluteDate`, :meth:`~org.orekit.time.AbsoluteDate.AbsoluteDate`,
-            :meth:`~org.orekit.time.AbsoluteDate.parseCCSDSCalendarSegmentedTimeCode`, :meth:`~org.orekit.time.AbsoluteDate.toDate`,
-            :meth:`~org.orekit.time.AbsoluteDate.toString`, :meth:`~org.orekit.time.AbsoluteDate.toString`, and
-            :meth:`~org.orekit.time.AbsoluteDate.timeScalesOffset`.
+            :meth:`~org.orekit.time.AbsoluteDate.AbsoluteDate`, :meth:`~org.orekit.time.AbsoluteDate.AbsoluteDate`, null,
+            :meth:`~org.orekit.time.AbsoluteDate.toDate`, :meth:`~org.orekit.time.AbsoluteDate.toString`,
+            :meth:`~org.orekit.time.AbsoluteDate.toString`, and :meth:`~org.orekit.time.AbsoluteDate.timeScalesOffset`.
           - 
             offset view (mainly for physical computation)
     
             offsets represent either the flow of time between two events (two instances of the class) or durations. They are counted
             in seconds, are continuous and could be measured using only a virtually perfect stopwatch. The related methods are
-            :meth:`~org.orekit.time.AbsoluteDate.AbsoluteDate`, :meth:`~org.orekit.time.AbsoluteDate.parseCCSDSUnsegmentedTimeCode`,
-            :meth:`~org.orekit.time.AbsoluteDate.parseCCSDSDaySegmentedTimeCode`,
-            :meth:`~org.orekit.time.AbsoluteDate.durationFrom`, :meth:`~org.orekit.time.AbsoluteDate.compareTo`,
-            :meth:`~org.orekit.time.AbsoluteDate.equals` and :meth:`~org.orekit.time.AbsoluteDate.hashCode`.
+            :meth:`~org.orekit.time.AbsoluteDate.AbsoluteDate`, null, null, :meth:`~org.orekit.time.AbsoluteDate.durationFrom`,
+            :meth:`~org.orekit.time.AbsoluteDate.compareTo`, :meth:`~org.orekit.time.AbsoluteDate.equals` and
+            :meth:`~org.orekit.time.AbsoluteDate.hashCode`.
     
     
         A few reference epochs which are commonly used in space systems have been defined. These epochs can be used as the basis
@@ -2274,8 +2286,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             Compare the instance with another date.
         
             Specified by:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
-                interface :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
+                 in interface 
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): other date to compare the instance to
@@ -2339,11 +2350,10 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             Check if the instance represents the same time as another instance.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Parameters:
-                date (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): other date
+                date (Object): other date
         
             Returns:
                 true if the instance and the other date refer to the same instant
@@ -2395,7 +2405,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             This method uses the :meth:`~org.orekit.data.DataContext.getDefault`.
         
             Parameters:
-                timeZone (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.TimeZone?is`): time zone
+                timeZone (TimeZone): time zone
         
             Returns:
                 date/time components
@@ -2409,7 +2419,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             Split the instance into date/time components for a time zone.
         
             Parameters:
-                timeZone (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.TimeZone?is`): time zone
+                timeZone (TimeZone): time zone
                 utc (:class:`~org.orekit.time.TimeScale`): time scale used to computed date and time components.
         
             Returns:
@@ -2447,8 +2457,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             Get a hashcode for this date.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 hashcode
@@ -2758,8 +2767,8 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         """
             Compute the offset between two time scales at the current instant.
         
-            The offset is defined as *l₁-l₂* where *l₁* is the location of the instant in the :code:`scale1` time scale and
-            *l₂* is the location of the instant in the :code:`scale2` time scale.
+            The offset is defined as *lÃ¢â€šï¿½-lÃ¢â€šâ€š* where *lÃ¢â€šï¿½* is the location of the instant in the :code:`scale1`
+            time scale and *lÃ¢â€šâ€š* is the location of the instant in the :code:`scale2` time scale.
         
             Parameters:
                 scale1 (:class:`~org.orekit.time.TimeScale`): first time scale
@@ -2773,7 +2782,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         ...
     def toDate(self, timeScale: TimeScale) -> java.util.Date:
         """
-            Convert the instance to a Java :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.Date?is`.
+            Convert the instance to a Java null.
         
             Conversion to the Date class induces a loss of precision because the Date class does not provide sub-millisecond
             information. Java Dates are considered to be locations in some times scales.
@@ -2782,8 +2791,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
                 timeScale (:class:`~org.orekit.time.TimeScale`): time scale to use
         
             Returns:
-                a :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.Date?is` instance representing the
-                location of the instant in the time scale
+                a null instance representing the location of the instant in the time scale
         
         
         """
@@ -2801,8 +2809,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             This method uses the :meth:`~org.orekit.data.DataContext.getDefault`.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 a string representation of the instance, in ISO-8601 format if UTC is available from the default data context.
@@ -2864,7 +2871,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             This method uses the :meth:`~org.orekit.data.DataContext.getDefault`.
         
             Parameters:
-                timeZone (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.TimeZone?is`): time zone
+                timeZone (TimeZone): time zone
         
             Returns:
                 string representation of the instance, in ISO-8601 format with milliseconds accuracy
@@ -2878,7 +2885,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             Get a String representation of the instant location for a time zone.
         
             Parameters:
-                timeZone (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.TimeZone?is`): time zone
+                timeZone (TimeZone): time zone
                 utc (:class:`~org.orekit.time.TimeScale`): time scale used to compute date and time components.
         
             Returns:
@@ -2920,9 +2927,37 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
                 RFC 3339 format string.
         
             Also see:
-                :meth:`~org.orekit.time.https:.tools.ietf.org.html.rfc3339#page`,
-                :meth:`~org.orekit.time.DateTimeComponents.toStringRfc3339`, :meth:`~org.orekit.time.AbsoluteDate.toString`,
+                RFC 3339, :meth:`~org.orekit.time.DateTimeComponents.toStringRfc3339`, :meth:`~org.orekit.time.AbsoluteDate.toString`,
                 :meth:`~org.orekit.time.AbsoluteDate.getComponents`
+        
+        
+        """
+        ...
+    def toStringWithoutUtcOffset(self, timeScale: TimeScale, int: int) -> str:
+        """
+            Return a string representation of this date-time, rounded to the given precision.
+        
+            The format used is ISO8601 without the UTC offset.
+        
+            Calling :code:`toStringWithoutUtcOffset(DataContext.getDefault().getTimeScales().getUTC(), 3)` will emulate the behavior
+            of :meth:`~org.orekit.time.AbsoluteDate.toString` in Orekit 10 and earlier. Note this method is more accurate as it
+            correctly handles rounding during leap seconds.
+        
+            Parameters:
+                timeScale (:class:`~org.orekit.time.TimeScale`): to use to compute components.
+                fractionDigits (int): the number of digits to include after the decimal point in the string representation of the seconds. The date and time
+                    is first rounded as necessary. :code:`fractionDigits` must be greater than or equal to :code:`0`.
+        
+            Returns:
+                string representation of this date, time, and UTC offset
+        
+            Since:
+                11.1
+        
+            Also see:
+                :meth:`~org.orekit.time.AbsoluteDate.toString`, :meth:`~org.orekit.time.AbsoluteDate.toStringRfc3339`,
+                :meth:`~org.orekit.time.DateTimeComponents.toString`,
+                :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`
         
         
         """
@@ -2930,7 +2965,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
 
 class AbstractTimeScales(TimeScales):
     """
-    public abstract class AbstractTimeScales extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScales`
+    public abstract class AbstractTimeScales extends Object implements :class:`~org.orekit.time.TimeScales`
     
         Abstract base class for :class:`~org.orekit.time.TimeScales` that implements some common functionality.
     
@@ -3251,7 +3286,7 @@ class AbstractTimeScales(TimeScales):
 
 class BDTScale(TimeScale):
     """
-    public class BDTScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class BDTScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Beidou system time scale.
     
@@ -3342,8 +3377,7 @@ class BDTScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -3351,7 +3385,7 @@ class BDTScale(TimeScale):
 
 class BurstSelector(DatesSelector):
     """
-    public class BurstSelector extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.DatesSelector`
+    public class BurstSelector extends Object implements :class:`~org.orekit.time.DatesSelector`
     
         Selector generating high rate bursts of dates separated by some rest period.
     
@@ -3373,7 +3407,7 @@ class BurstSelector(DatesSelector):
 _FieldAbsoluteDate__T = typing.TypeVar('_FieldAbsoluteDate__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['FieldAbsoluteDate'[_FieldAbsoluteDate__T]], java.lang.Comparable['FieldAbsoluteDate'[_FieldAbsoluteDate__T]], typing.Generic[_FieldAbsoluteDate__T]):
     """
-    public class FieldAbsoluteDate<T extends :class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.FieldTimeStamped`<T>, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.time.FieldAbsoluteDate`<T>>, :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.orekit.time.FieldAbsoluteDate`<T>>
+    public class FieldAbsoluteDate<T extends CalculusFieldElement<T>> extends Object implements :class:`~org.orekit.time.FieldTimeStamped`<T>, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.time.FieldAbsoluteDate`<T>>, Comparable<:class:`~org.orekit.time.FieldAbsoluteDate`<T>>
     
         This class represents a specific instant in time.
     
@@ -3406,17 +3440,14 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             :meth:`~org.orekit.time.FieldAbsoluteDate.FieldAbsoluteDate`,
             :meth:`~org.orekit.time.FieldAbsoluteDate.FieldAbsoluteDate`,
             :meth:`~org.orekit.time.FieldAbsoluteDate.FieldAbsoluteDate`, :meth:`~org.orekit.time.FieldAbsoluteDate.createGPSDate`,
-            :meth:`~org.orekit.time.FieldAbsoluteDate.parseCCSDSCalendarSegmentedTimeCode`,
-            :meth:`~org.orekit.time.FieldAbsoluteDate.toDate`, :meth:`~org.orekit.time.FieldAbsoluteDate.toString`,
+            null, :meth:`~org.orekit.time.FieldAbsoluteDate.toDate`, :meth:`~org.orekit.time.FieldAbsoluteDate.toString`,
             :meth:`~org.orekit.time.FieldAbsoluteDate.toString`, and :meth:`~org.orekit.time.FieldAbsoluteDate.timeScalesOffset`.
           - 
             offset view (mainly for physical computation)
     
             offsets represent either the flow of time between two events (two instances of the class) or durations. They are counted
             in seconds, are continuous and could be measured using only a virtually perfect stopwatch. The related methods are
-            :meth:`~org.orekit.time.FieldAbsoluteDate.FieldAbsoluteDate`,
-            :meth:`~org.orekit.time.FieldAbsoluteDate.parseCCSDSUnsegmentedTimeCode`,
-            :meth:`~org.orekit.time.FieldAbsoluteDate.parseCCSDSDaySegmentedTimeCode`,
+            :meth:`~org.orekit.time.FieldAbsoluteDate.FieldAbsoluteDate`, null, null,
             :meth:`~org.orekit.time.FieldAbsoluteDate.durationFrom`, :meth:`~org.orekit.time.FieldAbsoluteDate.compareTo`,
             :meth:`~org.orekit.time.FieldAbsoluteDate.equals` and :meth:`~org.orekit.time.FieldAbsoluteDate.hashCode`.
     
@@ -3642,11 +3673,10 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             Check if the instance represents the same time as another instance.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Parameters:
-                date (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): other date
+                date (Object): other date
         
             Returns:
                 true if the instance and the other date refer to the same instant
@@ -3661,7 +3691,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             Get an arbitrary date. Useful when a non-null date is needed but its values does not matter.
         
             Parameters:
-                field (:class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field for the components
+                field (Field<T> field): field for the components
         
             Returns:
                 an arbitrary date.
@@ -3713,7 +3743,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             This method uses the :meth:`~org.orekit.data.DataContext.getDefault`.
         
             Parameters:
-                timeZone (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.TimeZone?is`): time zone
+                timeZone (TimeZone): time zone
         
             Returns:
                 date/time components
@@ -3724,7 +3754,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             Split the instance into date/time components for a time zone.
         
             Parameters:
-                timeZone (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.TimeZone?is`): time zone
+                timeZone (TimeZone): time zone
                 utc (:class:`~org.orekit.time.TimeScale`): time scale used to compute date and time components.
         
             Returns:
@@ -3756,7 +3786,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             Dummy date at infinity in the future direction.
         
             Parameters:
-                field (:class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field for the components
+                field (Field<T> field): field for the components
         
             Returns:
                 a dummy date at infinity in the future direction as a FieldAbsoluteDate
@@ -3792,7 +3822,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             Dummy date at infinity in the past direction.
         
             Parameters:
-                field (:class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field for the components
+                field (Field<T> field): field for the components
         
             Returns:
                 a dummy date at infinity in the past direction as a FieldAbsoluteDate
@@ -3808,8 +3838,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             Get a hashcode for this date.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 hashcode
@@ -3842,7 +3871,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             November 2010
         
             Parameters:
-                field (:class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field for the components
+                field (Field<T> field): field for the components
                 preambleField (byte): field specifying the format, often not transmitted in data interfaces, as it is constant for a given data interface
                 timeField (byte[]): byte array containing the time code
                 agencyDefinedEpoch (:class:`~org.orekit.time.DateComponents`): reference epoch, ignored if the preamble field specifies the :meth:`~org.orekit.time.FieldAbsoluteDate.getCCSDSEpoch` is
@@ -3877,7 +3906,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             parameter can be set to 0.
         
             Parameters:
-                field (:class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field for the components
+                field (Field<T> field): field for the components
                 preambleField1 (byte): first byte of the field specifying the format, often not transmitted in data interfaces, as it is constant for a given
                     data interface
                 preambleField2 (byte): second byte of the field specifying the format (added in revision 4 of the CCSDS standard in 2010), often not
@@ -3908,8 +3937,8 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
         """
             Compute the offset between two time scales at the current instant.
         
-            The offset is defined as *l₁-l₂* where *l₁* is the location of the instant in the :code:`scale1` time scale and
-            *l₂* is the location of the instant in the :code:`scale2` time scale.
+            The offset is defined as *lÃ¢â€šï¿½-lÃ¢â€šâ€š* where *lÃ¢â€šï¿½* is the location of the instant in the :code:`scale1`
+            time scale and *lÃ¢â€šâ€š* is the location of the instant in the :code:`scale2` time scale.
         
             Parameters:
                 scale1 (:class:`~org.orekit.time.TimeScale`): first time scale
@@ -3933,7 +3962,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
         ...
     def toDate(self, timeScale: TimeScale) -> java.util.Date:
         """
-            Convert the instance to a Java :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.Date?is`.
+            Convert the instance to a Java null.
         
             Conversion to the Date class induces a loss of precision because the Date class does not provide sub-millisecond
             information. Java Dates are considered to be locations in some times scales.
@@ -3942,8 +3971,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
                 timeScale (:class:`~org.orekit.time.TimeScale`): time scale to use
         
             Returns:
-                a :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.Date?is` instance representing the
-                location of the instant in the time scale
+                a null instance representing the location of the instant in the time scale
         
         
         """
@@ -3961,8 +3989,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             This method uses the :meth:`~org.orekit.data.DataContext.getDefault`.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
             Returns:
                 a string representation of the instance, in ISO-8601 format if UTC is available from the default data context.
@@ -4018,7 +4045,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             This method uses the :meth:`~org.orekit.data.DataContext.getDefault`.
         
             Parameters:
-                timeZone (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.TimeZone?is`): time zone
+                timeZone (TimeZone): time zone
         
             Returns:
                 string representation of the instance, in ISO-8601 format with milliseconds accuracy
@@ -4029,7 +4056,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
             Get a String representation of the instant location for a time zone.
         
             Parameters:
-                timeZone (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.TimeZone?is`): time zone
+                timeZone (TimeZone): time zone
                 utc (:class:`~org.orekit.time.TimeScale`): time scale used to compute date and time components.
         
             Returns:
@@ -4052,7 +4079,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], TimeShiftable['
 
 class FixedStepSelector(DatesSelector):
     """
-    public class FixedStepSelector extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.DatesSelector`
+    public class FixedStepSelector extends Object implements :class:`~org.orekit.time.DatesSelector`
     
         Selector generating a continuous stream of dates separated by a constant step.
     
@@ -4072,7 +4099,7 @@ class FixedStepSelector(DatesSelector):
 
 class GLONASSDate(java.io.Serializable, TimeStamped):
     """
-    public class GLONASSDate extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.time.TimeStamped`
+    public class GLONASSDate extends Object implements Serializable, :class:`~org.orekit.time.TimeStamped`
     
         Container for date in GLONASS form.
     
@@ -4157,7 +4184,7 @@ class GLONASSDate(java.io.Serializable, TimeStamped):
 
 class GLONASSScale(TimeScale):
     """
-    public class GLONASSScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class GLONASSScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         GLONASS time scale.
     
@@ -4372,8 +4399,7 @@ class GLONASSScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -4381,7 +4407,7 @@ class GLONASSScale(TimeScale):
 
 class GMSTScale(TimeScale):
     """
-    public class GMSTScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class GMSTScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Greenwich Mean Sidereal Time.
     
@@ -4454,8 +4480,7 @@ class GMSTScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -4463,7 +4488,7 @@ class GMSTScale(TimeScale):
 
 class GNSSDate(java.io.Serializable, TimeStamped):
     """
-    public class GNSSDate extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.time.TimeStamped`
+    public class GNSSDate extends Object implements Serializable, :class:`~org.orekit.time.TimeStamped`
     
         Container for date in GNSS form.
     
@@ -4562,7 +4587,7 @@ class GNSSDate(java.io.Serializable, TimeStamped):
 
 class GPSScale(TimeScale):
     """
-    public class GPSScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class GPSScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         GPS time scale.
     
@@ -4653,8 +4678,7 @@ class GPSScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -4662,7 +4686,7 @@ class GPSScale(TimeScale):
 
 class GalileoScale(TimeScale):
     """
-    public class GalileoScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class GalileoScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Galileo system time scale.
     
@@ -4758,8 +4782,7 @@ class GalileoScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -4767,7 +4790,7 @@ class GalileoScale(TimeScale):
 
 class IRNSSScale(TimeScale):
     """
-    public class IRNSSScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class IRNSSScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         IRNSS time scale (also called IRNWT for IRNSS NetWork Time).
     
@@ -4858,8 +4881,7 @@ class IRNSSScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -4867,7 +4889,7 @@ class IRNSSScale(TimeScale):
 
 class QZSSScale(TimeScale):
     """
-    public class QZSSScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class QZSSScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         QZSS time scale.
     
@@ -4961,8 +4983,7 @@ class QZSSScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -4970,7 +4991,7 @@ class QZSSScale(TimeScale):
 
 class SatelliteClockScale(TimeScale):
     """
-    public class SatelliteClockScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class SatelliteClockScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Scale for on-board clock.
     
@@ -5087,8 +5108,7 @@ class SatelliteClockScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -5096,7 +5116,7 @@ class SatelliteClockScale(TimeScale):
 
 class TAIScale(TimeScale):
     """
-    public class TAIScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class TAIScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         International Atomic Time.
     
@@ -5185,8 +5205,7 @@ class TAIScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -5205,7 +5224,7 @@ class TAIUTCDatFilesLoader(org.orekit.data.AbstractSelfFeedingLoader, UTCTAIOffs
     """
     DEFAULT_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_SUPPORTED_NAMES
+    public static final String DEFAULT_SUPPORTED_NAMES
     
         Default supported files name pattern.
     
@@ -5225,7 +5244,7 @@ class TAIUTCDatFilesLoader(org.orekit.data.AbstractSelfFeedingLoader, UTCTAIOffs
 
 class TCBScale(TimeScale):
     """
-    public class TCBScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class TCBScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Barycentric Coordinate Time.
     
@@ -5296,8 +5315,7 @@ class TCBScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -5305,7 +5323,7 @@ class TCBScale(TimeScale):
 
 class TCGScale(TimeScale):
     """
-    public class TCGScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class TCGScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Geocentric Coordinate Time.
     
@@ -5376,8 +5394,7 @@ class TCGScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -5385,7 +5402,7 @@ class TCGScale(TimeScale):
 
 class TDBScale(TimeScale):
     """
-    public class TDBScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class TDBScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Barycentric Dynamic Time.
     
@@ -5459,8 +5476,7 @@ class TDBScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -5468,7 +5484,7 @@ class TDBScale(TimeScale):
 
 class TTScale(TimeScale):
     """
-    public class TTScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class TTScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Terrestrial Time as defined by IAU(1991) recommendation IV.
     
@@ -5561,8 +5577,7 @@ class TTScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -5570,7 +5585,7 @@ class TTScale(TimeScale):
 
 class UT1Scale(TimeScale):
     """
-    public class UT1Scale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class UT1Scale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Universal Time 1.
     
@@ -5666,8 +5681,7 @@ class UT1Scale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -5675,7 +5689,7 @@ class UT1Scale(TimeScale):
 
 class UTCScale(TimeScale):
     """
-    public class UTCScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class UTCScale extends Object implements :class:`~org.orekit.time.TimeScale`
     
         Coordinated Universal Time.
     
@@ -5915,8 +5929,7 @@ class UTCScale(TimeScale):
         """
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                 in class 
         
         
         """
@@ -5973,7 +5986,7 @@ class UTCTAIHistoryFilesLoader(org.orekit.data.AbstractSelfFeedingLoader, UTCTAI
 
 class UTCTAIOffset(TimeStamped, java.io.Serializable):
     """
-    public class UTCTAIOffset extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class UTCTAIOffset extends Object implements :class:`~org.orekit.time.TimeStamped`, Serializable
     
         Offset between :class:`~org.orekit.time.UTCScale` and :class:`~org.orekit.time.TAIScale` time scales.
     
@@ -6406,4 +6419,3 @@ class __module_protocol__(typing.Protocol):
     UTCTAIHistoryFilesLoader: typing.Type[UTCTAIHistoryFilesLoader]
     UTCTAIOffset: typing.Type[UTCTAIOffset]
     UTCTAIOffsetsLoader: typing.Type[UTCTAIOffsetsLoader]
-    class-use: org.orekit.time.class-use.__module_protocol__

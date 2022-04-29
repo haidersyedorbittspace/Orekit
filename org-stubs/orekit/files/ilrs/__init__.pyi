@@ -3,7 +3,6 @@ import java.util
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.data
 import org.orekit.files.general
-import org.orekit.files.ilrs.class-use
 import org.orekit.frames
 import org.orekit.propagation
 import org.orekit.propagation.sampling
@@ -15,7 +14,7 @@ import typing
 
 class CPF(org.orekit.files.general.EphemerisFile['CPF.CPFCoordinate', 'CPF.CPFEphemeris']):
     """
-    public class CPF extends :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFile`<:class:`~org.orekit.files.ilrs.CPF.CPFCoordinate`,:class:`~org.orekit.files.ilrs.CPF.CPFEphemeris`>
+    public class CPF extends Object implements :class:`~org.orekit.files.general.EphemerisFile`<:class:`~org.orekit.files.ilrs.CPF.CPFCoordinate`,:class:`~org.orekit.files.ilrs.CPF.CPFEphemeris`>
     
         This class stores all the information of the Consolidated laser ranging Prediction File (CPF) parsed by CPFParser. It
         contains the header and a list of ephemeris entry.
@@ -25,7 +24,7 @@ class CPF(org.orekit.files.general.EphemerisFile['CPF.CPFCoordinate', 'CPF.CPFEp
     """
     DEFAULT_ID: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_ID
+    public static final String DEFAULT_ID
     
         Default satellite ID, used if header is null when initializing the ephemeris.
     
@@ -41,7 +40,7 @@ class CPF(org.orekit.files.general.EphemerisFile['CPF.CPFCoordinate', 'CPF.CPFEp
             Add a new P/V coordinates to the satellite.
         
             Parameters:
-                id (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): satellite ILRS identifier
+                id (String): satellite ILRS identifier
                 coord (:class:`~org.orekit.files.ilrs.CPF.CPFCoordinate`): the P/V coordinate of the satellite
         
             Since:
@@ -51,20 +50,18 @@ class CPF(org.orekit.files.general.EphemerisFile['CPF.CPFCoordinate', 'CPF.CPFEp
         """
         ...
     @typing.overload
-    def addSatelliteCoordinate(self, cPFCoordinate: 'CPF.CPFCoordinate') -> None:
+    def addSatelliteCoordinate(self, cPFCoordinate: 'CPF.CPFCoordinate') -> None: ...
+    def addSatelliteCoordinates(self, string: str, list: java.util.List['CPF.CPFCoordinate']) -> None: ...
+    def getComments(self) -> java.util.List[str]:
         """
-            Deprecated. as of 11.0.1, replaced by :meth:`~org.orekit.files.ilrs.CPF.addSatelliteCoordinate`
-            Adds a new P/V coordinate to the satellite.
+            Get the comments contained in the file.
         
-            If the header has not been read, the :meth:`~org.orekit.files.ilrs.CPF.DEFAULT_ID` is used.
+            Returns:
+                the comments contained in the file
         
-            Parameters:
-                coord (:class:`~org.orekit.files.ilrs.CPF.CPFCoordinate`): the P/V coordinate of the satellite
         
         """
         ...
-    def addSatelliteCoordinates(self, string: str, list: java.util.List['CPF.CPFCoordinate']) -> None: ...
-    def getComments(self) -> java.util.List[str]: ...
     def getHeader(self) -> 'CPFHeader':
         """
             Get the CPF file header.
@@ -151,7 +148,7 @@ class CPF(org.orekit.files.general.EphemerisFile['CPF.CPFCoordinate', 'CPF.CPFEp
 
 class CPFParser(org.orekit.files.general.EphemerisFileParser[CPF]):
     """
-    public class CPFParser extends :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFileParser`<:class:`~org.orekit.files.ilrs.CPF`>
+    public class CPFParser extends Object implements :class:`~org.orekit.files.general.EphemerisFileParser`<:class:`~org.orekit.files.ilrs.CPF`>
     
         A parser for the CPF orbit file format.
     
@@ -164,8 +161,7 @@ class CPFParser(org.orekit.files.general.EphemerisFileParser[CPF]):
             10.3
     
         Also see:
-            :class:`~org.orekit.files.ilrs.https:.ilrs.gsfc.nasa.gov.docs.2006.cpf_1.01.pdf`,
-            :class:`~org.orekit.files.ilrs.https:.ilrs.gsfc.nasa.gov.docs.2018.cpf_2.00h`
+            1.0 file format, 2.0 file format
     """
     @typing.overload
     def __init__(self): ...
@@ -176,8 +172,8 @@ class CPFParser(org.orekit.files.general.EphemerisFileParser[CPF]):
             Parse an ephemeris file from a data source.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFileParser.parse` in
-                interface :class:`~org.orekit.files.general.EphemerisFileParser`
+                :meth:`~org.orekit.files.general.EphemerisFileParser.parse`Â in
+                interfaceÂ :class:`~org.orekit.files.general.EphemerisFileParser`
         
             Parameters:
                 source (:class:`~org.orekit.data.DataSource`): source providing the data to parse
@@ -191,7 +187,7 @@ class CPFParser(org.orekit.files.general.EphemerisFileParser[CPF]):
 
 class CPFWriter(org.orekit.files.general.EphemerisFileWriter):
     """
-    public class CPFWriter extends :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFileWriter`
+    public class CPFWriter extends Object implements :class:`~org.orekit.files.general.EphemerisFileWriter`
     
         An CPF Writer class that can take in a general :class:`~org.orekit.files.general.EphemerisFile` object and export it as
         a valid CPF file.
@@ -206,8 +202,7 @@ class CPFWriter(org.orekit.files.general.EphemerisFileWriter):
             10.3
     
         Also see:
-            :class:`~org.orekit.files.ilrs.https:.ilrs.gsfc.nasa.gov.docs.2006.cpf_1.01.pdf`,
-            :class:`~org.orekit.files.ilrs.https:.ilrs.gsfc.nasa.gov.docs.2018.cpf_2.00h`
+            1.0 file format, 2.0 file format
     """
     def __init__(self, cPFHeader: 'CPFHeader', timeScale: org.orekit.time.TimeScale): ...
     _write_0__C = typing.TypeVar('_write_0__C', bound=org.orekit.utils.TimeStampedPVCoordinates)  # <C>
@@ -221,7 +216,7 @@ class CPFWriter(org.orekit.files.general.EphemerisFileWriter):
 
 class CRD:
     """
-    public class CRD extends :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CRD extends Object
     
         This class stores all the information of the Consolidated laser ranging Data Format (CRD) parsed by CRDParser. It
         contains the header and a list of data records.
@@ -240,7 +235,16 @@ class CRD:
         
         """
         ...
-    def getComments(self) -> java.util.List[str]: ...
+    def getComments(self) -> java.util.List[str]:
+        """
+            Get the comments contained in the file.
+        
+            Returns:
+                the comments contained in the file
+        
+        
+        """
+        ...
     def getDataBlocks(self) -> java.util.List['CRD.CRDDataBlock']: ...
     class AnglesMeasurement(org.orekit.time.TimeStamped):
         def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, int: int, int2: int, boolean: bool, double3: float, double4: float): ...
@@ -286,7 +290,7 @@ class CRD:
 
 class CRDConfiguration:
     """
-    public class CRDConfiguration extends :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CRDConfiguration extends Object
     
         Container for Consolidated laser ranging Data Format (CDR) configuration records.
     
@@ -561,7 +565,7 @@ class CRDConfiguration:
 
 class CRDParser:
     """
-    public class CRDParser extends :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CRDParser extends Object
     
         A parser for the CRD data file format.
     
@@ -574,12 +578,11 @@ class CRDParser:
             10.3
     
         Also see:
-            :class:`~org.orekit.files.ilrs.https:.ilrs.gsfc.nasa.gov.docs.2009.crd_v1.01.pdf`,
-            :class:`~org.orekit.files.ilrs.https:.ilrs.gsfc.nasa.gov.docs.2019.crd_v2.01.pdf`
+            1.0 file format, 2.0 file format
     """
     DEFAULT_CRD_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_CRD_SUPPORTED_NAMES
+    public static final String DEFAULT_CRD_SUPPORTED_NAMES
     
         Default supported files name pattern for CRD files.
     
@@ -606,7 +609,7 @@ class CRDParser:
 
 class ILRSHeader:
     """
-    public abstract class ILRSHeader extends :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract class ILRSHeader extends Object
     
         Container for common data contains in International Laser Ranging Service (ILRS) files header.
     
@@ -766,7 +769,7 @@ class ILRSHeader:
             Set the file format.
         
             Parameters:
-                format (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the format to set
+                format (String): the format to set
         
         
         """
@@ -776,7 +779,7 @@ class ILRSHeader:
             Set the IRLS satellite ID (based on COSPAR ID).
         
             Parameters:
-                ilrsSatelliteId (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the IRLS satellite ID to set
+                ilrsSatelliteId (String): the IRLS satellite ID to set
         
         
         """
@@ -786,7 +789,7 @@ class ILRSHeader:
             Set the satellite target name.
         
             Parameters:
-                name (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the satellite target name to set
+                name (String): the satellite target name to set
         
         
         """
@@ -796,7 +799,7 @@ class ILRSHeader:
             Set the satellite NORAD ID.
         
             Parameters:
-                noradId (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the NORAD ID to set
+                noradId (String): the NORAD ID to set
         
         
         """
@@ -836,7 +839,7 @@ class ILRSHeader:
             Set the SIC ID.
         
             Parameters:
-                sic (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the SIC ID to set
+                sic (String): the SIC ID to set
         
         
         """
@@ -888,7 +891,7 @@ class ILRSHeader:
 
 class StreamingCpfWriter:
     """
-    public class StreamingCpfWriter extends :class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class StreamingCpfWriter extends Object
     
         A writer for CPF files.
     
@@ -1167,7 +1170,7 @@ class CPFHeader(ILRSHeader):
             Set the ephemeris source.
         
             Parameters:
-                source (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the ephemeris source to set
+                source (String): the ephemeris source to set
         
         
         """
@@ -1475,7 +1478,7 @@ class CRDHeader(ILRSHeader):
             Set the string value of date and time.
         
             Parameters:
-                dateAndTime (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the date and time to set
+                dateAndTime (String): the date and time to set
         
         
         """
@@ -1545,7 +1548,7 @@ class CRDHeader(ILRSHeader):
             Set the prediction provider.
         
             Parameters:
-                predictionProvider (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the prediction provider to set
+                predictionProvider (String): the prediction provider to set
         
         
         """
@@ -1595,7 +1598,7 @@ class CRDHeader(ILRSHeader):
             Set the station name from official list.
         
             Parameters:
-                stationName (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the station name to set
+                stationName (String): the station name to set
         
         
         """
@@ -1605,7 +1608,7 @@ class CRDHeader(ILRSHeader):
             Set the station network.
         
             Parameters:
-                stationNetword (:class:`~org.orekit.files.ilrs.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the station network to set
+                stationNetword (String): the station network to set
         
         
         """
@@ -1683,4 +1686,3 @@ class __module_protocol__(typing.Protocol):
     CRDParser: typing.Type[CRDParser]
     ILRSHeader: typing.Type[ILRSHeader]
     StreamingCpfWriter: typing.Type[StreamingCpfWriter]
-    class-use: org.orekit.files.ilrs.class-use.__module_protocol__

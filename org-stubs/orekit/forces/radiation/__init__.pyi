@@ -3,7 +3,6 @@ import java.util.stream
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.forces
-import org.orekit.forces.radiation.class-use
 import org.orekit.frames
 import org.orekit.propagation
 import org.orekit.propagation.events
@@ -79,7 +78,7 @@ class KnockeRediffusedForceModel(org.orekit.forces.AbstractForceModel):
         The radiative model of the satellite, and its ability to diffuse, reflect or absorb radiation is handled by a
         :class:`~org.orekit.forces.radiation.RadiationSensitive`.
     
-        **Caution:** The spacecraft state must be defined in an Earth centered frame.
+        **Caution:** This model is only suitable for Earth. Using it with another central body is prone to error..
     
         Since:
             10.3
@@ -145,7 +144,7 @@ class RadiationSensitive:
     """
     ABSORPTION_COEFFICIENT: typing.ClassVar[str] = ...
     """
-    static final :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ABSORPTION_COEFFICIENT
+    static final String ABSORPTION_COEFFICIENT
     
         Parameter name for absorption coefficient.
     
@@ -156,7 +155,7 @@ class RadiationSensitive:
     """
     REFLECTION_COEFFICIENT: typing.ClassVar[str] = ...
     """
-    static final :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` REFLECTION_COEFFICIENT
+    static final String REFLECTION_COEFFICIENT
     
         Parameter name for reflection coefficient.
     
@@ -175,14 +174,14 @@ class RadiationSensitive:
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
+                position (FieldVector3D<T> position): position of spacecraft in reference frame
+                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (T): current mass
-                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                flux (FieldVector3D<T> flux): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         
         """
@@ -195,14 +194,14 @@ class RadiationSensitive:
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): orientation (attitude) of the spacecraft with respect to reference frame
+                position (Vector3D): position of spacecraft in reference frame
+                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (double): current mass
-                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
+                flux (Vector3D): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         """
         ...
@@ -213,10 +212,10 @@ class ECOM2(AbstractRadiationForceModel):
     
         The Empirical CODE Orbit Model 2 (ECOM2) of the Center for Orbit Determination in Europe (CODE).
     
-        The drag acceleration is computed as follows : γ = γ :sub:`0` + D(u)e :sub:`D` + Y(u)e :sub:`Y` + B(u)e :sub:`B`
+        The drag acceleration is computed as follows : Î³ = Î³ :sub:`0` + D(u)e :sub:`D` + Y(u)e :sub:`Y` + B(u)e :sub:`B`
     
-        In the above equation, γ :sub:`0` is a selectable a priori model. Since 2013, no a priori model is used for CODE IGS
-        contribution (i.e. γ :sub:`0` = 0). Moreover, u denotes the satellite's argument of latitude.
+        In the above equation, ÃŽÂ³ :sub:`0` is a selectable a priori model. Since 2013, no a priori model is used for CODE IGS
+        contribution (i.e. ÃŽÂ³ :sub:`0` = 0). Moreover, u denotes the satellite's argument of latitude.
     
         D(u), Y(u) and B(u) are three functions of the ECOM2 model that can be represented as Fourier series. The coefficients
         of the Fourier series are estimated during the estimation process. he ECOM2 model has user-defines upper limits *nD* and
@@ -242,13 +241,13 @@ class ECOM2(AbstractRadiationForceModel):
             10.2
     
         Also see:
-            "Arnold, Daniel, et al, CODE’s new solar radiation pressure model for GNSS orbit determination, Journal of geodesy
-            89.8 (2015): 775-791.", "Tzu-Pang tseng and Michael Moore, Impact of solar radiation pressure mis-modeling on GNSS
-            satellite orbit determination, IGS Worshop, Wuhan, China, 2018."
+            "Arnold, Daniel, et al, CODEÃ¢â‚¬â„¢s new solar radiation pressure model for GNSS orbit determination, Journal of
+            geodesy 89.8 (2015): 775-791.", "Tzu-Pang tseng and Michael Moore, Impact of solar radiation pressure mis-modeling on
+            GNSS satellite orbit determination, IGS Worshop, Wuhan, China, 2018."
     """
     ECOM_COEFFICIENT: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ECOM_COEFFICIENT
+    public static final String ECOM_COEFFICIENT
     
         Parameter name for ECOM model coefficients enabling Jacobian processing.
     
@@ -292,23 +291,23 @@ class ECOM2(AbstractRadiationForceModel):
 
 class IsotropicRadiationCNES95Convention(RadiationSensitive):
     """
-    public class IsotropicRadiationCNES95Convention extends :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
+    public class IsotropicRadiationCNES95Convention extends Object implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
     
         This class represents the features of a simplified spacecraft.
     
         This model uses the coefficients described in the collective book edited by CNES in 1995: Spaceflight Dynamics (part I),
-        in section 5.2.2.1.3.1 (page 296 of the English edition). The absorption coefficient is called α and the specular
-        reflection coefficient is called τ. A comment in section 5.2.2.1.3.2 of the same book reads:
+        in section 5.2.2.1.3.1 (page 296 of the English edition). The absorption coefficient is called ÃŽÂ± and the specular
+        reflection coefficient is called Ã�â€ž. A comment in section 5.2.2.1.3.2 of the same book reads:
     
         .. code-block: java
         
          Some authors prefer to express thermo-optical properties for surfaces
-         using the following coefficients: Ka = α, Ks = (1-α)τ, Kd = (1-α)(1-τ)
+         using the following coefficients: Ka = Î±, Ks = (1-Î±)Ï„, Kd = (1-Î±)(1-Ï„)
          
     
         Ka is the same absorption coefficient, and Ks is also called specular reflection coefficient, which leads to a
         confusion. In fact, as the Ka, Ks and Kd coefficients are the most frequently used ones (using the names Ca, Cs and Cd),
-        when speaking about reflection coefficients, it is more often Cd that is considered rather than τ.
+        when speaking about reflection coefficients, it is more often Cd that is considered rather than Ã�â€ž.
     
         The classical set of coefficients Ca, Cs, and Cd are implemented in the sister class
         :class:`~org.orekit.forces.radiation.IsotropicRadiationClassicalConvention`, which should probably be preferred to this
@@ -330,20 +329,19 @@ class IsotropicRadiationCNES95Convention(RadiationSensitive):
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
-                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
+                position (FieldVector3D<T> position): position of spacecraft in reference frame
+                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (T): current mass
-                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                flux (FieldVector3D<T> flux): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         
         """
@@ -354,35 +352,34 @@ class IsotropicRadiationCNES95Convention(RadiationSensitive):
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
-                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): orientation (attitude) of the spacecraft with respect to reference frame
+                position (Vector3D): position of spacecraft in reference frame
+                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (double): current mass
-                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
+                flux (Vector3D): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         """
         ...
 
 class IsotropicRadiationClassicalConvention(RadiationSensitive):
     """
-    public class IsotropicRadiationClassicalConvention extends :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
+    public class IsotropicRadiationClassicalConvention extends Object implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
     
         This class represents the features of a simplified spacecraft.
     
         This model uses the classical thermo-optical coefficients Ca for absorption, Cs for specular reflection and Kd for
         diffuse reflection. The equation Ca + Cs + Cd = 1 always holds.
     
-        A less standard set of coefficients α = Ca for absorption and τ = Cs/(1-Ca) for specular reflection is implemented in
-        the sister class :class:`~org.orekit.forces.radiation.IsotropicRadiationCNES95Convention`.
+        A less standard set of coefficients ÃŽÂ± = Ca for absorption and Ã�â€ž = Cs/(1-Ca) for specular reflection is
+        implemented in the sister class :class:`~org.orekit.forces.radiation.IsotropicRadiationCNES95Convention`.
     
         Since:
             7.1
@@ -400,20 +397,19 @@ class IsotropicRadiationClassicalConvention(RadiationSensitive):
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
-                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
+                position (FieldVector3D<T> position): position of spacecraft in reference frame
+                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (T): current mass
-                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                flux (FieldVector3D<T> flux): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         
         """
@@ -424,27 +420,26 @@ class IsotropicRadiationClassicalConvention(RadiationSensitive):
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
-                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): orientation (attitude) of the spacecraft with respect to reference frame
+                position (Vector3D): position of spacecraft in reference frame
+                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (double): current mass
-                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
+                flux (Vector3D): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         """
         ...
 
 class IsotropicRadiationSingleCoefficient(RadiationSensitive):
     """
-    public class IsotropicRadiationSingleCoefficient extends :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
+    public class IsotropicRadiationSingleCoefficient extends Object implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
     
         This class represents the features of a simplified spacecraft.
     
@@ -470,20 +465,19 @@ class IsotropicRadiationSingleCoefficient(RadiationSensitive):
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
-                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
+                position (FieldVector3D<T> position): position of spacecraft in reference frame
+                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (T): current mass
-                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                flux (FieldVector3D<T> flux): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         
         """
@@ -494,20 +488,19 @@ class IsotropicRadiationSingleCoefficient(RadiationSensitive):
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
-                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of spacecraft in reference frame
-                rotation (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): orientation (attitude) of the spacecraft with respect to reference frame
+                position (Vector3D): position of spacecraft in reference frame
+                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
                 mass (double): current mass
-                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
+                flux (Vector3D): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
         
         """
         ...
@@ -571,10 +564,10 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
             Get eclipse ratio between to bodies seen from a specific object. Ratio is in [0-1].
         
             Parameters:
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the satellite's position in the selected frame
-                occultingPosition (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the position of the occulting object
+                position (Vector3D): the satellite's position in the selected frame
+                occultingPosition (Vector3D): the position of the occulting object
                 occultingRadius (double): the mean radius of the occulting object
-                occultedPosition (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the position of the occulted object
+                occultedPosition (Vector3D): the position of the occulted object
                 occultedRadius (double): the mean radius of the occulted object
         
             Returns:
@@ -588,10 +581,10 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
             Get eclipse ratio between to bodies seen from a specific object. Ratio is in [0-1].
         
             Parameters:
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): the satellite's position in the selected frame
-                occultingPosition (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> occultingPosition): the position of the occulting object
+                position (FieldVector3D<T> position): the satellite's position in the selected frame
+                occultingPosition (FieldVector3D<T> occultingPosition): the position of the occulting object
                 occultingRadius (T): the mean radius of the occulting object
-                occultedPosition (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> occultedPosition): the position of the occulted object
+                occultedPosition (FieldVector3D<T> occultedPosition): the position of the occulted object
                 occultedRadius (T): the mean radius of the occulted object
         
             Returns:
@@ -607,7 +600,7 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
             Get the lighting ratio ([0-1]). Considers only central body as occulting body.
         
             Parameters:
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the satellite's position in the selected frame.
+                position (Vector3D): the satellite's position in the selected frame.
                 frame (:class:`~org.orekit.frames.Frame`): in which is defined the position
                 date (:class:`~org.orekit.time.AbsoluteDate`): the date
         
@@ -625,7 +618,7 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
             Get the lighting ratio ([0-1]). Considers only central body as occulting body.
         
             Parameters:
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): the satellite's position in the selected frame.
+                position (FieldVector3D<T> position): the satellite's position in the selected frame.
                 frame (:class:`~org.orekit.frames.Frame`): in which is defined the position
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): the date
         
@@ -646,7 +639,7 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
             Get the total lighting ratio ([0-1]). This method considers every occulting bodies.
         
             Parameters:
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the satellite's position in the selected frame.
+                position (Vector3D): the satellite's position in the selected frame.
                 frame (:class:`~org.orekit.frames.Frame`): in which is defined the position
                 date (:class:`~org.orekit.time.AbsoluteDate`): the date
         
@@ -661,7 +654,7 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
             Get the total lighting ratio ([0-1]). This method considers every occulting bodies.
         
             Parameters:
-                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): the satellite's position in the selected frame.
+                position (FieldVector3D<T> position): the satellite's position in the selected frame.
                 frame (:class:`~org.orekit.frames.Frame`): in which is defined the position
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): the date
         
@@ -684,4 +677,3 @@ class __module_protocol__(typing.Protocol):
     KnockeRediffusedForceModel: typing.Type[KnockeRediffusedForceModel]
     RadiationSensitive: typing.Type[RadiationSensitive]
     SolarRadiationPressure: typing.Type[SolarRadiationPressure]
-    class-use: org.orekit.forces.radiation.class-use.__module_protocol__
