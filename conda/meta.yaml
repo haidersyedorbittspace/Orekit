@@ -12,26 +12,27 @@ source:
 build:
   # If this is a new build for the same version, increment the build
   # number. If you do not include this key, it defaults to 0.
-  number: 0
+  number: 2
   script: python -m pip install --no-deps --ignore-installed .
 
 requirements:
   build:
     - python
     - setuptools
+    - numpy
 
   run:
     - jpype1
     - python
+    - numpy
 
 test:
   imports:
-    - orekit
+    - orekit_jpype
 
   source_files:
     - test/*.py
-    - test/orekit-data.zip
-    - test/resources.zip
+    - test/resources
 
 
 about:

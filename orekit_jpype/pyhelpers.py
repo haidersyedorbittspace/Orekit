@@ -16,10 +16,6 @@
 # This document contains classes that are useful for using the orekit
 # library in Python.
 
-from __future__ import absolute_import
-from __future__ import division
-from __future__ import print_function
-
 import shutil
 from datetime import datetime
 
