@@ -1,6 +1,4 @@
 # MANIFEST.in
 
-include *.xls
-include *.csv
-# include jars/orekit-data.zip
+include *.jar
 recursive-include jars *
