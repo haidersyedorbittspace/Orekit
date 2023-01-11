@@ -74,7 +74,7 @@ class AltitudeDetectorTest(unittest.TestCase):
         assert abs(finalState.getPVCoordinates().getPosition().getNorm()-earthRadius -alt)<1e-5
         assert abs(44.079 - finalState.getDate().durationFrom(initialDate))< 1.0e-3
 
-        print(KeplerianPropagator.propagate.__doc__)
+        # print(KeplerianPropagator.propagate.__doc__)
 
         #// propagation to the past
         kepPropagator.resetInitialState(initialState)
