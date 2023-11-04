@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import org.hipparchus
@@ -1751,7 +1758,7 @@ class JPLEphemeridesLoader(org.orekit.data.AbstractSelfFeedingLoader, CelestialB
         @staticmethod
         def valueOf(string: str) -> 'JPLEphemeridesLoader.EphemerisType': ...
         @staticmethod
-        def values() -> typing.List['JPLEphemeridesLoader.EphemerisType']: ...
+        def values() -> typing.MutableSequence['JPLEphemeridesLoader.EphemerisType']: ...
     class RawPVProvider:
         _getRawPV_0__T = typing.TypeVar('_getRawPV_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
         @typing.overload
@@ -3485,7 +3492,7 @@ class PythonIAUPole(IAUPole):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.bodies")``.
 
     BodyShape: typing.Type[BodyShape]

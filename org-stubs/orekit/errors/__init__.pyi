@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.text
@@ -30,7 +37,7 @@ class LocalizedException:
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -400,7 +407,7 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
         """
         ...
     @staticmethod
-    def values() -> typing.List['OrekitMessages']:
+    def values() -> typing.MutableSequence['OrekitMessages']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -484,7 +491,7 @@ class OrekitException(java.lang.RuntimeException, LocalizedException):
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -579,7 +586,7 @@ class OrekitIOException(java.io.IOException, LocalizedException):
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -657,7 +664,7 @@ class OrekitIllegalArgumentException(java.lang.IllegalArgumentException, Localiz
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -735,7 +742,7 @@ class OrekitIllegalStateException(java.lang.IllegalStateException, LocalizedExce
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -813,7 +820,7 @@ class OrekitInternalError(java.lang.IllegalStateException, LocalizedException):
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -891,7 +898,7 @@ class OrekitParseException(java.text.ParseException, LocalizedException):
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -940,7 +947,7 @@ class PythonLocalizedException(LocalizedException):
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -1089,7 +1096,7 @@ class UnsupportedParameterException(OrekitException):
     def __init__(self, string: str, list: java.util.List[org.orekit.utils.ParameterDriver]): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.errors")``.
 
     FrameAncestorException: typing.Type[FrameAncestorException]

@@ -1,8 +1,16 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.net
 import java.util
 import java.util.regex
+import jpype
 import jpype.protocol
 import org.hipparchus
 import org.orekit.bodies
@@ -833,9 +841,9 @@ class FundamentalNutationArguments(java.io.Serializable):
     @typing.overload
     def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, timeScale: org.orekit.time.TimeScale, inputStream: java.io.InputStream, string: str, timeScales: org.orekit.time.TimeScales): ...
     @typing.overload
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, timeScale: org.orekit.time.TimeScale, list: java.util.List[typing.List[float]]): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, timeScale: org.orekit.time.TimeScale, list: java.util.List[typing.Union[typing.List[float], jpype.JArray]]): ...
     @typing.overload
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, timeScale: org.orekit.time.TimeScale, list: java.util.List[typing.List[float]], timeScales: org.orekit.time.TimeScales): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, timeScale: org.orekit.time.TimeScale, list: java.util.List[typing.Union[typing.List[float], jpype.JArray]], timeScales: org.orekit.time.TimeScales): ...
     _evaluateAll_1__T = typing.TypeVar('_evaluateAll_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def evaluateAll(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'BodiesElements':
@@ -932,14 +940,14 @@ class PoissonSeries:
     class CompiledSeries:
         _derivative_1__S = typing.TypeVar('_derivative_1__S', bound=org.hipparchus.CalculusFieldElement)  # <S>
         @typing.overload
-        def derivative(self, bodiesElements: 'BodiesElements') -> typing.List[float]: ...
+        def derivative(self, bodiesElements: 'BodiesElements') -> typing.MutableSequence[float]: ...
         @typing.overload
-        def derivative(self, fieldBodiesElements: 'FieldBodiesElements'[_derivative_1__S]) -> typing.List[_derivative_1__S]: ...
+        def derivative(self, fieldBodiesElements: 'FieldBodiesElements'[_derivative_1__S]) -> typing.MutableSequence[_derivative_1__S]: ...
         _value_1__S = typing.TypeVar('_value_1__S', bound=org.hipparchus.CalculusFieldElement)  # <S>
         @typing.overload
-        def value(self, bodiesElements: 'BodiesElements') -> typing.List[float]: ...
+        def value(self, bodiesElements: 'BodiesElements') -> typing.MutableSequence[float]: ...
         @typing.overload
-        def value(self, fieldBodiesElements: 'FieldBodiesElements'[_value_1__S]) -> typing.List[_value_1__S]: ...
+        def value(self, fieldBodiesElements: 'FieldBodiesElements'[_value_1__S]) -> typing.MutableSequence[_value_1__S]: ...
 
 class PoissonSeriesParser:
     """
@@ -1317,7 +1325,7 @@ class PolynomialParser:
             :code:`SeriesTerm`, :class:`~org.orekit.data.PoissonSeries`, :class:`~org.orekit.data.BodiesElements`
     """
     def __init__(self, char: str, unit: 'PolynomialParser.Unit'): ...
-    def parse(self, string: str) -> typing.List[float]:
+    def parse(self, string: str) -> typing.MutableSequence[float]:
         """
             Parse a polynomial expression.
         
@@ -1346,7 +1354,7 @@ class PolynomialParser:
         @staticmethod
         def valueOf(string: str) -> 'PolynomialParser.Unit': ...
         @staticmethod
-        def values() -> typing.List['PolynomialParser.Unit']: ...
+        def values() -> typing.MutableSequence['PolynomialParser.Unit']: ...
 
 _SimpleTimeStampedTableParser__RowConverter__S = typing.TypeVar('_SimpleTimeStampedTableParser__RowConverter__S', bound=org.orekit.time.TimeStamped)  # <S>
 _SimpleTimeStampedTableParser__T = typing.TypeVar('_SimpleTimeStampedTableParser__T', bound=org.orekit.time.TimeStamped)  # <T>
@@ -1362,7 +1370,7 @@ class SimpleTimeStampedTableParser(typing.Generic[_SimpleTimeStampedTableParser_
     def __init__(self, int: int, rowConverter: 'SimpleTimeStampedTableParser.RowConverter'[_SimpleTimeStampedTableParser__T]): ...
     def parse(self, inputStream: java.io.InputStream, string: str) -> java.util.List[_SimpleTimeStampedTableParser__T]: ...
     class RowConverter(typing.Generic[_SimpleTimeStampedTableParser__RowConverter__S]):
-        def convert(self, doubleArray: typing.List[float]) -> _SimpleTimeStampedTableParser__RowConverter__S: ...
+        def convert(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> _SimpleTimeStampedTableParser__RowConverter__S: ...
 
 class SeriesTerm: ...
 
@@ -2720,7 +2728,7 @@ class PythonAbstractListCrawler(AbstractListCrawler[_PythonAbstractListCrawler__
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.data")``.
 
     AbstractListCrawler: typing.Type[AbstractListCrawler]
