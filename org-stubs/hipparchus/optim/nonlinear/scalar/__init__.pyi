@@ -12,7 +12,7 @@ import typing
 
 class GoalType(java.lang.Enum['GoalType'], org.hipparchus.optim.OptimizationData):
     """
-    public enum GoalType extends Enum<:class:`~org.hipparchus.optim.nonlinear.scalar.GoalType`> implements :class:`~org.hipparchus.optim.OptimizationData`
+    public enum GoalType extends :class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.optim.nonlinear.scalar.GoalType`> implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Goal type for an optimization problem (minimization or maximization of a scalar function.
     """
@@ -30,14 +30,14 @@ class GoalType(java.lang.Enum['GoalType'], org.hipparchus.optim.OptimizationData
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -49,6 +49,7 @@ class GoalType(java.lang.Enum['GoalType'], org.hipparchus.optim.OptimizationData
             iterate over the constants as follows:
         
             .. code-block: java
+            
             
             for (GoalType c : GoalType.values())
                 System.out.println(c);
@@ -62,17 +63,53 @@ class GoalType(java.lang.Enum['GoalType'], org.hipparchus.optim.OptimizationData
         ...
 
 class LeastSquaresConverter(org.hipparchus.analysis.MultivariateFunction):
+    """
+    public class LeastSquaresConverter extends :class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`
+    
+        This class converts :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus` to
+        :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus` when the goal is to minimize them.
+    
+    
+        This class is mostly used when the vectorial objective function represents a theoretical result computed from a point
+        set applied to a model and the models point must be adjusted to fit the theoretical result to some reference
+        observations. The observations may be obtained for example from physical measurements whether the model is built from
+        theoretical considerations.
+    
+    
+        This class computes a possibly weighted squared sum of the residuals, which is a scalar value. The residuals are the
+        difference between the theoretical model (i.e. the output of the vectorial objective function) and the observations. The
+        class implements the :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus` interface and
+        can therefore be minimized by any optimizer supporting scalar objectives functions.This is one way to perform a least
+        square estimation. There are other ways to do this without using this converter, as some optimization algorithms
+        directly support vectorial objective functions.
+    
+    
+        This class support combination of residuals with or without weights and correlations.
+    
+        Also see:
+            :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`,
+            :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`
+    """
     @typing.overload
     def __init__(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, doubleArray: typing.List[float]): ...
     @typing.overload
     def __init__(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
     @typing.overload
     def __init__(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, doubleArray: typing.List[float], realMatrix: org.hipparchus.linear.RealMatrix): ...
-    def value(self, doubleArray: typing.List[float]) -> float: ...
+    def value(self, doubleArray: typing.List[float]) -> float:
+        """
+        
+            Specified by:
+                :meth:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus` in
+                interface :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`
+        
+        
+        """
+        ...
 
 class LineSearch:
     """
-    public class LineSearch extends Object
+    public class LineSearch extends :class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class for finding the minimum of the objective function along a given direction.
     """
@@ -89,22 +126,55 @@ class LineSearch:
                 the optimum.
         
             Raises:
-                : if the number of evaluations is exceeded.
+                :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`: if the number of evaluations is exceeded.
         
         
         """
         ...
 
 class MultiStartMultivariateOptimizer(org.hipparchus.optim.BaseMultiStartMultivariateOptimizer[org.hipparchus.optim.PointValuePair]):
+    """
+    public class MultiStartMultivariateOptimizer extends :class:`~org.hipparchus.optim.BaseMultiStartMultivariateOptimizer`<:class:`~org.hipparchus.optim.PointValuePair`>
+    
+        Multi-start optimizer. This class wraps an optimizer in order to use it several times in turn with different starting
+        points (trying to avoid being trapped in a local extremum when looking for a global one).
+    """
     def __init__(self, multivariateOptimizer: 'MultivariateOptimizer', int: int, randomVectorGenerator: org.hipparchus.random.RandomVectorGenerator): ...
-    def getOptima(self) -> typing.List[org.hipparchus.optim.PointValuePair]: ...
+    def getOptima(self) -> typing.List[org.hipparchus.optim.PointValuePair]:
+        """
+            Gets all the optima found during the last call to :code:`optimize`. The optimizer stores all the optima found during a
+            set of restarts. The :code:`optimize` method returns the best point only. This method returns all the points found at
+            the end of each starts, including the best one already returned by the :code:`optimize` method.
+        
+        
+            The returned array as one element for each start as specified in the constructor. It is ordered with the results from
+            the runs that did converge first, sorted from best to worst objective value (i.e in ascending order if minimizing and in
+            descending order if maximizing), followed by :code:`null` elements corresponding to the runs that did not converge. This
+            means all elements will be :code:`null` if the :code:`optimize` method did throw an exception. This also means that if
+            the first element is not :code:`null`, it is the best point found across all starts.
+        
+        
+            The behaviour is undefined if this method is called before :code:`optimize`; it will likely throw
+            :code:`NullPointerException`.
+        
+            Specified by:
+                :meth:`~org.hipparchus.optim.BaseMultiStartMultivariateOptimizer.getOptima` in
+                class :class:`~org.hipparchus.optim.BaseMultiStartMultivariateOptimizer`
+        
+            Returns:
+                an array containing the optima sorted from best to worst.
+        
+        
+        """
+        ...
 
 class MultivariateFunctionMappingAdapter(org.hipparchus.analysis.MultivariateFunction):
     """
-    public class MultivariateFunctionMappingAdapter extends Object implements MultivariateFunction
+    public class MultivariateFunctionMappingAdapter extends :class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`
     
     
-        Adapter for mapping bounded null to unbounded ones.
+        Adapter for mapping bounded :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus` to
+        unbounded ones.
     
         This adapter can be used to wrap functions subject to simple bounds on parameters so they can be used by optimizers that
         do *not* directly support simple bounds.
@@ -113,15 +183,19 @@ class MultivariateFunctionMappingAdapter(org.hipparchus.analysis.MultivariateFun
         :code:`value` method is called with argument array :code:`point`, the elements array will fulfill requirement
         :code:`lower[i] <= point[i] <= upper[i]` for all i. Some of the components may be unbounded or bounded only on one side
         if the corresponding bound is set to an infinite value. The optimizer will not manage the user function by itself, but
-        it will handle this adapter and it is this adapter that will take care the bounds are fulfilled. The adapter null method
-        will be called by the optimizer with unbound parameters, and the adapter will map the unbounded value to the bounded
-        range using appropriate functions like null for double bounded elements for example.
+        it will handle this adapter and it is this adapter that will take care the bounds are fulfilled. The adapter
+        :meth:`~org.hipparchus.optim.nonlinear.scalar.MultivariateFunctionMappingAdapter.value` method will be called by the
+        optimizer with unbound parameters, and the adapter will map the unbounded value to the bounded range using appropriate
+        functions like :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus` for double bounded
+        elements for example.
     
         As the optimizer sees only unbounded parameters, it should be noted that the start point or simplex expected by the
-        optimizer should be unbounded, so the user is responsible for converting his bounded point to unbounded by calling null
-        before providing them to the optimizer. For the same reason, the point returned by the
+        optimizer should be unbounded, so the user is responsible for converting his bounded point to unbounded by calling
+        :meth:`~org.hipparchus.optim.nonlinear.scalar.MultivariateFunctionMappingAdapter.boundedToUnbounded` before providing
+        them to the optimizer. For the same reason, the point returned by the
         :meth:`~org.hipparchus.optim.BaseMultivariateOptimizer.optimize` method is unbounded. So to convert this point to
-        bounded, users must call null by themselves!
+        bounded, users must call
+        :meth:`~org.hipparchus.optim.nonlinear.scalar.MultivariateFunctionMappingAdapter.unboundedToBounded` by themselves!
     
         This adapter is only a poor man solution to simple bounds optimization constraints that can be used with simple
         optimizers like :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.SimplexOptimizer`. A better solution is to use an
@@ -170,7 +244,8 @@ class MultivariateFunctionMappingAdapter(org.hipparchus.analysis.MultivariateFun
             function using the bounded point.
         
             Specified by:
-                 in interface 
+                :meth:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus` in
+                interface :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`
         
             Parameters:
                 point (double[]): unbounded value
@@ -179,6 +254,7 @@ class MultivariateFunctionMappingAdapter(org.hipparchus.analysis.MultivariateFun
                 underlying function value
         
             Also see:
+                :meth:`~org.hipparchus.optim.nonlinear.scalar.MultivariateFunctionMappingAdapter.unboundedToBounded`
         
         
         """
@@ -186,10 +262,11 @@ class MultivariateFunctionMappingAdapter(org.hipparchus.analysis.MultivariateFun
 
 class MultivariateFunctionPenaltyAdapter(org.hipparchus.analysis.MultivariateFunction):
     """
-    public class MultivariateFunctionPenaltyAdapter extends Object implements MultivariateFunction
+    public class MultivariateFunctionPenaltyAdapter extends :class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`
     
     
-        Adapter extending bounded null to an unbouded domain using a penalty function.
+        Adapter extending bounded :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus` to an
+        unbouded domain using a penalty function.
     
         This adapter can be used to wrap functions subject to simple bounds on parameters so they can be used by optimizers that
         do *not* directly support simple bounds.
@@ -198,10 +275,11 @@ class MultivariateFunctionPenaltyAdapter(org.hipparchus.analysis.MultivariateFun
         :code:`value` method is called with argument array :code:`point`, the elements array will fulfill requirement
         :code:`lower[i] <= point[i] <= upper[i]` for all i. Some of the components may be unbounded or bounded only on one side
         if the corresponding bound is set to an infinite value. The optimizer will not manage the user function by itself, but
-        it will handle this adapter and it is this adapter that will take care the bounds are fulfilled. The adapter null method
-        will be called by the optimizer with unbound parameters, and the adapter will check if the parameters is within range or
-        not. If it is in range, then the underlying user function will be called, and if it is not the value of a penalty
-        function will be returned instead.
+        it will handle this adapter and it is this adapter that will take care the bounds are fulfilled. The adapter
+        :meth:`~org.hipparchus.optim.nonlinear.scalar.MultivariateFunctionPenaltyAdapter.value` method will be called by the
+        optimizer with unbound parameters, and the adapter will check if the parameters is within range or not. If it is in
+        range, then the underlying user function will be called, and if it is not the value of a penalty function will be
+        returned instead.
     
         This adapter is only a poor-man's solution to simple bounds optimization constraints that can be used with simple
         optimizers like :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.SimplexOptimizer`. A better solution is to use an
@@ -223,7 +301,8 @@ class MultivariateFunctionPenaltyAdapter(org.hipparchus.analysis.MultivariateFun
             compute a replacement value using the offset and scale if bounds are violated, without calling the function at all.
         
             Specified by:
-                 in interface 
+                :meth:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus` in
+                interface :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`
         
             Parameters:
                 point (double[]): unbounded point
@@ -253,13 +332,14 @@ class MultivariateOptimizer(org.hipparchus.optim.BaseMultivariateOptimizer[org.h
                 the objective function value at the specified point.
         
             Raises:
-                : if the maximal number of evaluations is exceeded.
+                :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`: if the maximal number of evaluations is exceeded.
         
         
         """
         ...
     def getGoalType(self) -> GoalType:
         """
+            Get optimization type.
         
             Returns:
                 the optimization type.
@@ -274,7 +354,7 @@ class MultivariateOptimizer(org.hipparchus.optim.BaseMultivariateOptimizer[org.h
 
 class ObjectiveFunction(org.hipparchus.optim.OptimizationData):
     """
-    public class ObjectiveFunction extends Object implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class ObjectiveFunction extends :class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Scalar function to be optimized.
     """
@@ -292,7 +372,7 @@ class ObjectiveFunction(org.hipparchus.optim.OptimizationData):
 
 class ObjectiveFunctionGradient(org.hipparchus.optim.OptimizationData):
     """
-    public class ObjectiveFunctionGradient extends Object implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class ObjectiveFunctionGradient extends :class:`~org.hipparchus.optim.nonlinear.scalar.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Gradient of the scalar function to be optimized.
     """

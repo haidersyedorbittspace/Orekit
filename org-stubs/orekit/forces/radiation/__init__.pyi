@@ -2,8 +2,8 @@ import java.util
 import java.util.stream
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
+import org.orekit.bodies
 import org.orekit.forces
-import org.orekit.frames
 import org.orekit.propagation
 import org.orekit.propagation.events
 import org.orekit.time
@@ -12,9 +12,9 @@ import typing
 
 
 
-class AbstractRadiationForceModel(org.orekit.forces.AbstractForceModel):
+class AbstractRadiationForceModel(org.orekit.forces.ForceModel):
     """
-    public abstract class AbstractRadiationForceModel extends :class:`~org.orekit.forces.AbstractForceModel`
+    public abstract class AbstractRadiationForceModel extends :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.ForceModel`
     
         Base class for radiation force models.
     
@@ -24,20 +24,44 @@ class AbstractRadiationForceModel(org.orekit.forces.AbstractForceModel):
         Also see:
             :class:`~org.orekit.forces.radiation.SolarRadiationPressure`, :class:`~org.orekit.forces.radiation.ECOM2`
     """
-    def addOccultingBody(self, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double: float) -> None:
+    @typing.overload
+    def addOccultingBody(self, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid) -> None:
         """
-            Add a new occulting body. Central body is already considered, it shall not be added this way.
+            Add a new occulting body.
+        
+            Central body is already considered, it shall not be added this way.
         
             Parameters:
                 provider (:class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`): body PV provider
                 radius (double): body mean radius
         
+            Also see:
+                :meth:`~org.orekit.forces.radiation.AbstractRadiationForceModel.addOccultingBody`
+        
+            Add a new occulting body.
+        
+            Central body is already considered, it shall not be added this way.
+        
+            Parameters:
+                occulting (:class:`~org.orekit.bodies.OneAxisEllipsoid`): occulting body to add
+        
+            Since:
+                12.0
+        
+            Also see:
+                :meth:`~org.orekit.forces.radiation.AbstractRadiationForceModel.addOccultingBody`
+        
         
         """
         ...
+    @typing.overload
+    def addOccultingBody(self, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double: float) -> None: ...
     def dependsOnPositionOnly(self) -> bool:
         """
             Check if force models depends on position only.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
                 true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
@@ -46,24 +70,21 @@ class AbstractRadiationForceModel(org.orekit.forces.AbstractForceModel):
         
         """
         ...
-    def getEquatorialRadius(self) -> float:
-        """
-            Getter for equatorial radius.
-        
-            Returns:
-                central body equatorial radius
-        
-        
-        """
-        ...
-    def getEventsDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]: ...
-    def getOtherOccultingBodies(self) -> java.util.Map[org.orekit.utils.ExtendedPVCoordinatesProvider, float]: ...
+    @typing.overload
+    def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    @typing.overload
+    def getEventDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    _getFieldEventDetectors_0__T = typing.TypeVar('_getFieldEventDetectors_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _getFieldEventDetectors_1__T = typing.TypeVar('_getFieldEventDetectors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_0__T], list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_0__T]]: ...
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_1__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_1__T]]: ...
+    def getOccultingBodies(self) -> java.util.List[org.orekit.utils.OccultationEngine]: ...
 
-class KnockeRediffusedForceModel(org.orekit.forces.AbstractForceModel):
+class KnockeRediffusedForceModel(org.orekit.forces.ForceModel):
     """
-    public class KnockeRediffusedForceModel extends :class:`~org.orekit.forces.AbstractForceModel`
+    public class KnockeRediffusedForceModel extends :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.ForceModel`
     
         The Knocke Earth Albedo and IR emission force model.
     
@@ -93,9 +114,12 @@ class KnockeRediffusedForceModel(org.orekit.forces.AbstractForceModel):
         """
             Compute acceleration.
         
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+        
             Parameters:
                 s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current state information: date, kinematics, attitude
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
                 acceleration in same frame as state
@@ -108,9 +132,12 @@ class KnockeRediffusedForceModel(org.orekit.forces.AbstractForceModel):
         """
             Compute acceleration.
         
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+        
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
                 acceleration in same frame as state
@@ -121,6 +148,9 @@ class KnockeRediffusedForceModel(org.orekit.forces.AbstractForceModel):
         """
             Check if force models depends on position only.
         
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
+        
             Returns:
                 true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
                 attitude
@@ -128,9 +158,6 @@ class KnockeRediffusedForceModel(org.orekit.forces.AbstractForceModel):
         
         """
         ...
-    def getEventsDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
 
 class RadiationSensitive:
@@ -142,9 +169,23 @@ class RadiationSensitive:
         Also see:
             :class:`~org.orekit.forces.radiation.SolarRadiationPressure`
     """
+    GLOBAL_RADIATION_FACTOR: typing.ClassVar[str] = ...
+    """
+    static final :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` GLOBAL_RADIATION_FACTOR
+    
+        Parameter name for global multiplicative factor.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     ABSORPTION_COEFFICIENT: typing.ClassVar[str] = ...
     """
-    static final String ABSORPTION_COEFFICIENT
+    static final :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ABSORPTION_COEFFICIENT
     
         Parameter name for absorption coefficient.
     
@@ -155,7 +196,7 @@ class RadiationSensitive:
     """
     REFLECTION_COEFFICIENT: typing.ClassVar[str] = ...
     """
-    static final String REFLECTION_COEFFICIENT
+    static final :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` REFLECTION_COEFFICIENT
     
         Parameter name for reflection coefficient.
     
@@ -167,41 +208,39 @@ class RadiationSensitive:
     def getRadiationParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _radiationPressureAcceleration_0__T = typing.TypeVar('_radiationPressureAcceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def radiationPressureAcceleration(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_radiationPressureAcceleration_0__T], frame: org.orekit.frames.Frame, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_radiationPressureAcceleration_0__T], t: _radiationPressureAcceleration_0__T, fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], tArray: typing.List[_radiationPressureAcceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T]:
+    def radiationPressureAcceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_radiationPressureAcceleration_0__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], tArray: typing.List[_radiationPressureAcceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T]:
         """
             Compute the acceleration due to radiation pressure.
         
             Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-                frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (FieldVector3D<T> position): position of spacecraft in reference frame
-                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
-                mass (T): current mass
-                flux (FieldVector3D<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+        
+            Since:
+                12.0
         
         
         """
         ...
     @typing.overload
-    def radiationPressureAcceleration(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, double: float, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def radiationPressureAcceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Compute the acceleration due to radiation pressure.
         
             Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (Vector3D): position of spacecraft in reference frame
-                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
-                mass (double): current mass
-                flux (Vector3D): radiation flux in the same inertial frame as spacecraft orbit
+                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+        
+            Since:
+                12.0
         
         """
         ...
@@ -212,10 +251,10 @@ class ECOM2(AbstractRadiationForceModel):
     
         The Empirical CODE Orbit Model 2 (ECOM2) of the Center for Orbit Determination in Europe (CODE).
     
-        The drag acceleration is computed as follows : Î³ = Î³ :sub:`0` + D(u)e :sub:`D` + Y(u)e :sub:`Y` + B(u)e :sub:`B`
+        The drag acceleration is computed as follows : γ = γ :sub:`0` + D(u)e :sub:`D` + Y(u)e :sub:`Y` + B(u)e :sub:`B`
     
-        In the above equation, ÃŽÂ³ :sub:`0` is a selectable a priori model. Since 2013, no a priori model is used for CODE IGS
-        contribution (i.e. ÃŽÂ³ :sub:`0` = 0). Moreover, u denotes the satellite's argument of latitude.
+        In the above equation, γ :sub:`0` is a selectable a priori model. Since 2013, no a priori model is used for CODE IGS
+        contribution (i.e. γ :sub:`0` = 0). Moreover, u denotes the satellite's argument of latitude.
     
         D(u), Y(u) and B(u) are three functions of the ECOM2 model that can be represented as Fourier series. The coefficients
         of the Fourier series are estimated during the estimation process. he ECOM2 model has user-defines upper limits *nD* and
@@ -241,13 +280,13 @@ class ECOM2(AbstractRadiationForceModel):
             10.2
     
         Also see:
-            "Arnold, Daniel, et al, CODEÃ¢â‚¬â„¢s new solar radiation pressure model for GNSS orbit determination, Journal of
-            geodesy 89.8 (2015): 775-791.", "Tzu-Pang tseng and Michael Moore, Impact of solar radiation pressure mis-modeling on
-            GNSS satellite orbit determination, IGS Worshop, Wuhan, China, 2018."
+            "Arnold, Daniel, et al, CODE’s new solar radiation pressure model for GNSS orbit determination, Journal of geodesy
+            89.8 (2015): 775-791.", "Tzu-Pang tseng and Michael Moore, Impact of solar radiation pressure mis-modeling on GNSS
+            satellite orbit determination, IGS Worshop, Wuhan, China, 2018."
     """
     ECOM_COEFFICIENT: typing.ClassVar[str] = ...
     """
-    public static final String ECOM_COEFFICIENT
+    public static final :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ECOM_COEFFICIENT
     
         Parameter name for ECOM model coefficients enabling Jacobian processing.
     
@@ -265,7 +304,7 @@ class ECOM2(AbstractRadiationForceModel):
         
             Parameters:
                 s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current state information: date, kinematics, attitude
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
                 acceleration in same frame as state
@@ -280,7 +319,7 @@ class ECOM2(AbstractRadiationForceModel):
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
                 acceleration in same frame as state
@@ -291,23 +330,23 @@ class ECOM2(AbstractRadiationForceModel):
 
 class IsotropicRadiationCNES95Convention(RadiationSensitive):
     """
-    public class IsotropicRadiationCNES95Convention extends Object implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
+    public class IsotropicRadiationCNES95Convention extends :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
     
         This class represents the features of a simplified spacecraft.
     
         This model uses the coefficients described in the collective book edited by CNES in 1995: Spaceflight Dynamics (part I),
-        in section 5.2.2.1.3.1 (page 296 of the English edition). The absorption coefficient is called ÃŽÂ± and the specular
-        reflection coefficient is called Ã�â€ž. A comment in section 5.2.2.1.3.2 of the same book reads:
+        in section 5.2.2.1.3.1 (page 296 of the English edition). The absorption coefficient is called α and the specular
+        reflection coefficient is called τ. A comment in section 5.2.2.1.3.2 of the same book reads:
     
         .. code-block: java
         
          Some authors prefer to express thermo-optical properties for surfaces
-         using the following coefficients: Ka = Î±, Ks = (1-Î±)Ï„, Kd = (1-Î±)(1-Ï„)
+         using the following coefficients: Ka = α, Ks = (1-α)τ, Kd = (1-α)(1-τ)
          
     
         Ka is the same absorption coefficient, and Ks is also called specular reflection coefficient, which leads to a
         confusion. In fact, as the Ka, Ks and Kd coefficients are the most frequently used ones (using the names Ca, Cs and Cd),
-        when speaking about reflection coefficients, it is more often Cd that is considered rather than Ã�â€ž.
+        when speaking about reflection coefficients, it is more often Cd that is considered rather than τ.
     
         The classical set of coefficients Ca, Cs, and Cd are implemented in the sister class
         :class:`~org.orekit.forces.radiation.IsotropicRadiationClassicalConvention`, which should probably be preferred to this
@@ -324,62 +363,56 @@ class IsotropicRadiationCNES95Convention(RadiationSensitive):
     def getRadiationParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _radiationPressureAcceleration_0__T = typing.TypeVar('_radiationPressureAcceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def radiationPressureAcceleration(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_radiationPressureAcceleration_0__T], frame: org.orekit.frames.Frame, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_radiationPressureAcceleration_0__T], t: _radiationPressureAcceleration_0__T, fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], tArray: typing.List[_radiationPressureAcceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T]:
+    def radiationPressureAcceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_radiationPressureAcceleration_0__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], tArray: typing.List[_radiationPressureAcceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T]:
         """
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
+                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-                frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (FieldVector3D<T> position): position of spacecraft in reference frame
-                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
-                mass (T): current mass
-                flux (FieldVector3D<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
         
         
         """
         ...
     @typing.overload
-    def radiationPressureAcceleration(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, double: float, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def radiationPressureAcceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
+                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (Vector3D): position of spacecraft in reference frame
-                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
-                mass (double): current mass
-                flux (Vector3D): radiation flux in the same inertial frame as spacecraft orbit
+                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
         
         """
         ...
 
 class IsotropicRadiationClassicalConvention(RadiationSensitive):
     """
-    public class IsotropicRadiationClassicalConvention extends Object implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
+    public class IsotropicRadiationClassicalConvention extends :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
     
         This class represents the features of a simplified spacecraft.
     
-        This model uses the classical thermo-optical coefficients Ca for absorption, Cs for specular reflection and Kd for
+        This model uses the classical thermo-optical coefficients Ca for absorption, Cs for specular reflection and Cd for
         diffuse reflection. The equation Ca + Cs + Cd = 1 always holds.
     
-        A less standard set of coefficients ÃŽÂ± = Ca for absorption and Ã�â€ž = Cs/(1-Ca) for specular reflection is
-        implemented in the sister class :class:`~org.orekit.forces.radiation.IsotropicRadiationCNES95Convention`.
+        A less standard set of coefficients α = Ca for absorption and τ = Cs/(1-Ca) for specular reflection is implemented in
+        the sister class :class:`~org.orekit.forces.radiation.IsotropicRadiationCNES95Convention`.
     
         Since:
             7.1
@@ -392,54 +425,48 @@ class IsotropicRadiationClassicalConvention(RadiationSensitive):
     def getRadiationParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _radiationPressureAcceleration_0__T = typing.TypeVar('_radiationPressureAcceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def radiationPressureAcceleration(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_radiationPressureAcceleration_0__T], frame: org.orekit.frames.Frame, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_radiationPressureAcceleration_0__T], t: _radiationPressureAcceleration_0__T, fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], tArray: typing.List[_radiationPressureAcceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T]:
+    def radiationPressureAcceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_radiationPressureAcceleration_0__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], tArray: typing.List[_radiationPressureAcceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T]:
         """
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
+                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-                frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (FieldVector3D<T> position): position of spacecraft in reference frame
-                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
-                mass (T): current mass
-                flux (FieldVector3D<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
         
         
         """
         ...
     @typing.overload
-    def radiationPressureAcceleration(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, double: float, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def radiationPressureAcceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
+                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (Vector3D): position of spacecraft in reference frame
-                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
-                mass (double): current mass
-                flux (Vector3D): radiation flux in the same inertial frame as spacecraft orbit
+                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
         
         """
         ...
 
 class IsotropicRadiationSingleCoefficient(RadiationSensitive):
     """
-    public class IsotropicRadiationSingleCoefficient extends Object implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
+    public class IsotropicRadiationSingleCoefficient extends :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
     
         This class represents the features of a simplified spacecraft.
     
@@ -460,50 +487,167 @@ class IsotropicRadiationSingleCoefficient(RadiationSensitive):
     def getRadiationParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _radiationPressureAcceleration_0__T = typing.TypeVar('_radiationPressureAcceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def radiationPressureAcceleration(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_radiationPressureAcceleration_0__T], frame: org.orekit.frames.Frame, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_radiationPressureAcceleration_0__T], t: _radiationPressureAcceleration_0__T, fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], tArray: typing.List[_radiationPressureAcceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T]:
+    def radiationPressureAcceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_radiationPressureAcceleration_0__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T], tArray: typing.List[_radiationPressureAcceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_0__T]:
         """
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
+                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-                frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (FieldVector3D<T> position): position of spacecraft in reference frame
-                rotation (FieldRotation<T> rotation): orientation (attitude) of the spacecraft with respect to reference frame
-                mass (T): current mass
-                flux (FieldVector3D<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (T[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
         
         
         """
         ...
     @typing.overload
-    def radiationPressureAcceleration(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, double: float, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def radiationPressureAcceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Compute the acceleration due to radiation pressure.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
+                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
         
             Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): inertial reference frame for state (both orbit and attitude)
-                position (Vector3D): position of spacecraft in reference frame
-                rotation (Rotation): orientation (attitude) of the spacecraft with respect to reference frame
-                mass (double): current mass
-                flux (Vector3D): radiation flux in the same inertial frame as spacecraft orbit
+                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
                 parameters (double[]): values of the force model parameters
         
             Returns:
-                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/sÂ²)
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
         
         """
         ...
+
+class PythonAbstractRadiationForceModel(AbstractRadiationForceModel):
+    """
+    public class PythonAbstractRadiationForceModel extends :class:`~org.orekit.forces.radiation.AbstractRadiationForceModel`
+    """
+    def __init__(self, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
+    _acceleration_1__T = typing.TypeVar('_acceleration_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Compute acceleration.
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
+                parameters (double[]): values of the force model parameters at state date, only 1 value for each parameterDriver
+        
+            Returns:
+                acceleration in same frame as state
+        
+        """
+        ...
+    @typing.overload
+    def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_1__T], tArray: typing.List[_acceleration_1__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_1__T]:
+        """
+            Compute acceleration.
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current state information: date, kinematics, attitude
+                parameters (T[]): values of the force model parameters at state date, only 1 value for each parameterDriver
+        
+            Returns:
+                acceleration in same frame as state
+        
+        
+        """
+        ...
+    _acceleration_FT__T = typing.TypeVar('_acceleration_FT__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def acceleration_FT(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_FT__T], tArray: typing.List[_acceleration_FT__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_FT__T]: ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None: ...
+    @typing.overload
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Initialize the force model at the start of propagation. This method will be called before any calls to
+            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`,
+            :meth:`~org.orekit.forces.ForceModel.acceleration` or :meth:`~org.orekit.forces.ForceModel.acceleration`
+        
+            The default implementation of this method does nothing.
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+        
+        """
+        ...
+
+class PythonRadiationSensitive(RadiationSensitive):
+    """
+    public class PythonRadiationSensitive extends :class:`~org.orekit.forces.radiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.radiation.RadiationSensitive`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getRadiationParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    def pythonDecRef(self) -> None: ...
+    @typing.overload
+    def pythonExtension(self) -> int: ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+        public long pythonExtension()
+        
+        
+        """
+        ...
+    _radiationPressureAcceleration_1__T = typing.TypeVar('_radiationPressureAcceleration_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def radiationPressureAcceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Description copied from
+            interface: :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration`
+            Compute the acceleration due to radiation pressure.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
+                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): radiation flux in the same inertial frame as spacecraft orbit
+                parameters (double[]): values of the force model parameters
+        
+            Returns:
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+        
+        """
+        ...
+    @typing.overload
+    def radiationPressureAcceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_radiationPressureAcceleration_1__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_1__T], tArray: typing.List[_radiationPressureAcceleration_1__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_1__T]:
+        """
+            Description copied from
+            interface: :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration`
+            Compute the acceleration due to radiation pressure.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.radiation.RadiationSensitive.radiationPressureAcceleration` in
+                interface :class:`~org.orekit.forces.radiation.RadiationSensitive`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state
+                flux (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> flux): radiation flux in the same inertial frame as spacecraft orbit
+                parameters (T[]): values of the force model parameters
+        
+            Returns:
+                spacecraft acceleration in the same inertial frame as spacecraft orbit (m/s²)
+        
+        
+        """
+        ...
+    _radiationPressureAcceleration_FFT__T = typing.TypeVar('_radiationPressureAcceleration_FFT__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def radiationPressureAcceleration_FFT(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_radiationPressureAcceleration_FFT__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_FFT__T], tArray: typing.List[_radiationPressureAcceleration_FFT__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_radiationPressureAcceleration_FFT__T]: ...
 
 class SolarRadiationPressure(AbstractRadiationForceModel):
     """
@@ -524,9 +668,9 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
         :code:`srp.addOccultingBody(CelestialBodyFactory.getMoon(), Constants.MOON_EQUATORIAL_RADIUS);`
     """
     @typing.overload
-    def __init__(self, double: float, double2: float, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double3: float, radiationSensitive: RadiationSensitive): ...
+    def __init__(self, double: float, double2: float, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: RadiationSensitive): ...
     @typing.overload
-    def __init__(self, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double: float, radiationSensitive: RadiationSensitive): ...
+    def __init__(self, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: RadiationSensitive): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.List[_acceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
@@ -535,7 +679,7 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
         
             Parameters:
                 s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current state information: date, kinematics, attitude
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
                 acceleration in same frame as state
@@ -550,59 +694,21 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
                 acceleration in same frame as state
         
         """
         ...
-    _getGeneralEclipseRatio_1__T = typing.TypeVar('_getGeneralEclipseRatio_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getGeneralEclipseRatio(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, vector3D3: org.hipparchus.geometry.euclidean.threed.Vector3D, double2: float) -> float:
-        """
-            Get eclipse ratio between to bodies seen from a specific object. Ratio is in [0-1].
-        
-            Parameters:
-                position (Vector3D): the satellite's position in the selected frame
-                occultingPosition (Vector3D): the position of the occulting object
-                occultingRadius (double): the mean radius of the occulting object
-                occultedPosition (Vector3D): the position of the occulted object
-                occultedRadius (double): the mean radius of the occulted object
-        
-            Returns:
-                eclipse ratio
-        
-        """
-        ...
-    @typing.overload
-    def getGeneralEclipseRatio(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getGeneralEclipseRatio_1__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getGeneralEclipseRatio_1__T], t: _getGeneralEclipseRatio_1__T, fieldVector3D3: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getGeneralEclipseRatio_1__T], t2: _getGeneralEclipseRatio_1__T) -> _getGeneralEclipseRatio_1__T:
-        """
-            Get eclipse ratio between to bodies seen from a specific object. Ratio is in [0-1].
-        
-            Parameters:
-                position (FieldVector3D<T> position): the satellite's position in the selected frame
-                occultingPosition (FieldVector3D<T> occultingPosition): the position of the occulting object
-                occultingRadius (T): the mean radius of the occulting object
-                occultedPosition (FieldVector3D<T> occultedPosition): the position of the occulted object
-                occultedRadius (T): the mean radius of the occulted object
-        
-            Returns:
-                eclipse ratio
-        
-        
-        """
-        ...
     _getLightingRatio_1__T = typing.TypeVar('_getLightingRatio_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getLightingRatio(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+    def getLightingRatio(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
-            Get the lighting ratio ([0-1]). Considers only central body as occulting body.
+            Get the lighting ratio ([0-1]).
         
             Parameters:
-                position (Vector3D): the satellite's position in the selected frame.
-                frame (:class:`~org.orekit.frames.Frame`): in which is defined the position
-                date (:class:`~org.orekit.time.AbsoluteDate`): the date
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
         
             Returns:
                 lighting ratio
@@ -613,14 +719,12 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
         """
         ...
     @typing.overload
-    def getLightingRatio(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getLightingRatio_1__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getLightingRatio_1__T]) -> _getLightingRatio_1__T:
+    def getLightingRatio(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getLightingRatio_1__T]) -> _getLightingRatio_1__T:
         """
-            Get the lighting ratio ([0-1]). Considers only central body as occulting body.
+            Get the lighting ratio ([0-1]).
         
             Parameters:
-                position (FieldVector3D<T> position): the satellite's position in the selected frame.
-                frame (:class:`~org.orekit.frames.Frame`): in which is defined the position
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): the date
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): spacecraft state
         
             Returns:
                 lighting ratio
@@ -632,38 +736,6 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
         """
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    _getTotalLightingRatio_1__T = typing.TypeVar('_getTotalLightingRatio_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getTotalLightingRatio(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
-        """
-            Get the total lighting ratio ([0-1]). This method considers every occulting bodies.
-        
-            Parameters:
-                position (Vector3D): the satellite's position in the selected frame.
-                frame (:class:`~org.orekit.frames.Frame`): in which is defined the position
-                date (:class:`~org.orekit.time.AbsoluteDate`): the date
-        
-            Returns:
-                lighting ratio
-        
-        """
-        ...
-    @typing.overload
-    def getTotalLightingRatio(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getTotalLightingRatio_1__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTotalLightingRatio_1__T]) -> _getTotalLightingRatio_1__T:
-        """
-            Get the total lighting ratio ([0-1]). This method considers every occulting bodies.
-        
-            Parameters:
-                position (FieldVector3D<T> position): the satellite's position in the selected frame.
-                frame (:class:`~org.orekit.frames.Frame`): in which is defined the position
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): the date
-        
-            Returns:
-                lighting rati
-        
-        
-        """
-        ...
 
 
 class __module_protocol__(typing.Protocol):
@@ -675,5 +747,7 @@ class __module_protocol__(typing.Protocol):
     IsotropicRadiationClassicalConvention: typing.Type[IsotropicRadiationClassicalConvention]
     IsotropicRadiationSingleCoefficient: typing.Type[IsotropicRadiationSingleCoefficient]
     KnockeRediffusedForceModel: typing.Type[KnockeRediffusedForceModel]
+    PythonAbstractRadiationForceModel: typing.Type[PythonAbstractRadiationForceModel]
+    PythonRadiationSensitive: typing.Type[PythonRadiationSensitive]
     RadiationSensitive: typing.Type[RadiationSensitive]
     SolarRadiationPressure: typing.Type[SolarRadiationPressure]

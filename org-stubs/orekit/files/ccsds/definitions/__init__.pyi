@@ -1,9 +1,9 @@
 import java.lang
-import java.util
 import org.orekit.bodies
 import org.orekit.data
 import org.orekit.files.ccsds.utils
 import org.orekit.frames
+import org.orekit.ssa.collision.shorttermencounter.probability.twod
 import org.orekit.time
 import org.orekit.utils
 import org.orekit.utils.units
@@ -11,9 +11,67 @@ import typing
 
 
 
+class AdMethodType(java.lang.Enum['AdMethodType']):
+    """
+    public enum AdMethodType extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.AdMethodType`>
+    
+        Type of attitude determination method used in CCSDS :class:`~org.orekit.files.ccsds.ndm.adm.acm.Acm`.
+    
+        Since:
+            12.0
+    """
+    EKF: typing.ClassVar['AdMethodType'] = ...
+    TRIAD: typing.ClassVar['AdMethodType'] = ...
+    QUEST: typing.ClassVar['AdMethodType'] = ...
+    BATCH: typing.ClassVar['AdMethodType'] = ...
+    Q_METHOD: typing.ClassVar['AdMethodType'] = ...
+    FILTER_SMOOTHER: typing.ClassVar['AdMethodType'] = ...
+    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
+    @typing.overload
+    @staticmethod
+    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+    @typing.overload
+    @staticmethod
+    def valueOf(string: str) -> 'AdMethodType':
+        """
+            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
+            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
+        
+            Parameters:
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+        
+            Returns:
+                the enum constant with the specified name
+        
+            Raises:
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+        
+        
+        """
+        ...
+    @staticmethod
+    def values() -> typing.List['AdMethodType']:
+        """
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (AdMethodType c : AdMethodType.values())
+                System.out.println(c);
+            
+        
+            Returns:
+                an array containing the constants of this enum type, in the order they are declared
+        
+        
+        """
+        ...
+
 class BodyFacade:
     """
-    public class BodyFacade extends Object
+    public class BodyFacade extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Facade in front of several center bodies in CCSDS messages.
     
@@ -21,6 +79,43 @@ class BodyFacade:
             11.0
     """
     def __init__(self, string: str, celestialBody: org.orekit.bodies.CelestialBody): ...
+    @typing.overload
+    @staticmethod
+    def create(centerName: 'CenterName') -> 'BodyFacade':
+        """
+            Create a body facade from an input center name.
+        
+            Parameters:
+                centerName (:class:`~org.orekit.files.ccsds.definitions.CenterName`): input center name
+                context (:class:`~org.orekit.data.DataContext`): data context
+        
+            Returns:
+                a body facade corresponding to the input center name
+        
+            Since:
+                12.0
+        
+            Create a body facade from an input center name.
+        
+            Parameters:
+                centerName (:class:`~org.orekit.files.ccsds.definitions.CenterName`): input center name
+                bodies (:class:`~org.orekit.bodies.CelestialBodies`): celestial bodies
+        
+            Returns:
+                a body facade corresponding to the input center name
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def create(centerName: 'CenterName', celestialBodies: org.orekit.bodies.CelestialBodies) -> 'BodyFacade': ...
+    @typing.overload
+    @staticmethod
+    def create(centerName: 'CenterName', dataContext: org.orekit.data.DataContext) -> 'BodyFacade': ...
     def getBody(self) -> org.orekit.bodies.CelestialBody:
         """
             Get the celestial body.
@@ -44,7 +139,7 @@ class BodyFacade:
 
 class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
     """
-    public enum CelestialBodyFrame extends Enum<:class:`~org.orekit.files.ccsds.definitions.CelestialBodyFrame`>
+    public enum CelestialBodyFrame extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.CelestialBodyFrame`>
     
         Frames used in CCSDS Orbit Data Messages.
     
@@ -57,6 +152,8 @@ class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
     GRC: typing.ClassVar['CelestialBodyFrame'] = ...
     GTOD: typing.ClassVar['CelestialBodyFrame'] = ...
     ICRF: typing.ClassVar['CelestialBodyFrame'] = ...
+    ITRF: typing.ClassVar['CelestialBodyFrame'] = ...
+    ITRF2020: typing.ClassVar['CelestialBodyFrame'] = ...
     ITRF2014: typing.ClassVar['CelestialBodyFrame'] = ...
     ITRF2008: typing.ClassVar['CelestialBodyFrame'] = ...
     ITRF2005: typing.ClassVar['CelestialBodyFrame'] = ...
@@ -145,7 +242,7 @@ class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
             Parse a CCSDS frame.
         
             Parameters:
-                frameName (String): name of the frame, as the value of a CCSDS key=value line
+                frameName (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the frame, as the value of a CCSDS key=value line
         
             Returns:
                 CCSDS frame corresponding to the name
@@ -165,14 +262,14 @@ class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -198,7 +295,7 @@ class CelestialBodyFrame(java.lang.Enum['CelestialBodyFrame']):
 
 class CenterName(java.lang.Enum['CenterName']):
     """
-    public enum CenterName extends Enum<:class:`~org.orekit.files.ccsds.definitions.CenterName`>
+    public enum CenterName extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.CenterName`>
     
         Orbit central bodies for which a Celestial body can be created.
     
@@ -290,14 +387,14 @@ class CenterName(java.lang.Enum['CenterName']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -323,7 +420,7 @@ class CenterName(java.lang.Enum['CenterName']):
 
 class DutyCycleType(java.lang.Enum['DutyCycleType']):
     """
-    public enum DutyCycleType extends Enum<:class:`~org.orekit.files.ccsds.definitions.DutyCycleType`>
+    public enum DutyCycleType extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.DutyCycleType`>
     
         Type of duty cycle used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -345,14 +442,14 @@ class DutyCycleType(java.lang.Enum['DutyCycleType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -376,105 +473,9 @@ class DutyCycleType(java.lang.Enum['DutyCycleType']):
         """
         ...
 
-class ElementsType(java.lang.Enum['ElementsType']):
-    """
-    public enum ElementsType extends Enum<:class:`~org.orekit.files.ccsds.definitions.ElementsType`>
-    
-        Orbit element set type used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
-    
-        Since:
-            11.0
-    
-        Also see:
-            SANA registry for orbital elements
-    """
-    ADBARV: typing.ClassVar['ElementsType'] = ...
-    CARTP: typing.ClassVar['ElementsType'] = ...
-    CARTPV: typing.ClassVar['ElementsType'] = ...
-    CARTPVA: typing.ClassVar['ElementsType'] = ...
-    DELAUNAY: typing.ClassVar['ElementsType'] = ...
-    DELAUNAYMOD: typing.ClassVar['ElementsType'] = ...
-    EIGVAL3EIGVEC3: typing.ClassVar['ElementsType'] = ...
-    EQUINOCTIAL: typing.ClassVar['ElementsType'] = ...
-    EQUINOCTIALMOD: typing.ClassVar['ElementsType'] = ...
-    GEODETIC: typing.ClassVar['ElementsType'] = ...
-    KEPLERIAN: typing.ClassVar['ElementsType'] = ...
-    KEPLERIANMEAN: typing.ClassVar['ElementsType'] = ...
-    LDBARV: typing.ClassVar['ElementsType'] = ...
-    ONSTATION: typing.ClassVar['ElementsType'] = ...
-    POINCARE: typing.ClassVar['ElementsType'] = ...
-    def checkUnits(self, list: java.util.List[org.orekit.utils.units.Unit]) -> None: ...
-    def getUnits(self) -> java.util.List[org.orekit.utils.units.Unit]: ...
-    def toCartesian(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], double2: float) -> org.orekit.utils.TimeStampedPVCoordinates:
-        """
-            Convert to Cartesian coordinates.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): elements date
-                elements (double[]): elements values
-                mu (double): gravitational parameter in mÂ³/sÂ²
-        
-            Returns:
-                Cartesian coordinates
-        
-        
-        """
-        ...
-    def toString(self) -> str:
-        """
-        
-            Overrides:
-                 in class 
-        
-        
-        """
-        ...
-    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
-    @typing.overload
-    @staticmethod
-    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
-    @typing.overload
-    @staticmethod
-    def valueOf(string: str) -> 'ElementsType':
-        """
-            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
-            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
-        
-            Parameters:
-                name (String): the name of the enum constant to be returned.
-        
-            Returns:
-                the enum constant with the specified name
-        
-            Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
-        
-        
-        """
-        ...
-    @staticmethod
-    def values() -> typing.List['ElementsType']:
-        """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            for (ElementsType c : ElementsType.values())
-                System.out.println(c);
-            
-        
-            Returns:
-                an array containing the constants of this enum type, in the order they are declared
-        
-        
-        """
-        ...
-
 class FrameFacade:
     """
-    public class FrameFacade extends Object
+    public class FrameFacade extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Facade in front of several frames types in CCSDS messages.
     
@@ -539,6 +540,40 @@ class FrameFacade:
         """
         ...
     @staticmethod
+    def getTransform(frameFacade: 'FrameFacade', frameFacade2: 'FrameFacade', frame3: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider) -> org.orekit.frames.Transform:
+        """
+            Get the transform between :class:`~org.orekit.files.ccsds.definitions.FrameFacade`.
+        
+            In case both input and output frames are :class:`~org.orekit.files.ccsds.definitions.OrbitRelativeFrame`, the returned
+            transform will only be composed of a
+            :class:`~org.orekit.files.ccsds.definitions.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`.
+            Only :class:`~org.orekit.frames.LOFType` will be recognized.
+        
+            Note that if the input/output :class:`~org.orekit.files.ccsds.definitions.FrameFacade` is defined using a :
+        
+              - **:class:`~org.orekit.files.ccsds.definitions.CelestialBodyFrame`**
+              - **:class:`~org.orekit.files.ccsds.definitions.SpacecraftBodyFrame`**
+        
+            then **an exception will be thrown** (currently not supported).
+        
+            Note that the pivot frame provided **must be inertial** and **consistent** to what you are working with (i.e GCRF if
+            around Earth for example).
+        
+            Parameters:
+                frameIn (:class:`~org.orekit.files.ccsds.definitions.FrameFacade`): the input :class:`~org.orekit.files.ccsds.definitions.FrameFacade` to convert from
+                frameOut (:class:`~org.orekit.files.ccsds.definitions.FrameFacade`): the output :class:`~org.orekit.files.ccsds.definitions.FrameFacade` to convert to
+                inertialPivotFrame (:class:`~org.orekit.frames.Frame`): **inertial** frame used as a pivot to create the transform
+                date (:class:`~org.orekit.time.AbsoluteDate`): the date for the transform
+                pv (:class:`~org.orekit.utils.PVCoordinatesProvider`): the position and velocity coordinates provider (required in case one of the frames is an
+                    :class:`~org.orekit.files.ccsds.definitions.OrbitRelativeFrame`)
+        
+            Returns:
+                the transform between :class:`~org.orekit.files.ccsds.definitions.FrameFacade`.
+        
+        
+        """
+        ...
+    @staticmethod
     def map(frame: org.orekit.frames.Frame) -> 'FrameFacade':
         """
             Map an Orekit frame to a CCSDS frame facade.
@@ -547,7 +582,7 @@ class FrameFacade:
                 frame (:class:`~org.orekit.frames.Frame`): a reference frame.
         
             Returns:
-                the CCSDSFrame corresponding to the Orekit frame
+                the CCSDS frame corresponding to the Orekit frame
         
         
         """
@@ -558,7 +593,7 @@ class FrameFacade:
             Simple constructor.
         
             Parameters:
-                name (String): name of the frame
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the frame
                 conventions (:class:`~org.orekit.utils.IERSConventions`): IERS conventions to use
                 simpleEOP (boolean): if true, tidal effects are ignored when interpolating EOP
                 dataContext (:class:`~org.orekit.data.DataContext`): to use when creating the frame
@@ -606,7 +641,7 @@ class ModifiedFrame(org.orekit.frames.Frame):
 
 class OdMethodFacade:
     """
-    public class OdMethodFacade extends Object
+    public class OdMethodFacade extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Facade in front of several orbit determination methods in CCSDS messages.
     
@@ -650,7 +685,7 @@ class OdMethodFacade:
             Parse a string from OCM.
         
             Parameters:
-                s (String): string to parse
+                s (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string to parse
         
             Returns:
                 OD method facade
@@ -661,7 +696,7 @@ class OdMethodFacade:
 
 class OdMethodType(java.lang.Enum['OdMethodType']):
     """
-    public enum OdMethodType extends Enum<:class:`~org.orekit.files.ccsds.definitions.OdMethodType`>
+    public enum OdMethodType extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.OdMethodType`>
     
         Type of orbit determination method used in CCSDS :class:`~org.orekit.files.ccsds.ndm.odm.ocm.Ocm`.
     
@@ -685,14 +720,14 @@ class OdMethodType(java.lang.Enum['OdMethodType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -718,7 +753,7 @@ class OdMethodType(java.lang.Enum['OdMethodType']):
 
 class OnOff(java.lang.Enum['OnOff']):
     """
-    public enum OnOff extends Enum<:class:`~org.orekit.files.ccsds.definitions.OnOff`>
+    public enum OnOff extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.OnOff`>
     
         On/Off status for various elements.
     
@@ -749,14 +784,14 @@ class OnOff(java.lang.Enum['OnOff']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -782,7 +817,7 @@ class OnOff(java.lang.Enum['OnOff']):
 
 class OrbitRelativeFrame(java.lang.Enum['OrbitRelativeFrame']):
     """
-    public enum OrbitRelativeFrame extends Enum<:class:`~org.orekit.files.ccsds.definitions.OrbitRelativeFrame`>
+    public enum OrbitRelativeFrame extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.OrbitRelativeFrame`>
     
         Frames used in CCSDS Orbit Data Messages.
     
@@ -845,14 +880,14 @@ class OrbitRelativeFrame(java.lang.Enum['OrbitRelativeFrame']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -876,9 +911,145 @@ class OrbitRelativeFrame(java.lang.Enum['OrbitRelativeFrame']):
         """
         ...
 
+class PocMethodFacade:
+    """
+    public class PocMethodFacade extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Facade in front of several probability of collision methods in CCSDS messages.
+    
+        Since:
+            11.2
+    """
+    def __init__(self, string: str, pocMethodType: 'PocMethodType'): ...
+    def getName(self) -> str:
+        """
+            Get the name of the method.
+        
+            Returns:
+                name of the method
+        
+        
+        """
+        ...
+    def getType(self) -> 'PocMethodType':
+        """
+            Get the method type.
+        
+            Returns:
+                method type
+        
+        
+        """
+        ...
+    @staticmethod
+    def parse(string: str) -> 'PocMethodFacade':
+        """
+            Parse a string from CDM.
+        
+            Parameters:
+                s (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string to parse
+        
+            Returns:
+                PoC method facade
+        
+        
+        """
+        ...
+
+class PocMethodType(java.lang.Enum['PocMethodType']):
+    """
+    public enum PocMethodType extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.PocMethodType`>
+    
+        Type of probability of collision method used in CCSDS :class:`~org.orekit.files.ccsds.ndm.cdm.Cdm`.
+    
+        The list of available methods is available on the SANA.
+    
+        Since:
+            11.2
+    
+        Also see:
+            :class:`~org.orekit.files.ccsds.definitions.https:.sanaregistry.org.r.cdm_cpm`
+    """
+    AKELLAALFRIEND_2000: typing.ClassVar['PocMethodType'] = ...
+    ALFANO_2005: typing.ClassVar['PocMethodType'] = ...
+    ALFANO_MAX_PROBABILITY: typing.ClassVar['PocMethodType'] = ...
+    ALFANO_PARAL_2007: typing.ClassVar['PocMethodType'] = ...
+    ALFANO_TUBES_2007: typing.ClassVar['PocMethodType'] = ...
+    ALFANO_VOXELS_2006: typing.ClassVar['PocMethodType'] = ...
+    ALFRIEND_1999: typing.ClassVar['PocMethodType'] = ...
+    CHAN_1997: typing.ClassVar['PocMethodType'] = ...
+    CHAN_2003: typing.ClassVar['PocMethodType'] = ...
+    FOSTER_1992: typing.ClassVar['PocMethodType'] = ...
+    MCKINLEY_2006: typing.ClassVar['PocMethodType'] = ...
+    PATERA_2001: typing.ClassVar['PocMethodType'] = ...
+    PATERA_2003: typing.ClassVar['PocMethodType'] = ...
+    PATERA_2005: typing.ClassVar['PocMethodType'] = ...
+    def getCCSDSName(self) -> str:
+        """
+            Get CCSDS compatible name.
+        
+            Returns:
+                CCSDS compatible name
+        
+        
+        """
+        ...
+    def getMethodType(self) -> org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethodType:
+        """
+            Get a probability of collision computing method type based on the short term encounter model.
+        
+            Returns:
+                probability of collision computing method type based on the short term encounter model
+        
+        
+        """
+        ...
+    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
+    @typing.overload
+    @staticmethod
+    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+    @typing.overload
+    @staticmethod
+    def valueOf(string: str) -> 'PocMethodType':
+        """
+            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
+            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
+        
+            Parameters:
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+        
+            Returns:
+                the enum constant with the specified name
+        
+            Raises:
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+        
+        
+        """
+        ...
+    @staticmethod
+    def values() -> typing.List['PocMethodType']:
+        """
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (PocMethodType c : PocMethodType.values())
+                System.out.println(c);
+            
+        
+            Returns:
+                an array containing the constants of this enum type, in the order they are declared
+        
+        
+        """
+        ...
+
 class SpacecraftBodyFrame:
     """
-    public class SpacecraftBodyFrame extends Object
+    public class SpacecraftBodyFrame extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Frames used in CCSDS Attitude Data Messages for the spacecraft body.
     
@@ -914,7 +1085,7 @@ class SpacecraftBodyFrame:
             Normalized strings have '_' characters replaced by spaces, and multiple spaces collapsed as one space only.
         
             Parameters:
-                descriptor (String): normalized descriptor
+                descriptor (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): normalized descriptor
         
             Returns:
                 parsed body frame
@@ -929,7 +1100,8 @@ class SpacecraftBodyFrame:
             and the :meth:`~org.orekit.files.ccsds.definitions.SpacecraftBodyFrame.getLabel`
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 CCSDS composite name
@@ -944,8 +1116,8 @@ class SpacecraftBodyFrame:
         CSS: typing.ClassVar['SpacecraftBodyFrame.BaseEquipment'] = ...
         DSS: typing.ClassVar['SpacecraftBodyFrame.BaseEquipment'] = ...
         ESA: typing.ClassVar['SpacecraftBodyFrame.BaseEquipment'] = ...
-        GYRO: typing.ClassVar['SpacecraftBodyFrame.BaseEquipment'] = ...
         GYRO_FRAME: typing.ClassVar['SpacecraftBodyFrame.BaseEquipment'] = ...
+        GYRO: typing.ClassVar['SpacecraftBodyFrame.BaseEquipment'] = ...
         IMU_FRAME: typing.ClassVar['SpacecraftBodyFrame.BaseEquipment'] = ...
         INSTRUMENT: typing.ClassVar['SpacecraftBodyFrame.BaseEquipment'] = ...
         MTA: typing.ClassVar['SpacecraftBodyFrame.BaseEquipment'] = ...
@@ -967,7 +1139,7 @@ class SpacecraftBodyFrame:
 
 class TimeConverter:
     """
-    public class TimeConverter extends Object
+    public class TimeConverter extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Dates reader/writer.
     
@@ -984,6 +1156,19 @@ class TimeConverter:
         
             Returns:
                 date components
+        
+        
+        """
+        ...
+    def getReferenceDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the reference date for relative dates (may be null if no relative dates are used).
+        
+            Returns:
+                reference date for relative dates (may be null if no relative dates are used)
+        
+            Since:
+                12.0
         
         
         """
@@ -1016,7 +1201,7 @@ class TimeConverter:
             Parse a relative or absolute date.
         
             Parameters:
-                s (String): string to parse
+                s (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string to parse
         
             Returns:
                 parsed date
@@ -1027,7 +1212,7 @@ class TimeConverter:
 
 class TimeSystem(java.lang.Enum['TimeSystem']):
     """
-    public enum TimeSystem extends Enum<:class:`~org.orekit.files.ccsds.definitions.TimeSystem`>
+    public enum TimeSystem extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.TimeSystem`>
     
         The set of time systems defined in CCSDS standards (ADM, ODM, NDM).
     """
@@ -1065,7 +1250,7 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
             Parse a value from a key=value entry.
         
             Parameters:
-                value (String): value to parse
+                value (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): value to parse
         
             Returns:
                 CCSDS time system corresponding to the value
@@ -1085,14 +1270,14 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -1118,7 +1303,7 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
 
 class Units:
     """
-    public class Units extends Object
+    public class Units extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Units used in CCSDS messages.
     """
@@ -1133,21 +1318,112 @@ class Units:
     """
     public static final :class:`~org.orekit.utils.units.Unit` KG_M2
     
-        kg.mÂ² unit.
+        kg.m² unit.
     
     """
     KM3_PER_S2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` KM3_PER_S2
     
-        kmÂ³/sÂ² unit.
+        km³/s² unit.
     
     """
     M2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` M2
     
-        mÂ² unit.
+        m² unit.
+    
+    """
+    M4: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M4
+    
+        m⁴ unit.
+    
+    """
+    M_PER_S: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M_PER_S
+    
+        Meters per second units.
+    
+    """
+    M_PER_S2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M_PER_S2
+    
+        Meters per square second units.
+    
+    """
+    M2_PER_S: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M2_PER_S
+    
+        Square meters per second units.
+    
+    """
+    M2_PER_S2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M2_PER_S2
+    
+        Square meters per square second units.
+    
+    """
+    M2_PER_S3: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M2_PER_S3
+    
+        Square meters per cube second units.
+    
+    """
+    M2_PER_S4: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M2_PER_S4
+    
+        Square meters per s⁴ units.
+    
+    """
+    M2_PER_KG: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M2_PER_KG
+    
+        m² per kilograms units.
+    
+    """
+    M3_PER_KG: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M3_PER_KG
+    
+        m³ per kilograms units.
+    
+    """
+    M4_PER_KG: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M4_PER_KG
+    
+        m⁴ per kilograms units.
+    
+    """
+    M4_PER_KG2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M4_PER_KG2
+    
+        m⁴ per square kilograms units.
+    
+    """
+    M3_PER_KGS: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M3_PER_KGS
+    
+        Cubic meters per kilograms second units.
+    
+    """
+    M3_PER_KGS2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` M3_PER_KGS2
+    
+        Cubic meters per kilograms (square second) units.
     
     """
     NB_PER_Y: typing.ClassVar[org.orekit.utils.units.Unit] = ...
@@ -1168,21 +1444,21 @@ class Units:
     """
     public static final :class:`~org.orekit.utils.units.Unit` KM_PER_S
     
-        Kilometers par second units.
+        Kilometers per second units.
     
     """
     KM_PER_S2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` KM_PER_S2
     
-        Kilometers par square second units.
+        Kilometers per square second units.
     
     """
     KM2_PER_S: typing.ClassVar[org.orekit.utils.units.Unit] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` KM2_PER_S
     
-        Square kilometers par second units.
+        Square kilometers per second units.
     
     """
     KM2_PER_S2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
@@ -1220,11 +1496,36 @@ class Units:
         Degree per second unit.
     
     """
+    DEG_PER_S_3_2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` DEG_PER_S_3_2
+    
+        Degree per second^3/2 unit.
+    
+    """
+    DEG_PER_S_1_2: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` DEG_PER_S_1_2
+    
+        Degree per second^1/2 unit.
+    
+    """
     N_M: typing.ClassVar[org.orekit.utils.units.Unit] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` N_M
     
         Newton metre unit.
+    
+    """
+    N_M_S: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` N_M_S
+    
+        Newton metre second unit.
+    
+        Since:
+            12.0
+    
     
     """
     NANO_TESLA: typing.ClassVar[org.orekit.utils.units.Unit] = ...
@@ -1248,6 +1549,13 @@ class Units:
         Hertz per second unit.
     
     """
+    W_PER_KG: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` W_PER_KG
+    
+        Watt per kilograms units.
+    
+    """
     ONE_PER_ER: typing.ClassVar[org.orekit.utils.units.Unit] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` ONE_PER_ER
@@ -1256,22 +1564,77 @@ class Units:
     
     """
 
+class YesNoUnknown(java.lang.Enum['YesNoUnknown']):
+    """
+    public enum YesNoUnknown extends :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.definitions.YesNoUnknown`>
+    
+        Yes, No, Unknown values for various elements.
+    """
+    YES: typing.ClassVar['YesNoUnknown'] = ...
+    NO: typing.ClassVar['YesNoUnknown'] = ...
+    UNKOWN: typing.ClassVar['YesNoUnknown'] = ...
+    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
+    @typing.overload
+    @staticmethod
+    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+    @typing.overload
+    @staticmethod
+    def valueOf(string: str) -> 'YesNoUnknown':
+        """
+            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
+            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
+        
+            Parameters:
+                name (:class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+        
+            Returns:
+                the enum constant with the specified name
+        
+            Raises:
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.definitions.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+        
+        
+        """
+        ...
+    @staticmethod
+    def values() -> typing.List['YesNoUnknown']:
+        """
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (YesNoUnknown c : YesNoUnknown.values())
+                System.out.println(c);
+            
+        
+            Returns:
+                an array containing the constants of this enum type, in the order they are declared
+        
+        
+        """
+        ...
+
 
 class __module_protocol__(typing.Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.definitions")``.
 
+    AdMethodType: typing.Type[AdMethodType]
     BodyFacade: typing.Type[BodyFacade]
     CelestialBodyFrame: typing.Type[CelestialBodyFrame]
     CenterName: typing.Type[CenterName]
     DutyCycleType: typing.Type[DutyCycleType]
-    ElementsType: typing.Type[ElementsType]
     FrameFacade: typing.Type[FrameFacade]
     ModifiedFrame: typing.Type[ModifiedFrame]
     OdMethodFacade: typing.Type[OdMethodFacade]
     OdMethodType: typing.Type[OdMethodType]
     OnOff: typing.Type[OnOff]
     OrbitRelativeFrame: typing.Type[OrbitRelativeFrame]
+    PocMethodFacade: typing.Type[PocMethodFacade]
+    PocMethodType: typing.Type[PocMethodType]
     SpacecraftBodyFrame: typing.Type[SpacecraftBodyFrame]
     TimeConverter: typing.Type[TimeConverter]
     TimeSystem: typing.Type[TimeSystem]
     Units: typing.Type[Units]
+    YesNoUnknown: typing.Type[YesNoUnknown]

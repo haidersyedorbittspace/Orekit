@@ -1,4 +1,5 @@
 import org
+import org.hipparchus
 import org.orekit.attitudes
 import org.orekit.frames
 import org.orekit.time
@@ -41,9 +42,123 @@ class GNSSAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
         """
         ...
 
+class PythonGNSSAttitudeProvider(GNSSAttitudeProvider):
+    """
+    public class PythonGNSSAttitudeProvider extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.gnss.attitude.GNSSAttitudeProvider`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    _getAttitude_1__T = typing.TypeVar('_getAttitude_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getAttitude(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.attitudes.Attitude:
+        """
+            Compute the attitude corresponding to an orbital state.
+        
+            Specified by:
+                :meth:`~org.orekit.attitudes.AttitudeProvider.getAttitude` in interface :class:`~org.orekit.attitudes.AttitudeProvider`
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): local position-velocity provider around current date
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
+        
+            Returns:
+                attitude attitude on the specified date and position-velocity state
+        
+        """
+        ...
+    @typing.overload
+    def getAttitude(self, fieldPVCoordinatesProvider: org.orekit.utils.FieldPVCoordinatesProvider[_getAttitude_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getAttitude_1__T], frame: org.orekit.frames.Frame) -> org.orekit.attitudes.FieldAttitude[_getAttitude_1__T]:
+        """
+            Compute the attitude corresponding to an orbital state.
+        
+            Specified by:
+                :meth:`~org.orekit.attitudes.AttitudeProvider.getAttitude` in interface :class:`~org.orekit.attitudes.AttitudeProvider`
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): local position-velocity provider around current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
+        
+            Returns:
+                attitude attitude on the specified date and position-velocity state
+        
+            Since:
+                9.0
+        
+        
+        """
+        ...
+    _getAttitude_FFF__T = typing.TypeVar('_getAttitude_FFF__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def getAttitude_FFF(self, fieldPVCoordinatesProvider: org.orekit.utils.FieldPVCoordinatesProvider[_getAttitude_FFF__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getAttitude_FFF__T], frame: org.orekit.frames.Frame) -> org.orekit.attitudes.FieldAttitude[_getAttitude_FFF__T]:
+        """
+            Compute the attitude corresponding to an orbital state.
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): local position-velocity provider around current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
+        
+            Returns:
+                attitude attitude on the specified date and position-velocity state
+        
+            Since:
+                9.0
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+    def validityEnd(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get end of validity for this provider.
+        
+            Specified by:
+                :meth:`~org.orekit.gnss.attitude.GNSSAttitudeProvider.validityEnd` in
+                interface :class:`~org.orekit.gnss.attitude.GNSSAttitudeProvider`
+        
+            Returns:
+                end of validity for this provider
+        
+        
+        """
+        ...
+    def validityStart(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get start of validity for this provider.
+        
+            Specified by:
+                :meth:`~org.orekit.gnss.attitude.GNSSAttitudeProvider.validityStart` in
+                interface :class:`~org.orekit.gnss.attitude.GNSSAttitudeProvider`
+        
+            Returns:
+                start of validity for this provider
+        
+        
+        """
+        ...
+
 class BeidouGeo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class BeidouGeo extends Object
+    public class BeidouGeo extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for Beidou geostationary orbit navigation satellites.
     
@@ -68,7 +183,7 @@ class BeidouIGSO(org.orekit.gnss.attitude.BeidouMeo):
 
 class BeidouMeo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class BeidouMeo extends Object
+    public class BeidouMeo extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for Beidou Medium Earth Orbit navigation satellites.
     
@@ -79,7 +194,7 @@ class BeidouMeo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class GPSBlockIIA(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class GPSBlockIIA extends Object
+    public class GPSBlockIIA extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for GPS block IIA navigation satellites.
     
@@ -118,7 +233,7 @@ class GPSBlockIIA(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class GPSBlockIIF(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class GPSBlockIIF extends Object
+    public class GPSBlockIIF extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for GPS block IIF navigation satellites.
     
@@ -147,7 +262,7 @@ class GPSBlockIIF(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class GPSBlockIIR(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class GPSBlockIIR extends Object
+    public class GPSBlockIIR extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for GPS block IIR navigation satellites.
     
@@ -169,7 +284,7 @@ class GPSBlockIIR(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class Galileo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class Galileo extends Object
+    public class Galileo extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for Galileo navigation satellites.
     
@@ -191,7 +306,7 @@ class Galileo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class GenericGNSS(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class GenericGNSS extends Object
+    public class GenericGNSS extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for navigation satellites for which no specialized model is known.
     
@@ -202,7 +317,7 @@ class GenericGNSS(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class Glonass(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class Glonass extends Object
+    public class Glonass extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for Glonass navigation satellites.
     
@@ -222,7 +337,65 @@ class Glonass(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
     def __init__(self, double: float, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, frame: org.orekit.frames.Frame): ...
 
+class PythonAbstractGNSSAttitudeProvider(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
+    """
+    public class PythonAbstractGNSSAttitudeProvider extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    """
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, frame: org.orekit.frames.Frame): ...
+    _correctedYaw_1__T = typing.TypeVar('_correctedYaw_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def correctedYaw(self, gNSSAttitudeContext: 'GNSSAttitudeContext') -> org.orekit.utils.TimeStampedAngularCoordinates:
+        """
+            Select the /** Compute GNSS attitude with midnight/noon yaw turn correction.
+        
+            Parameters:
+                context (org.orekit.gnss.attitude.GNSSAttitudeContext): context data for attitude computation
+        
+            Returns:
+                corrected yaw, using inertial frame as the reference
+        
+        """
+        ...
+    @typing.overload
+    def correctedYaw(self, gNSSFieldAttitudeContext: 'GNSSFieldAttitudeContext'[_correctedYaw_1__T]) -> org.orekit.utils.TimeStampedFieldAngularCoordinates[_correctedYaw_1__T]:
+        """
+            Compute GNSS attitude with midnight/noon yaw turn correction.
+        
+            Parameters:
+                context (org.orekit.gnss.attitude.GNSSFieldAttitudeContext<T> context): context data for attitude computation
+        
+            Returns:
+                corrected yaw, using inertial frame as the reference
+        
+        
+        """
+        ...
+    def finalize(self) -> None: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
 class AbstractGNSSAttitudeProvider: ...
+
+class GNSSAttitudeContext: ...
+
+class GNSSFieldAttitudeContext: ...
 
 
 class __module_protocol__(typing.Protocol):
@@ -232,10 +405,14 @@ class __module_protocol__(typing.Protocol):
     BeidouGeo: typing.Type[BeidouGeo]
     BeidouIGSO: typing.Type[BeidouIGSO]
     BeidouMeo: typing.Type[BeidouMeo]
+    GNSSAttitudeContext: typing.Type[GNSSAttitudeContext]
     GNSSAttitudeProvider: typing.Type[GNSSAttitudeProvider]
+    GNSSFieldAttitudeContext: typing.Type[GNSSFieldAttitudeContext]
     GPSBlockIIA: typing.Type[GPSBlockIIA]
     GPSBlockIIF: typing.Type[GPSBlockIIF]
     GPSBlockIIR: typing.Type[GPSBlockIIR]
     Galileo: typing.Type[Galileo]
     GenericGNSS: typing.Type[GenericGNSS]
     Glonass: typing.Type[Glonass]
+    PythonAbstractGNSSAttitudeProvider: typing.Type[PythonAbstractGNSSAttitudeProvider]
+    PythonGNSSAttitudeProvider: typing.Type[PythonGNSSAttitudeProvider]

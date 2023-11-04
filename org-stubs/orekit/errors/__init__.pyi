@@ -3,6 +3,7 @@ import java.lang
 import java.text
 import java.util
 import org.hipparchus.exception
+import org.orekit.utils
 import typing
 
 
@@ -21,7 +22,7 @@ class LocalizedException:
             Gets the message in a specified locale.
         
             Parameters:
-                locale (Locale): Locale in which the message should be translated
+                locale (:class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -52,7 +53,7 @@ class LocalizedException:
 
 class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.Localizable):
     """
-    public enum OrekitMessages extends Enum<:class:`~org.orekit.errors.OrekitMessages`> implements Localizable
+    public enum OrekitMessages extends :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.errors.OrekitMessages`> implements :class:`~org.orekit.errors.https:.www.hipparchus.org.apidocs.org.hipparchus.exception.Localizable?is`
     
         Enumeration for localized messages formats.
     
@@ -104,7 +105,6 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
     UNABLE_TO_PARSE_LINE_IN_FILE: typing.ClassVar['OrekitMessages'] = ...
     UNABLE_TO_PARSE_ELEMENT_IN_FILE: typing.ClassVar['OrekitMessages'] = ...
     UNABLE_TO_FIND_FILE: typing.ClassVar['OrekitMessages'] = ...
-    SPACECRAFT_MASS_BECOMES_NEGATIVE: typing.ClassVar['OrekitMessages'] = ...
     POSITIVE_FLOW_RATE: typing.ClassVar['OrekitMessages'] = ...
     NO_GRAVITY_FIELD_DATA_LOADED: typing.ClassVar['OrekitMessages'] = ...
     GRAVITY_FIELD_NORMALIZATION_UNDERFLOW: typing.ClassVar['OrekitMessages'] = ...
@@ -155,11 +155,13 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
     NOT_A_MARSHALL_SOLAR_ACTIVITY_FUTURE_ESTIMATION_FILE: typing.ClassVar['OrekitMessages'] = ...
     NO_JPL_EPHEMERIDES_BINARY_FILES_FOUND: typing.ClassVar['OrekitMessages'] = ...
     OUT_OF_RANGE_BODY_EPHEMERIDES_DATE: typing.ClassVar['OrekitMessages'] = ...
-    OUT_OF_RANGE_EPHEMERIDES_DATE: typing.ClassVar['OrekitMessages'] = ...
+    OUT_OF_RANGE_DATE: typing.ClassVar['OrekitMessages'] = ...
     OUT_OF_RANGE_EPHEMERIDES_DATE_BEFORE: typing.ClassVar['OrekitMessages'] = ...
     OUT_OF_RANGE_EPHEMERIDES_DATE_AFTER: typing.ClassVar['OrekitMessages'] = ...
     UNEXPECTED_TWO_ELEVATION_VALUES_FOR_ONE_AZIMUTH: typing.ClassVar['OrekitMessages'] = ...
     UNSUPPORTED_PARAMETER_NAME: typing.ClassVar['OrekitMessages'] = ...
+    PARAMETER_WITH_SEVERAL_ESTIMATED_VALUES: typing.ClassVar['OrekitMessages'] = ...
+    PARAMETER_PERIODS_HAS_ALREADY_BEEN_SET: typing.ClassVar['OrekitMessages'] = ...
     TOO_SMALL_SCALE_FOR_PARAMETER: typing.ClassVar['OrekitMessages'] = ...
     UNKNOWN_ADDITIONAL_STATE: typing.ClassVar['OrekitMessages'] = ...
     UNKNOWN_MONTH: typing.ClassVar['OrekitMessages'] = ...
@@ -181,19 +183,25 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
     CCSDS_UNKNOWN_SPACECRAFT_MASS: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_UNKNOWN_CONVENTIONS: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_INVALID_FRAME: typing.ClassVar['OrekitMessages'] = ...
+    CCSDS_DIFFERENT_LVLH_DEFINITION: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_INCONSISTENT_TIME_SYSTEMS: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_TIME_SYSTEM_NOT_IMPLEMENTED: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_TDM_KEYWORD_NOT_FOUND: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_TDM_MISSING_RANGE_UNITS_CONVERTER: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_TIME_SYSTEM_NOT_READ_YET: typing.ClassVar['OrekitMessages'] = ...
-    CCSDS_AEM_INCONSISTENT_TIME_SYSTEMS: typing.ClassVar['OrekitMessages'] = ...
-    CCSDS_AEM_ATTITUDE_TYPE_NOT_IMPLEMENTED: typing.ClassVar['OrekitMessages'] = ...
+    CCSDS_UNKNOWN_ATTITUDE_TYPE: typing.ClassVar['OrekitMessages'] = ...
+    CCSDS_INCOMPLETE_DATA: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_INVALID_ROTATION_SEQUENCE: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_UNSUPPORTED_ELEMENT_SET_TYPE: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_UNSUPPORTED_RETROGRADE_EQUINOCTIAL: typing.ClassVar['OrekitMessages'] = ...
-    CCSDS_ELEMENT_SET_WRONG_NB_COMPONENTS: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_MANEUVER_UNITS_WRONG_NB_COMPONENTS: typing.ClassVar['OrekitMessages'] = ...
     CCSDS_MANEUVER_MISSING_TIME: typing.ClassVar['OrekitMessages'] = ...
+    CCSDS_INCONSISTENT_NUMBER_OF_ATTITUDE_STATES: typing.ClassVar['OrekitMessages'] = ...
+    CCSDS_INCOMPATIBLE_KEYS_BOTH_USED: typing.ClassVar['OrekitMessages'] = ...
+    CCSDS_SENSOR_INDEX_ALREADY_USED: typing.ClassVar['OrekitMessages'] = ...
+    CCSDS_MISSING_SENSOR_INDEX: typing.ClassVar['OrekitMessages'] = ...
+    INCONSISTENT_NUMBER_OF_ELEMENTS: typing.ClassVar['OrekitMessages'] = ...
+    CANNOT_ESTIMATE_PRECESSION_WITHOUT_PROPER_DERIVATIVES: typing.ClassVar['OrekitMessages'] = ...
     ADDITIONAL_STATE_NAME_ALREADY_IN_USE: typing.ClassVar['OrekitMessages'] = ...
     NON_RESETABLE_STATE: typing.ClassVar['OrekitMessages'] = ...
     DSST_NEWCOMB_OPERATORS_COMPUTATION: typing.ClassVar['OrekitMessages'] = ...
@@ -201,14 +209,20 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
     DSST_SPR_SHADOW_INCONSISTENT: typing.ClassVar['OrekitMessages'] = ...
     DSST_ECC_NO_NUMERICAL_AVERAGING_METHOD: typing.ClassVar['OrekitMessages'] = ...
     SP3_UNSUPPORTED_VERSION: typing.ClassVar['OrekitMessages'] = ...
+    SP3_INVALID_HEADER_ENTRY: typing.ClassVar['OrekitMessages'] = ...
+    SP3_TOO_MANY_SATELLITES_FOR_VERSION: typing.ClassVar['OrekitMessages'] = ...
     SP3_NUMBER_OF_EPOCH_MISMATCH: typing.ClassVar['OrekitMessages'] = ...
-    SP3_UNEXPECTED_END_OF_FILE: typing.ClassVar['OrekitMessages'] = ...
+    SP3_INCOMPATIBLE_FILE_METADATA: typing.ClassVar['OrekitMessages'] = ...
+    SP3_INCOMPATIBLE_SATELLITE_MEDATADA: typing.ClassVar['OrekitMessages'] = ...
+    STK_INVALID_OR_UNSUPPORTED_COORDINATE_SYSTEM: typing.ClassVar['OrekitMessages'] = ...
+    STK_UNMAPPED_COORDINATE_SYSTEM: typing.ClassVar['OrekitMessages'] = ...
+    STK_UNEXPECTED_END_OF_FILE: typing.ClassVar['OrekitMessages'] = ...
     CLOCK_FILE_UNSUPPORTED_VERSION: typing.ClassVar['OrekitMessages'] = ...
-    NAVIGATION_FILE_UNSUPPORTED_VERSION: typing.ClassVar['OrekitMessages'] = ...
+    UNSUPPORTED_FILE_FORMAT_VERSION: typing.ClassVar['OrekitMessages'] = ...
     NON_EXISTENT_GEOMAGNETIC_MODEL: typing.ClassVar['OrekitMessages'] = ...
     UNSUPPORTED_TIME_TRANSFORM: typing.ClassVar['OrekitMessages'] = ...
     OUT_OF_RANGE_TIME_TRANSFORM: typing.ClassVar['OrekitMessages'] = ...
-    NOT_ENOUGH_DATA_FOR_INTERPOLATION: typing.ClassVar['OrekitMessages'] = ...
+    NOT_ENOUGH_DATA: typing.ClassVar['OrekitMessages'] = ...
     NOT_ENOUGH_CACHED_NEIGHBORS: typing.ClassVar['OrekitMessages'] = ...
     NO_CACHED_ENTRIES: typing.ClassVar['OrekitMessages'] = ...
     NON_CHRONOLOGICALLY_SORTED_ENTRIES: typing.ClassVar['OrekitMessages'] = ...
@@ -241,12 +255,14 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
     STATION_NOT_FOUND: typing.ClassVar['OrekitMessages'] = ...
     UNKNOWN_SATELLITE_SYSTEM: typing.ClassVar['OrekitMessages'] = ...
     UNKNOWN_TIME_SYSTEM: typing.ClassVar['OrekitMessages'] = ...
+    UNKNOWN_UTC_ID: typing.ClassVar['OrekitMessages'] = ...
     UNKNOWN_CLOCK_DATA_TYPE: typing.ClassVar['OrekitMessages'] = ...
     UNKNOWN_SATELLITE_ANTENNA_CODE: typing.ClassVar['OrekitMessages'] = ...
     UNSUPPORTED_FREQUENCY_FOR_ANTENNA: typing.ClassVar['OrekitMessages'] = ...
     CANNOT_FIND_SATELLITE_IN_SYSTEM: typing.ClassVar['OrekitMessages'] = ...
     UNKNOWN_RINEX_FREQUENCY: typing.ClassVar['OrekitMessages'] = ...
     MISMATCHED_FREQUENCIES: typing.ClassVar['OrekitMessages'] = ...
+    WRONG_PARSING_TYPE: typing.ClassVar['OrekitMessages'] = ...
     WRONG_COLUMNS_NUMBER: typing.ClassVar['OrekitMessages'] = ...
     UNSUPPORTED_FILE_FORMAT: typing.ClassVar['OrekitMessages'] = ...
     INCOMPLETE_HEADER: typing.ClassVar['OrekitMessages'] = ...
@@ -262,7 +278,7 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
     NO_VIENNA_ACOEF_OR_ZENITH_DELAY_IN_FILE: typing.ClassVar['OrekitMessages'] = ...
     IRREGULAR_OR_INCOMPLETE_GRID: typing.ClassVar['OrekitMessages'] = ...
     INVALID_SATELLITE_SYSTEM: typing.ClassVar['OrekitMessages'] = ...
-    NO_TEC_DATA_IN_FILE_FOR_DATE: typing.ClassVar['OrekitMessages'] = ...
+    NO_TEC_DATA_IN_FILES_FOR_DATE: typing.ClassVar['OrekitMessages'] = ...
     INCONSISTENT_NUMBER_OF_TEC_MAPS_IN_FILE: typing.ClassVar['OrekitMessages'] = ...
     NO_LATITUDE_LONGITUDE_BONDARIES_IN_IONEX_HEADER: typing.ClassVar['OrekitMessages'] = ...
     NO_EPOCH_IN_IONEX_HEADER: typing.ClassVar['OrekitMessages'] = ...
@@ -278,6 +294,7 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
     INVALID_MEASUREMENT_TYPES_FOR_COMBINATION_OF_MEASUREMENTS: typing.ClassVar['OrekitMessages'] = ...
     INCOMPATIBLE_FREQUENCIES_FOR_COMBINATION_OF_MEASUREMENTS: typing.ClassVar['OrekitMessages'] = ...
     NON_CHRONOLOGICAL_DATES_FOR_OBSERVATIONS: typing.ClassVar['OrekitMessages'] = ...
+    INCONSISTENT_SAMPLING_DATE: typing.ClassVar['OrekitMessages'] = ...
     EXCEPTIONAL_DATA_CONTEXT: typing.ClassVar['OrekitMessages'] = ...
     NON_DIFFERENT_DATES_FOR_OBSERVATIONS: typing.ClassVar['OrekitMessages'] = ...
     NON_COPLANAR_POINTS: typing.ClassVar['OrekitMessages'] = ...
@@ -302,6 +319,8 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
     CONNECTION_ERROR: typing.ClassVar['OrekitMessages'] = ...
     UNEXPECTED_CONTENT_TYPE: typing.ClassVar['OrekitMessages'] = ...
     CANNOT_PARSE_GNSS_DATA: typing.ClassVar['OrekitMessages'] = ...
+    INVALID_GNSS_DATA: typing.ClassVar['OrekitMessages'] = ...
+    GNSS_PARITY_ERROR: typing.ClassVar['OrekitMessages'] = ...
     UNKNOWN_HOST: typing.ClassVar['OrekitMessages'] = ...
     SOURCETABLE_PARSE_ERROR: typing.ClassVar['OrekitMessages'] = ...
     CANNOT_PARSE_SOURCETABLE: typing.ClassVar['OrekitMessages'] = ...
@@ -314,14 +333,34 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
     MISSING_VELOCITY: typing.ClassVar['OrekitMessages'] = ...
     ATTEMPT_TO_GENERATE_MALFORMED_FILE: typing.ClassVar['OrekitMessages'] = ...
     FIND_ROOT: typing.ClassVar['OrekitMessages'] = ...
-    BACKWARD_PROPAGATION_NOT_ALLOWED: typing.ClassVar['OrekitMessages'] = ...
-    NO_STATION_ECCENTRICITY_FOR_EPOCH: typing.ClassVar['OrekitMessages'] = ...
+    MISSING_STATION_DATA_FOR_EPOCH: typing.ClassVar['OrekitMessages'] = ...
     INCONSISTENT_SELECTION: typing.ClassVar['OrekitMessages'] = ...
+    NO_UNSCENTED_TRANSFORM_CONFIGURED: typing.ClassVar['OrekitMessages'] = ...
+    NOT_STRICTLY_POSITIVE: typing.ClassVar['OrekitMessages'] = ...
+    UNSUPPORTED_TRANSFORM: typing.ClassVar['OrekitMessages'] = ...
+    WRONG_ORBIT_PARAMETERS_TYPE: typing.ClassVar['OrekitMessages'] = ...
+    WRONG_NB_COMPONENTS: typing.ClassVar['OrekitMessages'] = ...
+    CANNOT_CHANGE_COVARIANCE_TYPE_IF_DEFINED_IN_LOF: typing.ClassVar['OrekitMessages'] = ...
+    CANNOT_CHANGE_COVARIANCE_TYPE_IF_DEFINED_IN_NON_INERTIAL_FRAME: typing.ClassVar['OrekitMessages'] = ...
+    DIFFERENT_TIME_OF_CLOSEST_APPROACH: typing.ClassVar['OrekitMessages'] = ...
+    DATES_MISMATCH: typing.ClassVar['OrekitMessages'] = ...
+    ORBITS_MUS_MISMATCH: typing.ClassVar['OrekitMessages'] = ...
+    DIFFERENT_STATE_DEFINITION: typing.ClassVar['OrekitMessages'] = ...
+    STATE_AND_COVARIANCE_DATES_MISMATCH: typing.ClassVar['OrekitMessages'] = ...
+    NO_INTERPOLATOR_FOR_STATE_DEFINITION: typing.ClassVar['OrekitMessages'] = ...
+    WRONG_INTERPOLATOR_DEFINED_FOR_STATE_INTERPOLATION: typing.ClassVar['OrekitMessages'] = ...
+    MULTIPLE_INTERPOLATOR_USED: typing.ClassVar['OrekitMessages'] = ...
+    HEADER_NOT_WRITTEN: typing.ClassVar['OrekitMessages'] = ...
+    HEADER_ALREADY_WRITTEN: typing.ClassVar['OrekitMessages'] = ...
+    CANNOT_START_PROPAGATION_FROM_INFINITY: typing.ClassVar['OrekitMessages'] = ...
+    INVALID_SATELLITE_ID: typing.ClassVar['OrekitMessages'] = ...
+    WRONG_EOP_INTERPOLATION_DEGREE: typing.ClassVar['OrekitMessages'] = ...
     def getLocalizedString(self, locale: java.util.Locale) -> str:
         """
         
             Specified by:
-                 in interface 
+                :meth:`~org.orekit.errors.https:.www.hipparchus.org.apidocs.org.hipparchus.exception.Localizable.html?is` in
+                interface :class:`~org.orekit.errors.https:.www.hipparchus.org.apidocs.org.hipparchus.exception.Localizable?is`
         
         
         """
@@ -330,7 +369,8 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
         """
         
             Specified by:
-                 in interface 
+                :meth:`~org.orekit.errors.https:.www.hipparchus.org.apidocs.org.hipparchus.exception.Localizable.html?is` in
+                interface :class:`~org.orekit.errors.https:.www.hipparchus.org.apidocs.org.hipparchus.exception.Localizable?is`
         
         
         """
@@ -347,14 +387,14 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -383,7 +423,7 @@ class OrekitMessages(java.lang.Enum['OrekitMessages'], org.hipparchus.exception.
 
 class OrekitException(java.lang.RuntimeException, LocalizedException):
     """
-    public class OrekitException extends RuntimeException implements :class:`~org.orekit.errors.LocalizedException`
+    public class OrekitException extends :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.RuntimeException?is` implements :class:`~org.orekit.errors.LocalizedException`
     
         This class is the base class for all specific exceptions thrown by the Orekit classes.
     
@@ -411,7 +451,8 @@ class OrekitException(java.lang.RuntimeException, LocalizedException):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -421,7 +462,8 @@ class OrekitException(java.lang.RuntimeException, LocalizedException):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -435,7 +477,7 @@ class OrekitException(java.lang.RuntimeException, LocalizedException):
                 :meth:`~org.orekit.errors.LocalizedException.getMessage` in interface :class:`~org.orekit.errors.LocalizedException`
         
             Parameters:
-                locale (Locale): Locale in which the message should be translated
+                locale (:class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -471,12 +513,13 @@ class OrekitException(java.lang.RuntimeException, LocalizedException):
     @staticmethod
     def unwrap(mathRuntimeException: org.hipparchus.exception.MathRuntimeException) -> 'OrekitException':
         """
-            Recover a OrekitException, possibly embedded in a null.
+            Recover a OrekitException, possibly embedded in a
+            :class:`~org.orekit.errors.https:.www.hipparchus.org.apidocs.org.hipparchus.exception.MathRuntimeException?is`.
         
             If the :code:`MathRuntimeException` does not embed a OrekitException, a new one will be created.
         
             Parameters:
-                exception (MathRuntimeException): MathRuntimeException to analyze
+                exception (:class:`~org.orekit.errors.https:.www.hipparchus.org.apidocs.org.hipparchus.exception.MathRuntimeException?is`): MathRuntimeException to analyze
         
             Returns:
                 a (possibly embedded) OrekitException
@@ -487,9 +530,10 @@ class OrekitException(java.lang.RuntimeException, LocalizedException):
 
 class OrekitIOException(java.io.IOException, LocalizedException):
     """
-    public class OrekitIOException extends IOException implements :class:`~org.orekit.errors.LocalizedException`
+    public class OrekitIOException extends :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.io.IOException?is` implements :class:`~org.orekit.errors.LocalizedException`
     
-        Extension of null with localized message.
+        Extension of :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.io.IOException?is` with localized
+        message.
     
         Since:
             9.2
@@ -502,7 +546,8 @@ class OrekitIOException(java.io.IOException, LocalizedException):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -512,7 +557,8 @@ class OrekitIOException(java.io.IOException, LocalizedException):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -526,7 +572,7 @@ class OrekitIOException(java.io.IOException, LocalizedException):
                 :meth:`~org.orekit.errors.LocalizedException.getMessage` in interface :class:`~org.orekit.errors.LocalizedException`
         
             Parameters:
-                locale (Locale): Locale in which the message should be translated
+                locale (:class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -562,9 +608,10 @@ class OrekitIOException(java.io.IOException, LocalizedException):
 
 class OrekitIllegalArgumentException(java.lang.IllegalArgumentException, LocalizedException):
     """
-    public class OrekitIllegalArgumentException extends IllegalArgumentException implements :class:`~org.orekit.errors.LocalizedException`
+    public class OrekitIllegalArgumentException extends :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is` implements :class:`~org.orekit.errors.LocalizedException`
     
-        Extension of null with localized message.
+        Extension of :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
+        with localized message.
     
         Since:
             7.1
@@ -577,7 +624,8 @@ class OrekitIllegalArgumentException(java.lang.IllegalArgumentException, Localiz
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -587,7 +635,8 @@ class OrekitIllegalArgumentException(java.lang.IllegalArgumentException, Localiz
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -601,7 +650,7 @@ class OrekitIllegalArgumentException(java.lang.IllegalArgumentException, Localiz
                 :meth:`~org.orekit.errors.LocalizedException.getMessage` in interface :class:`~org.orekit.errors.LocalizedException`
         
             Parameters:
-                locale (Locale): Locale in which the message should be translated
+                locale (:class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -637,9 +686,10 @@ class OrekitIllegalArgumentException(java.lang.IllegalArgumentException, Localiz
 
 class OrekitIllegalStateException(java.lang.IllegalStateException, LocalizedException):
     """
-    public class OrekitIllegalStateException extends IllegalStateException implements :class:`~org.orekit.errors.LocalizedException`
+    public class OrekitIllegalStateException extends :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalStateException?is` implements :class:`~org.orekit.errors.LocalizedException`
     
-        Extension of null with localized message.
+        Extension of :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalStateException?is`
+        with localized message.
     
         Since:
             7.1
@@ -652,7 +702,8 @@ class OrekitIllegalStateException(java.lang.IllegalStateException, LocalizedExce
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -662,7 +713,8 @@ class OrekitIllegalStateException(java.lang.IllegalStateException, LocalizedExce
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -676,7 +728,7 @@ class OrekitIllegalStateException(java.lang.IllegalStateException, LocalizedExce
                 :meth:`~org.orekit.errors.LocalizedException.getMessage` in interface :class:`~org.orekit.errors.LocalizedException`
         
             Parameters:
-                locale (Locale): Locale in which the message should be translated
+                locale (:class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -712,9 +764,10 @@ class OrekitIllegalStateException(java.lang.IllegalStateException, LocalizedExce
 
 class OrekitInternalError(java.lang.IllegalStateException, LocalizedException):
     """
-    public class OrekitInternalError extends IllegalStateException implements :class:`~org.orekit.errors.LocalizedException`
+    public class OrekitInternalError extends :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalStateException?is` implements :class:`~org.orekit.errors.LocalizedException`
     
-        Extension of null with localized message for internal errors only.
+        Extension of :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Runtime?is` with localized
+        message for internal errors only.
     
         Since:
             7.1
@@ -727,7 +780,8 @@ class OrekitInternalError(java.lang.IllegalStateException, LocalizedException):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -737,7 +791,8 @@ class OrekitInternalError(java.lang.IllegalStateException, LocalizedException):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -751,7 +806,7 @@ class OrekitInternalError(java.lang.IllegalStateException, LocalizedException):
                 :meth:`~org.orekit.errors.LocalizedException.getMessage` in interface :class:`~org.orekit.errors.LocalizedException`
         
             Parameters:
-                locale (Locale): Locale in which the message should be translated
+                locale (:class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -787,9 +842,10 @@ class OrekitInternalError(java.lang.IllegalStateException, LocalizedException):
 
 class OrekitParseException(java.text.ParseException, LocalizedException):
     """
-    public class OrekitParseException extends ParseException implements :class:`~org.orekit.errors.LocalizedException`
+    public class OrekitParseException extends :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.text.ParseException?is` implements :class:`~org.orekit.errors.LocalizedException`
     
-        Extension of null with localized message.
+        Extension of :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.text.ParseException?is` with
+        localized message.
     
         Since:
             7.1
@@ -802,7 +858,8 @@ class OrekitParseException(java.text.ParseException, LocalizedException):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -812,7 +869,8 @@ class OrekitParseException(java.text.ParseException, LocalizedException):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -826,7 +884,7 @@ class OrekitParseException(java.text.ParseException, LocalizedException):
                 :meth:`~org.orekit.errors.LocalizedException.getMessage` in interface :class:`~org.orekit.errors.LocalizedException`
         
             Parameters:
-                locale (Locale): Locale in which the message should be translated
+                locale (:class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -857,6 +915,74 @@ class OrekitParseException(java.text.ParseException, LocalizedException):
                 localizable specifier of the error message
         
         
+        """
+        ...
+
+class PythonLocalizedException(LocalizedException):
+    """
+    public class PythonLocalizedException extends :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.errors.LocalizedException`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getMessage(self, locale: java.util.Locale) -> str:
+        """
+            Gets the message in a specified locale.
+        
+            Specified by:
+                :meth:`~org.orekit.errors.LocalizedException.getMessage` in interface :class:`~org.orekit.errors.LocalizedException`
+        
+            Parameters:
+                locale (:class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
+        
+            Returns:
+                localized message
+        
+        
+        """
+        ...
+    def getParts(self) -> typing.List[typing.Any]:
+        """
+            Get the variable parts of the error message.
+        
+            Specified by:
+                :meth:`~org.orekit.errors.LocalizedException.getParts` in interface :class:`~org.orekit.errors.LocalizedException`
+        
+            Returns:
+                a copy of the variable parts of the error message
+        
+        
+        """
+        ...
+    def getSpecifier(self) -> org.hipparchus.exception.Localizable:
+        """
+            Get the localizable specifier of the error message.
+        
+            Specified by:
+                :meth:`~org.orekit.errors.LocalizedException.getSpecifier` in interface :class:`~org.orekit.errors.LocalizedException`
+        
+            Returns:
+                localizable specifier of the error message
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
         """
         ...
 
@@ -904,12 +1030,13 @@ class TimeStampedCacheException(OrekitException):
             Returns:
                 a (possibly embedded) TimeStampedCacheException
         
-            Recover a TimeStampedCacheException, possibly embedded in a null.
+            Recover a TimeStampedCacheException, possibly embedded in a
+            :class:`~org.orekit.errors.https:.www.hipparchus.org.apidocs.org.hipparchus.exception.MathRuntimeException?is`.
         
             If the :code:`MathRuntimeException` does not embed a TimeStampedCacheException, a new one will be created.
         
             Parameters:
-                exception (MathRuntimeException): MathRuntimeException to analyze
+                exception (:class:`~org.orekit.errors.https:.www.hipparchus.org.apidocs.org.hipparchus.exception.MathRuntimeException?is`): MathRuntimeException to analyze
         
             Returns:
                 a (possibly embedded) TimeStampedCacheException
@@ -924,6 +1051,43 @@ class TimeStampedCacheException(OrekitException):
     @staticmethod
     def unwrap(orekitException: OrekitException) -> 'TimeStampedCacheException': ...
 
+class UnsupportedParameterException(OrekitException):
+    """
+    public class UnsupportedParameterException extends :class:`~org.orekit.errors.OrekitException`
+    
+        Exception for unsupported :class:`~org.orekit.utils.ParameterDriver` in a model implementing
+        :class:`~org.orekit.utils.ParameterDriversProvider`.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~serialized`
+    """
+    NO_PARAMETER: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` NO_PARAMETER
+    
+        String for empty parameter drivers' list.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    COMMA_SEP: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` COMMA_SEP
+    
+        Comma separator for printing list of supported parameter drivers.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, string: str, list: java.util.List[org.orekit.utils.ParameterDriver]): ...
+
 
 class __module_protocol__(typing.Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.errors")``.
@@ -937,4 +1101,6 @@ class __module_protocol__(typing.Protocol):
     OrekitInternalError: typing.Type[OrekitInternalError]
     OrekitMessages: typing.Type[OrekitMessages]
     OrekitParseException: typing.Type[OrekitParseException]
+    PythonLocalizedException: typing.Type[PythonLocalizedException]
     TimeStampedCacheException: typing.Type[TimeStampedCacheException]
+    UnsupportedParameterException: typing.Type[UnsupportedParameterException]

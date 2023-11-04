@@ -6,10 +6,10 @@ import org.orekit.data
 import org.orekit.errors
 import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.ndm
+import org.orekit.files.ccsds.ndm.cdm
 import org.orekit.files.ccsds.utils
 import org.orekit.time
 import org.orekit.utils.units
-import org.xml.sax
 import typing
 
 
@@ -46,7 +46,7 @@ class LexicalAnalyzer:
 
 class LexicalAnalyzerSelector:
     """
-    public class LexicalAnalyzerSelector extends Object
+    public class LexicalAnalyzerSelector extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Utility class for selecting either :class:`~org.orekit.files.ccsds.utils.lexical.XmlLexicalAnalyzer` or
         :class:`~org.orekit.files.ccsds.utils.lexical.KvnLexicalAnalyzer` depending on data first bytes.
@@ -73,6 +73,19 @@ class MessageParser(typing.Generic[_MessageParser__T]):
         
             Returns:
                 parsed file
+        
+        
+        """
+        ...
+    def getFileFormat(self) -> org.orekit.files.ccsds.utils.FileFormat:
+        """
+            Get the file format of the last message parsed.
+        
+            Returns:
+                file format of the last message parsed
+        
+            Since:
+                12.0
         
         
         """
@@ -126,7 +139,7 @@ _ParseToken__EnumConsumer__T = typing.TypeVar('_ParseToken__EnumConsumer__T', bo
 _ParseToken__EnumListConsumer__T = typing.TypeVar('_ParseToken__EnumListConsumer__T', bound=java.lang.Enum)  # <T>
 class ParseToken:
     """
-    public class ParseToken extends Object
+    public class ParseToken extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Token occurring during CCSDS file parsing.
     
@@ -150,7 +163,7 @@ class ParseToken:
             Generate a parse exception for this entry.
         
             Parameters:
-                cause (Exception): underlying cause exception (may be null)
+                cause (:class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Exception?is`): underlying cause exception (may be null)
         
             Returns:
                 exception for this entry
@@ -184,7 +197,7 @@ class ParseToken:
             Get the content of the entry as an enum.
         
             Parameters:
-                cls (Class<T> cls): enum class
+                cls (:class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Class?is`<T> cls): enum class
         
             Returns:
                 entry content
@@ -198,7 +211,7 @@ class ParseToken:
             Get the content of the entry as a list of enum.
         
             Parameters:
-                cls (Class<T> cls): enum class
+                cls (:class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Class?is`<T> cls): enum class
         
             Returns:
                 entry content
@@ -206,6 +219,7 @@ class ParseToken:
         
         """
         ...
+    def getContentAsFreeTextList(self) -> java.util.List[str]: ...
     def getContentAsInt(self) -> int:
         """
             Get the content of the entry as an integer.
@@ -216,19 +230,7 @@ class ParseToken:
         
         """
         ...
-    def getContentAsNormalizedList(self) -> java.util.List[str]:
-        """
-            Get the content of the entry as a list of free-text strings.
-        
-            Free-text strings are normalized by replacing all occurrences of '_' with space, and collapsing several spaces as one
-            space only.
-        
-            Returns:
-                content of the entry as a list of free-test strings
-        
-        
-        """
-        ...
+    def getContentAsNormalizedList(self) -> java.util.List[str]: ...
     def getContentAsNormalizedString(self) -> str:
         """
             Get the content of the entry.
@@ -252,16 +254,7 @@ class ParseToken:
         
         """
         ...
-    def getContentAsUppercaseList(self) -> java.util.List[str]:
-        """
-            Get the content of the entry as a list of normalized and uppercased strings.
-        
-            Returns:
-                content of the entry as a list of normalized and uppercased strings
-        
-        
-        """
-        ...
+    def getContentAsUppercaseList(self) -> java.util.List[str]: ...
     def getContentAsUppercaseString(self) -> str:
         """
             Get the content of the entry as normalized and uppercased.
@@ -412,6 +405,24 @@ class ParseToken:
         
         """
         ...
+    def processAsDoubleArray(self, unit: org.orekit.utils.units.Unit, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, doubleArrayConsumer: 'ParseToken.DoubleArrayConsumer') -> bool:
+        """
+            Process the content as an array of doubles.
+        
+            Parameters:
+                standard (:class:`~org.orekit.utils.units.Unit`): units of parsed content as specified by CCSDS standard
+                behavior (:class:`~org.orekit.files.ccsds.ndm.ParsedUnitsBehavior`): behavior to adopt for parsed unit
+                consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.DoubleArrayConsumer`): consumer of the array
+        
+            Returns:
+                always returns :code:`true`
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
     def processAsDoublyIndexedDouble(self, int: int, int2: int, unit: org.orekit.utils.units.Unit, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, doublyIndexedDoubleConsumer: 'ParseToken.DoublyIndexedDoubleConsumer') -> bool:
         """
             Process the content as a doubly-indexed double.
@@ -435,7 +446,7 @@ class ParseToken:
             Process the content as an enum.
         
             Parameters:
-                cls (Class<T> cls): enum class
+                cls (:class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Class?is`<T> cls): enum class
                 consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.EnumConsumer`<T> consumer): consumer of the enum
         
             Returns:
@@ -450,7 +461,7 @@ class ParseToken:
             Process the content as a list of enums.
         
             Parameters:
-                cls (Class<T> cls): enum class
+                cls (:class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Class?is`<T> cls): enum class
                 consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.EnumListConsumer`<T> consumer): consumer of the enums list
         
             Returns:
@@ -476,6 +487,35 @@ class ParseToken:
         
         """
         ...
+    def processAsFreeTextList(self, stringListConsumer: 'ParseToken.StringListConsumer') -> bool:
+        """
+            Process the content as a list of free-text strings.
+        
+            Parameters:
+                consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.StringListConsumer`): consumer of the free-text strings list
+        
+            Returns:
+                always returns :code:`true`
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def processAsFreeTextString(self, stringConsumer: 'ParseToken.StringConsumer') -> bool:
+        """
+            Process the content as free text string.
+        
+            Parameters:
+                consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.StringConsumer`): consumer of the string
+        
+            Returns:
+                always returns :code:`true`
+        
+        
+        """
+        ...
     def processAsIndexedDouble(self, int: int, unit: org.orekit.utils.units.Unit, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, indexedDoubleConsumer: 'ParseToken.IndexedDoubleConsumer') -> bool:
         """
             Process the content as an indexed double.
@@ -488,6 +528,42 @@ class ParseToken:
         
             Returns:
                 always returns :code:`true`
+        
+        
+        """
+        ...
+    def processAsIndexedDoubleArray(self, int: int, unit: org.orekit.utils.units.Unit, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, indexedDoubleArrayConsumer: 'ParseToken.IndexedDoubleArrayConsumer') -> bool:
+        """
+            Process the content as an indexed double array.
+        
+            Parameters:
+                index (int): index
+                standard (:class:`~org.orekit.utils.units.Unit`): units of parsed content as specified by CCSDS standard
+                behavior (:class:`~org.orekit.files.ccsds.ndm.ParsedUnitsBehavior`): behavior to adopt for parsed unit
+                consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.IndexedDoubleArrayConsumer`): consumer of the indexed double array
+        
+            Returns:
+                always returns :code:`true`
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def processAsIndexedInteger(self, int: int, indexedIntConsumer: 'ParseToken.IndexedIntConsumer') -> bool:
+        """
+            Process the content as an indexed integer.
+        
+            Parameters:
+                index (int): index
+                consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.IndexedIntConsumer`): consumer of the integer
+        
+            Returns:
+                always returns :code:`true`
+        
+            Since:
+                12.0
         
         
         """
@@ -535,7 +611,20 @@ class ParseToken:
         ...
     def processAsIntegerArray(self, integerArrayConsumer: 'ParseToken.IntegerArrayConsumer') -> bool:
         """
-            Process the content as an array of integers.
+            Process the content as an array of integers. Spaces are replaced by commas.
+        
+            Parameters:
+                consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.IntegerArrayConsumer`): consumer of the array
+        
+            Returns:
+                always returns :code:`true`
+        
+        
+        """
+        ...
+    def processAsIntegerArrayNoSpace(self, integerArrayConsumer: 'ParseToken.IntegerArrayConsumer') -> bool:
+        """
+            Process the content as an array of integers. No spaces between commas are allowed.
         
             Parameters:
                 consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.IntegerArrayConsumer`): consumer of the array
@@ -548,13 +637,26 @@ class ParseToken:
         ...
     def processAsLabeledDouble(self, char: str, unit: org.orekit.utils.units.Unit, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, labeledDoubleConsumer: 'ParseToken.LabeledDoubleConsumer') -> bool:
         """
-            Process the content as an labeled double.
+            Process the content as a labeled double.
         
             Parameters:
                 label (char): label
                 standard (:class:`~org.orekit.utils.units.Unit`): units of parsed content as specified by CCSDS standard
                 behavior (:class:`~org.orekit.files.ccsds.ndm.ParsedUnitsBehavior`): behavior to adopt for parsed unit
                 consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.LabeledDoubleConsumer`): consumer of the indexed double
+        
+            Returns:
+                always returns :code:`true`
+        
+        
+        """
+        ...
+    def processAsManeuvrableEnum(self, maneuvrableConsumer: 'ParseToken.ManeuvrableConsumer') -> bool:
+        """
+            Process the content of the Maneuvrable enum.
+        
+            Parameters:
+                consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.ManeuvrableConsumer`): consumer of the enum
         
             Returns:
                 always returns :code:`true`
@@ -600,6 +702,22 @@ class ParseToken:
         
             Also see:
                 :meth:`~org.orekit.files.ccsds.utils.lexical.ParseToken.processAsUppercaseString`
+        
+        
+        """
+        ...
+    def processAsRotationOrder(self, rotationOrderConsumer: 'ParseToken.RotationOrderConsumer') -> bool:
+        """
+            Process the content as a rotation sequence.
+        
+            Parameters:
+                consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.RotationOrderConsumer`): consumer of the rotation sequence
+        
+            Returns:
+                always returns :code:`true`
+        
+            Since:
+                12.0
         
         
         """
@@ -659,11 +777,13 @@ class ParseToken:
         
         """
         ...
-    def processAsVector(self, vectorConsumer: 'ParseToken.VectorConsumer') -> bool:
+    def processAsVector(self, unit: org.orekit.utils.units.Unit, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, vectorConsumer: 'ParseToken.VectorConsumer') -> bool:
         """
             Process the content as a vector.
         
             Parameters:
+                standard (:class:`~org.orekit.utils.units.Unit`): units of parsed content as specified by CCSDS standard
+                behavior (:class:`~org.orekit.files.ccsds.ndm.ParsedUnitsBehavior`): behavior to adopt for parsed unit
                 consumer (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken.VectorConsumer`): consumer of the vector
         
             Returns:
@@ -682,6 +802,8 @@ class ParseToken:
         def accept(self, char: str) -> None: ...
     class DateConsumer:
         def accept(self, absoluteDate: org.orekit.time.AbsoluteDate) -> None: ...
+    class DoubleArrayConsumer:
+        def accept(self, doubleArray: typing.List[float]) -> None: ...
     class DoubleConsumer:
         def accept(self, double: float) -> None: ...
     class DoublyIndexedDoubleConsumer:
@@ -692,8 +814,12 @@ class ParseToken:
         def accept(self, list: java.util.List[_ParseToken__EnumListConsumer__T]) -> None: ...
     class FrameConsumer:
         def accept(self, frameFacade: org.orekit.files.ccsds.definitions.FrameFacade) -> None: ...
+    class IndexedDoubleArrayConsumer:
+        def accept(self, int: int, doubleArray: typing.List[float]) -> None: ...
     class IndexedDoubleConsumer:
         def accept(self, int: int, double: float) -> None: ...
+    class IndexedIntConsumer:
+        def accept(self, int: int, int2: int) -> None: ...
     class IndexedStringConsumer:
         def accept(self, int: int, string: str) -> None: ...
     class IntConsumer:
@@ -702,6 +828,10 @@ class ParseToken:
         def accept(self, intArray: typing.List[int]) -> None: ...
     class LabeledDoubleConsumer:
         def accept(self, char: str, double: float) -> None: ...
+    class ManeuvrableConsumer:
+        def accept(self, maneuvrable: org.orekit.files.ccsds.ndm.cdm.Maneuvrable) -> None: ...
+    class RotationOrderConsumer:
+        def accept(self, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder) -> None: ...
     class StringConsumer:
         def accept(self, string: str) -> None: ...
     class StringListConsumer:
@@ -715,7 +845,7 @@ class ParseToken:
 
 class TokenType(java.lang.Enum['TokenType']):
     """
-    public enum TokenType extends Enum<:class:`~org.orekit.files.ccsds.utils.lexical.TokenType`>
+    public enum TokenType extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.utils.lexical.TokenType`>
     
         Enumerate for tokens occurring during CCSDS file parsing.
     
@@ -748,14 +878,14 @@ class TokenType(java.lang.Enum['TokenType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -794,11 +924,11 @@ class XmlTokenBuilder:
         Since:
             11.0
     """
-    def buildTokens(self, boolean: bool, string: str, string2: str, attributes: org.xml.sax.Attributes, int: int, string3: str) -> java.util.List[ParseToken]: ...
+    def buildTokens(self, boolean: bool, boolean2: bool, string: str, string2: str, map: typing.Union[java.util.Map[str, str], typing.Mapping[str, str]], int: int, string3: str) -> java.util.List[ParseToken]: ...
 
 class KvnLexicalAnalyzer(LexicalAnalyzer):
     """
-    public class KvnLexicalAnalyzer extends Object implements :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
+    public class KvnLexicalAnalyzer extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
     
         Lexical analyzer for Key-Value Notation CCSDS messages.
     
@@ -812,8 +942,8 @@ class KvnLexicalAnalyzer(LexicalAnalyzer):
             Parse a CCSDS Message.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer.accept`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
+                :meth:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer.accept` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
         
             Parameters:
                 messageParser (:class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`<T> messageParser): CCSDS Message parser to use
@@ -827,7 +957,7 @@ class KvnLexicalAnalyzer(LexicalAnalyzer):
 
 class MessageVersionXmlTokenBuilder(XmlTokenBuilder):
     """
-    public class MessageVersionXmlTokenBuilder extends Object implements :class:`~org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder`
+    public class MessageVersionXmlTokenBuilder extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder`
     
         Builder for the root element with CCSDS message version.
     
@@ -851,11 +981,191 @@ class MessageVersionXmlTokenBuilder(XmlTokenBuilder):
             11.0
     """
     def __init__(self): ...
-    def buildTokens(self, boolean: bool, string: str, string2: str, attributes: org.xml.sax.Attributes, int: int, string3: str) -> java.util.List[ParseToken]: ...
+    def buildTokens(self, boolean: bool, boolean2: bool, string: str, string2: str, map: typing.Union[java.util.Map[str, str], typing.Mapping[str, str]], int: int, string3: str) -> java.util.List[ParseToken]: ...
+
+class PythonLexicalAnalyzer(LexicalAnalyzer):
+    """
+    public class PythonLexicalAnalyzer extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
+    """
+    def __init__(self): ...
+    _accept__T = typing.TypeVar('_accept__T')  # <T>
+    def accept(self, messageParser: MessageParser[_accept__T]) -> _accept__T:
+        """
+            Parse a CCSDS Message.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer.accept` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
+        
+            Parameters:
+                messageParser (:class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`<T> messageParser): CCSDS Message parser to use
+        
+            Returns:
+                parsed fileO
+        
+        
+        """
+        ...
+    def finalize(self) -> None: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
+_PythonMessageParser__T = typing.TypeVar('_PythonMessageParser__T')  # <T>
+class PythonMessageParser(MessageParser[_PythonMessageParser__T], typing.Generic[_PythonMessageParser__T]):
+    """
+    public class PythonMessageParser<T> extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`<T>
+    """
+    def __init__(self): ...
+    def build(self) -> _PythonMessageParser__T:
+        """
+            Description copied from interface: :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.build`
+            Build the file from parsed entries.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.build` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+        
+            Returns:
+                parsed file
+        
+        
+        """
+        ...
+    def finalize(self) -> None: ...
+    def getFileFormat(self) -> org.orekit.files.ccsds.utils.FileFormat:
+        """
+            Description copied from interface: :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.getFileFormat`
+            Get the file format of the last message parsed.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.getFileFormat` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+        
+            Returns:
+                file format of the last message parsed
+        
+        
+        """
+        ...
+    def getFormatVersionKey(self) -> str:
+        """
+            Get the key for format version.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.getFormatVersionKey` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+        
+            Returns:
+                format version key
+        
+        
+        """
+        ...
+    def getSpecialXmlElementsBuilders(self) -> java.util.Map[str, XmlTokenBuilder]: ...
+    def parseMessage(self, dataSource: org.orekit.data.DataSource) -> _PythonMessageParser__T:
+        """
+            Parse a data source.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.parseMessage` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+        
+            Parameters:
+                source (:class:`~org.orekit.data.DataSource`): data source to parse
+        
+            Returns:
+                parsed file
+        
+        
+        """
+        ...
+    def process(self, parseToken: ParseToken) -> None:
+        """
+            Process a parse token.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.process` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+        
+            Parameters:
+                token (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken`): token to process
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+    def reset(self, fileFormat: org.orekit.files.ccsds.utils.FileFormat) -> None:
+        """
+            Reset parser to initial state before parsing.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.reset` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+        
+            Parameters:
+                fileFormat (:class:`~org.orekit.files.ccsds.utils.FileFormat`): format of the file ready to be parsed
+        
+        
+        """
+        ...
+
+class PythonXmlTokenBuilder(XmlTokenBuilder):
+    """
+    public class PythonXmlTokenBuilder extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder`
+    """
+    def __init__(self): ...
+    def buildTokens(self, boolean: bool, boolean2: bool, string: str, string2: str, map: typing.Union[java.util.Map[str, str], typing.Mapping[str, str]], int: int, string3: str) -> java.util.List[ParseToken]: ...
+    def finalize(self) -> None: ...
+    def pythonDecRef(self) -> None: ...
+    @typing.overload
+    def pythonExtension(self) -> int: ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+        public long pythonExtension()
+        
+        
+        """
+        ...
 
 class RegularXmlTokenBuilder(XmlTokenBuilder):
     """
-    public class RegularXmlTokenBuilder extends Object implements :class:`~org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder`
+    public class RegularXmlTokenBuilder extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder`
     
         Regular builder using XML elements names and content for tokens.
     
@@ -867,11 +1177,11 @@ class RegularXmlTokenBuilder(XmlTokenBuilder):
             11.0
     """
     def __init__(self): ...
-    def buildTokens(self, boolean: bool, string: str, string2: str, attributes: org.xml.sax.Attributes, int: int, string3: str) -> java.util.List[ParseToken]: ...
+    def buildTokens(self, boolean: bool, boolean2: bool, string: str, string2: str, map: typing.Union[java.util.Map[str, str], typing.Mapping[str, str]], int: int, string3: str) -> java.util.List[ParseToken]: ...
 
 class UserDefinedXmlTokenBuilder(XmlTokenBuilder):
     """
-    public class UserDefinedXmlTokenBuilder extends Object implements :class:`~org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder`
+    public class UserDefinedXmlTokenBuilder extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.lexical.XmlTokenBuilder`
     
         Builder for user-defined parameters.
     
@@ -890,11 +1200,11 @@ class UserDefinedXmlTokenBuilder(XmlTokenBuilder):
             11.0
     """
     def __init__(self): ...
-    def buildTokens(self, boolean: bool, string: str, string2: str, attributes: org.xml.sax.Attributes, int: int, string3: str) -> java.util.List[ParseToken]: ...
+    def buildTokens(self, boolean: bool, boolean2: bool, string: str, string2: str, map: typing.Union[java.util.Map[str, str], typing.Mapping[str, str]], int: int, string3: str) -> java.util.List[ParseToken]: ...
 
 class XmlLexicalAnalyzer(LexicalAnalyzer):
     """
-    public class XmlLexicalAnalyzer extends Object implements :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
+    public class XmlLexicalAnalyzer extends :class:`~org.orekit.files.ccsds.utils.lexical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
     
         Lexical analyzer for XML CCSDS messages.
     
@@ -908,8 +1218,8 @@ class XmlLexicalAnalyzer(LexicalAnalyzer):
             Parse a CCSDS Message.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer.accept`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
+                :meth:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer.accept` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.LexicalAnalyzer`
         
             Parameters:
                 messageParser (:class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`<T> messageParser): CCSDS Message parser to use
@@ -931,6 +1241,9 @@ class __module_protocol__(typing.Protocol):
     MessageParser: typing.Type[MessageParser]
     MessageVersionXmlTokenBuilder: typing.Type[MessageVersionXmlTokenBuilder]
     ParseToken: typing.Type[ParseToken]
+    PythonLexicalAnalyzer: typing.Type[PythonLexicalAnalyzer]
+    PythonMessageParser: typing.Type[PythonMessageParser]
+    PythonXmlTokenBuilder: typing.Type[PythonXmlTokenBuilder]
     RegularXmlTokenBuilder: typing.Type[RegularXmlTokenBuilder]
     TokenType: typing.Type[TokenType]
     UserDefinedXmlTokenBuilder: typing.Type[UserDefinedXmlTokenBuilder]

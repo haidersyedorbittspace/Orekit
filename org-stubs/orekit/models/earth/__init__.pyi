@@ -22,7 +22,7 @@ import typing
 
 class EarthITU453AtmosphereRefraction(org.orekit.models.AtmosphericRefractionModel):
     """
-    public class EarthITU453AtmosphereRefraction extends Object implements :class:`~org.orekit.models.AtmosphericRefractionModel`
+    public class EarthITU453AtmosphereRefraction extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.AtmosphericRefractionModel`
     
         Implementation of refraction model for Earth exponential atmosphere based on ITU-R P.834-7 recommendation.
     
@@ -42,8 +42,8 @@ class EarthITU453AtmosphereRefraction(org.orekit.models.AtmosphericRefractionMod
             Compute the refraction angle from the true (geometrical) elevation.
         
             Specified by:
-                :meth:`~org.orekit.models.AtmosphericRefractionModel.getRefraction`Â in
-                interfaceÂ :class:`~org.orekit.models.AtmosphericRefractionModel`
+                :meth:`~org.orekit.models.AtmosphericRefractionModel.getRefraction` in
+                interface :class:`~org.orekit.models.AtmosphericRefractionModel`
         
             Parameters:
                 elevation (double): true elevation (rad)
@@ -101,11 +101,11 @@ class EarthShape(org.orekit.bodies.BodyShape):
 
 class EarthStandardAtmosphereRefraction(org.orekit.models.AtmosphericRefractionModel):
     """
-    public class EarthStandardAtmosphereRefraction extends Object implements :class:`~org.orekit.models.AtmosphericRefractionModel`
+    public class EarthStandardAtmosphereRefraction extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.AtmosphericRefractionModel`
     
         Implementation of refraction model for Earth standard atmosphere.
     
-        Refraction angle is 0 at zenith, about 1 arcminute at 45Â°, and 34 arcminutes at the horizon for optical wavelengths.
+        Refraction angle is 0 at zenith, about 1 arcminute at 45°, and 34 arcminutes at the horizon for optical wavelengths.
     
         Refraction angle is computed according to Saemundssen formula quoted by Meeus. For reference, see **Astronomical
         Algorithms** (1998), 2nd ed, (ISBN 0-943396-61-1), chap. 15.
@@ -196,8 +196,8 @@ class EarthStandardAtmosphereRefraction(org.orekit.models.AtmosphericRefractionM
             Compute the refraction angle from the true (geometrical) elevation.
         
             Specified by:
-                :meth:`~org.orekit.models.AtmosphericRefractionModel.getRefraction`Â in
-                interfaceÂ :class:`~org.orekit.models.AtmosphericRefractionModel`
+                :meth:`~org.orekit.models.AtmosphericRefractionModel.getRefraction` in
+                interface :class:`~org.orekit.models.AtmosphericRefractionModel`
         
             Parameters:
                 trueElevation (double): true elevation (rad)
@@ -247,7 +247,7 @@ class EarthStandardAtmosphereRefraction(org.orekit.models.AtmosphericRefractionM
 
 class GeoMagneticElements(java.io.Serializable):
     """
-    public class GeoMagneticElements extends Object implements Serializable
+    public class GeoMagneticElements extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Contains the elements to represent a magnetic field at a single point.
     
@@ -267,10 +267,10 @@ class GeoMagneticElements(java.io.Serializable):
         ...
     def getFieldVector(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
-            Returns the magnetic field vector in nTesla.
+            Returns the magnetic field vector in Tesla.
         
             Returns:
-                the magnetic field vector in nTesla
+                the magnetic field vector in Tesla
         
         
         """
@@ -281,7 +281,7 @@ class GeoMagneticElements(java.io.Serializable):
             of the field vector).
         
             Returns:
-                the horizontal intensity in nTesla
+                the horizontal intensity in Tesla
         
         
         """
@@ -301,7 +301,7 @@ class GeoMagneticElements(java.io.Serializable):
             Returns the total intensity of the magnetic field (= norm of the field vector).
         
             Returns:
-                the total intensity in nTesla
+                the total intensity in Tesla
         
         
         """
@@ -310,7 +310,8 @@ class GeoMagneticElements(java.io.Serializable):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -318,7 +319,7 @@ class GeoMagneticElements(java.io.Serializable):
 
 class GeoMagneticField:
     """
-    public class GeoMagneticField extends Object
+    public class GeoMagneticField extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Used to calculate the geomagnetic field at a given geodetic point on earth. The calculation is estimated using spherical
         harmonic expansion of the geomagnetic potential with coefficients provided by an actual geomagnetic field model (e.g.
@@ -441,7 +442,7 @@ class GeoMagneticField:
 
 class GeoMagneticFieldFactory:
     """
-    public class GeoMagneticFieldFactory extends Object
+    public class GeoMagneticFieldFactory extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Factory for different :class:`~org.orekit.models.earth.GeoMagneticField` models.
     
@@ -536,7 +537,7 @@ class GeoMagneticFields:
 
 class GeoMagneticModelLoader(org.orekit.data.DataLoader):
     """
-    public class GeoMagneticModelLoader extends Object implements :class:`~org.orekit.data.DataLoader`
+    public class GeoMagneticModelLoader extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.data.DataLoader`
     
         Loads geomagnetic field models from a given input stream. A stream may contain multiple models, the loader reads all
         available models in consecutive order.
@@ -605,7 +606,7 @@ class GeoMagneticModelLoader(org.orekit.data.DataLoader):
 
 class Geoid(EarthShape):
     """
-    public class Geoid extends Object implements :class:`~org.orekit.models.earth.EarthShape`
+    public class Geoid extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.EarthShape`
     
         A geoid is a level surface of the gravity potential of a body. The gravity potential, W, is split so W = U + T, where U
         is the normal potential (defined by the ellipsoid) and T is the anomalous potential.[3](eq. 2-137)
@@ -702,8 +703,8 @@ class Geoid(EarthShape):
                 :meth:`~org.orekit.bodies.BodyShape.getIntersectionPoint` in interface :class:`~org.orekit.bodies.BodyShape`
         
             Parameters:
-                lineInFrame (FieldLine<T> lineInFrame): test line (may intersect the body or not)
-                closeInFrame (FieldVector3D<T> closeInFrame): point used for intersections selection
+                lineInFrame (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldLine?is`<T> lineInFrame): test line (may intersect the body or not)
+                closeInFrame (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> closeInFrame): point used for intersections selection
                 frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the line in given frame
         
@@ -729,8 +730,8 @@ class Geoid(EarthShape):
                 :meth:`~org.orekit.bodies.BodyShape.getIntersectionPoint` in interface :class:`~org.orekit.bodies.BodyShape`
         
             Parameters:
-                lineInFrame (Line): test line (may intersect the body or not)
-                closeInFrame (Vector3D): point used for intersections selection
+                lineInFrame (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): test line (may intersect the body or not)
+                closeInFrame (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point used for intersections selection
                 frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
                 date (:class:`~org.orekit.time.AbsoluteDate`): date of the line in given frame
         
@@ -772,7 +773,7 @@ class Geoid(EarthShape):
                 :meth:`~org.orekit.bodies.BodyShape.projectToGround` in interface :class:`~org.orekit.bodies.BodyShape`
         
             Parameters:
-                point (Vector3D): point to project
+                point (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point to project
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): frame in which moving point is expressed
         
@@ -842,7 +843,7 @@ class Geoid(EarthShape):
                 :meth:`~org.orekit.bodies.BodyShape.transform` in interface :class:`~org.orekit.bodies.BodyShape`
         
             Parameters:
-                date (Vector3D): date of the conversion. Used for computing frame transformations and for time dependent geopotential.
+                date (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): date of the conversion. Used for computing frame transformations and for time dependent geopotential.
                 point (:class:`~org.orekit.frames.Frame`): Cartesian point
                 frame (:class:`~org.orekit.time.AbsoluteDate`): frame in which Cartesian point is expressed
         
@@ -881,7 +882,7 @@ class Geoid(EarthShape):
                 :meth:`~org.orekit.bodies.BodyShape.transform` in interface :class:`~org.orekit.bodies.BodyShape`
         
             Parameters:
-                date (FieldVector3D<T> point): date of the conversion. Used for computing frame transformations and for time dependent geopotential.
+                date (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> point): date of the conversion. Used for computing frame transformations and for time dependent geopotential.
                 point (:class:`~org.orekit.frames.Frame`): Cartesian point
                 frame (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): frame in which Cartesian point is expressed
         
@@ -900,7 +901,7 @@ class Geoid(EarthShape):
 
 class LazyLoadedGeoMagneticFields(GeoMagneticFields):
     """
-    public class LazyLoadedGeoMagneticFields extends Object implements :class:`~org.orekit.models.earth.GeoMagneticFields`
+    public class LazyLoadedGeoMagneticFields extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.GeoMagneticFields`
     
         Loads magnetic fields on request and can be configured after creation. Designed to match the behavior of
         :class:`~org.orekit.models.earth.GeoMagneticFieldFactory` in Orekit 10.0
@@ -915,8 +916,8 @@ class LazyLoadedGeoMagneticFields(GeoMagneticFields):
             Get the :class:`~org.orekit.models.earth.GeoMagneticField` for the given model type and year.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.GeoMagneticFields.getField`Â in
-                interfaceÂ :class:`~org.orekit.models.earth.GeoMagneticFields`
+                :meth:`~org.orekit.models.earth.GeoMagneticFields.getField` in
+                interface :class:`~org.orekit.models.earth.GeoMagneticFields`
         
             Parameters:
                 type (:class:`~org.orekit.models.earth.GeoMagneticFieldFactory.FieldModel`): the field model type
@@ -937,8 +938,8 @@ class LazyLoadedGeoMagneticFields(GeoMagneticFields):
             Get the IGRF model for the given year.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.GeoMagneticFields.getIGRF`Â in
-                interfaceÂ :class:`~org.orekit.models.earth.GeoMagneticFields`
+                :meth:`~org.orekit.models.earth.GeoMagneticFields.getIGRF` in
+                interface :class:`~org.orekit.models.earth.GeoMagneticFields`
         
             Parameters:
                 year (double): the decimal year
@@ -958,8 +959,8 @@ class LazyLoadedGeoMagneticFields(GeoMagneticFields):
             Get the WMM model for the given year.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.GeoMagneticFields.getWMM`Â in
-                interfaceÂ :class:`~org.orekit.models.earth.GeoMagneticFields`
+                :meth:`~org.orekit.models.earth.GeoMagneticFields.getWMM` in
+                interface :class:`~org.orekit.models.earth.GeoMagneticFields`
         
             Parameters:
                 year (double): the decimal year
@@ -971,6 +972,364 @@ class LazyLoadedGeoMagneticFields(GeoMagneticFields):
                 :meth:`~org.orekit.models.earth.GeoMagneticField.getDecimalYear`
         
         
+        """
+        ...
+
+class PythonEarthShape(EarthShape):
+    """
+    public class PythonEarthShape extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.EarthShape`
+    
+    
+        Also see:
+            :meth:`~serialized`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getBodyFrame(self) -> org.orekit.frames.Frame:
+        """
+            Get body frame related to body shape.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.getBodyFrame` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Returns:
+                body frame related to body shape
+        
+        
+        """
+        ...
+    def getEllipsoid(self) -> 'ReferenceEllipsoid':
+        """
+            Get the underlying ellipsoid model that defines latitude and longitude. If the height component of a
+            :class:`~org.orekit.bodies.GeodeticPoint` is not needed, then using the ellipsoid will provide the quickest
+            transformation.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.EarthShape.getEllipsoid` in interface :class:`~org.orekit.models.earth.EarthShape`
+        
+            Returns:
+                the reference ellipsoid. May be :code:`this`, but never :code:`null`.
+        
+        
+        """
+        ...
+    _getIntersectionPoint_1__T = typing.TypeVar('_getIntersectionPoint_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getIntersectionPoint(self, line: org.hipparchus.geometry.euclidean.threed.Line, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.bodies.GeodeticPoint:
+        """
+            Get the intersection point of a line with the surface of the body.
+        
+            A line may have several intersection points with a closed surface (we consider the one point case as a degenerated two
+            points case). The close parameter is used to select which of these points should be returned. The selected point is the
+            one that is closest to the close point.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.getIntersectionPoint` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Parameters:
+                line (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): test line (may intersect the body or not)
+                close (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point used for intersections selection
+                frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
+                date (:class:`~org.orekit.time.AbsoluteDate`): date of the line in given frame
+        
+            Returns:
+                intersection point at altitude zero or null if the line does not intersect the surface
+        
+        """
+        ...
+    @typing.overload
+    def getIntersectionPoint(self, fieldLine: org.hipparchus.geometry.euclidean.threed.FieldLine[_getIntersectionPoint_1__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getIntersectionPoint_1__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getIntersectionPoint_1__T]) -> org.orekit.bodies.FieldGeodeticPoint[_getIntersectionPoint_1__T]:
+        """
+            Get the intersection point of a line with the surface of the body.
+        
+            A line may have several intersection points with a closed surface (we consider the one point case as a degenerated two
+            points case). The close parameter is used to select which of these points should be returned. The selected point is the
+            one that is closest to the close point.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.getIntersectionPoint` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Parameters:
+                line (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldLine?is`<T> line): test line (may intersect the body or not)
+                close (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> close): point used for intersections selection
+                frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the line in given frame
+        
+            Returns:
+                intersection point at altitude zero or null if the line does not intersect the surface
+        
+            Since:
+                9.0
+        
+        
+        """
+        ...
+    _getIntersectionPoint_FFFF__T = typing.TypeVar('_getIntersectionPoint_FFFF__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def getIntersectionPoint_FFFF(self, fieldLine: org.hipparchus.geometry.euclidean.threed.FieldLine[_getIntersectionPoint_FFFF__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getIntersectionPoint_FFFF__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getIntersectionPoint_FFFF__T]) -> org.orekit.bodies.FieldGeodeticPoint[_getIntersectionPoint_FFFF__T]: ...
+    @typing.overload
+    def projectToGround(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Project a point to the ground.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.projectToGround` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Parameters:
+                point (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point to project
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): frame in which moving point is expressed
+        
+            Returns:
+                ground point exactly at the local vertical of specified point, in the same frame as specified point
+        
+            Since:
+                7.0
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.PythonEarthShape.projectToGround`
+        
+        """
+        ...
+    @typing.overload
+    def projectToGround(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates:
+        """
+            Project a moving point to the ground.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.projectToGround` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Parameters:
+                pv (:class:`~org.orekit.utils.TimeStampedPVCoordinates`): moving point
+                frame (:class:`~org.orekit.frames.Frame`): frame in which moving point is expressed
+        
+            Returns:
+                ground point exactly at the local vertical of specified point, in the same frame as specified point
+        
+            Since:
+                7.0
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.PythonEarthShape.projectToGround`
+        
+        
+        """
+        ...
+    def projectToGround_TF(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+    _transform_1__T = typing.TypeVar('_transform_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _transform_3__T = typing.TypeVar('_transform_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def transform(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.bodies.GeodeticPoint:
+        """
+            Transform a Cartesian point to a surface-relative point.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.transform` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Parameters:
+                point (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): Cartesian point
+                frame (:class:`~org.orekit.frames.Frame`): frame in which Cartesian point is expressed
+                date (:class:`~org.orekit.time.AbsoluteDate`): date of the computation (used for frames conversions)
+        
+            Returns:
+                point at the same location but as a surface-relative point
+        
+        """
+        ...
+    @typing.overload
+    def transform(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_transform_1__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_transform_1__T]:
+        """
+            Transform a surface-relative point to a Cartesian point.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.transform` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Parameters:
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): surface-relative point
+        
+            Returns:
+                point at the same location but as a Cartesian point
+        
+            Since:
+                9.0
+        
+        
+        """
+        ...
+    @typing.overload
+    def transform(self, geodeticPoint: org.orekit.bodies.GeodeticPoint) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Transform a surface-relative point to a Cartesian point.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.transform` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Parameters:
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): surface-relative point
+        
+            Returns:
+                point at the same location but as a Cartesian point
+        
+        """
+        ...
+    @typing.overload
+    def transform(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_transform_3__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_transform_3__T]) -> org.orekit.bodies.FieldGeodeticPoint[_transform_3__T]:
+        """
+            Transform a Cartesian point to a surface-relative point.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.transform` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Parameters:
+                point (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> point): Cartesian point
+                frame (:class:`~org.orekit.frames.Frame`): frame in which Cartesian point is expressed
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the computation (used for frames conversions)
+        
+            Returns:
+                point at the same location but as a surface-relative point
+        
+            Since:
+                9.0
+        
+        """
+        ...
+    _transform_F__T = typing.TypeVar('_transform_F__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def transform_F(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_transform_F__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_transform_F__T]: ...
+    _transform_FFF__T = typing.TypeVar('_transform_FFF__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def transform_FFF(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_transform_FFF__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_transform_FFF__T]) -> org.orekit.bodies.FieldGeodeticPoint[_transform_FFF__T]:
+        """
+            Transform a Cartesian point to a surface-relative point.
+        
+            Parameters:
+                point (:class:`~org.orekit.models.earth.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> point): Cartesian point
+                frame (:class:`~org.orekit.frames.Frame`): frame in which Cartesian point is expressed
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the computation (used for frames conversions)
+        
+            Returns:
+                point at the same location but as a surface-relative point
+        
+            Since:
+                9.0
+        
+        
+        """
+        ...
+    def transform_G(self, geodeticPoint: org.orekit.bodies.GeodeticPoint) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Transform a surface-relative point to a Cartesian point.
+        
+            Parameters:
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): surface-relative point
+        
+            Returns:
+                point at the same location but as a Cartesian point
+        
+        
+        """
+        ...
+
+class PythonGeoMagneticFields(GeoMagneticFields):
+    """
+    public class PythonGeoMagneticFields extends :class:`~org.orekit.models.earth.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.GeoMagneticFields`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getField(self, fieldModel: GeoMagneticFieldFactory.FieldModel, double: float) -> GeoMagneticField:
+        """
+            Get the :class:`~org.orekit.models.earth.GeoMagneticField` for the given model type and year.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.GeoMagneticFields.getField` in
+                interface :class:`~org.orekit.models.earth.GeoMagneticFields`
+        
+            Parameters:
+                type (:class:`~org.orekit.models.earth.GeoMagneticFieldFactory.FieldModel`): the field model type
+                year (double): the decimal year
+        
+            Returns:
+                a :class:`~org.orekit.models.earth.GeoMagneticField` for the given year and model
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.GeoMagneticField.getDecimalYear`
+        
+        
+        """
+        ...
+    def getIGRF(self, double: float) -> GeoMagneticField:
+        """
+            Get the IGRF model for the given year.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.GeoMagneticFields.getIGRF` in
+                interface :class:`~org.orekit.models.earth.GeoMagneticFields`
+        
+            Parameters:
+                year (double): the decimal year
+        
+            Returns:
+                a :class:`~org.orekit.models.earth.GeoMagneticField` for the given year
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.GeoMagneticField.getDecimalYear`
+        
+        
+        """
+        ...
+    def getWMM(self, double: float) -> GeoMagneticField:
+        """
+            Get the WMM model for the given year.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.GeoMagneticFields.getWMM` in
+                interface :class:`~org.orekit.models.earth.GeoMagneticFields`
+        
+            Parameters:
+                year (double): the decimal year
+        
+            Returns:
+                a :class:`~org.orekit.models.earth.GeoMagneticField` for the given year
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.GeoMagneticField.getDecimalYear`
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
         """
         ...
 
@@ -1113,7 +1472,7 @@ class ReferenceEllipsoid(org.orekit.bodies.OneAxisEllipsoid, EarthShape):
                 latitude (double): geodetic latitude, in radians. That is the angle between the local normal on the ellipsoid and the equatorial plane.
         
             Returns:
-                the normal gravity, Î³, at the given latitude in m/s :sup:`2` . This is the acceleration felt by a mass at rest on the
+                the normal gravity, γ, at the given latitude in m/s :sup:`2` . This is the acceleration felt by a mass at rest on the
                 surface of the reference ellipsoid.
         
         
@@ -1171,6 +1530,8 @@ class __module_protocol__(typing.Protocol):
     GeoMagneticModelLoader: typing.Type[GeoMagneticModelLoader]
     Geoid: typing.Type[Geoid]
     LazyLoadedGeoMagneticFields: typing.Type[LazyLoadedGeoMagneticFields]
+    PythonEarthShape: typing.Type[PythonEarthShape]
+    PythonGeoMagneticFields: typing.Type[PythonGeoMagneticFields]
     ReferenceEllipsoid: typing.Type[ReferenceEllipsoid]
     atmosphere: org.orekit.models.earth.atmosphere.__module_protocol__
     displacement: org.orekit.models.earth.displacement.__module_protocol__

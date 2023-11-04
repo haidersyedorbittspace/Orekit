@@ -20,7 +20,7 @@ Each model has advantages and disadvantages.
 - Stable when a compiled version has been created
 - Well tested with orekit
 - Good support for JCC but mainly one person who maintains and understand the code.
-- Easier to add custom java code to the system
+  - Easier to add custom java code to the system
 
 ### JCC Con's
 - Special classes for subclassing.

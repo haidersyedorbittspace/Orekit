@@ -1,3 +1,4 @@
+import java.io
 import java.lang
 import java.util
 import org.orekit.attitudes
@@ -18,7 +19,7 @@ _AttitudeEphemerisFile__C = typing.TypeVar('_AttitudeEphemerisFile__C', bound=or
 _AttitudeEphemerisFile__S = typing.TypeVar('_AttitudeEphemerisFile__S', bound='AttitudeEphemerisFile.AttitudeEphemerisSegment')  # <S>
 class AttitudeEphemerisFile(typing.Generic[_AttitudeEphemerisFile__C, _AttitudeEphemerisFile__S]):
     """
-    public interface AttitudeEphemerisFile<C extends :class:`~org.orekit.utils.TimeStampedAngularCoordinates`,S extends :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`<C>>
+    public interface AttitudeEphemerisFile<C extends :class:`~org.orekit.utils.TimeStampedAngularCoordinates`, S extends :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`<C>>
     
         An interface for accessing the data stored in an attitude ephemeris file.
     
@@ -56,7 +57,7 @@ class AttitudeEphemerisFile(typing.Generic[_AttitudeEphemerisFile__C, _AttitudeE
 _AttitudeEphemerisFileParser__T = typing.TypeVar('_AttitudeEphemerisFileParser__T', bound=AttitudeEphemerisFile)  # <T>
 class AttitudeEphemerisFileParser(typing.Generic[_AttitudeEphemerisFileParser__T]):
     """
-    public interface AttitudeEphemerisFileParser<T extends :class:`~org.orekit.files.general.AttitudeEphemerisFile`<?,?>>
+    public interface AttitudeEphemerisFileParser<T extends :class:`~org.orekit.files.general.AttitudeEphemerisFile`<?, ?>>
     
         Parse an ephemeris file.
     
@@ -107,7 +108,7 @@ _EphemerisFile__C = typing.TypeVar('_EphemerisFile__C', bound=org.orekit.utils.T
 _EphemerisFile__S = typing.TypeVar('_EphemerisFile__S', bound='EphemerisFile.EphemerisSegment')  # <S>
 class EphemerisFile(typing.Generic[_EphemerisFile__C, _EphemerisFile__S]):
     """
-    public interface EphemerisFile<C extends :class:`~org.orekit.utils.TimeStampedPVCoordinates`,S extends :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`<C>>
+    public interface EphemerisFile<C extends :class:`~org.orekit.utils.TimeStampedPVCoordinates`, S extends :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`<C>>
     
         An interface for accessing the data stored in an ephemeris file and using the data to create a working
         :class:`~org.orekit.propagation.Propagator`.
@@ -130,13 +131,19 @@ class EphemerisFile(typing.Generic[_EphemerisFile__C, _EphemerisFile__S]):
         def getInertialFrame(self) -> org.orekit.frames.Frame: ...
         def getInterpolationSamples(self) -> int: ...
         def getMu(self) -> float: ...
+        @typing.overload
         def getPropagator(self) -> org.orekit.propagation.BoundedPropagator: ...
+        @typing.overload
+        def getPropagator(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> org.orekit.propagation.BoundedPropagator: ...
         def getStart(self) -> org.orekit.time.AbsoluteDate: ...
         def getStop(self) -> org.orekit.time.AbsoluteDate: ...
     class SatelliteEphemeris(typing.Generic[_EphemerisFile__SatelliteEphemeris__C, _EphemerisFile__SatelliteEphemeris__S]):
         def getId(self) -> str: ...
         def getMu(self) -> float: ...
+        @typing.overload
         def getPropagator(self) -> org.orekit.propagation.BoundedPropagator: ...
+        @typing.overload
+        def getPropagator(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> org.orekit.propagation.BoundedPropagator: ...
         def getSegments(self) -> java.util.List[_EphemerisFile__SatelliteEphemeris__S]: ...
         def getStart(self) -> org.orekit.time.AbsoluteDate: ...
         def getStop(self) -> org.orekit.time.AbsoluteDate: ...
@@ -144,7 +151,7 @@ class EphemerisFile(typing.Generic[_EphemerisFile__C, _EphemerisFile__S]):
 _EphemerisFileParser__T = typing.TypeVar('_EphemerisFileParser__T', bound=EphemerisFile)  # <T>
 class EphemerisFileParser(typing.Generic[_EphemerisFileParser__T]):
     """
-    public interface EphemerisFileParser<T extends :class:`~org.orekit.files.general.EphemerisFile`<?,?>>
+    public interface EphemerisFileParser<T extends :class:`~org.orekit.files.general.EphemerisFile`<?, ?>>
     
         Parse an ephemeris file.
     """
@@ -187,7 +194,7 @@ class EphemerisFileWriter:
 
 class OrekitAttitudeEphemerisFile(AttitudeEphemerisFile[org.orekit.utils.TimeStampedAngularCoordinates, 'OrekitAttitudeEphemerisFile.OrekitAttitudeEphemerisSegment']):
     """
-    public class OrekitAttitudeEphemerisFile extends Object implements :class:`~org.orekit.files.general.AttitudeEphemerisFile`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`,:class:`~org.orekit.files.general.OrekitAttitudeEphemerisFile.OrekitAttitudeEphemerisSegment`>
+    public class OrekitAttitudeEphemerisFile extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFile`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`, :class:`~org.orekit.files.general.OrekitAttitudeEphemerisFile.OrekitAttitudeEphemerisSegment`>
     
         A class for encapsulating Orekit propagators within an :class:`~org.orekit.files.general.AttitudeEphemerisFile`
         complaint object that makes for easy serialization to external ephemeris formats like AEM.
@@ -201,7 +208,7 @@ class OrekitAttitudeEphemerisFile(AttitudeEphemerisFile[org.orekit.utils.TimeSta
             Adds a new satellite to this object.
         
             Parameters:
-                id (String): ID to use for this satellite
+                id (:class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): ID to use for this satellite
         
             Returns:
                 the new satellite object
@@ -232,7 +239,7 @@ class OrekitAttitudeEphemerisFile(AttitudeEphemerisFile[org.orekit.utils.TimeSta
 
 class OrekitEphemerisFile(EphemerisFile[org.orekit.utils.TimeStampedPVCoordinates, 'OrekitEphemerisFile.OrekitEphemerisSegment']):
     """
-    public class OrekitEphemerisFile extends Object implements :class:`~org.orekit.files.general.EphemerisFile`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`,:class:`~org.orekit.files.general.OrekitEphemerisFile.OrekitEphemerisSegment`>
+    public class OrekitEphemerisFile extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFile`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`, :class:`~org.orekit.files.general.OrekitEphemerisFile.OrekitEphemerisSegment`>
     
         A class for encapsulating Orekit propagators within an :class:`~org.orekit.files.general.EphemerisFile` complaint object
         that makes for easy serialization to external ephemeris formats like OEM.
@@ -246,7 +253,7 @@ class OrekitEphemerisFile(EphemerisFile[org.orekit.utils.TimeStampedPVCoordinate
             Adds a new satellite to this object.
         
             Parameters:
-                id (String): ID to use for this satellite
+                id (:class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): ID to use for this satellite
         
             Returns:
                 the new satellite object
@@ -282,6 +289,418 @@ class OrekitEphemerisFile(EphemerisFile[org.orekit.utils.TimeStampedPVCoordinate
         def getStart(self) -> org.orekit.time.AbsoluteDate: ...
         def getStop(self) -> org.orekit.time.AbsoluteDate: ...
 
+class PythonAttitudeEphemerisFile(AttitudeEphemerisFile):
+    """
+    public class PythonAttitudeEphemerisFile extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFile`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getSatellites(self) -> java.util.Map[str, AttitudeEphemerisFile.SatelliteAttitudeEphemeris]: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
+class PythonAttitudeEphemerisFileParser(AttitudeEphemerisFileParser):
+    """
+    public class PythonAttitudeEphemerisFileParser extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFileParser`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def parse(self, dataSource: org.orekit.data.DataSource) -> AttitudeEphemerisFile[typing.Any, typing.Any]:
+        """
+            Parse an attitude ephemeris file from a data source.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFileParser.parse` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFileParser`
+        
+            Parameters:
+                source (:class:`~org.orekit.data.DataSource`): source providing the data to parse
+        
+            Returns:
+                a parsed attitude ephemeris file.
+        
+        
+        """
+        ...
+    def parse_BS(self, bufferedReader: java.io.BufferedReader, string: str) -> AttitudeEphemerisFile: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
+class PythonAttitudeEphemerisFileWriter(AttitudeEphemerisFileWriter):
+    """
+    public class PythonAttitudeEphemerisFileWriter extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFileWriter`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+    _write_0__C = typing.TypeVar('_write_0__C', bound=org.orekit.utils.TimeStampedAngularCoordinates)  # <C>
+    _write_0__S = typing.TypeVar('_write_0__S', bound=AttitudeEphemerisFile.AttitudeEphemerisSegment)  # <S>
+    @typing.overload
+    def write(self, string: str, attitudeEphemerisFile: AttitudeEphemerisFile[_write_0__C, _write_0__S]) -> None: ...
+    @typing.overload
+    def write(self, appendable: java.lang.Appendable, attitudeEphemerisFile: AttitudeEphemerisFile) -> None: ...
+
+class PythonAttitudeEphemerisSegment(AttitudeEphemerisFile.AttitudeEphemerisSegment):
+    """
+    public class PythonAttitudeEphemerisSegment extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getAngularCoordinates(self) -> java.util.List[org.orekit.utils.TimeStampedAngularCoordinates]: ...
+    def getAttitudeProvider(self) -> org.orekit.attitudes.BoundedAttitudeProvider:
+        """
+            Get the attitude provider for this attitude ephemeris segment.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getAttitudeProvider` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+        
+            Returns:
+                the attitude provider for this attitude ephemeris segment.
+        
+        
+        """
+        ...
+    def getAvailableDerivatives(self) -> org.orekit.utils.AngularDerivativesFilter:
+        """
+            Get which derivatives of angular data are available in this attitude ephemeris segment.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getAvailableDerivatives` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+        
+            Returns:
+                a value indicating if the file contains rotation and/or rotation rate and/or acceleration data.
+        
+        
+        """
+        ...
+    def getInterpolationMethod(self) -> str:
+        """
+            Get the interpolation method to be used.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getInterpolationMethod` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+        
+            Returns:
+                the interpolation method
+        
+        
+        """
+        ...
+    def getInterpolationSamples(self) -> int:
+        """
+            Get the number of samples to use in interpolation.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getInterpolationSamples` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+        
+            Returns:
+                the number of points to use for interpolation.
+        
+        
+        """
+        ...
+    def getReferenceFrame(self) -> org.orekit.frames.Frame:
+        """
+            Get the reference frame from which attitude is defined.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getReferenceFrame` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+        
+            Returns:
+                the reference frame from which attitude is defined
+        
+        
+        """
+        ...
+    def getStart(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the start date of this ephemeris segment.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getStart` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+        
+            Returns:
+                ephemeris segment start date.
+        
+        
+        """
+        ...
+    def getStop(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the end date of this ephemeris segment.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getStop` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+        
+            Returns:
+                ephemeris segment end date.
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
+class PythonEphemerisFile(EphemerisFile):
+    """
+    public class PythonEphemerisFile extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFile`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getSatellites(self) -> java.util.Map[str, EphemerisFile.SatelliteEphemeris]: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
+class PythonEphemerisFileParser(EphemerisFileParser):
+    """
+    public class PythonEphemerisFileParser extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFileParser`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def parse(self, dataSource: org.orekit.data.DataSource) -> EphemerisFile[typing.Any, typing.Any]:
+        """
+            Parse an ephemeris file from a data source.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.EphemerisFileParser.parse` in
+                interface :class:`~org.orekit.files.general.EphemerisFileParser`
+        
+            Parameters:
+                source (:class:`~org.orekit.data.DataSource`): source providing the data to parse
+        
+            Returns:
+                a parsed ephemeris file.
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
+class PythonEphemerisFileWriter(EphemerisFileWriter):
+    """
+    public class PythonEphemerisFileWriter extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFileWriter`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+    @typing.overload
+    def write(self, appendable: java.lang.Appendable, ephemerisFile: EphemerisFile) -> None: ...
+    @typing.overload
+    def write(self, string: str, ephemerisFile: EphemerisFile) -> None: ...
+
+class PythonSatelliteAttitudeEphemeris(AttitudeEphemerisFile.SatelliteAttitudeEphemeris):
+    """
+    public class PythonSatelliteAttitudeEphemeris extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getAttitudeProvider(self) -> org.orekit.attitudes.BoundedAttitudeProvider:
+        """
+            Get the attitude provider corresponding to this ephemeris, combining data from all
+            :meth:`~org.orekit.files.general.PythonSatelliteAttitudeEphemeris.getSegments`.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getAttitudeProvider` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
+        
+            Returns:
+                an attitude provider for all the data in this attitude ephemeris file.
+        
+        
+        """
+        ...
+    def getId(self) -> str:
+        """
+            Get the satellite ID. The satellite ID is unique only within the same ephemeris file.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getId` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
+        
+            Returns:
+                the satellite's ID, never :code:`null`.
+        
+        
+        """
+        ...
+    def getSegments(self) -> java.util.List[AttitudeEphemerisFile.AttitudeEphemerisSegment]: ...
+    def getStart(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the start date of the ephemeris.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getStart` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
+        
+            Returns:
+                ephemeris start date.
+        
+        
+        """
+        ...
+    def getStop(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the end date of the ephemeris.
+        
+            Specified by:
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getStop` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
+        
+            Returns:
+                ephemeris end date.
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
 
 class __module_protocol__(typing.Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.general")``.
@@ -294,3 +713,11 @@ class __module_protocol__(typing.Protocol):
     EphemerisFileWriter: typing.Type[EphemerisFileWriter]
     OrekitAttitudeEphemerisFile: typing.Type[OrekitAttitudeEphemerisFile]
     OrekitEphemerisFile: typing.Type[OrekitEphemerisFile]
+    PythonAttitudeEphemerisFile: typing.Type[PythonAttitudeEphemerisFile]
+    PythonAttitudeEphemerisFileParser: typing.Type[PythonAttitudeEphemerisFileParser]
+    PythonAttitudeEphemerisFileWriter: typing.Type[PythonAttitudeEphemerisFileWriter]
+    PythonAttitudeEphemerisSegment: typing.Type[PythonAttitudeEphemerisSegment]
+    PythonEphemerisFile: typing.Type[PythonEphemerisFile]
+    PythonEphemerisFileParser: typing.Type[PythonEphemerisFileParser]
+    PythonEphemerisFileWriter: typing.Type[PythonEphemerisFileWriter]
+    PythonSatelliteAttitudeEphemeris: typing.Type[PythonSatelliteAttitudeEphemeris]

@@ -1,239 +1,10 @@
 import java.util
 import org.orekit.gnss
+import org.orekit.gnss.metric.messages.common
 import org.orekit.gnss.metric.messages.ssr
 import typing
 
 
-
-class ClockCorrection:
-    """
-    public class ClockCorrection extends Object
-    
-        Container for SSR clock correction data.
-    
-        Since:
-            11.0
-    """
-    def __init__(self, double: float, double2: float, double3: float): ...
-    def getDeltaClockC0(self) -> float:
-        """
-            Get the delta clock C0.
-        
-            The reference time t0 is SSR Epoch Time (IDF003) plus Â½ SSR Update Interval.
-        
-            Returns:
-                the delta clock C0 in seconds
-        
-        
-        """
-        ...
-    def getDeltaClockC1(self) -> float:
-        """
-            Get the delta clock C1.
-        
-            The reference time t0 is SSR Epoch Time (IDF003) plus Â½ SSR Update Interval.
-        
-            Returns:
-                the delta clock C1 in seconds
-        
-        
-        """
-        ...
-    def getDeltaClockC2(self) -> float:
-        """
-            Get the delta clock C2.
-        
-            The reference time t0 is SSR Epoch Time (IDF003) plus Â½ SSR Update Interval.
-        
-            Returns:
-                the delta clock C2 in seconds
-        
-        
-        """
-        ...
-
-class CodeBias:
-    """
-    public class CodeBias extends Object
-    
-        Container for code bias data.
-    
-        Since:
-            11.0
-    """
-    def __init__(self, int: int, double: float): ...
-    def getCodeBias(self) -> float:
-        """
-            Get the code bias associated to the signal ID.
-        
-            Returns:
-                the code bias in meters
-        
-        
-        """
-        ...
-    def getSignalID(self) -> int:
-        """
-            Get the GNSS signal and tracking mode identifier.
-        
-            Returns:
-                the GNSS signal and tracking mode identifier
-        
-        
-        """
-        ...
-
-class OrbitCorrection:
-    """
-    public class OrbitCorrection extends Object
-    
-        Container for SSR orbit correction data.
-    
-        Since:
-            11.0
-    """
-    def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float): ...
-    def getDeltaOrbitAlongTrack(self) -> float:
-        """
-            Get the along-track orbit correction for broadcast ephemeris.
-        
-            The reference time t0 is SSR Epoch Time (IDF003) plus Â½ SSR Update Interval.
-        
-            Returns:
-                the along-track orbit correction for broadcast ephemeris in meters
-        
-        
-        """
-        ...
-    def getDeltaOrbitCrossTrack(self) -> float:
-        """
-            Get the cross-track orbit correction for broadcast ephemeris.
-        
-            The reference time t0 is SSR Epoch Time (IDF003) plus Â½ SSR Update Interval.
-        
-            Returns:
-                the cross-track orbit correction for broadcast ephemeris
-        
-        
-        """
-        ...
-    def getDeltaOrbitRadial(self) -> float:
-        """
-            Get the radial orbit correction for broadcast ephemeris.
-        
-            The reference time t0 is SSR Epoch Time (IDF003) plus Â½ SSR Update Interval.
-        
-            Returns:
-                the radial orbit correction for broadcast ephemeris in meters
-        
-        
-        """
-        ...
-    def getDotOrbitDeltaAlongTrack(self) -> float:
-        """
-            Get the velocity of along-track orbit correction for broadcast ephemeris.
-        
-            The reference time t0 is SSR Epoch Time (IDF003) plus Â½ SSR Update Interval.
-        
-            Returns:
-                the velocity of along-track orbit correction for broadcast ephemeris in m/s
-        
-        
-        """
-        ...
-    def getDotOrbitDeltaCrossTrack(self) -> float:
-        """
-            Get the velocity of cross-track orbit correction for broadcast ephemeris.
-        
-            The reference time t0 is SSR Epoch Time (IDF003) plus Â½ SSR Update Interval.
-        
-            Returns:
-                the velocity of cross-track orbit correction for broadcast ephemeris in m/s
-        
-        
-        """
-        ...
-    def getDotOrbitDeltaRadial(self) -> float:
-        """
-            Get the velocity of radial orbit correction for broadcast ephemeris.
-        
-            The reference time t0 is SSR Epoch Time (IDF003) plus Â½ SSR Update Interval.
-        
-            Returns:
-                the velocity of Radial orbit correction for broadcast ephemeris in m/s
-        
-        
-        """
-        ...
-
-class PhaseBias:
-    """
-    public class PhaseBias extends Object
-    
-        Container for phase bias data.
-    
-        Since:
-            11.0
-    """
-    def __init__(self, int: int, boolean: bool, int2: int, int3: int, double: float): ...
-    def getDiscontinuityCounter(self) -> int:
-        """
-            Get the signal phase discontinuity counter.
-        
-            Increased for every discontinuity in phase
-        
-            Returns:
-                the signal phase discontinuity counter
-        
-        
-        """
-        ...
-    def getPhaseBias(self) -> float:
-        """
-            Get the phase bias associated to the signal ID.
-        
-            Returns:
-                the phase bias in meters
-        
-        
-        """
-        ...
-    def getSignalID(self) -> int:
-        """
-            Get the GNSS signal and tracking mode identifier.
-        
-            Returns:
-                the GNSS signal and tracking mode identifier
-        
-        
-        """
-        ...
-    def getSignalWideLaneIntegerIndicator(self) -> int:
-        """
-            Get the signal Wide-Lane integer indicator.
-        
-              - 0: No wide-lane with integer property for this signal or satellite
-              - 1: Signal belongs to group two of wide-lanes with integer property
-              - 2: Signal belongs to group one of wide-lanes with integer property
-              - 3: Signal belongs to group one of wide-lanes with integer property
-        
-        
-            Returns:
-                the signal Wide-Lane indicator
-        
-        
-        """
-        ...
-    def isSignalInteger(self) -> bool:
-        """
-            Get the flag indicating is signal has integer property.
-        
-            Returns:
-                true is signal has integer property
-        
-        
-        """
-        ...
 
 class SsrIgmData(org.orekit.gnss.metric.messages.ssr.SsrData):
     """
@@ -301,7 +72,7 @@ _SsrIgmMessage__H = typing.TypeVar('_SsrIgmMessage__H', bound=SsrIgmHeader)  # <
 _SsrIgmMessage__D = typing.TypeVar('_SsrIgmMessage__D', bound=SsrIgmData)  # <D>
 class SsrIgmMessage(org.orekit.gnss.metric.messages.ssr.SsrMessage[_SsrIgmMessage__H, _SsrIgmMessage__D], typing.Generic[_SsrIgmMessage__H, _SsrIgmMessage__D]):
     """
-    public class SsrIgmMessage<H extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmHeader`,D extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmData`> extends :class:`~org.orekit.gnss.metric.messages.ssr.SsrMessage`<H,D>
+    public class SsrIgmMessage<H extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmHeader`, D extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmData`> extends :class:`~org.orekit.gnss.metric.messages.ssr.SsrMessage`<H, D>
     
         The IGS Generic SSR Message types provide elements to calculate GNSS satellite corrections. Corrections are orbit and
         clock corrections, code and phase biases, and the user range accuracy.
@@ -323,7 +94,7 @@ class SsrIgmMessage(org.orekit.gnss.metric.messages.ssr.SsrMessage[_SsrIgmMessag
 
 class SsrIgm01(SsrIgmMessage['SsrIgm01Header', 'SsrIgm01Data']):
     """
-    public class SsrIgm01 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm01Header`,:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm01Data`>
+    public class SsrIgm01 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm01Header`, :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm01Data`>
     
         GNSS SSR Orbit Correction Message.
     
@@ -355,7 +126,7 @@ class SsrIgm01Data(SsrIgmData):
         
         """
         ...
-    def getOrbitCorrection(self) -> OrbitCorrection:
+    def getOrbitCorrection(self) -> org.orekit.gnss.metric.messages.common.OrbitCorrection:
         """
             Get the orbit correction data.
         
@@ -375,12 +146,12 @@ class SsrIgm01Data(SsrIgmData):
         
         """
         ...
-    def setOrbitCorrection(self, orbitCorrection: OrbitCorrection) -> None:
+    def setOrbitCorrection(self, orbitCorrection: org.orekit.gnss.metric.messages.common.OrbitCorrection) -> None:
         """
             Set the orbit correction data.
         
             Parameters:
-                orbitCorrection (:class:`~org.orekit.gnss.metric.messages.ssr.igm.OrbitCorrection`): the data to set
+                orbitCorrection (:class:`~org.orekit.gnss.metric.messages.common.OrbitCorrection`): the data to set
         
         
         """
@@ -419,7 +190,7 @@ class SsrIgm01Header(SsrIgmHeader):
 
 class SsrIgm02(SsrIgmMessage['SsrIgm02Header', 'SsrIgm02Data']):
     """
-    public class SsrIgm02 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm02Header`,:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm02Data`>
+    public class SsrIgm02 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm02Header`, :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm02Data`>
     
         GNSS SSR Clock Correction Message.
     
@@ -439,7 +210,7 @@ class SsrIgm02Data(SsrIgmData):
             11.0
     """
     def __init__(self): ...
-    def getClockCorrection(self) -> ClockCorrection:
+    def getClockCorrection(self) -> org.orekit.gnss.metric.messages.common.ClockCorrection:
         """
             Get the clock correction data.
         
@@ -449,12 +220,12 @@ class SsrIgm02Data(SsrIgmData):
         
         """
         ...
-    def setClockCorrection(self, clockCorrection: ClockCorrection) -> None:
+    def setClockCorrection(self, clockCorrection: org.orekit.gnss.metric.messages.common.ClockCorrection) -> None:
         """
             Set the clock correction data.
         
             Parameters:
-                clockCorrection (:class:`~org.orekit.gnss.metric.messages.ssr.igm.ClockCorrection`): the data to set
+                clockCorrection (:class:`~org.orekit.gnss.metric.messages.common.ClockCorrection`): the data to set
         
         
         """
@@ -473,7 +244,7 @@ class SsrIgm02Header(SsrIgmHeader):
 
 class SsrIgm03(SsrIgmMessage['SsrIgm03Header', 'SsrIgm03Data']):
     """
-    public class SsrIgm03 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm03Header`,:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm03Data`>
+    public class SsrIgm03 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm03Header`, :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm03Data`>
     
         GNSS SSR Combined Orbit and Clock Correction Message.
     
@@ -493,7 +264,7 @@ class SsrIgm03Data(SsrIgmData):
             11.0
     """
     def __init__(self): ...
-    def getClockCorrection(self) -> ClockCorrection:
+    def getClockCorrection(self) -> org.orekit.gnss.metric.messages.common.ClockCorrection:
         """
             Get the clock correction data.
         
@@ -515,7 +286,7 @@ class SsrIgm03Data(SsrIgmData):
         
         """
         ...
-    def getOrbitCorrection(self) -> OrbitCorrection:
+    def getOrbitCorrection(self) -> org.orekit.gnss.metric.messages.common.OrbitCorrection:
         """
             Get the orbit correction data.
         
@@ -525,12 +296,12 @@ class SsrIgm03Data(SsrIgmData):
         
         """
         ...
-    def setClockCorrection(self, clockCorrection: ClockCorrection) -> None:
+    def setClockCorrection(self, clockCorrection: org.orekit.gnss.metric.messages.common.ClockCorrection) -> None:
         """
             Set the clock correction data.
         
             Parameters:
-                clockCorrection (:class:`~org.orekit.gnss.metric.messages.ssr.igm.ClockCorrection`): the data to set
+                clockCorrection (:class:`~org.orekit.gnss.metric.messages.common.ClockCorrection`): the data to set
         
         
         """
@@ -545,12 +316,12 @@ class SsrIgm03Data(SsrIgmData):
         
         """
         ...
-    def setOrbitCorrection(self, orbitCorrection: OrbitCorrection) -> None:
+    def setOrbitCorrection(self, orbitCorrection: org.orekit.gnss.metric.messages.common.OrbitCorrection) -> None:
         """
             Set the orbit correction data.
         
             Parameters:
-                orbitCorrection (:class:`~org.orekit.gnss.metric.messages.ssr.igm.OrbitCorrection`): the data to set
+                orbitCorrection (:class:`~org.orekit.gnss.metric.messages.common.OrbitCorrection`): the data to set
         
         
         """
@@ -589,7 +360,7 @@ class SsrIgm03Header(SsrIgmHeader):
 
 class SsrIgm04(SsrIgmMessage['SsrIgm04Header', 'SsrIgm04Data']):
     """
-    public class SsrIgm04 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm04Header`,:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm04Data`>
+    public class SsrIgm04 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm04Header`, :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm04Data`>
     
         GNSS SSR High Rate Clock Correction Message.
     
@@ -643,7 +414,7 @@ class SsrIgm04Header(SsrIgmHeader):
 
 class SsrIgm05(SsrIgmMessage['SsrIgm05Header', 'SsrIgm05Data']):
     """
-    public class SsrIgm05 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm05Header`,:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm05Data`>
+    public class SsrIgm05 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm05Header`, :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm05Data`>
     
         GNSS SSR Code Bias Message.
     
@@ -663,17 +434,17 @@ class SsrIgm05Data(SsrIgmData):
             11.0
     """
     def __init__(self): ...
-    def addCodeBias(self, codeBias: CodeBias) -> None:
+    def addCodeBias(self, codeBias: org.orekit.gnss.metric.messages.common.CodeBias) -> None:
         """
             Add a code bias value for the current satellite.
         
             Parameters:
-                bias (:class:`~org.orekit.gnss.metric.messages.ssr.igm.CodeBias`): the code bias to add
+                bias (:class:`~org.orekit.gnss.metric.messages.common.CodeBias`): the code bias to add
         
         
         """
         ...
-    def getCodeBias(self, int: int) -> CodeBias:
+    def getCodeBias(self, int: int) -> org.orekit.gnss.metric.messages.common.CodeBias:
         """
             Get the code bias for a given signal ID.
         
@@ -686,7 +457,7 @@ class SsrIgm05Data(SsrIgmData):
         
         """
         ...
-    def getCodeBiases(self) -> java.util.Map[int, CodeBias]: ...
+    def getCodeBiases(self) -> java.util.Map[int, org.orekit.gnss.metric.messages.common.CodeBias]: ...
     def getNumberOfBiasesProcessed(self) -> int:
         """
             Get the number of biases processed for the current satellite.
@@ -721,7 +492,7 @@ class SsrIgm05Header(SsrIgmHeader):
 
 class SsrIgm06(SsrIgmMessage['SsrIgm06Header', 'SsrIgm06Data']):
     """
-    public class SsrIgm06 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm06Header`,:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm06Data`>
+    public class SsrIgm06 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm06Header`, :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm06Data`>
     
         GNSS SSR Phase Bias Message.
     
@@ -741,12 +512,12 @@ class SsrIgm06Data(SsrIgmData):
             11.0
     """
     def __init__(self): ...
-    def addPhaseBias(self, phaseBias: PhaseBias) -> None:
+    def addPhaseBias(self, phaseBias: org.orekit.gnss.metric.messages.common.PhaseBias) -> None:
         """
             Add a phase bias value for the current satellite.
         
             Parameters:
-                bias (:class:`~org.orekit.gnss.metric.messages.ssr.igm.PhaseBias`): the phase bias to add
+                bias (:class:`~org.orekit.gnss.metric.messages.common.PhaseBias`): the phase bias to add
         
         
         """
@@ -761,7 +532,7 @@ class SsrIgm06Data(SsrIgmData):
         
         """
         ...
-    def getPhaseBias(self, int: int) -> PhaseBias:
+    def getPhaseBias(self, int: int) -> org.orekit.gnss.metric.messages.common.PhaseBias:
         """
             Get the phase bias for a given signal ID.
         
@@ -774,7 +545,7 @@ class SsrIgm06Data(SsrIgmData):
         
         """
         ...
-    def getPhaseBiases(self) -> java.util.Map[int, PhaseBias]: ...
+    def getPhaseBiases(self) -> java.util.Map[int, org.orekit.gnss.metric.messages.common.PhaseBias]: ...
     def getYawAngle(self) -> float:
         """
             Get the yaw angle used for computation of phase wind-up correction.
@@ -881,7 +652,7 @@ class SsrIgm06Header(SsrIgmHeader):
 
 class SsrIgm07(SsrIgmMessage['SsrIgm07Header', 'SsrIgm07Data']):
     """
-    public class SsrIgm07 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm07Header`,:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm07Data`>
+    public class SsrIgm07 extends :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgmMessage`<:class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm07Header`, :class:`~org.orekit.gnss.metric.messages.ssr.igm.SsrIgm07Data`>
     
         GNSS SSR SSR URA Message.
     
@@ -937,10 +708,6 @@ class SsrIgm07Header(SsrIgmHeader):
 class __module_protocol__(typing.Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.metric.messages.ssr.igm")``.
 
-    ClockCorrection: typing.Type[ClockCorrection]
-    CodeBias: typing.Type[CodeBias]
-    OrbitCorrection: typing.Type[OrbitCorrection]
-    PhaseBias: typing.Type[PhaseBias]
     SsrIgm01: typing.Type[SsrIgm01]
     SsrIgm01Data: typing.Type[SsrIgm01Data]
     SsrIgm01Header: typing.Type[SsrIgm01Header]

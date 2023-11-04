@@ -20,7 +20,7 @@ import typing
 
 class ComparableMeasurement(org.orekit.time.TimeStamped, java.lang.Comparable['ComparableMeasurement']):
     """
-    public interface ComparableMeasurement extends :class:`~org.orekit.time.TimeStamped`, Comparable<:class:`~org.orekit.estimation.measurements.ComparableMeasurement`>
+    public interface ComparableMeasurement extends :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.orekit.estimation.measurements.ComparableMeasurement`>
     
         Base interface for comparing measurements regardless of their type.
     
@@ -32,10 +32,13 @@ class ComparableMeasurement(org.orekit.time.TimeStamped, java.lang.Comparable['C
         
             Measurements comparison is primarily chronological, but measurements with the same date are sorted based on the observed
             value. Even if they have the same value too, they will *not* be considered equal if they correspond to different
-            instances. This allows to store measurements in null without losing any measurements, even redundant ones.
+            instances. This allows to store measurements in
+            :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.SortedSet?is` without
+            losing any measurements, even redundant ones.
         
             Specified by:
-                 in interface 
+                :meth:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
+                interface :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
         
         
         """
@@ -55,7 +58,7 @@ class ComparableMeasurement(org.orekit.time.TimeStamped, java.lang.Comparable['C
 
 class EstimatedEarthFrameProvider(org.orekit.frames.TransformProvider):
     """
-    public class EstimatedEarthFrameProvider extends Object implements :class:`~org.orekit.frames.TransformProvider`
+    public class EstimatedEarthFrameProvider extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.TransformProvider`
     
         Class modeling an Earth frame whose Earth Orientation Parameters can be estimated.
     
@@ -183,6 +186,48 @@ class EstimatedEarthFrameProvider(org.orekit.frames.TransformProvider):
         
         """
         ...
+    _getStaticTransform_0__T = typing.TypeVar('_getStaticTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getStaticTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getStaticTransform_0__T]) -> org.orekit.frames.FieldStaticTransform[_getStaticTransform_0__T]:
+        """
+            Get a transform for only rotations and translations on the specified date.
+        
+            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
+            override it for better performance.
+        
+            Specified by:
+                :meth:`~org.orekit.frames.TransformProvider.getStaticTransform` in
+                interface :class:`~org.orekit.frames.TransformProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date.
+        
+            Returns:
+                the static transform.
+        
+        
+        """
+        ...
+    @typing.overload
+    def getStaticTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.frames.StaticTransform:
+        """
+            Get a transform for only rotations and translations on the specified date.
+        
+            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
+            override it for better performance.
+        
+            Specified by:
+                :meth:`~org.orekit.frames.TransformProvider.getStaticTransform` in
+                interface :class:`~org.orekit.frames.TransformProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date.
+        
+            Returns:
+                the static transform.
+        
+        """
+        ...
     _getTransform_0__T = typing.TypeVar('_getTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> org.orekit.frames.FieldTransform[_getTransform_0__T]:
@@ -198,17 +243,14 @@ class EstimatedEarthFrameProvider(org.orekit.frames.TransformProvider):
             Returns:
                 transform at specified date
         
-        """
-        ...
-    @typing.overload
-    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.analysis.differentiation.Gradient], int: int, map: typing.Union[java.util.Map[str, int], typing.Mapping[str, int]]) -> org.orekit.frames.FieldTransform[org.hipparchus.analysis.differentiation.Gradient]:
-        """
+        public :class:`~org.orekit.frames.FieldTransform`<:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.Gradient?is`> getTransform (:class:`~org.orekit.time.FieldAbsoluteDate`<:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.Gradient?is`> date, int freeParameters, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.Map?is`<:class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`> indices)
+        
             Get the transform with derivatives.
         
             Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<Gradient> date): date of the transform
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.Gradient?is`> date): date of the transform
                 freeParameters (int): total number of free parameters in the gradient
-                indices (Map<String,Integer> indices): indices of the estimated parameters in derivatives computations
+                indices (:class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.Map?is`<:class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`> indices): indices of the estimated parameters in derivatives computations
         
             Returns:
                 computed transform with derivatives
@@ -219,6 +261,8 @@ class EstimatedEarthFrameProvider(org.orekit.frames.TransformProvider):
         
         """
         ...
+    @typing.overload
+    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.analysis.differentiation.Gradient], int: int, map: typing.Union[java.util.Map[str, int], typing.Mapping[str, int]]) -> org.orekit.frames.FieldTransform[org.hipparchus.analysis.differentiation.Gradient]: ...
     @typing.overload
     def getTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.frames.Transform:
         """
@@ -237,9 +281,9 @@ class EstimatedEarthFrameProvider(org.orekit.frames.TransformProvider):
         ...
 
 _EstimationModifier__T = typing.TypeVar('_EstimationModifier__T', bound='ObservedMeasurement')  # <T>
-class EstimationModifier(typing.Generic[_EstimationModifier__T]):
+class EstimationModifier(org.orekit.utils.ParameterDriversProvider, typing.Generic[_EstimationModifier__T]):
     """
-    public interface EstimationModifier<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>>
+    public interface EstimationModifier<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.utils.ParameterDriversProvider`
     
         Interface for estimated measurements modifiers used for orbit determination.
     
@@ -258,8 +302,8 @@ class EstimationModifier(typing.Generic[_EstimationModifier__T]):
         Since:
             8.0
     """
-    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: 'EstimatedMeasurement'[_EstimationModifier__T]) -> None: ...
+    def modifyWithoutDerivatives(self, estimatedMeasurementBase: 'EstimatedMeasurementBase'[_EstimationModifier__T]) -> None: ...
 
 class EstimationsProvider:
     """
@@ -301,9 +345,125 @@ class EstimationsProvider:
         """
         ...
 
+class GroundReceiverCommonParametersWithDerivatives:
+    """
+    public class GroundReceiverCommonParametersWithDerivatives extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Common intermediate parameters used to estimate measurements where receiver is a ground station.
+    
+        Since:
+            12.0
+    """
+    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, map: typing.Union[java.util.Map[str, int], typing.Mapping[str, int]], fieldTransform: org.orekit.frames.FieldTransform[org.hipparchus.analysis.differentiation.Gradient], timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.analysis.differentiation.Gradient], gradient: org.hipparchus.analysis.differentiation.Gradient, spacecraftState2: org.orekit.propagation.SpacecraftState, timeStampedFieldPVCoordinates2: org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.analysis.differentiation.Gradient]): ...
+    def getIndices(self) -> java.util.Map[str, int]: ...
+    def getOffsetToInertialDownlink(self) -> org.orekit.frames.FieldTransform[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getState(self) -> org.orekit.propagation.SpacecraftState:
+        """
+            Get spacecraft state.
+        
+            Returns:
+                spacecraft state
+        
+        
+        """
+        ...
+    def getStationDownlink(self) -> org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getTauD(self) -> org.hipparchus.analysis.differentiation.Gradient:
+        """
+            Get downlink delay.
+        
+            Returns:
+                ownlink delay
+        
+        
+        """
+        ...
+    def getTransitPV(self) -> org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getTransitState(self) -> org.orekit.propagation.SpacecraftState:
+        """
+            Get transit state.
+        
+            Returns:
+                transit state
+        
+        
+        """
+        ...
+
+class GroundReceiverCommonParametersWithoutDerivatives:
+    """
+    public class GroundReceiverCommonParametersWithoutDerivatives extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Common intermediate parameters used to estimate measurements where receiver is a ground station.
+    
+        Since:
+            12.0
+    """
+    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, transform: org.orekit.frames.Transform, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, double: float, spacecraftState2: org.orekit.propagation.SpacecraftState, timeStampedPVCoordinates2: org.orekit.utils.TimeStampedPVCoordinates): ...
+    def getOffsetToInertialDownlink(self) -> org.orekit.frames.Transform:
+        """
+            Get transform between station and inertial frame.
+        
+            Returns:
+                transform between station and inertial frame
+        
+        
+        """
+        ...
+    def getState(self) -> org.orekit.propagation.SpacecraftState:
+        """
+            Get spacecraft state.
+        
+            Returns:
+                spacecraft state
+        
+        
+        """
+        ...
+    def getStationDownlink(self) -> org.orekit.utils.TimeStampedPVCoordinates:
+        """
+            Get station position in inertial frame at end of the downlink leg.
+        
+            Returns:
+                station position in inertial frame at end of the downlink leg
+        
+        
+        """
+        ...
+    def getTauD(self) -> float:
+        """
+            Get downlink delay.
+        
+            Returns:
+                ownlink delay
+        
+        
+        """
+        ...
+    def getTransitPV(self) -> org.orekit.utils.TimeStampedPVCoordinates:
+        """
+            Get transit position/velocity.
+        
+            Returns:
+                transit position/velocity
+        
+        
+        """
+        ...
+    def getTransitState(self) -> org.orekit.propagation.SpacecraftState:
+        """
+            Get transit state.
+        
+            Returns:
+                transit state
+        
+        
+        """
+        ...
+
 class GroundStation:
     """
-    public class GroundStation extends Object
+    public class GroundStation extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class modeling a ground station that can perform some measurements.
     
@@ -343,7 +503,7 @@ class GroundStation:
     """
     OFFSET_SUFFIX: typing.ClassVar[str] = ...
     """
-    public static final String OFFSET_SUFFIX
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` OFFSET_SUFFIX
     
         Suffix for ground station position and clock offset parameters names.
     
@@ -354,7 +514,7 @@ class GroundStation:
     """
     DRIFT_SUFFIX: typing.ClassVar[str] = ...
     """
-    public static final String DRIFT_SUFFIX
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DRIFT_SUFFIX
     
         Suffix for ground clock drift parameters name.
     
@@ -365,7 +525,7 @@ class GroundStation:
     """
     INTERMEDIATE_SUFFIX: typing.ClassVar[str] = ...
     """
-    public static final String INTERMEDIATE_SUFFIX
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` INTERMEDIATE_SUFFIX
     
         Suffix for ground station intermediate frame name.
     
@@ -504,8 +664,30 @@ class GroundStation:
         """
         ...
     @typing.overload
-    def getOffsetToInertial(self, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, int: int, map: typing.Union[java.util.Map[str, int], typing.Mapping[str, int]]) -> org.orekit.frames.FieldTransform[org.hipparchus.analysis.differentiation.Gradient]:
+    def getOffsetToInertial(self, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, int: int, map: typing.Union[java.util.Map[str, int], typing.Mapping[str, int]]) -> org.orekit.frames.FieldTransform[org.hipparchus.analysis.differentiation.Gradient]: ...
+    @typing.overload
+    def getOffsetToInertial(self, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.analysis.differentiation.Gradient], int: int, map: typing.Union[java.util.Map[str, int], typing.Mapping[str, int]]) -> org.orekit.frames.FieldTransform[org.hipparchus.analysis.differentiation.Gradient]: ...
+    @typing.overload
+    def getOffsetToInertial(self, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> org.orekit.frames.Transform:
         """
+            Get the transform between offset frame and inertial frame.
+        
+            The offset frame takes the *current* position offset, polar motion and the meridian shift into account. The frame
+            returned is disconnected from later changes in the parameters. When the :class:`~org.orekit.utils.ParameterDriver`
+            managing these offsets are changed, the method must be called again to retrieve a new offset frame.
+        
+            Parameters:
+                inertial (:class:`~org.orekit.frames.Frame`): inertial frame to transform to
+                date (:class:`~org.orekit.time.AbsoluteDate`): date of the transform
+                clockOffsetAlreadyApplied (boolean): if true, the specified :code:`date` is as read by the ground station clock (i.e. clock offset *not* compensated), if
+                    false, the specified :code:`date` was already compensated and is a physical absolute date
+        
+            Returns:
+                transform between offset frame and inertial frame, at *real* measurement date (i.e. with clock, Earth and station
+                offsets applied)
+        
+        public :class:`~org.orekit.frames.FieldTransform`<:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.Gradient?is`> getOffsetToInertial (:class:`~org.orekit.frames.Frame` inertial, :class:`~org.orekit.time.AbsoluteDate` clockDate, int freeParameters, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.Map?is`<:class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`> indices)
+        
             Get the transform between offset frame and inertial frame with derivatives.
         
             As the East and North vectors are not well defined at pole, the derivatives of these two vectors diverge to infinity as
@@ -515,7 +697,8 @@ class GroundStation:
                 inertial (:class:`~org.orekit.frames.Frame`): inertial frame to transform to
                 clockDate (:class:`~org.orekit.time.AbsoluteDate`): date of the transform as read by the ground station clock (i.e. clock offset *not* compensated)
                 freeParameters (int): total number of free parameters in the gradient
-                indices (Map<String,Integer> indices): indices of the estimated parameters in derivatives computations
+                indices (:class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.Map?is`<:class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`> indices): indices of the estimated parameters in derivatives computations, must be driver span name in map, not driver name or
+                    will not give right results (see :meth:`~org.orekit.utils.ParameterDriver.getValue`)
         
             Returns:
                 transform between offset frame and inertial frame, at *real* measurement date (i.e. with clock, Earth and station
@@ -527,6 +710,8 @@ class GroundStation:
             Also see:
                 :meth:`~org.orekit.estimation.measurements.GroundStation.getOffsetToInertial`
         
+        public :class:`~org.orekit.frames.FieldTransform`<:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.Gradient?is`> getOffsetToInertial (:class:`~org.orekit.frames.Frame` inertial, :class:`~org.orekit.time.FieldAbsoluteDate`<:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.Gradient?is`> offsetCompensatedDate, int freeParameters, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.Map?is`<:class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`> indices)
+        
             Get the transform between offset frame and inertial frame with derivatives.
         
             As the East and North vectors are not well defined at pole, the derivatives of these two vectors diverge to infinity as
@@ -534,9 +719,10 @@ class GroundStation:
         
             Parameters:
                 inertial (:class:`~org.orekit.frames.Frame`): inertial frame to transform to
-                offsetCompensatedDate (:class:`~org.orekit.time.FieldAbsoluteDate`<Gradient> offsetCompensatedDate): date of the transform, clock offset and its derivatives already compensated
+                offsetCompensatedDate (:class:`~org.orekit.time.FieldAbsoluteDate`<:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.Gradient?is`> offsetCompensatedDate): date of the transform, clock offset and its derivatives already compensated
                 freeParameters (int): total number of free parameters in the gradient
-                indices (Map<String,Integer> indices): indices of the estimated parameters in derivatives computations
+                indices (:class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.Map?is`<:class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`, :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`> indices): indices of the estimated parameters in derivatives computations, must be driver span name in map, not driver name or
+                    will not give right results (see :meth:`~org.orekit.utils.ParameterDriver.getValue`)
         
             Returns:
                 transform between offset frame and inertial frame, at specified date
@@ -544,27 +730,6 @@ class GroundStation:
             Since:
                 10.2
         
-        
-        """
-        ...
-    @typing.overload
-    def getOffsetToInertial(self, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[org.hipparchus.analysis.differentiation.Gradient], int: int, map: typing.Union[java.util.Map[str, int], typing.Mapping[str, int]]) -> org.orekit.frames.FieldTransform[org.hipparchus.analysis.differentiation.Gradient]: ...
-    @typing.overload
-    def getOffsetToInertial(self, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.frames.Transform:
-        """
-            Get the transform between offset frame and inertial frame.
-        
-            The offset frame takes the *current* position offset, polar motion and the meridian shift into account. The frame
-            returned is disconnected from later changes in the parameters. When the :class:`~org.orekit.utils.ParameterDriver`
-            managing these offsets are changed, the method must be called again to retrieve a new offset frame.
-        
-            Parameters:
-                inertial (:class:`~org.orekit.frames.Frame`): inertial frame to transform to
-                clockDate (:class:`~org.orekit.time.AbsoluteDate`): date of the transform as read by the ground station clock (i.e. clock offset *not* compensated)
-        
-            Returns:
-                transform between offset frame and inertial frame, at *real* measurement date (i.e. with clock, Earth and station
-                offsets applied)
         
         """
         ...
@@ -656,7 +821,7 @@ class GroundStation:
 
 class ObservableSatellite:
     """
-    public class ObservableSatellite extends Object
+    public class ObservableSatellite extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class modeling a satellite that can be observed.
     
@@ -665,7 +830,7 @@ class ObservableSatellite:
     """
     CLOCK_OFFSET_PREFIX: typing.ClassVar[str] = ...
     """
-    public static final String CLOCK_OFFSET_PREFIX
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` CLOCK_OFFSET_PREFIX
     
         Prefix for clock offset parameter driver, the propagator index will be appended to it.
     
@@ -676,7 +841,7 @@ class ObservableSatellite:
     """
     CLOCK_DRIFT_PREFIX: typing.ClassVar[str] = ...
     """
-    public static final String CLOCK_DRIFT_PREFIX
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` CLOCK_DRIFT_PREFIX
     
         Prefix for clock drift parameter driver, the propagator index will be appended to it.
     
@@ -686,6 +851,19 @@ class ObservableSatellite:
     
     """
     def __init__(self, int: int): ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
     def getClockDriftDriver(self) -> org.orekit.utils.ParameterDriver:
         """
             Get the clock drift parameter driver.
@@ -725,11 +903,24 @@ class ObservableSatellite:
         
         """
         ...
+    def hashCode(self) -> int:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
 
-_EstimatedMeasurement__T = typing.TypeVar('_EstimatedMeasurement__T', bound='ObservedMeasurement')  # <T>
-class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasurement__T]):
+_EstimatedMeasurementBase__T = typing.TypeVar('_EstimatedMeasurementBase__T', bound='ObservedMeasurement')  # <T>
+class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedMeasurementBase__T]):
     """
-    public class EstimatedMeasurement<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends Object implements :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
+    public class EstimatedMeasurementBase<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
     
         Class holding an estimated theoretical value associated to an
         :class:`~org.orekit.estimation.measurements.ObservedMeasurement`.
@@ -737,7 +928,7 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         Since:
             8.0
     """
-    def __init__(self, t: _EstimatedMeasurement__T, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState], timeStampedPVCoordinatesArray: typing.List[org.orekit.utils.TimeStampedPVCoordinates]): ...
+    def __init__(self, t: _EstimatedMeasurementBase__T, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState], timeStampedPVCoordinatesArray: typing.List[org.orekit.utils.TimeStampedPVCoordinates]): ...
     def getCount(self) -> int:
         """
             Get the evaluations counter.
@@ -761,7 +952,6 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         
         """
         ...
-    def getDerivativesDrivers(self) -> java.util.stream.Stream[org.orekit.utils.ParameterDriver]: ...
     def getEstimatedValue(self) -> typing.List[float]:
         """
             Get the estimated value.
@@ -782,7 +972,7 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         
         """
         ...
-    def getObservedMeasurement(self) -> _EstimatedMeasurement__T:
+    def getObservedMeasurement(self) -> _EstimatedMeasurementBase__T:
         """
             Get the associated observed measurement.
         
@@ -799,8 +989,8 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
             The observed value is the value that was measured by the instrument.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.getObservedValue`Â in
-                interfaceÂ :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
+                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.getObservedValue` in
+                interface :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
         
             Returns:
                 observed value
@@ -808,7 +998,6 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         
         """
         ...
-    def getParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver) -> typing.List[float]: ...
     def getParticipants(self) -> typing.List[org.orekit.utils.TimeStampedPVCoordinates]:
         """
             Get the coordinates of the measurements participants in signal travel order.
@@ -823,36 +1012,6 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         
         """
         ...
-    def getStateDerivatives(self, int: int) -> typing.List[typing.List[float]]:
-        """
-            Get the partial derivatives of the :meth:`~org.orekit.estimation.measurements.EstimatedMeasurement.getEstimatedValue`
-            with respect to state Cartesian coordinates.
-        
-            Parameters:
-                index (int): index of the state, according to the :code:`states` passed at construction
-        
-            Returns:
-                partial derivatives of the simulated value (array of size
-                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getDimension` x 6)
-        
-        
-        """
-        ...
-    def getStateSize(self) -> int:
-        """
-            Get state size.
-        
-            Warning, the null method must have been called before this method is called.
-        
-            Returns:
-                state size
-        
-            Since:
-                10.1
-        
-        
-        """
-        ...
     def getStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
         """
             Get the states of the spacecrafts.
@@ -863,13 +1022,13 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         
         """
         ...
-    def getStatus(self) -> 'EstimatedMeasurement.Status':
+    def getStatus(self) -> 'EstimatedMeasurementBase.Status':
         """
             Get the status.
         
-            The status is set to :meth:`~org.orekit.estimation.measurements.EstimatedMeasurement.Status.PROCESSED` at construction,
-            and can be reset to :meth:`~org.orekit.estimation.measurements.EstimatedMeasurement.Status.REJECTED` later on, typically
-            by :class:`~org.orekit.estimation.measurements.modifiers.OutlierFilter` or
+            The status is set to :meth:`~org.orekit.estimation.measurements.EstimatedMeasurementBase.Status.PROCESSED` at
+            construction, and can be reset to :meth:`~org.orekit.estimation.measurements.EstimatedMeasurementBase.Status.REJECTED`
+            later on, typically by :class:`~org.orekit.estimation.measurements.modifiers.OutlierFilter` or
             :class:`~org.orekit.estimation.measurements.modifiers.DynamicOutlierFilter`
         
             Returns:
@@ -898,46 +1057,33 @@ class EstimatedMeasurement(ComparableMeasurement, typing.Generic[_EstimatedMeasu
         
         """
         ...
-    def setParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, *double: float) -> None:
-        """
-            Set the partial derivatives of the :meth:`~org.orekit.estimation.measurements.EstimatedMeasurement.getEstimatedValue`
-            with respect to parameter.
-        
-            Parameters:
-                driver (:class:`~org.orekit.utils.ParameterDriver`): driver for the parameter
-                parameterDerivatives (double...): partial derivatives with respect to parameter
-        
-        
-        """
-        ...
-    def setStateDerivatives(self, int: int, *doubleArray: typing.List[float]) -> None: ...
-    def setStatus(self, status: 'EstimatedMeasurement.Status') -> None:
+    def setStatus(self, status: 'EstimatedMeasurementBase.Status') -> None:
         """
             Set the status.
         
             Parameters:
-                status (:class:`~org.orekit.estimation.measurements.EstimatedMeasurement.Status`): status to set
+                status (:class:`~org.orekit.estimation.measurements.EstimatedMeasurementBase.Status`): status to set
         
         
         """
         ...
-    class Status(java.lang.Enum['EstimatedMeasurement.Status']):
-        PROCESSED: typing.ClassVar['EstimatedMeasurement.Status'] = ...
-        REJECTED: typing.ClassVar['EstimatedMeasurement.Status'] = ...
+    class Status(java.lang.Enum['EstimatedMeasurementBase.Status']):
+        PROCESSED: typing.ClassVar['EstimatedMeasurementBase.Status'] = ...
+        REJECTED: typing.ClassVar['EstimatedMeasurementBase.Status'] = ...
         _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
         @typing.overload
         @staticmethod
         def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
         @typing.overload
         @staticmethod
-        def valueOf(string: str) -> 'EstimatedMeasurement.Status': ...
+        def valueOf(string: str) -> 'EstimatedMeasurementBase.Status': ...
         @staticmethod
-        def values() -> typing.List['EstimatedMeasurement.Status']: ...
+        def values() -> typing.List['EstimatedMeasurementBase.Status']: ...
 
 _ObservedMeasurement__T = typing.TypeVar('_ObservedMeasurement__T', bound='ObservedMeasurement')  # <T>
-class ObservedMeasurement(ComparableMeasurement, typing.Generic[_ObservedMeasurement__T]):
+class ObservedMeasurement(ComparableMeasurement, org.orekit.utils.ParameterDriversProvider, typing.Generic[_ObservedMeasurement__T]):
     """
-    public interface ObservedMeasurement<T extends ObservedMeasurement<T>> extends :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
+    public interface ObservedMeasurement<T extends ObservedMeasurement<T>> extends :class:`~org.orekit.estimation.measurements.ComparableMeasurement`, :class:`~org.orekit.utils.ParameterDriversProvider`
     
         Interface for measurements used for orbit determination.
     
@@ -956,7 +1102,8 @@ class ObservedMeasurement(ComparableMeasurement, typing.Generic[_ObservedMeasure
             8.0
     """
     def addModifier(self, estimationModifier: EstimationModifier[_ObservedMeasurement__T]) -> None: ...
-    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurement[_ObservedMeasurement__T]: ...
+    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> 'EstimatedMeasurement'[_ObservedMeasurement__T]: ...
+    def estimateWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_ObservedMeasurement__T]: ...
     def getBaseWeight(self) -> typing.List[float]:
         """
             Get the base weight associated with the measurement
@@ -988,8 +1135,19 @@ class ObservedMeasurement(ComparableMeasurement, typing.Generic[_ObservedMeasure
         
         """
         ...
+    def getMeasurementType(self) -> str:
+        """
+            Get the type of measurement.
+        
+            Default behavior is to return the class simple name as a String.
+        
+            Returns:
+                type of measurement
+        
+        
+        """
+        ...
     def getModifiers(self) -> java.util.List[EstimationModifier[_ObservedMeasurement__T]]: ...
-    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def getSatellites(self) -> java.util.List[ObservableSatellite]: ...
     def getTheoreticalStandardDeviation(self) -> typing.List[float]:
         """
@@ -1032,10 +1190,182 @@ class ObservedMeasurement(ComparableMeasurement, typing.Generic[_ObservedMeasure
         """
         ...
 
+class PythonComparableMeasurement(ComparableMeasurement):
+    """
+    public class PythonComparableMeasurement extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
+    """
+    def __init__(self): ...
+    def compareTo(self, comparableMeasurement: ComparableMeasurement) -> int:
+        """
+        
+            Measurements comparison is primarily chronological, but measurements with the same date are sorted based on the observed
+            value. Even if they have the same value too, they will *not* be considered equal if they correspond to different
+            instances. This allows to store measurements in
+            :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.SortedSet?is` without
+            losing any measurements, even redundant ones.
+            Extension point for Python.
+        
+            Measurements comparison is primarily chronological, but measurements with the same date are sorted based on the observed
+            value. Even if they have the same value too, they will *not* be considered equal if they correspond to different
+            instances. This allows to store measurements in
+            :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.SortedSet?is` without
+            losing any measurements, even redundant ones.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
+                interface :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.compareTo` in
+                interface :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
+        
+            Parameters:
+                other (:class:`~org.orekit.estimation.measurements.ComparableMeasurement`): 
+        
+        """
+        ...
+    def finalize(self) -> None: ...
+    def getDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the date. Extension point for Python.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
+        
+            Returns:
+                date attached to the object
+        
+        
+        """
+        ...
+    def getObservedValue(self) -> typing.List[float]:
+        """
+            Get the observed value.
+        
+            The observed value is the value that was measured by the instrument.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.getObservedValue` in
+                interface :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
+        
+            Returns:
+                observed value (array of size :code:`#getDimension()`
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
+_PythonEstimationModifier__T = typing.TypeVar('_PythonEstimationModifier__T', bound=ObservedMeasurement)  # <T>
+class PythonEstimationModifier(EstimationModifier[_PythonEstimationModifier__T], typing.Generic[_PythonEstimationModifier__T]):
+    """
+    public class PythonEstimationModifier<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<T>
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    def modify(self, estimatedMeasurement: 'EstimatedMeasurement'[_PythonEstimationModifier__T]) -> None: ...
+    def modifyWithoutDerivatives(self, estimatedMeasurementBase: EstimatedMeasurementBase[_PythonEstimationModifier__T]) -> None: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
+class PythonEstimationsProvider(EstimationsProvider):
+    """
+    public class PythonEstimationsProvider extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationsProvider`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def getEstimatedMeasurement(self, int: int) -> 'EstimatedMeasurement'[typing.Any]:
+        """
+            Get one estimated measurement.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.EstimationsProvider.getEstimatedMeasurement` in
+                interface :class:`~org.orekit.estimation.measurements.EstimationsProvider`
+        
+            Parameters:
+                index (int): index of the estimated measurement, must be between 0 and
+                    :meth:`~org.orekit.estimation.measurements.PythonEstimationsProvider.getNumber` - 1, chronologically sorted
+        
+            Returns:
+                estimated measurement at specified index
+        
+        
+        """
+        ...
+    def getNumber(self) -> int:
+        """
+            Get the number of evaluations available.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.EstimationsProvider.getNumber` in
+                interface :class:`~org.orekit.estimation.measurements.EstimationsProvider`
+        
+            Returns:
+                number of evaluations available
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+
 _AbstractMeasurement__T = typing.TypeVar('_AbstractMeasurement__T', bound=ObservedMeasurement)  # <T>
 class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.Generic[_AbstractMeasurement__T]):
     """
-    public abstract class AbstractMeasurement<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends Object implements :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>
+    public abstract class AbstractMeasurement<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>
     
         Abstract class handling measurements boilerplate.
     
@@ -1043,7 +1373,8 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
             8.0
     """
     def addModifier(self, estimationModifier: EstimationModifier[_AbstractMeasurement__T]) -> None: ...
-    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurement[_AbstractMeasurement__T]: ...
+    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> 'EstimatedMeasurement'[_AbstractMeasurement__T]: ...
+    def estimateWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_AbstractMeasurement__T]: ...
     def getBaseWeight(self) -> typing.List[float]:
         """
             Get the base weight associated with the measurement
@@ -1054,8 +1385,8 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
             0 and 1 (but it can really have any non-negative value).
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getBaseWeight`Â in
-                interfaceÂ :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getBaseWeight` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
         
             Returns:
                 base weight
@@ -1067,24 +1398,276 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
         """
         ...
     @staticmethod
-    def getCoordinates(spacecraftState: org.orekit.propagation.SpacecraftState, int: int, int2: int) -> org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.analysis.differentiation.Gradient]:
+    def getCoordinates(spacecraftState: org.orekit.propagation.SpacecraftState, int: int, int2: int) -> org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getDate(self) -> org.orekit.time.AbsoluteDate:
         """
-            Get Cartesian coordinates as derivatives.
+            Get the date.
         
-            The position will correspond to variables :code:`firstDerivative`, :code:`firstDerivative + 1` and
-            :code:`firstDerivative + 2`. The velocity will correspond to variables :code:`firstDerivative + 3`,
-            :code:`firstDerivative + 4` and :code:`firstDerivative + 5`. The acceleration will correspond to constants.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): state of the satellite considered
-                firstDerivative (int): index of the first derivative
-                freeParameters (int): total number of free parameters in the gradient
+            Specified by:
+                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
         
             Returns:
-                Cartesian coordinates as derivatives
+                date attached to the object
+        
+        
+        """
+        ...
+    def getDimension(self) -> int:
+        """
+            Get the dimension of the measurement.
+        
+            Dimension is the size of the array containing the value. It will be one for a scalar measurement like a range or
+            range-rate, but 6 for a position-velocity measurement.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getDimension` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+        
+            Returns:
+                dimension of the measurement
+        
+        
+        """
+        ...
+    def getModifiers(self) -> java.util.List[EstimationModifier[_AbstractMeasurement__T]]: ...
+    def getObservedValue(self) -> typing.List[float]:
+        """
+            Get the observed value.
+        
+            The observed value is the value that was measured by the instrument.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.getObservedValue` in
+                interface :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
+        
+            Returns:
+                observed value
+        
+        
+        """
+        ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    def getSatellites(self) -> java.util.List[ObservableSatellite]: ...
+    def getTheoreticalStandardDeviation(self) -> typing.List[float]:
+        """
+            Get the theoretical standard deviation.
+        
+            The theoretical standard deviation is a theoretical value used for normalizing the residuals. It acts as a weighting
+            factor to mix appropriately measurements with different units and different accuracy. The value has the same dimension
+            as the measurement itself (i.e. when a residual is divided by this value, it becomes dimensionless).
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getTheoreticalStandardDeviation` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+        
+            Returns:
+                expected standard deviation
+        
+            Also see:
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getBaseWeight`
+        
+        
+        """
+        ...
+    def isEnabled(self) -> bool:
+        """
+            Check if a measurement is enabled.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.isEnabled` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+        
+            Returns:
+                true if the measurement is enabled
+        
+        
+        """
+        ...
+    def setEnabled(self, boolean: bool) -> None:
+        """
+            Enable or disable a measurement.
+        
+            Disabling a measurement allow to not consider it at one stage of the orbit determination (for example when it appears to
+            be an outlier as per current estimated covariance).
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.setEnabled` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+        
+            Parameters:
+                enabled (boolean): if true the measurement will be enabled, otherwise it will be disabled
+        
+        
+        """
+        ...
+    _signalTimeOfFlight_1__T = typing.TypeVar('_signalTimeOfFlight_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    @staticmethod
+    def signalTimeOfFlight(timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+        """
+            Compute propagation delay on a link leg (typically downlink or uplink).
+        
+            Parameters:
+                adjustableEmitterPV (:class:`~org.orekit.utils.TimeStampedPVCoordinates`): position/velocity of emitter that may be adjusted
+                receiverPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): fixed position of receiver at :code:`signalArrivalDate`, in the same frame as :code:`adjustableEmitterPV`
+                signalArrivalDate (:class:`~org.orekit.time.AbsoluteDate`): date at which the signal arrives to receiver
+        
+            Returns:
+                *positive* delay between signal emission and signal reception dates
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def signalTimeOfFlight(timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_signalTimeOfFlight_1__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_signalTimeOfFlight_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlight_1__T]) -> _signalTimeOfFlight_1__T:
+        """
+            Compute propagation delay on a link leg (typically downlink or uplink).
+        
+            Parameters:
+                adjustableEmitterPV (:class:`~org.orekit.utils.TimeStampedFieldPVCoordinates`<T> adjustableEmitterPV): position/velocity of emitter that may be adjusted
+                receiverPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> receiverPosition): fixed position of receiver at :code:`signalArrivalDate`, in the same frame as :code:`adjustableEmitterPV`
+                signalArrivalDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> signalArrivalDate): date at which the signal arrives to receiver
+        
+            Returns:
+                *positive* delay between signal emission and signal reception dates
+        
+        
+        """
+        ...
+
+_EstimatedMeasurement__T = typing.TypeVar('_EstimatedMeasurement__T', bound=ObservedMeasurement)  # <T>
+class EstimatedMeasurement(EstimatedMeasurementBase[_EstimatedMeasurement__T], typing.Generic[_EstimatedMeasurement__T]):
+    """
+    public class EstimatedMeasurement<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.EstimatedMeasurementBase`<T>
+    
+        Class holding an estimated theoretical value associated to an
+        :class:`~org.orekit.estimation.measurements.ObservedMeasurement`.
+    
+        Since:
+            8.0
+    """
+    def __init__(self, t: _EstimatedMeasurement__T, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState], timeStampedPVCoordinatesArray: typing.List[org.orekit.utils.TimeStampedPVCoordinates]): ...
+    def getDerivativesDrivers(self) -> java.util.stream.Stream[org.orekit.utils.ParameterDriver]: ...
+    @typing.overload
+    def getParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver) -> typing.List[float]: ...
+    @typing.overload
+    def getParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.List[float]: ...
+    def getStateDerivatives(self, int: int) -> typing.List[typing.List[float]]:
+        """
+            Get the partial derivatives of the
+            :meth:`~org.orekit.estimation.measurements.EstimatedMeasurementBase.getEstimatedValue` with respect to state Cartesian
+            coordinates.
+        
+            Parameters:
+                index (int): index of the state, according to the :code:`states` passed at construction
+        
+            Returns:
+                partial derivatives of the simulated value (array of size
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getDimension` x 6)
+        
+        
+        """
+        ...
+    def getStateSize(self) -> int:
+        """
+            Get state size.
+        
+            Warning, the :meth:`~org.orekit.estimation.measurements.EstimatedMeasurement.setStateDerivatives` method must have been
+            called before this method is called.
+        
+            Returns:
+                state size
         
             Since:
-                10.2
+                10.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def setParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, absoluteDate: org.orekit.time.AbsoluteDate, *double: float) -> None:
+        """
+            Set the partial derivatives of the
+            :meth:`~org.orekit.estimation.measurements.EstimatedMeasurementBase.getEstimatedValue` with respect to parameter.
+        
+            Parameters:
+                driver (:class:`~org.orekit.utils.ParameterDriver`): name of the span of the driver for the parameter for which the derivative wants to be known.
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which the parameterDerivative wants to be set
+                parameterDerivatives (double...): partial derivatives with respect to parameter
+        
+        """
+        ...
+    @typing.overload
+    def setParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, timeSpanMap: org.orekit.utils.TimeSpanMap[typing.List[float]]) -> None:
+        """
+            Set the partial derivatives of the
+            :meth:`~org.orekit.estimation.measurements.EstimatedMeasurementBase.getEstimatedValue` with respect to parameter.
+        
+            Parameters:
+                driver (:class:`~org.orekit.utils.ParameterDriver`): driver for the parameter
+                parameterDerivativesMap (:class:`~org.orekit.utils.TimeSpanMap`<double[]> parameterDerivativesMap): partial derivatives with respect to parameter
+        
+        
+        """
+        ...
+    def setStateDerivatives(self, int: int, *doubleArray: typing.List[float]) -> None: ...
+
+_PythonObservedMeasurement__T = typing.TypeVar('_PythonObservedMeasurement__T', bound=ObservedMeasurement)  # <T>
+class PythonObservedMeasurement(ObservedMeasurement[_PythonObservedMeasurement__T], typing.Generic[_PythonObservedMeasurement__T]):
+    """
+    public class PythonObservedMeasurement<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>
+    """
+    def __init__(self): ...
+    def addModifier(self, estimationModifier: EstimationModifier[_PythonObservedMeasurement__T]) -> None: ...
+    def compareTo(self, comparableMeasurement: ComparableMeasurement) -> int:
+        """
+        
+            Measurements comparison is primarily chronological, but measurements with the same date are sorted based on the observed
+            value. Even if they have the same value too, they will *not* be considered equal if they correspond to different
+            instances. This allows to store measurements in
+            :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.SortedSet?is` without
+            losing any measurements, even redundant ones.
+        
+            Measurements comparison is primarily chronological, but measurements with the same date are sorted based on the observed
+            value. Even if they have the same value too, they will *not* be considered equal if they correspond to different
+            instances. This allows to store measurements in
+            :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.SortedSet?is` without
+            losing any measurements, even redundant ones.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
+                interface :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.compareTo` in
+                interface :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
+        
+            Parameters:
+                other (:class:`~org.orekit.estimation.measurements.ComparableMeasurement`): 
+        
+        """
+        ...
+    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurement[_PythonObservedMeasurement__T]: ...
+    def estimateWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_PythonObservedMeasurement__T]: ...
+    def finalize(self) -> None: ...
+    def getBaseWeight(self) -> typing.List[float]:
+        """
+            Get the base weight associated with the measurement
+        
+            The base weight is used on residuals already normalized thanks to
+            :meth:`~org.orekit.estimation.measurements.PythonObservedMeasurement.getTheoreticalStandardDeviation` to increase or
+            decrease relative effect of some measurements with respect to other measurements. It is a dimensionless value, typically
+            between 0 and 1 (but it can really have any non-negative value).
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getBaseWeight` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+        
+            Returns:
+                base weight
+        
+            Also see:
+                :meth:`~org.orekit.estimation.measurements.PythonObservedMeasurement.getTheoreticalStandardDeviation`
         
         
         """
@@ -1110,8 +1693,8 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
             range-rate, but 6 for a position-velocity measurement.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getDimension`Â in
-                interfaceÂ :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getDimension` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
         
             Returns:
                 dimension of the measurement
@@ -1119,7 +1702,22 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
         
         """
         ...
-    def getModifiers(self) -> java.util.List[EstimationModifier[_AbstractMeasurement__T]]: ...
+    def getMeasurementType(self) -> str:
+        """
+            Get the type of measurement.
+        
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getMeasurementType` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+        
+            Returns:
+                type of measurement
+        
+        
+        """
+        ...
+    def getModifiers(self) -> java.util.List[EstimationModifier[_PythonObservedMeasurement__T]]: ...
     def getObservedValue(self) -> typing.List[float]:
         """
             Get the observed value.
@@ -1127,11 +1725,11 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
             The observed value is the value that was measured by the instrument.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.getObservedValue`Â in
-                interfaceÂ :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
+                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.getObservedValue` in
+                interface :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
         
             Returns:
-                observed value
+                observed value (array of size :meth:`~org.orekit.estimation.measurements.PythonObservedMeasurement.getDimension`
         
         
         """
@@ -1147,14 +1745,14 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
             as the measurement itself (i.e. when a residual is divided by this value, it becomes dimensionless).
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getTheoreticalStandardDeviation`Â in
-                interfaceÂ :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getTheoreticalStandardDeviation` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
         
             Returns:
                 expected standard deviation
         
             Also see:
-                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.getBaseWeight`
+                :meth:`~org.orekit.estimation.measurements.PythonObservedMeasurement.getBaseWeight`
         
         
         """
@@ -1164,11 +1762,22 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
             Check if a measurement is enabled.
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.isEnabled`Â in
-                interfaceÂ :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.isEnabled` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
         
             Returns:
                 true if the measurement is enabled
+        
+        
+        """
+        ...
+    def pythonDecRef(self) -> None: ...
+    @typing.overload
+    def pythonExtension(self) -> int: ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+        public long pythonExtension()
         
         
         """
@@ -1181,8 +1790,8 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
             be an outlier as per current estimated covariance).
         
             Specified by:
-                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.setEnabled`Â in
-                interfaceÂ :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
+                :meth:`~org.orekit.estimation.measurements.ObservedMeasurement.setEnabled` in
+                interface :class:`~org.orekit.estimation.measurements.ObservedMeasurement`
         
             Parameters:
                 enabled (boolean): if true the measurement will be enabled, otherwise it will be disabled
@@ -1190,53 +1799,53 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
         
         """
         ...
-    _signalTimeOfFlight_1__T = typing.TypeVar('_signalTimeOfFlight_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    @staticmethod
-    def signalTimeOfFlight(timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
-        """
-            Compute propagation delay on a link leg (typically downlink or uplink).
-        
-            Parameters:
-                adjustableEmitterPV (:class:`~org.orekit.utils.TimeStampedPVCoordinates`): position/velocity of emitter that may be adjusted
-                receiverPosition (Vector3D): fixed position of receiver at :code:`signalArrivalDate`, in the same frame as :code:`adjustableEmitterPV`
-                signalArrivalDate (:class:`~org.orekit.time.AbsoluteDate`): date at which the signal arrives to receiver
-        
-            Returns:
-                *positive* delay between signal emission and signal reception dates
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def signalTimeOfFlight(timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_signalTimeOfFlight_1__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_signalTimeOfFlight_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlight_1__T]) -> _signalTimeOfFlight_1__T:
-        """
-            Compute propagation delay on a link leg (typically downlink or uplink).
-        
-            Parameters:
-                adjustableEmitterPV (:class:`~org.orekit.utils.TimeStampedFieldPVCoordinates`<T> adjustableEmitterPV): position/velocity of emitter that may be adjusted
-                receiverPosition (FieldVector3D<T> receiverPosition): fixed position of receiver at :code:`signalArrivalDate`, in the same frame as :code:`adjustableEmitterPV`
-                signalArrivalDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> signalArrivalDate): date at which the signal arrives to receiver
-        
-            Returns:
-                *positive* delay between signal emission and signal reception dates
-        
-        
-        """
-        ...
 
-class AngularAzEl(AbstractMeasurement['AngularAzEl']):
+_GroundReceiverMeasurement__T = typing.TypeVar('_GroundReceiverMeasurement__T', bound='GroundReceiverMeasurement')  # <T>
+class GroundReceiverMeasurement(AbstractMeasurement[_GroundReceiverMeasurement__T], typing.Generic[_GroundReceiverMeasurement__T]):
     """
-    public class AngularAzEl extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<:class:`~org.orekit.estimation.measurements.AngularAzEl`>
+    public abstract class GroundReceiverMeasurement<T extends GroundReceiverMeasurement<T>> extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<T>
     
-        Class modeling an Azimuth-Elevation measurement from a ground station. The motion of the spacecraft during the signal
-        flight time is taken into account. The date of the measurement corresponds to the reception on ground of the reflected
-        signal.
+        Base class modeling a measurement where receiver is a ground station.
     
         Since:
-            8.0
+            12.0
     """
-    def __init__(self, groundStation: GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[float], observableSatellite: ObservableSatellite): ...
+    @typing.overload
+    def __init__(self, groundStation: GroundStation, boolean: bool, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
+    @typing.overload
+    def __init__(self, groundStation: GroundStation, boolean: bool, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[float], observableSatellite: ObservableSatellite): ...
+    def getGroundStationCoordinates(self, frame: org.orekit.frames.Frame) -> org.orekit.utils.PVCoordinates:
+        """
+            Get the station coordinates for a given frame.
+        
+            Parameters:
+                frame (:class:`~org.orekit.frames.Frame`): inertial frame for station position
+        
+            Returns:
+                the station coordinates in the given inertial frame
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def getGroundStationPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the station position for a given frame.
+        
+            Parameters:
+                frame (:class:`~org.orekit.frames.Frame`): inertial frame for station position
+        
+            Returns:
+                the station position in the given inertial frame
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
     def getStation(self) -> GroundStation:
         """
             Get the ground station from which measurement is performed.
@@ -1247,35 +1856,12 @@ class AngularAzEl(AbstractMeasurement['AngularAzEl']):
         
         """
         ...
-
-class AngularRaDec(AbstractMeasurement['AngularRaDec']):
-    """
-    public class AngularRaDec extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<:class:`~org.orekit.estimation.measurements.AngularRaDec`>
-    
-        Class modeling an Right Ascension - Declination measurement from a ground point (station, telescope). The angles are
-        given in an inertial reference frame. The motion of the spacecraft during the signal flight time is taken into account.
-        The date of the measurement corresponds to the reception on ground of the reflected signal.
-    
-        Since:
-            9.0
-    """
-    def __init__(self, groundStation: GroundStation, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[float], observableSatellite: ObservableSatellite): ...
-    def getReferenceFrame(self) -> org.orekit.frames.Frame:
+    def isTwoWay(self) -> bool:
         """
-            Get the reference frame in which the right ascension - declination angles are given.
+            Check if the instance represents a two-way measurement.
         
             Returns:
-                reference frame in which the right ascension - declination angles are given
-        
-        
-        """
-        ...
-    def getStation(self) -> GroundStation:
-        """
-            Get the ground station from which measurement is performed.
-        
-            Returns:
-                ground station from which measurement is performed
+                true if the instance represents a two-way measurement
         
         
         """
@@ -1300,10 +1886,10 @@ class InterSatellitesRange(AbstractMeasurement['InterSatellitesRange']):
           - as measurement date is evaluated at reception time, the real physical date of the measurement is the observed date to
             which the local satellite clock offset is subtracted
           - as range is evaluated using the total signal time of flight, for one-way measurements the observed range is the real
-            physical signal time of flight to which (ÃŽâ€�tl - ÃŽâ€�tr) Ã¢Â¨â€° c is added, where ÃŽâ€�tl (resp. ÃŽâ€�tr) is the
-            clock offset for the local satellite (resp. remote satellite). A similar effect exists in two-way measurements but it is
-            computed as (ÃŽâ€�tl - ÃŽâ€�tl) Ã¢Â¨â€° c / 2 as the local satellite clock is used for both initial emission and final
-            reception and therefore it evaluates to zero.
+            physical signal time of flight to which (Δtl - Δtr) ⨉ c is added, where Δtl (resp. Δtr) is the clock offset for
+            the local satellite (resp. remote satellite). A similar effect exists in two-way measurements but it is computed as
+            (Δtl - Δtl) ⨉ c / 2 as the local satellite clock is used for both initial emission and final reception and therefore
+            it evaluates to zero.
     
     
         The motion of both satellites during the signal flight time is taken into account. The date of the measurement
@@ -1311,6 +1897,17 @@ class InterSatellitesRange(AbstractMeasurement['InterSatellitesRange']):
     
         Since:
             9.0
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
     """
     def __init__(self, observableSatellite: ObservableSatellite, observableSatellite2: ObservableSatellite, boolean: bool, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float): ...
     def isTwoWay(self) -> bool:
@@ -1336,8 +1933,20 @@ class MultiplexedMeasurement(AbstractMeasurement['MultiplexedMeasurement']):
         Since:
             10.1
     """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     def __init__(self, list: java.util.List[ObservedMeasurement[typing.Any]]): ...
     def getEstimatedMeasurements(self) -> java.util.List[EstimatedMeasurement[typing.Any]]: ...
+    def getEstimatedMeasurementsWithoutDerivatives(self) -> java.util.List[EstimatedMeasurementBase[typing.Any]]: ...
     def getMeasurements(self) -> java.util.List[ObservedMeasurement[typing.Any]]: ...
 
 class PV(AbstractMeasurement['PV']):
@@ -1353,6 +1962,17 @@ class PV(AbstractMeasurement['PV']):
     
         Also see:
             :class:`~org.orekit.estimation.measurements.Position`
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
     """
     @typing.overload
     def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
@@ -1370,12 +1990,12 @@ class PV(AbstractMeasurement['PV']):
         
             This is the 6x6 matrix M such that:
         
-            Mij = Pij/(Ïƒi.Ïƒj)
+            Mij = Pij/(σi.σj)
         
             Where:
         
               - P is the covariance matrix
-              - Ïƒi is the i-th standard deviation (ÏƒiÂ² = Pii)
+              - σi is the i-th standard deviation (σi² = Pii)
         
         
             Returns:
@@ -1429,6 +2049,17 @@ class Position(AbstractMeasurement['Position']):
         Also see:
             :class:`~org.orekit.estimation.measurements.PV`
     """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     @typing.overload
     def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, double2: float, observableSatellite: ObservableSatellite): ...
     @typing.overload
@@ -1441,12 +2072,12 @@ class Position(AbstractMeasurement['Position']):
         
             This is the 3x3 matrix M such that:
         
-            Mij = Pij/(Ïƒi.Ïƒj)
+            Mij = Pij/(σi.σj)
         
             Where:
         
               - P is the covariance matrix
-              - Ïƒi is the i-th standard deviation (ÏƒiÂ² = Pii)
+              - σi is the i-th standard deviation (σi² = Pii)
         
         
             Returns:
@@ -1476,9 +2107,327 @@ class Position(AbstractMeasurement['Position']):
         """
         ...
 
-class Range(AbstractMeasurement['Range']):
+_PythonAbstractMeasurement__T = typing.TypeVar('_PythonAbstractMeasurement__T', bound=ObservedMeasurement)  # <T>
+class PythonAbstractMeasurement(AbstractMeasurement[_PythonAbstractMeasurement__T], typing.Generic[_PythonAbstractMeasurement__T]):
     """
-    public class Range extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<:class:`~org.orekit.estimation.measurements.Range`>
+    public class PythonAbstractMeasurement<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<T>
+    """
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, list: java.util.List[ObservableSatellite]): ...
+    def addParameterDriver(self, parameterDriver: org.orekit.utils.ParameterDriver) -> None:
+        """
+            Add a parameter driver.
+        
+            Overrides:
+                :meth:`~org.orekit.estimation.measurements.AbstractMeasurement.addParameterDriver` in
+                class :class:`~org.orekit.estimation.measurements.AbstractMeasurement`
+        
+            Parameters:
+                driver (:class:`~org.orekit.utils.ParameterDriver`): parameter driver to add
+        
+        
+        """
+        ...
+    def finalize(self) -> None: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+    def theoreticalEvaluation(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurement[_PythonAbstractMeasurement__T]: ...
+    def theoreticalEvaluationWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_PythonAbstractMeasurement__T]: ...
+
+class AngularAzEl(GroundReceiverMeasurement['AngularAzEl']):
+    """
+    public class AngularAzEl extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<:class:`~org.orekit.estimation.measurements.AngularAzEl`>
+    
+        Class modeling an Azimuth-Elevation measurement from a ground station. The motion of the spacecraft during the signal
+        flight time is taken into account. The date of the measurement corresponds to the reception on ground of the reflected
+        signal.
+    
+        Since:
+            8.0
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, groundStation: GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[float], observableSatellite: ObservableSatellite): ...
+    def getObservedLineOfSight(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Calculate the Line Of Sight of the given measurement.
+        
+            Parameters:
+                outputFrame (:class:`~org.orekit.frames.Frame`): output frame of the line of sight vector
+        
+            Returns:
+                Vector3D the line of Sight of the measurement
+        
+        
+        """
+        ...
+
+class AngularRaDec(GroundReceiverMeasurement['AngularRaDec']):
+    """
+    public class AngularRaDec extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<:class:`~org.orekit.estimation.measurements.AngularRaDec`>
+    
+        Class modeling a Right Ascension - Declination measurement from a ground point (station, telescope). The angles are
+        given in an inertial reference frame. The motion of the spacecraft during the signal flight time is taken into account.
+        The date of the measurement corresponds to the reception on ground of the reflected signal.
+    
+        Since:
+            9.0
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, groundStation: GroundStation, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[float], observableSatellite: ObservableSatellite): ...
+    def getObservedLineOfSight(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Calculate the Line Of Sight of the given measurement.
+        
+            Parameters:
+                outputFrame (:class:`~org.orekit.frames.Frame`): output frame of the line of sight vector
+        
+            Returns:
+                Vector3D the line of Sight of the measurement
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def getReferenceFrame(self) -> org.orekit.frames.Frame:
+        """
+            Get the reference frame in which the right ascension - declination angles are given.
+        
+            Returns:
+                reference frame in which the right ascension - declination angles are given
+        
+        
+        """
+        ...
+
+class BistaticRange(GroundReceiverMeasurement['BistaticRange']):
+    """
+    public class BistaticRange extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<:class:`~org.orekit.estimation.measurements.BistaticRange`>
+    
+        Class modeling a bistatic range measurement using an emitter ground station and a receiver ground station.
+    
+        The measurement is considered to be a signal:
+    
+          - Emitted from the emitter ground station
+          - Reflected on the spacecraft
+          - Received on the receiver ground station
+    
+        The date of the measurement corresponds to the reception on ground of the reflected signal.
+    
+        The motion of the stations and the spacecraft during the signal flight time are taken into account.
+    
+        Since:
+            11.2
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, groundStation: GroundStation, groundStation2: GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
+    def getEmitterStation(self) -> GroundStation:
+        """
+            Get the emitter ground station.
+        
+            Returns:
+                emitter ground station
+        
+        
+        """
+        ...
+    def getReceiverStation(self) -> GroundStation:
+        """
+            Get the receiver ground station.
+        
+            Returns:
+                receiver ground station
+        
+        
+        """
+        ...
+
+class BistaticRangeRate(GroundReceiverMeasurement['BistaticRangeRate']):
+    """
+    public class BistaticRangeRate extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<:class:`~org.orekit.estimation.measurements.BistaticRangeRate`>
+    
+        Class modeling a bistatic range rate measurement using an emitter ground station and a receiver ground station.
+    
+        The measurement is considered to be a signal:
+    
+          - Emitted from the emitter ground station
+          - Reflected on the spacecraft
+          - Received on the receiver ground station
+    
+        The date of the measurement corresponds to the reception on ground of the reflected signal. The quantity measured at the
+        receiver is the bistatic radial velocity as the sum of the radial velocities with respect to the two stations.
+    
+        The motion of the stations and the spacecraft during the signal flight time are taken into account.
+    
+        The Doppler measurement can be obtained by multiplying the velocity by (fe/c), where fe is the emission frequency.
+    
+        Since:
+            11.2
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, groundStation: GroundStation, groundStation2: GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
+    def getEmitterStation(self) -> GroundStation:
+        """
+            Get the emitter ground station.
+        
+            Returns:
+                emitter ground station
+        
+        
+        """
+        ...
+    def getReceiverStation(self) -> GroundStation:
+        """
+            Get the receiver ground station.
+        
+            Returns:
+                receiver ground station
+        
+        
+        """
+        ...
+
+class FDOA(GroundReceiverMeasurement['FDOA']):
+    """
+    public class FDOA extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<:class:`~org.orekit.estimation.measurements.FDOA`>
+    
+        Class modeling a Frequency Difference of Arrival measurement with a satellite as emitter and two ground stations as
+        receivers.
+    
+        FDOA measures the difference in signal arrival frequency between the emitter and receivers, corresponding to a
+        difference in range-rate from the two receivers to the emitter.
+    
+        The date of the measurement corresponds to the reception of the signal by the prime station. The measurement corresponds
+        to the frequency of the signal received at the prime station at the date of the measurement minus the frequency of the
+        signal received at the second station: :code:`fdoa = f :sub:`1` - f :sub:`2``
+    
+        The motion of the stations and the satellite during the signal flight time are taken into account.
+    
+        Since:
+            12.0
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, groundStation: GroundStation, groundStation2: GroundStation, double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, observableSatellite: ObservableSatellite): ...
+    def getPrimeStation(self) -> GroundStation:
+        """
+            Get the prime ground station, the one that gives the date of the measurement.
+        
+            Returns:
+                prime ground station
+        
+        
+        """
+        ...
+    def getSecondStation(self) -> GroundStation:
+        """
+            Get the second ground station, the one that gives the measurement.
+        
+            Returns:
+                second ground station
+        
+        
+        """
+        ...
+
+_PythonGroundReceiverMeasurement__T = typing.TypeVar('_PythonGroundReceiverMeasurement__T', bound=GroundReceiverMeasurement)  # <T>
+class PythonGroundReceiverMeasurement(GroundReceiverMeasurement[_PythonGroundReceiverMeasurement__T], typing.Generic[_PythonGroundReceiverMeasurement__T]):
+    """
+    public class PythonGroundReceiverMeasurement<T extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<T>
+    """
+    def __init__(self, groundStation: GroundStation, boolean: bool, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
+    def finalize(self) -> None: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+    def theoreticalEvaluation(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurement[_PythonGroundReceiverMeasurement__T]: ...
+    def theoreticalEvaluationWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_PythonGroundReceiverMeasurement__T]: ...
+
+class Range(GroundReceiverMeasurement['Range']):
+    """
+    public class Range extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<:class:`~org.orekit.estimation.measurements.Range`>
     
         Class modeling a range measurement from a ground station.
     
@@ -1499,41 +2448,31 @@ class Range(AbstractMeasurement['Range']):
           - as measurement date is evaluated at reception time, the real physical date of the measurement is the observed date to
             which the receiving ground station clock offset is subtracted
           - as range is evaluated using the total signal time of flight, for one-way measurements the observed range is the real
-            physical signal time of flight to which (ÃŽâ€�tg - ÃŽâ€�ts) Ã¢Â¨â€° c is added, where ÃŽâ€�tg (resp. ÃŽâ€�ts) is the
-            clock offset for the receiving ground station (resp. emitting satellite). A similar effect exists in two-way
-            measurements but it is computed as (ÃŽâ€�tg - ÃŽâ€�tg) Ã¢Â¨â€° c / 2 as the same ground station clock is used for
-            initial emission and final reception and therefore it evaluates to zero.
-    
+            physical signal time of flight to which (Δtg - Δts) ⨉ c is added, where Δtg (resp. Δts) is the clock offset for
+            the receiving ground station (resp. emitting satellite). A similar effect exists in two-way measurements but it is
+            computed as (Δtg - Δtg) ⨉ c / 2 as the same ground station clock is used for initial emission and final reception
+            and therefore it evaluates to zero.
     
     
         Since:
             8.0
     """
-    def __init__(self, groundStation: GroundStation, boolean: bool, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
-    def getStation(self) -> GroundStation:
-        """
-            Get the ground station from which measurement is performed.
-        
-            Returns:
-                ground station from which measurement is performed
-        
-        
-        """
-        ...
-    def isTwoWay(self) -> bool:
-        """
-            Check if the instance represents a two-way measurement.
-        
-            Returns:
-                true if the instance represents a two-way measurement
-        
-        
-        """
-        ...
-
-class RangeRate(AbstractMeasurement['RangeRate']):
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
     """
-    public class RangeRate extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<:class:`~org.orekit.estimation.measurements.RangeRate`>
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, groundStation: GroundStation, boolean: bool, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
+
+class RangeRate(GroundReceiverMeasurement['RangeRate']):
+    """
+    public class RangeRate extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<:class:`~org.orekit.estimation.measurements.RangeRate`>
     
         Class modeling one-way or two-way range rate measurement between two vehicles. One-way range rate (or Doppler)
         measurements generally apply to specific satellites (e.g. GNSS, DORIS), where a signal is transmitted from a satellite
@@ -1544,31 +2483,74 @@ class RangeRate(AbstractMeasurement['RangeRate']):
         Since:
             8.0
     """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     def __init__(self, groundStation: GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, boolean: bool, observableSatellite: ObservableSatellite): ...
-    def getStation(self) -> GroundStation:
+
+class TDOA(GroundReceiverMeasurement['TDOA']):
+    """
+    public class TDOA extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<:class:`~org.orekit.estimation.measurements.TDOA`>
+    
+        Class modeling a Time Difference of Arrival measurement with a satellite as emitter and two ground stations as
+        receivers.
+    
+        TDOA measures the difference in signal arrival time between the emitter and receivers, corresponding to a difference in
+        ranges from the two receivers to the emitter.
+    
+        The date of the measurement corresponds to the reception of the signal by the prime station. The measurement corresponds
+        to the date of the measurement minus the date of reception of the signal by the second station: :code:`tdoa = tr
+        :sub:`1` - tr :sub:`2``
+    
+        The motion of the stations and the satellite during the signal flight time are taken into account.
+    
+        Since:
+            11.2
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, groundStation: GroundStation, groundStation2: GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
+    def getPrimeStation(self) -> GroundStation:
         """
-            Get the ground station from which measurement is performed.
+            Get the prime ground station, the one that gives the date of the measurement.
         
             Returns:
-                ground station from which measurement is performed
+                prime ground station
         
         
         """
         ...
-    def isTwoWay(self) -> bool:
+    def getSecondStation(self) -> GroundStation:
         """
-            Check if the instance represents a two-way measurement.
+            Get the second ground station, the one that gives the measurement.
         
             Returns:
-                true if the instance represents a two-way measurement
+                second ground station
         
         
         """
         ...
 
-class TurnAroundRange(AbstractMeasurement['TurnAroundRange']):
+class TurnAroundRange(GroundReceiverMeasurement['TurnAroundRange']):
     """
-    public class TurnAroundRange extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<:class:`~org.orekit.estimation.measurements.TurnAroundRange`>
+    public class TurnAroundRange extends :class:`~org.orekit.estimation.measurements.GroundReceiverMeasurement`<:class:`~org.orekit.estimation.measurements.TurnAroundRange`>
     
         Class modeling a turn-around range measurement using a primary ground station and a secondary ground station.
     
@@ -1580,6 +2562,17 @@ class TurnAroundRange(AbstractMeasurement['TurnAroundRange']):
     
         Since:
             9.0
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
     """
     def __init__(self, groundStation: GroundStation, groundStation2: GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
     def getPrimaryStation(self) -> GroundStation:
@@ -1610,11 +2603,18 @@ class __module_protocol__(typing.Protocol):
     AbstractMeasurement: typing.Type[AbstractMeasurement]
     AngularAzEl: typing.Type[AngularAzEl]
     AngularRaDec: typing.Type[AngularRaDec]
+    BistaticRange: typing.Type[BistaticRange]
+    BistaticRangeRate: typing.Type[BistaticRangeRate]
     ComparableMeasurement: typing.Type[ComparableMeasurement]
     EstimatedEarthFrameProvider: typing.Type[EstimatedEarthFrameProvider]
     EstimatedMeasurement: typing.Type[EstimatedMeasurement]
+    EstimatedMeasurementBase: typing.Type[EstimatedMeasurementBase]
     EstimationModifier: typing.Type[EstimationModifier]
     EstimationsProvider: typing.Type[EstimationsProvider]
+    FDOA: typing.Type[FDOA]
+    GroundReceiverCommonParametersWithDerivatives: typing.Type[GroundReceiverCommonParametersWithDerivatives]
+    GroundReceiverCommonParametersWithoutDerivatives: typing.Type[GroundReceiverCommonParametersWithoutDerivatives]
+    GroundReceiverMeasurement: typing.Type[GroundReceiverMeasurement]
     GroundStation: typing.Type[GroundStation]
     InterSatellitesRange: typing.Type[InterSatellitesRange]
     MultiplexedMeasurement: typing.Type[MultiplexedMeasurement]
@@ -1622,8 +2622,15 @@ class __module_protocol__(typing.Protocol):
     ObservedMeasurement: typing.Type[ObservedMeasurement]
     PV: typing.Type[PV]
     Position: typing.Type[Position]
+    PythonAbstractMeasurement: typing.Type[PythonAbstractMeasurement]
+    PythonComparableMeasurement: typing.Type[PythonComparableMeasurement]
+    PythonEstimationModifier: typing.Type[PythonEstimationModifier]
+    PythonEstimationsProvider: typing.Type[PythonEstimationsProvider]
+    PythonGroundReceiverMeasurement: typing.Type[PythonGroundReceiverMeasurement]
+    PythonObservedMeasurement: typing.Type[PythonObservedMeasurement]
     Range: typing.Type[Range]
     RangeRate: typing.Type[RangeRate]
+    TDOA: typing.Type[TDOA]
     TurnAroundRange: typing.Type[TurnAroundRange]
     filtering: org.orekit.estimation.measurements.filtering.__module_protocol__
     generation: org.orekit.estimation.measurements.generation.__module_protocol__

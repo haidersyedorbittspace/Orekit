@@ -1,5 +1,4 @@
 import org.hipparchus.analysis
-import org.hipparchus.clustering
 import org.hipparchus.complex
 import org.hipparchus.dfp
 import org.hipparchus.distribution
@@ -14,7 +13,6 @@ import org.hipparchus.optim
 import org.hipparchus.random
 import org.hipparchus.special
 import org.hipparchus.stat
-import org.hipparchus.transform
 import org.hipparchus.util
 import typing
 
@@ -37,7 +35,7 @@ class Field(typing.Generic[_Field__T]):
             Get the multiplicative identity of the field.
         
             The multiplicative identity is the element e :sub:`1` of the field such that for all elements a of the field, the
-            equalities a Ã— e :sub:`1` = e :sub:`1` Ã— a = a hold.
+            equalities a × e :sub:`1` = e :sub:`1` × a = a hold.
         
             Returns:
                 multiplicative identity of the field
@@ -104,8 +102,8 @@ class FieldElement(typing.Generic[_FieldElement__T]):
     @typing.overload
     def multiply(self, int: int) -> _FieldElement__T:
         """
-            Compute n × this. Multiplication by an integer number is defined as the following sum
-            n × this = ∑ :sub:`i=1` :sup:`n` this.
+            Compute n × this. Multiplication by an integer number is defined as the following sum \[ n \times \mathrm{this} =
+            \sum_{i=1}^n \mathrm{this} \]
         
             Parameters:
                 n (int): Number of times :code:`this` must be added to itself.
@@ -113,7 +111,7 @@ class FieldElement(typing.Generic[_FieldElement__T]):
             Returns:
                 A new element representing n × this.
         
-        :class:`~org.hipparchus.FieldElement` multiply(:class:`~org.hipparchus.FieldElement` a) throws :class:`~org.hipparchus.exception.NullArgumentException`
+        :class:`~org.hipparchus.FieldElement` multiply (:class:`~org.hipparchus.FieldElement` a) throws :class:`~org.hipparchus.exception.NullArgumentException`
         
             Compute this × a.
         
@@ -377,12 +375,12 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         ...
     def getPi(self) -> _CalculusFieldElement__T:
         """
-            Get the Archimedes constant Ï€.
+            Get the Archimedes constant π.
         
             Archimedes constant is the ratio of a circle's circumference to its diameter.
         
             Returns:
-                Archimedes constant Ï€
+                Archimedes constant π
         
             Since:
                 2.0
@@ -639,7 +637,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
             Returns:
                 this :sup:`n`
         
-        :class:`~org.hipparchus.CalculusFieldElement` pow(:class:`~org.hipparchus.CalculusFieldElement` e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        :class:`~org.hipparchus.CalculusFieldElement` pow (:class:`~org.hipparchus.CalculusFieldElement` e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Power operation.
         
@@ -863,7 +861,6 @@ class __module_protocol__(typing.Protocol):
     Field: typing.Type[Field]
     FieldElement: typing.Type[FieldElement]
     analysis: org.hipparchus.analysis.__module_protocol__
-    clustering: org.hipparchus.clustering.__module_protocol__
     complex: org.hipparchus.complex.__module_protocol__
     dfp: org.hipparchus.dfp.__module_protocol__
     distribution: org.hipparchus.distribution.__module_protocol__
@@ -878,5 +875,4 @@ class __module_protocol__(typing.Protocol):
     random: org.hipparchus.random.__module_protocol__
     special: org.hipparchus.special.__module_protocol__
     stat: org.hipparchus.stat.__module_protocol__
-    transform: org.hipparchus.transform.__module_protocol__
     util: org.hipparchus.util.__module_protocol__

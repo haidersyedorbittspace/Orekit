@@ -55,6 +55,87 @@ class CalculusFieldBivariateFunction(typing.Generic[_CalculusFieldBivariateFunct
         """
         ...
 
+_CalculusFieldMultivariateFunction__T = typing.TypeVar('_CalculusFieldMultivariateFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class CalculusFieldMultivariateFunction(typing.Generic[_CalculusFieldMultivariateFunction__T]):
+    """
+    public interface CalculusFieldMultivariateFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>
+    
+        An interface representing a scalar multivariate function.
+    
+        Since:
+            2.2
+    
+        Also see:
+            :class:`~org.hipparchus.analysis.MultivariateFunction`
+    """
+    def value(self, *t: _CalculusFieldMultivariateFunction__T) -> _CalculusFieldMultivariateFunction__T:
+        """
+            Compute the value of the function.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.analysis.CalculusFieldMultivariateFunction`...): Point at which the function value should be computed.
+        
+            Returns:
+                the value of the function.
+        
+        
+        """
+        ...
+
+_CalculusFieldMultivariateMatrixFunction__T = typing.TypeVar('_CalculusFieldMultivariateMatrixFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class CalculusFieldMultivariateMatrixFunction(typing.Generic[_CalculusFieldMultivariateMatrixFunction__T]):
+    """
+    public interface CalculusFieldMultivariateMatrixFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>
+    
+        An interface representing a matrix multivariate function.
+    
+        Since:
+            2.2
+    
+        Also see:
+            :class:`~org.hipparchus.analysis.MultivariateMatrixFunction`
+    """
+    def value(self, *t: _CalculusFieldMultivariateMatrixFunction__T) -> typing.List[typing.List[_CalculusFieldMultivariateMatrixFunction__T]]:
+        """
+            Compute the value of the function.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.analysis.CalculusFieldMultivariateMatrixFunction`...): Point at which the function value should be computed.
+        
+            Returns:
+                the value of the function.
+        
+        
+        """
+        ...
+
+_CalculusFieldMultivariateVectorFunction__T = typing.TypeVar('_CalculusFieldMultivariateVectorFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class CalculusFieldMultivariateVectorFunction(typing.Generic[_CalculusFieldMultivariateVectorFunction__T]):
+    """
+    public interface CalculusFieldMultivariateVectorFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>
+    
+        An interface representing a vector multivariate function.
+    
+        Since:
+            2.2
+    
+        Also see:
+            :class:`~org.hipparchus.analysis.MultivariateVectorFunction`
+    """
+    def value(self, *t: _CalculusFieldMultivariateVectorFunction__T) -> typing.List[_CalculusFieldMultivariateVectorFunction__T]:
+        """
+            Compute the value of the function.
+        
+            Parameters:
+                x (:class:`~org.hipparchus.analysis.CalculusFieldMultivariateVectorFunction`...): Point at which the function value should be computed.
+        
+            Returns:
+                the value of the function.
+        
+        
+        """
+        ...
+
 _CalculusFieldUnivariateFunction__T = typing.TypeVar('_CalculusFieldUnivariateFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class CalculusFieldUnivariateFunction(typing.Generic[_CalculusFieldUnivariateFunction__T]):
     """
@@ -70,6 +151,7 @@ class CalculusFieldUnivariateFunction(typing.Generic[_CalculusFieldUnivariateFun
         construct is applicable to ODE integrators or optimizers.
     
         .. code-block: java
+        
         
          private static class LocalException extends RuntimeException {
              // The x value that caused the problem.
@@ -119,7 +201,7 @@ class CalculusFieldUnivariateFunction(typing.Generic[_CalculusFieldUnivariateFun
                 the value of the function.
         
             Raises:
-                : when the activated method itself can ascertain that a precondition, specified in the API expressed at the level of the
+                :class:`~org.hipparchus.analysis.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: when the activated method itself can ascertain that a precondition, specified in the API expressed at the level of the
                     activated method, has been violated. When Hipparchus throws an :code:`IllegalArgumentException`, it is usually the
                     consequence of checking the actual parameters passed to the method.
         
@@ -214,6 +296,129 @@ class FieldBivariateFunction:
         """
         ...
 
+class FieldMultivariateFunction:
+    """
+    public interface FieldMultivariateFunction
+    
+        An interface representing a scalar multivariate function for any field type.
+    
+        Since:
+            2.2
+    
+        Also see:
+            :class:`~org.hipparchus.analysis.MultivariateFunction`
+    """
+    _toCalculusFieldMultivariateFunction__T = typing.TypeVar('_toCalculusFieldMultivariateFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def toCalculusFieldMultivariateFunction(self, field: org.hipparchus.Field[_toCalculusFieldMultivariateFunction__T]) -> CalculusFieldMultivariateFunction[_toCalculusFieldMultivariateFunction__T]:
+        """
+            Convert to a :class:`~org.hipparchus.analysis.CalculusFieldMultivariateFunction` with a specific type.
+        
+            Parameters:
+                field (:class:`~org.hipparchus.Field`<T> field): field for the argument and value
+        
+            Returns:
+                converted function
+        
+        
+        """
+        ...
+    _value__T = typing.TypeVar('_value__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def value(self, *t: _value__T) -> _value__T:
+        """
+            Compute the value of the function.
+        
+            Parameters:
+                x (T...): Point at which the function value should be computed.
+        
+            Returns:
+                the value of the function.
+        
+        
+        """
+        ...
+
+class FieldMultivariateMatrixFunction:
+    """
+    public interface FieldMultivariateMatrixFunction
+    
+        An interface representing a matrix multivariate function for any field type.
+    
+        Since:
+            2.2
+    
+        Also see:
+            :class:`~org.hipparchus.analysis.MultivariateMatrixFunction`
+    """
+    _toCalculusFieldMultivariateMatrixFunction__T = typing.TypeVar('_toCalculusFieldMultivariateMatrixFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def toCalculusFieldMultivariateMatrixFunction(self, field: org.hipparchus.Field[_toCalculusFieldMultivariateMatrixFunction__T]) -> CalculusFieldMultivariateMatrixFunction[_toCalculusFieldMultivariateMatrixFunction__T]:
+        """
+            Convert to a :class:`~org.hipparchus.analysis.CalculusFieldMultivariateMatrixFunction` with a specific type.
+        
+            Parameters:
+                field (:class:`~org.hipparchus.Field`<T> field): field for the argument and value
+        
+            Returns:
+                converted function
+        
+        
+        """
+        ...
+    _value__T = typing.TypeVar('_value__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def value(self, *t: _value__T) -> typing.List[typing.List[_value__T]]:
+        """
+            Compute the value of the function.
+        
+            Parameters:
+                x (T...): Point at which the function value should be computed.
+        
+            Returns:
+                the value of the function.
+        
+        
+        """
+        ...
+
+class FieldMultivariateVectorFunction:
+    """
+    public interface FieldMultivariateVectorFunction
+    
+        An interface representing a vector multivariate function for any field type.
+    
+        Since:
+            2.2
+    
+        Also see:
+            :class:`~org.hipparchus.analysis.MultivariateVectorFunction`
+    """
+    _toCalculusFieldMultivariateVectorFunction__T = typing.TypeVar('_toCalculusFieldMultivariateVectorFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def toCalculusFieldMultivariateVectorFunction(self, field: org.hipparchus.Field[_toCalculusFieldMultivariateVectorFunction__T]) -> CalculusFieldMultivariateVectorFunction[_toCalculusFieldMultivariateVectorFunction__T]:
+        """
+            Convert to a :class:`~org.hipparchus.analysis.CalculusFieldMultivariateVectorFunction` with a specific type.
+        
+            Parameters:
+                field (:class:`~org.hipparchus.Field`<T> field): field for the argument and value
+        
+            Returns:
+                converted function
+        
+        
+        """
+        ...
+    _value__T = typing.TypeVar('_value__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def value(self, *t: _value__T) -> typing.List[_value__T]:
+        """
+            Compute the value of the function.
+        
+            Parameters:
+                x (T...): Point at which the function value should be computed.
+        
+            Returns:
+                the value of the function.
+        
+        
+        """
+        ...
+
 class FieldUnivariateFunction:
     """
     public interface FieldUnivariateFunction
@@ -255,7 +460,7 @@ class FieldUnivariateFunction:
                 the value of the function.
         
             Raises:
-                : when the activated method itself can ascertain that a precondition, specified in the API expressed at the level of the
+                :class:`~org.hipparchus.analysis.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: when the activated method itself can ascertain that a precondition, specified in the API expressed at the level of the
                     activated method, has been violated. When Hipparchus throws an :code:`IllegalArgumentException`, it is usually the
                     consequence of checking the actual parameters passed to the method.
         
@@ -341,7 +546,7 @@ class FieldUnivariateVectorFunction:
 
 class FunctionUtils:
     """
-    public class FunctionUtils extends Object
+    public class FunctionUtils extends :class:`~org.hipparchus.analysis.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Utilities for manipulating function objects.
     """
@@ -479,7 +684,8 @@ class FunctionUtils:
                 function computing the derivative at required order
         
             Also see:
-                null, :meth:`~org.hipparchus.analysis.FunctionUtils.toDifferentiable`
+                :meth:`~org.hipparchus.analysis.FunctionUtils.derivative`,
+                :meth:`~org.hipparchus.analysis.FunctionUtils.toDifferentiable`
         
             Convert an :class:`~org.hipparchus.analysis.differentiation.MultivariateDifferentiableFunction` to an
             :class:`~org.hipparchus.analysis.MultivariateFunction` computing n :sup:`th` order derivative.
@@ -612,7 +818,8 @@ class FunctionUtils:
                 a differentiable function with value and gradient
         
             Also see:
-                :meth:`~org.hipparchus.analysis.FunctionUtils.toDifferentiable`, null
+                :meth:`~org.hipparchus.analysis.FunctionUtils.toDifferentiable`,
+                :meth:`~org.hipparchus.analysis.FunctionUtils.derivative`
         
         
         """
@@ -734,6 +941,7 @@ class UnivariateFunction:
     
         .. code-block: java
         
+        
          private static class LocalException extends RuntimeException {
              // The x value that caused the problem.
              private final double x;
@@ -778,7 +986,7 @@ class UnivariateFunction:
                 the value of the function.
         
             Raises:
-                : when the activated method itself can ascertain that a precondition, specified in the API expressed at the level of the
+                :class:`~org.hipparchus.analysis.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: when the activated method itself can ascertain that a precondition, specified in the API expressed at the level of the
                     activated method, has been violated. When Hipparchus throws an :code:`IllegalArgumentException`, it is usually the
                     consequence of checking the actual parameters passed to the method.
         
@@ -826,16 +1034,91 @@ class UnivariateVectorFunction:
         """
         ...
 
+class PythonFieldUnivariateFunction(FieldUnivariateFunction):
+    """
+    public class PythonFieldUnivariateFunction extends :class:`~org.hipparchus.analysis.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.FieldUnivariateFunction?is`
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def pythonDecRef(self) -> None:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self) -> int:
+        """
+            Part of JCC Python interface to object
+        
+        """
+        ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+            Part of JCC Python interface to object
+        """
+        ...
+    _value__T = typing.TypeVar('_value__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def value(self, t: _value__T) -> _value__T:
+        """
+        
+            Specified by:
+                
+                meth:`~org.hipparchus.analysis.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.FieldUnivariateFunction.html?is` in
+                interface :class:`~org.hipparchus.analysis.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.FieldUnivariateFunction?is`
+        
+        
+        """
+        ...
+
+class PythonUnivariateFunction(UnivariateFunction):
+    """
+    public class PythonUnivariateFunction extends :class:`~org.hipparchus.analysis.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.UnivariateFunction?is`
+    
+        import org.hipparchus.analysis.UnivariateFunction;
+    """
+    def __init__(self): ...
+    def finalize(self) -> None: ...
+    def pythonDecRef(self) -> None: ...
+    @typing.overload
+    def pythonExtension(self) -> int: ...
+    @typing.overload
+    def pythonExtension(self, long: int) -> None:
+        """
+        public long pythonExtension()
+        
+        
+        """
+        ...
+    def value(self, double: float) -> float:
+        """
+        
+            Specified by:
+                
+                meth:`~org.hipparchus.analysis.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.UnivariateFunction.html?is` in
+                interface :class:`~org.hipparchus.analysis.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.UnivariateFunction?is`
+        
+        
+        """
+        ...
+
 
 class __module_protocol__(typing.Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.analysis")``.
 
     BivariateFunction: typing.Type[BivariateFunction]
     CalculusFieldBivariateFunction: typing.Type[CalculusFieldBivariateFunction]
+    CalculusFieldMultivariateFunction: typing.Type[CalculusFieldMultivariateFunction]
+    CalculusFieldMultivariateMatrixFunction: typing.Type[CalculusFieldMultivariateMatrixFunction]
+    CalculusFieldMultivariateVectorFunction: typing.Type[CalculusFieldMultivariateVectorFunction]
     CalculusFieldUnivariateFunction: typing.Type[CalculusFieldUnivariateFunction]
     CalculusFieldUnivariateMatrixFunction: typing.Type[CalculusFieldUnivariateMatrixFunction]
     CalculusFieldUnivariateVectorFunction: typing.Type[CalculusFieldUnivariateVectorFunction]
     FieldBivariateFunction: typing.Type[FieldBivariateFunction]
+    FieldMultivariateFunction: typing.Type[FieldMultivariateFunction]
+    FieldMultivariateMatrixFunction: typing.Type[FieldMultivariateMatrixFunction]
+    FieldMultivariateVectorFunction: typing.Type[FieldMultivariateVectorFunction]
     FieldUnivariateFunction: typing.Type[FieldUnivariateFunction]
     FieldUnivariateMatrixFunction: typing.Type[FieldUnivariateMatrixFunction]
     FieldUnivariateVectorFunction: typing.Type[FieldUnivariateVectorFunction]
@@ -844,6 +1127,8 @@ class __module_protocol__(typing.Protocol):
     MultivariateMatrixFunction: typing.Type[MultivariateMatrixFunction]
     MultivariateVectorFunction: typing.Type[MultivariateVectorFunction]
     ParametricUnivariateFunction: typing.Type[ParametricUnivariateFunction]
+    PythonFieldUnivariateFunction: typing.Type[PythonFieldUnivariateFunction]
+    PythonUnivariateFunction: typing.Type[PythonUnivariateFunction]
     TrivariateFunction: typing.Type[TrivariateFunction]
     UnivariateFunction: typing.Type[UnivariateFunction]
     UnivariateMatrixFunction: typing.Type[UnivariateMatrixFunction]
