@@ -34,10 +34,10 @@ from org.orekit.orbits import KeplerianOrbit
 from org.orekit.utils import Constants
 from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.utils import PVCoordinates, IERSConventions
-from org.orekit.propagation.events.handlers import EventHandler
+from org.orekit.propagation.events.handlers import EventHandler, ContinueOnEvent
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.propagation.events import EventDetector
-from org.hipparchus.ode.events import Action
+from org.hipparchus.ode.events import Action, AdaptableInterval
 from org.orekit.propagation.events import AbstractDetector
 
 from math import radians
@@ -50,6 +50,13 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 from jpype import JImplements, JOverride
 
+@JImplements(AdaptableInterval)
+class MyAdaptableInterval():
+    @JOverride
+    def currentInterval(self, s):
+        return float(60.0)
+
+interval = MyAdaptableInterval()
 
 @JImplements(EventDetector)
 class MyElevationDetector():
@@ -69,7 +76,7 @@ class MyElevationDetector():
 
     @JOverride
     def getMaxCheckInterval(self):
-        return float(AbstractDetector.DEFAULT_MAXCHECK)
+        return interval
 
     @JOverride
     def getMaxIterationCount(self):
@@ -98,6 +105,10 @@ class MyElevationDetector():
     @JOverride
     def getTopocentricFrame(self):
         return self.topo
+
+    @JOverride
+    def getHandler(self):
+        return ContinueOnEvent()
 
 
 class EventDetectorTest(unittest.TestCase):
