@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
@@ -351,7 +358,7 @@ class Frequency(java.lang.Enum['Frequency']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['Frequency']:
+    def values() -> typing.MutableSequence['Frequency']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -408,7 +415,7 @@ class MeasurementType(java.lang.Enum['MeasurementType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['MeasurementType']:
+    def values() -> typing.MutableSequence['MeasurementType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -479,7 +486,7 @@ class ObservationTimeScale(java.lang.Enum['ObservationTimeScale']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ObservationTimeScale']:
+    def values() -> typing.MutableSequence['ObservationTimeScale']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -885,7 +892,7 @@ class ObservationType(java.lang.Enum['ObservationType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ObservationType']:
+    def values() -> typing.MutableSequence['ObservationType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1158,7 +1165,7 @@ class SatelliteSystem(java.lang.Enum['SatelliteSystem']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['SatelliteSystem']:
+    def values() -> typing.MutableSequence['SatelliteSystem']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1227,7 +1234,7 @@ class SignalCode(java.lang.Enum['SignalCode']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['SignalCode']:
+    def values() -> typing.MutableSequence['SignalCode']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1322,7 +1329,7 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['TimeSystem']:
+    def values() -> typing.MutableSequence['TimeSystem']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1431,7 +1438,7 @@ class YUMAParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.Data
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss")``.
 
     DOP: typing.Type[DOP]

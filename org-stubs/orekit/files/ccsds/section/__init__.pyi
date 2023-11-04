@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import jpype
 import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.utils
 import org.orekit.files.ccsds.utils.generation
@@ -77,7 +85,7 @@ class HeaderKey(java.lang.Enum['HeaderKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['HeaderKey']:
+    def values() -> typing.MutableSequence['HeaderKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -173,7 +181,7 @@ class KvnStructureKey(java.lang.Enum['KvnStructureKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['KvnStructureKey']:
+    def values() -> typing.MutableSequence['KvnStructureKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -271,7 +279,7 @@ class MetadataKey(java.lang.Enum['MetadataKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['MetadataKey']:
+    def values() -> typing.MutableSequence['MetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -408,7 +416,7 @@ class XmlStructureKey(java.lang.Enum['XmlStructureKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['XmlStructureKey']:
+    def values() -> typing.MutableSequence['XmlStructureKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -582,7 +590,7 @@ class PythonAbstractWriter(AbstractWriter):
     """
     def __init__(self, string: str, string2: str): ...
     def finalize(self) -> None: ...
-    def intArrayToString(self, intArray: typing.List[int]) -> str:
+    def intArrayToString(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> str:
         """
             Convert an array of integer to a comma-separated list.
         
@@ -884,7 +892,7 @@ class PyhonData(Data):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.section")``.
 
     AbstractWriter: typing.Type[AbstractWriter]

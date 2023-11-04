@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
 import org.orekit.data
@@ -803,7 +811,7 @@ class ParseToken:
     class DateConsumer:
         def accept(self, absoluteDate: org.orekit.time.AbsoluteDate) -> None: ...
     class DoubleArrayConsumer:
-        def accept(self, doubleArray: typing.List[float]) -> None: ...
+        def accept(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     class DoubleConsumer:
         def accept(self, double: float) -> None: ...
     class DoublyIndexedDoubleConsumer:
@@ -815,7 +823,7 @@ class ParseToken:
     class FrameConsumer:
         def accept(self, frameFacade: org.orekit.files.ccsds.definitions.FrameFacade) -> None: ...
     class IndexedDoubleArrayConsumer:
-        def accept(self, int: int, doubleArray: typing.List[float]) -> None: ...
+        def accept(self, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     class IndexedDoubleConsumer:
         def accept(self, int: int, double: float) -> None: ...
     class IndexedIntConsumer:
@@ -825,7 +833,7 @@ class ParseToken:
     class IntConsumer:
         def accept(self, int: int) -> None: ...
     class IntegerArrayConsumer:
-        def accept(self, intArray: typing.List[int]) -> None: ...
+        def accept(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None: ...
     class LabeledDoubleConsumer:
         def accept(self, char: str, double: float) -> None: ...
     class ManeuvrableConsumer:
@@ -891,7 +899,7 @@ class TokenType(java.lang.Enum['TokenType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['TokenType']:
+    def values() -> typing.MutableSequence['TokenType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1232,7 +1240,7 @@ class XmlLexicalAnalyzer(LexicalAnalyzer):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.utils.lexical")``.
 
     KvnLexicalAnalyzer: typing.Type[KvnLexicalAnalyzer]

@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
@@ -592,7 +599,7 @@ class RinexClock:
         @staticmethod
         def valueOf(string: str) -> 'RinexClock.ClockDataType': ...
         @staticmethod
-        def values() -> typing.List['RinexClock.ClockDataType']: ...
+        def values() -> typing.MutableSequence['RinexClock.ClockDataType']: ...
     class Receiver:
         def __init__(self, string: str, string2: str, double: float, double2: float, double3: float): ...
         def getDesignator(self) -> str: ...
@@ -645,7 +652,7 @@ class RinexClockParser:
     def parse(self, string: str) -> RinexClock: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.rinex.clock")``.
 
     RinexClock: typing.Type[RinexClock]

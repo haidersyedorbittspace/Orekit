@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.text
@@ -90,7 +97,7 @@ class LocalizedGeometryFormats(java.lang.Enum['LocalizedGeometryFormats'], org.h
         """
         ...
     @staticmethod
-    def values() -> typing.List['LocalizedGeometryFormats']:
+    def values() -> typing.MutableSequence['LocalizedGeometryFormats']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -236,7 +243,7 @@ class VectorFormat(typing.Generic[_VectorFormat__S, _VectorFormat__V]):
     @typing.overload
     def format(self, vector: 'Vector'[_VectorFormat__S, _VectorFormat__V]) -> str: ...
     @staticmethod
-    def getAvailableLocales() -> typing.List[java.util.Locale]:
+    def getAvailableLocales() -> typing.MutableSequence[java.util.Locale]:
         """
             Get the set of locales for which point/vector formats are available.
         
@@ -417,7 +424,7 @@ class Vector(Point[_Vector__S], org.hipparchus.util.Blendable['Vector'[_Vector__
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry")``.
 
     LocalizedGeometryFormats: typing.Type[LocalizedGeometryFormats]

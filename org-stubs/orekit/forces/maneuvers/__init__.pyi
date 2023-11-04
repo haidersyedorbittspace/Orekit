@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.stream
+import jpype
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.attitudes
@@ -96,7 +104,7 @@ class Control3DVectorCostType(java.lang.Enum['Control3DVectorCostType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['Control3DVectorCostType']:
+    def values() -> typing.MutableSequence['Control3DVectorCostType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -369,7 +377,7 @@ class Maneuver(org.orekit.forces.ForceModel):
     def __init__(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider, maneuverTriggers: org.orekit.forces.maneuvers.trigger.ManeuverTriggers, propulsionModel: org.orekit.forces.maneuvers.propulsion.PropulsionModel): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.List[_acceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
+    def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
         """
             Description copied from interface: :meth:`~org.orekit.forces.ForceModel.acceleration`
             Compute acceleration.
@@ -388,7 +396,7 @@ class Maneuver(org.orekit.forces.ForceModel):
         """
         ...
     @typing.overload
-    def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Description copied from interface: :meth:`~org.orekit.forces.ForceModel.acceleration`
             Compute acceleration.
@@ -663,7 +671,7 @@ class SmallManeuverAnalyticalModel(org.orekit.propagation.analytical.AdapterProp
         
         """
         ...
-    def getJacobian(self, orbit: org.orekit.orbits.Orbit, positionAngleType: org.orekit.orbits.PositionAngleType, doubleArray: typing.List[typing.List[float]]) -> None:
+    def getJacobian(self, orbit: org.orekit.orbits.Orbit, positionAngleType: org.orekit.orbits.PositionAngleType, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None:
         """
             Compute the Jacobian of the orbit with respect to maneuver parameters.
         
@@ -1017,7 +1025,7 @@ class ConstantThrustManeuver(Maneuver):
     def isFiring(self, absoluteDate: org.orekit.time.AbsoluteDate) -> bool: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.maneuvers")``.
 
     ConfigurableLowThrustManeuver: typing.Type[ConfigurableLowThrustManeuver]

@@ -1,3 +1,11 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis.polynomials
 import typing
@@ -470,7 +478,7 @@ class PolynomialFunctionMatrix:
         
         """
         ...
-    def getMatrixLine(self, int: int) -> typing.List[org.hipparchus.analysis.polynomials.PolynomialFunction]:
+    def getMatrixLine(self, int: int) -> typing.MutableSequence[org.hipparchus.analysis.polynomials.PolynomialFunction]:
         """
             Get a line of the matrix.
         
@@ -508,7 +516,7 @@ class PolynomialFunctionMatrix:
         
         """
         ...
-    def setMatrix(self, polynomialFunctionArray: typing.List[typing.List[org.hipparchus.analysis.polynomials.PolynomialFunction]]) -> None:
+    def setMatrix(self, polynomialFunctionArray: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.analysis.polynomials.PolynomialFunction]], jpype.JArray]) -> None:
         """
             Set values for all elements.
         
@@ -518,7 +526,7 @@ class PolynomialFunctionMatrix:
         
         """
         ...
-    def setMatrixLine(self, int: int, polynomialFunctionArray: typing.List[org.hipparchus.analysis.polynomials.PolynomialFunction]) -> None:
+    def setMatrixLine(self, int: int, polynomialFunctionArray: typing.Union[typing.List[org.hipparchus.analysis.polynomials.PolynomialFunction], jpype.JArray]) -> None:
         """
             Set the value of a line of the matrix.
         
@@ -531,7 +539,7 @@ class PolynomialFunctionMatrix:
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.semianalytical.dsst.utilities.hansen")``.
 
     FieldHansenTesseralLinear: typing.Type[FieldHansenTesseralLinear]

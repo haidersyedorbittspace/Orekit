@@ -1,7 +1,15 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.text
 import java.util
+import jpype
 import org.hipparchus
 import org.hipparchus.geometry
 import org.hipparchus.geometry.enclosing
@@ -111,7 +119,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
     @typing.overload
     def __init__(self, t: _FieldVector2D__T, vector2D: 'Vector2D', t2: _FieldVector2D__T, vector2D2: 'Vector2D', t3: _FieldVector2D__T, vector2D3: 'Vector2D', t4: _FieldVector2D__T, vector2D4: 'Vector2D'): ...
     @typing.overload
-    def __init__(self, tArray: typing.List[_FieldVector2D__T]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_FieldVector2D__T], jpype.JArray]): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldVector2D__T], vector2D: 'Vector2D'): ...
     @typing.overload
@@ -752,7 +760,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
     def subtract(self, fieldVector2D: 'FieldVector2D'[_FieldVector2D__T]) -> 'FieldVector2D'[_FieldVector2D__T]: ...
     @typing.overload
     def subtract(self, vector2D: 'Vector2D') -> 'FieldVector2D'[_FieldVector2D__T]: ...
-    def toArray(self) -> typing.List[_FieldVector2D__T]:
+    def toArray(self) -> typing.MutableSequence[_FieldVector2D__T]:
         """
             Get the vector coordinates as a dimension 2 array.
         
@@ -1150,7 +1158,7 @@ class PolygonsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean2
     @typing.overload
     def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean2D], double: float): ...
     def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean2D]) -> 'PolygonsSet': ...
-    def getVertices(self) -> typing.List[typing.List['Vector2D']]:
+    def getVertices(self) -> typing.MutableSequence[typing.MutableSequence['Vector2D']]:
         """
             Get the vertices of the polygon.
         
@@ -1374,7 +1382,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']):
     @typing.overload
     def __init__(self, double: float, vector2D: 'Vector2D', double2: float, vector2D2: 'Vector2D', double3: float, vector2D3: 'Vector2D', double4: float, vector2D4: 'Vector2D'): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
     def add(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> 'Vector2D': ...
     @typing.overload
@@ -1741,7 +1749,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']):
     def subtract(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> 'Vector2D': ...
     @typing.overload
     def subtract(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> 'Vector2D': ...
-    def toArray(self) -> typing.List[float]:
+    def toArray(self) -> typing.MutableSequence[float]:
         """
             Get the vector coordinates as a dimension 2 array.
         
@@ -1872,7 +1880,7 @@ class Vector2DFormat(org.hipparchus.geometry.VectorFormat[Euclidean2D, Vector2D]
     def parse(self, string: str, parsePosition: java.text.ParsePosition) -> Vector2D: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry.euclidean.twod")``.
 
     DiskGenerator: typing.Type[DiskGenerator]

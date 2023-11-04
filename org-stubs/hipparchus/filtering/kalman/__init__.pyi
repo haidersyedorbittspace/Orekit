@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.hipparchus.filtering.kalman.extended
 import org.hipparchus.filtering.kalman.linear
 import org.hipparchus.filtering.kalman.unscented
@@ -221,7 +228,7 @@ class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generi
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.filtering.kalman")``.
 
     AbstractKalmanFilter: typing.Type[AbstractKalmanFilter]

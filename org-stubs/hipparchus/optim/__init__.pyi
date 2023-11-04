@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
+import jpype
 import org.hipparchus.exception
 import org.hipparchus.optim.linear
 import org.hipparchus.optim.nonlinear
@@ -175,7 +183,7 @@ class LocalizedOptimFormats(java.lang.Enum['LocalizedOptimFormats'], org.hipparc
         """
         ...
     @staticmethod
-    def values() -> typing.List['LocalizedOptimFormats']:
+    def values() -> typing.MutableSequence['LocalizedOptimFormats']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -233,7 +241,7 @@ class OptimizationProblem(typing.Generic[_OptimizationProblem__P]):
         """
         ...
 
-class PointValuePair(org.hipparchus.util.Pair[typing.List[float], float], java.io.Serializable):
+class PointValuePair(org.hipparchus.util.Pair[typing.MutableSequence[float], float], java.io.Serializable):
     """
     public class PointValuePair extends :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`<double[], :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double?is`> implements :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
@@ -244,10 +252,10 @@ class PointValuePair(org.hipparchus.util.Pair[typing.List[float], float], java.i
             :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`, :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], double2: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], double2: float, boolean: bool): ...
-    def getPoint(self) -> typing.List[float]:
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float, boolean: bool): ...
+    def getPoint(self) -> typing.MutableSequence[float]:
         """
             Gets the point.
         
@@ -257,7 +265,7 @@ class PointValuePair(org.hipparchus.util.Pair[typing.List[float], float], java.i
         
         """
         ...
-    def getPointRef(self) -> typing.List[float]:
+    def getPointRef(self) -> typing.MutableSequence[float]:
         """
             Gets a reference to the point.
         
@@ -268,7 +276,7 @@ class PointValuePair(org.hipparchus.util.Pair[typing.List[float], float], java.i
         """
         ...
 
-class PointVectorValuePair(org.hipparchus.util.Pair[typing.List[float], typing.List[float]], java.io.Serializable):
+class PointVectorValuePair(org.hipparchus.util.Pair[typing.MutableSequence[float], typing.MutableSequence[float]], java.io.Serializable):
     """
     public class PointVectorValuePair extends :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`<double[], double[]> implements :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
@@ -279,10 +287,10 @@ class PointVectorValuePair(org.hipparchus.util.Pair[typing.List[float], typing.L
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float], boolean: bool): ...
-    def getPoint(self) -> typing.List[float]:
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], boolean: bool): ...
+    def getPoint(self) -> typing.MutableSequence[float]:
         """
             Gets the point.
         
@@ -292,7 +300,7 @@ class PointVectorValuePair(org.hipparchus.util.Pair[typing.List[float], typing.L
         
         """
         ...
-    def getPointRef(self) -> typing.List[float]:
+    def getPointRef(self) -> typing.MutableSequence[float]:
         """
             Gets a reference to the point.
         
@@ -302,7 +310,7 @@ class PointVectorValuePair(org.hipparchus.util.Pair[typing.List[float], typing.L
         
         """
         ...
-    def getValue(self) -> typing.List[float]:
+    def getValue(self) -> typing.MutableSequence[float]:
         """
             Gets the value of the objective function.
         
@@ -316,7 +324,7 @@ class PointVectorValuePair(org.hipparchus.util.Pair[typing.List[float], typing.L
         
         """
         ...
-    def getValueRef(self) -> typing.List[float]:
+    def getValueRef(self) -> typing.MutableSequence[float]:
         """
             Gets a reference to the value of the objective function.
         
@@ -422,7 +430,7 @@ class BaseMultivariateOptimizer(BaseOptimizer[_BaseMultivariateOptimizer__P], ty
         Base class for implementing optimizers for multivariate functions. It contains the boiler-plate code for initial guess
         and bounds specifications. *It is not a "user" class.*
     """
-    def getLowerBound(self) -> typing.List[float]:
+    def getLowerBound(self) -> typing.MutableSequence[float]:
         """
             Get lower bounds.
         
@@ -432,7 +440,7 @@ class BaseMultivariateOptimizer(BaseOptimizer[_BaseMultivariateOptimizer__P], ty
         
         """
         ...
-    def getStartPoint(self) -> typing.List[float]:
+    def getStartPoint(self) -> typing.MutableSequence[float]:
         """
             Gets the initial guess.
         
@@ -442,7 +450,7 @@ class BaseMultivariateOptimizer(BaseOptimizer[_BaseMultivariateOptimizer__P], ty
         
         """
         ...
-    def getUpperBound(self) -> typing.List[float]:
+    def getUpperBound(self) -> typing.MutableSequence[float]:
         """
             Get upper bounds.
         
@@ -564,8 +572,8 @@ class InitialGuess(OptimizationData):
     
         Immutable class.
     """
-    def __init__(self, doubleArray: typing.List[float]): ...
-    def getInitialGuess(self) -> typing.List[float]:
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getInitialGuess(self) -> typing.MutableSequence[float]:
         """
             Gets the initial guess.
         
@@ -646,8 +654,8 @@ class SimpleBounds(OptimizationData):
     
         Immutable class.
     """
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
-    def getLower(self) -> typing.List[float]:
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getLower(self) -> typing.MutableSequence[float]:
         """
             Gets the lower bounds.
         
@@ -657,7 +665,7 @@ class SimpleBounds(OptimizationData):
         
         """
         ...
-    def getUpper(self) -> typing.List[float]:
+    def getUpper(self) -> typing.MutableSequence[float]:
         """
             Gets the upper bounds.
         
@@ -708,7 +716,7 @@ class BaseMultiStartMultivariateOptimizer(BaseMultivariateOptimizer[_BaseMultiSt
         
         """
         ...
-    def getOptima(self) -> typing.List[_BaseMultiStartMultivariateOptimizer__P]:
+    def getOptima(self) -> typing.MutableSequence[_BaseMultiStartMultivariateOptimizer__P]:
         """
             Gets all the optima found during the last call to :code:`optimize`. The optimizer stores all the optima found during a
             set of restarts. The :code:`optimize` method returns the best point only. This method returns all the points found at
@@ -908,7 +916,7 @@ class SimpleVectorValueChecker(AbstractConvergenceChecker[PointVectorValuePair])
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.optim")``.
 
     AbstractConvergenceChecker: typing.Type[AbstractConvergenceChecker]

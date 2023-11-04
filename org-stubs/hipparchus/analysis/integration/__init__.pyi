@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.hipparchus
 import org.hipparchus.analysis
 import org.hipparchus.analysis.integration.gauss
@@ -699,7 +706,7 @@ class TrapezoidIntegrator(BaseAbstractUnivariateIntegrator):
     def __init__(self, int: int, int2: int): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.analysis.integration")``.
 
     BaseAbstractFieldUnivariateIntegrator: typing.Type[BaseAbstractFieldUnivariateIntegrator]

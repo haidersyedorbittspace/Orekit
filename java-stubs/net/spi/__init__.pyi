@@ -1,11 +1,19 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.net
 import java.util.stream
+import jpype
 import typing
 
 
 
 class InetAddressResolver:
-    def lookupByAddress(self, byteArray: typing.List[int]) -> str: ...
+    def lookupByAddress(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]) -> str: ...
     def lookupByName(self, string: str, lookupPolicy: 'InetAddressResolver.LookupPolicy') -> java.util.stream.Stream[java.net.InetAddress]: ...
     class LookupPolicy:
         IPV4: typing.ClassVar[int] = ...
@@ -26,7 +34,7 @@ class InetAddressResolverProvider:
 class URLStreamHandlerProvider(java.net.URLStreamHandlerFactory): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.net.spi")``.
 
     InetAddressResolver: typing.Type[InetAddressResolver]

@@ -1,3 +1,11 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import jpype
 import org.hipparchus.analysis
 import org.hipparchus.linear
 import org.hipparchus.optim
@@ -140,7 +148,7 @@ class LeastSquaresBuilder:
         """
         ...
     @typing.overload
-    def start(self, doubleArray: typing.List[float]) -> 'LeastSquaresBuilder':
+    def start(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> 'LeastSquaresBuilder':
         """
             Configure the initial guess.
         
@@ -164,7 +172,7 @@ class LeastSquaresBuilder:
     @typing.overload
     def start(self, realVector: org.hipparchus.linear.RealVector) -> 'LeastSquaresBuilder': ...
     @typing.overload
-    def target(self, doubleArray: typing.List[float]) -> 'LeastSquaresBuilder':
+    def target(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> 'LeastSquaresBuilder':
         """
             Configure the observed data.
         
@@ -226,7 +234,7 @@ class LeastSquaresFactory:
         ...
     @typing.overload
     @staticmethod
-    def create(multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, multivariateMatrixFunction: org.hipparchus.analysis.MultivariateMatrixFunction, doubleArray: typing.List[float], doubleArray2: typing.List[float], realMatrix: org.hipparchus.linear.RealMatrix, convergenceChecker: org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], int: int, int2: int) -> 'LeastSquaresProblem': ...
+    def create(multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, multivariateMatrixFunction: org.hipparchus.analysis.MultivariateMatrixFunction, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix, convergenceChecker: org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], int: int, int2: int) -> 'LeastSquaresProblem': ...
     @typing.overload
     @staticmethod
     def create(multivariateJacobianFunction: 'MultivariateJacobianFunction', realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix, convergenceChecker: org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], int: int, int2: int) -> 'LeastSquaresProblem': ...
@@ -640,7 +648,7 @@ class ValueAndJacobianFunction(MultivariateJacobianFunction):
     
         A interface for functions that compute a vector of values and can compute their derivatives (Jacobian).
     """
-    def computeJacobian(self, doubleArray: typing.List[float]) -> org.hipparchus.linear.RealMatrix:
+    def computeJacobian(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealMatrix:
         """
             Compute the Jacobian.
         
@@ -653,7 +661,7 @@ class ValueAndJacobianFunction(MultivariateJacobianFunction):
         
         """
         ...
-    def computeValue(self, doubleArray: typing.List[float]) -> org.hipparchus.linear.RealVector:
+    def computeValue(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealVector:
         """
             Compute the value.
         
@@ -1139,7 +1147,7 @@ class SequentialGaussNewtonOptimizer(LeastSquaresOptimizer):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.optim.nonlinear.vector.leastsquares")``.
 
     AbstractEvaluation: typing.Type[AbstractEvaluation]

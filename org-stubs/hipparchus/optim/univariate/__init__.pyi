@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import org.hipparchus.analysis
 import org.hipparchus.optim
@@ -360,7 +367,7 @@ class MultiStartUnivariateOptimizer(UnivariateOptimizer):
         
         """
         ...
-    def getOptima(self) -> typing.List[UnivariatePointValuePair]:
+    def getOptima(self) -> typing.MutableSequence[UnivariatePointValuePair]:
         """
             Gets all the optima found during the last call to :code:`optimize`. The optimizer stores all the optima found during a
             set of restarts. The :code:`optimize` method returns the best point only. This method returns all the points found at
@@ -424,7 +431,7 @@ class MultiStartUnivariateOptimizer(UnivariateOptimizer):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.optim.univariate")``.
 
     BracketFinder: typing.Type[BracketFinder]

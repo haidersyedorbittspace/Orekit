@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
+import jpype
 import org.hipparchus
 import org.hipparchus.util
 import typing
@@ -856,7 +864,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
     @typing.overload
     def linearCombination(self, double: float, dfp: 'Dfp', double2: float, dfp2: 'Dfp', double3: float, dfp3: 'Dfp', double4: float, dfp4: 'Dfp') -> 'Dfp': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], dfpArray: typing.List['Dfp']) -> 'Dfp': ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], dfpArray: typing.Union[typing.List['Dfp'], jpype.JArray]) -> 'Dfp': ...
     @typing.overload
     def linearCombination(self, dfp: 'Dfp', dfp2: 'Dfp', dfp3: 'Dfp', dfp4: 'Dfp') -> 'Dfp': ...
     @typing.overload
@@ -864,7 +872,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
     @typing.overload
     def linearCombination(self, dfp: 'Dfp', dfp2: 'Dfp', dfp3: 'Dfp', dfp4: 'Dfp', dfp5: 'Dfp', dfp6: 'Dfp', dfp7: 'Dfp', dfp8: 'Dfp') -> 'Dfp': ...
     @typing.overload
-    def linearCombination(self, dfpArray: typing.List['Dfp'], dfpArray2: typing.List['Dfp']) -> 'Dfp': ...
+    def linearCombination(self, dfpArray: typing.Union[typing.List['Dfp'], jpype.JArray], dfpArray2: typing.Union[typing.List['Dfp'], jpype.JArray]) -> 'Dfp': ...
     def log(self) -> 'Dfp':
         """
             Natural logarithm.
@@ -1445,7 +1453,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         
         """
         ...
-    def toSplitDouble(self) -> typing.List[float]:
+    def toSplitDouble(self) -> typing.MutableSequence[float]:
         """
             Convert the instance into a split double.
         
@@ -1645,7 +1653,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         
         """
         ...
-    def getESplit(self) -> typing.List[Dfp]:
+    def getESplit(self) -> typing.MutableSequence[Dfp]:
         """
             Get the constant e split in two pieces.
         
@@ -1709,7 +1717,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         
         """
         ...
-    def getLn2Split(self) -> typing.List[Dfp]:
+    def getLn2Split(self) -> typing.MutableSequence[Dfp]:
         """
             Get the constant ln(2) split in two pieces.
         
@@ -1729,7 +1737,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         
         """
         ...
-    def getLn5Split(self) -> typing.List[Dfp]:
+    def getLn5Split(self) -> typing.MutableSequence[Dfp]:
         """
             Get the constant ln(5) split in two pieces.
         
@@ -1762,7 +1770,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         
         """
         ...
-    def getPiSplit(self) -> typing.List[Dfp]:
+    def getPiSplit(self) -> typing.MutableSequence[Dfp]:
         """
             Get the constant π split in two pieces.
         
@@ -1823,7 +1831,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         
         """
         ...
-    def getSqr2Split(self) -> typing.List[Dfp]:
+    def getSqr2Split(self) -> typing.MutableSequence[Dfp]:
         """
             Get the constant √2 split in two pieces.
         
@@ -2035,7 +2043,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         @staticmethod
         def valueOf(string: str) -> 'DfpField.RoundingMode': ...
         @staticmethod
-        def values() -> typing.List['DfpField.RoundingMode']: ...
+        def values() -> typing.MutableSequence['DfpField.RoundingMode']: ...
 
 class DfpMath:
     """
@@ -2370,7 +2378,7 @@ class DfpDec(Dfp):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.dfp")``.
 
     Dfp: typing.Type[Dfp]

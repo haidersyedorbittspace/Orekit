@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.hipparchus
 import org.hipparchus.complex
 import typing
@@ -474,7 +481,7 @@ class CarlsonEllipticIntegral:
     def rJ(fieldComplex: org.hipparchus.complex.FieldComplex[_rJ_7__T], fieldComplex2: org.hipparchus.complex.FieldComplex[_rJ_7__T], fieldComplex3: org.hipparchus.complex.FieldComplex[_rJ_7__T], fieldComplex4: org.hipparchus.complex.FieldComplex[_rJ_7__T], fieldComplex5: org.hipparchus.complex.FieldComplex[_rJ_7__T]) -> org.hipparchus.complex.FieldComplex[_rJ_7__T]: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.special.elliptic.carlson")``.
 
     CarlsonEllipticIntegral: typing.Type[CarlsonEllipticIntegral]

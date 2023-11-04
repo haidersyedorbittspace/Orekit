@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import org.hipparchus
@@ -368,7 +375,7 @@ class StepNormalizerBounds(java.lang.Enum['StepNormalizerBounds']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['StepNormalizerBounds']:
+    def values() -> typing.MutableSequence['StepNormalizerBounds']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -424,7 +431,7 @@ class StepNormalizerMode(java.lang.Enum['StepNormalizerMode']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['StepNormalizerMode']:
+    def values() -> typing.MutableSequence['StepNormalizerMode']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -799,7 +806,7 @@ class StepNormalizer(ODEStepHandler):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.ode.sampling")``.
 
     AbstractFieldODEStateInterpolator: typing.Type[AbstractFieldODEStateInterpolator]

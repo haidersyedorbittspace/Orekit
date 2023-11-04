@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
@@ -77,7 +84,7 @@ class EnclosingBall(java.io.Serializable, typing.Generic[_EnclosingBall__S, _Enc
         
         """
         ...
-    def getSupport(self) -> typing.List[_EnclosingBall__P]:
+    def getSupport(self) -> typing.MutableSequence[_EnclosingBall__P]:
         """
             Get the support points used to define the ball.
         
@@ -134,7 +141,7 @@ class WelzlEncloser(Encloser[_WelzlEncloser__S, _WelzlEncloser__P], typing.Gener
     def selectFarthest(self, iterable: typing.Union[java.lang.Iterable[_WelzlEncloser__P], typing.Sequence[_WelzlEncloser__P], typing.Set[_WelzlEncloser__P]], enclosingBall: EnclosingBall[_WelzlEncloser__S, _WelzlEncloser__P]) -> _WelzlEncloser__P: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry.enclosing")``.
 
     Encloser: typing.Type[Encloser]

@@ -1,8 +1,16 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
 import java.util.function
 import java.util.stream
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis.differentiation
 import org.hipparchus.geometry.euclidean.threed
@@ -240,7 +248,7 @@ class AngularCoordinates(org.orekit.time.TimeShiftable['AngularCoordinates'], ja
     @typing.overload
     def applyTo(self, timeStampedPVCoordinates: 'TimeStampedPVCoordinates') -> 'TimeStampedPVCoordinates': ...
     @staticmethod
-    def createFromModifiedRodrigues(doubleArray: typing.List[typing.List[float]]) -> 'AngularCoordinates':
+    def createFromModifiedRodrigues(doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> 'AngularCoordinates':
         """
             Convert a modified Rodrigues vector and derivatives to angular coordinates.
         
@@ -274,7 +282,7 @@ class AngularCoordinates(org.orekit.time.TimeShiftable['AngularCoordinates'], ja
         
         """
         ...
-    def getModifiedRodrigues(self, double: float) -> typing.List[typing.List[float]]:
+    def getModifiedRodrigues(self, double: float) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Convert rotation, rate and acceleration to modified Rodrigues vector and derivatives.
         
@@ -458,7 +466,7 @@ class AngularDerivativesFilter(java.lang.Enum['AngularDerivativesFilter']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AngularDerivativesFilter']:
+    def values() -> typing.MutableSequence['AngularDerivativesFilter']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -530,7 +538,7 @@ class CartesianDerivativesFilter(java.lang.Enum['CartesianDerivativesFilter']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['CartesianDerivativesFilter']:
+    def values() -> typing.MutableSequence['CartesianDerivativesFilter']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1613,7 +1621,7 @@ class DoubleArrayDictionary(java.io.Serializable):
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, map: typing.Union[java.util.Map[str, typing.List[float]], typing.Mapping[str, typing.List[float]]]): ...
+    def __init__(self, map: typing.Union[java.util.Map[str, typing.Union[typing.List[float], jpype.JArray]], typing.Mapping[str, typing.Union[typing.List[float], jpype.JArray]]]): ...
     @typing.overload
     def __init__(self, doubleArrayDictionary: 'DoubleArrayDictionary'): ...
     def clear(self) -> None:
@@ -1622,7 +1630,7 @@ class DoubleArrayDictionary(java.io.Serializable):
         
         """
         ...
-    def get(self, string: str) -> typing.List[float]:
+    def get(self, string: str) -> typing.MutableSequence[float]:
         """
             Get the value corresponding to a key.
         
@@ -1649,7 +1657,7 @@ class DoubleArrayDictionary(java.io.Serializable):
         
         """
         ...
-    def put(self, string: str, doubleArray: typing.List[float]) -> None:
+    def put(self, string: str, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Add an entry.
         
@@ -1665,7 +1673,7 @@ class DoubleArrayDictionary(java.io.Serializable):
         """
         ...
     @typing.overload
-    def putAll(self, map: typing.Union[java.util.Map[str, typing.List[float]], typing.Mapping[str, typing.List[float]]]) -> None:
+    def putAll(self, map: typing.Union[java.util.Map[str, typing.Union[typing.List[float], jpype.JArray]], typing.Mapping[str, typing.Union[typing.List[float], jpype.JArray]]]) -> None:
         """
             Put all the entries from another dictionary.
         
@@ -1700,7 +1708,7 @@ class DoubleArrayDictionary(java.io.Serializable):
         
         """
         ...
-    def toMap(self) -> java.util.Map[str, typing.List[float]]: ...
+    def toMap(self) -> java.util.Map[str, typing.MutableSequence[float]]: ...
     def toString(self) -> str:
         """
             Get a string representation of the dictionary.
@@ -1733,8 +1741,8 @@ class DoubleArrayDictionary(java.io.Serializable):
         ...
     class Entry(java.io.Serializable):
         def getKey(self) -> str: ...
-        def getValue(self) -> typing.List[float]: ...
-        def increment(self, doubleArray: typing.List[float]) -> None: ...
+        def getValue(self) -> typing.MutableSequence[float]: ...
+        def increment(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
         def scaledIncrement(self, double: float, entry: 'DoubleArrayDictionary.Entry') -> None: ...
         def size(self) -> int: ...
         def zero(self) -> None: ...
@@ -1753,7 +1761,7 @@ class ElevationMask(java.io.Serializable):
         Also see:
             :meth:`~serialized`
     """
-    def __init__(self, doubleArray: typing.List[typing.List[float]]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     def getElevation(self, double: float) -> float:
         """
             Get the interpolated elevation for a given azimuth according to the mask.
@@ -1876,7 +1884,7 @@ class FieldAngularCoordinates(org.orekit.time.FieldTimeShiftable['FieldAngularCo
     def applyTo(self, timeStampedPVCoordinates: 'TimeStampedPVCoordinates') -> 'TimeStampedFieldPVCoordinates'[_FieldAngularCoordinates__T]: ...
     _createFromModifiedRodrigues__T = typing.TypeVar('_createFromModifiedRodrigues__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def createFromModifiedRodrigues(tArray: typing.List[typing.List[_createFromModifiedRodrigues__T]]) -> 'FieldAngularCoordinates'[_createFromModifiedRodrigues__T]:
+    def createFromModifiedRodrigues(tArray: typing.Union[typing.List[typing.MutableSequence[_createFromModifiedRodrigues__T]], jpype.JArray]) -> 'FieldAngularCoordinates'[_createFromModifiedRodrigues__T]:
         """
             Convert a modified Rodrigues vector and derivatives to angular coordinates.
         
@@ -1946,7 +1954,7 @@ class FieldAngularCoordinates(org.orekit.time.FieldTimeShiftable['FieldAngularCo
         
         """
         ...
-    def getModifiedRodrigues(self, double: float) -> typing.List[typing.List[_FieldAngularCoordinates__T]]:
+    def getModifiedRodrigues(self, double: float) -> typing.MutableSequence[typing.MutableSequence[_FieldAngularCoordinates__T]]:
         """
             Convert rotation, rate and acceleration to modified Rodrigues vector and derivatives.
         
@@ -2010,7 +2018,7 @@ class FieldArrayDictionary(typing.Generic[_FieldArrayDictionary__T]):
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldArrayDictionary__T], int: int): ...
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldArrayDictionary__T], map: typing.Union[java.util.Map[str, typing.List[_FieldArrayDictionary__T]], typing.Mapping[str, typing.List[_FieldArrayDictionary__T]]]): ...
+    def __init__(self, field: org.hipparchus.Field[_FieldArrayDictionary__T], map: typing.Union[java.util.Map[str, typing.Union[typing.List[_FieldArrayDictionary__T], jpype.JArray]], typing.Mapping[str, typing.Union[typing.List[_FieldArrayDictionary__T], jpype.JArray]]]): ...
     @typing.overload
     def __init__(self, fieldArrayDictionary: 'FieldArrayDictionary'[_FieldArrayDictionary__T]): ...
     def clear(self) -> None:
@@ -2019,7 +2027,7 @@ class FieldArrayDictionary(typing.Generic[_FieldArrayDictionary__T]):
         
         """
         ...
-    def get(self, string: str) -> typing.List[_FieldArrayDictionary__T]:
+    def get(self, string: str) -> typing.MutableSequence[_FieldArrayDictionary__T]:
         """
             Get the value corresponding to a key.
         
@@ -2048,7 +2056,7 @@ class FieldArrayDictionary(typing.Generic[_FieldArrayDictionary__T]):
         ...
     def getField(self) -> org.hipparchus.Field[_FieldArrayDictionary__T]: ...
     @typing.overload
-    def put(self, string: str, doubleArray: typing.List[float]) -> None:
+    def put(self, string: str, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Add an entry.
         
@@ -2074,9 +2082,9 @@ class FieldArrayDictionary(typing.Generic[_FieldArrayDictionary__T]):
         """
         ...
     @typing.overload
-    def put(self, string: str, tArray: typing.List[_FieldArrayDictionary__T]) -> None: ...
+    def put(self, string: str, tArray: typing.Union[typing.List[_FieldArrayDictionary__T], jpype.JArray]) -> None: ...
     @typing.overload
-    def putAll(self, map: typing.Union[java.util.Map[str, typing.List[_FieldArrayDictionary__T]], typing.Mapping[str, typing.List[_FieldArrayDictionary__T]]]) -> None: ...
+    def putAll(self, map: typing.Union[java.util.Map[str, typing.Union[typing.List[_FieldArrayDictionary__T], jpype.JArray]], typing.Mapping[str, typing.Union[typing.List[_FieldArrayDictionary__T], jpype.JArray]]]) -> None: ...
     @typing.overload
     def putAll(self, fieldArrayDictionary: 'FieldArrayDictionary'[_FieldArrayDictionary__T]) -> None: ...
     def remove(self, string: str) -> bool:
@@ -2102,7 +2110,7 @@ class FieldArrayDictionary(typing.Generic[_FieldArrayDictionary__T]):
         
         """
         ...
-    def toMap(self) -> java.util.Map[str, typing.List[_FieldArrayDictionary__T]]: ...
+    def toMap(self) -> java.util.Map[str, typing.MutableSequence[_FieldArrayDictionary__T]]: ...
     def toString(self) -> str:
         """
             Get a string representation of the dictionary.
@@ -2122,11 +2130,11 @@ class FieldArrayDictionary(typing.Generic[_FieldArrayDictionary__T]):
     def unmodifiableView(self) -> 'FieldArrayDictionary'[_FieldArrayDictionary__T]: ...
     class Entry:
         def getKey(self) -> str: ...
-        def getValue(self) -> typing.List[_FieldArrayDictionary__T]: ...
+        def getValue(self) -> typing.MutableSequence[_FieldArrayDictionary__T]: ...
         @typing.overload
-        def increment(self, doubleArray: typing.List[float]) -> None: ...
+        def increment(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
         @typing.overload
-        def increment(self, tArray: typing.List[_FieldArrayDictionary__T]) -> None: ...
+        def increment(self, tArray: typing.Union[typing.List[_FieldArrayDictionary__T], jpype.JArray]) -> None: ...
         @typing.overload
         def scaledIncrement(self, double: float, fieldArrayDictionary: 'FieldArrayDictionary.Entry') -> None: ...
         @typing.overload
@@ -2801,7 +2809,7 @@ class IERSConventions(java.lang.Enum['IERSConventions']):
         
         """
         ...
-    def getNominalTidalDisplacement(self) -> typing.List[float]:
+    def getNominalTidalDisplacement(self) -> typing.MutableSequence[float]:
         """
             Get the nominal values of the displacement numbers.
         
@@ -3261,7 +3269,7 @@ class IERSConventions(java.lang.Enum['IERSConventions']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['IERSConventions']:
+    def values() -> typing.MutableSequence['IERSConventions']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3279,8 +3287,8 @@ class IERSConventions(java.lang.Enum['IERSConventions']):
         """
         ...
     class NutationCorrectionConverter:
-        def toEquinox(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float) -> typing.List[float]: ...
-        def toNonRotating(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float) -> typing.List[float]: ...
+        def toEquinox(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float) -> typing.MutableSequence[float]: ...
+        def toNonRotating(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float) -> typing.MutableSequence[float]: ...
 
 class InterpolationTableLoader(org.orekit.data.DataLoader):
     """
@@ -3289,7 +3297,7 @@ class InterpolationTableLoader(org.orekit.data.DataLoader):
         Used to read an interpolation table from a data file.
     """
     def __init__(self): ...
-    def getAbscissaGrid(self) -> typing.List[float]:
+    def getAbscissaGrid(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the abscissa grid for the interpolation function.
         
@@ -3299,7 +3307,7 @@ class InterpolationTableLoader(org.orekit.data.DataLoader):
         
         """
         ...
-    def getOrdinateGrid(self) -> typing.List[float]:
+    def getOrdinateGrid(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the ordinate grid for the interpolation function.
         
@@ -3309,7 +3317,7 @@ class InterpolationTableLoader(org.orekit.data.DataLoader):
         
         """
         ...
-    def getValuesSamples(self) -> typing.List[typing.List[float]]:
+    def getValuesSamples(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Returns a copy of the values samples for the interpolation function.
         
@@ -3378,7 +3386,7 @@ class LagrangianPoints(java.lang.Enum['LagrangianPoints']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['LagrangianPoints']:
+    def values() -> typing.MutableSequence['LagrangianPoints']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3436,7 +3444,7 @@ class LoveNumbers(java.io.Serializable):
         Also see:
             :meth:`~serialized`
     """
-    def __init__(self, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]], doubleArray3: typing.List[typing.List[float]]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray3: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     def getImaginary(self, int: int, int2: int) -> float:
         """
             Get the imaginary part of a nominal Love numbers.
@@ -4110,7 +4118,7 @@ class ParameterDriver:
         
         """
         ...
-    def getTransitionDates(self) -> typing.List[org.orekit.time.AbsoluteDate]:
+    def getTransitionDates(self) -> typing.MutableSequence[org.orekit.time.AbsoluteDate]:
         """
             Get the dates of the transitions for the drag sensitive models :class:`~org.orekit.utils.TimeSpanMap`.
         
@@ -4226,7 +4234,7 @@ class ParameterDriver:
         
         """
         ...
-    def getValues(self) -> typing.List[float]:
+    def getValues(self) -> typing.MutableSequence[float]:
         """
             Get all values of the valueSpanMap in the chronological order.
         
@@ -4523,7 +4531,7 @@ class ParameterDriversProvider:
     _getParameters_2__T = typing.TypeVar('_getParameters_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getParameters_3__T = typing.TypeVar('_getParameters_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getParameters(self) -> typing.List[float]:
+    def getParameters(self) -> typing.MutableSequence[float]:
         """
             Get model parameters.
         
@@ -4538,7 +4546,7 @@ class ParameterDriversProvider:
         """
         ...
     @typing.overload
-    def getParameters(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.List[float]:
+    def getParameters(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
             Get model parameters.
         
@@ -4555,7 +4563,7 @@ class ParameterDriversProvider:
         """
         ...
     @typing.overload
-    def getParameters(self, field: org.hipparchus.Field[_getParameters_2__T]) -> typing.List[_getParameters_2__T]:
+    def getParameters(self, field: org.hipparchus.Field[_getParameters_2__T]) -> typing.MutableSequence[_getParameters_2__T]:
         """
             Get model parameters.
         
@@ -4573,7 +4581,7 @@ class ParameterDriversProvider:
         """
         ...
     @typing.overload
-    def getParameters(self, field: org.hipparchus.Field[_getParameters_3__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getParameters_3__T]) -> typing.List[_getParameters_3__T]:
+    def getParameters(self, field: org.hipparchus.Field[_getParameters_3__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getParameters_3__T]) -> typing.MutableSequence[_getParameters_3__T]:
         """
             Get model parameters.
         
@@ -4593,7 +4601,7 @@ class ParameterDriversProvider:
         ...
     _getParametersAllValues_1__T = typing.TypeVar('_getParametersAllValues_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getParametersAllValues(self) -> typing.List[float]:
+    def getParametersAllValues(self) -> typing.MutableSequence[float]:
         """
             Get model parameters, return a list a all span values of all parameters.
         
@@ -4606,7 +4614,7 @@ class ParameterDriversProvider:
         """
         ...
     @typing.overload
-    def getParametersAllValues(self, field: org.hipparchus.Field[_getParametersAllValues_1__T]) -> typing.List[_getParametersAllValues_1__T]:
+    def getParametersAllValues(self, field: org.hipparchus.Field[_getParametersAllValues_1__T]) -> typing.MutableSequence[_getParametersAllValues_1__T]:
         """
             Get model parameters.
         
@@ -4866,7 +4874,7 @@ class SecularAndHarmonic:
         
         """
         ...
-    def approximateAsPolynomialOnly(self, int: int, absoluteDate: org.orekit.time.AbsoluteDate, int2: int, int3: int, absoluteDate2: org.orekit.time.AbsoluteDate, absoluteDate3: org.orekit.time.AbsoluteDate, double: float) -> typing.List[float]:
+    def approximateAsPolynomialOnly(self, int: int, absoluteDate: org.orekit.time.AbsoluteDate, int2: int, int3: int, absoluteDate2: org.orekit.time.AbsoluteDate, absoluteDate3: org.orekit.time.AbsoluteDate, double: float) -> typing.MutableSequence[float]:
         """
             Approximate an already fitted model to polynomial only terms.
         
@@ -4901,7 +4909,7 @@ class SecularAndHarmonic:
         
         """
         ...
-    def getFittedParameters(self) -> typing.List[float]:
+    def getFittedParameters(self) -> typing.MutableSequence[float]:
         """
             Get a copy of the last fitted parameters.
         
@@ -4924,7 +4932,7 @@ class SecularAndHarmonic:
         
         """
         ...
-    def getPulsations(self) -> typing.List[float]:
+    def getPulsations(self) -> typing.MutableSequence[float]:
         """
             Get the pulsations of harmonic part.
         
@@ -5102,7 +5110,7 @@ class StateFunction:
         Also see:
             :meth:`~org.orekit.utils.Differentiation.differentiate`, :class:`~org.orekit.utils.StateJacobian`
     """
-    def value(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def value(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Evaluate the function.
         
@@ -5128,7 +5136,7 @@ class StateJacobian:
         Also see:
             :meth:`~org.orekit.utils.Differentiation.differentiate`, :class:`~org.orekit.utils.StateFunction`
     """
-    def value(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[typing.List[float]]:
+    def value(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Evaluate the Jacobian of the function.
         
@@ -6554,7 +6562,7 @@ class PythonStateFunction(StateFunction):
             Part of JCC Python interface to object
         """
         ...
-    def value(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def value(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Evaluate the function.
         
@@ -6596,7 +6604,7 @@ class PythonStateJacobian(StateJacobian):
             Part of JCC Python interface to object
         """
         ...
-    def value(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[typing.List[float]]:
+    def value(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Evaluate the Jacobian of the function.
         
@@ -7378,8 +7386,8 @@ class PythonAbstractMultipleShooting(AbstractMultipleShooting):
     public class PythonAbstractMultipleShooting extends :class:`~org.orekit.utils.AbstractMultipleShooting`
     """
     def __init__(self, list: java.util.List[org.orekit.propagation.SpacecraftState], list2: java.util.List[org.orekit.propagation.numerical.NumericalPropagator], double: float, int: int, boolean: bool, string: str): ...
-    def computeAdditionalConstraints(self, list: java.util.List[org.orekit.propagation.SpacecraftState]) -> typing.List[float]: ...
-    def computeAdditionalJacobianMatrix(self, list: java.util.List[org.orekit.propagation.SpacecraftState]) -> typing.List[typing.List[float]]: ...
+    def computeAdditionalConstraints(self, list: java.util.List[org.orekit.propagation.SpacecraftState]) -> typing.MutableSequence[float]: ...
+    def computeAdditionalJacobianMatrix(self, list: java.util.List[org.orekit.propagation.SpacecraftState]) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
     def finalize(self) -> None: ...
     def getAugmentedInitialState(self, int: int) -> org.orekit.propagation.SpacecraftState:
         """
@@ -7499,7 +7507,7 @@ class PythonExtendedPVCoordinatesProvider(ExtendedPVCoordinatesProvider):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.utils")``.
 
     AbsolutePVCoordinates: typing.Type[AbsolutePVCoordinates]

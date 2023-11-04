@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.orekit.files.rinex
 import org.orekit.files.rinex.section
 import org.orekit.time
@@ -163,7 +170,7 @@ class RinexUtils:
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.rinex.utils.parsing")``.
 
     RinexUtils: typing.Type[RinexUtils]

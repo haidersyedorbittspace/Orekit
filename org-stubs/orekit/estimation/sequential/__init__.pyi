@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import jpype
 import org.hipparchus.analysis
 import org.hipparchus.filtering.kalman
 import org.hipparchus.filtering.kalman.extended
@@ -208,7 +216,7 @@ class KalmanEstimation:
         
         """
         ...
-    def getCorrectedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getCorrectedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the corrected spacecraft states.
         
@@ -354,7 +362,7 @@ class KalmanEstimation:
         
         """
         ...
-    def getPredictedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getPredictedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the predicted spacecraft states.
         
@@ -525,7 +533,7 @@ class KalmanEstimatorUtil:
         ...
     @typing.overload
     @staticmethod
-    def computeInnovationVector(estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any], doubleArray: typing.List[float]) -> org.hipparchus.linear.RealVector:
+    def computeInnovationVector(estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any], doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealVector:
         """
             Compute the normalized innovation vector from the given predicted measurement.
         
@@ -579,7 +587,7 @@ class KalmanEstimatorUtil:
         """
         ...
     @staticmethod
-    def filterRelevant(observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def filterRelevant(observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Filter relevant states for a measurement.
         
@@ -594,7 +602,7 @@ class KalmanEstimatorUtil:
         """
         ...
     @staticmethod
-    def normalizeCovarianceMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.List[float]) -> org.hipparchus.linear.RealMatrix:
+    def normalizeCovarianceMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealMatrix:
         """
             Normalize a covariance matrix.
         
@@ -609,7 +617,7 @@ class KalmanEstimatorUtil:
         """
         ...
     @staticmethod
-    def unnormalizeCovarianceMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.List[float]) -> org.hipparchus.linear.RealMatrix:
+    def unnormalizeCovarianceMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealMatrix:
         """
             Un-nomalized the covariance matrix.
         
@@ -624,7 +632,7 @@ class KalmanEstimatorUtil:
         """
         ...
     @staticmethod
-    def unnormalizeInnovationCovarianceMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.List[float]) -> org.hipparchus.linear.RealMatrix:
+    def unnormalizeInnovationCovarianceMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealMatrix:
         """
             Un-normalize the innovation covariance matrix.
         
@@ -639,7 +647,7 @@ class KalmanEstimatorUtil:
         """
         ...
     @staticmethod
-    def unnormalizeKalmanGainMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> org.hipparchus.linear.RealMatrix:
+    def unnormalizeKalmanGainMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealMatrix:
         """
             Un-normalize the Kalman gain matrix.
         
@@ -655,7 +663,7 @@ class KalmanEstimatorUtil:
         """
         ...
     @staticmethod
-    def unnormalizeMeasurementJacobian(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> org.hipparchus.linear.RealMatrix:
+    def unnormalizeMeasurementJacobian(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealMatrix:
         """
             Un-normalize the measurement matrix.
         
@@ -671,7 +679,7 @@ class KalmanEstimatorUtil:
         """
         ...
     @staticmethod
-    def unnormalizeStateTransitionMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.List[float]) -> org.hipparchus.linear.RealMatrix:
+    def unnormalizeStateTransitionMatrix(realMatrix: org.hipparchus.linear.RealMatrix, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealMatrix:
         """
             Un-nomalized the state transition matrix.
         
@@ -1240,7 +1248,7 @@ class KalmanEstimator(AbstractKalmanEstimator):
         Since:
             9.2
     """
-    def estimationStep(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]) -> typing.List[org.orekit.propagation.Propagator]:
+    def estimationStep(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
         """
             Process a single measurement.
         
@@ -1255,7 +1263,7 @@ class KalmanEstimator(AbstractKalmanEstimator):
         
         """
         ...
-    def processMeasurements(self, iterable: typing.Union[java.lang.Iterable[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Sequence[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Set[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]]]) -> typing.List[org.orekit.propagation.Propagator]: ...
+    def processMeasurements(self, iterable: typing.Union[java.lang.Iterable[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Sequence[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Set[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]]]) -> typing.MutableSequence[org.orekit.propagation.Propagator]: ...
     def setObserver(self, kalmanObserver: KalmanObserver) -> None:
         """
             Set the observer.
@@ -1305,7 +1313,7 @@ class KalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.extended.Non
         
         """
         ...
-    def getCorrectedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getCorrectedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the corrected spacecraft states.
         
@@ -1399,7 +1407,7 @@ class KalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.extended.Non
         
         """
         ...
-    def getEstimatedPropagators(self) -> typing.List[org.orekit.propagation.Propagator]:
+    def getEstimatedPropagators(self) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
         """
             Get the propagators estimated with the values set in the propagators builders.
         
@@ -1533,7 +1541,7 @@ class KalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.extended.Non
         
         """
         ...
-    def getPredictedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getPredictedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the predicted spacecraft states.
         
@@ -1547,7 +1555,7 @@ class KalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.extended.Non
         
         """
         ...
-    def getReferenceTrajectories(self) -> typing.List[org.orekit.propagation.Propagator]:
+    def getReferenceTrajectories(self) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
         """
             Getter for the reference trajectories.
         
@@ -1557,7 +1565,7 @@ class KalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.extended.Non
         
         """
         ...
-    def setReferenceTrajectories(self, propagatorArray: typing.List[org.orekit.propagation.Propagator]) -> None:
+    def setReferenceTrajectories(self, propagatorArray: typing.Union[typing.List[org.orekit.propagation.Propagator], jpype.JArray]) -> None:
         """
             Setter for the reference trajectories.
         
@@ -1727,7 +1735,7 @@ class PythonKalmanEstimation(KalmanEstimation):
         
         """
         ...
-    def getCorrectedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getCorrectedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the corrected spacecraft states.
         
@@ -1925,7 +1933,7 @@ class PythonKalmanEstimation(KalmanEstimation):
         
         """
         ...
-    def getPredictedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getPredictedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the predicted spacecraft states.
         
@@ -2224,7 +2232,7 @@ class SemiAnalyticalKalmanModel(KalmanEstimation, org.hipparchus.filtering.kalma
         
         """
         ...
-    def getCorrectedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getCorrectedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the corrected spacecraft states.
         
@@ -2466,7 +2474,7 @@ class SemiAnalyticalKalmanModel(KalmanEstimation, org.hipparchus.filtering.kalma
         
         """
         ...
-    def getPredictedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getPredictedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the predicted spacecraft states.
         
@@ -2644,7 +2652,7 @@ class SemiAnalyticalUnscentedKalmanModel(KalmanEstimation, org.hipparchus.filter
         
         """
         ...
-    def getCorrectedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getCorrectedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the corrected spacecraft states.
         
@@ -2753,7 +2761,7 @@ class SemiAnalyticalUnscentedKalmanModel(KalmanEstimation, org.hipparchus.filter
         
         """
         ...
-    def getEvolution(self, double: float, realVectorArray: typing.List[org.hipparchus.linear.RealVector], measurementDecorator: MeasurementDecorator) -> org.hipparchus.filtering.kalman.unscented.UnscentedEvolution:
+    def getEvolution(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], measurementDecorator: MeasurementDecorator) -> org.hipparchus.filtering.kalman.unscented.UnscentedEvolution:
         """
         
             Specified by:
@@ -2921,7 +2929,7 @@ class SemiAnalyticalUnscentedKalmanModel(KalmanEstimation, org.hipparchus.filter
         
         """
         ...
-    def getPredictedMeasurements(self, realVectorArray: typing.List[org.hipparchus.linear.RealVector], measurementDecorator: MeasurementDecorator) -> typing.List[org.hipparchus.linear.RealVector]:
+    def getPredictedMeasurements(self, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], measurementDecorator: MeasurementDecorator) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
         """
         
             Specified by:
@@ -2932,7 +2940,7 @@ class SemiAnalyticalUnscentedKalmanModel(KalmanEstimation, org.hipparchus.filter
         
         """
         ...
-    def getPredictedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getPredictedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the predicted spacecraft states.
         
@@ -3042,7 +3050,7 @@ class UnscentedKalmanEstimator(AbstractKalmanEstimator):
         Since:
             11.3
     """
-    def estimationStep(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]) -> typing.List[org.orekit.propagation.Propagator]:
+    def estimationStep(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
         """
             Process a single measurement.
         
@@ -3057,7 +3065,7 @@ class UnscentedKalmanEstimator(AbstractKalmanEstimator):
         
         """
         ...
-    def processMeasurements(self, iterable: typing.Union[java.lang.Iterable[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Sequence[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Set[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]]]) -> typing.List[org.orekit.propagation.Propagator]: ...
+    def processMeasurements(self, iterable: typing.Union[java.lang.Iterable[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Sequence[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Set[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]]]) -> typing.MutableSequence[org.orekit.propagation.Propagator]: ...
     def setObserver(self, kalmanObserver: KalmanObserver) -> None:
         """
             Set the observer.
@@ -3106,7 +3114,7 @@ class UnscentedKalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.uns
         
         """
         ...
-    def getCorrectedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getCorrectedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the corrected spacecraft states.
         
@@ -3200,7 +3208,7 @@ class UnscentedKalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.uns
         
         """
         ...
-    def getEstimatedPropagators(self) -> typing.List[org.orekit.propagation.Propagator]:
+    def getEstimatedPropagators(self) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
         """
             Get the propagators estimated with the values set in the propagators builders.
         
@@ -3210,7 +3218,7 @@ class UnscentedKalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.uns
         
         """
         ...
-    def getEvolution(self, double: float, realVectorArray: typing.List[org.hipparchus.linear.RealVector], measurementDecorator: MeasurementDecorator) -> org.hipparchus.filtering.kalman.unscented.UnscentedEvolution:
+    def getEvolution(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], measurementDecorator: MeasurementDecorator) -> org.hipparchus.filtering.kalman.unscented.UnscentedEvolution:
         """
         
             Specified by:
@@ -3334,7 +3342,7 @@ class UnscentedKalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.uns
         
         """
         ...
-    def getPredictedMeasurements(self, realVectorArray: typing.List[org.hipparchus.linear.RealVector], measurementDecorator: MeasurementDecorator) -> typing.List[org.hipparchus.linear.RealVector]:
+    def getPredictedMeasurements(self, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], measurementDecorator: MeasurementDecorator) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
         """
         
             Specified by:
@@ -3345,7 +3353,7 @@ class UnscentedKalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.uns
         
         """
         ...
-    def getPredictedSpacecraftStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getPredictedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the predicted spacecraft states.
         
@@ -3503,10 +3511,10 @@ class UnivariateProcessNoise(AbstractCovarianceMatrixProvider):
             9.2
     """
     @typing.overload
-    def __init__(self, realMatrix: org.hipparchus.linear.RealMatrix, lOFType: org.orekit.frames.LOFType, positionAngleType: org.orekit.orbits.PositionAngleType, univariateFunctionArray: typing.List[org.hipparchus.analysis.UnivariateFunction], univariateFunctionArray2: typing.List[org.hipparchus.analysis.UnivariateFunction]): ...
+    def __init__(self, realMatrix: org.hipparchus.linear.RealMatrix, lOFType: org.orekit.frames.LOFType, positionAngleType: org.orekit.orbits.PositionAngleType, univariateFunctionArray: typing.Union[typing.List[org.hipparchus.analysis.UnivariateFunction], jpype.JArray], univariateFunctionArray2: typing.Union[typing.List[org.hipparchus.analysis.UnivariateFunction], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, realMatrix: org.hipparchus.linear.RealMatrix, lOFType: org.orekit.frames.LOFType, positionAngleType: org.orekit.orbits.PositionAngleType, univariateFunctionArray: typing.List[org.hipparchus.analysis.UnivariateFunction], univariateFunctionArray2: typing.List[org.hipparchus.analysis.UnivariateFunction], univariateFunctionArray3: typing.List[org.hipparchus.analysis.UnivariateFunction]): ...
-    def getLofCartesianOrbitalParametersEvolution(self) -> typing.List[org.hipparchus.analysis.UnivariateFunction]:
+    def __init__(self, realMatrix: org.hipparchus.linear.RealMatrix, lOFType: org.orekit.frames.LOFType, positionAngleType: org.orekit.orbits.PositionAngleType, univariateFunctionArray: typing.Union[typing.List[org.hipparchus.analysis.UnivariateFunction], jpype.JArray], univariateFunctionArray2: typing.Union[typing.List[org.hipparchus.analysis.UnivariateFunction], jpype.JArray], univariateFunctionArray3: typing.Union[typing.List[org.hipparchus.analysis.UnivariateFunction], jpype.JArray]): ...
+    def getLofCartesianOrbitalParametersEvolution(self) -> typing.MutableSequence[org.hipparchus.analysis.UnivariateFunction]:
         """
             Getter for the lofCartesianOrbitalParametersEvolution.
         
@@ -3526,7 +3534,7 @@ class UnivariateProcessNoise(AbstractCovarianceMatrixProvider):
         
         """
         ...
-    def getMeasurementsParametersEvolution(self) -> typing.List[org.hipparchus.analysis.UnivariateFunction]:
+    def getMeasurementsParametersEvolution(self) -> typing.MutableSequence[org.hipparchus.analysis.UnivariateFunction]:
         """
             Getter for the measurementsParametersEvolution.
         
@@ -3578,7 +3586,7 @@ class UnivariateProcessNoise(AbstractCovarianceMatrixProvider):
         
         """
         ...
-    def getPropagationParametersEvolution(self) -> typing.List[org.hipparchus.analysis.UnivariateFunction]:
+    def getPropagationParametersEvolution(self) -> typing.MutableSequence[org.hipparchus.analysis.UnivariateFunction]:
         """
             Getter for the propagationParametersEvolution.
         
@@ -3590,7 +3598,7 @@ class UnivariateProcessNoise(AbstractCovarianceMatrixProvider):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.estimation.sequential")``.
 
     AbstractCovarianceMatrixProvider: typing.Type[AbstractCovarianceMatrixProvider]

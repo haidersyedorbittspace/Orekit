@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.net
 import java.nio.channels
 import java.util.concurrent
@@ -60,7 +67,7 @@ class SelectorProvider:
     def provider() -> 'SelectorProvider': ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.nio.channels.spi")``.
 
     AbstractInterruptibleChannel: typing.Type[AbstractInterruptibleChannel]

@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util.function
+import jpype
 import org.hipparchus.linear
 import org.hipparchus.random
 import org.hipparchus.stat.descriptive.moment
@@ -80,7 +88,7 @@ class StatisticalMultivariateSummary:
         
         """
         ...
-    def getGeometricMean(self) -> typing.List[float]:
+    def getGeometricMean(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the geometric mean of the i :sup:`th` entries of the arrays that correspond
             to each multivariate sample
@@ -91,7 +99,7 @@ class StatisticalMultivariateSummary:
         
         """
         ...
-    def getMax(self) -> typing.List[float]:
+    def getMax(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the maximum of the i :sup:`th` entries of the arrays that correspond to each
             multivariate sample
@@ -102,7 +110,7 @@ class StatisticalMultivariateSummary:
         
         """
         ...
-    def getMean(self) -> typing.List[float]:
+    def getMean(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the mean of the i :sup:`th` entries of the arrays that correspond to each
             multivariate sample
@@ -113,7 +121,7 @@ class StatisticalMultivariateSummary:
         
         """
         ...
-    def getMin(self) -> typing.List[float]:
+    def getMin(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the minimum of the i :sup:`th` entries of the arrays that correspond to each
             multivariate sample
@@ -134,7 +142,7 @@ class StatisticalMultivariateSummary:
         
         """
         ...
-    def getStandardDeviation(self) -> typing.List[float]:
+    def getStandardDeviation(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the standard deviation of the i :sup:`th` entries of the arrays that
             correspond to each multivariate sample
@@ -145,7 +153,7 @@ class StatisticalMultivariateSummary:
         
         """
         ...
-    def getSum(self) -> typing.List[float]:
+    def getSum(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the sum of the i :sup:`th` entries of the arrays that correspond to each
             multivariate sample
@@ -156,7 +164,7 @@ class StatisticalMultivariateSummary:
         
         """
         ...
-    def getSumLog(self) -> typing.List[float]:
+    def getSumLog(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the sum of logs of the i :sup:`th` entries of the arrays that correspond to
             each multivariate sample
@@ -167,7 +175,7 @@ class StatisticalMultivariateSummary:
         
         """
         ...
-    def getSumSq(self) -> typing.List[float]:
+    def getSumSq(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the sum of squares of the i :sup:`th` entries of the arrays that correspond
             to each multivariate sample
@@ -330,7 +338,7 @@ class StorelessMultivariateStatistic:
         
         """
         ...
-    def getResult(self) -> typing.List[float]:
+    def getResult(self) -> typing.MutableSequence[float]:
         """
             Returns the current value of the Statistic.
         
@@ -340,7 +348,7 @@ class StorelessMultivariateStatistic:
         
         """
         ...
-    def increment(self, doubleArray: typing.List[float]) -> None:
+    def increment(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Updates the internal state of the statistic to reflect the addition of the new value.
         
@@ -368,9 +376,9 @@ class UnivariateStatistic(org.hipparchus.util.MathArrays.Function):
         """
         ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.List[float], int: int, int2: int) -> float: ...
+    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> float: ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.List[float]) -> float: ...
+    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
 
 class WeightedEvaluation:
     """
@@ -379,9 +387,9 @@ class WeightedEvaluation:
         Weighted evaluation for statistics.
     """
     @typing.overload
-    def evaluate(self, doubleArray: typing.List[float], doubleArray2: typing.List[float], int: int, int2: int) -> float: ...
+    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> float: ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> float: ...
+    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
 
 class AbstractUnivariateStatistic(UnivariateStatistic):
     """
@@ -404,12 +412,12 @@ class AbstractUnivariateStatistic(UnivariateStatistic):
         """
         ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.List[float], int: int, int2: int) -> float: ...
+    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> float: ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.List[float]) -> float: ...
+    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
     def evaluate(self) -> float: ...
-    def getData(self) -> typing.List[float]:
+    def getData(self) -> typing.MutableSequence[float]:
         """
             Get a copy of the stored data array.
         
@@ -420,7 +428,7 @@ class AbstractUnivariateStatistic(UnivariateStatistic):
         """
         ...
     @typing.overload
-    def setData(self, doubleArray: typing.List[float]) -> None:
+    def setData(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Set the data array.
         
@@ -451,7 +459,7 @@ class AbstractUnivariateStatistic(UnivariateStatistic):
         """
         ...
     @typing.overload
-    def setData(self, doubleArray: typing.List[float], int: int, int2: int) -> None: ...
+    def setData(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> None: ...
 
 class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsumer, java.io.Serializable):
     """
@@ -476,7 +484,7 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
     def __init__(self, int: int): ...
     def accept(self, double: float) -> None:
@@ -661,7 +669,7 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
         
         """
         ...
-    def getSortedValues(self) -> typing.List[float]:
+    def getSortedValues(self) -> typing.MutableSequence[float]:
         """
             Returns the current set of values in an array of double primitives, sorted in ascending order. The returned array is a
             fresh copy of the underlying data -- i.e., it is not a reference to the stored data.
@@ -710,7 +718,7 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
         
         """
         ...
-    def getValues(self) -> typing.List[float]:
+    def getValues(self) -> typing.MutableSequence[float]:
         """
             Returns the current set of values in an array of double primitives. The order of addition is preserved. The returned
             array is a fresh copy of the underlying data -- i.e., it is not a reference to the stored data.
@@ -789,7 +797,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
     def __init__(self, int: int): ...
     @typing.overload
     def __init__(self, int: int, boolean: bool): ...
-    def addValue(self, doubleArray: typing.List[float]) -> None: ...
+    def addValue(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     def clear(self) -> None:
         """
             Resets all statistics and storage.
@@ -842,7 +850,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         
         """
         ...
-    def getGeometricMean(self) -> typing.List[float]:
+    def getGeometricMean(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the geometric mean of the i :sup:`th` entries of the arrays that correspond
             to each multivariate sample
@@ -857,7 +865,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         
         """
         ...
-    def getMax(self) -> typing.List[float]:
+    def getMax(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the maximum of the i :sup:`th` entries of the arrays that correspond to each
             multivariate sample
@@ -872,7 +880,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         
         """
         ...
-    def getMean(self) -> typing.List[float]:
+    def getMean(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the mean of the i :sup:`th` entries of the arrays that correspond to each
             multivariate sample
@@ -887,7 +895,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         
         """
         ...
-    def getMin(self) -> typing.List[float]:
+    def getMin(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the minimum of the i :sup:`th` entries of the arrays that correspond to each
             multivariate sample
@@ -916,7 +924,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         
         """
         ...
-    def getStandardDeviation(self) -> typing.List[float]:
+    def getStandardDeviation(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the standard deviation of the i :sup:`th` entries of the arrays that have
             been added using :meth:`~org.hipparchus.stat.descriptive.MultivariateSummaryStatistics.addValue`
@@ -931,7 +939,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         
         """
         ...
-    def getSum(self) -> typing.List[float]:
+    def getSum(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the sum of the i :sup:`th` entries of the arrays that correspond to each
             multivariate sample
@@ -946,7 +954,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         
         """
         ...
-    def getSumLog(self) -> typing.List[float]:
+    def getSumLog(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the sum of logs of the i :sup:`th` entries of the arrays that correspond to
             each multivariate sample
@@ -961,7 +969,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         
         """
         ...
-    def getSumSq(self) -> typing.List[float]:
+    def getSumSq(self) -> typing.MutableSequence[float]:
         """
             Returns an array whose i :sup:`th` entry is the sum of squares of the i :sup:`th` entries of the arrays that correspond
             to each multivariate sample
@@ -1215,9 +1223,9 @@ class StorelessUnivariateStatistic(UnivariateStatistic, java.util.function.Doubl
         """
         ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.List[float], int: int, int2: int) -> float: ...
+    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> float: ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.List[float]) -> float: ...
+    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     def getN(self) -> int:
         """
             Returns the number of values that have been added.
@@ -1249,9 +1257,9 @@ class StorelessUnivariateStatistic(UnivariateStatistic, java.util.function.Doubl
         """
         ...
     @typing.overload
-    def incrementAll(self, doubleArray: typing.List[float]) -> None: ...
+    def incrementAll(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     @typing.overload
-    def incrementAll(self, doubleArray: typing.List[float], int: int, int2: int) -> None: ...
+    def incrementAll(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> None: ...
 
 class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingStatistics'], java.util.function.DoubleConsumer, java.io.Serializable):
     """
@@ -1727,7 +1735,7 @@ class AbstractStorelessUnivariateStatistic(StorelessUnivariateStatistic):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.stat.descriptive")``.
 
     AbstractStorelessUnivariateStatistic: typing.Type[AbstractStorelessUnivariateStatistic]

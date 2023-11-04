@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.function
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.linear
 import org.orekit.bodies
@@ -98,7 +106,7 @@ class ManBasis(java.lang.Enum['ManBasis']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ManBasis']:
+    def values() -> typing.MutableSequence['ManBasis']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -240,7 +248,7 @@ class ManeuverFieldType(java.lang.Enum['ManeuverFieldType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ManeuverFieldType']:
+    def values() -> typing.MutableSequence['ManeuverFieldType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -297,7 +305,7 @@ class ObjectType(java.lang.Enum['ObjectType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ObjectType']:
+    def values() -> typing.MutableSequence['ObjectType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -544,7 +552,7 @@ class OcmDataSubStructureKey(java.lang.Enum['OcmDataSubStructureKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['OcmDataSubStructureKey']:
+    def values() -> typing.MutableSequence['OcmDataSubStructureKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -603,7 +611,7 @@ class OcmElements(java.lang.Enum['OcmElements']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['OcmElements']:
+    def values() -> typing.MutableSequence['OcmElements']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1682,7 +1690,7 @@ class OcmMetadataKey(java.lang.Enum['OcmMetadataKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['OcmMetadataKey']:
+    def values() -> typing.MutableSequence['OcmMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1714,7 +1722,7 @@ class OcmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Ocm, 'OcmParser'], org.
         Since:
             11.0
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, double: float, double2: float, boolean: bool, dataContext: org.orekit.data.DataContext, double3: float, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]]): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, double: float, double2: float, boolean: bool, dataContext: org.orekit.data.DataContext, double3: float, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def build(self) -> Ocm:
         """
             Build the file from parsed entries.
@@ -2091,7 +2099,7 @@ class OpsStatus(java.lang.Enum['OpsStatus']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['OpsStatus']:
+    def values() -> typing.MutableSequence['OpsStatus']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2168,7 +2176,7 @@ class OrbitCategory(java.lang.Enum['OrbitCategory']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['OrbitCategory']:
+    def values() -> typing.MutableSequence['OrbitCategory']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2195,7 +2203,7 @@ class OrbitCovariance(org.orekit.time.TimeStamped):
         Since:
             11.0
     """
-    def __init__(self, orbitElementsType: 'OrbitElementsType', ordering: 'Ordering', absoluteDate: org.orekit.time.AbsoluteDate, stringArray: typing.List[str], int: int): ...
+    def __init__(self, orbitElementsType: 'OrbitElementsType', ordering: 'Ordering', absoluteDate: org.orekit.time.AbsoluteDate, stringArray: typing.Union[typing.List[str], jpype.JArray], int: int): ...
     def getDate(self) -> org.orekit.time.AbsoluteDate:
         """
             Get the date.
@@ -2587,7 +2595,7 @@ class OrbitCovarianceHistoryMetadataKey(java.lang.Enum['OrbitCovarianceHistoryMe
         """
         ...
     @staticmethod
-    def values() -> typing.List['OrbitCovarianceHistoryMetadataKey']:
+    def values() -> typing.MutableSequence['OrbitCovarianceHistoryMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3228,7 +3236,7 @@ class OrbitDeterminationKey(java.lang.Enum['OrbitDeterminationKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['OrbitDeterminationKey']:
+    def values() -> typing.MutableSequence['OrbitDeterminationKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3274,7 +3282,7 @@ class OrbitElementsType(java.lang.Enum['OrbitElementsType']):
     ONSTATION: typing.ClassVar['OrbitElementsType'] = ...
     POINCARE: typing.ClassVar['OrbitElementsType'] = ...
     def getUnits(self) -> java.util.List[org.orekit.utils.units.Unit]: ...
-    def toCartesian(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double2: float) -> org.orekit.utils.TimeStampedPVCoordinates:
+    def toCartesian(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double2: float) -> org.orekit.utils.TimeStampedPVCoordinates:
         """
             Convert to Cartesian coordinates.
         
@@ -3290,7 +3298,7 @@ class OrbitElementsType(java.lang.Enum['OrbitElementsType']):
         
         """
         ...
-    def toRawElements(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, frame: org.orekit.frames.Frame, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float) -> typing.List[float]:
+    def toRawElements(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, frame: org.orekit.frames.Frame, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float) -> typing.MutableSequence[float]:
         """
             Convert to raw elements array.
         
@@ -3344,7 +3352,7 @@ class OrbitElementsType(java.lang.Enum['OrbitElementsType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['OrbitElementsType']:
+    def values() -> typing.MutableSequence['OrbitElementsType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -4537,7 +4545,7 @@ class OrbitManeuverHistoryMetadataKey(java.lang.Enum['OrbitManeuverHistoryMetada
         """
         ...
     @staticmethod
-    def values() -> typing.List['OrbitManeuverHistoryMetadataKey']:
+    def values() -> typing.MutableSequence['OrbitManeuverHistoryMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -5162,7 +5170,7 @@ class OrbitPhysicalPropertiesKey(java.lang.Enum['OrbitPhysicalPropertiesKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['OrbitPhysicalPropertiesKey']:
+    def values() -> typing.MutableSequence['OrbitPhysicalPropertiesKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -5219,7 +5227,7 @@ class Ordering(java.lang.Enum['Ordering']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['Ordering']:
+    def values() -> typing.MutableSequence['Ordering']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -5893,7 +5901,7 @@ class PerturbationsKey(java.lang.Enum['PerturbationsKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['PerturbationsKey']:
+    def values() -> typing.MutableSequence['PerturbationsKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -5949,7 +5957,7 @@ class ShadowModel(java.lang.Enum['ShadowModel']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ShadowModel']:
+    def values() -> typing.MutableSequence['ShadowModel']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -6049,9 +6057,9 @@ class TrajectoryState(org.orekit.time.TimeStamped):
             11.0
     """
     @typing.overload
-    def __init__(self, orbitElementsType: OrbitElementsType, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float]): ...
+    def __init__(self, orbitElementsType: OrbitElementsType, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, orbitElementsType: OrbitElementsType, absoluteDate: org.orekit.time.AbsoluteDate, stringArray: typing.List[str], int: int, list: java.util.List[org.orekit.utils.units.Unit]): ...
+    def __init__(self, orbitElementsType: OrbitElementsType, absoluteDate: org.orekit.time.AbsoluteDate, stringArray: typing.Union[typing.List[str], jpype.JArray], int: int, list: java.util.List[org.orekit.utils.units.Unit]): ...
     def getAvailableDerivatives(self) -> org.orekit.utils.CartesianDerivativesFilter:
         """
             Get which derivatives of position are available in this state.
@@ -6075,7 +6083,7 @@ class TrajectoryState(org.orekit.time.TimeStamped):
         
         """
         ...
-    def getElements(self) -> typing.List[float]:
+    def getElements(self) -> typing.MutableSequence[float]:
         """
             Get trajectory elements.
         
@@ -6763,7 +6771,7 @@ class TrajectoryStateHistoryMetadataKey(java.lang.Enum['TrajectoryStateHistoryMe
         """
         ...
     @staticmethod
-    def values() -> typing.List['TrajectoryStateHistoryMetadataKey']:
+    def values() -> typing.MutableSequence['TrajectoryStateHistoryMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -6782,7 +6790,7 @@ class TrajectoryStateHistoryMetadataKey(java.lang.Enum['TrajectoryStateHistoryMe
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm.odm.ocm")``.
 
     EphemerisOcmWriter: typing.Type[EphemerisOcmWriter]

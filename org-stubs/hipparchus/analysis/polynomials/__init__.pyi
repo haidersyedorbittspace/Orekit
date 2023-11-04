@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
+import jpype
 import org
 import org.hipparchus
 import org.hipparchus.analysis
@@ -19,7 +27,7 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
         Since:
             1.5
     """
-    def __init__(self, tArray: typing.List[_FieldPolynomialFunction__T]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_FieldPolynomialFunction__T], jpype.JArray]): ...
     def add(self, fieldPolynomialFunction: 'FieldPolynomialFunction'[_FieldPolynomialFunction__T]) -> 'FieldPolynomialFunction'[_FieldPolynomialFunction__T]: ...
     def antiDerivative(self) -> 'FieldPolynomialFunction'[_FieldPolynomialFunction__T]: ...
     def degree(self) -> int:
@@ -32,7 +40,7 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
         
         """
         ...
-    def getCoefficients(self) -> typing.List[_FieldPolynomialFunction__T]:
+    def getCoefficients(self) -> typing.MutableSequence[_FieldPolynomialFunction__T]:
         """
             Returns a copy of the coefficients array.
         
@@ -158,9 +166,9 @@ class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivari
         Since:
             1.5
     """
-    def __init__(self, tArray: typing.List[_FieldPolynomialSplineFunction__T], fieldPolynomialFunctionArray: typing.List[FieldPolynomialFunction[_FieldPolynomialSplineFunction__T]]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_FieldPolynomialSplineFunction__T], jpype.JArray], fieldPolynomialFunctionArray: typing.Union[typing.List[FieldPolynomialFunction[_FieldPolynomialSplineFunction__T]], jpype.JArray]): ...
     def getField(self) -> org.hipparchus.Field[_FieldPolynomialSplineFunction__T]: ...
-    def getKnots(self) -> typing.List[_FieldPolynomialSplineFunction__T]:
+    def getKnots(self) -> typing.MutableSequence[_FieldPolynomialSplineFunction__T]:
         """
             Get an array copy of the knot points. It returns a fresh copy of the array. Changes made to the copy will not affect the
             knots property.
@@ -181,7 +189,7 @@ class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivari
         
         """
         ...
-    def getPolynomials(self) -> typing.List[FieldPolynomialFunction[_FieldPolynomialSplineFunction__T]]: ...
+    def getPolynomials(self) -> typing.MutableSequence[FieldPolynomialFunction[_FieldPolynomialSplineFunction__T]]: ...
     def isValidPoint(self, t: _FieldPolynomialSplineFunction__T) -> bool:
         """
             Indicates whether a point is within the interpolation range.
@@ -246,7 +254,7 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
         Also see:
             :meth:`~serialized`
     """
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     def add(self, polynomialFunction: 'PolynomialFunction') -> 'PolynomialFunction':
         """
             Add a polynomial to the instance.
@@ -290,7 +298,7 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
         
         """
         ...
-    def getCoefficients(self) -> typing.List[float]:
+    def getCoefficients(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the coefficients array.
         
@@ -469,7 +477,7 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
     def value(self, t: _value_2__T) -> _value_2__T: ...
     class Parametric(org.hipparchus.analysis.ParametricUnivariateFunction):
         def __init__(self): ...
-        def gradient(self, double: float, *double2: float) -> typing.List[float]: ...
+        def gradient(self, double: float, *double2: float) -> typing.MutableSequence[float]: ...
         def value(self, double: float, *double2: float) -> float: ...
 
 class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction):
@@ -483,7 +491,7 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         The approximated function should be smooth enough for Lagrange polynomial to work well. Otherwise, consider using
         splines instead.
     """
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     def degree(self) -> int:
         """
             Returns the degree of the polynomial.
@@ -495,8 +503,8 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         """
         ...
     @staticmethod
-    def evaluate(doubleArray: typing.List[float], doubleArray2: typing.List[float], double3: float) -> float: ...
-    def getCoefficients(self) -> typing.List[float]:
+    def evaluate(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], double3: float) -> float: ...
+    def getCoefficients(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the coefficients array.
         
@@ -510,7 +518,7 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         
         """
         ...
-    def getInterpolatingPoints(self) -> typing.List[float]:
+    def getInterpolatingPoints(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the interpolating points array.
         
@@ -522,7 +530,7 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         
         """
         ...
-    def getInterpolatingValues(self) -> typing.List[float]:
+    def getInterpolatingValues(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the interpolating values array.
         
@@ -557,7 +565,7 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         """
         ...
     @staticmethod
-    def verifyInterpolationArray(doubleArray: typing.List[float], doubleArray2: typing.List[float], boolean: bool) -> bool: ...
+    def verifyInterpolationArray(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], boolean: bool) -> bool: ...
 
 class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction, org.hipparchus.analysis.FieldUnivariateFunction):
     """
@@ -569,7 +577,7 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
         The formula of polynomial in Newton form is p(x) = a[0] + a[1](x-c[0]) + a[2](x-c[0])(x-c[1]) + ... +
         a[n](x-c[0])(x-c[1])...(x-c[n-1]) Note that the length of a[] is one more than the length of c[]
     """
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     def degree(self) -> int:
         """
             Returns the degree of the polynomial.
@@ -581,8 +589,8 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
         """
         ...
     @staticmethod
-    def evaluate(doubleArray: typing.List[float], doubleArray2: typing.List[float], double3: float) -> float: ...
-    def getCenters(self) -> typing.List[float]:
+    def evaluate(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], double3: float) -> float: ...
+    def getCenters(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the centers array.
         
@@ -594,7 +602,7 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
         
         """
         ...
-    def getCoefficients(self) -> typing.List[float]:
+    def getCoefficients(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the coefficients array.
         
@@ -606,7 +614,7 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
         
         """
         ...
-    def getNewtonCoefficients(self) -> typing.List[float]:
+    def getNewtonCoefficients(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of coefficients in Newton form formula.
         
@@ -695,8 +703,8 @@ class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.Univariat
           2.  Let :code:`j` be the index of the largest knot point that is less than or equal to :code:`x`. The value returned is
             :code:`polynomials[j](x - knot[j])`
     """
-    def __init__(self, doubleArray: typing.List[float], polynomialFunctionArray: typing.List[PolynomialFunction]): ...
-    def getKnots(self) -> typing.List[float]:
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], polynomialFunctionArray: typing.Union[typing.List[PolynomialFunction], jpype.JArray]): ...
+    def getKnots(self) -> typing.MutableSequence[float]:
         """
             Get an array copy of the knot points. It returns a fresh copy of the array. Changes made to the copy will not affect the
             knots property.
@@ -717,7 +725,7 @@ class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.Univariat
         
         """
         ...
-    def getPolynomials(self) -> typing.List[PolynomialFunction]:
+    def getPolynomials(self) -> typing.MutableSequence[PolynomialFunction]:
         """
             Get a copy of the interpolating polynomials array. It returns a fresh copy of the array. Changes made to the copy will
             not affect the polynomials property.
@@ -913,7 +921,7 @@ class PolynomialsUtils:
         """
         ...
     @staticmethod
-    def shift(doubleArray: typing.List[float], double2: float) -> typing.List[float]:
+    def shift(doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float) -> typing.MutableSequence[float]:
         """
             Compute the coefficients of the polynomial \(P_s(x)\) whose values at point :code:`x` will be the same as the those from
             the original polynomial \(P(x)\) when computed at :code:`x + shift`.
@@ -1122,7 +1130,7 @@ class SmoothStepFactory:
         def value(self, t: _value_3__T) -> _value_3__T: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.analysis.polynomials")``.
 
     FieldPolynomialFunction: typing.Type[FieldPolynomialFunction]

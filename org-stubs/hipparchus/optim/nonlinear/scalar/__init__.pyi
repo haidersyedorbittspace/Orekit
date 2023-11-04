@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
+import jpype
 import org.hipparchus.analysis
 import org.hipparchus.linear
 import org.hipparchus.optim
@@ -43,7 +51,7 @@ class GoalType(java.lang.Enum['GoalType'], org.hipparchus.optim.OptimizationData
         """
         ...
     @staticmethod
-    def values() -> typing.List['GoalType']:
+    def values() -> typing.MutableSequence['GoalType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -91,12 +99,12 @@ class LeastSquaresConverter(org.hipparchus.analysis.MultivariateFunction):
             :class:`~org.hipparchus.optim.nonlinear.scalar.https:.www.hipparchus.org.hipparchus`
     """
     @typing.overload
-    def __init__(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, doubleArray: typing.List[float]): ...
+    def __init__(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, doubleArray: typing.List[float], realMatrix: org.hipparchus.linear.RealMatrix): ...
-    def value(self, doubleArray: typing.List[float]) -> float:
+    def __init__(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, doubleArray: typing.Union[typing.List[float], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix): ...
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
         
             Specified by:
@@ -114,7 +122,7 @@ class LineSearch:
         Class for finding the minimum of the objective function along a given direction.
     """
     def __init__(self, multivariateOptimizer: 'MultivariateOptimizer', double: float, double2: float, double3: float): ...
-    def search(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> org.hipparchus.optim.univariate.UnivariatePointValuePair:
+    def search(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.optim.univariate.UnivariatePointValuePair:
         """
             Finds the number :code:`alpha` that optimizes :code:`f(startPoint + alpha * direction)`.
         
@@ -140,7 +148,7 @@ class MultiStartMultivariateOptimizer(org.hipparchus.optim.BaseMultiStartMultiva
         points (trying to avoid being trapped in a local extremum when looking for a global one).
     """
     def __init__(self, multivariateOptimizer: 'MultivariateOptimizer', int: int, randomVectorGenerator: org.hipparchus.random.RandomVectorGenerator): ...
-    def getOptima(self) -> typing.List[org.hipparchus.optim.PointValuePair]:
+    def getOptima(self) -> typing.MutableSequence[org.hipparchus.optim.PointValuePair]:
         """
             Gets all the optima found during the last call to :code:`optimize`. The optimizer stores all the optima found during a
             set of restarts. The :code:`optimize` method returns the best point only. This method returns all the points found at
@@ -209,8 +217,8 @@ class MultivariateFunctionMappingAdapter(org.hipparchus.analysis.MultivariateFun
         Also see:
             :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateFunctionPenaltyAdapter`
     """
-    def __init__(self, multivariateFunction: org.hipparchus.analysis.MultivariateFunction, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
-    def boundedToUnbounded(self, doubleArray: typing.List[float]) -> typing.List[float]:
+    def __init__(self, multivariateFunction: org.hipparchus.analysis.MultivariateFunction, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def boundedToUnbounded(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Maps an array from bounded to unbounded.
         
@@ -223,7 +231,7 @@ class MultivariateFunctionMappingAdapter(org.hipparchus.analysis.MultivariateFun
         
         """
         ...
-    def unboundedToBounded(self, doubleArray: typing.List[float]) -> typing.List[float]:
+    def unboundedToBounded(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Maps an array from unbounded to bounded.
         
@@ -236,7 +244,7 @@ class MultivariateFunctionMappingAdapter(org.hipparchus.analysis.MultivariateFun
         
         """
         ...
-    def value(self, doubleArray: typing.List[float]) -> float:
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Compute the underlying function value from an unbounded point.
         
@@ -292,8 +300,8 @@ class MultivariateFunctionPenaltyAdapter(org.hipparchus.analysis.MultivariateFun
         Also see:
             :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateFunctionMappingAdapter`
     """
-    def __init__(self, multivariateFunction: org.hipparchus.analysis.MultivariateFunction, doubleArray: typing.List[float], doubleArray2: typing.List[float], double3: float, doubleArray3: typing.List[float]): ...
-    def value(self, doubleArray: typing.List[float]) -> float:
+    def __init__(self, multivariateFunction: org.hipparchus.analysis.MultivariateFunction, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], double3: float, doubleArray3: typing.Union[typing.List[float], jpype.JArray]): ...
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Computes the underlying function value from an unbounded point.
         
@@ -320,7 +328,7 @@ class MultivariateOptimizer(org.hipparchus.optim.BaseMultivariateOptimizer[org.h
     
         Base class for a multivariate scalar function optimizer.
     """
-    def computeObjectiveValue(self, doubleArray: typing.List[float]) -> float:
+    def computeObjectiveValue(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Computes the objective function value. This method *must* be called by subclasses to enforce the evaluation counter
             limit.
@@ -401,7 +409,7 @@ class GradientMultivariateOptimizer(MultivariateOptimizer):
     def optimize(self, *optimizationData: org.hipparchus.optim.OptimizationData) -> org.hipparchus.optim.PointValuePair: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.optim.nonlinear.scalar")``.
 
     GoalType: typing.Type[GoalType]

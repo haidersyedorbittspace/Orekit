@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.function
+import jpype
 import org.hipparchus.complex
 import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.linear
@@ -196,7 +204,7 @@ class AngularVelocityKey(java.lang.Enum['AngularVelocityKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AngularVelocityKey']:
+    def values() -> typing.MutableSequence['AngularVelocityKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -447,7 +455,7 @@ class ApmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Apm, 'ApmParser']):
         Since:
             10.2
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]]): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def build(self) -> Apm:
         """
             Build the file from parsed entries.
@@ -769,7 +777,7 @@ class ApmQuaternionKey(java.lang.Enum['ApmQuaternionKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ApmQuaternionKey']:
+    def values() -> typing.MutableSequence['ApmQuaternionKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -850,7 +858,7 @@ class Euler(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def getRotationAngles(self) -> typing.List[float]:
+    def getRotationAngles(self) -> typing.MutableSequence[float]:
         """
             Get the coordinates of the Euler angles.
         
@@ -860,7 +868,7 @@ class Euler(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def getRotationRates(self) -> typing.List[float]:
+    def getRotationRates(self) -> typing.MutableSequence[float]:
         """
             Get the rates of the Euler angles.
         
@@ -1089,7 +1097,7 @@ class EulerKey(java.lang.Enum['EulerKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['EulerKey']:
+    def values() -> typing.MutableSequence['EulerKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1244,7 +1252,7 @@ class InertiaKey(java.lang.Enum['InertiaKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['InertiaKey']:
+    def values() -> typing.MutableSequence['InertiaKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1459,7 +1467,7 @@ class ManeuverKey(java.lang.Enum['ManeuverKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ManeuverKey']:
+    def values() -> typing.MutableSequence['ManeuverKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1826,7 +1834,7 @@ class SpinStabilizedKey(java.lang.Enum['SpinStabilizedKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['SpinStabilizedKey']:
+    def values() -> typing.MutableSequence['SpinStabilizedKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1845,7 +1853,7 @@ class SpinStabilizedKey(java.lang.Enum['SpinStabilizedKey']):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm.adm.apm")``.
 
     AngularVelocity: typing.Type[AngularVelocity]

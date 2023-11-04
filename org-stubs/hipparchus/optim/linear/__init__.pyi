@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
+import jpype
 import org.hipparchus.analysis
 import org.hipparchus.linear
 import org.hipparchus.optim
@@ -35,9 +43,9 @@ class LinearConstraint(java.io.Serializable):
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], double2: float, relationship: 'Relationship', doubleArray2: typing.List[float], double4: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float, relationship: 'Relationship', doubleArray2: typing.Union[typing.List[float], jpype.JArray], double4: float): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], relationship: 'Relationship', double2: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], relationship: 'Relationship', double2: float): ...
     @typing.overload
     def __init__(self, realVector: org.hipparchus.linear.RealVector, double: float, relationship: 'Relationship', realVector2: org.hipparchus.linear.RealVector, double2: float): ...
     @typing.overload
@@ -118,7 +126,7 @@ class LinearObjectiveFunction(org.hipparchus.analysis.MultivariateFunction, org.
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], double2: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float): ...
     @typing.overload
     def __init__(self, realVector: org.hipparchus.linear.RealVector, double: float): ...
     def equals(self, object: typing.Any) -> bool:
@@ -162,7 +170,7 @@ class LinearObjectiveFunction(org.hipparchus.analysis.MultivariateFunction, org.
         """
         ...
     @typing.overload
-    def value(self, doubleArray: typing.List[float]) -> float:
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Computes the value of the linear equation at the current point.
         
@@ -253,7 +261,7 @@ class PivotSelectionRule(java.lang.Enum['PivotSelectionRule'], org.hipparchus.op
         """
         ...
     @staticmethod
-    def values() -> typing.List['PivotSelectionRule']:
+    def values() -> typing.MutableSequence['PivotSelectionRule']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -326,7 +334,7 @@ class Relationship(java.lang.Enum['Relationship']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['Relationship']:
+    def values() -> typing.MutableSequence['Relationship']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -431,7 +439,7 @@ class SimplexSolver(LinearOptimizer):
     def optimize(self, *optimizationData: org.hipparchus.optim.OptimizationData) -> org.hipparchus.optim.PointValuePair: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.optim.linear")``.
 
     LinearConstraint: typing.Type[LinearConstraint]

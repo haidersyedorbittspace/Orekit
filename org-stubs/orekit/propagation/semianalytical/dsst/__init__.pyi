@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
 import org.hipparchus
 import org.hipparchus.linear
@@ -320,7 +327,7 @@ class DSSTPropagator(org.orekit.propagation.integration.AbstractIntegratedPropag
         ...
     def getSelectedCoefficients(self) -> java.util.Set[str]: ...
     def getShortPeriodTerms(self) -> java.util.List[org.orekit.propagation.semianalytical.dsst.forces.ShortPeriodTerms]: ...
-    def getShortPeriodTermsValue(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def getShortPeriodTermsValue(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the short period terms value.
         
@@ -495,7 +502,7 @@ class DSSTPropagator(org.orekit.propagation.integration.AbstractIntegratedPropag
     def setShortPeriodTerms(self, list: java.util.List[org.orekit.propagation.semianalytical.dsst.forces.ShortPeriodTerms]) -> None: ...
     @typing.overload
     @staticmethod
-    def tolerances(double: float, double2: float, orbit: org.orekit.orbits.Orbit) -> typing.List[typing.List[float]]:
+    def tolerances(double: float, double2: float, orbit: org.orekit.orbits.Orbit) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Estimate tolerance vectors for an AdaptativeStepsizeIntegrator.
         
@@ -522,7 +529,7 @@ class DSSTPropagator(org.orekit.propagation.integration.AbstractIntegratedPropag
         ...
     @typing.overload
     @staticmethod
-    def tolerances(double: float, orbit: org.orekit.orbits.Orbit) -> typing.List[typing.List[float]]:
+    def tolerances(double: float, orbit: org.orekit.orbits.Orbit) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Estimate tolerance vectors for an AdaptativeStepsizeIntegrator.
         
@@ -811,7 +818,7 @@ class FieldDSSTPropagator(org.orekit.propagation.integration.FieldAbstractIntegr
     _tolerances_1__T = typing.TypeVar('_tolerances_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def tolerances(t: _tolerances_0__T, t2: _tolerances_0__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_tolerances_0__T]) -> typing.List[typing.List[float]]:
+    def tolerances(t: _tolerances_0__T, t2: _tolerances_0__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_tolerances_0__T]) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Estimate tolerance vectors for an AdaptativeStepsizeIntegrator.
         
@@ -838,7 +845,7 @@ class FieldDSSTPropagator(org.orekit.propagation.integration.FieldAbstractIntegr
         ...
     @typing.overload
     @staticmethod
-    def tolerances(t: _tolerances_1__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_tolerances_1__T]) -> typing.List[typing.List[float]]:
+    def tolerances(t: _tolerances_1__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_tolerances_1__T]) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Estimate tolerance vectors for an AdaptativeStepsizeIntegrator.
         
@@ -869,7 +876,7 @@ class FieldDSSTPropagator(org.orekit.propagation.integration.FieldAbstractIntegr
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.semianalytical.dsst")``.
 
     DSSTHarvester: typing.Type[DSSTHarvester]

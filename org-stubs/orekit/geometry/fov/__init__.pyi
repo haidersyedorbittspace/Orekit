@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import org.hipparchus.geometry.euclidean.threed
@@ -291,7 +298,7 @@ class PolygonalFieldOfView(AbstractFieldOfView):
         @staticmethod
         def valueOf(string: str) -> 'PolygonalFieldOfView.DefiningConeType': ...
         @staticmethod
-        def values() -> typing.List['PolygonalFieldOfView.DefiningConeType']: ...
+        def values() -> typing.MutableSequence['PolygonalFieldOfView.DefiningConeType']: ...
 
 class PythonAbstractFieldOfView(AbstractFieldOfView):
     """
@@ -723,7 +730,7 @@ class PythonSmoothFieldOfView(SmoothFieldOfView):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.geometry.fov")``.
 
     AbstractFieldOfView: typing.Type[AbstractFieldOfView]

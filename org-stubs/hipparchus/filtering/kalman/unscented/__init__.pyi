@@ -1,3 +1,11 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import jpype
 import org.hipparchus.filtering.kalman
 import org.hipparchus.linear
 import org.hipparchus.util
@@ -17,8 +25,8 @@ class UnscentedEvolution:
         Also see:
             :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess`
     """
-    def __init__(self, double: float, realVectorArray: typing.List[org.hipparchus.linear.RealVector], realMatrix: org.hipparchus.linear.RealMatrix): ...
-    def getCurrentStates(self) -> typing.List[org.hipparchus.linear.RealVector]:
+    def __init__(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix): ...
+    def getCurrentStates(self) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
         """
             Get current states.
         
@@ -56,7 +64,7 @@ class UnscentedKalmanFilter(org.hipparchus.filtering.kalman.KalmanFilter[_Unscen
     def getCorrected(self) -> org.hipparchus.filtering.kalman.ProcessEstimate: ...
     def getPredicted(self) -> org.hipparchus.filtering.kalman.ProcessEstimate: ...
     def getUnscentedTransformProvider(self) -> org.hipparchus.util.UnscentedTransformProvider: ...
-    def predictionAndCorrectionSteps(self, t: _UnscentedKalmanFilter__T, realVectorArray: typing.List[org.hipparchus.linear.RealVector]) -> org.hipparchus.filtering.kalman.ProcessEstimate: ...
+    def predictionAndCorrectionSteps(self, t: _UnscentedKalmanFilter__T, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray]) -> org.hipparchus.filtering.kalman.ProcessEstimate: ...
 
 _UnscentedProcess__T = typing.TypeVar('_UnscentedProcess__T', bound=org.hipparchus.filtering.kalman.Measurement)  # <T>
 class UnscentedProcess(typing.Generic[_UnscentedProcess__T]):
@@ -74,7 +82,7 @@ class UnscentedProcess(typing.Generic[_UnscentedProcess__T]):
             :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedKalmanFilter`,
             :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess`
     """
-    def getEvolution(self, double: float, realVectorArray: typing.List[org.hipparchus.linear.RealVector], t: _UnscentedProcess__T) -> UnscentedEvolution:
+    def getEvolution(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], t: _UnscentedProcess__T) -> UnscentedEvolution:
         """
             Get the state evolution between two times.
         
@@ -105,7 +113,7 @@ class UnscentedProcess(typing.Generic[_UnscentedProcess__T]):
         
         """
         ...
-    def getPredictedMeasurements(self, realVectorArray: typing.List[org.hipparchus.linear.RealVector], t: _UnscentedProcess__T) -> typing.List[org.hipparchus.linear.RealVector]:
+    def getPredictedMeasurements(self, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], t: _UnscentedProcess__T) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
         """
             Get the state evolution between two times.
         
@@ -121,7 +129,7 @@ class UnscentedProcess(typing.Generic[_UnscentedProcess__T]):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.filtering.kalman.unscented")``.
 
     UnscentedEvolution: typing.Type[UnscentedEvolution]

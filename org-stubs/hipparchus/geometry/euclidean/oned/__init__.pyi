@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.text
@@ -113,7 +120,7 @@ class Interval:
         """
         ...
 
-class IntervalsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean1D, Euclidean1D], java.lang.Iterable[typing.List[float]]):
+class IntervalsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean1D, Euclidean1D], java.lang.Iterable[typing.MutableSequence[float]]):
     """
     public class IntervalsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`, :class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`> implements :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<double[]>
     
@@ -151,7 +158,7 @@ class IntervalsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean
         
         """
         ...
-    def iterator(self) -> java.util.Iterator[typing.List[float]]:
+    def iterator(self) -> java.util.Iterator[typing.MutableSequence[float]]:
         """
         
             The iterator returns the limit values of sub-intervals in ascending order.
@@ -801,7 +808,7 @@ class Vector1DFormat(org.hipparchus.geometry.VectorFormat[Euclidean1D, Vector1D]
     def parse(self, string: str, parsePosition: java.text.ParsePosition) -> Vector1D: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry.euclidean.oned")``.
 
     Euclidean1D: typing.Type[Euclidean1D]

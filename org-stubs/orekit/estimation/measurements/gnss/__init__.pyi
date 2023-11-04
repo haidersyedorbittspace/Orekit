@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.linear
 import org.hipparchus.random
@@ -43,7 +51,7 @@ class AmbiguityAcceptance:
         Also see:
             :class:`~org.orekit.estimation.measurements.gnss.AmbiguitySolver`
     """
-    def accept(self, integerLeastSquareSolutionArray: typing.List['IntegerLeastSquareSolution']) -> 'IntegerLeastSquareSolution':
+    def accept(self, integerLeastSquareSolutionArray: typing.Union[typing.List['IntegerLeastSquareSolution'], jpype.JArray]) -> 'IntegerLeastSquareSolution':
         """
             Check if one of the candidate solutions can be accepted.
         
@@ -145,7 +153,7 @@ class CombinationType(java.lang.Enum['CombinationType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['CombinationType']:
+    def values() -> typing.MutableSequence['CombinationType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -415,8 +423,8 @@ class IntegerLeastSquareSolution:
         Since:
             10.0
     """
-    def __init__(self, longArray: typing.List[int], double: float): ...
-    def getSolution(self) -> typing.List[int]:
+    def __init__(self, longArray: typing.Union[typing.List[int], jpype.JArray], double: float): ...
+    def getSolution(self) -> typing.MutableSequence[int]:
         """
             Get the solution array.
         
@@ -449,7 +457,7 @@ class IntegerLeastSquareSolver:
         Also see:
             :class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolution`
     """
-    def solveILS(self, int: int, doubleArray: typing.List[float], intArray: typing.List[int], realMatrix: org.hipparchus.linear.RealMatrix) -> typing.List[IntegerLeastSquareSolution]:
+    def solveILS(self, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix) -> typing.MutableSequence[IntegerLeastSquareSolution]:
         """
             Find the best solutions to an Integer Least Square problem.
         
@@ -990,7 +998,7 @@ class AbstractLambdaMethod(IntegerLeastSquareSolver):
             10.0
     """
     def setComparator(self, comparator: typing.Union[java.util.Comparator[IntegerLeastSquareSolution], typing.Callable[[IntegerLeastSquareSolution, IntegerLeastSquareSolution], int]]) -> None: ...
-    def solveILS(self, int: int, doubleArray: typing.List[float], intArray: typing.List[int], realMatrix: org.hipparchus.linear.RealMatrix) -> typing.List[IntegerLeastSquareSolution]:
+    def solveILS(self, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix) -> typing.MutableSequence[IntegerLeastSquareSolution]:
         """
             Find the best solutions to an Integer Least Square problem.
         
@@ -1183,7 +1191,7 @@ class PythonAmbiguityAcceptance(AmbiguityAcceptance):
     public class PythonAmbiguityAcceptance extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.gnss.AmbiguityAcceptance`
     """
     def __init__(self): ...
-    def accept(self, integerLeastSquareSolutionArray: typing.List[IntegerLeastSquareSolution]) -> IntegerLeastSquareSolution:
+    def accept(self, integerLeastSquareSolutionArray: typing.Union[typing.List[IntegerLeastSquareSolution], jpype.JArray]) -> IntegerLeastSquareSolution:
         """
             Check if one of the candidate solutions can be accepted.
         
@@ -1288,7 +1296,7 @@ class PythonIntegerLeastSquareSolver(IntegerLeastSquareSolver):
             Part of JCC Python interface to object
         """
         ...
-    def solveILS(self, int: int, doubleArray: typing.List[float], intArray: typing.List[int], realMatrix: org.hipparchus.linear.RealMatrix) -> typing.List[IntegerLeastSquareSolution]:
+    def solveILS(self, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix) -> typing.MutableSequence[IntegerLeastSquareSolution]:
         """
             Find the best solutions to an Integer Least Square problem.
         
@@ -1379,7 +1387,7 @@ class SimpleRatioAmbiguityAcceptance(AmbiguityAcceptance):
             :class:`~org.orekit.estimation.measurements.gnss.AmbiguitySolver`
     """
     def __init__(self, double: float): ...
-    def accept(self, integerLeastSquareSolutionArray: typing.List[IntegerLeastSquareSolution]) -> IntegerLeastSquareSolution:
+    def accept(self, integerLeastSquareSolutionArray: typing.Union[typing.List[IntegerLeastSquareSolution], jpype.JArray]) -> IntegerLeastSquareSolution:
         """
             Check if one of the candidate solutions can be accepted.
         
@@ -1998,7 +2006,7 @@ class IntegerBootstrapping(LambdaMethod):
     def __init__(self, double: float): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.estimation.measurements.gnss")``.
 
     AbstractCycleSlipDetector: typing.Type[AbstractCycleSlipDetector]

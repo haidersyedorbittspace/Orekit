@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.function
@@ -93,7 +100,7 @@ class DataUsed(java.lang.Enum['DataUsed']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['DataUsed']:
+    def values() -> typing.MutableSequence['DataUsed']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -522,7 +529,7 @@ class SP3FileType(java.lang.Enum['SP3FileType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['SP3FileType']:
+    def values() -> typing.MutableSequence['SP3FileType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -992,7 +999,7 @@ class SP3OrbitType(java.lang.Enum['SP3OrbitType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['SP3OrbitType']:
+    def values() -> typing.MutableSequence['SP3OrbitType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1373,7 +1380,7 @@ class SP3Writer:
     def write(self, sP3: SP3) -> None: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.sp3")``.
 
     DataUsed: typing.Type[DataUsed]

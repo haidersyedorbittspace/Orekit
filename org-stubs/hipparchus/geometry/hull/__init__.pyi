@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
 import org.hipparchus.geometry
@@ -15,7 +22,7 @@ class ConvexHull(java.io.Serializable, typing.Generic[_ConvexHull__S, _ConvexHul
         This class represents a convex hull.
     """
     def createRegion(self) -> org.hipparchus.geometry.partitioning.Region[_ConvexHull__S]: ...
-    def getVertices(self) -> typing.List[_ConvexHull__P]:
+    def getVertices(self) -> typing.MutableSequence[_ConvexHull__P]:
         """
             Get the vertices of the convex hull.
         
@@ -41,7 +48,7 @@ class ConvexHullGenerator(typing.Generic[_ConvexHullGenerator__S, _ConvexHullGen
     def generate(self, collection: typing.Union[java.util.Collection[_ConvexHullGenerator__P], typing.Sequence[_ConvexHullGenerator__P], typing.Set[_ConvexHullGenerator__P]]) -> ConvexHull[_ConvexHullGenerator__S, _ConvexHullGenerator__P]: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry.hull")``.
 
     ConvexHull: typing.Type[ConvexHull]

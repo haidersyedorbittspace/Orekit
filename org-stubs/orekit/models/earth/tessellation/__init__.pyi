@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.geometry.spherical.twod
 import org.orekit.bodies
@@ -30,7 +38,7 @@ class EllipsoidTessellator:
     def __init__(self, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, tileAiming: 'TileAiming', int: int): ...
     @typing.overload
     @staticmethod
-    def buildSimpleZone(double: float, *doubleArray: typing.List[float]) -> org.hipparchus.geometry.spherical.twod.SphericalPolygonsSet:
+    def buildSimpleZone(double: float, *doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.spherical.twod.SphericalPolygonsSet:
         """
             Build a simple zone (connected zone without holes).
         
@@ -105,7 +113,7 @@ class Tile(java.io.Serializable):
         
         """
         ...
-    def getVertices(self) -> typing.List[org.orekit.bodies.GeodeticPoint]:
+    def getVertices(self) -> typing.MutableSequence[org.orekit.bodies.GeodeticPoint]:
         """
             Get the four vertices.
         
@@ -282,7 +290,7 @@ class PythonTileAiming(TileAiming):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.models.earth.tessellation")``.
 
     AlongTrackAiming: typing.Type[AlongTrackAiming]

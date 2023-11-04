@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import org.hipparchus.geometry.euclidean.threed
@@ -1167,7 +1174,7 @@ class ScaleFactorCorrection:
     def getTypesObsScaled(self) -> java.util.List[org.orekit.gnss.ObservationType]: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.rinex.observation")``.
 
     GlonassSatelliteChannel: typing.Type[GlonassSatelliteChannel]

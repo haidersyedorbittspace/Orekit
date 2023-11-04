@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import org.hipparchus
 import org.hipparchus.analysis.integration
@@ -729,7 +736,7 @@ class ShortTermEncounter2DPOCMethodType(java.lang.Enum['ShortTermEncounter2DPOCM
         """
         ...
     @staticmethod
-    def values() -> typing.List['ShortTermEncounter2DPOCMethodType']:
+    def values() -> typing.MutableSequence['ShortTermEncounter2DPOCMethodType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1924,7 +1931,7 @@ class Patera2005(AbstractShortTermEncounter1DNumerical2DPOCMethod):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.ssa.collision.shorttermencounter.probability.twod")``.
 
     AbstractAlfriend1999: typing.Type[AbstractAlfriend1999]

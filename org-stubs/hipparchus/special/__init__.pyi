@@ -1,3 +1,11 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis
 import org.hipparchus.special.elliptic
@@ -56,8 +64,8 @@ class BesselJ(org.hipparchus.analysis.UnivariateFunction):
     @staticmethod
     def value(double: float, double2: float) -> float: ...
     class BesselJResult:
-        def __init__(self, doubleArray: typing.List[float], int: int): ...
-        def getVals(self) -> typing.List[float]: ...
+        def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int): ...
+        def getVals(self) -> typing.MutableSequence[float]: ...
         def getnVals(self) -> int: ...
 
 class Beta:
@@ -887,7 +895,7 @@ class Gamma:
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.special")``.
 
     BesselJ: typing.Type[BesselJ]

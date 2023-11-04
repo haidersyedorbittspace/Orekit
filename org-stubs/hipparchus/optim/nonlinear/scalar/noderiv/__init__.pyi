@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
+import jpype
 import org.hipparchus.analysis
 import org.hipparchus.linear
 import org.hipparchus.optim
@@ -29,7 +37,7 @@ class AbstractSimplex(org.hipparchus.optim.OptimizationData):
         Also see:
             :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.SimplexOptimizer`
     """
-    def build(self, doubleArray: typing.List[float]) -> None:
+    def build(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Build an initial simplex.
         
@@ -66,7 +74,7 @@ class AbstractSimplex(org.hipparchus.optim.OptimizationData):
         
         """
         ...
-    def getPoints(self) -> typing.List[org.hipparchus.optim.PointValuePair]:
+    def getPoints(self) -> typing.MutableSequence[org.hipparchus.optim.PointValuePair]:
         """
             Get the points of the simplex.
         
@@ -188,8 +196,8 @@ class CMAESOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer
         def __init__(self, int: int): ...
         def getPopulationSize(self) -> int: ...
     class Sigma(org.hipparchus.optim.OptimizationData):
-        def __init__(self, doubleArray: typing.List[float]): ...
-        def getSigma(self) -> typing.List[float]: ...
+        def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
+        def getSigma(self) -> typing.MutableSequence[float]: ...
 
 class PowellOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer):
     """
@@ -306,13 +314,13 @@ class MultiDirectionalSimplex(AbstractSimplex):
         This class implements the multi-directional direct search method.
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], double2: float, double3: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float, double3: float): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[typing.List[float]]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[typing.List[float]], double2: float, double3: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double2: float, double3: float): ...
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
@@ -330,13 +338,13 @@ class NelderMeadSimplex(AbstractSimplex):
         This class implements the Nelder-Mead simplex algorithm.
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], double2: float, double3: float, double4: float, double5: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float, double3: float, double4: float, double5: float): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[typing.List[float]]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[typing.List[float]], double2: float, double3: float, double4: float, double5: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double2: float, double3: float, double4: float, double5: float): ...
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
@@ -348,7 +356,7 @@ class NelderMeadSimplex(AbstractSimplex):
     def iterate(self, multivariateFunction: org.hipparchus.analysis.MultivariateFunction, comparator: typing.Union[java.util.Comparator[org.hipparchus.optim.PointValuePair], typing.Callable[[org.hipparchus.optim.PointValuePair, org.hipparchus.optim.PointValuePair], int]]) -> None: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.optim.nonlinear.scalar.noderiv")``.
 
     AbstractSimplex: typing.Type[AbstractSimplex]

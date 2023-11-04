@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
+import jpype
 import org
 import org.hipparchus.distribution
 import org.hipparchus.linear
@@ -45,7 +53,7 @@ class RandomGenerator:
         """
         ...
     @typing.overload
-    def nextBytes(self, byteArray: typing.List[int]) -> None:
+    def nextBytes(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]) -> None:
         """
             Generates random bytes and places them into a user-supplied byte array. The number of random bytes produced is equal to
             the length of the byte array.
@@ -56,7 +64,7 @@ class RandomGenerator:
         """
         ...
     @typing.overload
-    def nextBytes(self, byteArray: typing.List[int], int: int, int2: int) -> None:
+    def nextBytes(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes], int: int, int2: int) -> None:
         """
             Generates random bytes and places them into a user-supplied byte array.
         
@@ -194,7 +202,7 @@ class RandomGenerator:
         """
         ...
     @typing.overload
-    def setSeed(self, intArray: typing.List[int]) -> None: ...
+    def setSeed(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None: ...
     @typing.overload
     def setSeed(self, long: int) -> None: ...
 
@@ -204,7 +212,7 @@ class RandomVectorGenerator:
     
         This interface represents a random generator for whole vectors.
     """
-    def nextVector(self) -> typing.List[float]:
+    def nextVector(self) -> typing.MutableSequence[float]:
         """
             Generate a random vector.
         
@@ -242,7 +250,7 @@ class CorrelatedRandomVectorGenerator(RandomVectorGenerator):
         of the correlated vector. This class handles this situation automatically.
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], realMatrix: org.hipparchus.linear.RealMatrix, double2: float, normalizedRandomGenerator: NormalizedRandomGenerator): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix, double2: float, normalizedRandomGenerator: NormalizedRandomGenerator): ...
     @typing.overload
     def __init__(self, realMatrix: org.hipparchus.linear.RealMatrix, double: float, normalizedRandomGenerator: NormalizedRandomGenerator): ...
     def getGenerator(self) -> NormalizedRandomGenerator:
@@ -283,7 +291,7 @@ class CorrelatedRandomVectorGenerator(RandomVectorGenerator):
         
         """
         ...
-    def nextVector(self) -> typing.List[float]:
+    def nextVector(self) -> typing.MutableSequence[float]:
         """
             Generate a correlated random vector.
         
@@ -360,7 +368,7 @@ class HaltonSequenceGenerator(RandomVectorGenerator):
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, int: int, intArray: typing.List[int], intArray2: typing.List[int]): ...
+    def __init__(self, int: int, intArray: typing.Union[typing.List[int], jpype.JArray], intArray2: typing.Union[typing.List[int], jpype.JArray]): ...
     def getNextIndex(self) -> int:
         """
             Returns the index i of the next point in the Halton sequence that will be returned by calling
@@ -372,7 +380,7 @@ class HaltonSequenceGenerator(RandomVectorGenerator):
         
         """
         ...
-    def nextVector(self) -> typing.List[float]:
+    def nextVector(self) -> typing.MutableSequence[float]:
         """
             Generate a random vector.
         
@@ -386,7 +394,7 @@ class HaltonSequenceGenerator(RandomVectorGenerator):
         
         """
         ...
-    def skipTo(self, int: int) -> typing.List[float]: ...
+    def skipTo(self, int: int) -> typing.MutableSequence[float]: ...
 
 class RandomAdaptor(java.util.Random, RandomGenerator):
     """
@@ -417,7 +425,7 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         """
         ...
     @typing.overload
-    def nextBytes(self, byteArray: typing.List[int]) -> None:
+    def nextBytes(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]) -> None:
         """
             Generates random bytes and places them into a user-supplied byte array. The number of random bytes produced is equal to
             the length of the byte array.
@@ -435,7 +443,7 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         """
         ...
     @typing.overload
-    def nextBytes(self, byteArray: typing.List[int], int: int, int2: int) -> None:
+    def nextBytes(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes], int: int, int2: int) -> None:
         """
             Generates random bytes and places them into a user-supplied byte array.
         
@@ -659,7 +667,7 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         """
         ...
     @typing.overload
-    def setSeed(self, intArray: typing.List[int]) -> None: ...
+    def setSeed(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None: ...
     @typing.overload
     def setSeed(self, long: int) -> None: ...
 
@@ -700,7 +708,7 @@ class SobolSequenceGenerator(RandomVectorGenerator):
         
         """
         ...
-    def nextVector(self) -> typing.List[float]:
+    def nextVector(self) -> typing.MutableSequence[float]:
         """
             Generate a random vector.
         
@@ -714,7 +722,7 @@ class SobolSequenceGenerator(RandomVectorGenerator):
         
         """
         ...
-    def skipTo(self, int: int) -> typing.List[float]: ...
+    def skipTo(self, int: int) -> typing.MutableSequence[float]: ...
 
 class StableRandomGenerator(NormalizedRandomGenerator):
     """
@@ -766,7 +774,7 @@ class SynchronizedRandomGenerator(RandomGenerator):
         """
         ...
     @typing.overload
-    def nextBytes(self, byteArray: typing.List[int]) -> None:
+    def nextBytes(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]) -> None:
         """
             Generates random bytes and places them into a user-supplied byte array. The number of random bytes produced is equal to
             the length of the byte array.
@@ -780,7 +788,7 @@ class SynchronizedRandomGenerator(RandomGenerator):
         """
         ...
     @typing.overload
-    def nextBytes(self, byteArray: typing.List[int], int: int, int2: int) -> None:
+    def nextBytes(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes], int: int, int2: int) -> None:
         """
             Generates random bytes and places them into a user-supplied byte array.
         
@@ -943,7 +951,7 @@ class SynchronizedRandomGenerator(RandomGenerator):
         """
         ...
     @typing.overload
-    def setSeed(self, intArray: typing.List[int]) -> None: ...
+    def setSeed(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None: ...
     @typing.overload
     def setSeed(self, long: int) -> None: ...
 
@@ -957,10 +965,10 @@ class UncorrelatedRandomVectorGenerator(RandomVectorGenerator):
         constructor.
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float], normalizedRandomGenerator: NormalizedRandomGenerator): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], normalizedRandomGenerator: NormalizedRandomGenerator): ...
     @typing.overload
     def __init__(self, int: int, normalizedRandomGenerator: NormalizedRandomGenerator): ...
-    def nextVector(self) -> typing.List[float]:
+    def nextVector(self) -> typing.MutableSequence[float]:
         """
             Generate an uncorrelated random vector.
         
@@ -1012,7 +1020,7 @@ class UnitSphereRandomVectorGenerator(RandomVectorGenerator):
     def __init__(self, int: int): ...
     @typing.overload
     def __init__(self, int: int, randomGenerator: RandomGenerator): ...
-    def nextVector(self) -> typing.List[float]:
+    def nextVector(self) -> typing.MutableSequence[float]:
         """
             Generate a random vector.
         
@@ -1072,7 +1080,7 @@ class AbstractWell(org.hipparchus.random.IntRandomGenerator, java.io.Serializabl
         
         """
         ...
-    def setSeed(self, intArray: typing.List[int]) -> None:
+    def setSeed(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Reinitialize the generator as if just built with the given int array seed.
         
@@ -1129,7 +1137,7 @@ class ISAACRandom(org.hipparchus.random.IntRandomGenerator, java.io.Serializable
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, intArray: typing.List[int]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     @typing.overload
     def __init__(self, long: int): ...
     def nextInt(self) -> int:
@@ -1164,7 +1172,7 @@ class ISAACRandom(org.hipparchus.random.IntRandomGenerator, java.io.Serializable
         
         """
         ...
-    def setSeed(self, intArray: typing.List[int]) -> None:
+    def setSeed(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Sets the seed of the underlying random number generator using an :code:`int` array seed.
         
@@ -1229,7 +1237,7 @@ class JDKRandomGenerator(org.hipparchus.random.IntRandomGenerator, java.io.Seria
         
         """
         ...
-    def nextBytes(self, byteArray: typing.List[int]) -> None:
+    def nextBytes(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]) -> None:
         """
             Generates random bytes and places them into a user-supplied byte array. The number of random bytes produced is equal to
             the length of the byte array.
@@ -1396,7 +1404,7 @@ class JDKRandomGenerator(org.hipparchus.random.IntRandomGenerator, java.io.Seria
         """
         ...
     @typing.overload
-    def setSeed(self, intArray: typing.List[int]) -> None: ...
+    def setSeed(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None: ...
     @typing.overload
     def setSeed(self, long: int) -> None: ...
 
@@ -1451,7 +1459,7 @@ class MersenneTwister(org.hipparchus.random.IntRandomGenerator, java.io.Serializ
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, intArray: typing.List[int]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     @typing.overload
     def __init__(self, long: int): ...
     def nextInt(self) -> int:
@@ -1524,7 +1532,7 @@ class MersenneTwister(org.hipparchus.random.IntRandomGenerator, java.io.Serializ
         """
         ...
     @typing.overload
-    def setSeed(self, intArray: typing.List[int]) -> None: ...
+    def setSeed(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None: ...
 
 class RandomDataGenerator(org.hipparchus.random.ForwardingRandomGenerator, RandomGenerator, java.io.Serializable):
     """
@@ -1578,7 +1586,7 @@ class RandomDataGenerator(org.hipparchus.random.ForwardingRandomGenerator, Rando
     @typing.overload
     def nextDeviate(self, integerDistribution: org.hipparchus.distribution.IntegerDistribution) -> int: ...
     @typing.overload
-    def nextDeviates(self, realDistribution: org.hipparchus.distribution.RealDistribution, int: int) -> typing.List[float]:
+    def nextDeviates(self, realDistribution: org.hipparchus.distribution.RealDistribution, int: int) -> typing.MutableSequence[float]:
         """
             Returns an array of random deviates from the given distribution.
         
@@ -1602,7 +1610,7 @@ class RandomDataGenerator(org.hipparchus.random.ForwardingRandomGenerator, Rando
         """
         ...
     @typing.overload
-    def nextDeviates(self, integerDistribution: org.hipparchus.distribution.IntegerDistribution, int2: int) -> typing.List[int]: ...
+    def nextDeviates(self, integerDistribution: org.hipparchus.distribution.IntegerDistribution, int2: int) -> typing.MutableSequence[int]: ...
     def nextExponential(self, double: float) -> float:
         """
             Returns the next pseudo-random, exponentially distributed deviate.
@@ -1703,7 +1711,7 @@ class RandomDataGenerator(org.hipparchus.random.ForwardingRandomGenerator, Rando
         
         """
         ...
-    def nextPermutation(self, int: int, int2: int) -> typing.List[int]: ...
+    def nextPermutation(self, int: int, int2: int) -> typing.MutableSequence[int]: ...
     def nextPoisson(self, double: float) -> int:
         """
             Returns a poisson-distributed deviate with the given mean.
@@ -1721,10 +1729,10 @@ class RandomDataGenerator(org.hipparchus.random.ForwardingRandomGenerator, Rando
         """
         ...
     @typing.overload
-    def nextSample(self, doubleArray: typing.List[float], int: int) -> typing.List[float]: ...
+    def nextSample(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int) -> typing.MutableSequence[float]: ...
     @typing.overload
-    def nextSample(self, collection: typing.Union[java.util.Collection[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any]], int: int) -> typing.List[typing.Any]: ...
-    def nextSampleWithReplacement(self, int: int, doubleArray: typing.List[float]) -> typing.List[int]:
+    def nextSample(self, collection: typing.Union[java.util.Collection[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any]], int: int) -> typing.MutableSequence[typing.Any]: ...
+    def nextSampleWithReplacement(self, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[int]:
         """
             Generates a random sample of size sampleSize from {0, 1, ... , weights.length - 1}, using weights as probabilities.
         
@@ -1815,7 +1823,7 @@ class Well1024a(AbstractWell):
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, intArray: typing.List[int]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     @typing.overload
     def __init__(self, long: int): ...
     def nextInt(self) -> int:
@@ -1871,7 +1879,7 @@ class Well19937a(AbstractWell):
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, intArray: typing.List[int]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     @typing.overload
     def __init__(self, long: int): ...
     def nextInt(self) -> int:
@@ -1927,7 +1935,7 @@ class Well19937c(AbstractWell):
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, intArray: typing.List[int]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     @typing.overload
     def __init__(self, long: int): ...
     def nextInt(self) -> int:
@@ -1983,7 +1991,7 @@ class Well44497a(AbstractWell):
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, intArray: typing.List[int]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     @typing.overload
     def __init__(self, long: int): ...
     def nextInt(self) -> int:
@@ -2039,7 +2047,7 @@ class Well44497b(AbstractWell):
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, intArray: typing.List[int]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     @typing.overload
     def __init__(self, long: int): ...
     def nextInt(self) -> int:
@@ -2095,7 +2103,7 @@ class Well512a(AbstractWell):
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, intArray: typing.List[int]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     @typing.overload
     def __init__(self, long: int): ...
     def nextInt(self) -> int:
@@ -2136,7 +2144,7 @@ class ForwardingRandomGenerator: ...
 class IntRandomGenerator: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.random")``.
 
     AbstractWell: typing.Type[AbstractWell]

@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
+import jpype
 import org.hipparchus.analysis.interpolation
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.rugged.intersection
@@ -100,7 +108,7 @@ class AtmosphericComputationParameters:
         
         """
         ...
-    def getUgrid(self) -> typing.List[float]:
+    def getUgrid(self) -> typing.MutableSequence[float]:
         """
         
             Returns:
@@ -109,7 +117,7 @@ class AtmosphericComputationParameters:
         
         """
         ...
-    def getVgrid(self) -> typing.List[float]:
+    def getVgrid(self) -> typing.MutableSequence[float]:
         """
         
             Returns:
@@ -172,7 +180,7 @@ class AtmosphericRefraction:
         
         """
         ...
-    def computeGridCorrectionFunctions(self, sensorPixelArray: typing.List[typing.List[org.orekit.rugged.linesensor.SensorPixel]]) -> None:
+    def computeGridCorrectionFunctions(self, sensorPixelArray: typing.Union[typing.List[typing.MutableSequence[org.orekit.rugged.linesensor.SensorPixel]], jpype.JArray]) -> None:
         """
             Compute the correction functions for pixel and lines. The corrections are computed for pixels and lines, on a regular
             grid at sensor level. The corrections are based on the difference on grid nodes (where direct loc is known with
@@ -383,7 +391,7 @@ class MultiLayerModel(AtmosphericRefraction):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.rugged.refraction")``.
 
     AtmosphericComputationParameters: typing.Type[AtmosphericComputationParameters]

@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
+import jpype
 import org.hipparchus.linear
 import org.hipparchus.optim
 import org.hipparchus.optim.nonlinear.vector.leastsquares
@@ -23,8 +31,8 @@ class AbstractBatchLSModel(org.hipparchus.optim.nonlinear.vector.leastsquares.Mu
         Since:
             11.0
     """
-    def __init__(self, propagatorBuilderArray: typing.List[org.orekit.propagation.conversion.PropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: 'ModelObserver'): ...
-    def createPropagators(self, realVector: org.hipparchus.linear.RealVector) -> typing.List[org.orekit.propagation.Propagator]:
+    def __init__(self, propagatorBuilderArray: typing.Union[typing.List[org.orekit.propagation.conversion.PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: 'ModelObserver'): ...
+    def createPropagators(self, realVector: org.hipparchus.linear.RealVector) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
         """
             Create the propagators and parameters corresponding to an evaluation point.
         
@@ -158,7 +166,7 @@ class BatchLSEstimator:
         
         """
         ...
-    def estimate(self) -> typing.List[org.orekit.propagation.Propagator]:
+    def estimate(self) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
         """
             Estimate the orbital, propagation and measurements parameters.
         
@@ -398,7 +406,7 @@ class BatchLSObserver:
         Since:
             8.0
     """
-    def evaluationPerformed(self, int: int, int2: int, orbitArray: typing.List[org.orekit.orbits.Orbit], parameterDriversList: org.orekit.utils.ParameterDriversList, parameterDriversList2: org.orekit.utils.ParameterDriversList, parameterDriversList3: org.orekit.utils.ParameterDriversList, estimationsProvider: org.orekit.estimation.measurements.EstimationsProvider, evaluation: org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation) -> None:
+    def evaluationPerformed(self, int: int, int2: int, orbitArray: typing.Union[typing.List[org.orekit.orbits.Orbit], jpype.JArray], parameterDriversList: org.orekit.utils.ParameterDriversList, parameterDriversList2: org.orekit.utils.ParameterDriversList, parameterDriversList3: org.orekit.utils.ParameterDriversList, estimationsProvider: org.orekit.estimation.measurements.EstimationsProvider, evaluation: org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation) -> None:
         """
             Notification callback for the end of each evaluation.
         
@@ -431,7 +439,7 @@ class ModelObserver:
         Since:
             8.0
     """
-    def modelCalled(self, orbitArray: typing.List[org.orekit.orbits.Orbit], map: typing.Union[java.util.Map[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]], typing.Mapping[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]]]) -> None: ...
+    def modelCalled(self, orbitArray: typing.Union[typing.List[org.orekit.orbits.Orbit], jpype.JArray], map: typing.Union[java.util.Map[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]], typing.Mapping[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]]]) -> None: ...
 
 class BatchLSModel(AbstractBatchLSModel):
     """
@@ -443,7 +451,7 @@ class BatchLSModel(AbstractBatchLSModel):
         Since:
             8.0
     """
-    def __init__(self, propagatorBuilderArray: typing.List[org.orekit.propagation.conversion.PropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: ModelObserver): ...
+    def __init__(self, propagatorBuilderArray: typing.Union[typing.List[org.orekit.propagation.conversion.PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: ModelObserver): ...
 
 class DSSTBatchLSModel(AbstractBatchLSModel):
     """
@@ -458,13 +466,13 @@ class DSSTBatchLSModel(AbstractBatchLSModel):
         Since:
             10.0
     """
-    def __init__(self, propagatorBuilderArray: typing.List[org.orekit.propagation.conversion.PropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: ModelObserver, propagationType: org.orekit.propagation.PropagationType): ...
+    def __init__(self, propagatorBuilderArray: typing.Union[typing.List[org.orekit.propagation.conversion.PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: ModelObserver, propagationType: org.orekit.propagation.PropagationType): ...
 
 class PythonAbstractBatchLSModel(AbstractBatchLSModel):
     """
     public class PythonAbstractBatchLSModel extends :class:`~org.orekit.estimation.leastsquares.AbstractBatchLSModel`
     """
-    def __init__(self, propagatorBuilderArray: typing.List[org.orekit.propagation.conversion.PropagatorBuilder], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: ModelObserver): ...
+    def __init__(self, propagatorBuilderArray: typing.Union[typing.List[org.orekit.propagation.conversion.PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: ModelObserver): ...
     def configureHarvester(self, propagator: org.orekit.propagation.Propagator) -> org.orekit.propagation.MatricesHarvester:
         """
             Configure the propagator to compute derivatives.
@@ -502,7 +510,7 @@ class PythonAbstractBatchLSModel(AbstractBatchLSModel):
         
         """
         ...
-    def createPropagators(self, realVector: org.hipparchus.linear.RealVector) -> typing.List[org.orekit.propagation.integration.AbstractIntegratedPropagator]:
+    def createPropagators(self, realVector: org.hipparchus.linear.RealVector) -> typing.MutableSequence[org.orekit.propagation.integration.AbstractIntegratedPropagator]:
         """
             Create the propagators and parameters corresponding to an evaluation point.
         
@@ -648,7 +656,7 @@ class PythonBatchLSObserver(BatchLSObserver):
     public class PythonBatchLSObserver extends :class:`~org.orekit.estimation.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.leastsquares.BatchLSObserver`
     """
     def __init__(self): ...
-    def evaluationPerformed(self, int: int, int2: int, orbitArray: typing.List[org.orekit.orbits.Orbit], parameterDriversList: org.orekit.utils.ParameterDriversList, parameterDriversList2: org.orekit.utils.ParameterDriversList, parameterDriversList3: org.orekit.utils.ParameterDriversList, estimationsProvider: org.orekit.estimation.measurements.EstimationsProvider, evaluation: org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation) -> None:
+    def evaluationPerformed(self, int: int, int2: int, orbitArray: typing.Union[typing.List[org.orekit.orbits.Orbit], jpype.JArray], parameterDriversList: org.orekit.utils.ParameterDriversList, parameterDriversList2: org.orekit.utils.ParameterDriversList, parameterDriversList3: org.orekit.utils.ParameterDriversList, estimationsProvider: org.orekit.estimation.measurements.EstimationsProvider, evaluation: org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation) -> None:
         """
             Notification callback for the end of each evaluation. Extension point for Python.
         
@@ -698,7 +706,7 @@ class PythonModelObserver(ModelObserver):
     """
     def __init__(self): ...
     def finalize(self) -> None: ...
-    def modelCalled(self, orbitArray: typing.List[org.orekit.orbits.Orbit], map: typing.Union[java.util.Map[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]], typing.Mapping[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]]]) -> None: ...
+    def modelCalled(self, orbitArray: typing.Union[typing.List[org.orekit.orbits.Orbit], jpype.JArray], map: typing.Union[java.util.Map[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]], typing.Mapping[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]]]) -> None: ...
     def pythonDecRef(self) -> None:
         """
             Part of JCC Python interface to object
@@ -793,7 +801,7 @@ class SequentialBatchLSEstimator(BatchLSEstimator):
     def __init__(self, sequentialGaussNewtonOptimizer: org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer, *propagatorBuilder: org.orekit.propagation.conversion.PropagatorBuilder): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.estimation.leastsquares")``.
 
     AbstractBatchLSModel: typing.Type[AbstractBatchLSModel]

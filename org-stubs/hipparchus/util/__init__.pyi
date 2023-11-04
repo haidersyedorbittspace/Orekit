@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import decimal
 import java.io
 import java.lang
@@ -5,6 +12,7 @@ import java.math
 import java.text
 import java.util
 import java.util.stream
+import jpype
 import org.hipparchus
 import org.hipparchus.exception
 import org.hipparchus.linear
@@ -183,13 +191,13 @@ class BigReal(org.hipparchus.FieldElement['BigReal'], java.lang.Comparable['BigR
     
     """
     @typing.overload
-    def __init__(self, charArray: typing.List[str]): ...
+    def __init__(self, charArray: typing.Union[typing.List[str], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, charArray: typing.List[str], int: int, int2: int): ...
+    def __init__(self, charArray: typing.Union[typing.List[str], jpype.JArray], int: int, int2: int): ...
     @typing.overload
-    def __init__(self, charArray: typing.List[str], int: int, int2: int, mathContext: java.math.MathContext): ...
+    def __init__(self, charArray: typing.Union[typing.List[str], jpype.JArray], int: int, int2: int, mathContext: java.math.MathContext): ...
     @typing.overload
-    def __init__(self, charArray: typing.List[str], mathContext: java.math.MathContext): ...
+    def __init__(self, charArray: typing.Union[typing.List[str], jpype.JArray], mathContext: java.math.MathContext): ...
     @typing.overload
     def __init__(self, double: float): ...
     @typing.overload
@@ -1149,7 +1157,7 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
     @typing.overload
     def linearCombination(self, double: float, binary64: 'Binary64', double2: float, binary642: 'Binary64', double3: float, binary643: 'Binary64', double4: float, binary644: 'Binary64') -> 'Binary64': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], binary64Array: typing.List['Binary64']) -> 'Binary64': ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], binary64Array: typing.Union[typing.List['Binary64'], jpype.JArray]) -> 'Binary64': ...
     @typing.overload
     def linearCombination(self, binary64: 'Binary64', binary642: 'Binary64', binary643: 'Binary64', binary644: 'Binary64') -> 'Binary64': ...
     @typing.overload
@@ -1157,7 +1165,7 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
     @typing.overload
     def linearCombination(self, binary64: 'Binary64', binary642: 'Binary64', binary643: 'Binary64', binary644: 'Binary64', binary645: 'Binary64', binary646: 'Binary64', binary647: 'Binary64', binary648: 'Binary64') -> 'Binary64': ...
     @typing.overload
-    def linearCombination(self, binary64Array: typing.List['Binary64'], binary64Array2: typing.List['Binary64']) -> 'Binary64': ...
+    def linearCombination(self, binary64Array: typing.Union[typing.List['Binary64'], jpype.JArray], binary64Array2: typing.Union[typing.List['Binary64'], jpype.JArray]) -> 'Binary64': ...
     def log(self) -> 'Binary64':
         """
             Natural logarithm.
@@ -1682,7 +1690,7 @@ class Blendable(typing.Generic[_Blendable__B]):
     """
     def blendArithmeticallyWith(self, b: _Blendable__B, double: float) -> _Blendable__B: ...
 
-class Combinations(java.lang.Iterable[typing.List[int]]):
+class Combinations(java.lang.Iterable[typing.MutableSequence[int]]):
     """
     public class Combinations extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<int[]>
     
@@ -1692,7 +1700,7 @@ class Combinations(java.lang.Iterable[typing.List[int]]):
             ` Combination @ Wikipedia <http://en.wikipedia.org/wiki/Combination>`
     """
     def __init__(self, int: int, int2: int): ...
-    def comparator(self) -> java.util.Comparator[typing.List[int]]:
+    def comparator(self) -> java.util.Comparator[typing.MutableSequence[int]]:
         """
             Defines a lexicographic ordering of combinations. The returned comparator allows to compare any two combinations that
             can be produced by this instance's :meth:`~org.hipparchus.util.Combinations.iterator`. Its :code:`compare(int[],int[])`
@@ -1728,7 +1736,7 @@ class Combinations(java.lang.Iterable[typing.List[int]]):
         
         """
         ...
-    def iterator(self) -> java.util.Iterator[typing.List[int]]:
+    def iterator(self) -> java.util.Iterator[typing.MutableSequence[int]]:
         """
         
             Specified by:
@@ -1785,7 +1793,7 @@ class CombinatoricsUtils:
     @staticmethod
     def checkBinomial(int: int, int2: int) -> None: ...
     @staticmethod
-    def combinationsIterator(int: int, int2: int) -> java.util.Iterator[typing.List[int]]:
+    def combinationsIterator(int: int, int2: int) -> java.util.Iterator[typing.MutableSequence[int]]:
         """
             Returns an iterator whose range is the k-element subsets of {0, ..., n - 1} represented as :code:`int[]` arrays.
         
@@ -1820,7 +1828,7 @@ class CombinatoricsUtils:
     def factorialLog(int: int) -> float: ...
     _partitions__T = typing.TypeVar('_partitions__T')  # <T>
     @staticmethod
-    def partitions(list: java.util.List[_partitions__T]) -> java.util.stream.Stream[typing.List[java.util.List[_partitions__T]]]: ...
+    def partitions(list: java.util.List[_partitions__T]) -> java.util.stream.Stream[typing.MutableSequence[java.util.List[_partitions__T]]]: ...
     _permutations__T = typing.TypeVar('_permutations__T')  # <T>
     @staticmethod
     def permutations(list: java.util.List[_permutations__T]) -> java.util.stream.Stream[java.util.List[_permutations__T]]: ...
@@ -4593,7 +4601,7 @@ class FieldTuple(org.hipparchus.CalculusFieldElement['FieldTuple'[_FieldTuple__T
         
         """
         ...
-    def getComponents(self) -> typing.List[_FieldTuple__T]:
+    def getComponents(self) -> typing.MutableSequence[_FieldTuple__T]:
         """
             Get all components of the tuple.
         
@@ -4646,7 +4654,7 @@ class FieldTuple(org.hipparchus.CalculusFieldElement['FieldTuple'[_FieldTuple__T
     @typing.overload
     def linearCombination(self, double: float, fieldTuple: 'FieldTuple'[_FieldTuple__T], double2: float, fieldTuple2: 'FieldTuple'[_FieldTuple__T], double3: float, fieldTuple3: 'FieldTuple'[_FieldTuple__T], double4: float, fieldTuple4: 'FieldTuple'[_FieldTuple__T]) -> 'FieldTuple'[_FieldTuple__T]: ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], fieldTupleArray: typing.List['FieldTuple'[_FieldTuple__T]]) -> 'FieldTuple'[_FieldTuple__T]: ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldTupleArray: typing.Union[typing.List['FieldTuple'[_FieldTuple__T]], jpype.JArray]) -> 'FieldTuple'[_FieldTuple__T]: ...
     @typing.overload
     def linearCombination(self, fieldTuple: 'FieldTuple'[_FieldTuple__T], fieldTuple2: 'FieldTuple'[_FieldTuple__T], fieldTuple3: 'FieldTuple'[_FieldTuple__T], fieldTuple4: 'FieldTuple'[_FieldTuple__T]) -> 'FieldTuple'[_FieldTuple__T]: ...
     @typing.overload
@@ -4654,7 +4662,7 @@ class FieldTuple(org.hipparchus.CalculusFieldElement['FieldTuple'[_FieldTuple__T
     @typing.overload
     def linearCombination(self, fieldTuple: 'FieldTuple'[_FieldTuple__T], fieldTuple2: 'FieldTuple'[_FieldTuple__T], fieldTuple3: 'FieldTuple'[_FieldTuple__T], fieldTuple4: 'FieldTuple'[_FieldTuple__T], fieldTuple5: 'FieldTuple'[_FieldTuple__T], fieldTuple6: 'FieldTuple'[_FieldTuple__T], fieldTuple7: 'FieldTuple'[_FieldTuple__T], fieldTuple8: 'FieldTuple'[_FieldTuple__T]) -> 'FieldTuple'[_FieldTuple__T]: ...
     @typing.overload
-    def linearCombination(self, fieldTupleArray: typing.List['FieldTuple'[_FieldTuple__T]], fieldTupleArray2: typing.List['FieldTuple'[_FieldTuple__T]]) -> 'FieldTuple'[_FieldTuple__T]: ...
+    def linearCombination(self, fieldTupleArray: typing.Union[typing.List['FieldTuple'[_FieldTuple__T]], jpype.JArray], fieldTupleArray2: typing.Union[typing.List['FieldTuple'[_FieldTuple__T]], jpype.JArray]) -> 'FieldTuple'[_FieldTuple__T]: ...
     def log(self) -> 'FieldTuple'[_FieldTuple__T]: ...
     def log10(self) -> 'FieldTuple'[_FieldTuple__T]: ...
     def log1p(self) -> 'FieldTuple'[_FieldTuple__T]: ...
@@ -5033,7 +5041,7 @@ class KthSelector(java.io.Serializable):
         
         """
         ...
-    def select(self, doubleArray: typing.List[float], intArray: typing.List[int], int2: int) -> float:
+    def select(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray], int2: int) -> float:
         """
             Select K :sup:`th` value in the array.
         
@@ -5060,7 +5068,7 @@ class MathArrays:
     _buildArray_2__T = typing.TypeVar('_buildArray_2__T', bound=org.hipparchus.FieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def buildArray(field: org.hipparchus.Field[_buildArray_0__T], int: int) -> typing.List[_buildArray_0__T]:
+    def buildArray(field: org.hipparchus.Field[_buildArray_0__T], int: int) -> typing.MutableSequence[_buildArray_0__T]:
         """
             Build an array of elements.
         
@@ -5107,15 +5115,15 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def buildArray(field: org.hipparchus.Field[_buildArray_1__T], int: int, int2: int) -> typing.List[typing.List[_buildArray_1__T]]: ...
+    def buildArray(field: org.hipparchus.Field[_buildArray_1__T], int: int, int2: int) -> typing.MutableSequence[typing.MutableSequence[_buildArray_1__T]]: ...
     @typing.overload
     @staticmethod
-    def buildArray(field: org.hipparchus.Field[_buildArray_2__T], int: int, int2: int, int3: int) -> typing.List[typing.List[typing.List[_buildArray_2__T]]]: ...
+    def buildArray(field: org.hipparchus.Field[_buildArray_2__T], int: int, int2: int, int3: int) -> typing.MutableSequence[typing.MutableSequence[typing.MutableSequence[_buildArray_2__T]]]: ...
     _checkEqualLength_2__T = typing.TypeVar('_checkEqualLength_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _checkEqualLength_5__T = typing.TypeVar('_checkEqualLength_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def checkEqualLength(doubleArray: typing.List[float], doubleArray2: typing.List[float], boolean: bool) -> bool:
+    def checkEqualLength(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], boolean: bool) -> bool:
         """
             Check that both arrays have the same length.
         
@@ -5147,10 +5155,10 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def checkEqualLength(intArray: typing.List[int], intArray2: typing.List[int], boolean: bool) -> bool: ...
+    def checkEqualLength(intArray: typing.Union[typing.List[int], jpype.JArray], intArray2: typing.Union[typing.List[int], jpype.JArray], boolean: bool) -> bool: ...
     @typing.overload
     @staticmethod
-    def checkEqualLength(tArray: typing.List[_checkEqualLength_2__T], tArray2: typing.List[_checkEqualLength_2__T], boolean: bool) -> bool:
+    def checkEqualLength(tArray: typing.Union[typing.List[_checkEqualLength_2__T], jpype.JArray], tArray2: typing.Union[typing.List[_checkEqualLength_2__T], jpype.JArray], boolean: bool) -> bool:
         """
             Check that both arrays have the same length.
         
@@ -5172,7 +5180,7 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def checkEqualLength(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> None:
+    def checkEqualLength(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Check that both arrays have the same length.
         
@@ -5197,10 +5205,10 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def checkEqualLength(intArray: typing.List[int], intArray2: typing.List[int]) -> None: ...
+    def checkEqualLength(intArray: typing.Union[typing.List[int], jpype.JArray], intArray2: typing.Union[typing.List[int], jpype.JArray]) -> None: ...
     @typing.overload
     @staticmethod
-    def checkEqualLength(tArray: typing.List[_checkEqualLength_5__T], tArray2: typing.List[_checkEqualLength_5__T]) -> None:
+    def checkEqualLength(tArray: typing.Union[typing.List[_checkEqualLength_5__T], jpype.JArray], tArray2: typing.Union[typing.List[_checkEqualLength_5__T], jpype.JArray]) -> None:
         """
             Check that both arrays have the same length.
         
@@ -5218,43 +5226,43 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def checkNonNegative(longArray: typing.List[int]) -> None: ...
+    def checkNonNegative(longArray: typing.Union[typing.List[int], jpype.JArray]) -> None: ...
     @typing.overload
     @staticmethod
-    def checkNonNegative(longArray: typing.List[typing.List[int]]) -> None: ...
+    def checkNonNegative(longArray: typing.Union[typing.List[typing.MutableSequence[int]], jpype.JArray]) -> None: ...
     @staticmethod
-    def checkNotNaN(doubleArray: typing.List[float]) -> None: ...
+    def checkNotNaN(doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     _checkOrder_1__T = typing.TypeVar('_checkOrder_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _checkOrder_4__T = typing.TypeVar('_checkOrder_4__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _checkOrder_5__T = typing.TypeVar('_checkOrder_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def checkOrder(doubleArray: typing.List[float], orderDirection: 'MathArrays.OrderDirection', boolean: bool, boolean2: bool) -> bool: ...
+    def checkOrder(doubleArray: typing.Union[typing.List[float], jpype.JArray], orderDirection: 'MathArrays.OrderDirection', boolean: bool, boolean2: bool) -> bool: ...
     @typing.overload
     @staticmethod
-    def checkOrder(tArray: typing.List[_checkOrder_1__T], orderDirection: 'MathArrays.OrderDirection', boolean: bool, boolean2: bool) -> bool: ...
+    def checkOrder(tArray: typing.Union[typing.List[_checkOrder_1__T], jpype.JArray], orderDirection: 'MathArrays.OrderDirection', boolean: bool, boolean2: bool) -> bool: ...
     @typing.overload
     @staticmethod
-    def checkOrder(doubleArray: typing.List[float]) -> None: ...
+    def checkOrder(doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     @typing.overload
     @staticmethod
-    def checkOrder(doubleArray: typing.List[float], orderDirection: 'MathArrays.OrderDirection', boolean: bool) -> None: ...
+    def checkOrder(doubleArray: typing.Union[typing.List[float], jpype.JArray], orderDirection: 'MathArrays.OrderDirection', boolean: bool) -> None: ...
     @typing.overload
     @staticmethod
-    def checkOrder(tArray: typing.List[_checkOrder_4__T]) -> None: ...
+    def checkOrder(tArray: typing.Union[typing.List[_checkOrder_4__T], jpype.JArray]) -> None: ...
     @typing.overload
     @staticmethod
-    def checkOrder(tArray: typing.List[_checkOrder_5__T], orderDirection: 'MathArrays.OrderDirection', boolean: bool) -> None: ...
+    def checkOrder(tArray: typing.Union[typing.List[_checkOrder_5__T], jpype.JArray], orderDirection: 'MathArrays.OrderDirection', boolean: bool) -> None: ...
     @staticmethod
-    def checkPositive(doubleArray: typing.List[float]) -> None: ...
+    def checkPositive(doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     @staticmethod
-    def checkRectangular(longArray: typing.List[typing.List[int]]) -> None: ...
+    def checkRectangular(longArray: typing.Union[typing.List[typing.MutableSequence[int]], jpype.JArray]) -> None: ...
     @staticmethod
-    def concatenate(*doubleArray: typing.List[float]) -> typing.List[float]: ...
+    def concatenate(*doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     @staticmethod
-    def convolve(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> typing.List[float]: ...
+    def convolve(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     @staticmethod
-    def cosAngle(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> float:
+    def cosAngle(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Calculates the cosine of the angle between two vectors.
         
@@ -5270,35 +5278,35 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def distance(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> float: ...
+    def distance(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
     @staticmethod
-    def distance(intArray: typing.List[int], intArray2: typing.List[int]) -> float: ...
+    def distance(intArray: typing.Union[typing.List[int], jpype.JArray], intArray2: typing.Union[typing.List[int], jpype.JArray]) -> float: ...
     @typing.overload
     @staticmethod
-    def distance1(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> float: ...
+    def distance1(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
     @staticmethod
-    def distance1(intArray: typing.List[int], intArray2: typing.List[int]) -> int: ...
+    def distance1(intArray: typing.Union[typing.List[int], jpype.JArray], intArray2: typing.Union[typing.List[int], jpype.JArray]) -> int: ...
     @typing.overload
     @staticmethod
-    def distanceInf(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> float: ...
+    def distanceInf(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
     @staticmethod
-    def distanceInf(intArray: typing.List[int], intArray2: typing.List[int]) -> int: ...
+    def distanceInf(intArray: typing.Union[typing.List[int], jpype.JArray], intArray2: typing.Union[typing.List[int], jpype.JArray]) -> int: ...
     @staticmethod
-    def ebeAdd(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> typing.List[float]: ...
+    def ebeAdd(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     @staticmethod
-    def ebeDivide(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> typing.List[float]: ...
+    def ebeDivide(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     @staticmethod
-    def ebeMultiply(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> typing.List[float]: ...
+    def ebeMultiply(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     @staticmethod
-    def ebeSubtract(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> typing.List[float]: ...
+    def ebeSubtract(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     @typing.overload
     def equals(self, object: typing.Any) -> bool: ...
     @typing.overload
     @staticmethod
-    def equals(byteArray: typing.List[int], byteArray2: typing.List[int]) -> bool:
+    def equals(byteArray: typing.Union[typing.List[int], jpype.JArray, bytes], byteArray2: typing.Union[typing.List[int], jpype.JArray, bytes]) -> bool:
         """
             Returns true iff both arguments are null or have same dimensions and all their elements are equal as defined by
             :meth:`~org.hipparchus.util.Precision.equals`.
@@ -5361,22 +5369,22 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def equals(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> bool: ...
+    def equals(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> bool: ...
     @typing.overload
     @staticmethod
-    def equals(floatArray: typing.List[float], floatArray2: typing.List[float]) -> bool: ...
+    def equals(floatArray: typing.Union[typing.List[float], jpype.JArray], floatArray2: typing.Union[typing.List[float], jpype.JArray]) -> bool: ...
     @typing.overload
     @staticmethod
-    def equals(intArray: typing.List[int], intArray2: typing.List[int]) -> bool: ...
+    def equals(intArray: typing.Union[typing.List[int], jpype.JArray], intArray2: typing.Union[typing.List[int], jpype.JArray]) -> bool: ...
     @typing.overload
     @staticmethod
-    def equals(longArray: typing.List[int], longArray2: typing.List[int]) -> bool: ...
+    def equals(longArray: typing.Union[typing.List[int], jpype.JArray], longArray2: typing.Union[typing.List[int], jpype.JArray]) -> bool: ...
     @typing.overload
     @staticmethod
-    def equals(shortArray: typing.List[int], shortArray2: typing.List[int]) -> bool: ...
+    def equals(shortArray: typing.Union[typing.List[int], jpype.JArray], shortArray2: typing.Union[typing.List[int], jpype.JArray]) -> bool: ...
     @typing.overload
     @staticmethod
-    def equalsIncludingNaN(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> bool:
+    def equalsIncludingNaN(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> bool:
         """
             Returns true iff both arguments are null or have same dimensions and all their elements are equal as defined by
             :meth:`~org.hipparchus.util.Precision.equalsIncludingNaN`.
@@ -5403,11 +5411,11 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def equalsIncludingNaN(floatArray: typing.List[float], floatArray2: typing.List[float]) -> bool: ...
+    def equalsIncludingNaN(floatArray: typing.Union[typing.List[float], jpype.JArray], floatArray2: typing.Union[typing.List[float], jpype.JArray]) -> bool: ...
     _isMonotonic_1__T = typing.TypeVar('_isMonotonic_1__T', bound=java.lang.Comparable)  # <T>
     @typing.overload
     @staticmethod
-    def isMonotonic(doubleArray: typing.List[float], orderDirection: 'MathArrays.OrderDirection', boolean: bool) -> bool:
+    def isMonotonic(doubleArray: typing.Union[typing.List[float], jpype.JArray], orderDirection: 'MathArrays.OrderDirection', boolean: bool) -> bool:
         """
             Check that an array is monotonically increasing or decreasing.
         
@@ -5424,7 +5432,7 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def isMonotonic(tArray: typing.List[_isMonotonic_1__T], orderDirection: 'MathArrays.OrderDirection', boolean: bool) -> bool:
+    def isMonotonic(tArray: typing.Union[typing.List[_isMonotonic_1__T], jpype.JArray], orderDirection: 'MathArrays.OrderDirection', boolean: bool) -> bool:
         """
             Check that an array is monotonically increasing or decreasing.
         
@@ -5518,9 +5526,9 @@ class MathArrays:
     def linearCombination(double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float) -> float: ...
     @typing.overload
     @staticmethod
-    def linearCombination(doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> float: ...
+    def linearCombination(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @staticmethod
-    def natural(int: int) -> typing.List[int]:
+    def natural(int: int) -> typing.MutableSequence[int]:
         """
             Returns an array representing the natural number :code:`n`.
         
@@ -5534,9 +5542,9 @@ class MathArrays:
         """
         ...
     @staticmethod
-    def normalizeArray(doubleArray: typing.List[float], double2: float) -> typing.List[float]: ...
+    def normalizeArray(doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float) -> typing.MutableSequence[float]: ...
     @staticmethod
-    def safeNorm(doubleArray: typing.List[float]) -> float:
+    def safeNorm(doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Returns the Cartesian norm (2-norm), handling both overflow and underflow. Translation of the minpack enorm subroutine.
         
@@ -5579,7 +5587,7 @@ class MathArrays:
         """
         ...
     @staticmethod
-    def scale(double: float, doubleArray: typing.List[float]) -> typing.List[float]:
+    def scale(double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Create a copy of an array scaled by a value.
         
@@ -5594,7 +5602,7 @@ class MathArrays:
         """
         ...
     @staticmethod
-    def scaleInPlace(double: float, doubleArray: typing.List[float]) -> None:
+    def scaleInPlace(double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Multiply each element of an array by a value.
         
@@ -5608,7 +5616,7 @@ class MathArrays:
         """
         ...
     @staticmethod
-    def sequence(int: int, int2: int, int3: int) -> typing.List[int]:
+    def sequence(int: int, int2: int, int3: int) -> typing.MutableSequence[int]:
         """
             Returns an array of :code:`size` integers starting at :code:`start`, skipping :code:`stride` numbers.
         
@@ -5626,7 +5634,7 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def shuffle(intArray: typing.List[int]) -> None:
+    def shuffle(intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Shuffle the entries of the given array.
         
@@ -5641,7 +5649,7 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def shuffle(intArray: typing.List[int], int2: int, position: 'MathArrays.Position') -> None:
+    def shuffle(intArray: typing.Union[typing.List[int], jpype.JArray], int2: int, position: 'MathArrays.Position') -> None:
         """
             Shuffle the entries of the given array. The :code:`start` and :code:`pos` parameters select which portion of the array
             is randomized and which is left untouched.
@@ -5672,10 +5680,10 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def shuffle(intArray: typing.List[int], int2: int, position: 'MathArrays.Position', randomGenerator: org.hipparchus.random.RandomGenerator) -> None: ...
+    def shuffle(intArray: typing.Union[typing.List[int], jpype.JArray], int2: int, position: 'MathArrays.Position', randomGenerator: org.hipparchus.random.RandomGenerator) -> None: ...
     @typing.overload
     @staticmethod
-    def shuffle(intArray: typing.List[int], randomGenerator: org.hipparchus.random.RandomGenerator) -> None:
+    def shuffle(intArray: typing.Union[typing.List[int], jpype.JArray], randomGenerator: org.hipparchus.random.RandomGenerator) -> None:
         """
             Shuffle the entries of the given array.
         
@@ -5690,12 +5698,12 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def sortInPlace(doubleArray: typing.List[float], *doubleArray2: typing.List[float]) -> None: ...
+    def sortInPlace(doubleArray: typing.Union[typing.List[float], jpype.JArray], *doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     @typing.overload
     @staticmethod
-    def sortInPlace(doubleArray: typing.List[float], orderDirection: 'MathArrays.OrderDirection', *doubleArray2: typing.List[float]) -> None: ...
+    def sortInPlace(doubleArray: typing.Union[typing.List[float], jpype.JArray], orderDirection: 'MathArrays.OrderDirection', *doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     @staticmethod
-    def unique(doubleArray: typing.List[float]) -> typing.List[float]:
+    def unique(doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Returns an array consisting of the unique values in :code:`data`. The return array is sorted in descending order. Empty
             arrays are allowed, but null arrays result in NullPointerException. Infinities are allowed. NaN values are allowed with
@@ -5716,21 +5724,21 @@ class MathArrays:
         ...
     @typing.overload
     @staticmethod
-    def verifyValues(doubleArray: typing.List[float], doubleArray2: typing.List[float], int: int, int2: int) -> bool: ...
+    def verifyValues(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> bool: ...
     @typing.overload
     @staticmethod
-    def verifyValues(doubleArray: typing.List[float], doubleArray2: typing.List[float], int: int, int2: int, boolean: bool) -> bool: ...
+    def verifyValues(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int, boolean: bool) -> bool: ...
     @typing.overload
     @staticmethod
-    def verifyValues(doubleArray: typing.List[float], int: int, int2: int) -> bool: ...
+    def verifyValues(doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> bool: ...
     @typing.overload
     @staticmethod
-    def verifyValues(doubleArray: typing.List[float], int: int, int2: int, boolean: bool) -> bool: ...
+    def verifyValues(doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int, boolean: bool) -> bool: ...
     class Function:
         @typing.overload
-        def evaluate(self, doubleArray: typing.List[float]) -> float: ...
+        def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
         @typing.overload
-        def evaluate(self, doubleArray: typing.List[float], int: int, int2: int) -> float: ...
+        def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> float: ...
     class OrderDirection(java.lang.Enum['MathArrays.OrderDirection']):
         INCREASING: typing.ClassVar['MathArrays.OrderDirection'] = ...
         DECREASING: typing.ClassVar['MathArrays.OrderDirection'] = ...
@@ -5742,7 +5750,7 @@ class MathArrays:
         @staticmethod
         def valueOf(string: str) -> 'MathArrays.OrderDirection': ...
         @staticmethod
-        def values() -> typing.List['MathArrays.OrderDirection']: ...
+        def values() -> typing.MutableSequence['MathArrays.OrderDirection']: ...
     class Position(java.lang.Enum['MathArrays.Position']):
         HEAD: typing.ClassVar['MathArrays.Position'] = ...
         TAIL: typing.ClassVar['MathArrays.Position'] = ...
@@ -5754,7 +5762,7 @@ class MathArrays:
         @staticmethod
         def valueOf(string: str) -> 'MathArrays.Position': ...
         @staticmethod
-        def values() -> typing.List['MathArrays.Position']: ...
+        def values() -> typing.MutableSequence['MathArrays.Position']: ...
 
 _MathUtils__FieldSumAndResidual__T = typing.TypeVar('_MathUtils__FieldSumAndResidual__T', bound=org.hipparchus.FieldElement)  # <T>
 class MathUtils:
@@ -5820,7 +5828,7 @@ class MathUtils:
     def checkFinite(double: float) -> None: ...
     @typing.overload
     @staticmethod
-    def checkFinite(doubleArray: typing.List[float]) -> None: ...
+    def checkFinite(doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     @typing.overload
     @staticmethod
     def checkNotNull(object: typing.Any) -> None: ...
@@ -5913,7 +5921,7 @@ class MathUtils:
         ...
     @typing.overload
     @staticmethod
-    def hash(doubleArray: typing.List[float]) -> int: ...
+    def hash(doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> int: ...
     _max__T = typing.TypeVar('_max__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
     def max(t: _max__T, t2: _max__T) -> _max__T:
@@ -6115,7 +6123,7 @@ class MultidimensionalCounter(java.lang.Iterable[int]):
     """
     def __init__(self, *int: int): ...
     def getCount(self, *int: int) -> int: ...
-    def getCounts(self, int: int) -> typing.List[int]: ...
+    def getCounts(self, int: int) -> typing.MutableSequence[int]: ...
     def getDimension(self) -> int:
         """
             Get the number of dimensions of the multidimensional counter.
@@ -6136,7 +6144,7 @@ class MultidimensionalCounter(java.lang.Iterable[int]):
         
         """
         ...
-    def getSizes(self) -> typing.List[int]:
+    def getSizes(self) -> typing.MutableSequence[int]:
         """
             Get the number of multidimensional counter slots in each dimension.
         
@@ -6175,7 +6183,7 @@ class MultidimensionalCounter(java.lang.Iterable[int]):
         def getCount(self) -> int: ...
         @typing.overload
         def getCount(self, int: int) -> int: ...
-        def getCounts(self) -> typing.List[int]: ...
+        def getCounts(self) -> typing.MutableSequence[int]: ...
         def hasNext(self) -> bool: ...
         def next(self) -> int: ...
         def remove(self) -> None: ...
@@ -6519,7 +6527,7 @@ class PivotingStrategy(java.lang.Enum['PivotingStrategy']):
     """
     CENTRAL: typing.ClassVar['PivotingStrategy'] = ...
     MEDIAN_OF_3: typing.ClassVar['PivotingStrategy'] = ...
-    def pivotIndex(self, doubleArray: typing.List[float], int: int, int2: int) -> int: ...
+    def pivotIndex(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> int: ...
     _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
     @typing.overload
     @staticmethod
@@ -6545,7 +6553,7 @@ class PivotingStrategy(java.lang.Enum['PivotingStrategy']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['PivotingStrategy']:
+    def values() -> typing.MutableSequence['PivotingStrategy']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -7001,7 +7009,7 @@ class ResizableDoubleArray(java.io.Serializable):
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
@@ -7040,7 +7048,7 @@ class ResizableDoubleArray(java.io.Serializable):
         
         """
         ...
-    def addElements(self, doubleArray: typing.List[float]) -> None:
+    def addElements(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Adds several element to the end of this expandable array.
         
@@ -7149,7 +7157,7 @@ class ResizableDoubleArray(java.io.Serializable):
         
         """
         ...
-    def getElements(self) -> typing.List[float]:
+    def getElements(self) -> typing.MutableSequence[float]:
         """
             Returns a double array containing the elements of this ResizableArray.
         
@@ -7243,9 +7251,9 @@ class ResizableDoubleArray(java.io.Serializable):
         @staticmethod
         def valueOf(string: str) -> 'ResizableDoubleArray.ExpansionMode': ...
         @staticmethod
-        def values() -> typing.List['ResizableDoubleArray.ExpansionMode']: ...
+        def values() -> typing.MutableSequence['ResizableDoubleArray.ExpansionMode']: ...
 
-class RosenNumberPartitionIterator(java.util.Iterator[typing.List[int]]):
+class RosenNumberPartitionIterator(java.util.Iterator[typing.MutableSequence[int]]):
     """
     public class RosenNumberPartitionIterator extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator?is`<int[]>
     
@@ -7273,7 +7281,7 @@ class RosenNumberPartitionIterator(java.util.Iterator[typing.List[int]]):
         
         """
         ...
-    def next(self) -> typing.List[int]:
+    def next(self) -> typing.MutableSequence[int]:
         """
         
             Specified by:
@@ -7836,7 +7844,7 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
         
         """
         ...
-    def getComponents(self) -> typing.List[float]:
+    def getComponents(self) -> typing.MutableSequence[float]:
         """
             Get all components of the tuple.
         
@@ -8053,7 +8061,7 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
     @typing.overload
     def linearCombination(self, double: float, tuple: 'Tuple', double2: float, tuple2: 'Tuple', double3: float, tuple3: 'Tuple', double4: float, tuple4: 'Tuple') -> 'Tuple': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], tupleArray: typing.List['Tuple']) -> 'Tuple': ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], tupleArray: typing.Union[typing.List['Tuple'], jpype.JArray]) -> 'Tuple': ...
     @typing.overload
     def linearCombination(self, tuple: 'Tuple', tuple2: 'Tuple', tuple3: 'Tuple', tuple4: 'Tuple') -> 'Tuple': ...
     @typing.overload
@@ -8061,7 +8069,7 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
     @typing.overload
     def linearCombination(self, tuple: 'Tuple', tuple2: 'Tuple', tuple3: 'Tuple', tuple4: 'Tuple', tuple5: 'Tuple', tuple6: 'Tuple', tuple7: 'Tuple', tuple8: 'Tuple') -> 'Tuple': ...
     @typing.overload
-    def linearCombination(self, tupleArray: typing.List['Tuple'], tupleArray2: typing.List['Tuple']) -> 'Tuple': ...
+    def linearCombination(self, tupleArray: typing.Union[typing.List['Tuple'], jpype.JArray], tupleArray2: typing.Union[typing.List['Tuple'], jpype.JArray]) -> 'Tuple': ...
     def log(self) -> 'Tuple':
         """
             Natural logarithm.
@@ -8488,7 +8496,7 @@ class UnscentedTransformProvider:
         
         """
         ...
-    def unscentedTransform(self, realVector: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix) -> typing.List[org.hipparchus.linear.RealVector]:
+    def unscentedTransform(self, realVector: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
         """
             Perform the unscented transform from a state and its covariance.
         
@@ -8513,7 +8521,7 @@ class AbstractUnscentedTransform(UnscentedTransformProvider):
             2.2
     """
     def __init__(self, int: int): ...
-    def unscentedTransform(self, realVector: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix) -> typing.List[org.hipparchus.linear.RealVector]:
+    def unscentedTransform(self, realVector: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
         """
             Perform the unscented transform from a state and its covariance.
         
@@ -8668,7 +8676,7 @@ class MerweUnscentedTransform(AbstractUnscentedTransform):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.util")``.
 
     AbstractUnscentedTransform: typing.Type[AbstractUnscentedTransform]

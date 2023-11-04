@@ -1,3 +1,11 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis.differentiation
 import org.hipparchus.analysis.function
@@ -95,7 +103,7 @@ class CalculusFieldMultivariateMatrixFunction(typing.Generic[_CalculusFieldMulti
         Also see:
             :class:`~org.hipparchus.analysis.MultivariateMatrixFunction`
     """
-    def value(self, *t: _CalculusFieldMultivariateMatrixFunction__T) -> typing.List[typing.List[_CalculusFieldMultivariateMatrixFunction__T]]:
+    def value(self, *t: _CalculusFieldMultivariateMatrixFunction__T) -> typing.MutableSequence[typing.MutableSequence[_CalculusFieldMultivariateMatrixFunction__T]]:
         """
             Compute the value of the function.
         
@@ -122,7 +130,7 @@ class CalculusFieldMultivariateVectorFunction(typing.Generic[_CalculusFieldMulti
         Also see:
             :class:`~org.hipparchus.analysis.MultivariateVectorFunction`
     """
-    def value(self, *t: _CalculusFieldMultivariateVectorFunction__T) -> typing.List[_CalculusFieldMultivariateVectorFunction__T]:
+    def value(self, *t: _CalculusFieldMultivariateVectorFunction__T) -> typing.MutableSequence[_CalculusFieldMultivariateVectorFunction__T]:
         """
             Compute the value of the function.
         
@@ -219,7 +227,7 @@ class CalculusFieldUnivariateMatrixFunction(typing.Generic[_CalculusFieldUnivari
         Since:
             1.3
     """
-    def value(self, t: _CalculusFieldUnivariateMatrixFunction__T) -> typing.List[typing.List[_CalculusFieldUnivariateMatrixFunction__T]]:
+    def value(self, t: _CalculusFieldUnivariateMatrixFunction__T) -> typing.MutableSequence[typing.MutableSequence[_CalculusFieldUnivariateMatrixFunction__T]]:
         """
             Compute the value for the function.
         
@@ -243,7 +251,7 @@ class CalculusFieldUnivariateVectorFunction(typing.Generic[_CalculusFieldUnivari
         Since:
             1.3
     """
-    def value(self, t: _CalculusFieldUnivariateVectorFunction__T) -> typing.List[_CalculusFieldUnivariateVectorFunction__T]:
+    def value(self, t: _CalculusFieldUnivariateVectorFunction__T) -> typing.MutableSequence[_CalculusFieldUnivariateVectorFunction__T]:
         """
             Compute the value for the function.
         
@@ -364,7 +372,7 @@ class FieldMultivariateMatrixFunction:
         """
         ...
     _value__T = typing.TypeVar('_value__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def value(self, *t: _value__T) -> typing.List[typing.List[_value__T]]:
+    def value(self, *t: _value__T) -> typing.MutableSequence[typing.MutableSequence[_value__T]]:
         """
             Compute the value of the function.
         
@@ -405,7 +413,7 @@ class FieldMultivariateVectorFunction:
         """
         ...
     _value__T = typing.TypeVar('_value__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def value(self, *t: _value__T) -> typing.List[_value__T]:
+    def value(self, *t: _value__T) -> typing.MutableSequence[_value__T]:
         """
             Compute the value of the function.
         
@@ -492,7 +500,7 @@ class FieldUnivariateMatrixFunction:
         """
         ...
     _value__T = typing.TypeVar('_value__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def value(self, t: _value__T) -> typing.List[typing.List[_value__T]]:
+    def value(self, t: _value__T) -> typing.MutableSequence[typing.MutableSequence[_value__T]]:
         """
             Compute the value for the function.
         
@@ -530,7 +538,7 @@ class FieldUnivariateVectorFunction:
         """
         ...
     _value__T = typing.TypeVar('_value__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def value(self, t: _value__T) -> typing.List[_value__T]:
+    def value(self, t: _value__T) -> typing.MutableSequence[_value__T]:
         """
             Compute the value for the function.
         
@@ -667,7 +675,7 @@ class FunctionUtils:
     def compose(*univariateDifferentiableFunction: org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction) -> org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction: ...
     @typing.overload
     @staticmethod
-    def derivative(multivariateDifferentiableFunction: org.hipparchus.analysis.differentiation.MultivariateDifferentiableFunction, intArray: typing.List[int]) -> 'MultivariateFunction':
+    def derivative(multivariateDifferentiableFunction: org.hipparchus.analysis.differentiation.MultivariateDifferentiableFunction, intArray: typing.Union[typing.List[int], jpype.JArray]) -> 'MultivariateFunction':
         """
             Convert an :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction` to an
             :class:`~org.hipparchus.analysis.UnivariateFunction` computing n :sup:`th` order derivative.
@@ -768,7 +776,7 @@ class FunctionUtils:
     @staticmethod
     def multiply(*univariateDifferentiableFunction: org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction) -> org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction: ...
     @staticmethod
-    def sample(univariateFunction: 'UnivariateFunction', double: float, double2: float, int: int) -> typing.List[float]: ...
+    def sample(univariateFunction: 'UnivariateFunction', double: float, double2: float, int: int) -> typing.MutableSequence[float]: ...
     @typing.overload
     @staticmethod
     def toDifferentiable(multivariateFunction: 'MultivariateFunction', multivariateVectorFunction: 'MultivariateVectorFunction') -> org.hipparchus.analysis.differentiation.MultivariateDifferentiableFunction:
@@ -834,7 +842,7 @@ class MultivariateFunction:
     
         An interface representing a multivariate real function.
     """
-    def value(self, doubleArray: typing.List[float]) -> float:
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Compute the value for the function at the given point.
         
@@ -860,7 +868,7 @@ class MultivariateMatrixFunction:
     
         An interface representing a multivariate matrix function.
     """
-    def value(self, doubleArray: typing.List[float]) -> typing.List[typing.List[float]]: ...
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
 
 class MultivariateVectorFunction:
     """
@@ -868,7 +876,7 @@ class MultivariateVectorFunction:
     
         An interface representing a multivariate vectorial function.
     """
-    def value(self, doubleArray: typing.List[float]) -> typing.List[float]: ...
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
 
 class ParametricUnivariateFunction:
     """
@@ -876,7 +884,7 @@ class ParametricUnivariateFunction:
     
         An interface representing a real function that depends on one independent variable plus some extra parameters.
     """
-    def gradient(self, double: float, *double2: float) -> typing.List[float]:
+    def gradient(self, double: float, *double2: float) -> typing.MutableSequence[float]:
         """
             Compute the gradient of the function with respect to its parameters.
         
@@ -1000,7 +1008,7 @@ class UnivariateMatrixFunction:
     
         An interface representing a univariate matrix function.
     """
-    def value(self, double: float) -> typing.List[typing.List[float]]:
+    def value(self, double: float) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Compute the value for the function.
         
@@ -1020,7 +1028,7 @@ class UnivariateVectorFunction:
     
         An interface representing a univariate vectorial function.
     """
-    def value(self, double: float) -> typing.List[float]:
+    def value(self, double: float) -> typing.MutableSequence[float]:
         """
             Compute the value for the function.
         
@@ -1104,7 +1112,7 @@ class PythonUnivariateFunction(UnivariateFunction):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.analysis")``.
 
     BivariateFunction: typing.Type[BivariateFunction]

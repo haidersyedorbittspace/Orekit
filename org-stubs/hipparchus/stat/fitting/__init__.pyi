@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.net
 import java.util
+import jpype
 import jpype.protocol
 import org.hipparchus.distribution.continuous
 import org.hipparchus.distribution.multivariate
@@ -128,7 +136,7 @@ class EmpiricalDistribution(org.hipparchus.distribution.continuous.AbstractRealD
         """
         ...
     def getBinStats(self) -> java.util.List[org.hipparchus.stat.descriptive.StreamingStatistics]: ...
-    def getGeneratorUpperBounds(self) -> typing.List[float]:
+    def getGeneratorUpperBounds(self) -> typing.MutableSequence[float]:
         """
         
             Returns a fresh copy of the array of upper bounds of the subintervals of [0,1] used in generating data from the
@@ -168,7 +176,7 @@ class EmpiricalDistribution(org.hipparchus.distribution.continuous.AbstractRealD
         ...
     def getSupportLowerBound(self) -> float: ...
     def getSupportUpperBound(self) -> float: ...
-    def getUpperBounds(self) -> typing.List[float]:
+    def getUpperBounds(self) -> typing.MutableSequence[float]:
         """
         
             Returns a fresh copy of the array of upper bounds for the bins. Bins are:
@@ -195,7 +203,7 @@ class EmpiricalDistribution(org.hipparchus.distribution.continuous.AbstractRealD
         ...
     def isSupportConnected(self) -> bool: ...
     @typing.overload
-    def load(self, doubleArray: typing.List[float]) -> None: ...
+    def load(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     @typing.overload
     def load(self, file: typing.Union[java.io.File, jpype.protocol.SupportsPath]) -> None: ...
     @typing.overload
@@ -233,9 +241,9 @@ class MultivariateNormalMixtureExpectationMaximization:
         cases) but it is **not** based on Mixtools code at all. The discussion of the origin of this class can be seen in the
         comments of the :class:`~org.hipparchus.stat.fitting.https:.issues.apache.org.jira.browse.MATH` JIRA issue.
     """
-    def __init__(self, doubleArray: typing.List[typing.List[float]]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     @staticmethod
-    def estimate(doubleArray: typing.List[typing.List[float]], int: int) -> org.hipparchus.distribution.multivariate.MixtureMultivariateNormalDistribution: ...
+    def estimate(doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], int: int) -> org.hipparchus.distribution.multivariate.MixtureMultivariateNormalDistribution: ...
     @typing.overload
     def fit(self, mixtureMultivariateNormalDistribution: org.hipparchus.distribution.multivariate.MixtureMultivariateNormalDistribution) -> None: ...
     @typing.overload
@@ -262,7 +270,7 @@ class MultivariateNormalMixtureExpectationMaximization:
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.stat.fitting")``.
 
     EmpiricalDistribution: typing.Type[EmpiricalDistribution]

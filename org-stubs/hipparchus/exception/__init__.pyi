@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
@@ -56,7 +63,7 @@ class LocalizedException:
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -394,7 +401,7 @@ class LocalizedCoreFormats(java.lang.Enum['LocalizedCoreFormats'], Localizable):
         """
         ...
     @staticmethod
-    def values() -> typing.List['LocalizedCoreFormats']:
+    def values() -> typing.MutableSequence['LocalizedCoreFormats']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -490,7 +497,7 @@ class MathRuntimeException(java.lang.RuntimeException, LocalizedException):
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -577,7 +584,7 @@ class NullArgumentException(java.lang.NullPointerException, LocalizedException):
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -638,7 +645,7 @@ class MathIllegalStateException(MathRuntimeException):
     def __init__(self, localizable: Localizable, *object: typing.Any): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.exception")``.
 
     DummyLocalizable: typing.Type[DummyLocalizable]

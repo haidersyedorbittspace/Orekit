@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
@@ -161,7 +168,7 @@ class AdditionalStateProvider:
         Also see:
             :class:`~org.orekit.propagation.Propagator`, :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
     """
-    def getAdditionalState(self, spacecraftState: 'SpacecraftState') -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: 'SpacecraftState') -> typing.MutableSequence[float]:
         """
             Get the additional state.
         
@@ -313,7 +320,7 @@ class FieldAdditionalStateProvider(typing.Generic[_FieldAdditionalStateProvider_
             :class:`~org.orekit.propagation.FieldPropagator`,
             :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`
     """
-    def getAdditionalState(self, fieldSpacecraftState: 'FieldSpacecraftState'[_FieldAdditionalStateProvider__T]) -> typing.List[_FieldAdditionalStateProvider__T]: ...
+    def getAdditionalState(self, fieldSpacecraftState: 'FieldSpacecraftState'[_FieldAdditionalStateProvider__T]) -> typing.MutableSequence[_FieldAdditionalStateProvider__T]: ...
     def getName(self) -> str:
         """
             Get the name of the additional state.
@@ -432,7 +439,7 @@ class FieldPropagator(org.orekit.utils.FieldPVCoordinatesProvider[_FieldPropagat
         """
         ...
     def getInitialState(self) -> 'FieldSpacecraftState'[_FieldPropagator__T]: ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -567,7 +574,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
         """
         ...
     def getAbsPVA(self) -> org.orekit.utils.FieldAbsolutePVCoordinates[_FieldSpacecraftState__T]: ...
-    def getAdditionalState(self, string: str) -> typing.List[_FieldSpacecraftState__T]:
+    def getAdditionalState(self, string: str) -> typing.MutableSequence[_FieldSpacecraftState__T]:
         """
             Get an additional state.
         
@@ -585,7 +592,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
         
         """
         ...
-    def getAdditionalStateDerivative(self, string: str) -> typing.List[_FieldSpacecraftState__T]:
+    def getAdditionalStateDerivative(self, string: str) -> typing.MutableSequence[_FieldSpacecraftState__T]:
         """
             Get an additional state derivative.
         
@@ -1160,7 +1167,7 @@ class PropagationType(java.lang.Enum['PropagationType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['PropagationType']:
+    def values() -> typing.MutableSequence['PropagationType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1343,7 +1350,7 @@ class Propagator(org.orekit.utils.PVCoordinatesProvider):
         
         """
         ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -1708,7 +1715,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
         """
         ...
     def getAbsPVA(self) -> org.orekit.utils.AbsolutePVCoordinates: ...
-    def getAdditionalState(self, string: str) -> typing.List[float]:
+    def getAdditionalState(self, string: str) -> typing.MutableSequence[float]:
         """
             Get an additional state.
         
@@ -1726,7 +1733,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
         
         """
         ...
-    def getAdditionalStateDerivative(self, string: str) -> typing.List[float]:
+    def getAdditionalStateDerivative(self, string: str) -> typing.MutableSequence[float]:
         """
             Get an additional state derivative.
         
@@ -2501,7 +2508,7 @@ class AbstractMatricesHarvester(MatricesHarvester):
         
         """
         ...
-    def getInitialJacobianColumn(self, string: str) -> typing.List[float]:
+    def getInitialJacobianColumn(self, string: str) -> typing.MutableSequence[float]:
         """
             Get the initial column of Jacobian matrix with respect to named parameter.
         
@@ -2659,7 +2666,7 @@ class AbstractPropagator(Propagator):
         
         """
         ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -2887,7 +2894,7 @@ class FieldAbstractPropagator(FieldPropagator[_FieldAbstractPropagator__T], typi
         """
         ...
     def getInitialState(self) -> FieldSpacecraftState[_FieldAbstractPropagator__T]: ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -2974,7 +2981,7 @@ class PythonAdditionalStateProvider(AdditionalStateProvider):
     """
     def __init__(self): ...
     def finalize(self) -> None: ...
-    def getAdditionalState(self, spacecraftState: SpacecraftState) -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the additional state. Extension point for Python.
         
@@ -3042,6 +3049,7 @@ class PythonAdditionalStateProvider(AdditionalStateProvider):
             Part of JCC Python interface to object
         """
         ...
+    @typing.overload
     def yield_(self, spacecraftState: SpacecraftState) -> bool:
         """
             Check if this provider should yield so another provider has an opportunity to add missing parts.
@@ -3075,6 +3083,8 @@ class PythonAdditionalStateProvider(AdditionalStateProvider):
         
         """
         ...
+    @typing.overload
+    def yield_(self, spacecraftState: SpacecraftState) -> bool: ...
 
 class PythonEphemerisGenerator(EphemerisGenerator):
     """
@@ -3123,7 +3133,7 @@ class PythonFieldAdditionalStateProvider(FieldAdditionalStateProvider[_PythonFie
     """
     def __init__(self): ...
     def finalize(self) -> None: ...
-    def getAdditionalState(self, fieldSpacecraftState: FieldSpacecraftState[_PythonFieldAdditionalStateProvider__T]) -> typing.List[_PythonFieldAdditionalStateProvider__T]: ...
+    def getAdditionalState(self, fieldSpacecraftState: FieldSpacecraftState[_PythonFieldAdditionalStateProvider__T]) -> typing.MutableSequence[_PythonFieldAdditionalStateProvider__T]: ...
     def getName(self) -> str:
         """
             Get the name of the additional state.
@@ -3158,6 +3168,9 @@ class PythonFieldAdditionalStateProvider(FieldAdditionalStateProvider[_PythonFie
             Part of JCC Python interface to object
         """
         ...
+    @typing.overload
+    def yield_(self, fieldSpacecraftState: FieldSpacecraftState[_PythonFieldAdditionalStateProvider__T]) -> bool: ...
+    @typing.overload
     def yield_(self, fieldSpacecraftState: FieldSpacecraftState[_PythonFieldAdditionalStateProvider__T]) -> bool: ...
 
 _PythonFieldEphemerisGenerator__T = typing.TypeVar('_PythonFieldEphemerisGenerator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -3250,7 +3263,7 @@ class PythonFieldPropagator(FieldPropagator[_PythonFieldPropagator__T], typing.G
         """
         ...
     def getInitialState(self) -> FieldSpacecraftState[_PythonFieldPropagator__T]: ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -3585,7 +3598,7 @@ class PythonPropagator(Propagator):
         
         """
         ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -3872,7 +3885,7 @@ class StateCovarianceMatrixProvider(AdditionalStateProvider):
             11.3
     """
     def __init__(self, string: str, string2: str, matricesHarvester: MatricesHarvester, stateCovariance: StateCovariance): ...
-    def getAdditionalState(self, spacecraftState: SpacecraftState) -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the additional state.
         
@@ -4321,7 +4334,7 @@ class PythonBoundedPropagator(BoundedPropagator):
         
         """
         ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -4616,7 +4629,7 @@ class PythonFieldBoundedPropagator(FieldBoundedPropagator[_PythonFieldBoundedPro
         """
         ...
     def getInitialState(self) -> FieldSpacecraftState[_PythonFieldBoundedPropagator__T]: ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -4703,7 +4716,7 @@ class PythonFieldBoundedPropagator(FieldBoundedPropagator[_PythonFieldBoundedPro
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation")``.
 
     AbstractMatricesHarvester: typing.Type[AbstractMatricesHarvester]

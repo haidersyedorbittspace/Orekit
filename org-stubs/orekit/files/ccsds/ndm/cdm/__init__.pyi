@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.function
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.linear
 import org.orekit.data
@@ -27,7 +35,7 @@ class AdditionalCovarianceMetadata(org.orekit.files.ccsds.section.CommentsContai
         Container for the additional covariance metadata (optional).
     """
     def __init__(self): ...
-    def getDcpSensitivityVectorPosition(self) -> typing.List[float]:
+    def getDcpSensitivityVectorPosition(self) -> typing.MutableSequence[float]:
         """
             Get the DCP sensitivity vector (position errors at TCA).
         
@@ -37,7 +45,7 @@ class AdditionalCovarianceMetadata(org.orekit.files.ccsds.section.CommentsContai
         
         """
         ...
-    def getDcpSensitivityVectorVelocity(self) -> typing.List[float]:
+    def getDcpSensitivityVectorVelocity(self) -> typing.MutableSequence[float]:
         """
             Get the DCP sensitivity vector (velocity errors at TCA).
         
@@ -97,7 +105,7 @@ class AdditionalCovarianceMetadata(org.orekit.files.ccsds.section.CommentsContai
         
         """
         ...
-    def setDcpSensitivityVectorPosition(self, doubleArray: typing.List[float]) -> None:
+    def setDcpSensitivityVectorPosition(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Set the DCP sensitivity vector (position errors at TCA).
         
@@ -107,7 +115,7 @@ class AdditionalCovarianceMetadata(org.orekit.files.ccsds.section.CommentsContai
         
         """
         ...
-    def setDcpSensitivityVectorVelocity(self, doubleArray: typing.List[float]) -> None:
+    def setDcpSensitivityVectorVelocity(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Set the DCP sensitivity vector (velocity errors at TCA).
         
@@ -241,7 +249,7 @@ class AdditionalCovarianceMetadataKey(java.lang.Enum['AdditionalCovarianceMetada
         """
         ...
     @staticmethod
-    def values() -> typing.List['AdditionalCovarianceMetadataKey']:
+    def values() -> typing.MutableSequence['AdditionalCovarianceMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -697,7 +705,7 @@ class AdditionalParametersKey(java.lang.Enum['AdditionalParametersKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AdditionalParametersKey']:
+    def values() -> typing.MutableSequence['AdditionalParametersKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -759,7 +767,7 @@ class AltCovarianceType(java.lang.Enum['AltCovarianceType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AltCovarianceType']:
+    def values() -> typing.MutableSequence['AltCovarianceType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1147,7 +1155,7 @@ class CdmHeaderKey(java.lang.Enum['CdmHeaderKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['CdmHeaderKey']:
+    def values() -> typing.MutableSequence['CdmHeaderKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1988,7 +1996,7 @@ class CdmMetadataKey(java.lang.Enum['CdmMetadataKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['CdmMetadataKey']:
+    def values() -> typing.MutableSequence['CdmMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2031,7 +2039,7 @@ class CdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[C
         Since:
             11.2
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]]): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def build(self) -> Cdm:
         """
             Build the file from parsed entries.
@@ -2242,7 +2250,7 @@ class CdmRelativeMetadata:
         
         """
         ...
-    def getCollisionPercentile(self) -> typing.List[int]:
+    def getCollisionPercentile(self) -> typing.MutableSequence[int]:
         """
             Get the array of 1 to n elements indicating the percentile(s) for which estimates of the collision probability are
             provided in the COLLISION_PROBABILITY variable.
@@ -2570,7 +2578,7 @@ class CdmRelativeMetadata:
         
         """
         ...
-    def setCollisionPercentile(self, intArray: typing.List[int]) -> None:
+    def setCollisionPercentile(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Set the array of 1 to n elements indicating the percentile(s) for which estimates of the collision probability are
             provided in the COLLISION_PROBABILITY variable.
@@ -3016,7 +3024,7 @@ class CdmRelativeMetadataKey(java.lang.Enum['CdmRelativeMetadataKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['CdmRelativeMetadataKey']:
+    def values() -> typing.MutableSequence['CdmRelativeMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3081,7 +3089,7 @@ class CovarianceMethod(java.lang.Enum['CovarianceMethod']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['CovarianceMethod']:
+    def values() -> typing.MutableSequence['CovarianceMethod']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3174,7 +3182,7 @@ class Maneuvrable(java.lang.Enum['Maneuvrable']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['Maneuvrable']:
+    def values() -> typing.MutableSequence['Maneuvrable']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3503,7 +3511,7 @@ class ODParametersKey(java.lang.Enum['ODParametersKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ODParametersKey']:
+    def values() -> typing.MutableSequence['ODParametersKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -4589,7 +4597,7 @@ class RTNCovarianceKey(java.lang.Enum['RTNCovarianceKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['RTNCovarianceKey']:
+    def values() -> typing.MutableSequence['RTNCovarianceKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -4652,7 +4660,7 @@ class ScreenType(java.lang.Enum['ScreenType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ScreenType']:
+    def values() -> typing.MutableSequence['ScreenType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -4706,7 +4714,7 @@ class ScreenVolumeFrame(java.lang.Enum['ScreenVolumeFrame']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ScreenVolumeFrame']:
+    def values() -> typing.MutableSequence['ScreenVolumeFrame']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -4761,7 +4769,7 @@ class ScreenVolumeShape(java.lang.Enum['ScreenVolumeShape']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ScreenVolumeShape']:
+    def values() -> typing.MutableSequence['ScreenVolumeShape']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -4788,7 +4796,7 @@ class SigmaEigenvectorsCovariance(org.orekit.files.ccsds.section.CommentsContain
         line (12 values separated by spaces). (Condition: Mandatory if ALT_COV_TYPE = CSIG3EIGVEC3)
     """
     def __init__(self, boolean: bool): ...
-    def getCsig3eigvec3(self) -> typing.List[float]:
+    def getCsig3eigvec3(self) -> typing.MutableSequence[float]:
         """
             Get the Sigma/Eigenvectors Covariance data.
         
@@ -4813,7 +4821,7 @@ class SigmaEigenvectorsCovariance(org.orekit.files.ccsds.section.CommentsContain
         
         """
         ...
-    def setCsig3eigvec3(self, doubleArray: typing.List[float]) -> None:
+    def setCsig3eigvec3(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Set the Sigma/Eigenvectors Covariance data.
         
@@ -4891,7 +4899,7 @@ class SigmaEigenvectorsCovarianceKey(java.lang.Enum['SigmaEigenvectorsCovariance
         """
         ...
     @staticmethod
-    def values() -> typing.List['SigmaEigenvectorsCovarianceKey']:
+    def values() -> typing.MutableSequence['SigmaEigenvectorsCovarianceKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -5075,7 +5083,7 @@ class StateVectorKey(java.lang.Enum['StateVectorKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['StateVectorKey']:
+    def values() -> typing.MutableSequence['StateVectorKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -6171,7 +6179,7 @@ class XYZCovarianceKey(java.lang.Enum['XYZCovarianceKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['XYZCovarianceKey']:
+    def values() -> typing.MutableSequence['XYZCovarianceKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -6246,7 +6254,7 @@ class XmlSubStructureKey(java.lang.Enum['XmlSubStructureKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['XmlSubStructureKey']:
+    def values() -> typing.MutableSequence['XmlSubStructureKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -6300,7 +6308,7 @@ class CdmWriter(CdmMessageWriter):
     def writeSegmentContent(self, generator: org.orekit.files.ccsds.utils.generation.Generator, double: float, segment: org.orekit.files.ccsds.section.Segment[CdmMetadata, CdmData]) -> None: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm.cdm")``.
 
     AdditionalCovarianceMetadata: typing.Type[AdditionalCovarianceMetadata]

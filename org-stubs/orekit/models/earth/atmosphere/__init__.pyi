@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
+import jpype
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
@@ -351,7 +359,7 @@ class NRLMSISE00InputParameters(java.io.Serializable):
     
         This model needs daily and average F10.7 solar fluxes and A :sub:`p` geomagnetic indices to compute the local density.
     """
-    def getAp(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.List[float]:
+    def getAp(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
             Get the A :sub:`p` geomagnetic indices.
         
@@ -589,9 +597,9 @@ class HarrisPriester(Atmosphere):
     @typing.overload
     def __init__(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float): ...
     @typing.overload
-    def __init__(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, doubleArray: typing.List[typing.List[float]]): ...
+    def __init__(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, doubleArray: typing.List[typing.List[float]], double2: float): ...
+    def __init__(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double2: float): ...
     _getDensity_2__T = typing.TypeVar('_getDensity_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getDensity_3__T = typing.TypeVar('_getDensity_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -696,7 +704,7 @@ class HarrisPriester(Atmosphere):
         
         """
         ...
-    def getTabDensity(self) -> typing.List[typing.List[float]]:
+    def getTabDensity(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the current density table.
         
@@ -1411,7 +1419,7 @@ class PythonNRLMSISE00InputParameters(NRLMSISE00InputParameters):
     """
     def __init__(self): ...
     def finalize(self) -> None: ...
-    def getAp(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.List[float]:
+    def getAp(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
             Get the A :sub:`p` geomagnetic indices.
         
@@ -1590,7 +1598,7 @@ class SimpleExponentialAtmosphere(Atmosphere):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.models.earth.atmosphere")``.
 
     Atmosphere: typing.Type[Atmosphere]

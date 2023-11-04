@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
 import java.util.stream
+import jpype
 import org.hipparchus
 import org.orekit.propagation
 import org.orekit.propagation.events
@@ -101,7 +109,7 @@ class ManeuverTriggers(org.orekit.utils.ParameterDriversProvider, org.orekit.pro
         ...
     _isFiring_1__T = typing.TypeVar('_isFiring_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def isFiring(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float]) -> bool:
+    def isFiring(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> bool:
         """
             Find out if the maneuver is firing or not.
         
@@ -115,7 +123,7 @@ class ManeuverTriggers(org.orekit.utils.ParameterDriversProvider, org.orekit.pro
         """
         ...
     @typing.overload
-    def isFiring(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_isFiring_1__T], tArray: typing.List[_isFiring_1__T]) -> bool:
+    def isFiring(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_isFiring_1__T], tArray: typing.Union[typing.List[_isFiring_1__T], jpype.JArray]) -> bool:
         """
             Find out if the maneuver is firing or not.
         
@@ -264,7 +272,7 @@ class AbstractManeuverTriggers(ManeuverTriggers):
         ...
     _isFiring_1__S = typing.TypeVar('_isFiring_1__S', bound=org.hipparchus.CalculusFieldElement)  # <S>
     @typing.overload
-    def isFiring(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float]) -> bool:
+    def isFiring(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> bool:
         """
             Find out if the maneuver is firing or not.
         
@@ -282,7 +290,7 @@ class AbstractManeuverTriggers(ManeuverTriggers):
         """
         ...
     @typing.overload
-    def isFiring(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_isFiring_1__S], sArray: typing.List[_isFiring_1__S]) -> bool:
+    def isFiring(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_isFiring_1__S], sArray: typing.Union[typing.List[_isFiring_1__S], jpype.JArray]) -> bool:
         """
             Find out if the maneuver is firing or not.
         
@@ -401,7 +409,7 @@ class PythonManeuverTriggers(ManeuverTriggers):
         ...
     _isFiring_0__T = typing.TypeVar('_isFiring_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def isFiring(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_isFiring_0__T], tArray: typing.List[_isFiring_0__T]) -> bool:
+    def isFiring(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_isFiring_0__T], tArray: typing.Union[typing.List[_isFiring_0__T], jpype.JArray]) -> bool:
         """
             Find out if the maneuver is firing or not.
         
@@ -420,7 +428,7 @@ class PythonManeuverTriggers(ManeuverTriggers):
         """
         ...
     @typing.overload
-    def isFiring(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float]) -> bool:
+    def isFiring(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> bool:
         """
             Find out if the maneuver is firing or not.
         
@@ -438,7 +446,7 @@ class PythonManeuverTriggers(ManeuverTriggers):
         """
         ...
     _isFiring_FT__T = typing.TypeVar('_isFiring_FT__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def isFiring_FT(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_isFiring_FT__T], tArray: typing.List[_isFiring_FT__T]) -> bool: ...
+    def isFiring_FT(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_isFiring_FT__T], tArray: typing.Union[typing.List[_isFiring_FT__T], jpype.JArray]) -> bool: ...
     def pythonDecRef(self) -> None: ...
     @typing.overload
     def pythonExtension(self) -> int: ...
@@ -936,7 +944,7 @@ class PythonStartStopEventsTrigger(StartStopEventsTrigger[_PythonStartStopEvents
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.maneuvers.trigger")``.
 
     AbstractManeuverTriggers: typing.Type[AbstractManeuverTriggers]

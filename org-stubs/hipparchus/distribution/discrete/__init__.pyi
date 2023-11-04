@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
+import jpype
 import org.hipparchus.distribution
 import org.hipparchus.util
 import typing
@@ -214,9 +222,9 @@ class EnumeratedIntegerDistribution(AbstractIntegerDistribution):
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, intArray: typing.List[int]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, intArray: typing.List[int], doubleArray: typing.List[float]): ...
+    def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray], doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     def cumulativeProbability(self, int: int) -> float:
         """
             For a random variable :code:`X` whose values are distributed according to this distribution, this method returns
@@ -1281,7 +1289,7 @@ class ZipfDistribution(AbstractIntegerDistribution):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.distribution.discrete")``.
 
     AbstractIntegerDistribution: typing.Type[AbstractIntegerDistribution]

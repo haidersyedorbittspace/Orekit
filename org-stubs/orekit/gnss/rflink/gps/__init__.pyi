@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.orekit.gnss.metric.parser
 import typing
 
@@ -1311,7 +1318,7 @@ class SubFrame4A1(SubFrame4A):
     ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.rflink.gps")``.
 
     SubFrame: typing.Type[SubFrame]

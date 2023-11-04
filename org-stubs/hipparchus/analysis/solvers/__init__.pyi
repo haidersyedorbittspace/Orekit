@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis
 import org.hipparchus.analysis.differentiation
@@ -54,7 +62,7 @@ class AllowedSolution(java.lang.Enum['AllowedSolution']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AllowedSolution']:
+    def values() -> typing.MutableSequence['AllowedSolution']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -267,22 +275,22 @@ class UnivariateSolverUtils:
     _bracket_5__T = typing.TypeVar('_bracket_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def bracket(univariateFunction: org.hipparchus.analysis.UnivariateFunction, double: float, double2: float, double3: float) -> typing.List[float]: ...
+    def bracket(univariateFunction: org.hipparchus.analysis.UnivariateFunction, double: float, double2: float, double3: float) -> typing.MutableSequence[float]: ...
     @typing.overload
     @staticmethod
-    def bracket(univariateFunction: org.hipparchus.analysis.UnivariateFunction, double: float, double2: float, double3: float, double4: float, double5: float, int: int) -> typing.List[float]: ...
+    def bracket(univariateFunction: org.hipparchus.analysis.UnivariateFunction, double: float, double2: float, double3: float, double4: float, double5: float, int: int) -> typing.MutableSequence[float]: ...
     @typing.overload
     @staticmethod
-    def bracket(univariateFunction: org.hipparchus.analysis.UnivariateFunction, double: float, double2: float, double3: float, int: int) -> typing.List[float]: ...
+    def bracket(univariateFunction: org.hipparchus.analysis.UnivariateFunction, double: float, double2: float, double3: float, int: int) -> typing.MutableSequence[float]: ...
     @typing.overload
     @staticmethod
-    def bracket(calculusFieldUnivariateFunction: org.hipparchus.analysis.CalculusFieldUnivariateFunction[_bracket_3__T], t: _bracket_3__T, t2: _bracket_3__T, t3: _bracket_3__T) -> typing.List[_bracket_3__T]: ...
+    def bracket(calculusFieldUnivariateFunction: org.hipparchus.analysis.CalculusFieldUnivariateFunction[_bracket_3__T], t: _bracket_3__T, t2: _bracket_3__T, t3: _bracket_3__T) -> typing.MutableSequence[_bracket_3__T]: ...
     @typing.overload
     @staticmethod
-    def bracket(calculusFieldUnivariateFunction: org.hipparchus.analysis.CalculusFieldUnivariateFunction[_bracket_4__T], t: _bracket_4__T, t2: _bracket_4__T, t3: _bracket_4__T, int: int) -> typing.List[_bracket_4__T]: ...
+    def bracket(calculusFieldUnivariateFunction: org.hipparchus.analysis.CalculusFieldUnivariateFunction[_bracket_4__T], t: _bracket_4__T, t2: _bracket_4__T, t3: _bracket_4__T, int: int) -> typing.MutableSequence[_bracket_4__T]: ...
     @typing.overload
     @staticmethod
-    def bracket(calculusFieldUnivariateFunction: org.hipparchus.analysis.CalculusFieldUnivariateFunction[_bracket_5__T], t: _bracket_5__T, t2: _bracket_5__T, t3: _bracket_5__T, t4: _bracket_5__T, t5: _bracket_5__T, int: int) -> typing.List[_bracket_5__T]: ...
+    def bracket(calculusFieldUnivariateFunction: org.hipparchus.analysis.CalculusFieldUnivariateFunction[_bracket_5__T], t: _bracket_5__T, t2: _bracket_5__T, t3: _bracket_5__T, t4: _bracket_5__T, t5: _bracket_5__T, int: int) -> typing.MutableSequence[_bracket_5__T]: ...
     @staticmethod
     def forceSide(int: int, univariateFunction: org.hipparchus.analysis.UnivariateFunction, bracketedUnivariateSolver: 'BracketedUnivariateSolver'[org.hipparchus.analysis.UnivariateFunction], double: float, double2: float, double3: float, allowedSolution: AllowedSolution) -> float: ...
     @staticmethod
@@ -926,8 +934,8 @@ class LaguerreSolver(AbstractPolynomialSolver):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float): ...
     def doSolve(self) -> float: ...
-    def solveAllComplex(self, doubleArray: typing.List[float], double2: float) -> typing.List[org.hipparchus.complex.Complex]: ...
-    def solveComplex(self, doubleArray: typing.List[float], double2: float) -> org.hipparchus.complex.Complex: ...
+    def solveAllComplex(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float) -> typing.MutableSequence[org.hipparchus.complex.Complex]: ...
+    def solveComplex(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float) -> org.hipparchus.complex.Complex: ...
 
 class MullerSolver(AbstractUnivariateSolver):
     """
@@ -1134,7 +1142,7 @@ class RegulaFalsiSolver(BaseSecantSolver):
     def __init__(self, double: float, double2: float, double3: float): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.analysis.solvers")``.
 
     AbstractPolynomialSolver: typing.Type[AbstractPolynomialSolver]

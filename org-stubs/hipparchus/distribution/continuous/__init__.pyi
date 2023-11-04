@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
+import jpype
 import org.hipparchus.distribution
 import org.hipparchus.util
 import typing
@@ -595,9 +603,9 @@ class EnumeratedRealDistribution(AbstractRealDistribution):
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     def cumulativeProbability(self, double: float) -> float:
         """
             For a random variable :code:`X` whose values are distributed according to this distribution, this method returns
@@ -2979,7 +2987,7 @@ class WeibullDistribution(AbstractRealDistribution):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.distribution.continuous")``.
 
     AbstractRealDistribution: typing.Type[AbstractRealDistribution]

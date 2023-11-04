@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
+import jpype
 import org.hipparchus.analysis
 import typing
 
@@ -29,7 +37,7 @@ class AbstractCurveFitter:
         the choice of optimization algorithm for fitting a specific function is delegated to subclasses.
     """
     def __init__(self): ...
-    def fit(self, collection: typing.Union[java.util.Collection['WeightedObservedPoint'], typing.Sequence['WeightedObservedPoint'], typing.Set['WeightedObservedPoint']]) -> typing.List[float]: ...
+    def fit(self, collection: typing.Union[java.util.Collection['WeightedObservedPoint'], typing.Sequence['WeightedObservedPoint'], typing.Set['WeightedObservedPoint']]) -> typing.MutableSequence[float]: ...
 
 class WeightedObservedPoint(java.io.Serializable):
     """
@@ -201,7 +209,7 @@ class GaussianCurveFitter(AbstractCurveFitter):
         
         """
         ...
-    def withStartPoint(self, doubleArray: typing.List[float]) -> 'GaussianCurveFitter':
+    def withStartPoint(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> 'GaussianCurveFitter':
         """
             Configure the start point (initial guess).
         
@@ -216,7 +224,7 @@ class GaussianCurveFitter(AbstractCurveFitter):
         ...
     class ParameterGuesser:
         def __init__(self, collection: typing.Union[java.util.Collection[WeightedObservedPoint], typing.Sequence[WeightedObservedPoint], typing.Set[WeightedObservedPoint]]): ...
-        def guess(self) -> typing.List[float]: ...
+        def guess(self) -> typing.MutableSequence[float]: ...
 
 class HarmonicCurveFitter(AbstractCurveFitter):
     """
@@ -264,7 +272,7 @@ class HarmonicCurveFitter(AbstractCurveFitter):
         
         """
         ...
-    def withStartPoint(self, doubleArray: typing.List[float]) -> 'HarmonicCurveFitter':
+    def withStartPoint(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> 'HarmonicCurveFitter':
         """
             Configure the start point (initial guess).
         
@@ -279,7 +287,7 @@ class HarmonicCurveFitter(AbstractCurveFitter):
         ...
     class ParameterGuesser:
         def __init__(self, collection: typing.Union[java.util.Collection[WeightedObservedPoint], typing.Sequence[WeightedObservedPoint], typing.Set[WeightedObservedPoint]]): ...
-        def guess(self) -> typing.List[float]: ...
+        def guess(self) -> typing.MutableSequence[float]: ...
 
 class PolynomialCurveFitter(AbstractCurveFitter):
     """
@@ -325,7 +333,7 @@ class PolynomialCurveFitter(AbstractCurveFitter):
         
         """
         ...
-    def withStartPoint(self, doubleArray: typing.List[float]) -> 'PolynomialCurveFitter':
+    def withStartPoint(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> 'PolynomialCurveFitter':
         """
             Configure the start point (initial guess).
         
@@ -346,7 +354,7 @@ class SimpleCurveFitter(AbstractCurveFitter):
         Fits points to a user-defined :class:`~org.hipparchus.fitting.https:.www.hipparchus.org.hipparchus`.
     """
     @staticmethod
-    def create(parametricUnivariateFunction: org.hipparchus.analysis.ParametricUnivariateFunction, doubleArray: typing.List[float]) -> 'SimpleCurveFitter':
+    def create(parametricUnivariateFunction: org.hipparchus.analysis.ParametricUnivariateFunction, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> 'SimpleCurveFitter':
         """
             Creates a curve fitter. The maximum number of iterations of the optimization algorithm is set to
             :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.html?is`.
@@ -379,7 +387,7 @@ class SimpleCurveFitter(AbstractCurveFitter):
         
         """
         ...
-    def withStartPoint(self, doubleArray: typing.List[float]) -> 'SimpleCurveFitter':
+    def withStartPoint(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> 'SimpleCurveFitter':
         """
             Configure the start point (initial guess).
         
@@ -394,7 +402,7 @@ class SimpleCurveFitter(AbstractCurveFitter):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.fitting")``.
 
     AbstractCurveFitter: typing.Type[AbstractCurveFitter]

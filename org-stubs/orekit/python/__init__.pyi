@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util.function
 import org.hipparchus
 import org.hipparchus.analysis
@@ -126,7 +133,7 @@ class PythonUnivariateFunction(org.hipparchus.analysis.UnivariateFunction):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.python")``.
 
     PythonFieldUnivariateFunction: typing.Type[PythonFieldUnivariateFunction]

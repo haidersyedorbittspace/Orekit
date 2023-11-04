@@ -1,7 +1,15 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
 import java.util.regex
+import jpype
 import org.orekit.gnss
 import org.orekit.gnss.metric.messages
 import org.orekit.utils.units
@@ -187,7 +195,7 @@ class DataType(java.lang.Enum['DataType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['DataType']:
+    def values() -> typing.MutableSequence['DataType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -462,7 +470,7 @@ class IgsSsrDataField(java.lang.Enum['IgsSsrDataField'], DataField):
         """
         ...
     @staticmethod
-    def values() -> typing.List['IgsSsrDataField']:
+    def values() -> typing.MutableSequence['IgsSsrDataField']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -580,7 +588,7 @@ class IgsSsrMessageType(java.lang.Enum['IgsSsrMessageType'], MessageType):
         """
         ...
     @staticmethod
-    def values() -> typing.List['IgsSsrMessageType']:
+    def values() -> typing.MutableSequence['IgsSsrMessageType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -927,7 +935,7 @@ class RtcmDataField(java.lang.Enum['RtcmDataField'], DataField):
         """
         ...
     @staticmethod
-    def values() -> typing.List['RtcmDataField']:
+    def values() -> typing.MutableSequence['RtcmDataField']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1020,7 +1028,7 @@ class RtcmMessageType(java.lang.Enum['RtcmMessageType'], MessageType):
         """
         ...
     @staticmethod
-    def values() -> typing.List['RtcmMessageType']:
+    def values() -> typing.MutableSequence['RtcmMessageType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1058,7 +1066,7 @@ class ByteArrayEncodedMessage(AbstractEncodedMessage):
         Since:
             11.0
     """
-    def __init__(self, byteArray: typing.List[int]): ...
+    def __init__(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]): ...
     def start(self) -> None:
         """
             Start message extraction.
@@ -1153,7 +1161,7 @@ class PythonAbstractEncodedMessage(AbstractEncodedMessage):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.metric.parser")``.
 
     AbstractEncodedMessage: typing.Type[AbstractEncodedMessage]

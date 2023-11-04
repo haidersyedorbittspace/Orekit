@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.orekit.data
 import org.orekit.frames
 import org.orekit.models.earth
@@ -78,7 +85,7 @@ class GlobalPressureTemperature2Model(WeatherModel):
     def __init__(self, string: str, double: float, double2: float, geoid: org.orekit.models.earth.Geoid): ...
     @typing.overload
     def __init__(self, string: str, double: float, double2: float, geoid: org.orekit.models.earth.Geoid, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScale: org.orekit.time.TimeScale): ...
-    def getA(self) -> typing.List[float]:
+    def getA(self) -> typing.MutableSequence[float]:
         """
             Returns the a coefficients array.
         
@@ -240,7 +247,7 @@ class PythonWeatherModel(WeatherModel):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.models.earth.weather")``.
 
     GlobalPressureTemperature2Model: typing.Type[GlobalPressureTemperature2Model]

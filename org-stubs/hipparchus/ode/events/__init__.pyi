@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import org.hipparchus
 import org.hipparchus.analysis
@@ -44,7 +51,7 @@ class Action(java.lang.Enum['Action']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['Action']:
+    def values() -> typing.MutableSequence['Action']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -385,7 +392,7 @@ class FilterType(java.lang.Enum['FilterType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['FilterType']:
+    def values() -> typing.MutableSequence['FilterType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1546,7 +1553,7 @@ class FieldEventSlopeFilter(AbstractFieldODEDetector['FieldEventSlopeFilter'[_Fi
     def init(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldEventSlopeFilter__E], e: _FieldEventSlopeFilter__E) -> None: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.ode.events")``.
 
     AbstractFieldODEDetector: typing.Type[AbstractFieldODEDetector]

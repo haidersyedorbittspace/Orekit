@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
 import org.hipparchus
@@ -218,7 +225,7 @@ class GridCreation:
             2.1
     """
     @staticmethod
-    def createLinearGrid(double: float, double2: float, int: int) -> typing.List[float]:
+    def createLinearGrid(double: float, double2: float, int: int) -> typing.MutableSequence[float]:
         """
             Create a linear grid between min and max value for a number n of points. TBN: no checks are performed here. Must be done
             by the calling method.
@@ -572,7 +579,7 @@ class MinSelector(Selector):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.rugged.utils")``.
 
     DSGenerator: typing.Type[DSGenerator]

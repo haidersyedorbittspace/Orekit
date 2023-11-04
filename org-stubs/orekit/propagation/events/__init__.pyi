@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.function
@@ -591,7 +598,7 @@ class FilterType(java.lang.Enum['FilterType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['FilterType']:
+    def values() -> typing.MutableSequence['FilterType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -664,7 +671,7 @@ class VisibilityTrigger(java.lang.Enum['VisibilityTrigger']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['VisibilityTrigger']:
+    def values() -> typing.MutableSequence['VisibilityTrigger']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -5160,7 +5167,7 @@ class PythonFieldAbstractDetector(FieldAbstractDetector[_PythonFieldAbstractDete
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.events")``.
 
     AbstractDetector: typing.Type[AbstractDetector]

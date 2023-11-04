@@ -1,7 +1,15 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.text
 import java.util
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis
 import org.hipparchus.analysis.integration
@@ -1010,7 +1018,7 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
     @typing.overload
     def linearCombination(self, double: float, complex: 'Complex', double2: float, complex2: 'Complex', double3: float, complex3: 'Complex', double4: float, complex4: 'Complex') -> 'Complex': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], complexArray: typing.List['Complex']) -> 'Complex': ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], complexArray: typing.Union[typing.List['Complex'], jpype.JArray]) -> 'Complex': ...
     @typing.overload
     def linearCombination(self, complex: 'Complex', complex2: 'Complex', complex3: 'Complex', complex4: 'Complex') -> 'Complex': ...
     @typing.overload
@@ -1018,7 +1026,7 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
     @typing.overload
     def linearCombination(self, complex: 'Complex', complex2: 'Complex', complex3: 'Complex', complex4: 'Complex', complex5: 'Complex', complex6: 'Complex', complex7: 'Complex', complex8: 'Complex') -> 'Complex': ...
     @typing.overload
-    def linearCombination(self, complexArray: typing.List['Complex'], complexArray2: typing.List['Complex']) -> 'Complex': ...
+    def linearCombination(self, complexArray: typing.Union[typing.List['Complex'], jpype.JArray], complexArray2: typing.Union[typing.List['Complex'], jpype.JArray]) -> 'Complex': ...
     def log(self) -> 'Complex':
         """
             Compute the ` natural logarithm <http://mathworld.wolfram.com/NaturalLogarithm.html>` of this complex number. Implements
@@ -1891,7 +1899,7 @@ class ComplexFormat:
     @typing.overload
     def format(self, complex: Complex, stringBuffer: java.lang.StringBuffer, fieldPosition: java.text.FieldPosition) -> java.lang.StringBuffer: ...
     @staticmethod
-    def getAvailableLocales() -> typing.List[java.util.Locale]:
+    def getAvailableLocales() -> typing.MutableSequence[java.util.Locale]:
         """
             Get the set of locales for which complex formats are available.
         
@@ -2027,7 +2035,7 @@ class ComplexUtils:
         Static implementations of common :class:`~org.hipparchus.complex.Complex` utilities functions.
     """
     @staticmethod
-    def convertToComplex(doubleArray: typing.List[float]) -> typing.List[Complex]:
+    def convertToComplex(doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[Complex]:
         """
             Convert an array of primitive doubles to an array of :code:`Complex` objects.
         
@@ -2501,7 +2509,7 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
     @typing.overload
     def linearCombination(self, double: float, fieldComplex: 'FieldComplex'[_FieldComplex__T], double2: float, fieldComplex2: 'FieldComplex'[_FieldComplex__T], double3: float, fieldComplex3: 'FieldComplex'[_FieldComplex__T], double4: float, fieldComplex4: 'FieldComplex'[_FieldComplex__T]) -> 'FieldComplex'[_FieldComplex__T]: ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], fieldComplexArray: typing.List['FieldComplex'[_FieldComplex__T]]) -> 'FieldComplex'[_FieldComplex__T]: ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldComplexArray: typing.Union[typing.List['FieldComplex'[_FieldComplex__T]], jpype.JArray]) -> 'FieldComplex'[_FieldComplex__T]: ...
     @typing.overload
     def linearCombination(self, fieldComplex: 'FieldComplex'[_FieldComplex__T], fieldComplex2: 'FieldComplex'[_FieldComplex__T], fieldComplex3: 'FieldComplex'[_FieldComplex__T], fieldComplex4: 'FieldComplex'[_FieldComplex__T]) -> 'FieldComplex'[_FieldComplex__T]: ...
     @typing.overload
@@ -2509,7 +2517,7 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
     @typing.overload
     def linearCombination(self, fieldComplex: 'FieldComplex'[_FieldComplex__T], fieldComplex2: 'FieldComplex'[_FieldComplex__T], fieldComplex3: 'FieldComplex'[_FieldComplex__T], fieldComplex4: 'FieldComplex'[_FieldComplex__T], fieldComplex5: 'FieldComplex'[_FieldComplex__T], fieldComplex6: 'FieldComplex'[_FieldComplex__T], fieldComplex7: 'FieldComplex'[_FieldComplex__T], fieldComplex8: 'FieldComplex'[_FieldComplex__T]) -> 'FieldComplex'[_FieldComplex__T]: ...
     @typing.overload
-    def linearCombination(self, fieldComplexArray: typing.List['FieldComplex'[_FieldComplex__T]], fieldComplexArray2: typing.List['FieldComplex'[_FieldComplex__T]]) -> 'FieldComplex'[_FieldComplex__T]: ...
+    def linearCombination(self, fieldComplexArray: typing.Union[typing.List['FieldComplex'[_FieldComplex__T]], jpype.JArray], fieldComplexArray2: typing.Union[typing.List['FieldComplex'[_FieldComplex__T]], jpype.JArray]) -> 'FieldComplex'[_FieldComplex__T]: ...
     def log(self) -> 'FieldComplex'[_FieldComplex__T]: ...
     def log10(self) -> 'FieldComplex'[_FieldComplex__T]: ...
     def log1p(self) -> 'FieldComplex'[_FieldComplex__T]: ...
@@ -2717,9 +2725,9 @@ class Quaternion(java.io.Serializable):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, double: float, doubleArray: typing.List[float]): ...
+    def __init__(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
     def add(self, quaternion: 'Quaternion') -> 'Quaternion':
         """
@@ -2890,7 +2898,7 @@ class Quaternion(java.io.Serializable):
         
         """
         ...
-    def getVectorPart(self) -> typing.List[float]:
+    def getVectorPart(self) -> typing.MutableSequence[float]:
         """
             Gets the three components of the vector part of the quaternion.
         
@@ -3055,7 +3063,7 @@ class RootsOfUnity(java.io.Serializable):
     def isCounterClockWise(self) -> bool: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.complex")``.
 
     Complex: typing.Type[Complex]

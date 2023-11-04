@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.stream
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis.differentiation
 import org.hipparchus.geometry.euclidean.threed
@@ -43,7 +51,7 @@ class ComparableMeasurement(org.orekit.time.TimeStamped, java.lang.Comparable['C
         
         """
         ...
-    def getObservedValue(self) -> typing.List[float]:
+    def getObservedValue(self) -> typing.MutableSequence[float]:
         """
             Get the observed value.
         
@@ -576,7 +584,7 @@ class GroundStation:
         
         """
         ...
-    def getDisplacements(self) -> typing.List[org.orekit.models.earth.displacement.StationDisplacement]:
+    def getDisplacements(self) -> typing.MutableSequence[org.orekit.models.earth.displacement.StationDisplacement]:
         """
             Get the displacement models.
         
@@ -928,7 +936,7 @@ class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedM
         Since:
             8.0
     """
-    def __init__(self, t: _EstimatedMeasurementBase__T, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState], timeStampedPVCoordinatesArray: typing.List[org.orekit.utils.TimeStampedPVCoordinates]): ...
+    def __init__(self, t: _EstimatedMeasurementBase__T, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray], timeStampedPVCoordinatesArray: typing.Union[typing.List[org.orekit.utils.TimeStampedPVCoordinates], jpype.JArray]): ...
     def getCount(self) -> int:
         """
             Get the evaluations counter.
@@ -952,7 +960,7 @@ class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedM
         
         """
         ...
-    def getEstimatedValue(self) -> typing.List[float]:
+    def getEstimatedValue(self) -> typing.MutableSequence[float]:
         """
             Get the estimated value.
         
@@ -982,7 +990,7 @@ class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedM
         
         """
         ...
-    def getObservedValue(self) -> typing.List[float]:
+    def getObservedValue(self) -> typing.MutableSequence[float]:
         """
             Get the observed value.
         
@@ -998,7 +1006,7 @@ class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedM
         
         """
         ...
-    def getParticipants(self) -> typing.List[org.orekit.utils.TimeStampedPVCoordinates]:
+    def getParticipants(self) -> typing.MutableSequence[org.orekit.utils.TimeStampedPVCoordinates]:
         """
             Get the coordinates of the measurements participants in signal travel order.
         
@@ -1012,7 +1020,7 @@ class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedM
         
         """
         ...
-    def getStates(self) -> typing.List[org.orekit.propagation.SpacecraftState]:
+    def getStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
         """
             Get the states of the spacecrafts.
         
@@ -1078,7 +1086,7 @@ class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedM
         @staticmethod
         def valueOf(string: str) -> 'EstimatedMeasurementBase.Status': ...
         @staticmethod
-        def values() -> typing.List['EstimatedMeasurementBase.Status']: ...
+        def values() -> typing.MutableSequence['EstimatedMeasurementBase.Status']: ...
 
 _ObservedMeasurement__T = typing.TypeVar('_ObservedMeasurement__T', bound='ObservedMeasurement')  # <T>
 class ObservedMeasurement(ComparableMeasurement, org.orekit.utils.ParameterDriversProvider, typing.Generic[_ObservedMeasurement__T]):
@@ -1102,9 +1110,9 @@ class ObservedMeasurement(ComparableMeasurement, org.orekit.utils.ParameterDrive
             8.0
     """
     def addModifier(self, estimationModifier: EstimationModifier[_ObservedMeasurement__T]) -> None: ...
-    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> 'EstimatedMeasurement'[_ObservedMeasurement__T]: ...
-    def estimateWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_ObservedMeasurement__T]: ...
-    def getBaseWeight(self) -> typing.List[float]:
+    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> 'EstimatedMeasurement'[_ObservedMeasurement__T]: ...
+    def estimateWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> EstimatedMeasurementBase[_ObservedMeasurement__T]: ...
+    def getBaseWeight(self) -> typing.MutableSequence[float]:
         """
             Get the base weight associated with the measurement
         
@@ -1149,7 +1157,7 @@ class ObservedMeasurement(ComparableMeasurement, org.orekit.utils.ParameterDrive
         ...
     def getModifiers(self) -> java.util.List[EstimationModifier[_ObservedMeasurement__T]]: ...
     def getSatellites(self) -> java.util.List[ObservableSatellite]: ...
-    def getTheoreticalStandardDeviation(self) -> typing.List[float]:
+    def getTheoreticalStandardDeviation(self) -> typing.MutableSequence[float]:
         """
             Get the theoretical standard deviation.
         
@@ -1238,7 +1246,7 @@ class PythonComparableMeasurement(ComparableMeasurement):
         
         """
         ...
-    def getObservedValue(self) -> typing.List[float]:
+    def getObservedValue(self) -> typing.MutableSequence[float]:
         """
             Get the observed value.
         
@@ -1373,9 +1381,9 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
             8.0
     """
     def addModifier(self, estimationModifier: EstimationModifier[_AbstractMeasurement__T]) -> None: ...
-    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> 'EstimatedMeasurement'[_AbstractMeasurement__T]: ...
-    def estimateWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_AbstractMeasurement__T]: ...
-    def getBaseWeight(self) -> typing.List[float]:
+    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> 'EstimatedMeasurement'[_AbstractMeasurement__T]: ...
+    def estimateWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> EstimatedMeasurementBase[_AbstractMeasurement__T]: ...
+    def getBaseWeight(self) -> typing.MutableSequence[float]:
         """
             Get the base weight associated with the measurement
         
@@ -1430,7 +1438,7 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
         """
         ...
     def getModifiers(self) -> java.util.List[EstimationModifier[_AbstractMeasurement__T]]: ...
-    def getObservedValue(self) -> typing.List[float]:
+    def getObservedValue(self) -> typing.MutableSequence[float]:
         """
             Get the observed value.
         
@@ -1448,7 +1456,7 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def getSatellites(self) -> java.util.List[ObservableSatellite]: ...
-    def getTheoreticalStandardDeviation(self) -> typing.List[float]:
+    def getTheoreticalStandardDeviation(self) -> typing.MutableSequence[float]:
         """
             Get the theoretical standard deviation.
         
@@ -1546,13 +1554,13 @@ class EstimatedMeasurement(EstimatedMeasurementBase[_EstimatedMeasurement__T], t
         Since:
             8.0
     """
-    def __init__(self, t: _EstimatedMeasurement__T, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState], timeStampedPVCoordinatesArray: typing.List[org.orekit.utils.TimeStampedPVCoordinates]): ...
+    def __init__(self, t: _EstimatedMeasurement__T, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray], timeStampedPVCoordinatesArray: typing.Union[typing.List[org.orekit.utils.TimeStampedPVCoordinates], jpype.JArray]): ...
     def getDerivativesDrivers(self) -> java.util.stream.Stream[org.orekit.utils.ParameterDriver]: ...
     @typing.overload
-    def getParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver) -> typing.List[float]: ...
+    def getParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver) -> typing.MutableSequence[float]: ...
     @typing.overload
-    def getParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.List[float]: ...
-    def getStateDerivatives(self, int: int) -> typing.List[typing.List[float]]:
+    def getParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
+    def getStateDerivatives(self, int: int) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the partial derivatives of the
             :meth:`~org.orekit.estimation.measurements.EstimatedMeasurementBase.getEstimatedValue` with respect to state Cartesian
@@ -1598,7 +1606,7 @@ class EstimatedMeasurement(EstimatedMeasurementBase[_EstimatedMeasurement__T], t
         """
         ...
     @typing.overload
-    def setParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, timeSpanMap: org.orekit.utils.TimeSpanMap[typing.List[float]]) -> None:
+    def setParameterDerivatives(self, parameterDriver: org.orekit.utils.ParameterDriver, timeSpanMap: org.orekit.utils.TimeSpanMap[typing.Union[typing.List[float], jpype.JArray]]) -> None:
         """
             Set the partial derivatives of the
             :meth:`~org.orekit.estimation.measurements.EstimatedMeasurementBase.getEstimatedValue` with respect to parameter.
@@ -1610,7 +1618,7 @@ class EstimatedMeasurement(EstimatedMeasurementBase[_EstimatedMeasurement__T], t
         
         """
         ...
-    def setStateDerivatives(self, int: int, *doubleArray: typing.List[float]) -> None: ...
+    def setStateDerivatives(self, int: int, *doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
 
 _PythonObservedMeasurement__T = typing.TypeVar('_PythonObservedMeasurement__T', bound=ObservedMeasurement)  # <T>
 class PythonObservedMeasurement(ObservedMeasurement[_PythonObservedMeasurement__T], typing.Generic[_PythonObservedMeasurement__T]):
@@ -1647,10 +1655,10 @@ class PythonObservedMeasurement(ObservedMeasurement[_PythonObservedMeasurement__
         
         """
         ...
-    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurement[_PythonObservedMeasurement__T]: ...
-    def estimateWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_PythonObservedMeasurement__T]: ...
+    def estimate(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> EstimatedMeasurement[_PythonObservedMeasurement__T]: ...
+    def estimateWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> EstimatedMeasurementBase[_PythonObservedMeasurement__T]: ...
     def finalize(self) -> None: ...
-    def getBaseWeight(self) -> typing.List[float]:
+    def getBaseWeight(self) -> typing.MutableSequence[float]:
         """
             Get the base weight associated with the measurement
         
@@ -1718,7 +1726,7 @@ class PythonObservedMeasurement(ObservedMeasurement[_PythonObservedMeasurement__
         """
         ...
     def getModifiers(self) -> java.util.List[EstimationModifier[_PythonObservedMeasurement__T]]: ...
-    def getObservedValue(self) -> typing.List[float]:
+    def getObservedValue(self) -> typing.MutableSequence[float]:
         """
             Get the observed value.
         
@@ -1736,7 +1744,7 @@ class PythonObservedMeasurement(ObservedMeasurement[_PythonObservedMeasurement__
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def getSatellites(self) -> java.util.List[ObservableSatellite]: ...
-    def getTheoreticalStandardDeviation(self) -> typing.List[float]:
+    def getTheoreticalStandardDeviation(self) -> typing.MutableSequence[float]:
         """
             Get the theoretical standard deviation.
         
@@ -1813,7 +1821,7 @@ class GroundReceiverMeasurement(AbstractMeasurement[_GroundReceiverMeasurement__
     @typing.overload
     def __init__(self, groundStation: GroundStation, boolean: bool, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
     @typing.overload
-    def __init__(self, groundStation: GroundStation, boolean: bool, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[float], observableSatellite: ObservableSatellite): ...
+    def __init__(self, groundStation: GroundStation, boolean: bool, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[float], jpype.JArray], observableSatellite: ObservableSatellite): ...
     def getGroundStationCoordinates(self, frame: org.orekit.frames.Frame) -> org.orekit.utils.PVCoordinates:
         """
             Get the station coordinates for a given frame.
@@ -1977,14 +1985,14 @@ class PV(AbstractMeasurement['PV']):
     @typing.overload
     def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, double2: float, double3: float, observableSatellite: ObservableSatellite): ...
     @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float], double2: float, observableSatellite: ObservableSatellite): ...
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float, observableSatellite: ObservableSatellite): ...
     @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float], doubleArray2: typing.List[float], double3: float, observableSatellite: ObservableSatellite): ...
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], double3: float, observableSatellite: ObservableSatellite): ...
     @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[typing.List[float]], double2: float, observableSatellite: ObservableSatellite): ...
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double2: float, observableSatellite: ObservableSatellite): ...
     @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]], double3: float, observableSatellite: ObservableSatellite): ...
-    def getCorrelationCoefficientsMatrix(self) -> typing.List[typing.List[float]]:
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double3: float, observableSatellite: ObservableSatellite): ...
+    def getCorrelationCoefficientsMatrix(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the correlation coefficients matrix.
         
@@ -2004,7 +2012,7 @@ class PV(AbstractMeasurement['PV']):
         
         """
         ...
-    def getCovarianceMatrix(self) -> typing.List[typing.List[float]]:
+    def getCovarianceMatrix(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the covariance matrix.
         
@@ -2063,10 +2071,10 @@ class Position(AbstractMeasurement['Position']):
     @typing.overload
     def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, double2: float, observableSatellite: ObservableSatellite): ...
     @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[float], double2: float, observableSatellite: ObservableSatellite): ...
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float, observableSatellite: ObservableSatellite): ...
     @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.List[typing.List[float]], double2: float, observableSatellite: ObservableSatellite): ...
-    def getCorrelationCoefficientsMatrix(self) -> typing.List[typing.List[float]]:
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double2: float, observableSatellite: ObservableSatellite): ...
+    def getCorrelationCoefficientsMatrix(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the correlation coefficients matrix.
         
@@ -2086,7 +2094,7 @@ class Position(AbstractMeasurement['Position']):
         
         """
         ...
-    def getCovarianceMatrix(self) -> typing.List[typing.List[float]]:
+    def getCovarianceMatrix(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the covariance matrix.
         
@@ -2147,8 +2155,8 @@ class PythonAbstractMeasurement(AbstractMeasurement[_PythonAbstractMeasurement__
             Part of JCC Python interface to object
         """
         ...
-    def theoreticalEvaluation(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurement[_PythonAbstractMeasurement__T]: ...
-    def theoreticalEvaluationWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_PythonAbstractMeasurement__T]: ...
+    def theoreticalEvaluation(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> EstimatedMeasurement[_PythonAbstractMeasurement__T]: ...
+    def theoreticalEvaluationWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> EstimatedMeasurementBase[_PythonAbstractMeasurement__T]: ...
 
 class AngularAzEl(GroundReceiverMeasurement['AngularAzEl']):
     """
@@ -2172,7 +2180,7 @@ class AngularAzEl(GroundReceiverMeasurement['AngularAzEl']):
     
     
     """
-    def __init__(self, groundStation: GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[float], observableSatellite: ObservableSatellite): ...
+    def __init__(self, groundStation: GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[float], jpype.JArray], observableSatellite: ObservableSatellite): ...
     def getObservedLineOfSight(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Calculate the Line Of Sight of the given measurement.
@@ -2209,7 +2217,7 @@ class AngularRaDec(GroundReceiverMeasurement['AngularRaDec']):
     
     
     """
-    def __init__(self, groundStation: GroundStation, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[float], observableSatellite: ObservableSatellite): ...
+    def __init__(self, groundStation: GroundStation, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[float], jpype.JArray], observableSatellite: ObservableSatellite): ...
     def getObservedLineOfSight(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Calculate the Line Of Sight of the given measurement.
@@ -2422,8 +2430,8 @@ class PythonGroundReceiverMeasurement(GroundReceiverMeasurement[_PythonGroundRec
             Part of JCC Python interface to object
         """
         ...
-    def theoreticalEvaluation(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurement[_PythonGroundReceiverMeasurement__T]: ...
-    def theoreticalEvaluationWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.List[org.orekit.propagation.SpacecraftState]) -> EstimatedMeasurementBase[_PythonGroundReceiverMeasurement__T]: ...
+    def theoreticalEvaluation(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> EstimatedMeasurement[_PythonGroundReceiverMeasurement__T]: ...
+    def theoreticalEvaluationWithoutDerivatives(self, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> EstimatedMeasurementBase[_PythonGroundReceiverMeasurement__T]: ...
 
 class Range(GroundReceiverMeasurement['Range']):
     """
@@ -2597,7 +2605,7 @@ class TurnAroundRange(GroundReceiverMeasurement['TurnAroundRange']):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.estimation.measurements")``.
 
     AbstractMeasurement: typing.Type[AbstractMeasurement]

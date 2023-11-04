@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.rugged.utils
@@ -471,7 +478,7 @@ class Tile(UpdatableTile):
         @staticmethod
         def valueOf(string: str) -> 'Tile.Location': ...
         @staticmethod
-        def values() -> typing.List['Tile.Location']: ...
+        def values() -> typing.MutableSequence['Tile.Location']: ...
 
 class SimpleTile(Tile):
     """
@@ -889,7 +896,7 @@ class SimpleTile(Tile):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.rugged.raster")``.
 
     SimpleTile: typing.Type[SimpleTile]

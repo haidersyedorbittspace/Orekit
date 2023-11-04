@@ -1,7 +1,15 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.text
 import java.util
+import jpype
 import org.hipparchus
 import org.hipparchus.geometry
 import org.hipparchus.geometry.enclosing
@@ -179,7 +187,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
     @typing.overload
     def __init__(self, t: _FieldRotation__T, t2: _FieldRotation__T, t3: _FieldRotation__T, t4: _FieldRotation__T, boolean: bool): ...
     @typing.overload
-    def __init__(self, tArray: typing.List[typing.List[_FieldRotation__T]], double: float): ...
+    def __init__(self, tArray: typing.Union[typing.List[typing.MutableSequence[_FieldRotation__T]], jpype.JArray], double: float): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldRotation__T], rotation: 'Rotation'): ...
     @typing.overload
@@ -258,7 +266,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
     @staticmethod
     def applyInverseTo(rotation: 'Rotation', fieldVector3D: 'FieldVector3D'[_applyInverseTo_5__T]) -> 'FieldVector3D'[_applyInverseTo_5__T]: ...
     @typing.overload
-    def applyInverseTo(self, doubleArray: typing.List[float], tArray: typing.List[_FieldRotation__T]) -> None:
+    def applyInverseTo(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], tArray: typing.Union[typing.List[_FieldRotation__T], jpype.JArray]) -> None:
         """
             Apply the inverse of the rotation to a vector stored in an array.
         
@@ -275,7 +283,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
         """
         ...
     @typing.overload
-    def applyInverseTo(self, tArray: typing.List[_FieldRotation__T], tArray2: typing.List[_FieldRotation__T]) -> None: ...
+    def applyInverseTo(self, tArray: typing.Union[typing.List[_FieldRotation__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldRotation__T], jpype.JArray]) -> None: ...
     _applyTo_4__T = typing.TypeVar('_applyTo_4__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _applyTo_5__T = typing.TypeVar('_applyTo_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -341,7 +349,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
     @staticmethod
     def applyTo(rotation: 'Rotation', fieldVector3D: 'FieldVector3D'[_applyTo_5__T]) -> 'FieldVector3D'[_applyTo_5__T]: ...
     @typing.overload
-    def applyTo(self, doubleArray: typing.List[float], tArray: typing.List[_FieldRotation__T]) -> None:
+    def applyTo(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], tArray: typing.Union[typing.List[_FieldRotation__T], jpype.JArray]) -> None:
         """
             Apply the rotation to a vector stored in an array.
         
@@ -358,7 +366,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
         """
         ...
     @typing.overload
-    def applyTo(self, tArray: typing.List[_FieldRotation__T], tArray2: typing.List[_FieldRotation__T]) -> None: ...
+    def applyTo(self, tArray: typing.Union[typing.List[_FieldRotation__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldRotation__T], jpype.JArray]) -> None: ...
     @typing.overload
     def compose(self, fieldRotation: 'FieldRotation'[_FieldRotation__T], rotationConvention: 'RotationConvention') -> 'FieldRotation'[_FieldRotation__T]: ...
     @typing.overload
@@ -409,7 +417,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
         
         """
         ...
-    def getAngles(self, rotationOrder: 'RotationOrder', rotationConvention: 'RotationConvention') -> typing.List[_FieldRotation__T]: ...
+    def getAngles(self, rotationOrder: 'RotationOrder', rotationConvention: 'RotationConvention') -> typing.MutableSequence[_FieldRotation__T]: ...
     def getAxis(self, rotationConvention: 'RotationConvention') -> 'FieldVector3D'[_FieldRotation__T]: ...
     _getIdentity__T = typing.TypeVar('_getIdentity__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
@@ -426,7 +434,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
         
         """
         ...
-    def getMatrix(self) -> typing.List[typing.List[_FieldRotation__T]]:
+    def getMatrix(self) -> typing.MutableSequence[typing.MutableSequence[_FieldRotation__T]]:
         """
             Get the 3X3 matrix corresponding to the instance
         
@@ -530,7 +538,7 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
     @typing.overload
     def __init__(self, t: _FieldVector3D__T, vector3D: 'Vector3D', t2: _FieldVector3D__T, vector3D2: 'Vector3D', t3: _FieldVector3D__T, vector3D3: 'Vector3D', t4: _FieldVector3D__T, vector3D4: 'Vector3D'): ...
     @typing.overload
-    def __init__(self, tArray: typing.List[_FieldVector3D__T]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_FieldVector3D__T], jpype.JArray]): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldVector3D__T], vector3D: 'Vector3D'): ...
     @typing.overload
@@ -1284,7 +1292,7 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
     def subtract(self, fieldVector3D: 'FieldVector3D'[_FieldVector3D__T]) -> 'FieldVector3D'[_FieldVector3D__T]: ...
     @typing.overload
     def subtract(self, vector3D: 'Vector3D') -> 'FieldVector3D'[_FieldVector3D__T]: ...
-    def toArray(self) -> typing.List[_FieldVector3D__T]:
+    def toArray(self) -> typing.MutableSequence[_FieldVector3D__T]:
         """
             Get the vector coordinates as a dimension 3 array.
         
@@ -1553,7 +1561,7 @@ class OutlineExtractor:
         projection plane.
     """
     def __init__(self, vector3D: 'Vector3D', vector3D2: 'Vector3D'): ...
-    def getOutline(self, polyhedronsSet: 'PolyhedronsSet') -> typing.List[typing.List[org.hipparchus.geometry.euclidean.twod.Vector2D]]:
+    def getOutline(self, polyhedronsSet: 'PolyhedronsSet') -> typing.MutableSequence[typing.MutableSequence[org.hipparchus.geometry.euclidean.twod.Vector2D]]:
         """
             Extract the outline of a polyhedrons set.
         
@@ -1937,7 +1945,7 @@ class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclide
     @typing.overload
     def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]]], double: float): ...
     @typing.overload
-    def __init__(self, list: java.util.List['Vector3D'], list2: java.util.List[typing.List[int]], double: float): ...
+    def __init__(self, list: java.util.List['Vector3D'], list2: java.util.List[typing.Union[typing.List[int], jpype.JArray]], double: float): ...
     @typing.overload
     def __init__(self, bRep: 'PolyhedronsSet.BRep', double: float): ...
     @typing.overload
@@ -1977,8 +1985,8 @@ class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclide
         """
         ...
     class BRep:
-        def __init__(self, list: java.util.List['Vector3D'], list2: java.util.List[typing.List[int]]): ...
-        def getFacets(self) -> java.util.List[typing.List[int]]: ...
+        def __init__(self, list: java.util.List['Vector3D'], list2: java.util.List[typing.Union[typing.List[int], jpype.JArray]]): ...
+        def getFacets(self) -> java.util.List[typing.MutableSequence[int]]: ...
         def getVertices(self) -> java.util.List['Vector3D']: ...
 
 class Rotation(java.io.Serializable):
@@ -2053,7 +2061,7 @@ class Rotation(java.io.Serializable):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, boolean: bool): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[typing.List[float]], double2: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double2: float): ...
     @typing.overload
     def __init__(self, rotationOrder: 'RotationOrder', rotationConvention: 'RotationConvention', double: float, double2: float, double3: float): ...
     @typing.overload
@@ -2089,7 +2097,7 @@ class Rotation(java.io.Serializable):
     @typing.overload
     def applyInverseTo(self, vector3D: 'Vector3D') -> 'Vector3D': ...
     @typing.overload
-    def applyInverseTo(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> None:
+    def applyInverseTo(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Apply the inverse of the rotation to a vector stored in an array.
         
@@ -2126,7 +2134,7 @@ class Rotation(java.io.Serializable):
     @typing.overload
     def applyTo(self, vector3D: 'Vector3D') -> 'Vector3D': ...
     @typing.overload
-    def applyTo(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> None:
+    def applyTo(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Apply the rotation to a vector stored in an array.
         
@@ -2231,7 +2239,7 @@ class Rotation(java.io.Serializable):
         
         """
         ...
-    def getAngles(self, rotationOrder: 'RotationOrder', rotationConvention: 'RotationConvention') -> typing.List[float]: ...
+    def getAngles(self, rotationOrder: 'RotationOrder', rotationConvention: 'RotationConvention') -> typing.MutableSequence[float]: ...
     def getAxis(self, rotationConvention: 'RotationConvention') -> 'Vector3D':
         """
             Get the normalized axis of the rotation.
@@ -2251,7 +2259,7 @@ class Rotation(java.io.Serializable):
         
         """
         ...
-    def getMatrix(self) -> typing.List[typing.List[float]]:
+    def getMatrix(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the 3X3 matrix corresponding to the instance
         
@@ -2349,7 +2357,7 @@ class RotationConvention(java.lang.Enum['RotationConvention']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['RotationConvention']:
+    def values() -> typing.MutableSequence['RotationConvention']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2476,7 +2484,7 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['RotationOrder']:
+    def values() -> typing.MutableSequence['RotationOrder']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2628,7 +2636,7 @@ class SphericalCoordinates(java.io.Serializable):
         
         """
         ...
-    def toCartesianGradient(self, doubleArray: typing.List[float]) -> typing.List[float]:
+    def toCartesianGradient(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Convert a gradient with respect to spherical coordinates into a gradient with respect to Cartesian coordinates.
         
@@ -2641,7 +2649,7 @@ class SphericalCoordinates(java.io.Serializable):
         
         """
         ...
-    def toCartesianHessian(self, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[float]) -> typing.List[typing.List[float]]:
+    def toCartesianHessian(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Convert a Hessian with respect to spherical coordinates into a Hessian with respect to Cartesian coordinates.
         
@@ -2800,7 +2808,7 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @typing.overload
     def __init__(self, double: float, vector3D: 'Vector3D', double2: float, vector3D2: 'Vector3D', double3: float, vector3D3: 'Vector3D', double4: float, vector3D4: 'Vector3D'): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
     def add(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
     @typing.overload
@@ -3196,7 +3204,7 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     def subtract(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
     @typing.overload
     def subtract(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
-    def toArray(self) -> typing.List[float]:
+    def toArray(self) -> typing.MutableSequence[float]:
         """
             Get the vector coordinates as a dimension 3 array.
         
@@ -3327,7 +3335,7 @@ class Vector3DFormat(org.hipparchus.geometry.VectorFormat[Euclidean3D, Vector3D]
     def parse(self, string: str, parsePosition: java.text.ParsePosition) -> Vector3D: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry.euclidean.threed")``.
 
     Euclidean3D: typing.Type[Euclidean3D]

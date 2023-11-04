@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.orekit.forces.maneuvers
 import org.orekit.forces.maneuvers.trigger
 import org.orekit.propagation
@@ -23,7 +30,7 @@ class Duration(org.orekit.propagation.AdditionalStateProvider):
             :class:`~org.orekit.forces.maneuvers.jacobians.MedianDate`, :class:`~org.orekit.forces.maneuvers.jacobians.TriggerDate`
     """
     def __init__(self, string: str, string2: str, string3: str): ...
-    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the additional state.
         
@@ -190,7 +197,7 @@ class MedianDate(org.orekit.propagation.AdditionalStateProvider):
             :class:`~org.orekit.forces.maneuvers.jacobians.Duration`, :class:`~org.orekit.forces.maneuvers.jacobians.TriggerDate`
     """
     def __init__(self, string: str, string2: str, string3: str): ...
-    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the additional state.
         
@@ -326,7 +333,7 @@ class TriggerDate(org.orekit.propagation.AdditionalStateProvider, org.orekit.for
             :class:`~org.orekit.forces.maneuvers.jacobians.MedianDate`, :class:`~org.orekit.forces.maneuvers.jacobians.Duration`
     """
     def __init__(self, string: str, string2: str, boolean: bool, maneuver: org.orekit.forces.maneuvers.Maneuver, double: float): ...
-    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the additional state.
         
@@ -461,7 +468,7 @@ class TriggerDate(org.orekit.propagation.AdditionalStateProvider, org.orekit.for
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.maneuvers.jacobians")``.
 
     Duration: typing.Type[Duration]

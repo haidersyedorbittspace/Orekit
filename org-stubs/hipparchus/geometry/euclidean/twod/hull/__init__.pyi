@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
+import jpype
 import org
 import org.hipparchus.geometry.euclidean.twod
 import org.hipparchus.geometry.hull
@@ -36,9 +44,9 @@ class ConvexHull2D(org.hipparchus.geometry.hull.ConvexHull[org.hipparchus.geomet
         Also see:
             :meth:`~serialized`
     """
-    def __init__(self, vector2DArray: typing.List[org.hipparchus.geometry.euclidean.twod.Vector2D], double: float): ...
+    def __init__(self, vector2DArray: typing.Union[typing.List[org.hipparchus.geometry.euclidean.twod.Vector2D], jpype.JArray], double: float): ...
     def createRegion(self) -> org.hipparchus.geometry.partitioning.Region[org.hipparchus.geometry.euclidean.twod.Euclidean2D]: ...
-    def getLineSegments(self) -> typing.List[org.hipparchus.geometry.euclidean.twod.Segment]:
+    def getLineSegments(self) -> typing.MutableSequence[org.hipparchus.geometry.euclidean.twod.Segment]:
         """
             Get the line segments of the convex hull, ordered.
         
@@ -48,7 +56,7 @@ class ConvexHull2D(org.hipparchus.geometry.hull.ConvexHull[org.hipparchus.geomet
         
         """
         ...
-    def getVertices(self) -> typing.List[org.hipparchus.geometry.euclidean.twod.Vector2D]:
+    def getVertices(self) -> typing.MutableSequence[org.hipparchus.geometry.euclidean.twod.Vector2D]:
         """
             Get the vertices of the convex hull.
         
@@ -104,7 +112,7 @@ class MonotoneChain(org.hipparchus.geometry.euclidean.twod.hull.AbstractConvexHu
 class AbstractConvexHullGenerator2D: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry.euclidean.twod.hull")``.
 
     AbstractConvexHullGenerator2D: typing.Type[AbstractConvexHullGenerator2D]

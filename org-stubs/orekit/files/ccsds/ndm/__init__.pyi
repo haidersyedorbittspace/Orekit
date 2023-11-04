@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.function
+import jpype
 import org.hipparchus.complex
 import org.orekit.data
 import org.orekit.files.ccsds.definitions
@@ -644,7 +652,7 @@ class NdmParser(org.orekit.files.ccsds.utils.parsing.AbstractMessageParser[Ndm])
         Since:
             11.0
     """
-    def __init__(self, parserBuilder: 'ParserBuilder', functionArray: typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]]): ...
+    def __init__(self, parserBuilder: 'ParserBuilder', functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def addComment(self, string: str) -> bool:
         """
             Add comment.
@@ -750,7 +758,7 @@ class ParsedUnitsBehavior(java.lang.Enum['ParsedUnitsBehavior']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ParsedUnitsBehavior']:
+    def values() -> typing.MutableSequence['ParsedUnitsBehavior']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -907,7 +915,7 @@ class ParserBuilder(AbstractBuilder['ParserBuilder']):
         
         """
         ...
-    def getFilters(self) -> typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]]: ...
+    def getFilters(self) -> typing.MutableSequence[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]]: ...
     def getMu(self) -> float:
         """
             Get the gravitational coefficient.
@@ -1268,7 +1276,7 @@ class WriterBuilder(AbstractBuilder['WriterBuilder']):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm")``.
 
     AbstractBuilder: typing.Type[AbstractBuilder]

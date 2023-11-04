@@ -1,7 +1,15 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
 import java.util.stream
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis.polynomials
 import org.hipparchus.geometry.euclidean.threed
@@ -338,7 +346,7 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
         Since:
             9.0
     """
-    def addKeplerContribution(self, positionAngleType: 'PositionAngleType', t: _FieldOrbit__T, tArray: typing.List[_FieldOrbit__T]) -> None:
+    def addKeplerContribution(self, positionAngleType: 'PositionAngleType', t: _FieldOrbit__T, tArray: typing.Union[typing.List[_FieldOrbit__T], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -521,7 +529,7 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
         
         """
         ...
-    def getJacobianWrtCartesian(self, positionAngleType: 'PositionAngleType', tArray: typing.List[typing.List[_FieldOrbit__T]]) -> None:
+    def getJacobianWrtCartesian(self, positionAngleType: 'PositionAngleType', tArray: typing.Union[typing.List[typing.MutableSequence[_FieldOrbit__T]], jpype.JArray]) -> None:
         """
             Compute the Jacobian of the orbital parameters with respect to the Cartesian parameters.
         
@@ -537,7 +545,7 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
         
         """
         ...
-    def getJacobianWrtParameters(self, positionAngleType: 'PositionAngleType', tArray: typing.List[typing.List[_FieldOrbit__T]]) -> None:
+    def getJacobianWrtParameters(self, positionAngleType: 'PositionAngleType', tArray: typing.Union[typing.List[typing.MutableSequence[_FieldOrbit__T]], jpype.JArray]) -> None:
         """
             Compute the Jacobian of the Cartesian parameters with respect to the orbital parameters.
         
@@ -1024,7 +1032,7 @@ class LibrationOrbitFamily(java.lang.Enum['LibrationOrbitFamily']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['LibrationOrbitFamily']:
+    def values() -> typing.MutableSequence['LibrationOrbitFamily']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1078,7 +1086,7 @@ class LibrationOrbitType(java.lang.Enum['LibrationOrbitType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['LibrationOrbitType']:
+    def values() -> typing.MutableSequence['LibrationOrbitType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1113,7 +1121,7 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         Also see:
             :meth:`~serialized`
     """
-    def addKeplerContribution(self, positionAngleType: 'PositionAngleType', double: float, doubleArray: typing.List[float]) -> None:
+    def addKeplerContribution(self, positionAngleType: 'PositionAngleType', double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -1359,7 +1367,7 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
         """
         ...
-    def getJacobianWrtCartesian(self, positionAngleType: 'PositionAngleType', doubleArray: typing.List[typing.List[float]]) -> None:
+    def getJacobianWrtCartesian(self, positionAngleType: 'PositionAngleType', doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None:
         """
             Compute the Jacobian of the orbital parameters with respect to the Cartesian parameters.
         
@@ -1375,7 +1383,7 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
         """
         ...
-    def getJacobianWrtParameters(self, positionAngleType: 'PositionAngleType', doubleArray: typing.List[typing.List[float]]) -> None:
+    def getJacobianWrtParameters(self, positionAngleType: 'PositionAngleType', doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None:
         """
             Compute the Jacobian of the Cartesian parameters with respect to the orbital parameters.
         
@@ -2009,9 +2017,9 @@ class OrbitType(java.lang.Enum['OrbitType']):
         ...
     _mapArrayToOrbit_0__T = typing.TypeVar('_mapArrayToOrbit_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def mapArrayToOrbit(self, tArray: typing.List[_mapArrayToOrbit_0__T], tArray2: typing.List[_mapArrayToOrbit_0__T], positionAngleType: 'PositionAngleType', fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mapArrayToOrbit_0__T], t3: _mapArrayToOrbit_0__T, frame: org.orekit.frames.Frame) -> FieldOrbit[_mapArrayToOrbit_0__T]: ...
+    def mapArrayToOrbit(self, tArray: typing.Union[typing.List[_mapArrayToOrbit_0__T], jpype.JArray], tArray2: typing.Union[typing.List[_mapArrayToOrbit_0__T], jpype.JArray], positionAngleType: 'PositionAngleType', fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mapArrayToOrbit_0__T], t3: _mapArrayToOrbit_0__T, frame: org.orekit.frames.Frame) -> FieldOrbit[_mapArrayToOrbit_0__T]: ...
     @typing.overload
-    def mapArrayToOrbit(self, doubleArray: typing.List[float], doubleArray2: typing.List[float], positionAngleType: 'PositionAngleType', absoluteDate: org.orekit.time.AbsoluteDate, double3: float, frame: org.orekit.frames.Frame) -> Orbit:
+    def mapArrayToOrbit(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], positionAngleType: 'PositionAngleType', absoluteDate: org.orekit.time.AbsoluteDate, double3: float, frame: org.orekit.frames.Frame) -> Orbit:
         """
             Convert state array to orbital parameters.
         
@@ -2055,9 +2063,9 @@ class OrbitType(java.lang.Enum['OrbitType']):
         ...
     _mapOrbitToArray_0__T = typing.TypeVar('_mapOrbitToArray_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def mapOrbitToArray(self, fieldOrbit: FieldOrbit[_mapOrbitToArray_0__T], positionAngleType: 'PositionAngleType', tArray: typing.List[_mapOrbitToArray_0__T], tArray2: typing.List[_mapOrbitToArray_0__T]) -> None: ...
+    def mapOrbitToArray(self, fieldOrbit: FieldOrbit[_mapOrbitToArray_0__T], positionAngleType: 'PositionAngleType', tArray: typing.Union[typing.List[_mapOrbitToArray_0__T], jpype.JArray], tArray2: typing.Union[typing.List[_mapOrbitToArray_0__T], jpype.JArray]) -> None: ...
     @typing.overload
-    def mapOrbitToArray(self, orbit: Orbit, positionAngleType: 'PositionAngleType', doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> None:
+    def mapOrbitToArray(self, orbit: Orbit, positionAngleType: 'PositionAngleType', doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Convert orbit to state array.
         
@@ -2141,7 +2149,7 @@ class OrbitType(java.lang.Enum['OrbitType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['OrbitType']:
+    def values() -> typing.MutableSequence['OrbitType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2244,7 +2252,7 @@ class PositionAngleType(java.lang.Enum['PositionAngleType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['PositionAngleType']:
+    def values() -> typing.MutableSequence['PositionAngleType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2388,7 +2396,7 @@ class CartesianOrbit(Orbit):
     def __init__(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double: float): ...
     @typing.overload
     def __init__(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, frame: org.orekit.frames.Frame, double: float): ...
-    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.List[float]) -> None:
+    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -2842,7 +2850,7 @@ class CircularOrbit(Orbit, PositionAngleBased):
     def __init__(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double: float): ...
     @typing.overload
     def __init__(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, frame: org.orekit.frames.Frame, double: float): ...
-    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.List[float]) -> None:
+    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -3561,7 +3569,7 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
     def __init__(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double: float): ...
     @typing.overload
     def __init__(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, frame: org.orekit.frames.Frame, double: float): ...
-    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.List[float]) -> None:
+    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -4129,7 +4137,7 @@ class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_F
     def __init__(self, fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_FieldCartesianOrbit__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCartesianOrbit__T], t: _FieldCartesianOrbit__T): ...
     @typing.overload
     def __init__(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldCartesianOrbit__T], frame: org.orekit.frames.Frame, t2: _FieldCartesianOrbit__T): ...
-    def addKeplerContribution(self, positionAngleType: PositionAngleType, t: _FieldCartesianOrbit__T, tArray: typing.List[_FieldCartesianOrbit__T]) -> None:
+    def addKeplerContribution(self, positionAngleType: PositionAngleType, t: _FieldCartesianOrbit__T, tArray: typing.Union[typing.List[_FieldCartesianOrbit__T], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -4543,7 +4551,7 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
     def __init__(self, fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_FieldCircularOrbit__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCircularOrbit__T], t: _FieldCircularOrbit__T): ...
     @typing.overload
     def __init__(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldCircularOrbit__T], frame: org.orekit.frames.Frame, t2: _FieldCircularOrbit__T): ...
-    def addKeplerContribution(self, positionAngleType: PositionAngleType, t: _FieldCircularOrbit__T, tArray: typing.List[_FieldCircularOrbit__T]) -> None:
+    def addKeplerContribution(self, positionAngleType: PositionAngleType, t: _FieldCircularOrbit__T, tArray: typing.Union[typing.List[_FieldCircularOrbit__T], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -5200,7 +5208,7 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
     def __init__(self, fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_FieldEquinoctialOrbit__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEquinoctialOrbit__T], t: _FieldEquinoctialOrbit__T): ...
     @typing.overload
     def __init__(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldEquinoctialOrbit__T], frame: org.orekit.frames.Frame, t2: _FieldEquinoctialOrbit__T): ...
-    def addKeplerContribution(self, positionAngleType: PositionAngleType, t: _FieldEquinoctialOrbit__T, tArray: typing.List[_FieldEquinoctialOrbit__T]) -> None:
+    def addKeplerContribution(self, positionAngleType: PositionAngleType, t: _FieldEquinoctialOrbit__T, tArray: typing.Union[typing.List[_FieldEquinoctialOrbit__T], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -5739,7 +5747,7 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
     def __init__(self, fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_FieldKeplerianOrbit__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldKeplerianOrbit__T], t: _FieldKeplerianOrbit__T): ...
     @typing.overload
     def __init__(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldKeplerianOrbit__T], frame: org.orekit.frames.Frame, t2: _FieldKeplerianOrbit__T): ...
-    def addKeplerContribution(self, positionAngleType: PositionAngleType, t: _FieldKeplerianOrbit__T, tArray: typing.List[_FieldKeplerianOrbit__T]) -> None:
+    def addKeplerContribution(self, positionAngleType: PositionAngleType, t: _FieldKeplerianOrbit__T, tArray: typing.Union[typing.List[_FieldKeplerianOrbit__T], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -6403,7 +6411,7 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
     def __init__(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double: float): ...
     @typing.overload
     def __init__(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, frame: org.orekit.frames.Frame, double: float): ...
-    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.List[float]) -> None:
+    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Add the contribution of the Keplerian motion to parameters derivatives
         
@@ -7128,7 +7136,7 @@ class PythonOrbit(Orbit):
     def __init__(self, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double: float): ...
     @typing.overload
     def __init__(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, frame: org.orekit.frames.Frame, double: float): ...
-    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.List[float]) -> None:
+    def addKeplerContribution(self, positionAngleType: PositionAngleType, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Description copied from class: :meth:`~org.orekit.orbits.Orbit.addKeplerContribution`
             Add the contribution of the Keplerian motion to parameters derivatives
@@ -7148,7 +7156,7 @@ class PythonOrbit(Orbit):
         
         """
         ...
-    def computeJacobianEccentricWrtCartesian(self) -> typing.List[typing.List[float]]:
+    def computeJacobianEccentricWrtCartesian(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Compute the Jacobian of the orbital parameters with eccentric angle with respect to the Cartesian parameters.
         
@@ -7169,7 +7177,7 @@ class PythonOrbit(Orbit):
         
         """
         ...
-    def computeJacobianMeanWrtCartesian(self) -> typing.List[typing.List[float]]:
+    def computeJacobianMeanWrtCartesian(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Compute the Jacobian of the orbital parameters with mean angle with respect to the Cartesian parameters.
         
@@ -7190,7 +7198,7 @@ class PythonOrbit(Orbit):
         
         """
         ...
-    def computeJacobianTrueWrtCartesian(self) -> typing.List[typing.List[float]]:
+    def computeJacobianTrueWrtCartesian(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Compute the Jacobian of the orbital parameters with true angle with respect to the Cartesian parameters.
         
@@ -7651,7 +7659,7 @@ class PythonOrbit(Orbit):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.orbits")``.
 
     AbstractFieldOrbitInterpolator: typing.Type[AbstractFieldOrbitInterpolator]

@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
+import jpype
 import org.hipparchus.linear
 import org.hipparchus.stat.descriptive
 import typing
@@ -61,7 +69,7 @@ class VectorialCovariance(java.io.Serializable):
         
         """
         ...
-    def increment(self, doubleArray: typing.List[float]) -> None: ...
+    def increment(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
 
 class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMultivariateStatistic, java.io.Serializable):
     """
@@ -123,7 +131,7 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
         
         """
         ...
-    def getResult(self) -> typing.List[float]:
+    def getResult(self) -> typing.MutableSequence[float]:
         """
             Returns the current value of the Statistic.
         
@@ -147,7 +155,7 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
         
         """
         ...
-    def increment(self, doubleArray: typing.List[float]) -> None:
+    def increment(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Updates the internal state of the statistic to reflect the addition of the new value.
         
@@ -163,7 +171,7 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.stat.descriptive.vector")``.
 
     VectorialCovariance: typing.Type[VectorialCovariance]

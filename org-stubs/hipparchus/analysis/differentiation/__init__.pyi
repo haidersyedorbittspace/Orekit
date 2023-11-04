@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis
 import org.hipparchus.linear
@@ -112,7 +120,7 @@ class DSCompiler:
     """
     _acos_1__T = typing.TypeVar('_acos_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def acos(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def acos(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute arc cosine of a derivative structure.
         
@@ -125,7 +133,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def acos(self, tArray: typing.List[_acos_1__T], int: int, tArray2: typing.List[_acos_1__T], int2: int) -> None:
+    def acos(self, tArray: typing.Union[typing.List[_acos_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_acos_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute arc cosine of a derivative structure.
         
@@ -140,7 +148,7 @@ class DSCompiler:
         ...
     _acosh_1__T = typing.TypeVar('_acosh_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def acosh(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def acosh(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute inverse hyperbolic cosine of a derivative structure.
         
@@ -153,7 +161,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def acosh(self, tArray: typing.List[_acosh_1__T], int: int, tArray2: typing.List[_acosh_1__T], int2: int) -> None:
+    def acosh(self, tArray: typing.Union[typing.List[_acosh_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_acosh_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute inverse hyperbolic cosine of a derivative structure.
         
@@ -168,7 +176,7 @@ class DSCompiler:
         ...
     _add_1__T = typing.TypeVar('_add_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def add(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None:
+    def add(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Perform addition of two derivative structures.
         
@@ -183,7 +191,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def add(self, tArray: typing.List[_add_1__T], int: int, tArray2: typing.List[_add_1__T], int2: int, tArray3: typing.List[_add_1__T], int3: int) -> None:
+    def add(self, tArray: typing.Union[typing.List[_add_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_add_1__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_add_1__T], jpype.JArray], int3: int) -> None:
         """
             Perform addition of two derivative structures.
         
@@ -200,7 +208,7 @@ class DSCompiler:
         ...
     _asin_1__T = typing.TypeVar('_asin_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def asin(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def asin(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute arc sine of a derivative structure.
         
@@ -213,7 +221,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def asin(self, tArray: typing.List[_asin_1__T], int: int, tArray2: typing.List[_asin_1__T], int2: int) -> None:
+    def asin(self, tArray: typing.Union[typing.List[_asin_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_asin_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute arc sine of a derivative structure.
         
@@ -228,7 +236,7 @@ class DSCompiler:
         ...
     _asinh_1__T = typing.TypeVar('_asinh_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def asinh(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def asinh(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute inverse hyperbolic sine of a derivative structure.
         
@@ -241,7 +249,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def asinh(self, tArray: typing.List[_asinh_1__T], int: int, tArray2: typing.List[_asinh_1__T], int2: int) -> None:
+    def asinh(self, tArray: typing.Union[typing.List[_asinh_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_asinh_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute inverse hyperbolic sine of a derivative structure.
         
@@ -256,7 +264,7 @@ class DSCompiler:
         ...
     _atan_1__T = typing.TypeVar('_atan_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def atan(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def atan(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute arc tangent of a derivative structure.
         
@@ -269,7 +277,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def atan(self, tArray: typing.List[_atan_1__T], int: int, tArray2: typing.List[_atan_1__T], int2: int) -> None:
+    def atan(self, tArray: typing.Union[typing.List[_atan_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_atan_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute arc tangent of a derivative structure.
         
@@ -284,7 +292,7 @@ class DSCompiler:
         ...
     _atan2_1__T = typing.TypeVar('_atan2_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def atan2(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None:
+    def atan2(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Compute two arguments arc tangent of a derivative structure.
         
@@ -299,7 +307,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def atan2(self, tArray: typing.List[_atan2_1__T], int: int, tArray2: typing.List[_atan2_1__T], int2: int, tArray3: typing.List[_atan2_1__T], int3: int) -> None:
+    def atan2(self, tArray: typing.Union[typing.List[_atan2_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_atan2_1__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_atan2_1__T], jpype.JArray], int3: int) -> None:
         """
             Compute two arguments arc tangent of a derivative structure.
         
@@ -316,7 +324,7 @@ class DSCompiler:
         ...
     _atanh_1__T = typing.TypeVar('_atanh_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def atanh(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def atanh(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute inverse hyperbolic tangent of a derivative structure.
         
@@ -329,7 +337,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def atanh(self, tArray: typing.List[_atanh_1__T], int: int, tArray2: typing.List[_atanh_1__T], int2: int) -> None:
+    def atanh(self, tArray: typing.Union[typing.List[_atanh_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_atanh_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute inverse hyperbolic tangent of a derivative structure.
         
@@ -346,7 +354,7 @@ class DSCompiler:
     _compose_1__T = typing.TypeVar('_compose_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _compose_2__T = typing.TypeVar('_compose_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def compose(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], doubleArray3: typing.List[float], int2: int) -> None:
+    def compose(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute composition of a derivative structure by a function.
         
@@ -360,7 +368,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def compose(self, tArray: typing.List[_compose_1__T], int: int, doubleArray: typing.List[float], tArray2: typing.List[_compose_1__T], int2: int) -> None:
+    def compose(self, tArray: typing.Union[typing.List[_compose_1__T], jpype.JArray], int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray], tArray2: typing.Union[typing.List[_compose_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute composition of a derivative structure by a function.
         
@@ -384,10 +392,10 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def compose(self, tArray: typing.List[_compose_2__T], int: int, tArray2: typing.List[_compose_2__T], tArray3: typing.List[_compose_2__T], int2: int) -> None: ...
+    def compose(self, tArray: typing.Union[typing.List[_compose_2__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_compose_2__T], jpype.JArray], tArray3: typing.Union[typing.List[_compose_2__T], jpype.JArray], int2: int) -> None: ...
     _cos_1__T = typing.TypeVar('_cos_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def cos(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def cos(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute cosine of a derivative structure.
         
@@ -400,7 +408,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def cos(self, tArray: typing.List[_cos_1__T], int: int, tArray2: typing.List[_cos_1__T], int2: int) -> None:
+    def cos(self, tArray: typing.Union[typing.List[_cos_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_cos_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute cosine of a derivative structure.
         
@@ -415,7 +423,7 @@ class DSCompiler:
         ...
     _cosh_1__T = typing.TypeVar('_cosh_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def cosh(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def cosh(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute hyperbolic cosine of a derivative structure.
         
@@ -428,7 +436,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def cosh(self, tArray: typing.List[_cosh_1__T], int: int, tArray2: typing.List[_cosh_1__T], int2: int) -> None:
+    def cosh(self, tArray: typing.Union[typing.List[_cosh_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_cosh_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute hyperbolic cosine of a derivative structure.
         
@@ -443,7 +451,7 @@ class DSCompiler:
         ...
     _divide_1__T = typing.TypeVar('_divide_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def divide(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None:
+    def divide(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Perform division of two derivative structures. Based on the multiplication operator.
         
@@ -458,7 +466,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def divide(self, tArray: typing.List[_divide_1__T], int: int, tArray2: typing.List[_divide_1__T], int2: int, tArray3: typing.List[_divide_1__T], int3: int) -> None:
+    def divide(self, tArray: typing.Union[typing.List[_divide_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_divide_1__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_divide_1__T], jpype.JArray], int3: int) -> None:
         """
             Perform division of two derivative structures. Based on the multiplication operator.
         
@@ -475,7 +483,7 @@ class DSCompiler:
         ...
     _exp_1__T = typing.TypeVar('_exp_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def exp(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def exp(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute exponential of a derivative structure.
         
@@ -488,7 +496,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def exp(self, tArray: typing.List[_exp_1__T], int: int, tArray2: typing.List[_exp_1__T], int2: int) -> None:
+    def exp(self, tArray: typing.Union[typing.List[_exp_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_exp_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute exponential of a derivative structure.
         
@@ -503,7 +511,7 @@ class DSCompiler:
         ...
     _expm1_1__T = typing.TypeVar('_expm1_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def expm1(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def expm1(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute exp(x) - 1 of a derivative structure.
         
@@ -516,7 +524,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def expm1(self, tArray: typing.List[_expm1_1__T], int: int, tArray2: typing.List[_expm1_1__T], int2: int) -> None:
+    def expm1(self, tArray: typing.Union[typing.List[_expm1_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_expm1_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute exp(x) - 1 of a derivative structure.
         
@@ -552,7 +560,7 @@ class DSCompiler:
         """
         ...
     def getPartialDerivativeIndex(self, *int: int) -> int: ...
-    def getPartialDerivativeOrders(self, int: int) -> typing.List[int]:
+    def getPartialDerivativeOrders(self, int: int) -> typing.MutableSequence[int]:
         """
             Get the derivation orders for a specific index in the array.
         
@@ -612,7 +620,7 @@ class DSCompiler:
     _linearCombination_7__T = typing.TypeVar('_linearCombination_7__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _linearCombination_8__T = typing.TypeVar('_linearCombination_8__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def linearCombination(self, double: float, doubleArray: typing.List[float], int: int, double3: float, doubleArray2: typing.List[float], int2: int, double5: float, doubleArray3: typing.List[float], int3: int, double7: float, doubleArray4: typing.List[float], int4: int, doubleArray5: typing.List[float], int5: int) -> None:
+    def linearCombination(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, double3: float, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, double5: float, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int, double7: float, doubleArray4: typing.Union[typing.List[float], jpype.JArray], int4: int, doubleArray5: typing.Union[typing.List[float], jpype.JArray], int5: int) -> None:
         """
             Compute linear combination. The derivative structure built will be a1 * ds1 + a2 * ds2 + a3 * ds3 + a4 * ds4
         
@@ -635,7 +643,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def linearCombination(self, double: float, doubleArray: typing.List[float], int: int, double3: float, doubleArray2: typing.List[float], int2: int, double5: float, doubleArray3: typing.List[float], int3: int, doubleArray4: typing.List[float], int4: int) -> None:
+    def linearCombination(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, double3: float, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, double5: float, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int, doubleArray4: typing.Union[typing.List[float], jpype.JArray], int4: int) -> None:
         """
             Compute linear combination. The derivative structure built will be a1 * ds1 + a2 * ds2 + a3 * ds3 + a4 * ds4
         
@@ -655,7 +663,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def linearCombination(self, double: float, doubleArray: typing.List[float], int: int, double3: float, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None:
+    def linearCombination(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, double3: float, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Compute linear combination. The derivative structure built will be a1 * ds1 + a2 * ds2
         
@@ -672,7 +680,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def linearCombination(self, double: float, tArray: typing.List[_linearCombination_3__T], int: int, double2: float, tArray2: typing.List[_linearCombination_3__T], int2: int, double3: float, tArray3: typing.List[_linearCombination_3__T], int3: int, double4: float, tArray4: typing.List[_linearCombination_3__T], int4: int, tArray5: typing.List[_linearCombination_3__T], int5: int) -> None:
+    def linearCombination(self, double: float, tArray: typing.Union[typing.List[_linearCombination_3__T], jpype.JArray], int: int, double2: float, tArray2: typing.Union[typing.List[_linearCombination_3__T], jpype.JArray], int2: int, double3: float, tArray3: typing.Union[typing.List[_linearCombination_3__T], jpype.JArray], int3: int, double4: float, tArray4: typing.Union[typing.List[_linearCombination_3__T], jpype.JArray], int4: int, tArray5: typing.Union[typing.List[_linearCombination_3__T], jpype.JArray], int5: int) -> None:
         """
             Compute linear combination. The derivative structure built will be a1 * ds1 + a2 * ds2 + a3 * ds3 + a4 * ds4
         
@@ -714,7 +722,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def linearCombination(self, double: float, tArray: typing.List[_linearCombination_4__T], int: int, double2: float, tArray2: typing.List[_linearCombination_4__T], int2: int, double3: float, tArray3: typing.List[_linearCombination_4__T], int3: int, tArray4: typing.List[_linearCombination_4__T], int4: int) -> None:
+    def linearCombination(self, double: float, tArray: typing.Union[typing.List[_linearCombination_4__T], jpype.JArray], int: int, double2: float, tArray2: typing.Union[typing.List[_linearCombination_4__T], jpype.JArray], int2: int, double3: float, tArray3: typing.Union[typing.List[_linearCombination_4__T], jpype.JArray], int3: int, tArray4: typing.Union[typing.List[_linearCombination_4__T], jpype.JArray], int4: int) -> None:
         """
             Compute linear combination. The derivative structure built will be a1 * ds1 + a2 * ds2 + a3 * ds3 + a4 * ds4
         
@@ -749,7 +757,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def linearCombination(self, double: float, tArray: typing.List[_linearCombination_5__T], int: int, double2: float, tArray2: typing.List[_linearCombination_5__T], int2: int, tArray3: typing.List[_linearCombination_5__T], int3: int) -> None:
+    def linearCombination(self, double: float, tArray: typing.Union[typing.List[_linearCombination_5__T], jpype.JArray], int: int, double2: float, tArray2: typing.Union[typing.List[_linearCombination_5__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_linearCombination_5__T], jpype.JArray], int3: int) -> None:
         """
             Compute linear combination. The derivative structure built will be a1 * ds1 + a2 * ds2
         
@@ -778,14 +786,14 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def linearCombination(self, t: _linearCombination_6__T, tArray: typing.List[_linearCombination_6__T], int: int, t3: _linearCombination_6__T, tArray2: typing.List[_linearCombination_6__T], int2: int, t5: _linearCombination_6__T, tArray3: typing.List[_linearCombination_6__T], int3: int, t7: _linearCombination_6__T, tArray4: typing.List[_linearCombination_6__T], int4: int, tArray5: typing.List[_linearCombination_6__T], int5: int) -> None: ...
+    def linearCombination(self, t: _linearCombination_6__T, tArray: typing.Union[typing.List[_linearCombination_6__T], jpype.JArray], int: int, t3: _linearCombination_6__T, tArray2: typing.Union[typing.List[_linearCombination_6__T], jpype.JArray], int2: int, t5: _linearCombination_6__T, tArray3: typing.Union[typing.List[_linearCombination_6__T], jpype.JArray], int3: int, t7: _linearCombination_6__T, tArray4: typing.Union[typing.List[_linearCombination_6__T], jpype.JArray], int4: int, tArray5: typing.Union[typing.List[_linearCombination_6__T], jpype.JArray], int5: int) -> None: ...
     @typing.overload
-    def linearCombination(self, t: _linearCombination_7__T, tArray: typing.List[_linearCombination_7__T], int: int, t3: _linearCombination_7__T, tArray2: typing.List[_linearCombination_7__T], int2: int, t5: _linearCombination_7__T, tArray3: typing.List[_linearCombination_7__T], int3: int, tArray4: typing.List[_linearCombination_7__T], int4: int) -> None: ...
+    def linearCombination(self, t: _linearCombination_7__T, tArray: typing.Union[typing.List[_linearCombination_7__T], jpype.JArray], int: int, t3: _linearCombination_7__T, tArray2: typing.Union[typing.List[_linearCombination_7__T], jpype.JArray], int2: int, t5: _linearCombination_7__T, tArray3: typing.Union[typing.List[_linearCombination_7__T], jpype.JArray], int3: int, tArray4: typing.Union[typing.List[_linearCombination_7__T], jpype.JArray], int4: int) -> None: ...
     @typing.overload
-    def linearCombination(self, t: _linearCombination_8__T, tArray: typing.List[_linearCombination_8__T], int: int, t3: _linearCombination_8__T, tArray2: typing.List[_linearCombination_8__T], int2: int, tArray3: typing.List[_linearCombination_8__T], int3: int) -> None: ...
+    def linearCombination(self, t: _linearCombination_8__T, tArray: typing.Union[typing.List[_linearCombination_8__T], jpype.JArray], int: int, t3: _linearCombination_8__T, tArray2: typing.Union[typing.List[_linearCombination_8__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_linearCombination_8__T], jpype.JArray], int3: int) -> None: ...
     _log_1__T = typing.TypeVar('_log_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def log(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def log(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute natural logarithm of a derivative structure.
         
@@ -798,7 +806,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def log(self, tArray: typing.List[_log_1__T], int: int, tArray2: typing.List[_log_1__T], int2: int) -> None:
+    def log(self, tArray: typing.Union[typing.List[_log_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_log_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute natural logarithm of a derivative structure.
         
@@ -813,7 +821,7 @@ class DSCompiler:
         ...
     _log10_1__T = typing.TypeVar('_log10_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def log10(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def log10(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Computes base 10 logarithm of a derivative structure.
         
@@ -826,7 +834,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def log10(self, tArray: typing.List[_log10_1__T], int: int, tArray2: typing.List[_log10_1__T], int2: int) -> None:
+    def log10(self, tArray: typing.Union[typing.List[_log10_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_log10_1__T], jpype.JArray], int2: int) -> None:
         """
             Computes base 10 logarithm of a derivative structure.
         
@@ -841,7 +849,7 @@ class DSCompiler:
         ...
     _log1p_1__T = typing.TypeVar('_log1p_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def log1p(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def log1p(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Computes shifted logarithm of a derivative structure.
         
@@ -854,7 +862,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def log1p(self, tArray: typing.List[_log1p_1__T], int: int, tArray2: typing.List[_log1p_1__T], int2: int) -> None:
+    def log1p(self, tArray: typing.Union[typing.List[_log1p_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_log1p_1__T], jpype.JArray], int2: int) -> None:
         """
             Computes shifted logarithm of a derivative structure.
         
@@ -869,7 +877,7 @@ class DSCompiler:
         ...
     _multiply_1__T = typing.TypeVar('_multiply_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def multiply(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None:
+    def multiply(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Perform multiplication of two derivative structures.
         
@@ -884,7 +892,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def multiply(self, tArray: typing.List[_multiply_1__T], int: int, tArray2: typing.List[_multiply_1__T], int2: int, tArray3: typing.List[_multiply_1__T], int3: int) -> None:
+    def multiply(self, tArray: typing.Union[typing.List[_multiply_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_multiply_1__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_multiply_1__T], jpype.JArray], int3: int) -> None:
         """
             Perform multiplication of two derivative structures.
         
@@ -904,7 +912,7 @@ class DSCompiler:
     _pow_6__T = typing.TypeVar('_pow_6__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _pow_7__T = typing.TypeVar('_pow_7__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def pow(self, double: float, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def pow(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute power of a double to a derivative structure.
         
@@ -946,7 +954,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def pow(self, double: float, tArray: typing.List[_pow_1__T], int: int, tArray2: typing.List[_pow_1__T], int2: int) -> None:
+    def pow(self, double: float, tArray: typing.Union[typing.List[_pow_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_pow_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute power of a double to a derivative structure.
         
@@ -989,20 +997,20 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def pow(self, doubleArray: typing.List[float], int: int, double2: float, doubleArray2: typing.List[float], int2: int) -> None: ...
+    def pow(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, double2: float, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None: ...
     @typing.overload
-    def pow(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None: ...
+    def pow(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None: ...
     @typing.overload
-    def pow(self, doubleArray: typing.List[float], int: int, int2: int, doubleArray2: typing.List[float], int3: int) -> None: ...
+    def pow(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None: ...
     @typing.overload
-    def pow(self, tArray: typing.List[_pow_5__T], int: int, double: float, tArray2: typing.List[_pow_5__T], int2: int) -> None: ...
+    def pow(self, tArray: typing.Union[typing.List[_pow_5__T], jpype.JArray], int: int, double: float, tArray2: typing.Union[typing.List[_pow_5__T], jpype.JArray], int2: int) -> None: ...
     @typing.overload
-    def pow(self, tArray: typing.List[_pow_6__T], int: int, int2: int, tArray2: typing.List[_pow_6__T], int3: int) -> None: ...
+    def pow(self, tArray: typing.Union[typing.List[_pow_6__T], jpype.JArray], int: int, int2: int, tArray2: typing.Union[typing.List[_pow_6__T], jpype.JArray], int3: int) -> None: ...
     @typing.overload
-    def pow(self, tArray: typing.List[_pow_7__T], int: int, tArray2: typing.List[_pow_7__T], int2: int, tArray3: typing.List[_pow_7__T], int3: int) -> None: ...
+    def pow(self, tArray: typing.Union[typing.List[_pow_7__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_pow_7__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_pow_7__T], jpype.JArray], int3: int) -> None: ...
     _rebase_1__T = typing.TypeVar('_rebase_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def rebase(self, doubleArray: typing.List[float], int: int, dSCompiler: 'DSCompiler', doubleArray2: typing.List[float], doubleArray3: typing.List[float], int2: int) -> None:
+    def rebase(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, dSCompiler: 'DSCompiler', doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Rebase derivative structure with respect to low level parameter functions.
         
@@ -1020,7 +1028,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def rebase(self, tArray: typing.List[_rebase_1__T], int: int, dSCompiler: 'DSCompiler', tArray2: typing.List[_rebase_1__T], tArray3: typing.List[_rebase_1__T], int2: int) -> None:
+    def rebase(self, tArray: typing.Union[typing.List[_rebase_1__T], jpype.JArray], int: int, dSCompiler: 'DSCompiler', tArray2: typing.Union[typing.List[_rebase_1__T], jpype.JArray], tArray3: typing.Union[typing.List[_rebase_1__T], jpype.JArray], int2: int) -> None:
         """
             Rebase derivative structure with respect to low level parameter functions.
         
@@ -1040,7 +1048,7 @@ class DSCompiler:
         ...
     _reciprocal_1__T = typing.TypeVar('_reciprocal_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def reciprocal(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def reciprocal(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute reciprocal of derivative structure. Based on the multiplication operator.
         
@@ -1053,7 +1061,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def reciprocal(self, tArray: typing.List[_reciprocal_1__T], int: int, tArray2: typing.List[_reciprocal_1__T], int2: int) -> None:
+    def reciprocal(self, tArray: typing.Union[typing.List[_reciprocal_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_reciprocal_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute reciprocal of derivative structure. Based on the multiplication operator.
         
@@ -1068,7 +1076,7 @@ class DSCompiler:
         ...
     _remainder_1__T = typing.TypeVar('_remainder_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def remainder(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None:
+    def remainder(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Perform remainder of two derivative structures.
         
@@ -1083,7 +1091,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def remainder(self, tArray: typing.List[_remainder_1__T], int: int, tArray2: typing.List[_remainder_1__T], int2: int, tArray3: typing.List[_remainder_1__T], int3: int) -> None:
+    def remainder(self, tArray: typing.Union[typing.List[_remainder_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_remainder_1__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_remainder_1__T], jpype.JArray], int3: int) -> None:
         """
             Perform remainder of two derivative structures.
         
@@ -1100,7 +1108,7 @@ class DSCompiler:
         ...
     _rootN_1__T = typing.TypeVar('_rootN_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def rootN(self, doubleArray: typing.List[float], int: int, int2: int, doubleArray2: typing.List[float], int3: int) -> None:
+    def rootN(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Compute n :sup:`th` root of a derivative structure.
         
@@ -1114,7 +1122,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def rootN(self, tArray: typing.List[_rootN_1__T], int: int, int2: int, tArray2: typing.List[_rootN_1__T], int3: int) -> None:
+    def rootN(self, tArray: typing.Union[typing.List[_rootN_1__T], jpype.JArray], int: int, int2: int, tArray2: typing.Union[typing.List[_rootN_1__T], jpype.JArray], int3: int) -> None:
         """
             Compute n :sup:`th` root of a derivative structure.
         
@@ -1130,7 +1138,7 @@ class DSCompiler:
         ...
     _sin_1__T = typing.TypeVar('_sin_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def sin(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def sin(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute sine of a derivative structure.
         
@@ -1143,7 +1151,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def sin(self, tArray: typing.List[_sin_1__T], int: int, tArray2: typing.List[_sin_1__T], int2: int) -> None:
+    def sin(self, tArray: typing.Union[typing.List[_sin_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_sin_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute sine of a derivative structure.
         
@@ -1158,7 +1166,7 @@ class DSCompiler:
         ...
     _sinCos_1__T = typing.TypeVar('_sinCos_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def sinCos(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None:
+    def sinCos(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Compute combined sine and cosine of a derivative structure.
         
@@ -1176,7 +1184,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def sinCos(self, tArray: typing.List[_sinCos_1__T], int: int, tArray2: typing.List[_sinCos_1__T], int2: int, tArray3: typing.List[_sinCos_1__T], int3: int) -> None:
+    def sinCos(self, tArray: typing.Union[typing.List[_sinCos_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_sinCos_1__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_sinCos_1__T], jpype.JArray], int3: int) -> None:
         """
             Compute combined sine and cosine of a derivative structure.
         
@@ -1196,7 +1204,7 @@ class DSCompiler:
         ...
     _sinh_1__T = typing.TypeVar('_sinh_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def sinh(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def sinh(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute hyperbolic sine of a derivative structure.
         
@@ -1209,7 +1217,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def sinh(self, tArray: typing.List[_sinh_1__T], int: int, tArray2: typing.List[_sinh_1__T], int2: int) -> None:
+    def sinh(self, tArray: typing.Union[typing.List[_sinh_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_sinh_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute hyperbolic sine of a derivative structure.
         
@@ -1224,7 +1232,7 @@ class DSCompiler:
         ...
     _sinhCosh_1__T = typing.TypeVar('_sinhCosh_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def sinhCosh(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None:
+    def sinhCosh(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Compute combined hyperbolic sine and cosine of a derivative structure.
         
@@ -1242,7 +1250,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def sinhCosh(self, tArray: typing.List[_sinhCosh_1__T], int: int, tArray2: typing.List[_sinhCosh_1__T], int2: int, tArray3: typing.List[_sinhCosh_1__T], int3: int) -> None:
+    def sinhCosh(self, tArray: typing.Union[typing.List[_sinhCosh_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_sinhCosh_1__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_sinhCosh_1__T], jpype.JArray], int3: int) -> None:
         """
             Compute combined hyperbolic sine and cosine of a derivative structure.
         
@@ -1262,7 +1270,7 @@ class DSCompiler:
         ...
     _sqrt_1__T = typing.TypeVar('_sqrt_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def sqrt(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def sqrt(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute square root of a derivative structure. Based on the multiplication operator.
         
@@ -1275,7 +1283,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def sqrt(self, tArray: typing.List[_sqrt_1__T], int: int, tArray2: typing.List[_sqrt_1__T], int2: int) -> None:
+    def sqrt(self, tArray: typing.Union[typing.List[_sqrt_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_sqrt_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute square root of a derivative structure. Based on the multiplication operator.
         
@@ -1290,7 +1298,7 @@ class DSCompiler:
         ...
     _subtract_1__T = typing.TypeVar('_subtract_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def subtract(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int, doubleArray3: typing.List[float], int3: int) -> None:
+    def subtract(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int, doubleArray3: typing.Union[typing.List[float], jpype.JArray], int3: int) -> None:
         """
             Perform subtraction of two derivative structures.
         
@@ -1305,7 +1313,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def subtract(self, tArray: typing.List[_subtract_1__T], int: int, tArray2: typing.List[_subtract_1__T], int2: int, tArray3: typing.List[_subtract_1__T], int3: int) -> None:
+    def subtract(self, tArray: typing.Union[typing.List[_subtract_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_subtract_1__T], jpype.JArray], int2: int, tArray3: typing.Union[typing.List[_subtract_1__T], jpype.JArray], int3: int) -> None:
         """
             Perform subtraction of two derivative structures.
         
@@ -1322,7 +1330,7 @@ class DSCompiler:
         ...
     _tan_1__T = typing.TypeVar('_tan_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def tan(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def tan(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute tangent of a derivative structure.
         
@@ -1335,7 +1343,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def tan(self, tArray: typing.List[_tan_1__T], int: int, tArray2: typing.List[_tan_1__T], int2: int) -> None:
+    def tan(self, tArray: typing.Union[typing.List[_tan_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_tan_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute tangent of a derivative structure.
         
@@ -1350,7 +1358,7 @@ class DSCompiler:
         ...
     _tanh_1__T = typing.TypeVar('_tanh_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def tanh(self, doubleArray: typing.List[float], int: int, doubleArray2: typing.List[float], int2: int) -> None:
+    def tanh(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, doubleArray2: typing.Union[typing.List[float], jpype.JArray], int2: int) -> None:
         """
             Compute hyperbolic tangent of a derivative structure.
         
@@ -1363,7 +1371,7 @@ class DSCompiler:
         """
         ...
     @typing.overload
-    def tanh(self, tArray: typing.List[_tanh_1__T], int: int, tArray2: typing.List[_tanh_1__T], int2: int) -> None:
+    def tanh(self, tArray: typing.Union[typing.List[_tanh_1__T], jpype.JArray], int: int, tArray2: typing.Union[typing.List[_tanh_1__T], jpype.JArray], int2: int) -> None:
         """
             Compute hyperbolic tangent of a derivative structure.
         
@@ -1379,11 +1387,11 @@ class DSCompiler:
     _taylor_1__T = typing.TypeVar('_taylor_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _taylor_2__T = typing.TypeVar('_taylor_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def taylor(self, doubleArray: typing.List[float], int: int, *double2: float) -> float: ...
+    def taylor(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, *double2: float) -> float: ...
     @typing.overload
-    def taylor(self, tArray: typing.List[_taylor_1__T], int: int, *t2: _taylor_1__T) -> _taylor_1__T: ...
+    def taylor(self, tArray: typing.Union[typing.List[_taylor_1__T], jpype.JArray], int: int, *t2: _taylor_1__T) -> _taylor_1__T: ...
     @typing.overload
-    def taylor(self, tArray: typing.List[_taylor_2__T], int: int, *double: float) -> _taylor_2__T: ...
+    def taylor(self, tArray: typing.Union[typing.List[_taylor_2__T], jpype.JArray], int: int, *double: float) -> _taylor_2__T: ...
 
 class DSFactory(java.io.Serializable):
     """
@@ -1645,7 +1653,7 @@ class FieldTaylorMap(typing.Generic[_FieldTaylorMap__T]):
             2.2
     """
     @typing.overload
-    def __init__(self, tArray: typing.List[_FieldTaylorMap__T], fieldDerivativeStructureArray: typing.List['FieldDerivativeStructure'[_FieldTaylorMap__T]]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_FieldTaylorMap__T], jpype.JArray], fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldTaylorMap__T]], jpype.JArray]): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldTaylorMap__T], int: int, int2: int, int3: int): ...
     def compose(self, fieldTaylorMap: 'FieldTaylorMap'[_FieldTaylorMap__T]) -> 'FieldTaylorMap'[_FieldTaylorMap__T]: ...
@@ -1670,7 +1678,7 @@ class FieldTaylorMap(typing.Generic[_FieldTaylorMap__T]):
         
         """
         ...
-    def getPoint(self) -> typing.List[_FieldTaylorMap__T]:
+    def getPoint(self) -> typing.MutableSequence[_FieldTaylorMap__T]:
         """
             Get the point at which map is evaluated.
         
@@ -1682,7 +1690,7 @@ class FieldTaylorMap(typing.Generic[_FieldTaylorMap__T]):
         ...
     def invert(self, fieldMatrixDecomposer: org.hipparchus.linear.FieldMatrixDecomposer[_FieldTaylorMap__T]) -> 'FieldTaylorMap'[_FieldTaylorMap__T]: ...
     @typing.overload
-    def value(self, *double: float) -> typing.List[_FieldTaylorMap__T]:
+    def value(self, *double: float) -> typing.MutableSequence[_FieldTaylorMap__T]:
         """
             Evaluate Taylor expansion of the map at some offset.
         
@@ -1704,7 +1712,7 @@ class FieldTaylorMap(typing.Generic[_FieldTaylorMap__T]):
         """
         ...
     @typing.overload
-    def value(self, *t: _FieldTaylorMap__T) -> typing.List[_FieldTaylorMap__T]: ...
+    def value(self, *t: _FieldTaylorMap__T) -> typing.MutableSequence[_FieldTaylorMap__T]: ...
 
 _FieldUnivariateDerivative1Field__T = typing.TypeVar('_FieldUnivariateDerivative1Field__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldUnivariateDerivative1Field(org.hipparchus.Field['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1Field__T]], typing.Generic[_FieldUnivariateDerivative1Field__T]):
@@ -1890,7 +1898,7 @@ class GradientFunction(org.hipparchus.analysis.MultivariateVectorFunction):
         The vectorial components of the function represent the derivatives with respect to each function parameters.
     """
     def __init__(self, multivariateDifferentiableFunction: 'MultivariateDifferentiableFunction'): ...
-    def value(self, doubleArray: typing.List[float]) -> typing.List[float]:
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Compute the value for the function at the given point.
         
@@ -1919,7 +1927,7 @@ class JacobianFunction(org.hipparchus.analysis.MultivariateMatrixFunction):
         parameters of the underlying function.
     """
     def __init__(self, multivariateDifferentiableVectorFunction: 'MultivariateDifferentiableVectorFunction'): ...
-    def value(self, doubleArray: typing.List[float]) -> typing.List[typing.List[float]]:
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Compute the value for the function at the given point.
         
@@ -1945,9 +1953,9 @@ class MultivariateDifferentiableFunction(org.hipparchus.analysis.MultivariateFun
         function.
     """
     @typing.overload
-    def value(self, doubleArray: typing.List[float]) -> float: ...
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
-    def value(self, derivativeStructureArray: typing.List['DerivativeStructure']) -> 'DerivativeStructure': ...
+    def value(self, derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]) -> 'DerivativeStructure': ...
 
 class MultivariateDifferentiableVectorFunction(org.hipparchus.analysis.MultivariateVectorFunction):
     """
@@ -1957,9 +1965,9 @@ class MultivariateDifferentiableVectorFunction(org.hipparchus.analysis.Multivari
         vectorial function.
     """
     @typing.overload
-    def value(self, doubleArray: typing.List[float]) -> typing.List[float]: ...
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     @typing.overload
-    def value(self, derivativeStructureArray: typing.List['DerivativeStructure']) -> typing.List['DerivativeStructure']: ...
+    def value(self, derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]) -> typing.MutableSequence['DerivativeStructure']: ...
 
 class SparseGradient(org.hipparchus.CalculusFieldElement['SparseGradient'], java.io.Serializable):
     """
@@ -2607,7 +2615,7 @@ class SparseGradient(org.hipparchus.CalculusFieldElement['SparseGradient'], java
     @typing.overload
     def linearCombination(self, double: float, sparseGradient: 'SparseGradient', double2: float, sparseGradient2: 'SparseGradient', double3: float, sparseGradient3: 'SparseGradient', double4: float, sparseGradient4: 'SparseGradient') -> 'SparseGradient': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], sparseGradientArray: typing.List['SparseGradient']) -> 'SparseGradient':
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], sparseGradientArray: typing.Union[typing.List['SparseGradient'], jpype.JArray]) -> 'SparseGradient':
         """
             Compute a linear combination.
         
@@ -2631,7 +2639,7 @@ class SparseGradient(org.hipparchus.CalculusFieldElement['SparseGradient'], java
     @typing.overload
     def linearCombination(self, sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient', sparseGradient3: 'SparseGradient', sparseGradient4: 'SparseGradient', sparseGradient5: 'SparseGradient', sparseGradient6: 'SparseGradient', sparseGradient7: 'SparseGradient', sparseGradient8: 'SparseGradient') -> 'SparseGradient': ...
     @typing.overload
-    def linearCombination(self, sparseGradientArray: typing.List['SparseGradient'], sparseGradientArray2: typing.List['SparseGradient']) -> 'SparseGradient': ...
+    def linearCombination(self, sparseGradientArray: typing.Union[typing.List['SparseGradient'], jpype.JArray], sparseGradientArray2: typing.Union[typing.List['SparseGradient'], jpype.JArray]) -> 'SparseGradient': ...
     def log(self) -> 'SparseGradient':
         """
             Natural logarithm.
@@ -3097,7 +3105,7 @@ class TaylorMap:
             2.2
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], derivativeStructureArray: typing.List['DerivativeStructure']): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]): ...
     @typing.overload
     def __init__(self, int: int, int2: int, int3: int): ...
     def compose(self, taylorMap: 'TaylorMap') -> 'TaylorMap':
@@ -3147,7 +3155,7 @@ class TaylorMap:
         
         """
         ...
-    def getPoint(self) -> typing.List[float]:
+    def getPoint(self) -> typing.MutableSequence[float]:
         """
             Get the point at which map is evaluated.
         
@@ -3181,7 +3189,7 @@ class TaylorMap:
         
         """
         ...
-    def value(self, *double: float) -> typing.List[float]:
+    def value(self, *double: float) -> typing.MutableSequence[float]:
         """
             Evaluate Taylor expansion of the map at some offset.
         
@@ -3381,9 +3389,9 @@ class UnivariateDifferentiableMatrixFunction(org.hipparchus.analysis.UnivariateM
     """
     _value_1__T = typing.TypeVar('_value_1__T', bound=Derivative)  # <T>
     @typing.overload
-    def value(self, double: float) -> typing.List[typing.List[float]]: ...
+    def value(self, double: float) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
     @typing.overload
-    def value(self, t: _value_1__T) -> typing.List[typing.List[_value_1__T]]: ...
+    def value(self, t: _value_1__T) -> typing.MutableSequence[typing.MutableSequence[_value_1__T]]: ...
 
 class UnivariateDifferentiableVectorFunction(org.hipparchus.analysis.UnivariateVectorFunction):
     """
@@ -3394,9 +3402,9 @@ class UnivariateDifferentiableVectorFunction(org.hipparchus.analysis.UnivariateV
     """
     _value_1__T = typing.TypeVar('_value_1__T', bound=Derivative)  # <T>
     @typing.overload
-    def value(self, double: float) -> typing.List[float]: ...
+    def value(self, double: float) -> typing.MutableSequence[float]: ...
     @typing.overload
-    def value(self, t: _value_1__T) -> typing.List[_value_1__T]: ...
+    def value(self, t: _value_1__T) -> typing.MutableSequence[_value_1__T]: ...
 
 class UnivariateFunctionDifferentiator:
     """
@@ -3844,7 +3852,7 @@ class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializabl
         
         """
         ...
-    def getAllDerivatives(self) -> typing.List[float]:
+    def getAllDerivatives(self) -> typing.MutableSequence[float]:
         """
             Get all partial derivatives.
         
@@ -4004,7 +4012,7 @@ class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializabl
     @typing.overload
     def linearCombination(self, double: float, derivativeStructure: 'DerivativeStructure', double2: float, derivativeStructure2: 'DerivativeStructure', double3: float, derivativeStructure3: 'DerivativeStructure', double4: float, derivativeStructure4: 'DerivativeStructure') -> 'DerivativeStructure': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], derivativeStructureArray: typing.List['DerivativeStructure']) -> 'DerivativeStructure': ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]) -> 'DerivativeStructure': ...
     @typing.overload
     def linearCombination(self, derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure', derivativeStructure3: 'DerivativeStructure', derivativeStructure4: 'DerivativeStructure') -> 'DerivativeStructure': ...
     @typing.overload
@@ -4012,7 +4020,7 @@ class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializabl
     @typing.overload
     def linearCombination(self, derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure', derivativeStructure3: 'DerivativeStructure', derivativeStructure4: 'DerivativeStructure', derivativeStructure5: 'DerivativeStructure', derivativeStructure6: 'DerivativeStructure', derivativeStructure7: 'DerivativeStructure', derivativeStructure8: 'DerivativeStructure') -> 'DerivativeStructure': ...
     @typing.overload
-    def linearCombination(self, derivativeStructureArray: typing.List['DerivativeStructure'], derivativeStructureArray2: typing.List['DerivativeStructure']) -> 'DerivativeStructure': ...
+    def linearCombination(self, derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray], derivativeStructureArray2: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]) -> 'DerivativeStructure': ...
     def log(self) -> 'DerivativeStructure':
         """
             Natural logarithm.
@@ -4563,7 +4571,7 @@ class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'Fi
     def exp(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     def expm1(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     def floor(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def getAllDerivatives(self) -> typing.List[_FieldDerivativeStructure__T]:
+    def getAllDerivatives(self) -> typing.MutableSequence[_FieldDerivativeStructure__T]:
         """
             Get all partial derivatives.
         
@@ -4667,7 +4675,7 @@ class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'Fi
     @typing.overload
     def linearCombination(self, double: float, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double2: float, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double3: float, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double4: float, fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], fieldDerivativeStructureArray: typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     @typing.overload
     def linearCombination(self, t: _FieldDerivativeStructure__T, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t2: _FieldDerivativeStructure__T, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     @typing.overload
@@ -4675,7 +4683,7 @@ class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'Fi
     @typing.overload
     def linearCombination(self, t: _FieldDerivativeStructure__T, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t2: _FieldDerivativeStructure__T, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t3: _FieldDerivativeStructure__T, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t4: _FieldDerivativeStructure__T, fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     @typing.overload
-    def linearCombination(self, tArray: typing.List[_FieldDerivativeStructure__T], fieldDerivativeStructureArray: typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def linearCombination(self, tArray: typing.Union[typing.List[_FieldDerivativeStructure__T], jpype.JArray], fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     @typing.overload
     def linearCombination(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     @typing.overload
@@ -4683,7 +4691,7 @@ class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'Fi
     @typing.overload
     def linearCombination(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure5: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure6: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure7: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure8: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     @typing.overload
-    def linearCombination(self, fieldDerivativeStructureArray: typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], fieldDerivativeStructureArray2: typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def linearCombination(self, fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray], fieldDerivativeStructureArray2: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     def log(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     def log10(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     def log1p(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
@@ -4933,7 +4941,7 @@ class FieldGradient(FieldDerivative[_FieldGradient__T, 'FieldGradient'[_FieldGra
         
         """
         ...
-    def getGradient(self) -> typing.List[_FieldGradient__T]:
+    def getGradient(self) -> typing.MutableSequence[_FieldGradient__T]:
         """
             Get the gradient part of the function.
         
@@ -5012,11 +5020,11 @@ class FieldGradient(FieldDerivative[_FieldGradient__T, 'FieldGradient'[_FieldGra
     @typing.overload
     def linearCombination(self, double: float, fieldGradient: 'FieldGradient'[_FieldGradient__T], double2: float, fieldGradient2: 'FieldGradient'[_FieldGradient__T], double3: float, fieldGradient3: 'FieldGradient'[_FieldGradient__T], double4: float, fieldGradient4: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], fieldGradientArray: typing.List['FieldGradient'[_FieldGradient__T]]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldGradientArray: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray]) -> 'FieldGradient'[_FieldGradient__T]: ...
     @typing.overload
     def linearCombination(self, t: _FieldGradient__T, fieldGradient: 'FieldGradient'[_FieldGradient__T], t2: _FieldGradient__T, fieldGradient2: 'FieldGradient'[_FieldGradient__T], t3: _FieldGradient__T, fieldGradient3: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
     @typing.overload
-    def linearCombination(self, tArray: typing.List[_FieldGradient__T], fieldGradientArray: typing.List['FieldGradient'[_FieldGradient__T]]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def linearCombination(self, tArray: typing.Union[typing.List[_FieldGradient__T], jpype.JArray], fieldGradientArray: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray]) -> 'FieldGradient'[_FieldGradient__T]: ...
     @typing.overload
     def linearCombination(self, fieldGradient: 'FieldGradient'[_FieldGradient__T], fieldGradient2: 'FieldGradient'[_FieldGradient__T], fieldGradient3: 'FieldGradient'[_FieldGradient__T], fieldGradient4: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
     @typing.overload
@@ -5024,7 +5032,7 @@ class FieldGradient(FieldDerivative[_FieldGradient__T, 'FieldGradient'[_FieldGra
     @typing.overload
     def linearCombination(self, fieldGradient: 'FieldGradient'[_FieldGradient__T], fieldGradient2: 'FieldGradient'[_FieldGradient__T], fieldGradient3: 'FieldGradient'[_FieldGradient__T], fieldGradient4: 'FieldGradient'[_FieldGradient__T], fieldGradient5: 'FieldGradient'[_FieldGradient__T], fieldGradient6: 'FieldGradient'[_FieldGradient__T], fieldGradient7: 'FieldGradient'[_FieldGradient__T], fieldGradient8: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
     @typing.overload
-    def linearCombination(self, fieldGradientArray: typing.List['FieldGradient'[_FieldGradient__T]], fieldGradientArray2: typing.List['FieldGradient'[_FieldGradient__T]]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def linearCombination(self, fieldGradientArray: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray], fieldGradientArray2: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray]) -> 'FieldGradient'[_FieldGradient__T]: ...
     def log(self) -> 'FieldGradient'[_FieldGradient__T]: ...
     def log10(self) -> 'FieldGradient'[_FieldGradient__T]: ...
     def log1p(self) -> 'FieldGradient'[_FieldGradient__T]: ...
@@ -5755,7 +5763,7 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         
         """
         ...
-    def getGradient(self) -> typing.List[float]:
+    def getGradient(self) -> typing.MutableSequence[float]:
         """
             Get the gradient part of the function.
         
@@ -6000,7 +6008,7 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
     @typing.overload
     def linearCombination(self, double: float, gradient: 'Gradient', double2: float, gradient2: 'Gradient', double3: float, gradient3: 'Gradient', double4: float, gradient4: 'Gradient') -> 'Gradient': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], gradientArray: typing.List['Gradient']) -> 'Gradient':
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], gradientArray: typing.Union[typing.List['Gradient'], jpype.JArray]) -> 'Gradient':
         """
             Compute a linear combination.
         
@@ -6037,7 +6045,7 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
     @typing.overload
     def linearCombination(self, gradient: 'Gradient', gradient2: 'Gradient', gradient3: 'Gradient', gradient4: 'Gradient', gradient5: 'Gradient', gradient6: 'Gradient', gradient7: 'Gradient', gradient8: 'Gradient') -> 'Gradient': ...
     @typing.overload
-    def linearCombination(self, gradientArray: typing.List['Gradient'], gradientArray2: typing.List['Gradient']) -> 'Gradient': ...
+    def linearCombination(self, gradientArray: typing.Union[typing.List['Gradient'], jpype.JArray], gradientArray2: typing.Union[typing.List['Gradient'], jpype.JArray]) -> 'Gradient': ...
     def log(self) -> 'Gradient':
         """
             Natural logarithm.
@@ -6727,11 +6735,11 @@ class FieldUnivariateDerivative1(FieldUnivariateDerivative[_FieldUnivariateDeriv
     @typing.overload
     def linearCombination(self, double: float, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double2: float, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double3: float, fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double4: float, fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], fieldUnivariateDerivative1Array: typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldUnivariateDerivative1Array: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     @typing.overload
     def linearCombination(self, t: _FieldUnivariateDerivative1__T, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], t2: _FieldUnivariateDerivative1__T, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], t3: _FieldUnivariateDerivative1__T, fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     @typing.overload
-    def linearCombination(self, tArray: typing.List[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative1Array: typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def linearCombination(self, tArray: typing.Union[typing.List[_FieldUnivariateDerivative1__T], jpype.JArray], fieldUnivariateDerivative1Array: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     @typing.overload
     def linearCombination(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     @typing.overload
@@ -6739,7 +6747,7 @@ class FieldUnivariateDerivative1(FieldUnivariateDerivative[_FieldUnivariateDeriv
     @typing.overload
     def linearCombination(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative15: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative16: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative17: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative18: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative1Array: typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], fieldUnivariateDerivative1Array2: typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def linearCombination(self, fieldUnivariateDerivative1Array: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray], fieldUnivariateDerivative1Array2: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     def log(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     def log10(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     def log1p(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
@@ -7065,11 +7073,11 @@ class FieldUnivariateDerivative2(FieldUnivariateDerivative[_FieldUnivariateDeriv
     @typing.overload
     def linearCombination(self, double: float, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double2: float, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double3: float, fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double4: float, fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], fieldUnivariateDerivative2Array: typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldUnivariateDerivative2Array: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     @typing.overload
     def linearCombination(self, t: _FieldUnivariateDerivative2__T, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], t2: _FieldUnivariateDerivative2__T, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], t3: _FieldUnivariateDerivative2__T, fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     @typing.overload
-    def linearCombination(self, tArray: typing.List[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative2Array: typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def linearCombination(self, tArray: typing.Union[typing.List[_FieldUnivariateDerivative2__T], jpype.JArray], fieldUnivariateDerivative2Array: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     @typing.overload
     def linearCombination(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     @typing.overload
@@ -7077,7 +7085,7 @@ class FieldUnivariateDerivative2(FieldUnivariateDerivative[_FieldUnivariateDeriv
     @typing.overload
     def linearCombination(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative25: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative26: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative27: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative28: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative2Array: typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], fieldUnivariateDerivative2Array2: typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def linearCombination(self, fieldUnivariateDerivative2Array: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray], fieldUnivariateDerivative2Array2: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     def log(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     def log10(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     def log1p(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
@@ -7766,7 +7774,7 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
     @typing.overload
     def linearCombination(self, double: float, univariateDerivative1: 'UnivariateDerivative1', double2: float, univariateDerivative12: 'UnivariateDerivative1', double3: float, univariateDerivative13: 'UnivariateDerivative1', double4: float, univariateDerivative14: 'UnivariateDerivative1') -> 'UnivariateDerivative1': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], univariateDerivative1Array: typing.List['UnivariateDerivative1']) -> 'UnivariateDerivative1':
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], univariateDerivative1Array: typing.Union[typing.List['UnivariateDerivative1'], jpype.JArray]) -> 'UnivariateDerivative1':
         """
             Compute a linear combination.
         
@@ -7795,7 +7803,7 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
     @typing.overload
     def linearCombination(self, univariateDerivative1: 'UnivariateDerivative1', univariateDerivative12: 'UnivariateDerivative1', univariateDerivative13: 'UnivariateDerivative1', univariateDerivative14: 'UnivariateDerivative1', univariateDerivative15: 'UnivariateDerivative1', univariateDerivative16: 'UnivariateDerivative1', univariateDerivative17: 'UnivariateDerivative1', univariateDerivative18: 'UnivariateDerivative1') -> 'UnivariateDerivative1': ...
     @typing.overload
-    def linearCombination(self, univariateDerivative1Array: typing.List['UnivariateDerivative1'], univariateDerivative1Array2: typing.List['UnivariateDerivative1']) -> 'UnivariateDerivative1': ...
+    def linearCombination(self, univariateDerivative1Array: typing.Union[typing.List['UnivariateDerivative1'], jpype.JArray], univariateDerivative1Array2: typing.Union[typing.List['UnivariateDerivative1'], jpype.JArray]) -> 'UnivariateDerivative1': ...
     def log(self) -> 'UnivariateDerivative1':
         """
             Natural logarithm.
@@ -8733,7 +8741,7 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
     @typing.overload
     def linearCombination(self, double: float, univariateDerivative2: 'UnivariateDerivative2', double2: float, univariateDerivative22: 'UnivariateDerivative2', double3: float, univariateDerivative23: 'UnivariateDerivative2', double4: float, univariateDerivative24: 'UnivariateDerivative2') -> 'UnivariateDerivative2': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], univariateDerivative2Array: typing.List['UnivariateDerivative2']) -> 'UnivariateDerivative2':
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], univariateDerivative2Array: typing.Union[typing.List['UnivariateDerivative2'], jpype.JArray]) -> 'UnivariateDerivative2':
         """
             Compute a linear combination.
         
@@ -8762,7 +8770,7 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
     @typing.overload
     def linearCombination(self, univariateDerivative2: 'UnivariateDerivative2', univariateDerivative22: 'UnivariateDerivative2', univariateDerivative23: 'UnivariateDerivative2', univariateDerivative24: 'UnivariateDerivative2', univariateDerivative25: 'UnivariateDerivative2', univariateDerivative26: 'UnivariateDerivative2', univariateDerivative27: 'UnivariateDerivative2', univariateDerivative28: 'UnivariateDerivative2') -> 'UnivariateDerivative2': ...
     @typing.overload
-    def linearCombination(self, univariateDerivative2Array: typing.List['UnivariateDerivative2'], univariateDerivative2Array2: typing.List['UnivariateDerivative2']) -> 'UnivariateDerivative2': ...
+    def linearCombination(self, univariateDerivative2Array: typing.Union[typing.List['UnivariateDerivative2'], jpype.JArray], univariateDerivative2Array2: typing.Union[typing.List['UnivariateDerivative2'], jpype.JArray]) -> 'UnivariateDerivative2': ...
     def log(self) -> 'UnivariateDerivative2':
         """
             Natural logarithm.
@@ -9118,7 +9126,7 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.analysis.differentiation")``.
 
     DSCompiler: typing.Type[DSCompiler]

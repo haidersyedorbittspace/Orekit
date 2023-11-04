@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java
 import java.math
 import java.util.stream
+import jpype
 import typing
 
 
@@ -12,7 +20,7 @@ class RandomGeneratorFactory(typing.Generic[_RandomGeneratorFactory__T]):
     @typing.overload
     def create(self) -> _RandomGeneratorFactory__T: ...
     @typing.overload
-    def create(self, byteArray: typing.List[int]) -> _RandomGeneratorFactory__T: ...
+    def create(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]) -> _RandomGeneratorFactory__T: ...
     @typing.overload
     def create(self, long: int) -> _RandomGeneratorFactory__T: ...
     def equidistribution(self) -> int: ...
@@ -64,7 +72,7 @@ class RandomGenerator:
     @typing.overload
     def longs(self, long: int, long2: int, long3: int) -> java.util.stream.LongStream: ...
     def nextBoolean(self) -> bool: ...
-    def nextBytes(self, byteArray: typing.List[int]) -> None: ...
+    def nextBytes(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]) -> None: ...
     @typing.overload
     def nextDouble(self) -> float: ...
     @typing.overload
@@ -172,7 +180,7 @@ class RandomGenerator:
         def rngs(self, long: int) -> java.util.stream.Stream['RandomGenerator']: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.util.random")``.
 
     RandomGenerator: typing.Type[RandomGenerator]

@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
@@ -471,7 +478,7 @@ class GeoMagneticFieldFactory:
         @staticmethod
         def valueOf(string: str) -> 'GeoMagneticFieldFactory.FieldModel': ...
         @staticmethod
-        def values() -> typing.List['GeoMagneticFieldFactory.FieldModel']: ...
+        def values() -> typing.MutableSequence['GeoMagneticFieldFactory.FieldModel']: ...
 
 class GeoMagneticFields:
     """
@@ -1517,7 +1524,7 @@ class ReferenceEllipsoid(org.orekit.bodies.OneAxisEllipsoid, EarthShape):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.models.earth")``.
 
     EarthITU453AtmosphereRefraction: typing.Type[EarthITU453AtmosphereRefraction]

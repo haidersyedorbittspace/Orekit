@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
 import org.orekit.gnss.metric.messages
 import org.orekit.gnss.metric.messages.rtcm.correction
@@ -31,7 +38,7 @@ class RtcmMessage(org.orekit.gnss.metric.messages.ParsedMessage, typing.Generic[
     def getData(self) -> java.util.List[_RtcmMessage__D]: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.metric.messages.rtcm")``.
 
     RtcmData: typing.Type[RtcmData]

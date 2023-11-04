@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
@@ -272,7 +279,7 @@ class DumpReplayer:
         
         """
         ...
-    def execute(self, rugged: org.orekit.rugged.api.Rugged) -> typing.List['DumpReplayer.Result']:
+    def execute(self, rugged: org.orekit.rugged.api.Rugged) -> typing.MutableSequence['DumpReplayer.Result']:
         """
             Execute all dumped calls.
         
@@ -346,7 +353,7 @@ class RuggedException(java.lang.RuntimeException, org.hipparchus.exception.Local
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
             Get the variable parts of the error message.
         
@@ -448,7 +455,7 @@ class RuggedInternalError(java.lang.RuntimeException, org.hipparchus.exception.L
         
         """
         ...
-    def getParts(self) -> typing.List[typing.Any]:
+    def getParts(self) -> typing.MutableSequence[typing.Any]:
         """
         
             Specified by:
@@ -559,7 +566,7 @@ class RuggedMessages(java.lang.Enum['RuggedMessages'], org.hipparchus.exception.
         """
         ...
     @staticmethod
-    def values() -> typing.List['RuggedMessages']:
+    def values() -> typing.MutableSequence['RuggedMessages']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -581,7 +588,7 @@ class RuggedMessages(java.lang.Enum['RuggedMessages'], org.hipparchus.exception.
         def newBundle(self, string: str, locale: java.util.Locale, string2: str, classLoader: java.lang.ClassLoader, boolean: bool) -> java.util.ResourceBundle: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.rugged.errors")``.
 
     DumpManager: typing.Type[DumpManager]

@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.orekit.attitudes
 import org.orekit.data
 import org.orekit.frames
@@ -51,7 +58,7 @@ class ClockCorrectionsProvider(org.orekit.propagation.AdditionalStateProvider):
     
     """
     def __init__(self, gNSSClockElements: org.orekit.propagation.analytical.gnss.data.GNSSClockElements): ...
-    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the additional state.
         
@@ -682,7 +689,7 @@ class SBASPropagatorBuilder:
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.analytical.gnss")``.
 
     ClockCorrectionsProvider: typing.Type[ClockCorrectionsProvider]

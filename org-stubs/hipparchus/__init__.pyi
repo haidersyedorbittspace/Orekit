@@ -1,3 +1,11 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import jpype
 import org.hipparchus.analysis
 import org.hipparchus.complex
 import org.hipparchus.dfp
@@ -535,7 +543,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
     @typing.overload
     def linearCombination(self, double: float, t: _CalculusFieldElement__T, double2: float, t2: _CalculusFieldElement__T, double3: float, t3: _CalculusFieldElement__T, double4: float, t4: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.List[float], tArray: typing.List[_CalculusFieldElement__T]) -> _CalculusFieldElement__T: ...
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], tArray: typing.Union[typing.List[_CalculusFieldElement__T], jpype.JArray]) -> _CalculusFieldElement__T: ...
     @typing.overload
     def linearCombination(self, t: _CalculusFieldElement__T, t2: _CalculusFieldElement__T, t3: _CalculusFieldElement__T, t4: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
     @typing.overload
@@ -543,7 +551,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
     @typing.overload
     def linearCombination(self, t: _CalculusFieldElement__T, t2: _CalculusFieldElement__T, t3: _CalculusFieldElement__T, t4: _CalculusFieldElement__T, t5: _CalculusFieldElement__T, t6: _CalculusFieldElement__T, t7: _CalculusFieldElement__T, t8: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
     @typing.overload
-    def linearCombination(self, tArray: typing.List[_CalculusFieldElement__T], tArray2: typing.List[_CalculusFieldElement__T]) -> _CalculusFieldElement__T: ...
+    def linearCombination(self, tArray: typing.Union[typing.List[_CalculusFieldElement__T], jpype.JArray], tArray2: typing.Union[typing.List[_CalculusFieldElement__T], jpype.JArray]) -> _CalculusFieldElement__T: ...
     def log(self) -> _CalculusFieldElement__T:
         """
             Natural logarithm.
@@ -854,7 +862,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus")``.
 
     CalculusFieldElement: typing.Type[CalculusFieldElement]

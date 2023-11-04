@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
+import jpype
 import org.hipparchus
 import org.hipparchus.complex
 import org.hipparchus.exception
@@ -125,10 +133,10 @@ class ComplexODEState(java.io.Serializable):
             :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.ODEStateAndDerivative`, :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, double: float, complexArray: typing.List[org.hipparchus.complex.Complex]): ...
+    def __init__(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, double: float, complexArray: typing.List[org.hipparchus.complex.Complex], complexArray2: typing.List[typing.List[org.hipparchus.complex.Complex]]): ...
-    def getCompleteState(self) -> typing.List[org.hipparchus.complex.Complex]:
+    def __init__(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray2: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.complex.Complex]], jpype.JArray]): ...
+    def getCompleteState(self) -> typing.MutableSequence[org.hipparchus.complex.Complex]:
         """
             Get complete state at time.
         
@@ -169,7 +177,7 @@ class ComplexODEState(java.io.Serializable):
         
         """
         ...
-    def getPrimaryState(self) -> typing.List[org.hipparchus.complex.Complex]:
+    def getPrimaryState(self) -> typing.MutableSequence[org.hipparchus.complex.Complex]:
         """
             Get primary state at time.
         
@@ -197,7 +205,7 @@ class ComplexODEState(java.io.Serializable):
         
         """
         ...
-    def getSecondaryState(self, int: int) -> typing.List[org.hipparchus.complex.Complex]:
+    def getSecondaryState(self, int: int) -> typing.MutableSequence[org.hipparchus.complex.Complex]:
         """
             Get secondary state at time.
         
@@ -257,7 +265,7 @@ class ComplexOrdinaryDifferentialEquation:
         Also see:
             :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.ComplexODEConverter`
     """
-    def computeDerivatives(self, double: float, complexArray: typing.List[org.hipparchus.complex.Complex]) -> typing.List[org.hipparchus.complex.Complex]:
+    def computeDerivatives(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray]) -> typing.MutableSequence[org.hipparchus.complex.Complex]:
         """
             Get the current time derivative of the state vector.
         
@@ -281,7 +289,7 @@ class ComplexOrdinaryDifferentialEquation:
         
         """
         ...
-    def init(self, double: float, complexArray: typing.List[org.hipparchus.complex.Complex], double2: float) -> None:
+    def init(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], double2: float) -> None:
         """
             Initialize equations at the start of an ODE integration.
         
@@ -320,7 +328,7 @@ class ComplexSecondaryODE:
         Also see:
             :class:`~org.hipparchus.ode.ExpandableODE`, :class:`~org.hipparchus.ode.ComplexODEConverter`
     """
-    def computeDerivatives(self, double: float, complexArray: typing.List[org.hipparchus.complex.Complex], complexArray2: typing.List[org.hipparchus.complex.Complex], complexArray3: typing.List[org.hipparchus.complex.Complex]) -> typing.List[org.hipparchus.complex.Complex]: ...
+    def computeDerivatives(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray2: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray3: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray]) -> typing.MutableSequence[org.hipparchus.complex.Complex]: ...
     def getDimension(self) -> int:
         """
             Get the dimension of the secondary state parameters.
@@ -331,7 +339,7 @@ class ComplexSecondaryODE:
         
         """
         ...
-    def init(self, double: float, complexArray: typing.List[org.hipparchus.complex.Complex], complexArray2: typing.List[org.hipparchus.complex.Complex], double2: float) -> None:
+    def init(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray2: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], double2: float) -> None:
         """
             Initialize equations at the start of an ODE integration.
         
@@ -484,7 +492,7 @@ class EquationsMapper(java.io.Serializable):
         Also see:
             :class:`~org.hipparchus.ode.SecondaryODE`, :meth:`~serialized`
     """
-    def extractEquationData(self, int: int, doubleArray: typing.List[float]) -> typing.List[float]: ...
+    def extractEquationData(self, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     def getNumberOfEquations(self) -> int:
         """
             Get the number of equations mapped.
@@ -507,8 +515,8 @@ class EquationsMapper(java.io.Serializable):
         
         """
         ...
-    def insertEquationData(self, int: int, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> None: ...
-    def mapStateAndDerivative(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> 'ODEStateAndDerivative': ...
+    def insertEquationData(self, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
+    def mapStateAndDerivative(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> 'ODEStateAndDerivative': ...
 
 class ExpandableODE:
     """
@@ -545,7 +553,7 @@ class ExpandableODE:
         
         """
         ...
-    def computeDerivatives(self, double: float, doubleArray: typing.List[float]) -> typing.List[float]: ...
+    def computeDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     def getMapper(self) -> EquationsMapper:
         """
             Get the mapper for the set of equations.
@@ -656,7 +664,7 @@ class FieldEquationsMapper(java.io.Serializable, typing.Generic[_FieldEquationsM
         Also see:
             :class:`~org.hipparchus.ode.FieldExpandableODE`, :meth:`~serialized`
     """
-    def extractEquationData(self, int: int, tArray: typing.List[_FieldEquationsMapper__T]) -> typing.List[_FieldEquationsMapper__T]: ...
+    def extractEquationData(self, int: int, tArray: typing.Union[typing.List[_FieldEquationsMapper__T], jpype.JArray]) -> typing.MutableSequence[_FieldEquationsMapper__T]: ...
     def getNumberOfEquations(self) -> int:
         """
             Get the number of equations mapped.
@@ -679,8 +687,8 @@ class FieldEquationsMapper(java.io.Serializable, typing.Generic[_FieldEquationsM
         
         """
         ...
-    def insertEquationData(self, int: int, tArray: typing.List[_FieldEquationsMapper__T], tArray2: typing.List[_FieldEquationsMapper__T]) -> None: ...
-    def mapStateAndDerivative(self, t: _FieldEquationsMapper__T, tArray: typing.List[_FieldEquationsMapper__T], tArray2: typing.List[_FieldEquationsMapper__T]) -> 'FieldODEStateAndDerivative'[_FieldEquationsMapper__T]: ...
+    def insertEquationData(self, int: int, tArray: typing.Union[typing.List[_FieldEquationsMapper__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldEquationsMapper__T], jpype.JArray]) -> None: ...
+    def mapStateAndDerivative(self, t: _FieldEquationsMapper__T, tArray: typing.Union[typing.List[_FieldEquationsMapper__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldEquationsMapper__T], jpype.JArray]) -> 'FieldODEStateAndDerivative'[_FieldEquationsMapper__T]: ...
 
 _FieldExpandableODE__T = typing.TypeVar('_FieldExpandableODE__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldExpandableODE(typing.Generic[_FieldExpandableODE__T]):
@@ -703,7 +711,7 @@ class FieldExpandableODE(typing.Generic[_FieldExpandableODE__T]):
     """
     def __init__(self, fieldOrdinaryDifferentialEquation: 'FieldOrdinaryDifferentialEquation'[_FieldExpandableODE__T]): ...
     def addSecondaryEquations(self, fieldSecondaryODE: 'FieldSecondaryODE'[_FieldExpandableODE__T]) -> int: ...
-    def computeDerivatives(self, t: _FieldExpandableODE__T, tArray: typing.List[_FieldExpandableODE__T]) -> typing.List[_FieldExpandableODE__T]: ...
+    def computeDerivatives(self, t: _FieldExpandableODE__T, tArray: typing.Union[typing.List[_FieldExpandableODE__T], jpype.JArray]) -> typing.MutableSequence[_FieldExpandableODE__T]: ...
     def getMapper(self) -> FieldEquationsMapper[_FieldExpandableODE__T]: ...
     def getPrimary(self) -> 'FieldOrdinaryDifferentialEquation'[_FieldExpandableODE__T]: ...
     def init(self, fieldODEState: 'FieldODEState'[_FieldExpandableODE__T], t: _FieldExpandableODE__T) -> None: ...
@@ -844,10 +852,10 @@ class FieldODEState(typing.Generic[_FieldODEState__T]):
             :class:`~org.hipparchus.ode.FieldODEIntegrator`, :class:`~org.hipparchus.ode.FieldODEStateAndDerivative`
     """
     @typing.overload
-    def __init__(self, t: _FieldODEState__T, tArray: typing.List[_FieldODEState__T]): ...
+    def __init__(self, t: _FieldODEState__T, tArray: typing.Union[typing.List[_FieldODEState__T], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, t: _FieldODEState__T, tArray: typing.List[_FieldODEState__T], tArray2: typing.List[typing.List[_FieldODEState__T]]): ...
-    def getCompleteState(self) -> typing.List[_FieldODEState__T]:
+    def __init__(self, t: _FieldODEState__T, tArray: typing.Union[typing.List[_FieldODEState__T], jpype.JArray], tArray2: typing.Union[typing.List[typing.MutableSequence[_FieldODEState__T]], jpype.JArray]): ...
+    def getCompleteState(self) -> typing.MutableSequence[_FieldODEState__T]:
         """
             Get complete state at time.
         
@@ -883,7 +891,7 @@ class FieldODEState(typing.Generic[_FieldODEState__T]):
         
         """
         ...
-    def getPrimaryState(self) -> typing.List[_FieldODEState__T]:
+    def getPrimaryState(self) -> typing.MutableSequence[_FieldODEState__T]:
         """
             Get primary state at time.
         
@@ -910,7 +918,7 @@ class FieldODEState(typing.Generic[_FieldODEState__T]):
         
         """
         ...
-    def getSecondaryState(self, int: int) -> typing.List[_FieldODEState__T]:
+    def getSecondaryState(self, int: int) -> typing.MutableSequence[_FieldODEState__T]:
         """
             Get secondary state at time.
         
@@ -970,7 +978,7 @@ class FieldOrdinaryDifferentialEquation(typing.Generic[_FieldOrdinaryDifferentia
         Also see:
             :class:`~org.hipparchus.ode.FieldODEIntegrator`
     """
-    def computeDerivatives(self, t: _FieldOrdinaryDifferentialEquation__T, tArray: typing.List[_FieldOrdinaryDifferentialEquation__T]) -> typing.List[_FieldOrdinaryDifferentialEquation__T]:
+    def computeDerivatives(self, t: _FieldOrdinaryDifferentialEquation__T, tArray: typing.Union[typing.List[_FieldOrdinaryDifferentialEquation__T], jpype.JArray]) -> typing.MutableSequence[_FieldOrdinaryDifferentialEquation__T]:
         """
             Get the current time derivative of the state vector.
         
@@ -994,7 +1002,7 @@ class FieldOrdinaryDifferentialEquation(typing.Generic[_FieldOrdinaryDifferentia
         
         """
         ...
-    def init(self, t: _FieldOrdinaryDifferentialEquation__T, tArray: typing.List[_FieldOrdinaryDifferentialEquation__T], t3: _FieldOrdinaryDifferentialEquation__T) -> None:
+    def init(self, t: _FieldOrdinaryDifferentialEquation__T, tArray: typing.Union[typing.List[_FieldOrdinaryDifferentialEquation__T], jpype.JArray], t3: _FieldOrdinaryDifferentialEquation__T) -> None:
         """
             Initialize equations at the start of an ODE integration.
         
@@ -1030,7 +1038,7 @@ class FieldSecondaryODE(typing.Generic[_FieldSecondaryODE__T]):
         Also see:
             :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.FieldExpandableODE`
     """
-    def computeDerivatives(self, t: _FieldSecondaryODE__T, tArray: typing.List[_FieldSecondaryODE__T], tArray2: typing.List[_FieldSecondaryODE__T], tArray3: typing.List[_FieldSecondaryODE__T]) -> typing.List[_FieldSecondaryODE__T]: ...
+    def computeDerivatives(self, t: _FieldSecondaryODE__T, tArray: typing.Union[typing.List[_FieldSecondaryODE__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldSecondaryODE__T], jpype.JArray], tArray3: typing.Union[typing.List[_FieldSecondaryODE__T], jpype.JArray]) -> typing.MutableSequence[_FieldSecondaryODE__T]: ...
     def getDimension(self) -> int:
         """
             Get the dimension of the secondary state parameters.
@@ -1041,7 +1049,7 @@ class FieldSecondaryODE(typing.Generic[_FieldSecondaryODE__T]):
         
         """
         ...
-    def init(self, t: _FieldSecondaryODE__T, tArray: typing.List[_FieldSecondaryODE__T], tArray2: typing.List[_FieldSecondaryODE__T], t4: _FieldSecondaryODE__T) -> None:
+    def init(self, t: _FieldSecondaryODE__T, tArray: typing.Union[typing.List[_FieldSecondaryODE__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldSecondaryODE__T], jpype.JArray], t4: _FieldSecondaryODE__T) -> None:
         """
             Initialize equations at the start of an ODE integration.
         
@@ -1127,7 +1135,7 @@ class LocalizedODEFormats(java.lang.Enum['LocalizedODEFormats'], org.hipparchus.
         """
         ...
     @staticmethod
-    def values() -> typing.List['LocalizedODEFormats']:
+    def values() -> typing.MutableSequence['LocalizedODEFormats']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1562,10 +1570,10 @@ class ODEState(java.io.Serializable):
             :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.ODEStateAndDerivative`, :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, double: float, doubleArray: typing.List[float]): ...
+    def __init__(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]]): ...
-    def getCompleteState(self) -> typing.List[float]:
+    def __init__(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
+    def getCompleteState(self) -> typing.MutableSequence[float]:
         """
             Get complete state at time.
         
@@ -1605,7 +1613,7 @@ class ODEState(java.io.Serializable):
         
         """
         ...
-    def getPrimaryState(self) -> typing.List[float]:
+    def getPrimaryState(self) -> typing.MutableSequence[float]:
         """
             Get primary state at time.
         
@@ -1632,7 +1640,7 @@ class ODEState(java.io.Serializable):
         
         """
         ...
-    def getSecondaryState(self, int: int) -> typing.List[float]:
+    def getSecondaryState(self, int: int) -> typing.MutableSequence[float]:
         """
             Get secondary state at time.
         
@@ -1699,7 +1707,7 @@ class OrdinaryDifferentialEquation:
             :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.FirstOrderConverter`,
             :class:`~org.hipparchus.ode.SecondOrderODE`
     """
-    def computeDerivatives(self, double: float, doubleArray: typing.List[float]) -> typing.List[float]:
+    def computeDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Get the current time derivative of the state vector.
         
@@ -1723,7 +1731,7 @@ class OrdinaryDifferentialEquation:
         
         """
         ...
-    def init(self, double: float, doubleArray: typing.List[float], double3: float) -> None:
+    def init(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], double3: float) -> None:
         """
             Initialize equations at the start of an ODE integration.
         
@@ -1818,7 +1826,7 @@ class SecondOrderODE:
         Also see:
             :class:`~org.hipparchus.ode.FirstOrderConverter`, :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
     """
-    def computeSecondDerivatives(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> typing.List[float]:
+    def computeSecondDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Get the current time derivative of the state vector.
         
@@ -1861,7 +1869,7 @@ class SecondaryODE:
         Also see:
             :class:`~org.hipparchus.ode.ExpandableODE`
     """
-    def computeDerivatives(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[float]) -> typing.List[float]: ...
+    def computeDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     def getDimension(self) -> int:
         """
             Get the dimension of the secondary state parameters.
@@ -1872,7 +1880,7 @@ class SecondaryODE:
         
         """
         ...
-    def init(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float], double4: float) -> None:
+    def init(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], double4: float) -> None:
         """
             Initialize equations at the start of an ODE integration.
         
@@ -1947,8 +1955,8 @@ class VariationalEquation:
     @typing.overload
     def __init__(self, expandableODE: ExpandableODE, oDEJacobiansProvider: 'ODEJacobiansProvider'): ...
     @typing.overload
-    def __init__(self, expandableODE: ExpandableODE, ordinaryDifferentialEquation: OrdinaryDifferentialEquation, doubleArray: typing.List[float], parametersController: 'ParametersController', *parameterConfiguration: ParameterConfiguration): ...
-    def extractMainSetJacobian(self, oDEState: ODEState) -> typing.List[typing.List[float]]:
+    def __init__(self, expandableODE: ExpandableODE, ordinaryDifferentialEquation: OrdinaryDifferentialEquation, doubleArray: typing.Union[typing.List[float], jpype.JArray], parametersController: 'ParametersController', *parameterConfiguration: ParameterConfiguration): ...
+    def extractMainSetJacobian(self, oDEState: ODEState) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Extract the Jacobian matrix with respect to state.
         
@@ -1961,7 +1969,7 @@ class VariationalEquation:
         
         """
         ...
-    def extractParameterJacobian(self, oDEState: ODEState, string: str) -> typing.List[float]:
+    def extractParameterJacobian(self, oDEState: ODEState, string: str) -> typing.MutableSequence[float]:
         """
             Extract the Jacobian matrix with respect to one parameter.
         
@@ -1975,8 +1983,8 @@ class VariationalEquation:
         
         """
         ...
-    def setInitialMainStateJacobian(self, doubleArray: typing.List[typing.List[float]]) -> None: ...
-    def setInitialParameterJacobian(self, string: str, doubleArray: typing.List[float]) -> None: ...
+    def setInitialMainStateJacobian(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None: ...
+    def setInitialParameterJacobian(self, string: str, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     def setUpInitialState(self, oDEState: ODEState) -> ODEState:
         """
             Set up initial state.
@@ -2054,7 +2062,7 @@ class AbstractFieldIntegrator(FieldODEIntegrator[_AbstractFieldIntegrator__T], t
         
         """
         ...
-    def computeDerivatives(self, t: _AbstractFieldIntegrator__T, tArray: typing.List[_AbstractFieldIntegrator__T]) -> typing.List[_AbstractFieldIntegrator__T]: ...
+    def computeDerivatives(self, t: _AbstractFieldIntegrator__T, tArray: typing.Union[typing.List[_AbstractFieldIntegrator__T], jpype.JArray]) -> typing.MutableSequence[_AbstractFieldIntegrator__T]: ...
     def getCurrentSignedStepsize(self) -> _AbstractFieldIntegrator__T:
         """
             Get the current signed value of the integration stepsize.
@@ -2244,7 +2252,7 @@ class AbstractIntegrator(ODEIntegrator):
         
         """
         ...
-    def computeDerivatives(self, double: float, doubleArray: typing.List[float]) -> typing.List[float]: ...
+    def computeDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     def getCurrentSignedStepsize(self) -> float:
         """
             Get the current signed value of the integration stepsize.
@@ -2388,10 +2396,10 @@ class ComplexODEStateAndDerivative(ComplexODEState):
             :class:`~org.hipparchus.ode.ODEIntegrator`, :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, double: float, complexArray: typing.List[org.hipparchus.complex.Complex], complexArray2: typing.List[org.hipparchus.complex.Complex]): ...
+    def __init__(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray2: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, double: float, complexArray: typing.List[org.hipparchus.complex.Complex], complexArray2: typing.List[org.hipparchus.complex.Complex], complexArray3: typing.List[typing.List[org.hipparchus.complex.Complex]], complexArray4: typing.List[typing.List[org.hipparchus.complex.Complex]]): ...
-    def getCompleteDerivative(self) -> typing.List[org.hipparchus.complex.Complex]:
+    def __init__(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray2: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray3: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.complex.Complex]], jpype.JArray], complexArray4: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.complex.Complex]], jpype.JArray]): ...
+    def getCompleteDerivative(self) -> typing.MutableSequence[org.hipparchus.complex.Complex]:
         """
             Get complete derivative at time.
         
@@ -2407,7 +2415,7 @@ class ComplexODEStateAndDerivative(ComplexODEState):
         
         """
         ...
-    def getPrimaryDerivative(self) -> typing.List[org.hipparchus.complex.Complex]:
+    def getPrimaryDerivative(self) -> typing.MutableSequence[org.hipparchus.complex.Complex]:
         """
             Get derivative of the primary state at time.
         
@@ -2421,7 +2429,7 @@ class ComplexODEStateAndDerivative(ComplexODEState):
         
         """
         ...
-    def getSecondaryDerivative(self, int: int) -> typing.List[org.hipparchus.complex.Complex]:
+    def getSecondaryDerivative(self, int: int) -> typing.MutableSequence[org.hipparchus.complex.Complex]:
         """
             Get derivative of the secondary state at time.
         
@@ -2452,10 +2460,10 @@ class FieldODEStateAndDerivative(FieldODEState[_FieldODEStateAndDerivative__T], 
             :class:`~org.hipparchus.ode.FieldODEIntegrator`
     """
     @typing.overload
-    def __init__(self, t: _FieldODEStateAndDerivative__T, tArray: typing.List[_FieldODEStateAndDerivative__T], tArray2: typing.List[_FieldODEStateAndDerivative__T]): ...
+    def __init__(self, t: _FieldODEStateAndDerivative__T, tArray: typing.Union[typing.List[_FieldODEStateAndDerivative__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldODEStateAndDerivative__T], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, t: _FieldODEStateAndDerivative__T, tArray: typing.List[_FieldODEStateAndDerivative__T], tArray2: typing.List[_FieldODEStateAndDerivative__T], tArray3: typing.List[typing.List[_FieldODEStateAndDerivative__T]], tArray4: typing.List[typing.List[_FieldODEStateAndDerivative__T]]): ...
-    def getCompleteDerivative(self) -> typing.List[_FieldODEStateAndDerivative__T]:
+    def __init__(self, t: _FieldODEStateAndDerivative__T, tArray: typing.Union[typing.List[_FieldODEStateAndDerivative__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldODEStateAndDerivative__T], jpype.JArray], tArray3: typing.Union[typing.List[typing.MutableSequence[_FieldODEStateAndDerivative__T]], jpype.JArray], tArray4: typing.Union[typing.List[typing.MutableSequence[_FieldODEStateAndDerivative__T]], jpype.JArray]): ...
+    def getCompleteDerivative(self) -> typing.MutableSequence[_FieldODEStateAndDerivative__T]:
         """
             Get complete derivative at time.
         
@@ -2470,7 +2478,7 @@ class FieldODEStateAndDerivative(FieldODEState[_FieldODEStateAndDerivative__T], 
         
         """
         ...
-    def getPrimaryDerivative(self) -> typing.List[_FieldODEStateAndDerivative__T]:
+    def getPrimaryDerivative(self) -> typing.MutableSequence[_FieldODEStateAndDerivative__T]:
         """
             Get derivative of the primary state at time.
         
@@ -2484,7 +2492,7 @@ class FieldODEStateAndDerivative(FieldODEState[_FieldODEStateAndDerivative__T], 
         
         """
         ...
-    def getSecondaryDerivative(self, int: int) -> typing.List[_FieldODEStateAndDerivative__T]:
+    def getSecondaryDerivative(self, int: int) -> typing.MutableSequence[_FieldODEStateAndDerivative__T]:
         """
             Get derivative of the secondary state at time.
         
@@ -2530,7 +2538,7 @@ class FirstOrderConverter(OrdinaryDifferentialEquation):
             :class:`~org.hipparchus.ode.SecondOrderODE`
     """
     def __init__(self, secondOrderODE: SecondOrderODE): ...
-    def computeDerivatives(self, double: float, doubleArray: typing.List[float]) -> typing.List[float]:
+    def computeDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Get the current time derivative of the state vector.
         
@@ -2572,7 +2580,7 @@ class NamedParameterJacobianProvider(Parameterizable):
         Interface to compute exactly Jacobian matrix for some parameter when computing
         :class:`~org.hipparchus.ode.VariationalEquation`.
     """
-    def computeParameterJacobian(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float], string: str) -> typing.List[float]: ...
+    def computeParameterJacobian(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], string: str) -> typing.MutableSequence[float]: ...
 
 class ODEStateAndDerivative(ODEState):
     """
@@ -2585,10 +2593,10 @@ class ODEStateAndDerivative(ODEState):
             :class:`~org.hipparchus.ode.ODEIntegrator`, :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float], doubleArray3: typing.List[typing.List[float]], doubleArray4: typing.List[typing.List[float]]): ...
-    def getCompleteDerivative(self) -> typing.List[float]:
+    def __init__(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray4: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
+    def getCompleteDerivative(self) -> typing.MutableSequence[float]:
         """
             Get complete derivative at time.
         
@@ -2603,7 +2611,7 @@ class ODEStateAndDerivative(ODEState):
         
         """
         ...
-    def getPrimaryDerivative(self) -> typing.List[float]:
+    def getPrimaryDerivative(self) -> typing.MutableSequence[float]:
         """
             Get derivative of the primary state at time.
         
@@ -2617,7 +2625,7 @@ class ODEStateAndDerivative(ODEState):
         
         """
         ...
-    def getSecondaryDerivative(self, int: int) -> typing.List[float]:
+    def getSecondaryDerivative(self, int: int) -> typing.MutableSequence[float]:
         """
             Get derivative of the secondary state at time.
         
@@ -2653,8 +2661,8 @@ class ODEJacobiansProvider(OrdinaryDifferentialEquation, NamedParameterJacobianP
         Interface expanding :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation` in order to compute exactly the Jacobian
         matrices for :class:`~org.hipparchus.ode.VariationalEquation`.
     """
-    def computeMainStateJacobian(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> typing.List[typing.List[float]]: ...
-    def computeParameterJacobian(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float], string: str) -> typing.List[float]: ...
+    def computeMainStateJacobian(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
+    def computeParameterJacobian(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], string: str) -> typing.MutableSequence[float]: ...
     def getParametersNames(self) -> java.util.List[str]: ...
     def isSupported(self, string: str) -> bool:
         """
@@ -2681,7 +2689,7 @@ class ODEJacobiansProvider(OrdinaryDifferentialEquation, NamedParameterJacobianP
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.ode")``.
 
     AbstractFieldIntegrator: typing.Type[AbstractFieldIntegrator]

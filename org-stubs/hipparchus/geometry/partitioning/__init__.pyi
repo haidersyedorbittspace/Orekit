@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import jpype
 import org.hipparchus.geometry
 import typing
 
@@ -127,7 +135,7 @@ class BSPTreeVisitor(typing.Generic[_BSPTreeVisitor__S]):
         @staticmethod
         def valueOf(string: str) -> 'BSPTreeVisitor.Order': ...
         @staticmethod
-        def values() -> typing.List['BSPTreeVisitor.Order']: ...
+        def values() -> typing.MutableSequence['BSPTreeVisitor.Order']: ...
 
 _BoundaryAttribute__S = typing.TypeVar('_BoundaryAttribute__S', bound=org.hipparchus.geometry.Space)  # <S>
 class BoundaryAttribute(typing.Generic[_BoundaryAttribute__S]):
@@ -372,7 +380,7 @@ class Region(typing.Generic[_Region__S]):
         @staticmethod
         def valueOf(string: str) -> 'Region.Location': ...
         @staticmethod
-        def values() -> typing.List['Region.Location']: ...
+        def values() -> typing.MutableSequence['Region.Location']: ...
 
 _RegionFactory__S = typing.TypeVar('_RegionFactory__S', bound=org.hipparchus.geometry.Space)  # <S>
 class RegionFactory(typing.Generic[_RegionFactory__S]):
@@ -425,7 +433,7 @@ class Side(java.lang.Enum['Side']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['Side']:
+    def values() -> typing.MutableSequence['Side']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -526,7 +534,7 @@ class AbstractRegion(Region[_AbstractRegion__S], typing.Generic[_AbstractRegion_
     
         Abstract class for all regions, independently of geometry type or dimension.
     """
-    def __init__(self, hyperplaneArray: typing.List[Hyperplane[_AbstractRegion__S]], double: float): ...
+    def __init__(self, hyperplaneArray: typing.Union[typing.List[Hyperplane[_AbstractRegion__S]], jpype.JArray], double: float): ...
     def applyTransform(self, transform: Transform[_AbstractRegion__S, _AbstractRegion__T]) -> 'AbstractRegion'[_AbstractRegion__S, _AbstractRegion__T]: ...
     def buildNew(self, bSPTree: BSPTree[_AbstractRegion__S]) -> 'AbstractRegion'[_AbstractRegion__S, _AbstractRegion__T]: ...
     _checkPoint_1__V = typing.TypeVar('_checkPoint_1__V', bound=org.hipparchus.geometry.Vector)  # <V>
@@ -692,7 +700,7 @@ class AbstractSubHyperplane(SubHyperplane[_AbstractSubHyperplane__S], typing.Gen
     def split(self, hyperplane: Hyperplane[_AbstractSubHyperplane__S]) -> SubHyperplane.SplitSubHyperplane[_AbstractSubHyperplane__S]: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry.partitioning")``.
 
     AbstractRegion: typing.Type[AbstractRegion]

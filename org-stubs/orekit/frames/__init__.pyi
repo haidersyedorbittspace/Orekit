@@ -1,8 +1,16 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
 import java.util.function
 import java.util.stream
+import jpype
 import org
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
@@ -357,7 +365,7 @@ class EOPHistory(java.io.Serializable):
     def getEntries(self) -> java.util.List[EOPEntry]: ...
     _getEquinoxNutationCorrection_1__T = typing.TypeVar('_getEquinoxNutationCorrection_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getEquinoxNutationCorrection(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.List[float]:
+    def getEquinoxNutationCorrection(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
             Get the correction to the nutation parameters for equinox-based paradigm.
         
@@ -372,7 +380,7 @@ class EOPHistory(java.io.Serializable):
         """
         ...
     @typing.overload
-    def getEquinoxNutationCorrection(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getEquinoxNutationCorrection_1__T]) -> typing.List[_getEquinoxNutationCorrection_1__T]:
+    def getEquinoxNutationCorrection(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getEquinoxNutationCorrection_1__T]) -> typing.MutableSequence[_getEquinoxNutationCorrection_1__T]:
         """
             Get the correction to the nutation parameters for equinox-based paradigm.
         
@@ -453,7 +461,7 @@ class EOPHistory(java.io.Serializable):
         ...
     _getNonRotatinOriginNutationCorrection_1__T = typing.TypeVar('_getNonRotatinOriginNutationCorrection_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getNonRotatinOriginNutationCorrection(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.List[float]:
+    def getNonRotatinOriginNutationCorrection(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
             Get the correction to the nutation parameters for Non-Rotating Origin paradigm.
         
@@ -468,7 +476,7 @@ class EOPHistory(java.io.Serializable):
         """
         ...
     @typing.overload
-    def getNonRotatinOriginNutationCorrection(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getNonRotatinOriginNutationCorrection_1__T]) -> typing.List[_getNonRotatinOriginNutationCorrection_1__T]:
+    def getNonRotatinOriginNutationCorrection(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getNonRotatinOriginNutationCorrection_1__T]) -> typing.MutableSequence[_getNonRotatinOriginNutationCorrection_1__T]:
         """
             Get the correction to the nutation parameters for Non-Rotating Origin paradigm.
         
@@ -1837,7 +1845,7 @@ class Predefined(java.lang.Enum['Predefined']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['Predefined']:
+    def values() -> typing.MutableSequence['Predefined']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2743,7 +2751,7 @@ class FieldTransform(org.orekit.time.FieldTimeShiftable['FieldTransform'[_FieldT
         """
         ...
     def getInverse(self) -> 'FieldTransform'[_FieldTransform__T]: ...
-    def getJacobian(self, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, tArray: typing.List[typing.List[_FieldTransform__T]]) -> None:
+    def getJacobian(self, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, tArray: typing.Union[typing.List[typing.MutableSequence[_FieldTransform__T]], jpype.JArray]) -> None:
         """
             Compute the Jacobian of the :meth:`~org.orekit.frames.FieldTransform.transformPVCoordinates` method of the transform.
         
@@ -3006,7 +3014,7 @@ class HelmertTransformation(TransformProvider):
         @staticmethod
         def valueOf(string: str) -> 'HelmertTransformation.Predefined': ...
         @staticmethod
-        def values() -> typing.List['HelmertTransformation.Predefined']: ...
+        def values() -> typing.MutableSequence['HelmertTransformation.Predefined']: ...
 
 class ITRFVersion(java.lang.Enum['ITRFVersion']):
     """
@@ -3142,7 +3150,7 @@ class ITRFVersion(java.lang.Enum['ITRFVersion']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ITRFVersion']:
+    def values() -> typing.MutableSequence['ITRFVersion']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3624,7 +3632,7 @@ class LOFType(java.lang.Enum['LOFType'], LOF):
         """
         ...
     @staticmethod
-    def values() -> typing.List['LOFType']:
+    def values() -> typing.MutableSequence['LOFType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3758,7 +3766,7 @@ class LocalMagneticFieldFrame(LOF):
         @staticmethod
         def valueOf(string: str) -> 'LocalMagneticFieldFrame.LOFBuilderVector': ...
         @staticmethod
-        def values() -> typing.List['LocalMagneticFieldFrame.LOFBuilderVector']: ...
+        def values() -> typing.MutableSequence['LocalMagneticFieldFrame.LOFBuilderVector']: ...
 
 class LocalOrbitalFrame(Frame):
     """
@@ -4918,7 +4926,7 @@ class Transform(org.orekit.time.TimeShiftable['Transform'], java.io.Serializable
         
         """
         ...
-    def getJacobian(self, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, doubleArray: typing.List[typing.List[float]]) -> None:
+    def getJacobian(self, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None:
         """
             Compute the Jacobian of the :meth:`~org.orekit.frames.Transform.transformPVCoordinates` method of the transform.
         
@@ -5736,7 +5744,7 @@ class PythonAbstractEopParser(org.orekit.frames.AbstractEopParser):
 class AbstractEopParser: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.frames")``.
 
     AbstractEopLoader: typing.Type[AbstractEopLoader]

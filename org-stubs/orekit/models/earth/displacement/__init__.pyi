@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
 import org.orekit.data
@@ -29,7 +37,7 @@ class OceanLoadingCoefficients:
             :class:`~org.orekit.models.earth.displacement.OceanLoadingCoefficientsBLQFactory`,
             :class:`~org.orekit.models.earth.displacement.OceanLoading`
     """
-    def __init__(self, string: str, geodeticPoint: org.orekit.bodies.GeodeticPoint, tideArray: typing.List[typing.List['Tide']], doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]], doubleArray3: typing.List[typing.List[float]], doubleArray4: typing.List[typing.List[float]], doubleArray5: typing.List[typing.List[float]], doubleArray6: typing.List[typing.List[float]]): ...
+    def __init__(self, string: str, geodeticPoint: org.orekit.bodies.GeodeticPoint, tideArray: typing.Union[typing.List[typing.MutableSequence['Tide']], jpype.JArray], doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray3: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray4: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray5: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray6: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     def getNbSpecies(self) -> int:
         """
             Get the number of species.
@@ -349,7 +357,7 @@ class Tide:
         
         """
         ...
-    def getDelaunayMultipliers(self) -> typing.List[int]:
+    def getDelaunayMultipliers(self) -> typing.MutableSequence[int]:
         """
             Get the multipliers for Delaunay arguments (l, l', F, D, Ω).
         
@@ -362,7 +370,7 @@ class Tide:
         
         """
         ...
-    def getDoodsonMultipliers(self) -> typing.List[int]:
+    def getDoodsonMultipliers(self) -> typing.MutableSequence[int]:
         """
             Get the multipliers for Doodson arguments (τ, s, h, p, N', ps).
         
@@ -684,7 +692,7 @@ class TidalDisplacement(StationDisplacement):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.models.earth.displacement")``.
 
     OceanLoading: typing.Type[OceanLoading]

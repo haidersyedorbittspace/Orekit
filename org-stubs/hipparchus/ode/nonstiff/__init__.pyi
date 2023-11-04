@@ -1,3 +1,11 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import jpype
 import org.hipparchus
 import org.hipparchus.linear
 import org.hipparchus.ode
@@ -16,10 +24,10 @@ class AdamsFieldIntegrator(org.hipparchus.ode.MultistepFieldIntegrator[_AdamsFie
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_AdamsFieldIntegrator__T], string: str, int: int, int2: int, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_AdamsFieldIntegrator__T], string: str, int: int, int2: int, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, field: org.hipparchus.Field[_AdamsFieldIntegrator__T], string: str, int: int, int2: int, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     def integrate(self, fieldExpandableODE: org.hipparchus.ode.FieldExpandableODE[_AdamsFieldIntegrator__T], fieldODEState: org.hipparchus.ode.FieldODEState[_AdamsFieldIntegrator__T], t: _AdamsFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_AdamsFieldIntegrator__T]: ...
     def updateHighOrderDerivativesPhase1(self, array2DRowFieldMatrix: org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsFieldIntegrator__T]) -> org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsFieldIntegrator__T]: ...
-    def updateHighOrderDerivativesPhase2(self, tArray: typing.List[_AdamsFieldIntegrator__T], tArray2: typing.List[_AdamsFieldIntegrator__T], array2DRowFieldMatrix: org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsFieldIntegrator__T]) -> None: ...
+    def updateHighOrderDerivativesPhase2(self, tArray: typing.Union[typing.List[_AdamsFieldIntegrator__T], jpype.JArray], tArray2: typing.Union[typing.List[_AdamsFieldIntegrator__T], jpype.JArray], array2DRowFieldMatrix: org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsFieldIntegrator__T]) -> None: ...
 
 class AdamsIntegrator(org.hipparchus.ode.MultistepIntegrator):
     """
@@ -31,7 +39,7 @@ class AdamsIntegrator(org.hipparchus.ode.MultistepIntegrator):
     @typing.overload
     def __init__(self, string: str, int: int, int2: int, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, string: str, int: int, int2: int, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, string: str, int: int, int2: int, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
     def integrate(self, ordinaryDifferentialEquation: org.hipparchus.ode.OrdinaryDifferentialEquation, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     @typing.overload
@@ -55,7 +63,7 @@ class AdamsIntegrator(org.hipparchus.ode.MultistepIntegrator):
         
         """
         ...
-    def updateHighOrderDerivativesPhase2(self, doubleArray: typing.List[float], doubleArray2: typing.List[float], array2DRowRealMatrix: org.hipparchus.linear.Array2DRowRealMatrix) -> None:
+    def updateHighOrderDerivativesPhase2(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], array2DRowRealMatrix: org.hipparchus.linear.Array2DRowRealMatrix) -> None:
         """
             Update the high order scaled derivatives Adams integrators (phase 2).
         
@@ -170,9 +178,9 @@ class AdamsNordsieckFieldTransformer(typing.Generic[_AdamsNordsieckFieldTransfor
         
         """
         ...
-    def initializeHighOrderDerivatives(self, t: _AdamsNordsieckFieldTransformer__T, tArray: typing.List[_AdamsNordsieckFieldTransformer__T], tArray2: typing.List[typing.List[_AdamsNordsieckFieldTransformer__T]], tArray3: typing.List[typing.List[_AdamsNordsieckFieldTransformer__T]]) -> org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsNordsieckFieldTransformer__T]: ...
+    def initializeHighOrderDerivatives(self, t: _AdamsNordsieckFieldTransformer__T, tArray: typing.Union[typing.List[_AdamsNordsieckFieldTransformer__T], jpype.JArray], tArray2: typing.Union[typing.List[typing.MutableSequence[_AdamsNordsieckFieldTransformer__T]], jpype.JArray], tArray3: typing.Union[typing.List[typing.MutableSequence[_AdamsNordsieckFieldTransformer__T]], jpype.JArray]) -> org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsNordsieckFieldTransformer__T]: ...
     def updateHighOrderDerivativesPhase1(self, array2DRowFieldMatrix: org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsNordsieckFieldTransformer__T]) -> org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsNordsieckFieldTransformer__T]: ...
-    def updateHighOrderDerivativesPhase2(self, tArray: typing.List[_AdamsNordsieckFieldTransformer__T], tArray2: typing.List[_AdamsNordsieckFieldTransformer__T], array2DRowFieldMatrix: org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsNordsieckFieldTransformer__T]) -> None: ...
+    def updateHighOrderDerivativesPhase2(self, tArray: typing.Union[typing.List[_AdamsNordsieckFieldTransformer__T], jpype.JArray], tArray2: typing.Union[typing.List[_AdamsNordsieckFieldTransformer__T], jpype.JArray], array2DRowFieldMatrix: org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsNordsieckFieldTransformer__T]) -> None: ...
 
 class AdamsNordsieckTransformer:
     """
@@ -265,7 +273,7 @@ class AdamsNordsieckTransformer:
         
         """
         ...
-    def initializeHighOrderDerivatives(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]], doubleArray3: typing.List[typing.List[float]]) -> org.hipparchus.linear.Array2DRowRealMatrix:
+    def initializeHighOrderDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray3: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> org.hipparchus.linear.Array2DRowRealMatrix:
         """
             Initialize the high order scaled derivatives at step start.
         
@@ -301,7 +309,7 @@ class AdamsNordsieckTransformer:
         
         """
         ...
-    def updateHighOrderDerivativesPhase2(self, doubleArray: typing.List[float], doubleArray2: typing.List[float], array2DRowRealMatrix: org.hipparchus.linear.Array2DRowRealMatrix) -> None:
+    def updateHighOrderDerivativesPhase2(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], array2DRowRealMatrix: org.hipparchus.linear.Array2DRowRealMatrix) -> None:
         """
             Update the high order scaled derivatives Adams integrators (phase 2).
         
@@ -360,7 +368,7 @@ class AdaptiveStepsizeFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegrator
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_AdaptiveStepsizeFieldIntegrator__T], string: str, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_AdaptiveStepsizeFieldIntegrator__T], string: str, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, field: org.hipparchus.Field[_AdaptiveStepsizeFieldIntegrator__T], string: str, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     def getMaxStep(self) -> float:
         """
             Get the maximal step.
@@ -381,7 +389,7 @@ class AdaptiveStepsizeFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegrator
         
         """
         ...
-    def initializeStep(self, boolean: bool, int: int, tArray: typing.List[_AdaptiveStepsizeFieldIntegrator__T], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_AdaptiveStepsizeFieldIntegrator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_AdaptiveStepsizeFieldIntegrator__T]) -> float: ...
+    def initializeStep(self, boolean: bool, int: int, tArray: typing.Union[typing.List[_AdaptiveStepsizeFieldIntegrator__T], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_AdaptiveStepsizeFieldIntegrator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_AdaptiveStepsizeFieldIntegrator__T]) -> float: ...
     def setInitialStepSize(self, double: float) -> None:
         """
             Set the initial step size.
@@ -426,7 +434,7 @@ class AdaptiveStepsizeFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegrator
         """
         ...
     @typing.overload
-    def setStepSizeControl(self, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> None: ...
+    def setStepSizeControl(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
 
 class AdaptiveStepsizeIntegrator(org.hipparchus.ode.AbstractIntegrator):
     """
@@ -466,7 +474,7 @@ class AdaptiveStepsizeIntegrator(org.hipparchus.ode.AbstractIntegrator):
     @typing.overload
     def __init__(self, string: str, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, string: str, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, string: str, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     def getMaxStep(self) -> float:
         """
             Get the maximal step.
@@ -487,7 +495,7 @@ class AdaptiveStepsizeIntegrator(org.hipparchus.ode.AbstractIntegrator):
         
         """
         ...
-    def initializeStep(self, boolean: bool, int: int, doubleArray: typing.List[float], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative) -> float: ...
+    def initializeStep(self, boolean: bool, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative) -> float: ...
     def setInitialStepSize(self, double: float) -> None:
         """
             Set the initial step size.
@@ -532,7 +540,7 @@ class AdaptiveStepsizeIntegrator(org.hipparchus.ode.AbstractIntegrator):
         """
         ...
     @typing.overload
-    def setStepSizeControl(self, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> None: ...
+    def setStepSizeControl(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
 
 class ButcherArrayProvider:
     """
@@ -544,7 +552,7 @@ class ButcherArrayProvider:
             :class:`~org.hipparchus.ode.nonstiff.RungeKuttaIntegrator`,
             :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
     """
-    def getA(self) -> typing.List[typing.List[float]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -554,7 +562,7 @@ class ButcherArrayProvider:
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -564,7 +572,7 @@ class ButcherArrayProvider:
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -586,7 +594,7 @@ class FieldButcherArrayProvider(typing.Generic[_FieldButcherArrayProvider__T]):
             :class:`~org.hipparchus.ode.nonstiff.RungeKuttaFieldIntegrator`,
             :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`
     """
-    def getA(self) -> typing.List[typing.List[_FieldButcherArrayProvider__T]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_FieldButcherArrayProvider__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -596,7 +604,7 @@ class FieldButcherArrayProvider(typing.Generic[_FieldButcherArrayProvider__T]):
         
         """
         ...
-    def getB(self) -> typing.List[_FieldButcherArrayProvider__T]:
+    def getB(self) -> typing.MutableSequence[_FieldButcherArrayProvider__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -606,7 +614,7 @@ class FieldButcherArrayProvider(typing.Generic[_FieldButcherArrayProvider__T]):
         
         """
         ...
-    def getC(self) -> typing.List[_FieldButcherArrayProvider__T]:
+    def getC(self) -> typing.MutableSequence[_FieldButcherArrayProvider__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -629,7 +637,7 @@ class StepsizeHelper:
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     _filterStep_1__T = typing.TypeVar('_filterStep_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def filterStep(self, double: float, boolean: bool, boolean2: bool) -> float: ...
@@ -834,7 +842,7 @@ class AdamsBashforthFieldIntegrator(AdamsFieldIntegrator[_AdamsBashforthFieldInt
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_AdamsBashforthFieldIntegrator__T], int: int, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_AdamsBashforthFieldIntegrator__T], int: int, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, field: org.hipparchus.Field[_AdamsBashforthFieldIntegrator__T], int: int, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
 
 class AdamsBashforthIntegrator(AdamsIntegrator):
     """
@@ -924,7 +932,7 @@ class AdamsBashforthIntegrator(AdamsIntegrator):
     @typing.overload
     def __init__(self, int: int, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, int: int, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, int: int, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
 
 _AdamsMoultonFieldIntegrator__T = typing.TypeVar('_AdamsMoultonFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class AdamsMoultonFieldIntegrator(AdamsFieldIntegrator[_AdamsMoultonFieldIntegrator__T], typing.Generic[_AdamsMoultonFieldIntegrator__T]):
@@ -1029,7 +1037,7 @@ class AdamsMoultonFieldIntegrator(AdamsFieldIntegrator[_AdamsMoultonFieldIntegra
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_AdamsMoultonFieldIntegrator__T], int: int, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_AdamsMoultonFieldIntegrator__T], int: int, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, field: org.hipparchus.Field[_AdamsMoultonFieldIntegrator__T], int: int, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
 
 class AdamsMoultonIntegrator(AdamsIntegrator):
     """
@@ -1133,7 +1141,7 @@ class AdamsMoultonIntegrator(AdamsIntegrator):
     @typing.overload
     def __init__(self, int: int, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, int: int, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, int: int, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
 
 _EmbeddedRungeKuttaFieldIntegrator__T = typing.TypeVar('_EmbeddedRungeKuttaFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class EmbeddedRungeKuttaFieldIntegrator(AdaptiveStepsizeFieldIntegrator[_EmbeddedRungeKuttaFieldIntegrator__T], FieldButcherArrayProvider[_EmbeddedRungeKuttaFieldIntegrator__T], typing.Generic[_EmbeddedRungeKuttaFieldIntegrator__T]):
@@ -1389,7 +1397,7 @@ class GraggBulirschStoerIntegrator(AdaptiveStepsizeIntegrator):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
     def integrate(self, ordinaryDifferentialEquation: org.hipparchus.ode.OrdinaryDifferentialEquation, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     @typing.overload
@@ -1528,7 +1536,7 @@ class RungeKuttaFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegrator[_Rung
         """
         ...
     def integrate(self, fieldExpandableODE: org.hipparchus.ode.FieldExpandableODE[_RungeKuttaFieldIntegrator__T], fieldODEState: org.hipparchus.ode.FieldODEState[_RungeKuttaFieldIntegrator__T], t: _RungeKuttaFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_RungeKuttaFieldIntegrator__T]: ...
-    def singleStep(self, fieldOrdinaryDifferentialEquation: org.hipparchus.ode.FieldOrdinaryDifferentialEquation[_RungeKuttaFieldIntegrator__T], t: _RungeKuttaFieldIntegrator__T, tArray: typing.List[_RungeKuttaFieldIntegrator__T], t3: _RungeKuttaFieldIntegrator__T) -> typing.List[_RungeKuttaFieldIntegrator__T]: ...
+    def singleStep(self, fieldOrdinaryDifferentialEquation: org.hipparchus.ode.FieldOrdinaryDifferentialEquation[_RungeKuttaFieldIntegrator__T], t: _RungeKuttaFieldIntegrator__T, tArray: typing.Union[typing.List[_RungeKuttaFieldIntegrator__T], jpype.JArray], t3: _RungeKuttaFieldIntegrator__T) -> typing.MutableSequence[_RungeKuttaFieldIntegrator__T]: ...
 
 class RungeKuttaIntegrator(org.hipparchus.ode.AbstractIntegrator, ButcherArrayProvider):
     """
@@ -1569,7 +1577,7 @@ class RungeKuttaIntegrator(org.hipparchus.ode.AbstractIntegrator, ButcherArrayPr
     def integrate(self, ordinaryDifferentialEquation: org.hipparchus.ode.OrdinaryDifferentialEquation, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     @typing.overload
     def integrate(self, expandableODE: org.hipparchus.ode.ExpandableODE, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
-    def singleStep(self, ordinaryDifferentialEquation: org.hipparchus.ode.OrdinaryDifferentialEquation, double: float, doubleArray: typing.List[float], double3: float) -> typing.List[float]:
+    def singleStep(self, ordinaryDifferentialEquation: org.hipparchus.ode.OrdinaryDifferentialEquation, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], double3: float) -> typing.MutableSequence[float]:
         """
             Fast computation of a single step of ODE integration.
         
@@ -1626,7 +1634,7 @@ class ClassicalRungeKuttaFieldIntegrator(RungeKuttaFieldIntegrator[_ClassicalRun
             :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_ClassicalRungeKuttaFieldIntegrator__T], t: _ClassicalRungeKuttaFieldIntegrator__T): ...
-    def getA(self) -> typing.List[typing.List[_ClassicalRungeKuttaFieldIntegrator__T]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_ClassicalRungeKuttaFieldIntegrator__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -1636,7 +1644,7 @@ class ClassicalRungeKuttaFieldIntegrator(RungeKuttaFieldIntegrator[_ClassicalRun
         
         """
         ...
-    def getB(self) -> typing.List[_ClassicalRungeKuttaFieldIntegrator__T]:
+    def getB(self) -> typing.MutableSequence[_ClassicalRungeKuttaFieldIntegrator__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -1646,7 +1654,7 @@ class ClassicalRungeKuttaFieldIntegrator(RungeKuttaFieldIntegrator[_ClassicalRun
         
         """
         ...
-    def getC(self) -> typing.List[_ClassicalRungeKuttaFieldIntegrator__T]:
+    def getC(self) -> typing.MutableSequence[_ClassicalRungeKuttaFieldIntegrator__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -1683,7 +1691,7 @@ class ClassicalRungeKuttaIntegrator(RungeKuttaIntegrator):
             :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     def __init__(self, double: float): ...
-    def getA(self) -> typing.List[typing.List[float]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -1693,7 +1701,7 @@ class ClassicalRungeKuttaIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -1703,7 +1711,7 @@ class ClassicalRungeKuttaIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -1741,8 +1749,8 @@ class DormandPrince54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_DormandP
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_DormandPrince54FieldIntegrator__T], double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_DormandPrince54FieldIntegrator__T], double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
-    def getA(self) -> typing.List[typing.List[_DormandPrince54FieldIntegrator__T]]:
+    def __init__(self, field: org.hipparchus.Field[_DormandPrince54FieldIntegrator__T], double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_DormandPrince54FieldIntegrator__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -1752,7 +1760,7 @@ class DormandPrince54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_DormandP
         
         """
         ...
-    def getB(self) -> typing.List[_DormandPrince54FieldIntegrator__T]:
+    def getB(self) -> typing.MutableSequence[_DormandPrince54FieldIntegrator__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -1762,7 +1770,7 @@ class DormandPrince54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_DormandP
         
         """
         ...
-    def getC(self) -> typing.List[_DormandPrince54FieldIntegrator__T]:
+    def getC(self) -> typing.MutableSequence[_DormandPrince54FieldIntegrator__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -1813,8 +1821,8 @@ class DormandPrince54Integrator(EmbeddedRungeKuttaIntegrator):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
-    def getA(self) -> typing.List[typing.List[float]]:
+    def __init__(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -1824,7 +1832,7 @@ class DormandPrince54Integrator(EmbeddedRungeKuttaIntegrator):
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -1834,7 +1842,7 @@ class DormandPrince54Integrator(EmbeddedRungeKuttaIntegrator):
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -1885,8 +1893,8 @@ class DormandPrince853FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_Dormand
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_DormandPrince853FieldIntegrator__T], double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_DormandPrince853FieldIntegrator__T], double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
-    def getA(self) -> typing.List[typing.List[_DormandPrince853FieldIntegrator__T]]:
+    def __init__(self, field: org.hipparchus.Field[_DormandPrince853FieldIntegrator__T], double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_DormandPrince853FieldIntegrator__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -1896,7 +1904,7 @@ class DormandPrince853FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_Dormand
         
         """
         ...
-    def getB(self) -> typing.List[_DormandPrince853FieldIntegrator__T]:
+    def getB(self) -> typing.MutableSequence[_DormandPrince853FieldIntegrator__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -1906,7 +1914,7 @@ class DormandPrince853FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_Dormand
         
         """
         ...
-    def getC(self) -> typing.List[_DormandPrince853FieldIntegrator__T]:
+    def getC(self) -> typing.MutableSequence[_DormandPrince853FieldIntegrator__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -1956,8 +1964,8 @@ class DormandPrince853Integrator(EmbeddedRungeKuttaIntegrator):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
-    def getA(self) -> typing.List[typing.List[float]]:
+    def __init__(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -1967,7 +1975,7 @@ class DormandPrince853Integrator(EmbeddedRungeKuttaIntegrator):
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -1977,7 +1985,7 @@ class DormandPrince853Integrator(EmbeddedRungeKuttaIntegrator):
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2027,7 +2035,7 @@ class EulerFieldIntegrator(RungeKuttaFieldIntegrator[_EulerFieldIntegrator__T], 
             :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_EulerFieldIntegrator__T], t: _EulerFieldIntegrator__T): ...
-    def getA(self) -> typing.List[typing.List[_EulerFieldIntegrator__T]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_EulerFieldIntegrator__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2037,7 +2045,7 @@ class EulerFieldIntegrator(RungeKuttaFieldIntegrator[_EulerFieldIntegrator__T], 
         
         """
         ...
-    def getB(self) -> typing.List[_EulerFieldIntegrator__T]:
+    def getB(self) -> typing.MutableSequence[_EulerFieldIntegrator__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2047,7 +2055,7 @@ class EulerFieldIntegrator(RungeKuttaFieldIntegrator[_EulerFieldIntegrator__T], 
         
         """
         ...
-    def getC(self) -> typing.List[_EulerFieldIntegrator__T]:
+    def getC(self) -> typing.MutableSequence[_EulerFieldIntegrator__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2081,7 +2089,7 @@ class EulerIntegrator(RungeKuttaIntegrator):
             :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     def __init__(self, double: float): ...
-    def getA(self) -> typing.List[typing.List[float]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2091,7 +2099,7 @@ class EulerIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2101,7 +2109,7 @@ class EulerIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2142,7 +2150,7 @@ class GillFieldIntegrator(RungeKuttaFieldIntegrator[_GillFieldIntegrator__T], ty
             :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_GillFieldIntegrator__T], t: _GillFieldIntegrator__T): ...
-    def getA(self) -> typing.List[typing.List[_GillFieldIntegrator__T]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_GillFieldIntegrator__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2152,7 +2160,7 @@ class GillFieldIntegrator(RungeKuttaFieldIntegrator[_GillFieldIntegrator__T], ty
         
         """
         ...
-    def getB(self) -> typing.List[_GillFieldIntegrator__T]:
+    def getB(self) -> typing.MutableSequence[_GillFieldIntegrator__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2162,7 +2170,7 @@ class GillFieldIntegrator(RungeKuttaFieldIntegrator[_GillFieldIntegrator__T], ty
         
         """
         ...
-    def getC(self) -> typing.List[_GillFieldIntegrator__T]:
+    def getC(self) -> typing.MutableSequence[_GillFieldIntegrator__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2201,7 +2209,7 @@ class GillIntegrator(RungeKuttaIntegrator):
             :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     def __init__(self, double: float): ...
-    def getA(self) -> typing.List[typing.List[float]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2211,7 +2219,7 @@ class GillIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2221,7 +2229,7 @@ class GillIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2246,8 +2254,8 @@ class HighamHall54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_HighamHall5
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_HighamHall54FieldIntegrator__T], double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_HighamHall54FieldIntegrator__T], double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
-    def getA(self) -> typing.List[typing.List[_HighamHall54FieldIntegrator__T]]:
+    def __init__(self, field: org.hipparchus.Field[_HighamHall54FieldIntegrator__T], double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_HighamHall54FieldIntegrator__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2257,7 +2265,7 @@ class HighamHall54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_HighamHall5
         
         """
         ...
-    def getB(self) -> typing.List[_HighamHall54FieldIntegrator__T]:
+    def getB(self) -> typing.MutableSequence[_HighamHall54FieldIntegrator__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2267,7 +2275,7 @@ class HighamHall54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_HighamHall5
         
         """
         ...
-    def getC(self) -> typing.List[_HighamHall54FieldIntegrator__T]:
+    def getC(self) -> typing.MutableSequence[_HighamHall54FieldIntegrator__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2305,8 +2313,8 @@ class HighamHall54Integrator(EmbeddedRungeKuttaIntegrator):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
-    def getA(self) -> typing.List[typing.List[float]]:
+    def __init__(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2316,7 +2324,7 @@ class HighamHall54Integrator(EmbeddedRungeKuttaIntegrator):
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2326,7 +2334,7 @@ class HighamHall54Integrator(EmbeddedRungeKuttaIntegrator):
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2387,7 +2395,7 @@ class LutherFieldIntegrator(RungeKuttaFieldIntegrator[_LutherFieldIntegrator__T]
             :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_LutherFieldIntegrator__T], t: _LutherFieldIntegrator__T): ...
-    def getA(self) -> typing.List[typing.List[_LutherFieldIntegrator__T]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_LutherFieldIntegrator__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2397,7 +2405,7 @@ class LutherFieldIntegrator(RungeKuttaFieldIntegrator[_LutherFieldIntegrator__T]
         
         """
         ...
-    def getB(self) -> typing.List[_LutherFieldIntegrator__T]:
+    def getB(self) -> typing.MutableSequence[_LutherFieldIntegrator__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2407,7 +2415,7 @@ class LutherFieldIntegrator(RungeKuttaFieldIntegrator[_LutherFieldIntegrator__T]
         
         """
         ...
-    def getC(self) -> typing.List[_LutherFieldIntegrator__T]:
+    def getC(self) -> typing.MutableSequence[_LutherFieldIntegrator__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2452,7 +2460,7 @@ class LutherIntegrator(RungeKuttaIntegrator):
             :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`
     """
     def __init__(self, double: float): ...
-    def getA(self) -> typing.List[typing.List[float]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2462,7 +2470,7 @@ class LutherIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2472,7 +2480,7 @@ class LutherIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2509,7 +2517,7 @@ class MidpointFieldIntegrator(RungeKuttaFieldIntegrator[_MidpointFieldIntegrator
             :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_MidpointFieldIntegrator__T], t: _MidpointFieldIntegrator__T): ...
-    def getA(self) -> typing.List[typing.List[_MidpointFieldIntegrator__T]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_MidpointFieldIntegrator__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2519,7 +2527,7 @@ class MidpointFieldIntegrator(RungeKuttaFieldIntegrator[_MidpointFieldIntegrator
         
         """
         ...
-    def getB(self) -> typing.List[_MidpointFieldIntegrator__T]:
+    def getB(self) -> typing.MutableSequence[_MidpointFieldIntegrator__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2529,7 +2537,7 @@ class MidpointFieldIntegrator(RungeKuttaFieldIntegrator[_MidpointFieldIntegrator
         
         """
         ...
-    def getC(self) -> typing.List[_MidpointFieldIntegrator__T]:
+    def getC(self) -> typing.MutableSequence[_MidpointFieldIntegrator__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2564,7 +2572,7 @@ class MidpointIntegrator(RungeKuttaIntegrator):
             :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     def __init__(self, double: float): ...
-    def getA(self) -> typing.List[typing.List[float]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2574,7 +2582,7 @@ class MidpointIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2584,7 +2592,7 @@ class MidpointIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2623,7 +2631,7 @@ class ThreeEighthesFieldIntegrator(RungeKuttaFieldIntegrator[_ThreeEighthesField
             :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_ThreeEighthesFieldIntegrator__T], t: _ThreeEighthesFieldIntegrator__T): ...
-    def getA(self) -> typing.List[typing.List[_ThreeEighthesFieldIntegrator__T]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[_ThreeEighthesFieldIntegrator__T]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2633,7 +2641,7 @@ class ThreeEighthesFieldIntegrator(RungeKuttaFieldIntegrator[_ThreeEighthesField
         
         """
         ...
-    def getB(self) -> typing.List[_ThreeEighthesFieldIntegrator__T]:
+    def getB(self) -> typing.MutableSequence[_ThreeEighthesFieldIntegrator__T]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2643,7 +2651,7 @@ class ThreeEighthesFieldIntegrator(RungeKuttaFieldIntegrator[_ThreeEighthesField
         
         """
         ...
-    def getC(self) -> typing.List[_ThreeEighthesFieldIntegrator__T]:
+    def getC(self) -> typing.MutableSequence[_ThreeEighthesFieldIntegrator__T]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2680,7 +2688,7 @@ class ThreeEighthesIntegrator(RungeKuttaIntegrator):
             :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     def __init__(self, double: float): ...
-    def getA(self) -> typing.List[typing.List[float]]:
+    def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get the internal weights from Butcher array (without the first empty row).
         
@@ -2690,7 +2698,7 @@ class ThreeEighthesIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getB(self) -> typing.List[float]:
+    def getB(self) -> typing.MutableSequence[float]:
         """
             Get the external weights for the high order method from Butcher array.
         
@@ -2700,7 +2708,7 @@ class ThreeEighthesIntegrator(RungeKuttaIntegrator):
         
         """
         ...
-    def getC(self) -> typing.List[float]:
+    def getC(self) -> typing.MutableSequence[float]:
         """
             Get the time steps from Butcher array (without the first zero).
         
@@ -2712,7 +2720,7 @@ class ThreeEighthesIntegrator(RungeKuttaIntegrator):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.ode.nonstiff")``.
 
     AdamsBashforthFieldIntegrator: typing.Type[AdamsBashforthFieldIntegrator]

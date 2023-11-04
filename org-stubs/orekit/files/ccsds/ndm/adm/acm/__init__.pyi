@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.function
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.linear
 import org.orekit.attitudes
@@ -228,7 +236,7 @@ class AcmDataSubStructureKey(java.lang.Enum['AcmDataSubStructureKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AcmDataSubStructureKey']:
+    def values() -> typing.MutableSequence['AcmDataSubStructureKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -286,7 +294,7 @@ class AcmElements(java.lang.Enum['AcmElements']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AcmElements']:
+    def values() -> typing.MutableSequence['AcmElements']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -705,7 +713,7 @@ class AcmMetadataKey(java.lang.Enum['AcmMetadataKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AcmMetadataKey']:
+    def values() -> typing.MutableSequence['AcmMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -732,7 +740,7 @@ class AcmParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Acm, 'AcmParser'], org.
         Since:
             12.0
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]]): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def build(self) -> Acm:
         """
             Build the file from parsed entries.
@@ -1016,7 +1024,7 @@ class AttitudeCovariance(org.orekit.time.TimeStamped):
         Since:
             12.0
     """
-    def __init__(self, attitudeCovarianceType: 'AttitudeCovarianceType', absoluteDate: org.orekit.time.AbsoluteDate, stringArray: typing.List[str], int: int): ...
+    def __init__(self, attitudeCovarianceType: 'AttitudeCovarianceType', absoluteDate: org.orekit.time.AbsoluteDate, stringArray: typing.Union[typing.List[str], jpype.JArray], int: int): ...
     def getDate(self) -> org.orekit.time.AbsoluteDate:
         """
             Get the date.
@@ -1279,7 +1287,7 @@ class AttitudeCovarianceHistoryMetadataKey(java.lang.Enum['AttitudeCovarianceHis
         """
         ...
     @staticmethod
-    def values() -> typing.List['AttitudeCovarianceHistoryMetadataKey']:
+    def values() -> typing.MutableSequence['AttitudeCovarianceHistoryMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1338,7 +1346,7 @@ class AttitudeCovarianceType(java.lang.Enum['AttitudeCovarianceType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AttitudeCovarianceType']:
+    def values() -> typing.MutableSequence['AttitudeCovarianceType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1729,7 +1737,7 @@ class AttitudeDeterminationKey(java.lang.Enum['AttitudeDeterminationKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AttitudeDeterminationKey']:
+    def values() -> typing.MutableSequence['AttitudeDeterminationKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1777,7 +1785,7 @@ class AttitudeDeterminationSensor(org.orekit.files.ccsds.section.CommentsContain
         
         """
         ...
-    def getSensorNoiseCovariance(self) -> typing.List[float]:
+    def getSensorNoiseCovariance(self) -> typing.MutableSequence[float]:
         """
             Get standard deviation of sensor noise for sensor.
         
@@ -1827,7 +1835,7 @@ class AttitudeDeterminationSensor(org.orekit.files.ccsds.section.CommentsContain
         
         """
         ...
-    def setSensorNoiseCovariance(self, doubleArray: typing.List[float]) -> None:
+    def setSensorNoiseCovariance(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Set standard deviation of sensor noise for sensor.
         
@@ -1931,7 +1939,7 @@ class AttitudeDeterminationSensorKey(java.lang.Enum['AttitudeDeterminationSensor
         """
         ...
     @staticmethod
-    def values() -> typing.List['AttitudeDeterminationSensorKey']:
+    def values() -> typing.MutableSequence['AttitudeDeterminationSensorKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1962,7 +1970,7 @@ class AttitudeElementsType(java.lang.Enum['AttitudeElementsType']):
     EULER_ANGLES: typing.ClassVar['AttitudeElementsType'] = ...
     DCM: typing.ClassVar['AttitudeElementsType'] = ...
     def getUnits(self) -> java.util.List[org.orekit.utils.units.Unit]: ...
-    def toRotation(self, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Rotation:
+    def toRotation(self, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Rotation:
         """
             Convert to rotation.
         
@@ -2011,7 +2019,7 @@ class AttitudeElementsType(java.lang.Enum['AttitudeElementsType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AttitudeElementsType']:
+    def values() -> typing.MutableSequence['AttitudeElementsType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2340,7 +2348,7 @@ class AttitudeManeuverKey(java.lang.Enum['AttitudeManeuverKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AttitudeManeuverKey']:
+    def values() -> typing.MutableSequence['AttitudeManeuverKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2594,7 +2602,7 @@ class AttitudePhysicalPropertiesKey(java.lang.Enum['AttitudePhysicalPropertiesKe
         """
         ...
     @staticmethod
-    def values() -> typing.List['AttitudePhysicalPropertiesKey']:
+    def values() -> typing.MutableSequence['AttitudePhysicalPropertiesKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2621,7 +2629,7 @@ class AttitudeState(org.orekit.time.TimeStamped):
         Since:
             12.0
     """
-    def __init__(self, attitudeElementsType: AttitudeElementsType, rateElementsType: 'RateElementsType', absoluteDate: org.orekit.time.AbsoluteDate, stringArray: typing.List[str], int: int): ...
+    def __init__(self, attitudeElementsType: AttitudeElementsType, rateElementsType: 'RateElementsType', absoluteDate: org.orekit.time.AbsoluteDate, stringArray: typing.Union[typing.List[str], jpype.JArray], int: int): ...
     def getAttitudeType(self) -> AttitudeElementsType:
         """
             Get the type of the elements.
@@ -2655,7 +2663,7 @@ class AttitudeState(org.orekit.time.TimeStamped):
         
         """
         ...
-    def getElements(self) -> typing.List[float]:
+    def getElements(self) -> typing.MutableSequence[float]:
         """
             Get attitude elements.
         
@@ -3070,7 +3078,7 @@ class AttitudeStateHistoryMetadataKey(java.lang.Enum['AttitudeStateHistoryMetada
         """
         ...
     @staticmethod
-    def values() -> typing.List['AttitudeStateHistoryMetadataKey']:
+    def values() -> typing.MutableSequence['AttitudeStateHistoryMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3103,7 +3111,7 @@ class RateElementsType(java.lang.Enum['RateElementsType']):
     GYRO_BIAS: typing.ClassVar['RateElementsType'] = ...
     NONE: typing.ClassVar['RateElementsType'] = ...
     def getUnits(self) -> java.util.List[org.orekit.utils.units.Unit]: ...
-    def toAngular(self, absoluteDate: org.orekit.time.AbsoluteDate, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, rotation2: org.hipparchus.geometry.euclidean.threed.Rotation, int: int, doubleArray: typing.List[float]) -> org.orekit.utils.TimeStampedAngularCoordinates:
+    def toAngular(self, absoluteDate: org.orekit.time.AbsoluteDate, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, rotation2: org.hipparchus.geometry.euclidean.threed.Rotation, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.orekit.utils.TimeStampedAngularCoordinates:
         """
             Convert to angyla coordinates.
         
@@ -3155,7 +3163,7 @@ class RateElementsType(java.lang.Enum['RateElementsType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['RateElementsType']:
+    def values() -> typing.MutableSequence['RateElementsType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -3174,7 +3182,7 @@ class RateElementsType(java.lang.Enum['RateElementsType']):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm.adm.acm")``.
 
     Acm: typing.Type[Acm]

@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
+import jpype
 import org.hipparchus.linear
 import typing
 
@@ -30,7 +38,7 @@ class MultipleLinearRegression:
         
         """
         ...
-    def estimateRegressionParameters(self) -> typing.List[float]:
+    def estimateRegressionParameters(self) -> typing.MutableSequence[float]:
         """
             Estimates the regression parameters b.
         
@@ -40,7 +48,7 @@ class MultipleLinearRegression:
         
         """
         ...
-    def estimateRegressionParametersStandardErrors(self) -> typing.List[float]:
+    def estimateRegressionParametersStandardErrors(self) -> typing.MutableSequence[float]:
         """
             Returns the standard errors of the regression parameters.
         
@@ -50,7 +58,7 @@ class MultipleLinearRegression:
         
         """
         ...
-    def estimateRegressionParametersVariance(self) -> typing.List[typing.List[float]]:
+    def estimateRegressionParametersVariance(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Estimates the variance of the regression parameters, ie Var(b).
         
@@ -60,7 +68,7 @@ class MultipleLinearRegression:
         
         """
         ...
-    def estimateResiduals(self) -> typing.List[float]:
+    def estimateResiduals(self) -> typing.MutableSequence[float]:
         """
             Estimates the residuals, ie u = y - X*b.
         
@@ -80,7 +88,7 @@ class RegressionResults(java.io.Serializable):
         Also see:
             :meth:`~serialized`
     """
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]], boolean: bool, long: int, int: int, double3: float, double4: float, double5: float, boolean2: bool, boolean3: bool): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], boolean: bool, long: int, int: int, double3: float, double4: float, double5: float, boolean2: bool, boolean3: bool): ...
     def getAdjustedRSquared(self) -> float:
         """
         
@@ -162,7 +170,7 @@ class RegressionResults(java.io.Serializable):
         """
         ...
     def getParameterEstimate(self, int: int) -> float: ...
-    def getParameterEstimates(self) -> typing.List[float]:
+    def getParameterEstimates(self) -> typing.MutableSequence[float]:
         """
         
             Returns a copy of the regression parameters estimates.
@@ -214,7 +222,7 @@ class RegressionResults(java.io.Serializable):
         """
         ...
     def getStdErrorOfEstimate(self, int: int) -> float: ...
-    def getStdErrorOfEstimates(self) -> typing.List[float]:
+    def getStdErrorOfEstimates(self) -> typing.MutableSequence[float]:
         """
         
             Returns the `standard error of the parameter estimates <http://www.xycoon.com/standerrorb(1).htm>`, usually denoted s(b
@@ -264,8 +272,8 @@ class UpdatingMultipleLinearRegression:
         loaded into memory. As observations become available, they can be added to the regression model and an updated estimate
         regression statistics can be calculated.
     """
-    def addObservation(self, doubleArray: typing.List[float], double2: float) -> None: ...
-    def addObservations(self, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[float]) -> None: ...
+    def addObservation(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float) -> None: ...
+    def addObservations(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     def clear(self) -> None:
         """
             Clears internal buffers and resets the regression model. This means all data and derived values are initialized
@@ -295,7 +303,7 @@ class UpdatingMultipleLinearRegression:
     @typing.overload
     def regress(self) -> RegressionResults: ...
     @typing.overload
-    def regress(self, intArray: typing.List[int]) -> RegressionResults: ...
+    def regress(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> RegressionResults: ...
 
 class AbstractMultipleLinearRegression(MultipleLinearRegression):
     """
@@ -328,7 +336,7 @@ class AbstractMultipleLinearRegression(MultipleLinearRegression):
         
         """
         ...
-    def estimateRegressionParameters(self) -> typing.List[float]:
+    def estimateRegressionParameters(self) -> typing.MutableSequence[float]:
         """
             Estimates the regression parameters b.
         
@@ -342,7 +350,7 @@ class AbstractMultipleLinearRegression(MultipleLinearRegression):
         
         """
         ...
-    def estimateRegressionParametersStandardErrors(self) -> typing.List[float]:
+    def estimateRegressionParametersStandardErrors(self) -> typing.MutableSequence[float]:
         """
             Returns the standard errors of the regression parameters.
         
@@ -356,7 +364,7 @@ class AbstractMultipleLinearRegression(MultipleLinearRegression):
         
         """
         ...
-    def estimateRegressionParametersVariance(self) -> typing.List[typing.List[float]]:
+    def estimateRegressionParametersVariance(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Estimates the variance of the regression parameters, ie Var(b).
         
@@ -380,7 +388,7 @@ class AbstractMultipleLinearRegression(MultipleLinearRegression):
         
         """
         ...
-    def estimateResiduals(self) -> typing.List[float]:
+    def estimateResiduals(self) -> typing.MutableSequence[float]:
         """
             Estimates the residuals, ie u = y - X*b.
         
@@ -404,7 +412,7 @@ class AbstractMultipleLinearRegression(MultipleLinearRegression):
         
         """
         ...
-    def newSampleData(self, doubleArray: typing.List[float], int: int, int2: int) -> None:
+    def newSampleData(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> None:
         """
         
             Loads model x and y sample data from a flat input array, overriding any previous sample.
@@ -485,8 +493,8 @@ class MillerUpdatingRegression(UpdatingMultipleLinearRegression):
     def __init__(self, int: int, boolean: bool): ...
     @typing.overload
     def __init__(self, int: int, boolean: bool, double: float): ...
-    def addObservation(self, doubleArray: typing.List[float], double2: float) -> None: ...
-    def addObservations(self, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[float]) -> None: ...
+    def addObservation(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float) -> None: ...
+    def addObservations(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     def clear(self) -> None:
         """
             As the name suggests, clear wipes the internals and reorders everything in the canonical order.
@@ -498,7 +506,7 @@ class MillerUpdatingRegression(UpdatingMultipleLinearRegression):
         
         """
         ...
-    def getDiagonalOfHatMatrix(self, doubleArray: typing.List[float]) -> float:
+    def getDiagonalOfHatMatrix(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Gets the diagonal of the Hat matrix also known as the leverage matrix.
         
@@ -525,7 +533,7 @@ class MillerUpdatingRegression(UpdatingMultipleLinearRegression):
         
         """
         ...
-    def getOrderOfRegressors(self) -> typing.List[int]:
+    def getOrderOfRegressors(self) -> typing.MutableSequence[int]:
         """
             Gets the order of the regressors, useful if some type of reordering has been called. Calling regress with int[]{} args
             will trigger a reordering.
@@ -536,7 +544,7 @@ class MillerUpdatingRegression(UpdatingMultipleLinearRegression):
         
         """
         ...
-    def getPartialCorrelations(self, int: int) -> typing.List[float]:
+    def getPartialCorrelations(self, int: int) -> typing.MutableSequence[float]:
         """
             In the original algorithm only the partial correlations of the regressors is returned to the user. In this
             implementation, we have
@@ -596,7 +604,7 @@ class MillerUpdatingRegression(UpdatingMultipleLinearRegression):
     @typing.overload
     def regress(self, int: int) -> RegressionResults: ...
     @typing.overload
-    def regress(self, intArray: typing.List[int]) -> RegressionResults: ...
+    def regress(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> RegressionResults: ...
 
 class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
     """
@@ -668,9 +676,9 @@ class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
         """
         ...
     @typing.overload
-    def addData(self, doubleArray: typing.List[typing.List[float]]) -> None: ...
-    def addObservation(self, doubleArray: typing.List[float], double2: float) -> None: ...
-    def addObservations(self, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[float]) -> None: ...
+    def addData(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None: ...
+    def addObservation(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float) -> None: ...
+    def addObservations(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     def append(self, simpleRegression: 'SimpleRegression') -> None:
         """
             Appends data from another regression calculation to this one.
@@ -983,7 +991,7 @@ class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
     @typing.overload
     def regress(self) -> RegressionResults: ...
     @typing.overload
-    def regress(self, intArray: typing.List[int]) -> RegressionResults: ...
+    def regress(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> RegressionResults: ...
     @typing.overload
     def removeData(self, double: float, double2: float) -> None:
         """
@@ -1001,7 +1009,7 @@ class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
         """
         ...
     @typing.overload
-    def removeData(self, doubleArray: typing.List[typing.List[float]]) -> None:
+    def removeData(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None:
         """
             Removes observations represented by the elements in :code:`data`.
         
@@ -1045,7 +1053,7 @@ class GLSMultipleLinearRegression(AbstractMultipleLinearRegression):
     """
     def __init__(self): ...
     @typing.overload
-    def newSampleData(self, doubleArray: typing.List[float], int: int, int2: int) -> None:
+    def newSampleData(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> None:
         """
             Replace sample data, overriding any previous sample.
         
@@ -1058,7 +1066,7 @@ class GLSMultipleLinearRegression(AbstractMultipleLinearRegression):
         """
         ...
     @typing.overload
-    def newSampleData(self, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]], doubleArray3: typing.List[typing.List[float]]) -> None: ...
+    def newSampleData(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray3: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None: ...
 
 class OLSMultipleLinearRegression(AbstractMultipleLinearRegression):
     """
@@ -1206,7 +1214,7 @@ class OLSMultipleLinearRegression(AbstractMultipleLinearRegression):
         """
         ...
     @typing.overload
-    def newSampleData(self, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]]) -> None:
+    def newSampleData(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None:
         """
         
             Loads model x and y sample data from a flat input array, overriding any previous sample.
@@ -1251,10 +1259,10 @@ class OLSMultipleLinearRegression(AbstractMultipleLinearRegression):
         """
         ...
     @typing.overload
-    def newSampleData(self, doubleArray: typing.List[float], int: int, int2: int) -> None: ...
+    def newSampleData(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> None: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.stat.regression")``.
 
     AbstractMultipleLinearRegression: typing.Type[AbstractMultipleLinearRegression]

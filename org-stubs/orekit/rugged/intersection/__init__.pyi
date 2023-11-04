@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.rugged.api
 import org.orekit.rugged.intersection.duvenhage
@@ -337,7 +344,7 @@ class IgnoreDEMAlgorithm(IntersectionAlgorithm):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.rugged.intersection")``.
 
     BasicScanAlgorithm: typing.Type[BasicScanAlgorithm]

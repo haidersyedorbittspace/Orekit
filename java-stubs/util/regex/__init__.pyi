@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util.function
@@ -47,9 +54,9 @@ class Pattern(java.io.Serializable):
     @staticmethod
     def quote(string: str) -> str: ...
     @typing.overload
-    def split(self, charSequence: typing.Union[java.lang.CharSequence, str]) -> typing.List[str]: ...
+    def split(self, charSequence: typing.Union[java.lang.CharSequence, str]) -> typing.MutableSequence[str]: ...
     @typing.overload
-    def split(self, charSequence: typing.Union[java.lang.CharSequence, str], int: int) -> typing.List[str]: ...
+    def split(self, charSequence: typing.Union[java.lang.CharSequence, str], int: int) -> typing.MutableSequence[str]: ...
     def splitAsStream(self, charSequence: typing.Union[java.lang.CharSequence, str]) -> java.util.stream.Stream[str]: ...
     def toString(self) -> str: ...
 
@@ -124,7 +131,7 @@ class Matcher(MatchResult):
     def useTransparentBounds(self, boolean: bool) -> 'Matcher': ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.util.regex")``.
 
     MatchResult: typing.Type[MatchResult]

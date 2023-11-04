@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
+import jpype
 import org.hipparchus.distribution
 import org.hipparchus.linear
 import org.hipparchus.random
@@ -43,7 +51,7 @@ class AbstractMultivariateRealDistribution(org.hipparchus.distribution.Multivari
         """
         ...
     @typing.overload
-    def sample(self) -> typing.List[float]:
+    def sample(self) -> typing.MutableSequence[float]:
         """
             Generates a random value vector sampled from this distribution.
         
@@ -57,7 +65,7 @@ class AbstractMultivariateRealDistribution(org.hipparchus.distribution.Multivari
         """
         ...
     @typing.overload
-    def sample(self, int: int) -> typing.List[typing.List[float]]:
+    def sample(self, int: int) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Generates a list of a random value vectors from the distribution.
         
@@ -89,7 +97,7 @@ class MixtureMultivariateRealDistribution(AbstractMultivariateRealDistribution, 
     def __init__(self, list: java.util.List[org.hipparchus.util.Pair[float, _MixtureMultivariateRealDistribution__T]]): ...
     @typing.overload
     def __init__(self, randomGenerator: org.hipparchus.random.RandomGenerator, list: java.util.List[org.hipparchus.util.Pair[float, _MixtureMultivariateRealDistribution__T]]): ...
-    def density(self, doubleArray: typing.List[float]) -> float:
+    def density(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Returns the probability density function (PDF) of this distribution evaluated at the specified point :code:`x`. In
             general, the PDF is the derivative of the cumulative distribution function. If the derivative does not exist at
@@ -125,7 +133,7 @@ class MixtureMultivariateRealDistribution(AbstractMultivariateRealDistribution, 
         """
         ...
     @typing.overload
-    def sample(self) -> typing.List[float]:
+    def sample(self) -> typing.MutableSequence[float]:
         """
             Generates a random value vector sampled from this distribution.
         
@@ -144,7 +152,7 @@ class MixtureMultivariateRealDistribution(AbstractMultivariateRealDistribution, 
         """
         ...
     @typing.overload
-    def sample(self, int: int) -> typing.List[typing.List[float]]: ...
+    def sample(self, int: int) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
 
 class MultivariateNormalDistribution(AbstractMultivariateRealDistribution):
     """
@@ -157,14 +165,14 @@ class MultivariateNormalDistribution(AbstractMultivariateRealDistribution):
             Multivariate normal distribution (MathWorld) <http://mathworld.wolfram.com/MultivariateNormalDistribution.html>`
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]], double3: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double3: float): ...
     @typing.overload
-    def __init__(self, randomGenerator: org.hipparchus.random.RandomGenerator, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]]): ...
+    def __init__(self, randomGenerator: org.hipparchus.random.RandomGenerator, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, randomGenerator: org.hipparchus.random.RandomGenerator, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]], double3: float): ...
-    def density(self, doubleArray: typing.List[float]) -> float: ...
+    def __init__(self, randomGenerator: org.hipparchus.random.RandomGenerator, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double3: float): ...
+    def density(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     def getCovariances(self) -> org.hipparchus.linear.RealMatrix:
         """
             Gets the covariance matrix.
@@ -175,7 +183,7 @@ class MultivariateNormalDistribution(AbstractMultivariateRealDistribution):
         
         """
         ...
-    def getMeans(self) -> typing.List[float]:
+    def getMeans(self) -> typing.MutableSequence[float]:
         """
             Gets the mean vector.
         
@@ -195,7 +203,7 @@ class MultivariateNormalDistribution(AbstractMultivariateRealDistribution):
         
         """
         ...
-    def getStandardDeviations(self) -> typing.List[float]:
+    def getStandardDeviations(self) -> typing.MutableSequence[float]:
         """
             Gets the square root of each element on the diagonal of the covariance matrix.
         
@@ -206,7 +214,7 @@ class MultivariateNormalDistribution(AbstractMultivariateRealDistribution):
         """
         ...
     @typing.overload
-    def sample(self) -> typing.List[float]:
+    def sample(self) -> typing.MutableSequence[float]:
         """
             Generates a random value vector sampled from this distribution.
         
@@ -225,7 +233,7 @@ class MultivariateNormalDistribution(AbstractMultivariateRealDistribution):
         """
         ...
     @typing.overload
-    def sample(self, int: int) -> typing.List[typing.List[float]]: ...
+    def sample(self, int: int) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
 
 class MixtureMultivariateNormalDistribution(MixtureMultivariateRealDistribution[MultivariateNormalDistribution]):
     """
@@ -237,14 +245,14 @@ class MixtureMultivariateNormalDistribution(MixtureMultivariateRealDistribution[
             :class:`~org.hipparchus.distribution.multivariate.MixtureMultivariateRealDistribution`
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[typing.List[float]], doubleArray3: typing.List[typing.List[typing.List[float]]]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray3: typing.Union[typing.List[typing.MutableSequence[typing.MutableSequence[float]]], jpype.JArray]): ...
     @typing.overload
     def __init__(self, list: java.util.List[org.hipparchus.util.Pair[float, MultivariateNormalDistribution]]): ...
     @typing.overload
     def __init__(self, randomGenerator: org.hipparchus.random.RandomGenerator, list: java.util.List[org.hipparchus.util.Pair[float, MultivariateNormalDistribution]]): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.distribution.multivariate")``.
 
     AbstractMultivariateRealDistribution: typing.Type[AbstractMultivariateRealDistribution]

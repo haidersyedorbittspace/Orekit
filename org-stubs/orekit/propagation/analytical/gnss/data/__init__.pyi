@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import org.orekit.attitudes
 import org.orekit.data
@@ -323,7 +330,7 @@ class BeidouSatelliteType(java.lang.Enum['BeidouSatelliteType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['BeidouSatelliteType']:
+    def values() -> typing.MutableSequence['BeidouSatelliteType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -5153,7 +5160,7 @@ class QZSSLegacyNavigationMessage(LegacyNavigationMessage):
     def __init__(self): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.analytical.gnss.data")``.
 
     AbstractAlmanac: typing.Type[AbstractAlmanac]

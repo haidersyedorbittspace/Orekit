@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import jpype
 import org.orekit.data
 import org.orekit.files.rinex
 import org.orekit.files.rinex.section
@@ -50,7 +58,7 @@ class IonosphericCorrectionType(java.lang.Enum['IonosphericCorrectionType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['IonosphericCorrectionType']:
+    def values() -> typing.MutableSequence['IonosphericCorrectionType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -107,7 +115,7 @@ class RegionCode(java.lang.Enum['RegionCode']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['RegionCode']:
+    def values() -> typing.MutableSequence['RegionCode']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -346,7 +354,7 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
     def getIRNSSNavigationMessages(self, string: str) -> java.util.List[org.orekit.propagation.analytical.gnss.data.IRNSSNavigationMessage]: ...
     @typing.overload
     def getIRNSSNavigationMessages(self) -> java.util.Map[str, java.util.List[org.orekit.propagation.analytical.gnss.data.IRNSSNavigationMessage]]: ...
-    def getKlobucharAlpha(self) -> typing.List[float]:
+    def getKlobucharAlpha(self) -> typing.MutableSequence[float]:
         """
             Get the "alpha" ionospheric parameters.
         
@@ -358,7 +366,7 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
         
         """
         ...
-    def getKlobucharBeta(self) -> typing.List[float]:
+    def getKlobucharBeta(self) -> typing.MutableSequence[float]:
         """
             Get the "beta" ionospheric parameters.
         
@@ -371,7 +379,7 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
         """
         ...
     def getKlobucharMessages(self) -> java.util.List['IonosphereKlobucharMessage']: ...
-    def getNeQuickAlpha(self) -> typing.List[float]:
+    def getNeQuickAlpha(self) -> typing.MutableSequence[float]:
         """
             Get the "alpha" ionospheric parameters.
         
@@ -397,7 +405,7 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
     @typing.overload
     def getSBASNavigationMessages(self) -> java.util.Map[str, java.util.List[org.orekit.propagation.analytical.gnss.data.SBASNavigationMessage]]: ...
     def getSystemTimeOffsets(self) -> java.util.List['SystemTimeOffsetMessage']: ...
-    def setKlobucharAlpha(self, doubleArray: typing.List[float]) -> None:
+    def setKlobucharAlpha(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Set the "alpha" ionspheric parameters.
         
@@ -407,7 +415,7 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
         
         """
         ...
-    def setKlobucharBeta(self, doubleArray: typing.List[float]) -> None:
+    def setKlobucharBeta(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Set the "beta" ionospheric parameters.
         
@@ -417,7 +425,7 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
         
         """
         ...
-    def setNeQuickAlpha(self, doubleArray: typing.List[float]) -> None:
+    def setNeQuickAlpha(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Set the "alpha" ionospheric parameters.
         
@@ -582,7 +590,7 @@ class SbasId(java.lang.Enum['SbasId']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['SbasId']:
+    def values() -> typing.MutableSequence['SbasId']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -741,7 +749,7 @@ class UtcId(java.lang.Enum['UtcId']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['UtcId']:
+    def values() -> typing.MutableSequence['UtcId']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1222,7 +1230,7 @@ class IonosphereBDGIMMessage(IonosphereBaseMessage):
             12.0
     """
     def __init__(self, satelliteSystem: org.orekit.gnss.SatelliteSystem, int: int, string: str): ...
-    def getAlpha(self) -> typing.List[float]:
+    def getAlpha(self) -> typing.MutableSequence[float]:
         """
             Get the α coefficients.
         
@@ -1265,7 +1273,7 @@ class IonosphereKlobucharMessage(IonosphereBaseMessage):
         Since:
             12.0
     """
-    S_PER_SC_N: typing.ClassVar[typing.List[org.orekit.utils.units.Unit]] = ...
+    S_PER_SC_N: typing.ClassVar[typing.MutableSequence[org.orekit.utils.units.Unit]] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit`[] S_PER_SC_N
     
@@ -1273,7 +1281,7 @@ class IonosphereKlobucharMessage(IonosphereBaseMessage):
     
     """
     def __init__(self, satelliteSystem: org.orekit.gnss.SatelliteSystem, int: int, string: str): ...
-    def getAlpha(self) -> typing.List[float]:
+    def getAlpha(self) -> typing.MutableSequence[float]:
         """
             Get the α coefficients.
         
@@ -1289,7 +1297,7 @@ class IonosphereKlobucharMessage(IonosphereBaseMessage):
         
         """
         ...
-    def getBeta(self) -> typing.List[float]:
+    def getBeta(self) -> typing.MutableSequence[float]:
         """
             Get the β coefficients.
         
@@ -1509,7 +1517,7 @@ class IonosphereNequickGMessage(IonosphereBaseMessage):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.rinex.navigation")``.
 
     EarthOrientationParameterMessage: typing.Type[EarthOrientationParameterMessage]

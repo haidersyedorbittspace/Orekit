@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.data
 import org.orekit.frames
@@ -304,7 +312,7 @@ class SatelliteType(java.lang.Enum['SatelliteType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['SatelliteType']:
+    def values() -> typing.MutableSequence['SatelliteType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -331,7 +339,7 @@ class OneDVariation(PhaseCenterVariationFunction):
         Since:
             9.2
     """
-    def __init__(self, double: float, double2: float, doubleArray: typing.List[float]): ...
+    def __init__(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     def value(self, double: float, double2: float) -> float:
         """
             Evaluate phase center variation in one signal direction.
@@ -515,7 +523,7 @@ class TwoDVariation(PhaseCenterVariationFunction):
         Since:
             9.2
     """
-    def __init__(self, double: float, double2: float, double3: float, doubleArray: typing.List[typing.List[float]]): ...
+    def __init__(self, double: float, double2: float, double3: float, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     def value(self, double: float, double2: float) -> float:
         """
             Evaluate phase center variation in one signal direction.
@@ -536,7 +544,7 @@ class TwoDVariation(PhaseCenterVariationFunction):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.antenna")``.
 
     Antenna: typing.Type[Antenna]

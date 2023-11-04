@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.math
@@ -1623,7 +1630,7 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
         """
         ...
     @staticmethod
-    def getAvailableLocales() -> typing.List[java.util.Locale]:
+    def getAvailableLocales() -> typing.MutableSequence[java.util.Locale]:
         """
             Get the set of locales for which complex formats are available. This is the same set as the
             :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` set.
@@ -1828,7 +1835,7 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
         """
         ...
     @staticmethod
-    def getAvailableLocales() -> typing.List[java.util.Locale]:
+    def getAvailableLocales() -> typing.MutableSequence[java.util.Locale]:
         """
             Get the set of locales for which complex formats are available. This is the same set as the
             :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` set.
@@ -2149,7 +2156,7 @@ class ProperFractionFormat(FractionFormat):
 class AbstractFormat: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.fraction")``.
 
     AbstractFormat: typing.Type[AbstractFormat]

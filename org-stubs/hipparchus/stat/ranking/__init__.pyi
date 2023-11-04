@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
+import jpype
 import org.hipparchus.random
 import typing
 
@@ -48,7 +56,7 @@ class NaNStrategy(java.lang.Enum['NaNStrategy']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['NaNStrategy']:
+    def values() -> typing.MutableSequence['NaNStrategy']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -73,7 +81,7 @@ class RankingAlgorithm:
     
         Interface representing a rank transformation.
     """
-    def rank(self, doubleArray: typing.List[float]) -> typing.List[float]:
+    def rank(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Performs a rank transformation on the input data, returning an array of ranks.
         
@@ -138,7 +146,7 @@ class TiesStrategy(java.lang.Enum['TiesStrategy']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['TiesStrategy']:
+    def values() -> typing.MutableSequence['TiesStrategy']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -217,7 +225,7 @@ class NaturalRanking(RankingAlgorithm):
         
         """
         ...
-    def rank(self, doubleArray: typing.List[float]) -> typing.List[float]:
+    def rank(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Rank :code:`data` using the natural ordering on Doubles, with NaN values handled according to :code:`nanStrategy` and
             ties resolved using :code:`tiesStrategy.`
@@ -242,7 +250,7 @@ class NaturalRanking(RankingAlgorithm):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.stat.ranking")``.
 
     NaNStrategy: typing.Type[NaNStrategy]

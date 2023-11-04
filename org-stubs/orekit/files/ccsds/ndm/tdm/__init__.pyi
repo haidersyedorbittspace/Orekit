@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import java.util.function
+import jpype
 import org.orekit.data
 import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.ndm
@@ -53,7 +61,7 @@ class AngleType(java.lang.Enum['AngleType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AngleType']:
+    def values() -> typing.MutableSequence['AngleType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -107,7 +115,7 @@ class CorrectionApplied(java.lang.Enum['CorrectionApplied']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['CorrectionApplied']:
+    def values() -> typing.MutableSequence['CorrectionApplied']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -162,7 +170,7 @@ class DataQuality(java.lang.Enum['DataQuality']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['DataQuality']:
+    def values() -> typing.MutableSequence['DataQuality']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -217,7 +225,7 @@ class IntegrationReference(java.lang.Enum['IntegrationReference']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['IntegrationReference']:
+    def values() -> typing.MutableSequence['IntegrationReference']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -416,7 +424,7 @@ class ObservationType(java.lang.Enum['ObservationType']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['ObservationType']:
+    def values() -> typing.MutableSequence['ObservationType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -514,7 +522,7 @@ class RangeMode(java.lang.Enum['RangeMode']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['RangeMode']:
+    def values() -> typing.MutableSequence['RangeMode']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -569,7 +577,7 @@ class RangeUnits(java.lang.Enum['RangeUnits']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['RangeUnits']:
+    def values() -> typing.MutableSequence['RangeUnits']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -730,7 +738,7 @@ class TdmDataKey(java.lang.Enum['TdmDataKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['TdmDataKey']:
+    def values() -> typing.MutableSequence['TdmDataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1035,7 +1043,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         """
         ...
     def getParticipants(self) -> java.util.Map[int, str]: ...
-    def getPath(self) -> typing.List[int]:
+    def getPath(self) -> typing.MutableSequence[int]:
         """
             Getter for the path.
         
@@ -1045,7 +1053,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def getPath1(self) -> typing.List[int]:
+    def getPath1(self) -> typing.MutableSequence[int]:
         """
             Getter for the path1.
         
@@ -1055,7 +1063,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def getPath2(self) -> typing.List[int]:
+    def getPath2(self) -> typing.MutableSequence[int]:
         """
             Getter for the path2.
         
@@ -1434,7 +1442,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         """
         ...
     def setParticipants(self, map: typing.Union[java.util.Map[int, str], typing.Mapping[int, str]]) -> None: ...
-    def setPath(self, intArray: typing.List[int]) -> None:
+    def setPath(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Setter for the path.
         
@@ -1444,7 +1452,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def setPath1(self, intArray: typing.List[int]) -> None:
+    def setPath1(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Setter for the path1.
         
@@ -1454,7 +1462,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def setPath2(self, intArray: typing.List[int]) -> None:
+    def setPath2(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Setter for the path2.
         
@@ -1722,7 +1730,7 @@ class TdmMetadataKey(java.lang.Enum['TdmMetadataKey']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['TdmMetadataKey']:
+    def values() -> typing.MutableSequence['TdmMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1762,7 +1770,7 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
         Since:
             9.0
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, rangeUnitsConverter: RangeUnitsConverter, functionArray: typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]]): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, rangeUnitsConverter: RangeUnitsConverter, functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def build(self) -> Tdm:
         """
             Build the file from parsed entries.
@@ -1993,7 +2001,7 @@ class TimetagReference(java.lang.Enum['TimetagReference']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['TimetagReference']:
+    def values() -> typing.MutableSequence['TimetagReference']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2047,7 +2055,7 @@ class TrackingMode(java.lang.Enum['TrackingMode']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['TrackingMode']:
+    def values() -> typing.MutableSequence['TrackingMode']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2179,7 +2187,7 @@ class PythonRangeUnitsConverter(RangeUnitsConverter):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm.tdm")``.
 
     AngleType: typing.Type[AngleType]

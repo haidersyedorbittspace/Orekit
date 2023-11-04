@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
 import org.orekit.gnss
 import org.orekit.gnss.metric.messages.common
@@ -705,7 +712,7 @@ class SsrIgm07Header(SsrIgmHeader):
     def __init__(self): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.metric.messages.ssr.igm")``.
 
     SsrIgm01: typing.Type[SsrIgm01]

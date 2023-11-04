@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
@@ -53,7 +60,7 @@ class AlgorithmId(java.lang.Enum['AlgorithmId']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['AlgorithmId']:
+    def values() -> typing.MutableSequence['AlgorithmId']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -105,7 +112,7 @@ class BodyRotatingFrameId(java.lang.Enum['BodyRotatingFrameId']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['BodyRotatingFrameId']:
+    def values() -> typing.MutableSequence['BodyRotatingFrameId']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -158,7 +165,7 @@ class EllipsoidId(java.lang.Enum['EllipsoidId']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['EllipsoidId']:
+    def values() -> typing.MutableSequence['EllipsoidId']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -212,7 +219,7 @@ class InertialFrameId(java.lang.Enum['InertialFrameId']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['InertialFrameId']:
+    def values() -> typing.MutableSequence['InertialFrameId']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -321,7 +328,7 @@ class Rugged:
         """
         ...
     @typing.overload
-    def directLocation(self, string: str, double: float) -> typing.List[org.orekit.bodies.GeodeticPoint]:
+    def directLocation(self, string: str, double: float) -> typing.MutableSequence[org.orekit.bodies.GeodeticPoint]:
         """
             Direct location of a sensor line.
         
@@ -334,7 +341,7 @@ class Rugged:
         
         """
         ...
-    def distanceBetweenLOS(self, lineSensor: org.orekit.rugged.linesensor.LineSensor, absoluteDate: org.orekit.time.AbsoluteDate, double: float, spacecraftToObservedBody: org.orekit.rugged.utils.SpacecraftToObservedBody, lineSensor2: org.orekit.rugged.linesensor.LineSensor, absoluteDate2: org.orekit.time.AbsoluteDate, double2: float) -> typing.List[float]:
+    def distanceBetweenLOS(self, lineSensor: org.orekit.rugged.linesensor.LineSensor, absoluteDate: org.orekit.time.AbsoluteDate, double: float, spacecraftToObservedBody: org.orekit.rugged.utils.SpacecraftToObservedBody, lineSensor2: org.orekit.rugged.linesensor.LineSensor, absoluteDate2: org.orekit.time.AbsoluteDate, double2: float) -> typing.MutableSequence[float]:
         """
             Compute distances between two line sensors.
         
@@ -357,7 +364,7 @@ class Rugged:
         """
         ...
     _distanceBetweenLOSderivatives__T = typing.TypeVar('_distanceBetweenLOSderivatives__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
-    def distanceBetweenLOSderivatives(self, lineSensor: org.orekit.rugged.linesensor.LineSensor, absoluteDate: org.orekit.time.AbsoluteDate, double: float, spacecraftToObservedBody: org.orekit.rugged.utils.SpacecraftToObservedBody, lineSensor2: org.orekit.rugged.linesensor.LineSensor, absoluteDate2: org.orekit.time.AbsoluteDate, double2: float, derivativeGenerator: org.orekit.rugged.utils.DerivativeGenerator[_distanceBetweenLOSderivatives__T]) -> typing.List[_distanceBetweenLOSderivatives__T]:
+    def distanceBetweenLOSderivatives(self, lineSensor: org.orekit.rugged.linesensor.LineSensor, absoluteDate: org.orekit.time.AbsoluteDate, double: float, spacecraftToObservedBody: org.orekit.rugged.utils.SpacecraftToObservedBody, lineSensor2: org.orekit.rugged.linesensor.LineSensor, absoluteDate2: org.orekit.time.AbsoluteDate, double2: float, derivativeGenerator: org.orekit.rugged.utils.DerivativeGenerator[_distanceBetweenLOSderivatives__T]) -> typing.MutableSequence[_distanceBetweenLOSderivatives__T]:
         """
             Compute distances between two line sensors with derivatives.
         
@@ -586,7 +593,7 @@ class Rugged:
         """
         ...
     _inverseLocationDerivatives__T = typing.TypeVar('_inverseLocationDerivatives__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
-    def inverseLocationDerivatives(self, string: str, geodeticPoint: org.orekit.bodies.GeodeticPoint, int: int, int2: int, derivativeGenerator: org.orekit.rugged.utils.DerivativeGenerator[_inverseLocationDerivatives__T]) -> typing.List[_inverseLocationDerivatives__T]:
+    def inverseLocationDerivatives(self, string: str, geodeticPoint: org.orekit.bodies.GeodeticPoint, int: int, int2: int, derivativeGenerator: org.orekit.rugged.utils.DerivativeGenerator[_inverseLocationDerivatives__T]) -> typing.MutableSequence[_inverseLocationDerivatives__T]:
         """
             Inverse location of a point with derivatives.
         
@@ -1321,7 +1328,7 @@ class RuggedBuilder:
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.rugged.api")``.
 
     AlgorithmId: typing.Type[AlgorithmId]

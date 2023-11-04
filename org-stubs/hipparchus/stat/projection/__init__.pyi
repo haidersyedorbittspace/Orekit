@@ -1,3 +1,11 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import jpype
 import typing
 
 
@@ -18,7 +26,7 @@ class PCA:
     def __init__(self, int: int): ...
     @typing.overload
     def __init__(self, int: int, boolean: bool, boolean2: bool): ...
-    def fit(self, doubleArray: typing.List[typing.List[float]]) -> 'PCA':
+    def fit(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> 'PCA':
         """
             Fit our model to the data, ready for subsequence transforms.
         
@@ -31,7 +39,7 @@ class PCA:
         
         """
         ...
-    def fitAndTransform(self, doubleArray: typing.List[typing.List[float]]) -> typing.List[typing.List[float]]:
+    def fitAndTransform(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Fit our model to the data and then transform it to the reduced dimensions.
         
@@ -44,7 +52,7 @@ class PCA:
         
         """
         ...
-    def getCenter(self) -> typing.List[float]:
+    def getCenter(self) -> typing.MutableSequence[float]:
         """
             Get by column center (or mean) of the fitted data.
         
@@ -54,7 +62,7 @@ class PCA:
         
         """
         ...
-    def getComponents(self) -> typing.List[typing.List[float]]:
+    def getComponents(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Returns the principal components of our projection model. These are the eigenvectors of our covariance/correlation
             matrix.
@@ -75,7 +83,7 @@ class PCA:
         
         """
         ...
-    def getVariance(self) -> typing.List[float]:
+    def getVariance(self) -> typing.MutableSequence[float]:
         """
             Get principal component variances.
         
@@ -106,7 +114,7 @@ class PCA:
         
         """
         ...
-    def transform(self, doubleArray: typing.List[typing.List[float]]) -> typing.List[typing.List[float]]:
+    def transform(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Transform the supplied data using our projection model.
         
@@ -121,7 +129,7 @@ class PCA:
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.stat.projection")``.
 
     PCA: typing.Type[PCA]
