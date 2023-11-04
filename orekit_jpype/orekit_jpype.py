@@ -13,7 +13,8 @@ def initVM():
 
     # Launch the JVM
     if not jpype.isJVMStarted():
-        jpype.startJVM(convertStrings=False)
+        # '-Xcheck:jni','-verbose:jni','-verbose:class'
+        jpype.startJVM( convertStrings=False)
     else:
         print("JVM already started, resuming on started JVM")
 

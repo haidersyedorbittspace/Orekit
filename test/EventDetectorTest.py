@@ -36,8 +36,8 @@ from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.utils import PVCoordinates, IERSConventions
 from org.orekit.propagation.events.handlers import EventHandler, ContinueOnEvent
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.orekit.propagation.events import EventDetector
-from org.hipparchus.ode.events import Action, AdaptableInterval
+from org.orekit.propagation.events import EventDetector, AdaptableInterval
+from org.hipparchus.ode.events import Action
 from org.orekit.propagation.events import AbstractDetector
 
 from math import radians
@@ -45,18 +45,41 @@ import math
 import unittest
 import sys
 
+import logging
+logging.basicConfig(level=logging.DEBUG)
+
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
 setup_orekit_curdir("resources")
-from jpype import JImplements, JOverride
+from jpype import JImplements, JOverride, JFloat, JDouble
+
+@JImplements(EventHandler)
+class MyEventCounter():
+    def __init__(self):
+        self.events = 0
+
+    @JOverride
+    def init(self, initialstate, target, detector):
+        print(initialstate, target, detector)
+
+    @JOverride
+    def eventOccurred(self, s, detector, increasing):
+        if increasing:
+            self.events +=  1
+        return Action.CONTINUE
+
+    @JOverride
+    def resetState(self, detector, oldState):
+        return oldState
+
+mycounter = MyEventCounter()
 
 @JImplements(AdaptableInterval)
 class MyAdaptableInterval():
     @JOverride
     def currentInterval(self, s):
-        return float(60.0)
+        return float(AbstractDetector.DEFAULT_MAXCHECK)
 
-interval = MyAdaptableInterval()
 
 @JImplements(EventDetector)
 class MyElevationDetector():
@@ -76,7 +99,7 @@ class MyElevationDetector():
 
     @JOverride
     def getMaxCheckInterval(self):
-        return interval
+        return MyAdaptableInterval()
 
     @JOverride
     def getMaxIterationCount(self):
@@ -86,13 +109,6 @@ class MyElevationDetector():
     def g(self, s):
         tmp = self.topo.getElevation(s.getPVCoordinates().getPosition(), s.getFrame(), s.getDate()) - self.elevation
         return tmp
-
-    @JOverride
-    def eventOccurred(self, s, increasing):
-        if increasing:
-            self.passes = self.passes + 1
-
-        return Action.CONTINUE
 
     @JOverride
     def resetState(self, oldState):
@@ -108,7 +124,7 @@ class MyElevationDetector():
 
     @JOverride
     def getHandler(self):
-        return ContinueOnEvent()
+        return mycounter
 
 
 class EventDetectorTest(unittest.TestCase):
@@ -146,7 +162,7 @@ class EventDetectorTest(unittest.TestCase):
         finalState = kepler.propagate(initialDate.shiftedBy(60 * 60 * 24.0 * 15))
 
         print(detector.passes)
-        self.assertEqual(52, detector.passes)
+        self.assertEqual(52, mycounter.events)
 
     def tearDown(self) -> None:
         import time
