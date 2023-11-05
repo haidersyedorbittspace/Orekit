@@ -87,7 +87,7 @@ class MyElevationDetector():
 
     def __init__(self, elevation, topo):
         self.elevation = elevation
-        self.topo = topo
+        self.topo: TopocentricFrame = topo
 
     @JOverride
     def init(self, s, T):
