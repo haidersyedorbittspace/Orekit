@@ -452,8 +452,6 @@ class PythonAccelerationModel(AccelerationModel):
         
         """
         ...
-    _signedAmplitude_FT__T = typing.TypeVar('_signedAmplitude_FT__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def signedAmplitude_FT(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_signedAmplitude_FT__T], tArray: typing.Union[typing.List[_signedAmplitude_FT__T], jpype.JArray]) -> _signedAmplitude_FT__T: ...
 
 
 class __module_protocol__(Protocol):
