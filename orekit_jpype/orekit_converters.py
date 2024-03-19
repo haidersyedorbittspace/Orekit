@@ -23,7 +23,7 @@ dirpath = os.path.dirname(os.path.abspath(__file__))
 
 
 # Change representation of object (__repr__) to include toString()
-def _JObjectRepr(obj):
+def _JObjectRepr(obj) -> str:
     # Function to generate the __repr__ string for objects in interactive mode
 
     return f"<{obj.getClass().getSimpleName()}: {obj.toString()}>"
@@ -40,7 +40,7 @@ orekit_jpype.JArray_double = JArray(JDouble)
 @JImplementationFor("org.orekit.time.AbsoluteDate")
 class _JAbsoluteDate(object):
 
-    def to_datetime(self):
+    def to_datetime(self) -> datetime.datetime:
         """
 
         Returns: The AbsoluteDate as a Python datetime
@@ -64,7 +64,7 @@ class _JAbsoluteDate(object):
 @JImplementationFor("double[][]")
 class _JDouble2DArray(object):
 
-    def to_numpy(self):
+    def to_numpy(self) -> np.ndarray:
         """
         Get the Java Double 2D Array as a Python numpy array
 
@@ -87,9 +87,9 @@ class _JDouble2DArray(object):
 #
 #         """
 #         return np.array(self)
-
-    def __repr__(self):
-        return f"<{self.getClass().getSimpleName()}: {np.array(self).__str__()}>"
+#
+#    def __repr__(self):
+#        return f"<{self.getClass().getSimpleName()}: {np.array(self).__str__()}>"
 
 
 # Conversions

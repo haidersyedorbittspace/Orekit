@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
+import jpype
 import org.hipparchus.analysis
 import org.hipparchus.linear
 import org.hipparchus.optim
@@ -11,11 +19,11 @@ import typing
 
 class LinearConstraint(java.io.Serializable):
     """
-    public class LinearConstraint extends Object implements Serializable
+    public class LinearConstraint extends :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         A linear constraint for a linear optimization problem.
     
-        A linear constraint has one of the forms:
+        * A linear constraint has one of the forms:
     
           - c :sub:`1` x :sub:`1` + ... c :sub:`n` x :sub:`n` = v
           - c :sub:`1` x :sub:`1` + ... c :sub:`n` x :sub:`n` <= v
@@ -27,6 +35,7 @@ class LinearConstraint(java.io.Serializable):
           - l :sub:`1` x :sub:`1` + ... l :sub:`n` x :sub:`n` + l :sub:`cst` >= r :sub:`1` x :sub:`1` + ... r :sub:`n` x :sub:`n` +
             r :sub:`cst`
     
+    
         The c :sub:`i` , l :sub:`i` or r :sub:`i` are the coefficients of the constraints, the x :sub:`i` are the coordinates of
         the current point and v is the value of the constraint.
     
@@ -34,9 +43,9 @@ class LinearConstraint(java.io.Serializable):
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], double2: float, relationship: 'Relationship', doubleArray2: typing.List[float], double4: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float, relationship: 'Relationship', doubleArray2: typing.Union[typing.List[float], jpype.JArray], double4: float): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], relationship: 'Relationship', double2: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], relationship: 'Relationship', double2: float): ...
     @typing.overload
     def __init__(self, realVector: org.hipparchus.linear.RealVector, double: float, relationship: 'Relationship', realVector2: org.hipparchus.linear.RealVector, double2: float): ...
     @typing.overload
@@ -45,7 +54,8 @@ class LinearConstraint(java.io.Serializable):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -84,7 +94,8 @@ class LinearConstraint(java.io.Serializable):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -92,7 +103,7 @@ class LinearConstraint(java.io.Serializable):
 
 class LinearConstraintSet(org.hipparchus.optim.OptimizationData):
     """
-    public class LinearConstraintSet extends Object implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class LinearConstraintSet extends :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Class that represents a set of :class:`~org.hipparchus.optim.linear.LinearConstraint`.
     """
@@ -104,30 +115,26 @@ class LinearConstraintSet(org.hipparchus.optim.OptimizationData):
 
 class LinearObjectiveFunction(org.hipparchus.analysis.MultivariateFunction, org.hipparchus.optim.OptimizationData, java.io.Serializable):
     """
-    public class LinearObjectiveFunction extends Object implements MultivariateFunction, :class:`~org.hipparchus.optim.OptimizationData`, Serializable
+    public class LinearObjectiveFunction extends :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.linear.https:.www.hipparchus.org.hipparchus`, :class:`~org.hipparchus.optim.OptimizationData`, :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         An objective function for a linear optimization problem.
     
-        A linear objective function has one the form:
-    
-        .. code-block: java
-        
-         c :sub:`1` x :sub:`1`  + ... c :sub:`n` x :sub:`n`  + d
-         
-        The c :sub:`i` and d are the coefficients of the equation, the x :sub:`i` are the coordinates of the current point.
+        A linear objective function has one the form: \[ c_1 x_1 + \ldots c_n x_n + d \] The c :sub:`i` and d are the
+        coefficients of the equation, the x :sub:`i` are the coordinates of the current point.
     
         Also see:
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], double2: float): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float): ...
     @typing.overload
     def __init__(self, realVector: org.hipparchus.linear.RealVector, double: float): ...
     def equals(self, object: typing.Any) -> bool:
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -156,18 +163,20 @@ class LinearObjectiveFunction(org.hipparchus.analysis.MultivariateFunction, org.
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
         ...
     @typing.overload
-    def value(self, doubleArray: typing.List[float]) -> float:
+    def value(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Computes the value of the linear equation at the current point.
         
             Specified by:
-                 in interface 
+                :meth:`~org.hipparchus.optim.linear.https:.www.hipparchus.org.hipparchus` in
+                interface :class:`~org.hipparchus.optim.linear.https:.www.hipparchus.org.hipparchus`
         
             Parameters:
                 point (double[]): Point at which linear equation must be evaluated.
@@ -178,7 +187,7 @@ class LinearObjectiveFunction(org.hipparchus.analysis.MultivariateFunction, org.
             Computes the value of the linear equation at the current point.
         
             Parameters:
-                point (RealVector): Point at which linear equation must be evaluated.
+                point (:class:`~org.hipparchus.optim.linear.https:.www.hipparchus.org.hipparchus`): Point at which linear equation must be evaluated.
         
             Returns:
                 the value of the linear equation at the current point.
@@ -202,7 +211,7 @@ class LinearOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimize
 
 class NonNegativeConstraint(org.hipparchus.optim.OptimizationData):
     """
-    public class NonNegativeConstraint extends Object implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class NonNegativeConstraint extends :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         A constraint for a linear optimization problem indicating whether all variables must be restricted to non-negative
         values.
@@ -221,7 +230,7 @@ class NonNegativeConstraint(org.hipparchus.optim.OptimizationData):
 
 class PivotSelectionRule(java.lang.Enum['PivotSelectionRule'], org.hipparchus.optim.OptimizationData):
     """
-    public enum PivotSelectionRule extends Enum<:class:`~org.hipparchus.optim.linear.PivotSelectionRule`> implements :class:`~org.hipparchus.optim.OptimizationData`
+    public enum PivotSelectionRule extends :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.optim.linear.PivotSelectionRule`> implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Pivot selection rule to the use for a Simplex solver.
     """
@@ -239,25 +248,26 @@ class PivotSelectionRule(java.lang.Enum['PivotSelectionRule'], org.hipparchus.op
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['PivotSelectionRule']:
+    def values() -> typing.MutableSequence['PivotSelectionRule']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
         
             .. code-block: java
+            
             
             for (PivotSelectionRule c : PivotSelectionRule.values())
                 System.out.println(c);
@@ -272,7 +282,7 @@ class PivotSelectionRule(java.lang.Enum['PivotSelectionRule'], org.hipparchus.op
 
 class Relationship(java.lang.Enum['Relationship']):
     """
-    public enum Relationship extends Enum<:class:`~org.hipparchus.optim.linear.Relationship`>
+    public enum Relationship extends :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.optim.linear.Relationship`>
     
         Types of relationships between two cells in a Solver :class:`~org.hipparchus.optim.linear.LinearConstraint`.
     """
@@ -293,7 +303,8 @@ class Relationship(java.lang.Enum['Relationship']):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum.html?is` in
+                class :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`
         
         
         """
@@ -310,25 +321,26 @@ class Relationship(java.lang.Enum['Relationship']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['Relationship']:
+    def values() -> typing.MutableSequence['Relationship']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
         
             .. code-block: java
+            
             
             for (Relationship c : Relationship.values())
                 System.out.println(c);
@@ -343,7 +355,7 @@ class Relationship(java.lang.Enum['Relationship']):
 
 class SolutionCallback(org.hipparchus.optim.OptimizationData):
     """
-    public class SolutionCallback extends Object implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class SolutionCallback extends :class:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         A callback object that can be provided to a linear optimizer to keep track of the best solution found.
     """
@@ -390,12 +402,14 @@ class SimplexSolver(LinearOptimizer):
           - pivot selection rule: :class:`~org.hipparchus.optim.linear.PivotSelectionRule` - optional, default
             :meth:`~org.hipparchus.optim.linear.PivotSelectionRule.DANTZIG`
           - callback for the best solution: :class:`~org.hipparchus.optim.linear.SolutionCallback` - optional
-          - maximum number of iterations: :class:`~org.hipparchus.optim.MaxIter` - optional, default: null
+          - maximum number of iterations: :class:`~org.hipparchus.optim.MaxIter` - optional, default:
+            :meth:`~org.hipparchus.optim.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.html?is`
     
     
-        **Note:** Depending on the problem definition, the default convergence criteria may be too strict, resulting in null or
-        null. In such a case it is advised to adjust these criteria with more appropriate values, e.g. relaxing the epsilon
-        value.
+        **Note:** Depending on the problem definition, the default convergence criteria may be too strict, resulting in
+        :class:`~org.hipparchus.optim.linear.https:.www.hipparchus.org.hipparchus` or
+        :class:`~org.hipparchus.optim.linear.https:.www.hipparchus.org.hipparchus`. In such a case it is advised to adjust these
+        criteria with more appropriate values, e.g. relaxing the epsilon value.
     
         Default convergence criteria:
     
@@ -425,7 +439,7 @@ class SimplexSolver(LinearOptimizer):
     def optimize(self, *optimizationData: org.hipparchus.optim.OptimizationData) -> org.hipparchus.optim.PointValuePair: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.optim.linear")``.
 
     LinearConstraint: typing.Type[LinearConstraint]

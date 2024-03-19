@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.text
 import java.time
@@ -183,7 +190,7 @@ class FormatStyle(java.lang.Enum['FormatStyle']):
     @staticmethod
     def valueOf(string: str) -> 'FormatStyle': ...
     @staticmethod
-    def values() -> typing.List['FormatStyle']: ...
+    def values() -> typing.MutableSequence['FormatStyle']: ...
 
 class ResolverStyle(java.lang.Enum['ResolverStyle']):
     STRICT: typing.ClassVar['ResolverStyle'] = ...
@@ -197,7 +204,7 @@ class ResolverStyle(java.lang.Enum['ResolverStyle']):
     @staticmethod
     def valueOf(string: str) -> 'ResolverStyle': ...
     @staticmethod
-    def values() -> typing.List['ResolverStyle']: ...
+    def values() -> typing.MutableSequence['ResolverStyle']: ...
 
 class SignStyle(java.lang.Enum['SignStyle']):
     NORMAL: typing.ClassVar['SignStyle'] = ...
@@ -213,7 +220,7 @@ class SignStyle(java.lang.Enum['SignStyle']):
     @staticmethod
     def valueOf(string: str) -> 'SignStyle': ...
     @staticmethod
-    def values() -> typing.List['SignStyle']: ...
+    def values() -> typing.MutableSequence['SignStyle']: ...
 
 class TextStyle(java.lang.Enum['TextStyle']):
     FULL: typing.ClassVar['TextStyle'] = ...
@@ -233,10 +240,10 @@ class TextStyle(java.lang.Enum['TextStyle']):
     @staticmethod
     def valueOf(string: str) -> 'TextStyle': ...
     @staticmethod
-    def values() -> typing.List['TextStyle']: ...
+    def values() -> typing.MutableSequence['TextStyle']: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.time.format")``.
 
     DateTimeFormatter: typing.Type[DateTimeFormatter]

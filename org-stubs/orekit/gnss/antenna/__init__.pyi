@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.data
 import org.orekit.frames
@@ -13,7 +21,7 @@ import typing
 
 class Antenna:
     """
-    public class Antenna extends Object
+    public class Antenna extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         GNSS antenna model.
     
@@ -21,7 +29,7 @@ class Antenna:
             9.2
     
         Also see:
-            ANTEX: The Antenna Exchange Format, Version 1.4
+            :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
     """
     def getEccentricities(self, frequency: org.orekit.gnss.Frequency) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
@@ -37,13 +45,26 @@ class Antenna:
         """
         ...
     def getFrequencies(self) -> java.util.List[org.orekit.gnss.Frequency]: ...
+    def getPattern(self, frequency: org.orekit.gnss.Frequency) -> 'FrequencyPattern':
+        """
+            Get a frequency pattern.
+        
+            Parameters:
+                frequency (:class:`~org.orekit.gnss.Frequency`): frequency of the signal to consider
+        
+            Returns:
+                pattern for this frequency
+        
+        
+        """
+        ...
     def getPhaseCenterVariation(self, frequency: org.orekit.gnss.Frequency, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> float:
         """
             Get the value of the phase center variation in a signal direction.
         
             Parameters:
                 frequency (:class:`~org.orekit.gnss.Frequency`): frequency of the signal to consider
-                direction (Vector3D): signal direction in antenna reference frame
+                direction (:class:`~org.orekit.gnss.antenna.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): signal direction in antenna reference frame
         
             Returns:
                 value of the phase center variation (m)
@@ -74,18 +95,19 @@ class Antenna:
 
 class AntexLoader:
     """
-    public class AntexLoader extends Object
+    public class AntexLoader extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Factory for GNSS antennas (both receiver and satellite).
     
-        The factory creates antennas by parsing an ANTEX file.
+        The factory creates antennas by parsing an
+        :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt` file.
     
         Since:
             9.2
     """
     DEFAULT_ANTEX_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final String DEFAULT_ANTEX_SUPPORTED_NAMES
+    public static final :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_ANTEX_SUPPORTED_NAMES
     
         Default supported files name pattern for antex files.
     
@@ -98,13 +120,15 @@ class AntexLoader:
     def __init__(self, string: str): ...
     @typing.overload
     def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScale: org.orekit.time.TimeScale): ...
+    @typing.overload
+    def __init__(self, dataSource: org.orekit.data.DataSource, timeScale: org.orekit.time.TimeScale): ...
     def findSatelliteAntenna(self, satelliteSystem: org.orekit.gnss.SatelliteSystem, int: int) -> org.orekit.utils.TimeSpanMap['SatelliteAntenna']: ...
     def getReceiversAntennas(self) -> java.util.List['ReceiverAntenna']: ...
     def getSatellitesAntennas(self) -> java.util.List[org.orekit.utils.TimeSpanMap['SatelliteAntenna']]: ...
 
 class FrequencyPattern:
     """
-    public class FrequencyPattern extends Object
+    public class FrequencyPattern extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Pattern for GNSS antenna model on one frequency.
     
@@ -112,8 +136,20 @@ class FrequencyPattern:
             9.2
     
         Also see:
-            ANTEX: The Antenna Exchange Format, Version 1.4
+            :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
     """
+    ZERO_CORRECTION: typing.ClassVar['FrequencyPattern'] = ...
+    """
+    public static final :class:`~org.orekit.gnss.antenna.FrequencyPattern` ZERO_CORRECTION
+    
+        Pattern with zero correction (i.e. zero eccentricities and no variations).
+    
+        Since:
+            12.0
+    
+    
+    """
+    def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, phaseCenterVariationFunction: 'PhaseCenterVariationFunction'): ...
     def getEccentricities(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the phase center eccentricities.
@@ -129,10 +165,23 @@ class FrequencyPattern:
             Get the value of the phase center variation in a signal direction.
         
             Parameters:
-                direction (Vector3D): signal direction in antenna reference frame
+                direction (:class:`~org.orekit.gnss.antenna.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): signal direction in antenna reference frame
         
             Returns:
                 value of the phase center variation
+        
+        
+        """
+        ...
+    def getPhaseCenterVariationFunction(self) -> 'PhaseCenterVariationFunction':
+        """
+            Get the phase center variation function.
+        
+            Returns:
+                phase center variation function (may be null if phase center does not depend on signal direction)
+        
+            Since:
+                12.0
         
         
         """
@@ -164,7 +213,7 @@ class PhaseCenterVariationFunction:
 
 class SatelliteType(java.lang.Enum['SatelliteType']):
     """
-    public enum SatelliteType extends Enum<:class:`~org.orekit.gnss.antenna.SatelliteType`>
+    public enum SatelliteType extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.antenna.SatelliteType`>
     
         Enumerate for satellite types.
     
@@ -175,6 +224,12 @@ class SatelliteType(java.lang.Enum['SatelliteType']):
     BEIDOU_2I: typing.ClassVar['SatelliteType'] = ...
     BEIDOU_2M: typing.ClassVar['SatelliteType'] = ...
     BEIDOU_3I: typing.ClassVar['SatelliteType'] = ...
+    BEIDOU_3SI_SECM: typing.ClassVar['SatelliteType'] = ...
+    BEIDOU_3SI_CAST: typing.ClassVar['SatelliteType'] = ...
+    BEIDOU_3M_CAST: typing.ClassVar['SatelliteType'] = ...
+    BEIDOU_3SM_CAST: typing.ClassVar['SatelliteType'] = ...
+    BEIDOU_3M_SECM: typing.ClassVar['SatelliteType'] = ...
+    BEIDOU_3G_CAST: typing.ClassVar['SatelliteType'] = ...
     BLOCK_I: typing.ClassVar['SatelliteType'] = ...
     BLOCK_II: typing.ClassVar['SatelliteType'] = ...
     BLOCK_IIA: typing.ClassVar['SatelliteType'] = ...
@@ -194,6 +249,7 @@ class SatelliteType(java.lang.Enum['SatelliteType']):
     IRNSS_1GEO: typing.ClassVar['SatelliteType'] = ...
     IRNSS_1IGSO: typing.ClassVar['SatelliteType'] = ...
     QZSS: typing.ClassVar['SatelliteType'] = ...
+    QZSS_2A: typing.ClassVar['SatelliteType'] = ...
     QZSS_2I: typing.ClassVar['SatelliteType'] = ...
     QZSS_2G: typing.ClassVar['SatelliteType'] = ...
     def buildAttitudeProvider(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, frame: org.orekit.frames.Frame, int: int) -> org.orekit.gnss.attitude.GNSSAttitudeProvider:
@@ -243,20 +299,20 @@ class SatelliteType(java.lang.Enum['SatelliteType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['SatelliteType']:
+    def values() -> typing.MutableSequence['SatelliteType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -274,6 +330,35 @@ class SatelliteType(java.lang.Enum['SatelliteType']):
         """
         ...
 
+class OneDVariation(PhaseCenterVariationFunction):
+    """
+    public class OneDVariation extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.gnss.antenna.PhaseCenterVariationFunction`
+    
+        Interpolator for 1D phase center variation data.
+    
+        Since:
+            9.2
+    """
+    def __init__(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
+    def value(self, double: float, double2: float) -> float:
+        """
+            Evaluate phase center variation in one signal direction.
+        
+            Specified by:
+                :meth:`~org.orekit.gnss.antenna.PhaseCenterVariationFunction.value` in
+                interface :class:`~org.orekit.gnss.antenna.PhaseCenterVariationFunction`
+        
+            Parameters:
+                polarAngle (double): angle from antenna axial direction (zenith angle for receiver antennas, nadir angle for GNSS satellites antennas)
+                azimuthAngle (double): angle around axial direction
+        
+            Returns:
+                phase center variation in the signal direction (m)
+        
+        
+        """
+        ...
+
 class ReceiverAntenna(Antenna):
     """
     public class ReceiverAntenna extends :class:`~org.orekit.gnss.antenna.Antenna`
@@ -284,7 +369,7 @@ class ReceiverAntenna(Antenna):
             9.2
     
         Also see:
-            ANTEX: The Antenna Exchange Format, Version 1.4
+            :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
     """
     def __init__(self, string: str, string2: str, map: typing.Union[java.util.Map[org.orekit.gnss.Frequency, FrequencyPattern], typing.Mapping[org.orekit.gnss.Frequency, FrequencyPattern]], string3: str): ...
     def getSerialNumber(self) -> str:
@@ -308,7 +393,7 @@ class SatelliteAntenna(Antenna):
             9.2
     
         Also see:
-            ANTEX: The Antenna Exchange Format, Version 1.4
+            :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
     """
     def __init__(self, string: str, string2: str, map: typing.Union[java.util.Map[org.orekit.gnss.Frequency, FrequencyPattern], typing.Mapping[org.orekit.gnss.Frequency, FrequencyPattern]], satelliteSystem: org.orekit.gnss.SatelliteSystem, int: int, satelliteType: SatelliteType, int2: int, string3: str, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate): ...
     def getCosparID(self) -> str:
@@ -385,14 +470,45 @@ class SatelliteAntenna(Antenna):
         """
         ...
 
+class TwoDVariation(PhaseCenterVariationFunction):
+    """
+    public class TwoDVariation extends :class:`~org.orekit.gnss.antenna.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.gnss.antenna.PhaseCenterVariationFunction`
+    
+        Interpolator for 2D phase center variation data.
+    
+        Since:
+            9.2
+    """
+    def __init__(self, double: float, double2: float, double3: float, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
+    def value(self, double: float, double2: float) -> float:
+        """
+            Evaluate phase center variation in one signal direction.
+        
+            Specified by:
+                :meth:`~org.orekit.gnss.antenna.PhaseCenterVariationFunction.value` in
+                interface :class:`~org.orekit.gnss.antenna.PhaseCenterVariationFunction`
+        
+            Parameters:
+                polarAngle (double): angle from antenna axial direction (zenith angle for receiver antennas, nadir angle for GNSS satellites antennas)
+                azimuthAngle (double): angle around axial direction
+        
+            Returns:
+                phase center variation in the signal direction (m)
+        
+        
+        """
+        ...
 
-class __module_protocol__(typing.Protocol):
+
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.antenna")``.
 
     Antenna: typing.Type[Antenna]
     AntexLoader: typing.Type[AntexLoader]
     FrequencyPattern: typing.Type[FrequencyPattern]
+    OneDVariation: typing.Type[OneDVariation]
     PhaseCenterVariationFunction: typing.Type[PhaseCenterVariationFunction]
     ReceiverAntenna: typing.Type[ReceiverAntenna]
     SatelliteAntenna: typing.Type[SatelliteAntenna]
     SatelliteType: typing.Type[SatelliteType]
+    TwoDVariation: typing.Type[TwoDVariation]

@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.hipparchus.filtering.kalman
 import org.hipparchus.linear
 import typing
@@ -6,7 +13,7 @@ import typing
 
 class LinearEvolution:
     """
-    public class LinearEvolution extends Object
+    public class LinearEvolution extends :class:`~org.hipparchus.filtering.kalman.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Container for :class:`~org.hipparchus.filtering.kalman.linear.LinearProcess` evolution data.
     
@@ -90,13 +97,7 @@ class LinearProcess(typing.Generic[_LinearProcess__T]):
     
         This interface must be implemented by users to represent the behavior of the process to be estimated
     
-        A linear process is governed by the equation:
-    
-    
-        x :sub:`k` = A :sub:`k-1` x :sub:`k-1` + B :sub:`k-1` u :sub:`k-1` + w :sub:`k-1`
-    
-    
-        where
+        A linear process is governed by the equation: \( x_k = A_{k-1} x_{k-1} + B_{k-1} u_{k-1} + w_{k-1} \) where
     
           - A :sub:`k-1` is the state transition matrix in the absence of control,
           - B :sub:`k-1` is the control matrix,
@@ -126,7 +127,7 @@ class LinearProcess(typing.Generic[_LinearProcess__T]):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.filtering.kalman.linear")``.
 
     LinearEvolution: typing.Type[LinearEvolution]

@@ -33,25 +33,11 @@ orekit.initVM()
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
 from java.io import File
 
-# import java.util.List;
-#
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-# import org.junit.Assert;
-# import org.junit.Test;
-# import org.orekit.estimation.Context;
-# from org.orekit.estimation import EstimationTestUtils
-# import org.orekit.estimation.measurements.ObservedMeasurement;
-# import org.orekit.estimation.measurements.PV;
-# import org.orekit.estimation.measurements.PVMeasurementCreator;
-# import org.orekit.frames.Frame;
 from org.orekit.frames import FramesFactory
-# import org.orekit.orbits.KeplerianOrbit;
 from org.orekit.orbits import OrbitType
-from org.orekit.orbits import PositionAngle
-# import org.orekit.propagation.Propagator;
-# import org.orekit.propagation.conversion.NumericalPropagatorBuilder;
+from org.orekit.orbits import PositionAngleType
 from org.orekit.time import AbsoluteDate, TimeScalesFactory
-# import org.orekit.time.TimeScalesFactory;
 from org.orekit.estimation.measurements import ObservableSatellite, PV
 from PVMeasurementCreator import PVMeasurementCreator
 from org.orekit.estimation.iod import IodGibbs
@@ -64,11 +50,13 @@ from EstimationTestUtils import EstimationTestUtils
 class IodGibbsTest(unittest.TestCase):
 
     def testGibbs1(self):
-        context = EstimationTestUtils().eccentricContext(os.path.join(curdir, "resources"))
+        context = EstimationTestUtils().eccentricContext([os.path.join(curdir, "resources/regular-data"),
+                                                          os.path.join(curdir, "resources/potential"),
+                                                          os.path.join(curdir, "resources/tides")])
         mu = context.initialOrbit.getMu()
         frame = context.initialOrbit.getFrame()
 
-        propagatorBuilder = context.createBuilder(OrbitType.KEPLERIAN, PositionAngle.TRUE, True, 1.0e-6, 60.0, 0.001)
+        propagatorBuilder = context.createBuilder(OrbitType.KEPLERIAN, PositionAngleType.TRUE, True, 1.0e-6, 60.0, 0.001)
 
         # create perfect range measurements
         propagator = EstimationTestUtils().createPropagator(context.initialOrbit, propagatorBuilder)
@@ -89,9 +77,9 @@ class IodGibbsTest(unittest.TestCase):
         gibbs = IodGibbs(mu)
         orbit = gibbs.estimate(frame, pv1, pv2, pv3)
 
-        self.assertAlmostEquals(context.initialOrbit.getA(), orbit.getA(), delta=1.0e-9 * context.initialOrbit.getA())
-        self.assertAlmostEquals(context.initialOrbit.getE(), orbit.getE(), delta=1.0e-9 * context.initialOrbit.getA())
-        self.assertAlmostEquals(context.initialOrbit.getI(), orbit.getI(), delta=1.0e-9 * context.initialOrbit.getA())
+        self.assertAlmostEqual(context.initialOrbit.getA(), orbit.getA(), delta=1.0e-9 * context.initialOrbit.getA())
+        self.assertAlmostEqual(context.initialOrbit.getE(), orbit.getE(), delta=1.0e-9 * context.initialOrbit.getA())
+        self.assertAlmostEqual(context.initialOrbit.getI(), orbit.getI(), delta=1.0e-9 * context.initialOrbit.getA())
 
         pass
 
@@ -99,7 +87,9 @@ class IodGibbsTest(unittest.TestCase):
     def testGibbs2(self):
 
         # test extracted from "Fundamentals of astrodynamics & applications", D. Vallado, 3rd ed, chap Initial Orbit Determination, Exple 7-3, p457
-        context = EstimationTestUtils().eccentricContext(os.path.join(curdir, "resources"))
+        context = EstimationTestUtils().eccentricContext([os.path.join(curdir, "resources/regular-data"),
+                                                          os.path.join(curdir, "resources/potential"),
+                                                          os.path.join(curdir, "resources/tides")])
         mu = context.initialOrbit.getMu()
 
         # Initialization
@@ -123,7 +113,7 @@ class IodGibbsTest(unittest.TestCase):
                                 posR1, dateRef, posR2, date2, posR3, date3)
 
         # test
-        self.assertAlmostEquals(0.0, orbit.getPVCoordinates().getVelocity().getNorm() - velR2.getNorm(), delta=1e-3)
+        self.assertAlmostEqual(0.0, orbit.getPVCoordinates().getVelocity().getNorm() - velR2.getNorm(), delta=1e-3)
 
 
 if __name__ == '__main__':

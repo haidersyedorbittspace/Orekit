@@ -1,8 +1,18 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import java.util.function
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.attitudes
 import org.orekit.data
+import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.ndm
 import org.orekit.files.ccsds.ndm.adm
 import org.orekit.files.ccsds.section
@@ -19,9 +29,9 @@ import typing
 
 
 
-class Aem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.section.Header, 'AemSegment'], org.orekit.files.general.AttitudeEphemerisFile[org.orekit.utils.TimeStampedAngularCoordinates, 'AemSegment']):
+class Aem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.ndm.adm.AdmHeader, 'AemSegment'], org.orekit.files.general.AttitudeEphemerisFile[org.orekit.utils.TimeStampedAngularCoordinates, 'AemSegment']):
     """
-    public class Aem extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<:class:`~org.orekit.files.ccsds.section.Header`,:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemSegment`> implements :class:`~org.orekit.files.general.AttitudeEphemerisFile`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`,:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemSegment`>
+    public class Aem extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<:class:`~org.orekit.files.ccsds.ndm.adm.AdmHeader`, :class:`~org.orekit.files.ccsds.ndm.adm.aem.AemSegment`> implements :class:`~org.orekit.files.general.AttitudeEphemerisFile`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`, :class:`~org.orekit.files.ccsds.ndm.adm.aem.AemSegment`>
     
         This class stores all the information of the Attitude Ephemeris Message (AEM) File parsed by AEMParser. It contains the
         header and a list of Attitude Ephemerides Blocks each containing metadata and a list of attitude ephemerides data lines.
@@ -31,7 +41,7 @@ class Aem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     ROOT: typing.ClassVar[str] = ...
     """
-    public static final String ROOT
+    public static final :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ROOT
     
         Root element for XML files.
     
@@ -42,7 +52,7 @@ class Aem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     FORMAT_VERSION_KEY: typing.ClassVar[str] = ...
     """
-    public static final String FORMAT_VERSION_KEY
+    public static final :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` FORMAT_VERSION_KEY
     
         Key for format version.
     
@@ -51,13 +61,7 @@ class Aem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     
     
     """
-    def __init__(self, header: org.orekit.files.ccsds.section.Header, list: java.util.List['AemSegment'], iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext): ...
-    def checkTimeSystems(self) -> None:
-        """
-            Check that, according to the CCSDS standard, every AEMBlock has the same time system.
-        
-        """
-        ...
+    def __init__(self, admHeader: org.orekit.files.ccsds.ndm.adm.AdmHeader, list: java.util.List['AemSegment'], iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext): ...
     def getSatellites(self) -> java.util.Map[str, 'AemSatelliteEphemeris']: ...
 
 class AemData(org.orekit.files.ccsds.section.CommentsContainer, org.orekit.files.ccsds.section.Data):
@@ -102,7 +106,7 @@ class AemMetadata(org.orekit.files.ccsds.ndm.adm.AdmMetadata):
         
         """
         ...
-    def getEndpoints(self) -> org.orekit.files.ccsds.ndm.adm.AttitudeEndoints:
+    def getEndpoints(self) -> org.orekit.files.ccsds.ndm.adm.AttitudeEndpoints:
         """
             Get the endpoints (i.e. frames A, B and their relationship).
         
@@ -118,6 +122,19 @@ class AemMetadata(org.orekit.files.ccsds.ndm.adm.AdmMetadata):
         
             Returns:
                 rotation order
+        
+        
+        """
+        ...
+    def getFrameAngvelFrame(self) -> org.orekit.files.ccsds.definitions.FrameFacade:
+        """
+            Get frame in which angular velocities are specified.
+        
+            Returns:
+                frame in which angular velocities are specified
+        
+            Since:
+                12.0
         
         
         """
@@ -217,7 +234,7 @@ class AemMetadata(org.orekit.files.ccsds.ndm.adm.AdmMetadata):
             Get the flag for the placement of the quaternion QC in the attitude data.
         
             Returns:
-                true if QC is the first element in the attitude data, null if not initialized
+                true if QC is the first element in the attitude data, false if not initialized
         
         
         """
@@ -237,10 +254,23 @@ class AemMetadata(org.orekit.files.ccsds.ndm.adm.AdmMetadata):
         ...
     def rateFrameIsA(self) -> bool:
         """
-            Check if rates are specified in :meth:`~org.orekit.files.ccsds.ndm.adm.AttitudeEndoints.getFrameA`.
+            Check if rates are specified in :meth:`~org.orekit.files.ccsds.ndm.adm.AttitudeEndpoints.getFrameA`.
         
             Returns:
-                true if rates are specified in :meth:`~org.orekit.files.ccsds.ndm.adm.AttitudeEndoints.getFrameA`
+                true if rates are specified in :meth:`~org.orekit.files.ccsds.ndm.adm.AttitudeEndpoints.getFrameA`
+        
+        
+        """
+        ...
+    def setAngvelFrame(self, frameFacade: org.orekit.files.ccsds.definitions.FrameFacade) -> None:
+        """
+            Set frame in which angular velocities are specified.
+        
+            Parameters:
+                angvelFrame (:class:`~org.orekit.files.ccsds.definitions.FrameFacade`): frame in which angular velocities are specified
+        
+            Since:
+                12.0
         
         
         """
@@ -260,7 +290,7 @@ class AemMetadata(org.orekit.files.ccsds.ndm.adm.AdmMetadata):
             Set the rotation order for Euler angles.
         
             Parameters:
-                eulerRotSeq (RotationOrder): order to be set
+                eulerRotSeq (:class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.RotationOrder?is`): order to be set
         
         
         """
@@ -280,7 +310,7 @@ class AemMetadata(org.orekit.files.ccsds.ndm.adm.AdmMetadata):
             Set the interpolation method to be used.
         
             Parameters:
-                interpolationMethod (String): the interpolation method to be set
+                interpolationMethod (:class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the interpolation method to be set
         
         
         """
@@ -300,7 +330,7 @@ class AemMetadata(org.orekit.files.ccsds.ndm.adm.AdmMetadata):
             Set the frame in which rates are specified.
         
             Parameters:
-                rateFrameIsA (boolean): if true, rates are specified in :meth:`~org.orekit.files.ccsds.ndm.adm.AttitudeEndoints.getFrameA`
+                rateFrameIsA (boolean): if true, rates are specified in :meth:`~org.orekit.files.ccsds.ndm.adm.AttitudeEndpoints.getFrameA`
         
         
         """
@@ -355,8 +385,8 @@ class AemMetadata(org.orekit.files.ccsds.ndm.adm.AdmMetadata):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.ndm.adm.AdmMetadata.validate`Â in
-                classÂ :class:`~org.orekit.files.ccsds.ndm.adm.AdmMetadata`
+                :meth:`~org.orekit.files.ccsds.ndm.adm.AdmMetadata.validate` in
+                class :class:`~org.orekit.files.ccsds.ndm.adm.AdmMetadata`
         
             Parameters:
                 version (double): format version
@@ -367,7 +397,7 @@ class AemMetadata(org.orekit.files.ccsds.ndm.adm.AdmMetadata):
 
 class AemMetadataKey(java.lang.Enum['AemMetadataKey']):
     """
-    public enum AemMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemMetadataKey`>
+    public enum AemMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.adm.aem.AemMetadata` entries.
     
@@ -387,6 +417,7 @@ class AemMetadataKey(java.lang.Enum['AemMetadataKey']):
     QUATERNION_TYPE: typing.ClassVar['AemMetadataKey'] = ...
     EULER_ROT_SEQ: typing.ClassVar['AemMetadataKey'] = ...
     RATE_FRAME: typing.ClassVar['AemMetadataKey'] = ...
+    ANGVEL_FRAME: typing.ClassVar['AemMetadataKey'] = ...
     INTERPOLATION_METHOD: typing.ClassVar['AemMetadataKey'] = ...
     INTERPOLATION_DEGREE: typing.ClassVar['AemMetadataKey'] = ...
     def process(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken, contextBinding: org.orekit.files.ccsds.utils.ContextBinding, aemMetadata: AemMetadata) -> bool:
@@ -416,20 +447,20 @@ class AemMetadataKey(java.lang.Enum['AemMetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['AemMetadataKey']:
+    def values() -> typing.MutableSequence['AemMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -449,7 +480,7 @@ class AemMetadataKey(java.lang.Enum['AemMetadataKey']):
 
 class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.orekit.files.general.AttitudeEphemerisFileParser[Aem]):
     """
-    public class AemParser extends :class:`~org.orekit.files.ccsds.ndm.adm.AdmParser`<:class:`~org.orekit.files.ccsds.ndm.adm.aem.Aem`,:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemParser`> implements :class:`~org.orekit.files.general.AttitudeEphemerisFileParser`<:class:`~org.orekit.files.ccsds.ndm.adm.aem.Aem`>
+    public class AemParser extends :class:`~org.orekit.files.ccsds.ndm.adm.AdmParser`<:class:`~org.orekit.files.ccsds.ndm.adm.aem.Aem`, :class:`~org.orekit.files.ccsds.ndm.adm.aem.AemParser`> implements :class:`~org.orekit.files.general.AttitudeEphemerisFileParser`<:class:`~org.orekit.files.ccsds.ndm.adm.aem.Aem`>
     
         A parser for the CCSDS AEM (Attitude Ephemeris Message).
     
@@ -461,14 +492,14 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
         Since:
             10.2
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate, int: int, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate, int: int, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def build(self) -> Aem:
         """
             Build the file from parsed entries.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.build`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.build` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
         
             Returns:
                 parsed file
@@ -481,8 +512,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Finalize data after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -495,8 +526,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Finalize header after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -509,8 +540,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Finalize metadata after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -518,13 +549,13 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
         
         """
         ...
-    def getHeader(self) -> org.orekit.files.ccsds.section.Header:
+    def getHeader(self) -> org.orekit.files.ccsds.ndm.adm.AdmHeader:
         """
             Get file header to fill.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 file header to fill
@@ -537,8 +568,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Acknowledge data parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -551,8 +582,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Acknowledge header parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -565,8 +596,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Acknowledge metada parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -579,8 +610,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Parse an attitude ephemeris file from a data source.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFileParser.parse`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFileParser`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFileParser.parse` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFileParser`
         
             Parameters:
                 source (:class:`~org.orekit.data.DataSource`): source providing the data to parse
@@ -596,8 +627,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Prepare data for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -610,8 +641,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Prepare header for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -624,8 +655,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Prepare metadata for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -638,8 +669,8 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
             Reset parser to initial state before parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.reset`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.reset` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
         
             Parameters:
                 fileFormat (:class:`~org.orekit.files.ccsds.utils.FileFormat`): format of the file ready to be parsed
@@ -650,7 +681,7 @@ class AemParser(org.orekit.files.ccsds.ndm.adm.AdmParser[Aem, 'AemParser'], org.
 
 class AemSatelliteEphemeris(org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris[org.orekit.utils.TimeStampedAngularCoordinates, 'AemSegment']):
     """
-    public class AemSatelliteEphemeris extends Object implements :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`,:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemSegment`>
+    public class AemSatelliteEphemeris extends :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`, :class:`~org.orekit.files.ccsds.ndm.adm.aem.AemSegment`>
     
         AEM ephemeris blocks for a single satellite.
     """
@@ -660,8 +691,8 @@ class AemSatelliteEphemeris(org.orekit.files.general.AttitudeEphemerisFile.Satel
             Get the satellite ID. The satellite ID is unique only within the same ephemeris file.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getId`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getId` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
         
             Returns:
                 the satellite's ID, never :code:`null`.
@@ -675,8 +706,8 @@ class AemSatelliteEphemeris(org.orekit.files.general.AttitudeEphemerisFile.Satel
             Get the start date of the ephemeris.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getStart`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getStart` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
         
             Returns:
                 ephemeris start date.
@@ -689,8 +720,8 @@ class AemSatelliteEphemeris(org.orekit.files.general.AttitudeEphemerisFile.Satel
             Get the end date of the ephemeris.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getStop`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris.getStop` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.SatelliteAttitudeEphemeris`
         
             Returns:
                 ephemeris end date.
@@ -701,7 +732,7 @@ class AemSatelliteEphemeris(org.orekit.files.general.AttitudeEphemerisFile.Satel
 
 class AemSegment(org.orekit.files.ccsds.section.Segment[AemMetadata, AemData], org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment[org.orekit.utils.TimeStampedAngularCoordinates]):
     """
-    public class AemSegment extends :class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemMetadata`,:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemData`> implements :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`>
+    public class AemSegment extends :class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemMetadata`, :class:`~org.orekit.files.ccsds.ndm.adm.aem.AemData`> implements :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`>
     
         This class stores the metadata and data for one attitude segment.
     
@@ -715,8 +746,8 @@ class AemSegment(org.orekit.files.ccsds.section.Segment[AemMetadata, AemData], o
             Get the attitude provider for this attitude ephemeris segment.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getAttitudeProvider`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getAttitudeProvider` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
         
             Returns:
                 the attitude provider for this attitude ephemeris segment.
@@ -729,8 +760,8 @@ class AemSegment(org.orekit.files.ccsds.section.Segment[AemMetadata, AemData], o
             Get which derivatives of angular data are available in this attitude ephemeris segment.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getAvailableDerivatives`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getAvailableDerivatives` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
         
             Returns:
                 a value indicating if the file contains rotation and/or rotation rate and/or acceleration data.
@@ -743,8 +774,8 @@ class AemSegment(org.orekit.files.ccsds.section.Segment[AemMetadata, AemData], o
             Get the interpolation method to be used.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getInterpolationMethod`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getInterpolationMethod` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
         
             Returns:
                 the interpolation method
@@ -757,8 +788,8 @@ class AemSegment(org.orekit.files.ccsds.section.Segment[AemMetadata, AemData], o
             Get the number of samples to use in interpolation.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getInterpolationSamples`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getInterpolationSamples` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
         
             Returns:
                 the number of points to use for interpolation.
@@ -771,8 +802,8 @@ class AemSegment(org.orekit.files.ccsds.section.Segment[AemMetadata, AemData], o
             Get the reference frame from which attitude is defined.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getReferenceFrame`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getReferenceFrame` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
         
             Returns:
                 the reference frame from which attitude is defined
@@ -785,8 +816,8 @@ class AemSegment(org.orekit.files.ccsds.section.Segment[AemMetadata, AemData], o
             Get the start date of this ephemeris segment.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getStart`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getStart` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
         
             Returns:
                 ephemeris segment start date.
@@ -799,8 +830,8 @@ class AemSegment(org.orekit.files.ccsds.section.Segment[AemMetadata, AemData], o
             Get the end date of this ephemeris segment.
         
             Specified by:
-                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getStop`Â in
-                interfaceÂ :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
+                :meth:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment.getStop` in
+                interface :class:`~org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment`
         
             Returns:
                 ephemeris segment end date.
@@ -809,9 +840,9 @@ class AemSegment(org.orekit.files.ccsds.section.Segment[AemMetadata, AemData], o
         """
         ...
 
-class AemWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[org.orekit.files.ccsds.section.Header, AemSegment, Aem]):
+class AemWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[org.orekit.files.ccsds.ndm.adm.AdmHeader, AemSegment, Aem]):
     """
-    public class AemWriter extends :class:`~org.orekit.files.ccsds.utils.generation.AbstractMessageWriter`<:class:`~org.orekit.files.ccsds.section.Header`,:class:`~org.orekit.files.ccsds.ndm.adm.aem.AemSegment`,:class:`~org.orekit.files.ccsds.ndm.adm.aem.Aem`>
+    public class AemWriter extends :class:`~org.orekit.files.ccsds.utils.generation.AbstractMessageWriter`<:class:`~org.orekit.files.ccsds.ndm.adm.AdmHeader`, :class:`~org.orekit.files.ccsds.ndm.adm.aem.AemSegment`, :class:`~org.orekit.files.ccsds.ndm.adm.aem.Aem`>
     
         A writer for Attitude Ephemeris Messsage (AEM) files.
     
@@ -822,7 +853,7 @@ class AemWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[or
         The AEM header and metadata used by this writer are described in the following tables. Many metadata items are optional
         or have default values so they do not need to be specified. At a minimum the user must supply those values that are
         required and for which no default exits: :meth:`~org.orekit.files.ccsds.ndm.adm.AdmMetadataKey.OBJECT_NAME`,
-        :meth:`~org.orekit.files.ccsds.ndm.adm.AdmMetadataKey.OBJECT_ID`,
+        :meth:`~org.orekit.files.ccsds.ndm.adm.AdmCommonMetadataKey.OBJECT_ID`,
         :meth:`~org.orekit.files.ccsds.ndm.adm.aem.AemMetadataKey.START_TIME` and
         :meth:`~org.orekit.files.ccsds.ndm.adm.aem.AemMetadataKey.STOP_TIME`. The usage column in the table indicates where the
         metadata item is used, either in the AEM header or in the metadata section at the start of an AEM attitude segment.
@@ -871,11 +902,10 @@ class AemWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[or
     
     """
     def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate): ...
-    def writeSegmentContent(self, generator: org.orekit.files.ccsds.utils.generation.Generator, double: float, aemSegment: AemSegment) -> None: ...
 
 class AttitudeEntryKey(java.lang.Enum['AttitudeEntryKey']):
     """
-    public enum AttitudeEntryKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.adm.aem.AttitudeEntryKey`>
+    public enum AttitudeEntryKey extends :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.adm.aem.AttitudeEntryKey`>
     
         Keys for :code:`attitude entries` in XML messages.
     
@@ -883,16 +913,23 @@ class AttitudeEntryKey(java.lang.Enum['AttitudeEntryKey']):
             11.0
     """
     quaternionState: typing.ClassVar['AttitudeEntryKey'] = ...
+    quaternionEphemeris: typing.ClassVar['AttitudeEntryKey'] = ...
     quaternionDerivative: typing.ClassVar['AttitudeEntryKey'] = ...
     quaternionEulerRate: typing.ClassVar['AttitudeEntryKey'] = ...
+    quaternionAngVel: typing.ClassVar['AttitudeEntryKey'] = ...
     eulerAngle: typing.ClassVar['AttitudeEntryKey'] = ...
     eulerAngleRate: typing.ClassVar['AttitudeEntryKey'] = ...
+    eulerAngleDerivative: typing.ClassVar['AttitudeEntryKey'] = ...
+    eulerAngleAngVel: typing.ClassVar['AttitudeEntryKey'] = ...
     spin: typing.ClassVar['AttitudeEntryKey'] = ...
     spinNutation: typing.ClassVar['AttitudeEntryKey'] = ...
+    spinNutationMom: typing.ClassVar['AttitudeEntryKey'] = ...
     quaternion: typing.ClassVar['AttitudeEntryKey'] = ...
     quaternionRate: typing.ClassVar['AttitudeEntryKey'] = ...
+    quaternionDot: typing.ClassVar['AttitudeEntryKey'] = ...
     rotationAngles: typing.ClassVar['AttitudeEntryKey'] = ...
     rotationRates: typing.ClassVar['AttitudeEntryKey'] = ...
+    angVel: typing.ClassVar['AttitudeEntryKey'] = ...
     EPOCH: typing.ClassVar['AttitudeEntryKey'] = ...
     Q1: typing.ClassVar['AttitudeEntryKey'] = ...
     Q2: typing.ClassVar['AttitudeEntryKey'] = ...
@@ -902,6 +939,15 @@ class AttitudeEntryKey(java.lang.Enum['AttitudeEntryKey']):
     Q2_DOT: typing.ClassVar['AttitudeEntryKey'] = ...
     Q3_DOT: typing.ClassVar['AttitudeEntryKey'] = ...
     QC_DOT: typing.ClassVar['AttitudeEntryKey'] = ...
+    ANGVEL_X: typing.ClassVar['AttitudeEntryKey'] = ...
+    ANGVEL_Y: typing.ClassVar['AttitudeEntryKey'] = ...
+    ANGVEL_Z: typing.ClassVar['AttitudeEntryKey'] = ...
+    ANGLE_1: typing.ClassVar['AttitudeEntryKey'] = ...
+    ANGLE_2: typing.ClassVar['AttitudeEntryKey'] = ...
+    ANGLE_3: typing.ClassVar['AttitudeEntryKey'] = ...
+    ANGLE_1_DOT: typing.ClassVar['AttitudeEntryKey'] = ...
+    ANGLE_2_DOT: typing.ClassVar['AttitudeEntryKey'] = ...
+    ANGLE_3_DOT: typing.ClassVar['AttitudeEntryKey'] = ...
     X_ANGLE: typing.ClassVar['AttitudeEntryKey'] = ...
     Y_ANGLE: typing.ClassVar['AttitudeEntryKey'] = ...
     Z_ANGLE: typing.ClassVar['AttitudeEntryKey'] = ...
@@ -915,6 +961,9 @@ class AttitudeEntryKey(java.lang.Enum['AttitudeEntryKey']):
     NUTATION: typing.ClassVar['AttitudeEntryKey'] = ...
     NUTATION_PER: typing.ClassVar['AttitudeEntryKey'] = ...
     NUTATION_PHASE: typing.ClassVar['AttitudeEntryKey'] = ...
+    MOMENTUM_ALPHA: typing.ClassVar['AttitudeEntryKey'] = ...
+    MOMENTUM_DELTA: typing.ClassVar['AttitudeEntryKey'] = ...
+    NUTATION_VEL: typing.ClassVar['AttitudeEntryKey'] = ...
     def process(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken, contextBinding: org.orekit.files.ccsds.utils.ContextBinding, attitudeEntry: 'AttitudeEntry') -> bool:
         """
             Process an token.
@@ -942,20 +991,20 @@ class AttitudeEntryKey(java.lang.Enum['AttitudeEntryKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['AttitudeEntryKey']:
+    def values() -> typing.MutableSequence['AttitudeEntryKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -975,7 +1024,7 @@ class AttitudeEntryKey(java.lang.Enum['AttitudeEntryKey']):
 
 class AttitudeWriter(org.orekit.files.general.AttitudeEphemerisFileWriter):
     """
-    public class AttitudeWriter extends Object implements :class:`~org.orekit.files.general.AttitudeEphemerisFileWriter`
+    public class AttitudeWriter extends :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFileWriter`
     
         An :class:`~org.orekit.files.general.AttitudeEphemerisFileWriter` generating
         :class:`~org.orekit.files.ccsds.ndm.adm.aem.Aem` files.
@@ -983,7 +1032,7 @@ class AttitudeWriter(org.orekit.files.general.AttitudeEphemerisFileWriter):
         Since:
             11.0
     """
-    def __init__(self, aemWriter: AemWriter, header: org.orekit.files.ccsds.section.Header, aemMetadata: AemMetadata, fileFormat: org.orekit.files.ccsds.utils.FileFormat, string: str, int: int): ...
+    def __init__(self, aemWriter: AemWriter, admHeader: org.orekit.files.ccsds.ndm.adm.AdmHeader, aemMetadata: AemMetadata, fileFormat: org.orekit.files.ccsds.utils.FileFormat, string: str, double: float, int: int): ...
     _write_0__C = typing.TypeVar('_write_0__C', bound=org.orekit.utils.TimeStampedAngularCoordinates)  # <C>
     _write_0__S = typing.TypeVar('_write_0__S', bound=org.orekit.files.general.AttitudeEphemerisFile.AttitudeEphemerisSegment)  # <S>
     _write_1__C = typing.TypeVar('_write_1__C', bound=org.orekit.utils.TimeStampedAngularCoordinates)  # <C>
@@ -995,7 +1044,7 @@ class AttitudeWriter(org.orekit.files.general.AttitudeEphemerisFileWriter):
 
 class StreamingAemWriter(java.lang.AutoCloseable):
     """
-    public class StreamingAemWriter extends Object implements AutoCloseable
+    public class StreamingAemWriter extends :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.docs.oracle.com.javase.8.docs.api.java.lang.AutoCloseable?is`
     
         A writer for AEM files.
     
@@ -1028,9 +1077,10 @@ class StreamingAemWriter(java.lang.AutoCloseable):
             10.2
     
         Also see:
-            CCSDS 504.0-B-1 Attitude Data Messages, :class:`~org.orekit.files.ccsds.ndm.adm.aem.AemWriter`
+            :class:`~org.orekit.files.ccsds.ndm.adm.aem.https:.public.ccsds.org.Pubs.504x0b1c1.pdf`,
+            :class:`~org.orekit.files.ccsds.ndm.adm.aem.AemWriter`
     """
-    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, aemWriter: AemWriter, header: org.orekit.files.ccsds.section.Header, aemMetadata: AemMetadata): ...
+    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, aemWriter: AemWriter, admHeader: org.orekit.files.ccsds.ndm.adm.AdmHeader, aemMetadata: AemMetadata): ...
     def close(self) -> None: ...
     def newSegment(self) -> 'StreamingAemWriter.SegmentWriter':
         """
@@ -1054,7 +1104,7 @@ class StreamingAemWriter(java.lang.AutoCloseable):
 class AttitudeEntry: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm.adm.aem")``.
 
     Aem: typing.Type[Aem]

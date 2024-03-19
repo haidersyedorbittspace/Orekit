@@ -1,7 +1,15 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.text
 import java.util
+import jpype
 import org.hipparchus
 import org.hipparchus.geometry
 import org.hipparchus.geometry.enclosing
@@ -14,7 +22,7 @@ import typing
 
 class DiskGenerator(org.hipparchus.geometry.enclosing.SupportBallGenerator['Euclidean2D', 'Vector2D']):
     """
-    public class DiskGenerator extends Object implements :class:`~org.hipparchus.geometry.enclosing.SupportBallGenerator`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`,:class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`>
+    public class DiskGenerator extends :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.enclosing.SupportBallGenerator`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`>
     
         Class generating an enclosing ball from its support points.
     """
@@ -23,7 +31,7 @@ class DiskGenerator(org.hipparchus.geometry.enclosing.SupportBallGenerator['Eucl
 
 class Euclidean2D(java.io.Serializable, org.hipparchus.geometry.Space):
     """
-    public class Euclidean2D extends Object implements Serializable, :class:`~org.hipparchus.geometry.Space`
+    public class Euclidean2D extends :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.hipparchus.geometry.Space`
     
         This class implements a two-dimensional space.
     
@@ -74,9 +82,10 @@ class Euclidean2D(java.io.Serializable, org.hipparchus.geometry.Space):
 _FieldVector2D__T = typing.TypeVar('_FieldVector2D__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldVector2D(typing.Generic[_FieldVector2D__T]):
     """
-    public class FieldVector2D<T extends CalculusFieldElement<T>> extends Object
+    public class FieldVector2D<T extends :class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
-        This class is a re-implementation of :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D` using null.
+        This class is a re-implementation of :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D` using
+        :class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`.
     
         Instance of this class are guaranteed to be immutable.
     
@@ -110,7 +119,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
     @typing.overload
     def __init__(self, t: _FieldVector2D__T, vector2D: 'Vector2D', t2: _FieldVector2D__T, vector2D2: 'Vector2D', t3: _FieldVector2D__T, vector2D3: 'Vector2D', t4: _FieldVector2D__T, vector2D4: 'Vector2D'): ...
     @typing.overload
-    def __init__(self, tArray: typing.List[_FieldVector2D__T]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_FieldVector2D__T], jpype.JArray]): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldVector2D__T], vector2D: 'Vector2D'): ...
     @typing.overload
@@ -458,6 +467,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
                 the dot product this.v
         
             Also see:
+                :meth:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`
         
         
         """
@@ -468,17 +478,19 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
         """
             Test for the equality of two 2D vectors.
         
-            If all coordinates of two 2D vectors are exactly the same, and none of their null are :code:`NaN`, the two 2D vectors
+            If all coordinates of two 2D vectors are exactly the same, and none of their
+            :meth:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus` are :code:`NaN`, the two 2D vectors
             are considered to be equal.
         
             :code:`NaN` coordinates are considered to affect globally the vector and be equals to each other - i.e, if either (or
             all) real part of the coordinates of the 3D vector are :code:`NaN`, the 2D vector is :code:`NaN`.
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                other (Object): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
         
             Returns:
                 true if two 2D vector objects are equal, false if object is null, not an instance of FieldVector2D, or not equal to this
@@ -494,7 +506,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get opposite of the first canonical vector (coordinates: -1).
         
             Parameters:
-                field (Field<T> field): field for the components
+                field (:class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`<T> field): field for the components
         
             Returns:
                 a new vector
@@ -509,7 +521,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get opposite of the second canonical vector (coordinates: 0, -1).
         
             Parameters:
-                field (Field<T> field): field for the components
+                field (:class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`<T> field): field for the components
         
             Returns:
                 a new vector
@@ -524,7 +536,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get a vector with all coordinates set to NaN.
         
             Parameters:
-                field (Field<T> field): field for the components
+                field (:class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`<T> field): field for the components
         
             Returns:
                 a new vector
@@ -539,7 +551,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get a vector with all coordinates set to negative infinity.
         
             Parameters:
-                field (Field<T> field): field for the components
+                field (:class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`<T> field): field for the components
         
             Returns:
                 a new vector
@@ -594,7 +606,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get first canonical vector (coordinates: 1, 0).
         
             Parameters:
-                field (Field<T> field): field for the components
+                field (:class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`<T> field): field for the components
         
             Returns:
                 a new vector
@@ -609,7 +621,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get second canonical vector (coordinates: 0, 1).
         
             Parameters:
-                field (Field<T> field): field for the components
+                field (:class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`<T> field): field for the components
         
             Returns:
                 a new vector
@@ -624,7 +636,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get a vector with all coordinates set to positive infinity.
         
             Parameters:
-                field (Field<T> field): field for the components
+                field (:class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`<T> field): field for the components
         
             Returns:
                 a new vector
@@ -640,7 +652,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
                 abscissa of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.twod.FieldVector2D.FieldVector2D`
+                :meth:`~org.hipparchus.geometry.euclidean.twod.FieldVector2D.%3Cinit%3E`
         
         
         """
@@ -653,7 +665,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
                 ordinate of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.twod.FieldVector2D.FieldVector2D`
+                :meth:`~org.hipparchus.geometry.euclidean.twod.FieldVector2D.%3Cinit%3E`
         
         
         """
@@ -665,7 +677,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get null vector (coordinates: 0, 0).
         
             Parameters:
-                field (Field<T> field): field for the components
+                field (:class:`~org.hipparchus.geometry.euclidean.twod.https:.www.hipparchus.org.hipparchus`<T> field): field for the components
         
             Returns:
                 a new vector
@@ -680,7 +692,8 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             All NaN values have the same hash code.
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a hash code value for this object
@@ -747,7 +760,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
     def subtract(self, fieldVector2D: 'FieldVector2D'[_FieldVector2D__T]) -> 'FieldVector2D'[_FieldVector2D__T]: ...
     @typing.overload
     def subtract(self, vector2D: 'Vector2D') -> 'FieldVector2D'[_FieldVector2D__T]: ...
-    def toArray(self) -> typing.List[_FieldVector2D__T]:
+    def toArray(self) -> typing.MutableSequence[_FieldVector2D__T]:
         """
             Get the vector coordinates as a dimension 2 array.
         
@@ -755,6 +768,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
                 vector coordinates
         
             Also see:
+                :meth:`~org.hipparchus.geometry.euclidean.twod.FieldVector2D.%3Cinit%3E`
         
         
         """
@@ -765,7 +779,8 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get a string representation of this vector.
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a string representation of this vector
@@ -778,7 +793,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
             Get a string representation of this vector.
         
             Parameters:
-                format (NumberFormat): the custom format for components
+                format (:class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`): the custom format for components
         
             Returns:
                 a string representation of this vector
@@ -799,7 +814,7 @@ class FieldVector2D(typing.Generic[_FieldVector2D__T]):
 
 class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hipparchus.geometry.partitioning.Embedding[Euclidean2D, org.hipparchus.geometry.euclidean.oned.Euclidean1D]):
     """
-    public class Line extends Object implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>, :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`,:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
+    public class Line extends :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>, :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
     
         This class represents an oriented line in the 2D plane.
     
@@ -844,8 +859,8 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
             are shared (except for immutable objects).
         
             Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.copySelf`Â in
-                interfaceÂ :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.copySelf` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
         
             Returns:
                 a new hyperplane, copy of the instance
@@ -874,8 +889,8 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
             Build a sub-hyperplane covering nothing.
         
             Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.emptyHyperplane`Â in
-                interfaceÂ :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.emptyHyperplane` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
         
             Returns:
                 a sub-hyperplane covering nothing
@@ -909,17 +924,17 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
             Returns:
                 offset of the line
         
-        public double getOffset(:class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`> vector)
+        public double getOffset (:class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`> vector)
         
             Get the offset (oriented distance) of a vector.
         
             Parameters:
-                vector (:class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`> vector): vector to check
+                vector (:class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`> vector): vector to check
         
             Returns:
                 offset of the vector
         
-        public double getOffset(:class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`> point)
+        public double getOffset (:class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`> point)
         
             Get the offset (oriented distance) of a point.
         
@@ -927,8 +942,8 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
             the hyperplane, and it is negative if the point is on the other side, according to the hyperplane natural orientation.
         
             Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.getOffset`Â in
-                interfaceÂ :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.getOffset` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
         
             Parameters:
                 point (:class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`> point): point to check
@@ -940,7 +955,7 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
         """
         ...
     @typing.overload
-    def getOffset(self, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> float: ...
+    def getOffset(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> float: ...
     @typing.overload
     def getOffset(self, line: 'Line') -> float: ...
     def getOriginOffset(self) -> float:
@@ -992,8 +1007,8 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
             Get the tolerance below which points are considered to belong to the hyperplane.
         
             Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.getTolerance`Â in
-                interfaceÂ :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.getTolerance` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
         
             Returns:
                 tolerance below which points are considered to belong to the hyperplane
@@ -1082,11 +1097,11 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
     @typing.overload
     def toSpace(self, point: org.hipparchus.geometry.Point[org.hipparchus.geometry.euclidean.oned.Euclidean1D]) -> 'Vector2D': ...
     @typing.overload
-    def toSpace(self, vector: org.hipparchus.geometry.Vector[org.hipparchus.geometry.euclidean.oned.Euclidean1D]) -> 'Vector2D': ...
+    def toSpace(self, vector: org.hipparchus.geometry.Vector[org.hipparchus.geometry.euclidean.oned.Euclidean1D, org.hipparchus.geometry.euclidean.oned.Vector1D]) -> 'Vector2D': ...
     @typing.overload
     def toSubSpace(self, point: org.hipparchus.geometry.Point[Euclidean2D]) -> org.hipparchus.geometry.euclidean.oned.Vector1D: ...
     @typing.overload
-    def toSubSpace(self, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> org.hipparchus.geometry.euclidean.oned.Vector1D: ...
+    def toSubSpace(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> org.hipparchus.geometry.euclidean.oned.Vector1D: ...
     def translateToPoint(self, vector2D: 'Vector2D') -> None:
         """
             Translate the line to force it passing by a point.
@@ -1102,8 +1117,8 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
             Build a sub-hyperplane covering the whole hyperplane.
         
             Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.wholeHyperplane`Â in
-                interfaceÂ :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.wholeHyperplane` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
         
             Returns:
                 a sub-hyperplane covering the whole hyperplane
@@ -1116,8 +1131,8 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
             Build a region covering the whole space.
         
             Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.wholeSpace`Â in
-                interfaceÂ :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.wholeSpace` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
         
             Returns:
                 a region containing the instance (really a :class:`~org.hipparchus.geometry.euclidean.twod.PolygonsSet` instance)
@@ -1128,7 +1143,7 @@ class Line(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D], org.hip
 
 class PolygonsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean2D, org.hipparchus.geometry.euclidean.oned.Euclidean1D]):
     """
-    public class PolygonsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`,:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
+    public class PolygonsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
     
         This class represents a 2D region: a set of polygons.
     """
@@ -1143,7 +1158,7 @@ class PolygonsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean2
     @typing.overload
     def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean2D], double: float): ...
     def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean2D]) -> 'PolygonsSet': ...
-    def getVertices(self) -> typing.List[typing.List['Vector2D']]:
+    def getVertices(self) -> typing.MutableSequence[typing.MutableSequence['Vector2D']]:
         """
             Get the vertices of the polygon.
         
@@ -1171,7 +1186,7 @@ class PolygonsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean2
 
 class Segment:
     """
-    public class Segment extends Object
+    public class Segment extends :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Simple container for a two-points segment.
     """
@@ -1240,7 +1255,7 @@ class Segment:
 
 class SubLine(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Euclidean2D, org.hipparchus.geometry.euclidean.oned.Euclidean1D]):
     """
-    public class SubLine extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`,:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
+    public class SubLine extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
     
         This class represents a sub-hyperplane for :class:`~org.hipparchus.geometry.euclidean.twod.Line`.
     """
@@ -1273,9 +1288,9 @@ class SubLine(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Euclide
         ...
     def split(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean2D]) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Euclidean2D]: ...
 
-class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
+class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']):
     """
-    public class Vector2D extends Object implements :class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>
+    public class Vector2D extends :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`>
     
         This class represents a 2D vector.
     
@@ -1367,11 +1382,11 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
     @typing.overload
     def __init__(self, double: float, vector2D: 'Vector2D', double2: float, vector2D2: 'Vector2D', double3: float, vector2D3: 'Vector2D', double4: float, vector2D4: 'Vector2D'): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def add(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> 'Vector2D': ...
+    def add(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> 'Vector2D': ...
     @typing.overload
-    def add(self, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> 'Vector2D': ...
+    def add(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> 'Vector2D': ...
     @staticmethod
     def angle(vector2D: 'Vector2D', vector2D2: 'Vector2D') -> float: ...
     def crossProduct(self, vector2D: 'Vector2D', vector2D2: 'Vector2D') -> float:
@@ -1419,7 +1434,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
     @staticmethod
     def distance(vector2D: 'Vector2D', vector2D2: 'Vector2D') -> float: ...
     @typing.overload
-    def distance1(self, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> float:
+    def distance1(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> float:
         """
             Compute the distance between two vectors according to the L :sub:`1` norm.
         
@@ -1443,7 +1458,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
     @staticmethod
     def distance1(vector2D: 'Vector2D', vector2D2: 'Vector2D') -> float: ...
     @typing.overload
-    def distanceInf(self, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> float:
+    def distanceInf(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> float:
         """
             Compute the distance between two vectors according to the L :sub:`∞` norm.
         
@@ -1464,7 +1479,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
     @staticmethod
     def distanceInf(vector2D: 'Vector2D', vector2D2: 'Vector2D') -> float: ...
     @typing.overload
-    def distanceSq(self, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> float:
+    def distanceSq(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> float:
         """
             Compute the square of the distance between two vectors.
         
@@ -1484,7 +1499,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
     @typing.overload
     @staticmethod
     def distanceSq(vector2D: 'Vector2D', vector2D2: 'Vector2D') -> float: ...
-    def dotProduct(self, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> float: ...
+    def dotProduct(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> float: ...
     def equals(self, object: typing.Any) -> bool:
         """
             Test for the equality of two 2D vectors.
@@ -1497,39 +1512,15 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
             :meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.NaN`.
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                other (Object): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
         
             Returns:
                 true if two 2D vector objects are equal, false if object is null, not an instance of Vector2D, or not equal to this
                 Vector2D instance
-        
-        
-        """
-        ...
-    def equalsIeee754(self, object: typing.Any) -> bool:
-        """
-            Test for the equality of two 2D vectors.
-        
-            If all coordinates of two 2D vectors are exactly the same, and none are :code:`NaN`, the two 2D vectors are considered
-            to be equal.
-        
-            In compliance with IEEE754 handling, if any coordinates of any of the two vectors are :code:`NaN`, then the vectors are
-            considered different. This implies that
-            :meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.NaN`.equals(:meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.NaN`)
-            returns :code:`false` despite the instance is checked against itself.
-        
-            Parameters:
-                other (Object): Object to test for equality to this
-        
-            Returns:
-                true if two 2D vector objects are equal, false if object is null, not an instance of Vector2D, or not equal to this
-                Vector2D instance
-        
-            Since:
-                2.1
         
         
         """
@@ -1632,7 +1623,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
                 abscissa of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.Vector2D`
+                :meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.%3Cinit%3E`
         
         
         """
@@ -1645,7 +1636,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
                 ordinate of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.Vector2D`
+                :meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.%3Cinit%3E`
         
         
         """
@@ -1670,7 +1661,8 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
             All NaN values have the same hash code.
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a hash code value for this object
@@ -1717,7 +1709,6 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
         
         """
         ...
-    def normalize(self) -> 'Vector2D': ...
     @staticmethod
     def orientation(vector2D: 'Vector2D', vector2D2: 'Vector2D', vector2D3: 'Vector2D') -> float:
         """
@@ -1755,10 +1746,10 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
         """
         ...
     @typing.overload
-    def subtract(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> 'Vector2D': ...
+    def subtract(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> 'Vector2D': ...
     @typing.overload
-    def subtract(self, vector: org.hipparchus.geometry.Vector[Euclidean2D]) -> 'Vector2D': ...
-    def toArray(self) -> typing.List[float]:
+    def subtract(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, 'Vector2D']) -> 'Vector2D': ...
+    def toArray(self) -> typing.MutableSequence[float]:
         """
             Get the vector coordinates as a dimension 2 array.
         
@@ -1766,6 +1757,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
                 vector coordinates
         
             Also see:
+                :meth:`~org.hipparchus.geometry.euclidean.twod.Vector2D.%3Cinit%3E`
         
         
         """
@@ -1776,7 +1768,8 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
             Get a string representation of this vector.
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a string representation of this vector
@@ -1792,7 +1785,7 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
                 :meth:`~org.hipparchus.geometry.Vector.toString` in interface :class:`~org.hipparchus.geometry.Vector`
         
             Parameters:
-                format (NumberFormat): the custom format for components
+                format (:class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`): the custom format for components
         
             Returns:
                 a string representation of this vector
@@ -1801,9 +1794,9 @@ class Vector2D(org.hipparchus.geometry.Vector[Euclidean2D]):
         """
         ...
 
-class Vector2DFormat(org.hipparchus.geometry.VectorFormat[Euclidean2D]):
+class Vector2DFormat(org.hipparchus.geometry.VectorFormat[Euclidean2D, Vector2D]):
     """
-    public class Vector2DFormat extends :class:`~org.hipparchus.geometry.VectorFormat`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>
+    public class Vector2DFormat extends :class:`~org.hipparchus.geometry.VectorFormat`<:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`>
     
         Formats a 2D vector in components list format "{x; y}".
     
@@ -1815,8 +1808,11 @@ class Vector2DFormat(org.hipparchus.geometry.VectorFormat[Euclidean2D]):
         " will be parsed without error and the same vector will be returned. In the second case, however, the parse position
         after parsing will be just after the closing curly brace, i.e. just before the trailing space.
     
-        **Note:** using "," as a separator may interfere with the grouping separator of the default null for the current locale.
-        Thus it is advised to use a null instance with disabled grouping in such a case.
+        **Note:** using "," as a separator may interfere with the grouping separator of the default
+        :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` for
+        the current locale. Thus it is advised to use a
+        :class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+        instance with disabled grouping in such a case.
     """
     @typing.overload
     def __init__(self): ...
@@ -1827,9 +1823,9 @@ class Vector2DFormat(org.hipparchus.geometry.VectorFormat[Euclidean2D]):
     @typing.overload
     def __init__(self, numberFormat: java.text.NumberFormat): ...
     @typing.overload
-    def format(self, vector: org.hipparchus.geometry.Vector[org.hipparchus.geometry.Space]) -> str: ...
+    def format(self, vector: org.hipparchus.geometry.Vector[org.hipparchus.geometry.Space, org.hipparchus.geometry.Vector]) -> str: ...
     @typing.overload
-    def format(self, vector: org.hipparchus.geometry.Vector[Euclidean2D], stringBuffer: java.lang.StringBuffer, fieldPosition: java.text.FieldPosition) -> java.lang.StringBuffer: ...
+    def format(self, vector: org.hipparchus.geometry.Vector[Euclidean2D, Vector2D], stringBuffer: java.lang.StringBuffer, fieldPosition: java.text.FieldPosition) -> java.lang.StringBuffer: ...
     @typing.overload
     @staticmethod
     def getVector2DFormat() -> 'Vector2DFormat':
@@ -1851,7 +1847,7 @@ class Vector2DFormat(org.hipparchus.geometry.VectorFormat[Euclidean2D]):
             Returns the default 2D vector format for the given locale.
         
             Parameters:
-                locale (Locale): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
         
             Returns:
                 the 2D vector format specific to the given locale.
@@ -1871,8 +1867,8 @@ class Vector2DFormat(org.hipparchus.geometry.VectorFormat[Euclidean2D]):
                 :meth:`~org.hipparchus.geometry.VectorFormat.parse` in class :class:`~org.hipparchus.geometry.VectorFormat`
         
             Parameters:
-                source (String): the string to parse
-                pos (ParsePosition): input/output parsing parameter.
+                source (:class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
+                pos (:class:`~org.hipparchus.geometry.euclidean.twod.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/output parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.geometry.Vector` object.
@@ -1884,7 +1880,7 @@ class Vector2DFormat(org.hipparchus.geometry.VectorFormat[Euclidean2D]):
     def parse(self, string: str, parsePosition: java.text.ParsePosition) -> Vector2D: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry.euclidean.twod")``.
 
     DiskGenerator: typing.Type[DiskGenerator]

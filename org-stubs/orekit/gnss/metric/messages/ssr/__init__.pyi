@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
 import org.orekit.gnss.metric.messages
 import org.orekit.gnss.metric.messages.ssr.igm
@@ -8,7 +15,7 @@ import typing
 
 class SsrData:
     """
-    public class SsrData extends Object
+    public class SsrData extends :class:`~org.orekit.gnss.metric.messages.ssr.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Container for common data in SSR message data.
     
@@ -19,7 +26,7 @@ class SsrData:
 
 class SsrHeader:
     """
-    public class SsrHeader extends Object
+    public class SsrHeader extends :class:`~org.orekit.gnss.metric.messages.ssr.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Container for common data in SSR messages header.
     
@@ -159,7 +166,7 @@ _SsrMessage__H = typing.TypeVar('_SsrMessage__H', bound=SsrHeader)  # <H>
 _SsrMessage__D = typing.TypeVar('_SsrMessage__D', bound=SsrData)  # <D>
 class SsrMessage(org.orekit.gnss.metric.messages.ParsedMessage, typing.Generic[_SsrMessage__H, _SsrMessage__D]):
     """
-    public class SsrMessage<H extends :class:`~org.orekit.gnss.metric.messages.ssr.SsrHeader`,D extends :class:`~org.orekit.gnss.metric.messages.ssr.SsrData`> extends :class:`~org.orekit.gnss.metric.messages.ParsedMessage`
+    public class SsrMessage<H extends :class:`~org.orekit.gnss.metric.messages.ssr.SsrHeader`, D extends :class:`~org.orekit.gnss.metric.messages.ssr.SsrData`> extends :class:`~org.orekit.gnss.metric.messages.ParsedMessage`
     
         Base class for SSR messages.
     
@@ -180,7 +187,7 @@ class SsrMessage(org.orekit.gnss.metric.messages.ParsedMessage, typing.Generic[_
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.metric.messages.ssr")``.
 
     SsrData: typing.Type[SsrData]

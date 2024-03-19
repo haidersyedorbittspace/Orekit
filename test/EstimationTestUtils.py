@@ -28,35 +28,15 @@ import orekit_jpype as orekit
 
 orekit.initVM()
 
-#from orekit.pyhelpers import  setup_orekit_curdir
-#setup_orekit_curdir()
-
 from orekit_jpype import JArray_double
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
 from java.util import Arrays, HashMap
 from java.io import File
 
-# from org.hipparchus.RealFieldElement;
-# from org.hipparchus.geometry.euclidean.threed.FieldRotation;
-# from org.hipparchus.geometry.euclidean.threed.FieldVector3D;
-# from org.hipparchus.geometry.euclidean.threed.Rotation;
-# from org.hipparchus.geometry.euclidean.threed.RotationConvention;
-# from org.hipparchus.geometry.euclidean.threed.Vector3D;
-# from org.hipparchus.linear.MatrixUtils;
-# from org.hipparchus.linear.RealMatrix;
-# from org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer.Optimum;
 from org.hipparchus.util import FastMath
-# from org.junit.Assert;
-# from org.orekit.Utils;
 from org.orekit.bodies import CelestialBodyFactory
 from org.orekit.bodies import OneAxisEllipsoid
-# from org.orekit.data.DataProvidersManager;
-# from org.orekit.estimation.leastsquares.BatchLSEstimator;
-# from org.orekit.estimation.measurements.EstimatedMeasurement;
 from org.orekit.estimation.measurements import GroundStation
-# from org.orekit.estimation.measurements.MeasurementCreator;
-# from org.orekit.estimation.measurements.ObservedMeasurement;
-# from org.orekit.estimation.sequential.KalmanEstimator;
 from org.orekit.forces.drag import IsotropicDrag
 from org.orekit.forces.gravity.potential import AstronomicalAmplitudeReader
 from org.orekit.forces.gravity.potential import FESCHatEpsilonReader
@@ -64,42 +44,33 @@ from org.orekit.forces.gravity.potential import GRGSFormatReader
 from org.orekit.forces.gravity.potential import GravityFieldFactory;
 from org.orekit.forces.gravity.potential import OceanLoadDeformationCoefficients
 from org.orekit.forces.radiation import IsotropicRadiationClassicalConvention
-# from org.orekit.frames.EOPHistory;
-# from org.orekit.frames.FieldTransform;
-# from org.orekit.frames.Frame;
 from org.orekit.frames import FramesFactory
-# from org.orekit.frames.Transform;
-# from org.orekit.frames.TransformProvider;
 from org.orekit.models.earth.displacement import StationDisplacement
 from org.orekit.models.earth.displacement import TidalDisplacement;
 from org.orekit.orbits import KeplerianOrbit
-# from org.orekit.orbits.Orbit;
-from org.orekit.orbits import PositionAngle
-# from org.orekit.propagation.Propagator;
-# from org.orekit.propagation.conversion.PropagatorBuilder;
-# from org.orekit.propagation.numerical.NumericalPropagator;
+from org.orekit.orbits import PositionAngleType
 from org.orekit.time import AbsoluteDate
-# from org.orekit.time.FieldAbsoluteDate;
 from org.orekit.time import TimeScalesFactory
 from org.orekit.utils import Constants
 from org.orekit.utils import IERSConventions
-# from org.orekit.utils.PVCoordinates;
-# from org.orekit.utils.ParameterDriver;
 from org.orekit.propagation import Propagator
 
 from Context import Context
 
 
 class EstimationTestUtils():
-    def eccentricContext(self, dataRoot):
+    def eccentricContext(self, dataRoot: list):
         DM = DataContext.getDefault().getDataProvidersManager()
-        datafile = File(dataRoot)
-        if not datafile.exists():
-            print('File :', datafile.absolutePath, ' not found')
+        GravityFieldFactory.clearPotentialCoefficientsReaders()
+        GravityFieldFactory.clearOceanTidesReaders()
+        for i in dataRoot:
+            datafile = File(i)
+            if not datafile.exists():
+                print('File :', datafile.absolutePath, ' not found')
 
-        crawler = DirectoryCrawler(datafile)
-        #DM.clearProviders()
-        DM.addProvider(crawler)
+            crawler = DirectoryCrawler(datafile)
+            DM.addProvider(crawler)
+
         #DataProvidersManager.OREKIT_DATA_PATH = dataRoot
         context = Context()
 
@@ -133,7 +104,7 @@ class EstimationTestUtils():
                                                                      map))
         context.gravity = GravityFieldFactory.getNormalizedProvider(20, 20)
         context.initialOrbit = KeplerianOrbit(15000000.0, 0.125, 1.25,
-                                              0.250, 1.375, 0.0625, PositionAngle.TRUE,
+                                              0.250, 1.375, 0.0625, PositionAngleType.TRUE,
                                               FramesFactory.getEME2000(),
                                               AbsoluteDate(2000, 2, 24, 11, 35, 47.0, context.utc),
                                               context.gravity.getMu())
@@ -159,7 +130,7 @@ class EstimationTestUtils():
         # override orbital parameters
         orbitArray = JArray_double(6)
         propagatorBuilder.getOrbitType().mapOrbitToArray(initialOrbit,
-                                                         propagatorBuilder.getPositionAngle(),
+                                                         propagatorBuilder.getPositionAngleType(),
                                                          orbitArray, None);
         for i in range(0, len(orbitArray)-1):
             propagatorBuilder.getOrbitalParametersDrivers().getDrivers().get(i).setValue(orbitArray[i])
@@ -219,7 +190,7 @@ public class EstimationTestUtils {
                                                                          map));
         context.gravity = GravityFieldFactory.getNormalizedProvider(20, 20);
         context.initialOrbit = new KeplerianOrbit(15000000.0, 0.125, 1.25,
-                                                  0.250, 1.375, 0.0625, PositionAngle.TRUE,
+                                                  0.250, 1.375, 0.0625, PositionAngleType.TRUE,
                                                   FramesFactory.getEME2000(),
                                                   new AbsoluteDate(2000, 2, 24, 11, 35, 47.0, context.utc),
                                                   context.gravity.getMu());
@@ -474,7 +445,7 @@ public class EstimationTestUtils {
      */
     public static void checkKalmanFit(final Context context, final KalmanEstimator kalman,
                                       final List<ObservedMeasurement<?>> measurements,
-                                      final Orbit refOrbit, final PositionAngle positionAngle,
+                                      final Orbit refOrbit, final PositionAngleType positionAngle,
                                       final double expectedDeltaPos, final double posEps,
                                       final double expectedDeltaVel, final double velEps,
                                       final double[] expectedSigmasPos,final double sigmaPosEps,
@@ -482,7 +453,7 @@ public class EstimationTestUtils {
         {
         checkKalmanFit(context, kalman, measurements,
                        new Orbit[] { refOrbit },
-                       new PositionAngle[] { positionAngle },
+                       new PositionAngleType[] { positionAngle },
                        new double[] { expectedDeltaPos }, new double[] { posEps },
                        new double[] { expectedDeltaVel }, new double[] { velEps },
                        new double[][] { expectedSigmasPos }, new double[] { sigmaPosEps },
@@ -506,7 +477,7 @@ public class EstimationTestUtils {
      */
     public static void checkKalmanFit(final Context context, final KalmanEstimator kalman,
                                       final List<ObservedMeasurement<?>> measurements,
-                                      final Orbit[] refOrbit, final PositionAngle[] positionAngle,
+                                      final Orbit[] refOrbit, final PositionAngleType[] positionAngle,
                                       final double[] expectedDeltaPos, final double[] posEps,
                                       final double[] expectedDeltaVel, final double []velEps,
                                       final double[][] expectedSigmasPos,final double[] sigmaPosEps,

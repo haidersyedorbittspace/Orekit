@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.rmi.activation
@@ -25,7 +32,7 @@ class Naming:
     @staticmethod
     def bind(string: str, remote: 'Remote') -> None: ...
     @staticmethod
-    def list(string: str) -> typing.List[str]: ...
+    def list(string: str) -> typing.MutableSequence[str]: ...
     @staticmethod
     def lookup(string: str) -> 'Remote': ...
     @staticmethod
@@ -125,7 +132,7 @@ class UnmarshalException(RemoteException):
     def __init__(self, string: str, exception: java.lang.Exception): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.rmi")``.
 
     AccessException: typing.Type[AccessException]

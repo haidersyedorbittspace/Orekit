@@ -1,3 +1,11 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis
 import org.hipparchus.util
@@ -8,7 +16,7 @@ import typing
 _FieldGaussIntegrator__T = typing.TypeVar('_FieldGaussIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldGaussIntegrator(typing.Generic[_FieldGaussIntegrator__T]):
     """
-    public class FieldGaussIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object
+    public class FieldGaussIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class that implements the Gaussian rule for
         :meth:`~org.hipparchus.analysis.integration.gauss.FieldGaussIntegrator.integrate` a weighted function.
@@ -17,11 +25,12 @@ class FieldGaussIntegrator(typing.Generic[_FieldGaussIntegrator__T]):
             2.0
     """
     @typing.overload
-    def __init__(self, tArray: typing.List[_FieldGaussIntegrator__T], tArray2: typing.List[_FieldGaussIntegrator__T]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_FieldGaussIntegrator__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldGaussIntegrator__T], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, pair: org.hipparchus.util.Pair[typing.List[_FieldGaussIntegrator__T], typing.List[_FieldGaussIntegrator__T]]): ...
+    def __init__(self, pair: org.hipparchus.util.Pair[typing.Union[typing.List[_FieldGaussIntegrator__T], jpype.JArray], typing.Union[typing.List[_FieldGaussIntegrator__T], jpype.JArray]]): ...
     def getNumberOfPoints(self) -> int:
         """
+            Get order of the integration rule.
         
             Returns:
                 the order of the integration rule (the number of integration points).
@@ -61,7 +70,7 @@ class FieldGaussIntegrator(typing.Generic[_FieldGaussIntegrator__T]):
 _FieldGaussIntegratorFactory__T = typing.TypeVar('_FieldGaussIntegratorFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldGaussIntegratorFactory(typing.Generic[_FieldGaussIntegratorFactory__T]):
     """
-    public class FieldGaussIntegratorFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object
+    public class FieldGaussIntegratorFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class that provides different ways to compute the nodes and weights to be used by the
         :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator`.
@@ -87,21 +96,22 @@ class FieldRuleFactory(typing.Generic[_FieldRuleFactory__T]):
         Since:
             2.0
     """
-    def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.List[_FieldRuleFactory__T], typing.List[_FieldRuleFactory__T]]: ...
+    def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.MutableSequence[_FieldRuleFactory__T], typing.MutableSequence[_FieldRuleFactory__T]]: ...
 
 class GaussIntegrator:
     """
-    public class GaussIntegrator extends Object
+    public class GaussIntegrator extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class that implements the Gaussian rule for :meth:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator.integrate`
         a weighted function.
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, pair: org.hipparchus.util.Pair[typing.List[float], typing.List[float]]): ...
+    def __init__(self, pair: org.hipparchus.util.Pair[typing.Union[typing.List[float], jpype.JArray], typing.Union[typing.List[float], jpype.JArray]]): ...
     def getNumberOfPoints(self) -> int:
         """
+            Get the order of the integration rule.
         
             Returns:
                 the order of the integration rule (the number of integration points).
@@ -140,7 +150,7 @@ class GaussIntegrator:
         """
             Returns an estimate of the integral of :code:`f(x) * w(x)`, where :code:`w` is a weight function that depends on the
             actual flavor of the Gauss integration scheme. The algorithm uses the points and associated weights, as passed to the
-            null.
+            :meth:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator.%3Cinit%3E`.
         
             Parameters:
                 f (:class:`~org.hipparchus.analysis.UnivariateFunction`): Function to integrate.
@@ -154,7 +164,7 @@ class GaussIntegrator:
 
 class GaussIntegratorFactory:
     """
-    public class GaussIntegratorFactory extends Object
+    public class GaussIntegratorFactory extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class that provides different ways to compute the nodes and weights to be used by the
         :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator`.
@@ -220,7 +230,7 @@ class GaussIntegratorFactory:
             Returns:
                 a Gauss-Legendre integrator.
         
-        public :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator` legendre(int numberOfPoints, double lowerBound, double upperBound) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator` legendre (int numberOfPoints, double lowerBound, double upperBound) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Creates a Gauss-Legendre integrator of the given order. The call to the
             :meth:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator.integrate` method will perform an integration on the
@@ -256,11 +266,11 @@ class RuleFactory:
         Since:
             2.0
     """
-    def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.List[float], typing.List[float]]: ...
+    def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.MutableSequence[float], typing.MutableSequence[float]]: ...
 
 class AbstractRuleFactory(RuleFactory):
     """
-    public abstract class AbstractRuleFactory extends Object implements :class:`~org.hipparchus.analysis.integration.gauss.RuleFactory`
+    public abstract class AbstractRuleFactory extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.integration.gauss.RuleFactory`
     
         Base class for rules that determines the integration nodes and their weights. Subclasses must implement the
         :meth:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory.computeRule` method.
@@ -269,12 +279,12 @@ class AbstractRuleFactory(RuleFactory):
             2.0
     """
     def __init__(self): ...
-    def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.List[float], typing.List[float]]: ...
+    def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.MutableSequence[float], typing.MutableSequence[float]]: ...
 
 _FieldAbstractRuleFactory__T = typing.TypeVar('_FieldAbstractRuleFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAbstractRuleFactory(FieldRuleFactory[_FieldAbstractRuleFactory__T], typing.Generic[_FieldAbstractRuleFactory__T]):
     """
-    public abstract class FieldAbstractRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object implements :class:`~org.hipparchus.analysis.integration.gauss.FieldRuleFactory`<T>
+    public abstract class FieldAbstractRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.integration.gauss.FieldRuleFactory`<T>
     
         Base class for rules that determines the integration nodes and their weights. Subclasses must implement the
         :meth:`~org.hipparchus.analysis.integration.gauss.FieldAbstractRuleFactory.computeRule` method.
@@ -284,7 +294,7 @@ class FieldAbstractRuleFactory(FieldRuleFactory[_FieldAbstractRuleFactory__T], t
     """
     def __init__(self, field: org.hipparchus.Field[_FieldAbstractRuleFactory__T]): ...
     def getField(self) -> org.hipparchus.Field[_FieldAbstractRuleFactory__T]: ...
-    def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.List[_FieldAbstractRuleFactory__T], typing.List[_FieldAbstractRuleFactory__T]]: ...
+    def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.MutableSequence[_FieldAbstractRuleFactory__T], typing.MutableSequence[_FieldAbstractRuleFactory__T]]: ...
 
 _SymmetricFieldGaussIntegrator__T = typing.TypeVar('_SymmetricFieldGaussIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class SymmetricFieldGaussIntegrator(FieldGaussIntegrator[_SymmetricFieldGaussIntegrator__T], typing.Generic[_SymmetricFieldGaussIntegrator__T]):
@@ -298,9 +308,9 @@ class SymmetricFieldGaussIntegrator(FieldGaussIntegrator[_SymmetricFieldGaussInt
             2.0
     """
     @typing.overload
-    def __init__(self, tArray: typing.List[_SymmetricFieldGaussIntegrator__T], tArray2: typing.List[_SymmetricFieldGaussIntegrator__T]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_SymmetricFieldGaussIntegrator__T], jpype.JArray], tArray2: typing.Union[typing.List[_SymmetricFieldGaussIntegrator__T], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, pair: org.hipparchus.util.Pair[typing.List[_SymmetricFieldGaussIntegrator__T], typing.List[_SymmetricFieldGaussIntegrator__T]]): ...
+    def __init__(self, pair: org.hipparchus.util.Pair[typing.Union[typing.List[_SymmetricFieldGaussIntegrator__T], jpype.JArray], typing.Union[typing.List[_SymmetricFieldGaussIntegrator__T], jpype.JArray]]): ...
     def integrate(self, calculusFieldUnivariateFunction: org.hipparchus.analysis.CalculusFieldUnivariateFunction[_SymmetricFieldGaussIntegrator__T]) -> _SymmetricFieldGaussIntegrator__T: ...
 
 class SymmetricGaussIntegrator(GaussIntegrator):
@@ -311,18 +321,18 @@ class SymmetricGaussIntegrator(GaussIntegrator):
         assuming that the integral is symmetric about 0. This allows to reduce numerical errors.
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, pair: org.hipparchus.util.Pair[typing.List[float], typing.List[float]]): ...
+    def __init__(self, pair: org.hipparchus.util.Pair[typing.Union[typing.List[float], jpype.JArray], typing.Union[typing.List[float], jpype.JArray]]): ...
     def integrate(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> float:
         """
             Returns an estimate of the integral of :code:`f(x) * w(x)`, where :code:`w` is a weight function that depends on the
             actual flavor of the Gauss integration scheme. The algorithm uses the points and associated weights, as passed to the
-            null.
+            :meth:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator.%3Cinit%3E`.
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator.integrate`Â in
-                classÂ :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator`
+                :meth:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator.integrate` in
+                class :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator`
         
             Parameters:
                 f (:class:`~org.hipparchus.analysis.UnivariateFunction`): Function to integrate.
@@ -384,7 +394,7 @@ class FieldLaguerreRuleFactory(FieldAbstractRuleFactory[_FieldLaguerreRuleFactor
             `Gauss-Laguerre quadrature (Wikipedia) <http://en.wikipedia.org/wiki/Gauss%E2%80%93Laguerre_quadrature>`
     """
     def __init__(self, field: org.hipparchus.Field[_FieldLaguerreRuleFactory__T]): ...
-    def computeRule(self, int: int) -> org.hipparchus.util.Pair[typing.List[_FieldLaguerreRuleFactory__T], typing.List[_FieldLaguerreRuleFactory__T]]: ...
+    def computeRule(self, int: int) -> org.hipparchus.util.Pair[typing.MutableSequence[_FieldLaguerreRuleFactory__T], typing.MutableSequence[_FieldLaguerreRuleFactory__T]]: ...
 
 _FieldLegendreRuleFactory__T = typing.TypeVar('_FieldLegendreRuleFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldLegendreRuleFactory(FieldAbstractRuleFactory[_FieldLegendreRuleFactory__T], typing.Generic[_FieldLegendreRuleFactory__T]):
@@ -400,7 +410,7 @@ class FieldLegendreRuleFactory(FieldAbstractRuleFactory[_FieldLegendreRuleFactor
             2.0
     """
     def __init__(self, field: org.hipparchus.Field[_FieldLegendreRuleFactory__T]): ...
-    def computeRule(self, int: int) -> org.hipparchus.util.Pair[typing.List[_FieldLegendreRuleFactory__T], typing.List[_FieldLegendreRuleFactory__T]]: ...
+    def computeRule(self, int: int) -> org.hipparchus.util.Pair[typing.MutableSequence[_FieldLegendreRuleFactory__T], typing.MutableSequence[_FieldLegendreRuleFactory__T]]: ...
 
 class HermiteRuleFactory(AbstractRuleFactory):
     """
@@ -440,7 +450,7 @@ class LegendreRuleFactory(AbstractRuleFactory):
     def __init__(self): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.analysis.integration.gauss")``.
 
     AbstractRuleFactory: typing.Type[AbstractRuleFactory]

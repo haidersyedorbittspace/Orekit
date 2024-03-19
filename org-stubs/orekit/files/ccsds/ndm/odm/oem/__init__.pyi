@@ -1,5 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import java.util.function
+import jpype
 import org.orekit.data
 import org.orekit.files.ccsds.ndm
 import org.orekit.files.ccsds.ndm.odm
@@ -17,9 +26,9 @@ import typing
 
 
 
-class EphemerisWriter(org.orekit.files.general.EphemerisFileWriter):
+class EphemerisOemWriter(org.orekit.files.general.EphemerisFileWriter):
     """
-    public class EphemerisWriter extends Object implements :class:`~org.orekit.files.general.EphemerisFileWriter`
+    public class EphemerisOemWriter extends :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFileWriter`
     
         An :class:`~org.orekit.files.general.EphemerisFileWriter` generating :class:`~org.orekit.files.ccsds.ndm.odm.oem.Oem`
         files.
@@ -28,10 +37,11 @@ class EphemerisWriter(org.orekit.files.general.EphemerisFileWriter):
             9.0
     
         Also see:
-            CCSDS 502.0-B-2 Orbit Data Messages, CCSDS 500.0-G-4 Navigation Data Definitions and Conventions,
+            :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.public.ccsds.org.Pubs.502x0b2c1.pdf`,
+            :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.public.ccsds.org.Pubs.500x0g4.pdf`,
             :class:`~org.orekit.files.ccsds.ndm.odm.oem.StreamingOemWriter`
     """
-    def __init__(self, oemWriter: 'OemWriter', header: org.orekit.files.ccsds.section.Header, oemMetadata: 'OemMetadata', fileFormat: org.orekit.files.ccsds.utils.FileFormat, string: str, int: int): ...
+    def __init__(self, oemWriter: 'OemWriter', odmHeader: org.orekit.files.ccsds.ndm.odm.OdmHeader, oemMetadata: 'OemMetadata', fileFormat: org.orekit.files.ccsds.utils.FileFormat, string: str, double: float, int: int): ...
     _write_0__C = typing.TypeVar('_write_0__C', bound=org.orekit.utils.TimeStampedPVCoordinates)  # <C>
     _write_0__S = typing.TypeVar('_write_0__S', bound=org.orekit.files.general.EphemerisFile.EphemerisSegment)  # <S>
     _write_1__C = typing.TypeVar('_write_1__C', bound=org.orekit.utils.TimeStampedPVCoordinates)  # <C>
@@ -46,7 +56,7 @@ class EphemerisWriter(org.orekit.files.general.EphemerisFileWriter):
 
 class InterpolationMethod(java.lang.Enum['InterpolationMethod']):
     """
-    public enum InterpolationMethod extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.oem.InterpolationMethod`>
+    public enum InterpolationMethod extends :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.oem.InterpolationMethod`>
     
         OEM interpolation method.
     """
@@ -66,20 +76,20 @@ class InterpolationMethod(java.lang.Enum['InterpolationMethod']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['InterpolationMethod']:
+    def values() -> typing.MutableSequence['InterpolationMethod']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -97,9 +107,9 @@ class InterpolationMethod(java.lang.Enum['InterpolationMethod']):
         """
         ...
 
-class Oem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.section.Header, 'OemSegment'], org.orekit.files.general.EphemerisFile[org.orekit.utils.TimeStampedPVCoordinates, 'OemSegment']):
+class Oem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.ndm.odm.OdmHeader, 'OemSegment'], org.orekit.files.general.EphemerisFile[org.orekit.utils.TimeStampedPVCoordinates, 'OemSegment']):
     """
-    public class Oem extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<:class:`~org.orekit.files.ccsds.section.Header`,:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemSegment`> implements :class:`~org.orekit.files.general.EphemerisFile`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`,:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemSegment`>
+    public class Oem extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<:class:`~org.orekit.files.ccsds.ndm.odm.OdmHeader`, :class:`~org.orekit.files.ccsds.ndm.odm.oem.OemSegment`> implements :class:`~org.orekit.files.general.EphemerisFile`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`, :class:`~org.orekit.files.ccsds.ndm.odm.oem.OemSegment`>
     
         This class stores all the information of the OEM File parsed by OEMParser.
     
@@ -111,7 +121,7 @@ class Oem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     ROOT: typing.ClassVar[str] = ...
     """
-    public static final String ROOT
+    public static final :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ROOT
     
         Root element for XML files.
     
@@ -122,7 +132,7 @@ class Oem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     FORMAT_VERSION_KEY: typing.ClassVar[str] = ...
     """
-    public static final String FORMAT_VERSION_KEY
+    public static final :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` FORMAT_VERSION_KEY
     
         Key for format version.
     
@@ -131,7 +141,7 @@ class Oem(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     
     
     """
-    def __init__(self, header: org.orekit.files.ccsds.section.Header, list: java.util.List['OemSegment'], iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext, double: float): ...
+    def __init__(self, odmHeader: org.orekit.files.ccsds.ndm.odm.OdmHeader, list: java.util.List['OemSegment'], iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext, double: float): ...
     def checkTimeSystems(self) -> None:
         """
             Check that, according to the CCSDS standard, every OEMBlock has the same time system.
@@ -185,9 +195,9 @@ class OemData(org.orekit.files.ccsds.section.CommentsContainer, org.orekit.files
     def getCovarianceMatrices(self) -> java.util.List[org.orekit.files.ccsds.ndm.odm.CartesianCovariance]: ...
     def getEphemeridesDataLines(self) -> java.util.List[org.orekit.utils.TimeStampedPVCoordinates]: ...
 
-class OemMetadata(org.orekit.files.ccsds.ndm.odm.CommonMetadata):
+class OemMetadata(org.orekit.files.ccsds.ndm.odm.OdmCommonMetadata):
     """
-    public class OemMetadata extends :class:`~org.orekit.files.ccsds.ndm.odm.CommonMetadata`
+    public class OemMetadata extends :class:`~org.orekit.files.ccsds.ndm.odm.OdmCommonMetadata`
     
         Metadata for Orbit Ephemeris Messages.
     
@@ -325,8 +335,8 @@ class OemMetadata(org.orekit.files.ccsds.ndm.odm.CommonMetadata):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.ndm.odm.CommonMetadata.validate`Â in
-                classÂ :class:`~org.orekit.files.ccsds.ndm.odm.CommonMetadata`
+                :meth:`~org.orekit.files.ccsds.ndm.odm.OdmCommonMetadata.validate` in
+                class :class:`~org.orekit.files.ccsds.ndm.odm.OdmCommonMetadata`
         
             Parameters:
                 version (double): format version
@@ -337,7 +347,7 @@ class OemMetadata(org.orekit.files.ccsds.ndm.odm.CommonMetadata):
 
 class OemMetadataKey(java.lang.Enum['OemMetadataKey']):
     """
-    public enum OemMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemMetadataKey`>
+    public enum OemMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.oem.OemMetadata` entries.
     
@@ -377,20 +387,20 @@ class OemMetadataKey(java.lang.Enum['OemMetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['OemMetadataKey']:
+    def values() -> typing.MutableSequence['OemMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -410,7 +420,7 @@ class OemMetadataKey(java.lang.Enum['OemMetadataKey']):
 
 class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.orekit.files.general.EphemerisFileParser[Oem]):
     """
-    public class OemParser extends :class:`~org.orekit.files.ccsds.ndm.odm.OdmParser`<:class:`~org.orekit.files.ccsds.ndm.odm.oem.Oem`,:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemParser`> implements :class:`~org.orekit.files.general.EphemerisFileParser`<:class:`~org.orekit.files.ccsds.ndm.odm.oem.Oem`>
+    public class OemParser extends :class:`~org.orekit.files.ccsds.ndm.odm.OdmParser`<:class:`~org.orekit.files.ccsds.ndm.odm.oem.Oem`, :class:`~org.orekit.files.ccsds.ndm.odm.oem.OemParser`> implements :class:`~org.orekit.files.general.EphemerisFileParser`<:class:`~org.orekit.files.ccsds.ndm.odm.oem.Oem`>
     
         A parser for the CCSDS OEM (Orbit Ephemeris Message).
     
@@ -422,14 +432,14 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
         Since:
             6.1
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate, double: float, int: int, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate, double: float, int: int, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def build(self) -> Oem:
         """
             Build the file from parsed entries.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.build`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.build` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
         
             Returns:
                 parsed file
@@ -442,8 +452,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Finalize data after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -456,8 +466,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Finalize header after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -470,8 +480,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Finalize metadata after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -479,13 +489,13 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
         
         """
         ...
-    def getHeader(self) -> org.orekit.files.ccsds.section.Header:
+    def getHeader(self) -> org.orekit.files.ccsds.ndm.odm.OdmHeader:
         """
             Get file header to fill.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 file header to fill
@@ -498,8 +508,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Acknowledge data parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -512,8 +522,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Acknowledge header parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -526,8 +536,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Acknowledge metada parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -540,8 +550,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Parse an ephemeris file from a data source.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFileParser.parse`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFileParser`
+                :meth:`~org.orekit.files.general.EphemerisFileParser.parse` in
+                interface :class:`~org.orekit.files.general.EphemerisFileParser`
         
             Parameters:
                 source (:class:`~org.orekit.data.DataSource`): source providing the data to parse
@@ -557,8 +567,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Prepare data for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -571,8 +581,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Prepare header for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -585,8 +595,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Prepare metadata for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -599,8 +609,8 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
             Reset parser to initial state before parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.reset`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
+                :meth:`~org.orekit.files.ccsds.utils.lexical.MessageParser.reset` in
+                interface :class:`~org.orekit.files.ccsds.utils.lexical.MessageParser`
         
             Parameters:
                 fileFormat (:class:`~org.orekit.files.ccsds.utils.FileFormat`): format of the file ready to be parsed
@@ -611,7 +621,7 @@ class OemParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Oem, 'OemParser'], org.
 
 class OemSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphemeris[org.orekit.utils.TimeStampedPVCoordinates, 'OemSegment']):
     """
-    public class OemSatelliteEphemeris extends Object implements :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`,:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemSegment`>
+    public class OemSatelliteEphemeris extends :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`, :class:`~org.orekit.files.ccsds.ndm.odm.oem.OemSegment`>
     
         OEM ephemeris blocks for a single satellite.
     
@@ -624,8 +634,8 @@ class OemSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphe
             Get the satellite ID. The satellite ID is unique only within the same ephemeris file.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getId`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
+                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getId` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
         
             Returns:
                 the satellite's ID, never :code:`null`.
@@ -638,12 +648,12 @@ class OemSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphe
             Get the standard gravitational parameter for the satellite.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getMu`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
+                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getMu` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
         
             Returns:
                 the gravitational parameter used in :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getPropagator`, in
-                mÃ‚Â³/sÃ‚Â².
+                m³/s².
         
         
         """
@@ -656,8 +666,8 @@ class OemSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphe
             The date returned by this method is equivalent to :code:`getPropagator().getMinDate()`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getStart`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
+                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getStart` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
         
             Returns:
                 ephemeris start date.
@@ -672,8 +682,8 @@ class OemSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphe
             The date returned by this method is equivalent to :code:`getPropagator().getMaxDate()`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getStop`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
+                :meth:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris.getStop` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.SatelliteEphemeris`
         
             Returns:
                 ephemeris end date.
@@ -684,7 +694,7 @@ class OemSatelliteEphemeris(org.orekit.files.general.EphemerisFile.SatelliteEphe
 
 class OemSegment(org.orekit.files.ccsds.section.Segment[OemMetadata, OemData], org.orekit.files.general.EphemerisFile.EphemerisSegment[org.orekit.utils.TimeStampedPVCoordinates]):
     """
-    public class OemSegment extends :class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemMetadata`,:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemData`> implements :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`>
+    public class OemSegment extends :class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemMetadata`, :class:`~org.orekit.files.ccsds.ndm.odm.oem.OemData`> implements :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`<:class:`~org.orekit.utils.TimeStampedPVCoordinates`>
     
         The Ephemerides Blocks class contain metadata, the list of ephemerides data lines and optional covariance matrices (and
         their metadata). The reason for which the ephemerides have been separated into blocks is that the ephemerides of two
@@ -700,8 +710,8 @@ class OemSegment(org.orekit.files.ccsds.section.Segment[OemMetadata, OemData], o
             valid.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getAvailableDerivatives`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getAvailableDerivatives` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 a value indicating if the file contains velocity and/or acceleration data.
@@ -717,8 +727,8 @@ class OemSegment(org.orekit.files.ccsds.section.Segment[OemMetadata, OemData], o
             :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getCoordinates`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getFrame`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getFrame` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 the reference frame for this segment. Never :code:`null`.
@@ -740,8 +750,8 @@ class OemSegment(org.orekit.files.ccsds.section.Segment[OemMetadata, OemData], o
             pseudo-inertial.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getInertialFrame`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getInertialFrame` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 an reference frame that is inertial, i.e. :meth:`~org.orekit.frames.Frame.isPseudoInertial` is :code:`true`. May be the
@@ -755,8 +765,8 @@ class OemSegment(org.orekit.files.ccsds.section.Segment[OemMetadata, OemData], o
             Get the number of samples to use in interpolation.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getInterpolationSamples`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getInterpolationSamples` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 the number of points to use for interpolation.
@@ -769,12 +779,12 @@ class OemSegment(org.orekit.files.ccsds.section.Segment[OemMetadata, OemData], o
             Get the standard gravitational parameter for the satellite.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getMu`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getMu` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 the gravitational parameter used in :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getPropagator`, in
-                mÃ‚Â³/sÃ‚Â².
+                m³/s².
         
         
         """
@@ -786,8 +796,8 @@ class OemSegment(org.orekit.files.ccsds.section.Segment[OemMetadata, OemData], o
             The date returned by this method is equivalent to :code:`getPropagator().getMinDate()`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getStart`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getStart` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 ephemeris segment start date.
@@ -802,8 +812,8 @@ class OemSegment(org.orekit.files.ccsds.section.Segment[OemMetadata, OemData], o
             The date returned by this method is equivalent to :code:`getPropagator().getMaxDate()`.
         
             Specified by:
-                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getStop`Â in
-                interfaceÂ :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
+                :meth:`~org.orekit.files.general.EphemerisFile.EphemerisSegment.getStop` in
+                interface :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`
         
             Returns:
                 ephemeris segment end date.
@@ -812,9 +822,9 @@ class OemSegment(org.orekit.files.ccsds.section.Segment[OemMetadata, OemData], o
         """
         ...
 
-class OemWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[org.orekit.files.ccsds.section.Header, OemSegment, Oem]):
+class OemWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[org.orekit.files.ccsds.ndm.odm.OdmHeader, OemSegment, Oem]):
     """
-    public class OemWriter extends :class:`~org.orekit.files.ccsds.utils.generation.AbstractMessageWriter`<:class:`~org.orekit.files.ccsds.section.Header`,:class:`~org.orekit.files.ccsds.ndm.odm.oem.OemSegment`,:class:`~org.orekit.files.ccsds.ndm.odm.oem.Oem`>
+    public class OemWriter extends :class:`~org.orekit.files.ccsds.utils.generation.AbstractMessageWriter`<:class:`~org.orekit.files.ccsds.ndm.odm.OdmHeader`, :class:`~org.orekit.files.ccsds.ndm.odm.oem.OemSegment`, :class:`~org.orekit.files.ccsds.ndm.odm.oem.Oem`>
     
         A writer for Orbit Ephemeris Message (OEM) files.
     
@@ -842,7 +852,8 @@ class OemWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[or
             9.0
     
         Also see:
-            CCSDS 502.0-B-2 Orbit Data Messages, CCSDS 500.0-G-4 Navigation Data Definitions and Conventions,
+            :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.public.ccsds.org.Pubs.502x0b2c1.pdf`,
+            :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.public.ccsds.org.Pubs.500x0g4.pdf`,
             :class:`~org.orekit.files.ccsds.ndm.odm.oem.StreamingOemWriter`
     """
     CCSDS_OEM_VERS: typing.ClassVar[float] = ...
@@ -858,7 +869,7 @@ class OemWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[or
     """
     DEFAULT_FILE_NAME: typing.ClassVar[str] = ...
     """
-    public static final String DEFAULT_FILE_NAME
+    public static final :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_FILE_NAME
     
         Default file name for error messages.
     
@@ -879,25 +890,24 @@ class OemWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[or
     
     """
     def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate): ...
-    def writeSegmentContent(self, generator: org.orekit.files.ccsds.utils.generation.Generator, double: float, oemSegment: OemSegment) -> None: ...
 
 class StreamingOemWriter(java.lang.AutoCloseable):
     """
-    public class StreamingOemWriter extends Object implements AutoCloseable
+    public class StreamingOemWriter extends :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.docs.oracle.com.javase.8.docs.api.java.lang.AutoCloseable?is`
     
         A writer for OEM files.
     
         Each instance corresponds to a single OEM file. A new OEM ephemeris segment is started by calling
         :meth:`~org.orekit.files.ccsds.ndm.odm.oem.StreamingOemWriter.newSegment`.
     
-        This class can be used as a step handler for a :class:`~org.orekit.propagation.Propagator`.
+        The segments returned by this class can be used as step handlers for a :class:`~org.orekit.propagation.Propagator`.
     
         .. code-block: java
         
          Propagator propagator = ...; // pre-configured propagator
          OEMWriter  aemWriter  = ...; // pre-configured writer
            try (Generator out = ...;  // set-up output stream
-                StreamingOemWriter sw = new StreamingOemWriter(out, oemWriter)) { // set-up streaming writer
+                StreamingOemWriter sw = new StreamingOemWriter(out, oemWriter, header, metadata)) { // set-up streaming writer
         
              // write segment 1
              propagator.getMultiplexer().add(step, sw.newSegment());
@@ -914,15 +924,16 @@ class StreamingOemWriter(java.lang.AutoCloseable):
          
     
         Also see:
-            CCSDS 502.0-B-2 Orbit Data Messages, CCSDS 500.0-G-4 Navigation Data Definitions and Conventions,
+            :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.public.ccsds.org.Pubs.502x0b2c1.pdf`,
+            :class:`~org.orekit.files.ccsds.ndm.odm.oem.https:.public.ccsds.org.Pubs.500x0g4.pdf`,
             :class:`~org.orekit.files.ccsds.ndm.odm.oem.OemWriter`
     """
     @typing.overload
-    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, oemWriter: OemWriter, header: org.orekit.files.ccsds.section.Header, oemMetadata: OemMetadata): ...
+    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, oemWriter: OemWriter, odmHeader: org.orekit.files.ccsds.ndm.odm.OdmHeader, oemMetadata: OemMetadata): ...
     @typing.overload
-    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, oemWriter: OemWriter, header: org.orekit.files.ccsds.section.Header, oemMetadata: OemMetadata, boolean: bool): ...
+    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, oemWriter: OemWriter, odmHeader: org.orekit.files.ccsds.ndm.odm.OdmHeader, oemMetadata: OemMetadata, boolean: bool): ...
     @typing.overload
-    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, oemWriter: OemWriter, header: org.orekit.files.ccsds.section.Header, oemMetadata: OemMetadata, boolean: bool, boolean2: bool): ...
+    def __init__(self, generator: org.orekit.files.ccsds.utils.generation.Generator, oemWriter: OemWriter, odmHeader: org.orekit.files.ccsds.ndm.odm.OdmHeader, oemMetadata: OemMetadata, boolean: bool, boolean2: bool): ...
     def close(self) -> None: ...
     def newSegment(self) -> 'StreamingOemWriter.SegmentWriter':
         """
@@ -944,10 +955,10 @@ class StreamingOemWriter(java.lang.AutoCloseable):
         def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate, double: float) -> None: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm.odm.oem")``.
 
-    EphemerisWriter: typing.Type[EphemerisWriter]
+    EphemerisOemWriter: typing.Type[EphemerisOemWriter]
     InterpolationMethod: typing.Type[InterpolationMethod]
     Oem: typing.Type[Oem]
     OemData: typing.Type[OemData]

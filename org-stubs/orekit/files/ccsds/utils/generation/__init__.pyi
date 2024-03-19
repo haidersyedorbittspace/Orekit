@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import org.orekit.files.ccsds.definitions
@@ -12,7 +19,7 @@ import typing
 
 class Generator(java.lang.AutoCloseable):
     """
-    public interface Generator extends AutoCloseable
+    public interface Generator extends :class:`~org.orekit.files.ccsds.utils.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.AutoCloseable?is`
     
         Generation interface for CCSDS messages.
     
@@ -20,6 +27,23 @@ class Generator(java.lang.AutoCloseable):
             11.0
     """
     def close(self) -> None: ...
+    def dateToCalendarString(self, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate) -> str:
+        """
+            Convert a date to calendar string value with high precision.
+        
+            Parameters:
+                converter (:class:`~org.orekit.files.ccsds.definitions.TimeConverter`): converter for dates
+                date (:class:`~org.orekit.time.AbsoluteDate`): date to write
+        
+            Returns:
+                date as a calendar string
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
     @typing.overload
     def dateToString(self, int: int, int2: int, int3: int, int4: int, int5: int, double: float) -> str:
         """
@@ -49,7 +73,7 @@ class Generator(java.lang.AutoCloseable):
                 date (:class:`~org.orekit.time.AbsoluteDate`): date to write
         
             Returns:
-                date as a string
+                date as a string (may be either a relative date or a calendar date)
         
         """
         ...
@@ -98,7 +122,7 @@ class Generator(java.lang.AutoCloseable):
             Convert a SI unit name to a CCSDS name.
         
             Parameters:
-                siName (String): si unit name
+                siName (:class:`~org.orekit.files.ccsds.utils.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): si unit name
         
             Returns:
                 CCSDS name for the unit
@@ -124,7 +148,7 @@ class Generator(java.lang.AutoCloseable):
     @typing.overload
     def writeEntry(self, string: str, list: java.util.List[str], boolean: bool) -> None: ...
     @typing.overload
-    def writeEntry(self, string: str, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> None: ...
+    def writeEntry(self, string: str, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool, boolean2: bool) -> None: ...
     @typing.overload
     def writeRawData(self, char: str) -> None: ...
     @typing.overload
@@ -135,13 +159,52 @@ _MessageWriter__S = typing.TypeVar('_MessageWriter__S', bound=org.orekit.files.c
 _MessageWriter__F = typing.TypeVar('_MessageWriter__F', bound=org.orekit.files.ccsds.ndm.NdmConstituent)  # <F>
 class MessageWriter(typing.Generic[_MessageWriter__H, _MessageWriter__S, _MessageWriter__F]):
     """
-    public interface MessageWriter<H extends :class:`~org.orekit.files.ccsds.section.Header`,S extends :class:`~org.orekit.files.ccsds.section.Segment`<?,?>,F extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<H,S>>
+    public interface MessageWriter<H extends :class:`~org.orekit.files.ccsds.section.Header`, S extends :class:`~org.orekit.files.ccsds.section.Segment`<?, ?>, F extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<H, S>>
     
         Interface for writing Navigation Data Message (NDM) files.
     
         Since:
             11.0
     """
+    def getFormatVersionKey(self) -> str:
+        """
+            Get key for format version.
+        
+            Returns:
+                key for format version
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def getRoot(self) -> str:
+        """
+            Get root element for XML files.
+        
+            Returns:
+                root element for XML files
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def getVersion(self) -> float:
+        """
+            Get current format version.
+        
+            Returns:
+                current format version
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
     def writeFooter(self, generator: Generator) -> None: ...
     def writeHeader(self, generator: Generator, h: _MessageWriter__H) -> None: ...
     def writeMessage(self, generator: Generator, f: _MessageWriter__F) -> None: ...
@@ -149,23 +212,41 @@ class MessageWriter(typing.Generic[_MessageWriter__H, _MessageWriter__S, _Messag
 
 class AbstractGenerator(Generator):
     """
-    public abstract class AbstractGenerator extends Object implements :class:`~org.orekit.files.ccsds.utils.generation.Generator`
+    public abstract class AbstractGenerator extends :class:`~org.orekit.files.ccsds.utils.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.generation.Generator`
     
         Base class for both Key-Value Notation and eXtended Markup Language generators for CCSDS messages.
     
         Since:
             11.0
     """
-    def __init__(self, appendable: java.lang.Appendable, string: str, boolean: bool): ...
+    def __init__(self, appendable: java.lang.Appendable, string: str, double: float, boolean: bool): ...
     def close(self) -> None: ...
+    def dateToCalendarString(self, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate) -> str:
+        """
+            Convert a date to calendar string value with high precision.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.dateToCalendarString` in
+                interface :class:`~org.orekit.files.ccsds.utils.generation.Generator`
+        
+            Parameters:
+                converter (:class:`~org.orekit.files.ccsds.definitions.TimeConverter`): converter for dates
+                date (:class:`~org.orekit.time.AbsoluteDate`): date to write
+        
+            Returns:
+                date as a calendar string
+        
+        
+        """
+        ...
     @typing.overload
     def dateToString(self, int: int, int2: int, int3: int, int4: int, int5: int, double: float) -> str:
         """
             Convert a date to string value with high precision.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.dateToString`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.generation.Generator`
+                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.dateToString` in
+                interface :class:`~org.orekit.files.ccsds.utils.generation.Generator`
         
             Parameters:
                 year (int): year
@@ -187,15 +268,15 @@ class AbstractGenerator(Generator):
             Convert a date to string value with high precision.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.dateToString`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.generation.Generator`
+                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.dateToString` in
+                interface :class:`~org.orekit.files.ccsds.utils.generation.Generator`
         
             Parameters:
                 converter (:class:`~org.orekit.files.ccsds.definitions.TimeConverter`): converter for dates
                 date (:class:`~org.orekit.time.AbsoluteDate`): date to write
         
             Returns:
-                date as a string
+                date as a string (may be either a relative date or a calendar date)
         
         """
         ...
@@ -207,8 +288,8 @@ class AbstractGenerator(Generator):
             STEP = 1.25000000000000000 so we try a few simple formats first and fall back to scientific notation if it doesn't work.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.doubleToString`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.generation.Generator`
+                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.doubleToString` in
+                interface :class:`~org.orekit.files.ccsds.utils.generation.Generator`
         
             Parameters:
                 value (double): value to format
@@ -226,8 +307,8 @@ class AbstractGenerator(Generator):
             Get the name of the output (for error messages).
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.getOutputName`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.generation.Generator`
+                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.getOutputName` in
+                interface :class:`~org.orekit.files.ccsds.utils.generation.Generator`
         
             Returns:
                 name of the output
@@ -241,11 +322,11 @@ class AbstractGenerator(Generator):
             Convert a SI unit name to a CCSDS name.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.siToCcsdsName`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.generation.Generator`
+                :meth:`~org.orekit.files.ccsds.utils.generation.Generator.siToCcsdsName` in
+                interface :class:`~org.orekit.files.ccsds.utils.generation.Generator`
         
             Parameters:
-                siName (String): si unit name
+                siName (:class:`~org.orekit.files.ccsds.utils.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): si unit name
         
             Returns:
                 CCSDS name for the unit
@@ -269,7 +350,7 @@ class AbstractGenerator(Generator):
     @typing.overload
     def writeEntry(self, string: str, list: java.util.List[str], boolean: bool) -> None: ...
     @typing.overload
-    def writeEntry(self, string: str, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> None: ...
+    def writeEntry(self, string: str, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool, boolean2: bool) -> None: ...
     @typing.overload
     def writeRawData(self, char: str) -> None: ...
     @typing.overload
@@ -293,7 +374,7 @@ _AbstractMessageWriter__S = typing.TypeVar('_AbstractMessageWriter__S', bound=or
 _AbstractMessageWriter__F = typing.TypeVar('_AbstractMessageWriter__F', bound=org.orekit.files.ccsds.ndm.NdmConstituent)  # <F>
 class AbstractMessageWriter(MessageWriter[_AbstractMessageWriter__H, _AbstractMessageWriter__S, _AbstractMessageWriter__F], typing.Generic[_AbstractMessageWriter__H, _AbstractMessageWriter__S, _AbstractMessageWriter__F]):
     """
-    public abstract class AbstractMessageWriter<H extends :class:`~org.orekit.files.ccsds.section.Header`,S extends :class:`~org.orekit.files.ccsds.section.Segment`<?,?>,F extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<H,S>> extends Object implements :class:`~org.orekit.files.ccsds.utils.generation.MessageWriter`<H,S,F>
+    public abstract class AbstractMessageWriter<H extends :class:`~org.orekit.files.ccsds.section.Header`, S extends :class:`~org.orekit.files.ccsds.section.Segment`<?, ?>, F extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<H, S>> extends :class:`~org.orekit.files.ccsds.utils.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.generation.MessageWriter`<H, S, F>
     
         Base class for Navigation Data Message (NDM) files.
     
@@ -302,7 +383,7 @@ class AbstractMessageWriter(MessageWriter[_AbstractMessageWriter__H, _AbstractMe
     """
     DEFAULT_ORIGINATOR: typing.ClassVar[str] = ...
     """
-    public static final String DEFAULT_ORIGINATOR
+    public static final :class:`~org.orekit.files.ccsds.utils.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_ORIGINATOR
     
         Default value for :meth:`~org.orekit.files.ccsds.section.HeaderKey.ORIGINATOR`.
     
@@ -332,12 +413,54 @@ class AbstractMessageWriter(MessageWriter[_AbstractMessageWriter__H, _AbstractMe
         
         """
         ...
+    def getFormatVersionKey(self) -> str:
+        """
+            Get key for format version.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.generation.MessageWriter.getFormatVersionKey` in
+                interface :class:`~org.orekit.files.ccsds.utils.generation.MessageWriter`
+        
+            Returns:
+                key for format version
+        
+        
+        """
+        ...
+    def getRoot(self) -> str:
+        """
+            Get root element for XML files.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.generation.MessageWriter.getRoot` in
+                interface :class:`~org.orekit.files.ccsds.utils.generation.MessageWriter`
+        
+            Returns:
+                root element for XML files
+        
+        
+        """
+        ...
     def getTimeConverter(self) -> org.orekit.files.ccsds.definitions.TimeConverter:
         """
             Get the current time converter.
         
             Returns:
                 current time converter
+        
+        
+        """
+        ...
+    def getVersion(self) -> float:
+        """
+            Get current format version.
+        
+            Specified by:
+                :meth:`~org.orekit.files.ccsds.utils.generation.MessageWriter.getVersion` in
+                interface :class:`~org.orekit.files.ccsds.utils.generation.MessageWriter`
+        
+            Returns:
+                current format version
         
         
         """
@@ -355,7 +478,6 @@ class AbstractMessageWriter(MessageWriter[_AbstractMessageWriter__H, _AbstractMe
     def writeFooter(self, generator: Generator) -> None: ...
     def writeHeader(self, generator: Generator, h: _AbstractMessageWriter__H) -> None: ...
     def writeSegment(self, generator: Generator, s2: _AbstractMessageWriter__S) -> None: ...
-    def writeSegmentContent(self, generator: Generator, double: float, s2: _AbstractMessageWriter__S) -> None: ...
 
 class KvnGenerator(AbstractGenerator):
     """
@@ -366,13 +488,13 @@ class KvnGenerator(AbstractGenerator):
         Since:
             11.0
     """
-    def __init__(self, appendable: java.lang.Appendable, int: int, string: str, int2: int): ...
+    def __init__(self, appendable: java.lang.Appendable, int: int, string: str, double: float, int2: int): ...
     def endMessage(self, string: str) -> None:
         """
             End CCSDS message.
         
             Parameters:
-                root (String): root element for XML files
+                root (:class:`~org.orekit.files.ccsds.utils.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): root element for XML files
         
         
         """
@@ -404,7 +526,7 @@ class KvnGenerator(AbstractGenerator):
     @typing.overload
     def writeEntry(self, string: str, list: java.util.List[str], boolean: bool) -> None: ...
     @typing.overload
-    def writeEntry(self, string: str, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> None: ...
+    def writeEntry(self, string: str, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool, boolean2: bool) -> None: ...
     @typing.overload
     def writeEntry(self, string: str, string2: str, unit: org.orekit.utils.units.Unit, boolean: bool) -> None: ...
 
@@ -430,7 +552,7 @@ class XmlGenerator(AbstractGenerator):
     """
     UNITS: typing.ClassVar[str] = ...
     """
-    public static final String UNITS
+    public static final :class:`~org.orekit.files.ccsds.utils.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` UNITS
     
         Name of the units attribute.
     
@@ -439,7 +561,21 @@ class XmlGenerator(AbstractGenerator):
     
     
     """
-    def __init__(self, appendable: java.lang.Appendable, int: int, string: str, boolean: bool): ...
+    NDM_XML_V3_SCHEMA_LOCATION: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.files.ccsds.utils.generation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` NDM_XML_V3_SCHEMA_LOCATION
+    
+        NDM/XML version 3 location.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, appendable: java.lang.Appendable, int: int, string: str, double: float, boolean: bool, string2: str): ...
     def endMessage(self, string: str) -> None: ...
     def enterSection(self, string: str) -> None: ...
     def exitSection(self) -> str: ...
@@ -468,14 +604,14 @@ class XmlGenerator(AbstractGenerator):
     @typing.overload
     def writeEntry(self, string: str, list: java.util.List[str], boolean: bool) -> None: ...
     @typing.overload
-    def writeEntry(self, string: str, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> None: ...
+    def writeEntry(self, string: str, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool, boolean2: bool) -> None: ...
     @typing.overload
     def writeEntry(self, string: str, string2: str, unit: org.orekit.utils.units.Unit, boolean: bool) -> None: ...
     def writeOneAttributeElement(self, string: str, string2: str, string3: str, string4: str) -> None: ...
     def writeTwoAttributesElement(self, string: str, string2: str, string3: str, string4: str, string5: str, string6: str) -> None: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.utils.generation")``.
 
     AbstractGenerator: typing.Type[AbstractGenerator]

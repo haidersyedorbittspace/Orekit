@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
+import jpype
 import org.hipparchus.distribution.continuous
 import org.hipparchus.distribution.discrete
 import org.hipparchus.distribution.multivariate
@@ -11,7 +19,7 @@ import typing
 _EnumeratedDistribution__T = typing.TypeVar('_EnumeratedDistribution__T')  # <T>
 class EnumeratedDistribution(java.io.Serializable, typing.Generic[_EnumeratedDistribution__T]):
     """
-    public class EnumeratedDistribution<T> extends Object implements Serializable
+    public class EnumeratedDistribution<T> extends :class:`~org.hipparchus.distribution.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.distribution.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         A generic implementation of a ` discrete probability distribution (Wikipedia)
         <http://en.wikipedia.org/wiki/Probability_distribution#Discrete_probability_distribution>` over a finite sample space,
@@ -32,7 +40,7 @@ class EnumeratedDistribution(java.io.Serializable, typing.Generic[_EnumeratedDis
     """
     def __init__(self, list: java.util.List[org.hipparchus.util.Pair[_EnumeratedDistribution__T, float]]): ...
     @staticmethod
-    def checkAndNormalize(doubleArray: typing.List[float]) -> typing.List[float]:
+    def checkAndNormalize(doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Checks to make sure that weights is neither null nor empty and contains only non-negative, finite, non-NaN values and if
             necessary normalizes it to sum to 1.
@@ -176,7 +184,7 @@ class IntegerDistribution:
             Returns:
                 the value of the probability mass function at :code:`x`
         
-        double probability(int x0, int x1) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double probability (int x0, int x1) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             For a random variable :code:`X` whose values are distributed according to this distribution, this method returns
             :code:`P(x0 < X <= x1)`.
@@ -207,7 +215,7 @@ class MultivariateRealDistribution:
         This is based largely on the RealDistribution interface, but cumulative distribution functions are not required because
         they are often quite difficult to compute for multivariate distributions.
     """
-    def density(self, doubleArray: typing.List[float]) -> float:
+    def density(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Returns the probability density function (PDF) of this distribution evaluated at the specified point :code:`x`. In
             general, the PDF is the derivative of the cumulative distribution function. If the derivative does not exist at
@@ -245,14 +253,14 @@ class MultivariateRealDistribution:
         """
         ...
     @typing.overload
-    def sample(self) -> typing.List[float]:
+    def sample(self) -> typing.MutableSequence[float]:
         """
             Generates a random value vector sampled from this distribution.
         
             Returns:
                 a random value vector.
         
-        double[][] sample(int sampleSize) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double[][] sample (int sampleSize) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Generates a list of a random value vectors from the distribution.
         
@@ -272,7 +280,7 @@ class MultivariateRealDistribution:
         """
         ...
     @typing.overload
-    def sample(self, int: int) -> typing.List[typing.List[float]]: ...
+    def sample(self, int: int) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
 
 class RealDistribution:
     """
@@ -393,7 +401,7 @@ class RealDistribution:
     def probability(self, double: float, double2: float) -> float: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.distribution")``.
 
     EnumeratedDistribution: typing.Type[EnumeratedDistribution]

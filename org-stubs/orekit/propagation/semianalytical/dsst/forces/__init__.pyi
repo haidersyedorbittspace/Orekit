@@ -1,4 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
+import java.util.stream
+import jpype
 import org.hipparchus
 import org.orekit.attitudes
 import org.orekit.bodies
@@ -17,9 +26,9 @@ import typing
 
 
 
-class DSSTForceModel:
+class DSSTForceModel(org.orekit.utils.ParameterDriversProvider, org.orekit.propagation.events.EventDetectorsProvider):
     """
-    public interface DSSTForceModel
+    public interface DSSTForceModel extends :class:`~org.orekit.utils.ParameterDriversProvider`, :class:`~org.orekit.propagation.events.EventDetectorsProvider`
     
         This interface represents a force modifying spacecraft motion for a
         :class:`~org.orekit.propagation.semianalytical.dsst.DSSTPropagator`.
@@ -39,40 +48,63 @@ class DSSTForceModel:
           2.  the :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.updateShortPeriodTerms` method, if
             osculating parameters are desired, on a sample of points within the last step.
     """
-    def getEventsDetectors(self) -> typing.List[org.orekit.propagation.events.EventDetector]:
+    _extractParameters_1__T = typing.TypeVar('_extractParameters_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def extractParameters(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
-            Get the discrete events related to the model.
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> typing.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]:
-        """
-            Get the discrete events related to the model.
+            Extract the proper parameter drivers' values from the array in input of the
+            :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.updateShortPeriodTerms` method. Parameters are
+            filtered given an input date.
         
             Parameters:
-                field (:class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field used by default
+                parameters (double[]): the input parameters array containing all span values of all drivers from which the parameter values at date date wants
+                    to be extracted
+                date (:class:`~org.orekit.time.AbsoluteDate`): the date
         
             Returns:
-                array of events detectors or null if the model is not related to any discrete events
+                the parameters given the date
+        
+        """
+        ...
+    @typing.overload
+    def extractParameters(self, tArray: typing.Union[typing.List[_extractParameters_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_extractParameters_1__T]) -> typing.MutableSequence[_extractParameters_1__T]:
+        """
+            Extract the proper parameter drivers' values from the array in input of the
+            :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.updateShortPeriodTerms` method. Parameters are
+            filtered given an input date.
+        
+            Parameters:
+                parameters (T[]): the input parameters array containing all span values of all drivers from which the parameter values at date date wants
+                    to be extracted
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): the date
+        
+            Returns:
+                the parameters given the date
         
         
         """
         ...
+    @typing.overload
+    def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    @typing.overload
+    def getEventDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    _getFieldEventDetectors_0__T = typing.TypeVar('_getFieldEventDetectors_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _getFieldEventDetectors_1__T = typing.TypeVar('_getFieldEventDetectors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_0__T], list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_0__T]]: ...
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_1__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_1__T]]: ...
     _getMeanElementRate_1__T = typing.TypeVar('_getMeanElementRate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.List[float]) -> typing.List[float]:
+    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements`): auxiliary elements related to the current orbit
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model.
         
             Returns:
                 the mean element rates dai/dt
@@ -80,14 +112,16 @@ class DSSTForceModel:
         """
         ...
     @typing.overload
-    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.List[_getMeanElementRate_1__T]) -> typing.List[_getMeanElementRate_1__T]:
+    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.Union[typing.List[_getMeanElementRate_1__T], jpype.JArray]) -> typing.MutableSequence[_getMeanElementRate_1__T]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements`<T> auxiliaryElements): auxiliary elements related to the current orbit
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParametersAtStateDate` on gradient converter.
         
             Returns:
                 the mean element rates dai/dt
@@ -95,38 +129,6 @@ class DSSTForceModel:
         
         """
         ...
-    _getParameters_1__T = typing.TypeVar('_getParameters_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getParameters(self) -> typing.List[float]:
-        """
-            Get force model parameters.
-        
-            Returns:
-                force model parameters
-        
-            Since:
-                9.0
-        
-        """
-        ...
-    @typing.overload
-    def getParameters(self, field: org.hipparchus.Field[_getParameters_1__T]) -> typing.List[_getParameters_1__T]:
-        """
-            Get force model parameters.
-        
-            Parameters:
-                field (:class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field to which the elements belong
-        
-            Returns:
-                force model parameters
-        
-            Since:
-                9.0
-        
-        
-        """
-        ...
-    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
@@ -163,9 +165,9 @@ class DSSTForceModel:
         ...
     _initializeShortPeriodTerms_1__T = typing.TypeVar('_initializeShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.List[float]) -> java.util.List['ShortPeriodTerms']: ...
+    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> java.util.List['ShortPeriodTerms']: ...
     @typing.overload
-    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.List[_initializeShortPeriodTerms_1__T]) -> java.util.List['FieldShortPeriodTerms'[_initializeShortPeriodTerms_1__T]]: ...
+    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.Union[typing.List[_initializeShortPeriodTerms_1__T], jpype.JArray]) -> java.util.List['FieldShortPeriodTerms'[_initializeShortPeriodTerms_1__T]]: ...
     def registerAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Register an attitude provider.
@@ -180,7 +182,7 @@ class DSSTForceModel:
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -189,10 +191,13 @@ class DSSTForceModel:
             :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.initializeShortPeriodTerms`.
         
             Parameters:
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model. The extract parameter method
+                    :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called in the method to
+                    select the right parameter corresponding to the mean state date.
                 meanStates (:class:`~org.orekit.propagation.SpacecraftState`...): mean states information: date, kinematics, attitude
         
-        <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms(T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
+        <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms (T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
         
             Update the short period terms.
         
@@ -201,14 +206,18 @@ class DSSTForceModel:
             :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.initializeShortPeriodTerms`.
         
             Parameters:
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParameters` on gradient converter. The extract
+                    parameter method :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called
+                    in the method to select the right parameter.
                 meanStates (:class:`~org.orekit.propagation.FieldSpacecraftState`<T>...): mean states information: date, kinematics, attitude
         
         
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 _FieldForceModelContext__T = typing.TypeVar('_FieldForceModelContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldForceModelContext(typing.Generic[_FieldForceModelContext__T]):
@@ -234,7 +243,7 @@ class FieldShortPeriodTerms(typing.Generic[_FieldShortPeriodTerms__T]):
         Also see:
             :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
     """
-    def getCoefficients(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldShortPeriodTerms__T], set: java.util.Set[str]) -> java.util.Map[str, typing.List[_FieldShortPeriodTerms__T]]: ...
+    def getCoefficients(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldShortPeriodTerms__T], set: java.util.Set[str]) -> java.util.Map[str, typing.MutableSequence[_FieldShortPeriodTerms__T]]: ...
     def getCoefficientsKeyPrefix(self) -> str:
         """
             Get the prefix for short period coefficients keys.
@@ -253,7 +262,7 @@ class FieldShortPeriodTerms(typing.Generic[_FieldShortPeriodTerms__T]):
         
         """
         ...
-    def value(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldShortPeriodTerms__T]) -> typing.List[_FieldShortPeriodTerms__T]: ...
+    def value(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldShortPeriodTerms__T]) -> typing.MutableSequence[_FieldShortPeriodTerms__T]: ...
 
 class ForceModelContext:
     """
@@ -276,6 +285,50 @@ class ForceModelContext:
         """
         ...
 
+class J2SquaredModel:
+    """
+    public interface J2SquaredModel
+    
+        Semi-analytical J2-squared model.
+    
+        This interface is implemented by models providing J2-squared second-order terms in equinoctial elements. These terms are
+        used in the computation of the closed-form J2-squared perturbation in semi-analytical satellite theory.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :class:`~org.orekit.propagation.semianalytical.dsst.forces.ZeisModel`
+    """
+    _computeMeanEquinoctialSecondOrderTerms_1__T = typing.TypeVar('_computeMeanEquinoctialSecondOrderTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def computeMeanEquinoctialSecondOrderTerms(self, dSSTJ2SquaredClosedFormContext: 'DSSTJ2SquaredClosedFormContext') -> typing.MutableSequence[float]:
+        """
+            Compute the J2-squared second-order terms in equinoctial elements.
+        
+            Parameters:
+                context (:class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTJ2SquaredClosedFormContext`): model context
+        
+            Returns:
+                the J2-squared second-order terms in equinoctial elements. Order must follow: [A, K, H, Q, P, M]
+        
+        """
+        ...
+    @typing.overload
+    def computeMeanEquinoctialSecondOrderTerms(self, fieldDSSTJ2SquaredClosedFormContext: 'FieldDSSTJ2SquaredClosedFormContext'[_computeMeanEquinoctialSecondOrderTerms_1__T]) -> typing.MutableSequence[_computeMeanEquinoctialSecondOrderTerms_1__T]:
+        """
+            Compute the J2-squared second-order terms in equinoctial elements.
+        
+            Parameters:
+                context (:class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldDSSTJ2SquaredClosedFormContext`<T> context): model context
+        
+            Returns:
+                the J2-squared second-order terms in equinoctial elements. Order must follow: [A, K, H, Q, P, M]
+        
+        
+        """
+        ...
+
 class ShortPeriodTerms:
     """
     public interface ShortPeriodTerms
@@ -290,7 +343,7 @@ class ShortPeriodTerms:
         Also see:
             :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
     """
-    def getCoefficients(self, absoluteDate: org.orekit.time.AbsoluteDate, set: java.util.Set[str]) -> java.util.Map[str, typing.List[float]]: ...
+    def getCoefficients(self, absoluteDate: org.orekit.time.AbsoluteDate, set: java.util.Set[str]) -> java.util.Map[str, typing.MutableSequence[float]]: ...
     def getCoefficientsKeyPrefix(self) -> str:
         """
             Get the prefix for short period coefficients keys.
@@ -309,7 +362,7 @@ class ShortPeriodTerms:
         
         """
         ...
-    def value(self, orbit: org.orekit.orbits.Orbit) -> typing.List[float]:
+    def value(self, orbit: org.orekit.orbits.Orbit) -> typing.MutableSequence[float]:
         """
             Evaluate the contributions of the short period terms.
         
@@ -356,7 +409,7 @@ class AbstractGaussianContribution(DSSTForceModel):
     """
     _getMeanElementRate_1__T = typing.TypeVar('_getMeanElementRate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.List[float]) -> typing.List[float]:
+    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -367,7 +420,8 @@ class AbstractGaussianContribution(DSSTForceModel):
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements`): auxiliary elements related to the current orbit
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model.
         
             Returns:
                 the mean element rates dai/dt
@@ -380,7 +434,7 @@ class AbstractGaussianContribution(DSSTForceModel):
                 low (double): lower bound of the integral interval
                 high (double): upper bound of the integral interval
                 context (:class:`~org.orekit.propagation.semianalytical.dsst.forces.AbstractGaussianContributionContext`): container for attributes
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date (1 values for each parameters)
         
             Returns:
                 the mean element rates
@@ -388,7 +442,7 @@ class AbstractGaussianContribution(DSSTForceModel):
         """
         ...
     @typing.overload
-    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.List[_getMeanElementRate_1__T]) -> typing.List[_getMeanElementRate_1__T]:
+    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.Union[typing.List[_getMeanElementRate_1__T], jpype.JArray]) -> typing.MutableSequence[_getMeanElementRate_1__T]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -399,7 +453,9 @@ class AbstractGaussianContribution(DSSTForceModel):
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements`<T> auxiliaryElements): auxiliary elements related to the current orbit
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParametersAtStateDate` on gradient converter.
         
             Returns:
                 the mean element rates dai/dt
@@ -412,7 +468,7 @@ class AbstractGaussianContribution(DSSTForceModel):
                 low (T): lower bound of the integral interval
                 high (T): upper bound of the integral interval
                 context (:class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldAbstractGaussianContributionContext`<T> context): container for attributes
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters(1 values for each parameters)
         
             Returns:
                 the mean element rates
@@ -459,9 +515,9 @@ class AbstractGaussianContribution(DSSTForceModel):
         ...
     _initializeShortPeriodTerms_1__T = typing.TypeVar('_initializeShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.List[float]) -> java.util.List[ShortPeriodTerms]: ...
+    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> java.util.List[ShortPeriodTerms]: ...
     @typing.overload
-    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.List[_initializeShortPeriodTerms_1__T]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
+    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.Union[typing.List[_initializeShortPeriodTerms_1__T], jpype.JArray]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
     def registerAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Register an attitude provider.
@@ -480,7 +536,7 @@ class AbstractGaussianContribution(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -493,10 +549,13 @@ class AbstractGaussianContribution(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model. The extract parameter method
+                    :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called in the method to
+                    select the right parameter corresponding to the mean state date.
                 meanStates (:class:`~org.orekit.propagation.SpacecraftState`...): mean states information: date, kinematics, attitude
         
-        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms(T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
+        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms (T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
         
             Update the short period terms.
         
@@ -509,14 +568,18 @@ class AbstractGaussianContribution(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParameters` on gradient converter. The extract
+                    parameter method :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called
+                    in the method to select the right parameter.
                 meanStates (:class:`~org.orekit.propagation.FieldSpacecraftState`<T>...): mean states information: date, kinematics, attitude
         
         
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class AbstractGaussianContributionContext(ForceModelContext):
     """
@@ -613,6 +676,200 @@ class AbstractGaussianContributionContext(ForceModelContext):
         """
         ...
 
+class DSSTJ2SquaredClosedForm(DSSTForceModel):
+    """
+    public class DSSTJ2SquaredClosedForm extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
+    
+        Second order J2-squared force model.
+    
+        The force model implements a closed-form of the J2-squared perturbation. The full realization of the model is based on a
+        gaussian quadrature. Even if it is very accurate, a gaussian quadrature is usually time consuming. A closed-form is less
+        accurate than a gaussian quadrature, but faster.
+    
+        Since:
+            12.0
+    """
+    def __init__(self, j2SquaredModel: J2SquaredModel, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
+    _getMeanElementRate_1__T = typing.TypeVar('_getMeanElementRate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
+        """
+            Computes the mean equinoctial elements rates da :sub:`i` / dt..
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getMeanElementRate` in
+                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
+                auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements`): auxiliary elements related to the current orbit
+                parameters (double[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model.
+        
+            Returns:
+                the mean element rates dai/dt
+        
+        """
+        ...
+    @typing.overload
+    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.Union[typing.List[_getMeanElementRate_1__T], jpype.JArray]) -> typing.MutableSequence[_getMeanElementRate_1__T]:
+        """
+            Computes the mean equinoctial elements rates da :sub:`i` / dt..
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getMeanElementRate` in
+                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
+                auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements`<T> auxiliaryElements): auxiliary elements related to the current orbit
+                parameters (T[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParametersAtStateDate` on gradient converter.
+        
+            Returns:
+                the mean element rates dai/dt
+        
+        
+        """
+        ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _initializeShortPeriodTerms_1__T = typing.TypeVar('_initializeShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> java.util.List[ShortPeriodTerms]: ...
+    @typing.overload
+    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.Union[typing.List[_initializeShortPeriodTerms_1__T], jpype.JArray]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
+    def registerAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
+        """
+            Register an attitude provider.
+        
+            Register an attitude provider that can be used by the force model.
+            .
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.registerAttitudeProvider` in
+                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
+        
+            Parameters:
+                attitudeProvider (:class:`~org.orekit.attitudes.AttitudeProvider`): the :class:`~org.orekit.attitudes.AttitudeProvider`
+        
+        
+        """
+        ...
+    _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def updateShortPeriodTerms(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+        """
+            Update the short period terms.
+        
+            The :class:`~org.orekit.propagation.semianalytical.dsst.forces.ShortPeriodTerms` that will be updated are the ones that
+            were returned during the call to
+            :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.initializeShortPeriodTerms`.
+            .
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.updateShortPeriodTerms` in
+                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
+        
+            Parameters:
+                parameters (double[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model. The extract parameter method
+                    :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called in the method to
+                    select the right parameter corresponding to the mean state date.
+                meanStates (:class:`~org.orekit.propagation.SpacecraftState`...): mean states information: date, kinematics, attitude
+        
+        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms (T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
+        
+            Update the short period terms.
+        
+            The :class:`~org.orekit.propagation.semianalytical.dsst.forces.ShortPeriodTerms` that will be updated are the ones that
+            were returned during the call to
+            :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.initializeShortPeriodTerms`.
+            .
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.updateShortPeriodTerms` in
+                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
+        
+            Parameters:
+                parameters (T[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParameters` on gradient converter. The extract
+                    parameter method :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called
+                    in the method to select the right parameter.
+                meanStates (:class:`~org.orekit.propagation.FieldSpacecraftState`<T>...): mean states information: date, kinematics, attitude
+        
+        
+        """
+        ...
+    @typing.overload
+    def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
+
+class DSSTJ2SquaredClosedFormContext(ForceModelContext):
+    """
+    public class DSSTJ2SquaredClosedFormContext extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.ForceModelContext`
+    
+        This class is a container for the common parameters used in
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTJ2SquaredClosedForm`.
+    
+        It performs parameters initialization at each integration step for the second-order J2-squared contribution to the
+        central body gravitational perturbation.
+    
+        Since:
+            12.0
+    """
+    def __init__(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
+    def getA4(self) -> float:
+        """
+            Get the semi major axis to the power 4.
+        
+            Returns:
+                the semi major axis to the power 4
+        
+        
+        """
+        ...
+    def getAlpha4(self) -> float:
+        """
+            Get the equatorial radius of the central body to the power 4.
+        
+            Returns:
+                the equatorial radius of the central body to the power 4
+        
+        
+        """
+        ...
+    def getC(self) -> float:
+        """
+            Get the cosine of the inclination.
+        
+            Returns:
+                the cosine of the inclination
+        
+        
+        """
+        ...
+    def getEta(self) -> float:
+        """
+            Get the eta value.
+        
+            Returns:
+                sqrt(1 - e * e)
+        
+        
+        """
+        ...
+    def getS2(self) -> float:
+        """
+            Get the sine of the inclination to the power 2.
+        
+            Returns:
+                the sine of the inclination to the power 2
+        
+        
+        """
+        ...
+
 class DSSTNewtonianAttraction(DSSTForceModel):
     """
     public class DSSTNewtonianAttraction extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
@@ -635,41 +892,9 @@ class DSSTNewtonianAttraction(DSSTForceModel):
     
     """
     def __init__(self, double: float): ...
-    def getEventsDetectors(self) -> typing.List[org.orekit.propagation.events.EventDetector]:
-        """
-            Get the discrete events related to the model.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getEventsDetectors` in
-                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> typing.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]:
-        """
-            Get the discrete events related to the model.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getFieldEventsDetectors` in
-                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
-        
-            Parameters:
-                field (:class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field used by default
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
     _getMeanElementRate_1__T = typing.TypeVar('_getMeanElementRate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.List[float]) -> typing.List[float]:
+    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -680,7 +905,8 @@ class DSSTNewtonianAttraction(DSSTForceModel):
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements`): auxiliary elements related to the current orbit
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model.
         
             Returns:
                 the mean element rates dai/dt
@@ -688,7 +914,7 @@ class DSSTNewtonianAttraction(DSSTForceModel):
         """
         ...
     @typing.overload
-    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.List[_getMeanElementRate_1__T]) -> typing.List[_getMeanElementRate_1__T]:
+    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.Union[typing.List[_getMeanElementRate_1__T], jpype.JArray]) -> typing.MutableSequence[_getMeanElementRate_1__T]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -699,7 +925,9 @@ class DSSTNewtonianAttraction(DSSTForceModel):
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements`<T> auxiliaryElements): auxiliary elements related to the current orbit
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParametersAtStateDate` on gradient converter.
         
             Returns:
                 the mean element rates dai/dt
@@ -707,9 +935,12 @@ class DSSTNewtonianAttraction(DSSTForceModel):
         
         """
         ...
-    def getMu(self) -> float:
+    def getMu(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
-            Get the central attraction coefficient μ.
+            Get the central attraction coefficient μ at specific date.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which mu wants to be known
         
             Returns:
                 mu central attraction coefficient (m³/s²)
@@ -720,9 +951,9 @@ class DSSTNewtonianAttraction(DSSTForceModel):
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _initializeShortPeriodTerms_1__T = typing.TypeVar('_initializeShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.List[float]) -> java.util.List[ShortPeriodTerms]: ...
+    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> java.util.List[ShortPeriodTerms]: ...
     @typing.overload
-    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.List[_initializeShortPeriodTerms_1__T]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
+    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.Union[typing.List[_initializeShortPeriodTerms_1__T], jpype.JArray]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
     def registerAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Register an attitude provider.
@@ -741,7 +972,7 @@ class DSSTNewtonianAttraction(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -754,10 +985,13 @@ class DSSTNewtonianAttraction(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model. The extract parameter method
+                    :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called in the method to
+                    select the right parameter corresponding to the mean state date.
                 meanStates (:class:`~org.orekit.propagation.SpacecraftState`...): mean states information: date, kinematics, attitude
         
-        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms(T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
+        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms (T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
         
             Update the short period terms.
         
@@ -770,14 +1004,18 @@ class DSSTNewtonianAttraction(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParameters` on gradient converter. The extract
+                    parameter method :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called
+                    in the method to select the right parameter.
                 meanStates (:class:`~org.orekit.propagation.FieldSpacecraftState`<T>...): mean states information: date, kinematics, attitude
         
         
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class DSSTNewtonianAttractionContext(ForceModelContext):
     """
@@ -788,11 +1026,10 @@ class DSSTNewtonianAttractionContext(ForceModelContext):
     
         It performs parameters initialization at each integration step for the central body attraction.
     
-    
         Since:
             10.0
     """
-    def __init__(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.List[float]): ...
+    def __init__(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     def getGM(self) -> float:
         """
             Get standard gravitational parameter μ for the body in m³/s².
@@ -849,41 +1086,9 @@ class DSSTTesseral(DSSTForceModel):
     def __init__(self, frame: org.orekit.frames.Frame, double: float, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
     @typing.overload
     def __init__(self, frame: org.orekit.frames.Frame, double: float, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, int: int, int2: int, int3: int, int4: int, int5: int, int6: int, int7: int): ...
-    def getEventsDetectors(self) -> typing.List[org.orekit.propagation.events.EventDetector]:
-        """
-            Get the discrete events related to the model.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getEventsDetectors` in
-                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> typing.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]:
-        """
-            Get the discrete events related to the model.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getFieldEventsDetectors` in
-                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
-        
-            Parameters:
-                field (:class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field used by default
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
     _getMeanElementRate_1__T = typing.TypeVar('_getMeanElementRate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.List[float]) -> typing.List[float]:
+    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -894,7 +1099,8 @@ class DSSTTesseral(DSSTForceModel):
             Parameters:
                 spacecraftState (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements`): auxiliary elements related to the current orbit
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model.
         
             Returns:
                 the mean element rates dai/dt
@@ -902,7 +1108,7 @@ class DSSTTesseral(DSSTForceModel):
         """
         ...
     @typing.overload
-    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.List[_getMeanElementRate_1__T]) -> typing.List[_getMeanElementRate_1__T]:
+    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.Union[typing.List[_getMeanElementRate_1__T], jpype.JArray]) -> typing.MutableSequence[_getMeanElementRate_1__T]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -913,7 +1119,9 @@ class DSSTTesseral(DSSTForceModel):
             Parameters:
                 spacecraftState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> spacecraftState): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements`<T> auxiliaryElements): auxiliary elements related to the current orbit
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParametersAtStateDate` on gradient converter.
         
             Returns:
                 the mean element rates dai/dt
@@ -924,9 +1132,9 @@ class DSSTTesseral(DSSTForceModel):
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _initializeShortPeriodTerms_1__T = typing.TypeVar('_initializeShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.List[float]) -> java.util.List[ShortPeriodTerms]: ...
+    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> java.util.List[ShortPeriodTerms]: ...
     @typing.overload
-    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.List[_initializeShortPeriodTerms_1__T]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
+    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.Union[typing.List[_initializeShortPeriodTerms_1__T], jpype.JArray]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
     def registerAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Register an attitude provider.
@@ -945,7 +1153,7 @@ class DSSTTesseral(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -958,10 +1166,13 @@ class DSSTTesseral(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model. The extract parameter method
+                    :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called in the method to
+                    select the right parameter corresponding to the mean state date.
                 meanStates (:class:`~org.orekit.propagation.SpacecraftState`...): mean states information: date, kinematics, attitude
         
-        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms(T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
+        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms (T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
         
             Update the short period terms.
         
@@ -974,14 +1185,18 @@ class DSSTTesseral(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParameters` on gradient converter. The extract
+                    parameter method :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called
+                    in the method to select the right parameter.
                 meanStates (:class:`~org.orekit.propagation.FieldSpacecraftState`<T>...): mean states information: date, kinematics, attitude
         
         
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class DSSTTesseralContext(ForceModelContext):
     """
@@ -992,7 +1207,6 @@ class DSSTTesseralContext(ForceModelContext):
     
         It performs parameters initialization at each integration step for the Tesseral contribution to the central body
         gravitational perturbation.
-    
     
         Since:
             10.0
@@ -1170,6 +1384,39 @@ class DSSTThirdBody(DSSTForceModel):
     
     
     """
+    MAX_POWER: typing.ClassVar[int] = ...
+    """
+    public static final int MAX_POWER
+    
+        Max power for summation.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    BIG_TRUNCATION_TOLERANCE: typing.ClassVar[float] = ...
+    """
+    public static final double BIG_TRUNCATION_TOLERANCE
+    
+        Truncation tolerance for big, eccentric orbits.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    SMALL_TRUNCATION_TOLERANCE: typing.ClassVar[float] = ...
+    """
+    public static final double SMALL_TRUNCATION_TOLERANCE
+    
+        Truncation tolerance for small orbits.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     def __init__(self, celestialBody: org.orekit.bodies.CelestialBody, double: float): ...
     def getBody(self) -> org.orekit.bodies.CelestialBody:
         """
@@ -1181,41 +1428,9 @@ class DSSTThirdBody(DSSTForceModel):
         
         """
         ...
-    def getEventsDetectors(self) -> typing.List[org.orekit.propagation.events.EventDetector]:
-        """
-            Get the discrete events related to the model.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getEventsDetectors` in
-                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> typing.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]:
-        """
-            Get the discrete events related to the model.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getFieldEventsDetectors` in
-                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
-        
-            Parameters:
-                field (:class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field used by default
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
     _getMeanElementRate_1__T = typing.TypeVar('_getMeanElementRate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.List[float]) -> typing.List[float]:
+    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -1226,7 +1441,8 @@ class DSSTThirdBody(DSSTForceModel):
             Parameters:
                 currentState (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements`): auxiliary elements related to the current orbit
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model.
         
             Returns:
                 the mean element rates dai/dt
@@ -1234,7 +1450,7 @@ class DSSTThirdBody(DSSTForceModel):
         """
         ...
     @typing.overload
-    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.List[_getMeanElementRate_1__T]) -> typing.List[_getMeanElementRate_1__T]:
+    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.Union[typing.List[_getMeanElementRate_1__T], jpype.JArray]) -> typing.MutableSequence[_getMeanElementRate_1__T]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -1245,7 +1461,9 @@ class DSSTThirdBody(DSSTForceModel):
             Parameters:
                 currentState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> currentState): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements`<T> auxiliaryElements): auxiliary elements related to the current orbit
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParametersAtStateDate` on gradient converter.
         
             Returns:
                 the mean element rates dai/dt
@@ -1256,9 +1474,9 @@ class DSSTThirdBody(DSSTForceModel):
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _initializeShortPeriodTerms_1__T = typing.TypeVar('_initializeShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.List[float]) -> java.util.List[ShortPeriodTerms]: ...
+    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> java.util.List[ShortPeriodTerms]: ...
     @typing.overload
-    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.List[_initializeShortPeriodTerms_1__T]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
+    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.Union[typing.List[_initializeShortPeriodTerms_1__T], jpype.JArray]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
     def registerAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Register an attitude provider.
@@ -1277,7 +1495,7 @@ class DSSTThirdBody(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -1290,10 +1508,13 @@ class DSSTThirdBody(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model. The extract parameter method
+                    :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called in the method to
+                    select the right parameter corresponding to the mean state date.
                 meanStates (:class:`~org.orekit.propagation.SpacecraftState`...): mean states information: date, kinematics, attitude
         
-        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms(T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
+        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms (T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
         
             Update the short period terms.
         
@@ -1306,28 +1527,33 @@ class DSSTThirdBody(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParameters` on gradient converter. The extract
+                    parameter method :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called
+                    in the method to select the right parameter.
                 meanStates (:class:`~org.orekit.propagation.FieldSpacecraftState`<T>...): mean states information: date, kinematics, attitude
         
         
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
-class DSSTThirdBodyContext(ForceModelContext):
+class DSSTThirdBodyDynamicContext(ForceModelContext):
     """
-    public class DSSTThirdBodyContext extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.ForceModelContext`
+    public class DSSTThirdBodyDynamicContext extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.ForceModelContext`
     
         This class is a container for the common parameters used in
         :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTThirdBody`.
     
-        It performs parameters initialization at each integration step for the third body attraction perturbation.
-    
+        It performs parameters initialization at each integration step for the third body attraction perturbation. These
+        parameters change for each integration step.
     
         Since:
-            10.0
+            11.3.3
     """
+    def __init__(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, celestialBody: org.orekit.bodies.CelestialBody, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     def getA(self) -> float:
         """
             Get A = sqrt(μ * a).
@@ -1344,16 +1570,6 @@ class DSSTThirdBodyContext(ForceModelContext):
         
             Returns:
                 α
-        
-        
-        """
-        ...
-    def getAoR3Pow(self) -> typing.List[float]:
-        """
-            Get the value of a / R3 up to power maxAR3Pow.
-        
-            Returns:
-                aoR3Pow
         
         
         """
@@ -1458,36 +1674,6 @@ class DSSTThirdBodyContext(ForceModelContext):
         
         """
         ...
-    def getMaxAR3Pow(self) -> int:
-        """
-            Get the value of max power for a/R3 in the serie expansion.
-        
-            Returns:
-                maxAR3Pow
-        
-        
-        """
-        ...
-    def getMaxEccPow(self) -> int:
-        """
-            Get the value of max power for e in the serie expansion.
-        
-            Returns:
-                maxEccPow
-        
-        
-        """
-        ...
-    def getMaxFreqF(self) -> int:
-        """
-            Get the value of max frequency of F.
-        
-            Returns:
-                maxFreqF
-        
-        
-        """
-        ...
     def getMeanMotion(self) -> float:
         """
             Get the Keplerian mean motion.
@@ -1520,12 +1706,12 @@ class DSSTThirdBodyContext(ForceModelContext):
         
         """
         ...
-    def getQns(self) -> typing.List[typing.List[float]]:
+    def getR3(self) -> float:
         """
-            Get the value of Qns coefficients.
+            Get the distance from center of mass of the central body to the 3rd body.
         
             Returns:
-                Qns
+                the distance from center of mass of the central body to the 3rd body
         
         
         """
@@ -1540,12 +1726,68 @@ class DSSTThirdBodyContext(ForceModelContext):
         
         """
         ...
+    def getXX(self) -> float:
+        """
+            Get Χ².
+        
+            Returns:
+                Χ²
+        
+        
+        """
+        ...
     def getb(self) -> float:
         """
             Get b = 1 / (1 + sqrt(1 - e²)) = 1 / (1 + B).
         
             Returns:
                 b
+        
+        
+        """
+        ...
+
+class DSSTThirdBodyStaticContext(ForceModelContext):
+    """
+    public class DSSTThirdBodyStaticContext extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.ForceModelContext`
+    
+        This class is a container for the common parameters used in
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTThirdBody`.
+    
+        It performs parameters initialization at each integration step for the third body attraction perturbation. These
+        parameters are initialize as soon as possible. In fact, they are initialized once with short period terms and don't
+        evolve during propagation.
+    
+        Since:
+            11.3.3
+    """
+    def __init__(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getMaxAR3Pow(self) -> int:
+        """
+            Get the value of max power for a/R3 in the serie expansion.
+        
+            Returns:
+                maxAR3Pow
+        
+        
+        """
+        ...
+    def getMaxEccPow(self) -> int:
+        """
+            Get the value of max power for e in the serie expansion.
+        
+            Returns:
+                maxEccPow
+        
+        
+        """
+        ...
+    def getMaxFreqF(self) -> int:
+        """
+            Get the value of max frequency of F.
+        
+            Returns:
+                maxFreqF
         
         
         """
@@ -1572,41 +1814,9 @@ class DSSTZonal(DSSTForceModel):
     def __init__(self, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
     @typing.overload
     def __init__(self, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, int: int, int2: int, int3: int): ...
-    def getEventsDetectors(self) -> typing.List[org.orekit.propagation.events.EventDetector]:
-        """
-            Get the discrete events related to the model.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getEventsDetectors` in
-                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> typing.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]:
-        """
-            Get the discrete events related to the model.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.getFieldEventsDetectors` in
-                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
-        
-            Parameters:
-                field (:class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field used by default
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
     _getMeanElementRate_1__T = typing.TypeVar('_getMeanElementRate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.List[float]) -> typing.List[float]:
+    def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -1617,7 +1827,8 @@ class DSSTZonal(DSSTForceModel):
             Parameters:
                 spacecraftState (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements`): auxiliary elements related to the current orbit
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model.
         
             Returns:
                 the mean element rates dai/dt
@@ -1625,7 +1836,7 @@ class DSSTZonal(DSSTForceModel):
         """
         ...
     @typing.overload
-    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.List[_getMeanElementRate_1__T]) -> typing.List[_getMeanElementRate_1__T]:
+    def getMeanElementRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMeanElementRate_1__T], fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_getMeanElementRate_1__T], tArray: typing.Union[typing.List[_getMeanElementRate_1__T], jpype.JArray]) -> typing.MutableSequence[_getMeanElementRate_1__T]:
         """
             Computes the mean equinoctial elements rates da :sub:`i` / dt.
         
@@ -1636,7 +1847,9 @@ class DSSTZonal(DSSTForceModel):
             Parameters:
                 spacecraftState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> spacecraftState): current state information: date, kinematics, attitude
                 auxiliaryElements (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements`<T> auxiliaryElements): auxiliary elements related to the current orbit
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date (only 1 span for each parameter driver) obtained for example by
+                    calling :meth:`~org.orekit.utils.ParameterDriversProvider.getParameters` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParametersAtStateDate` on gradient converter.
         
             Returns:
                 the mean element rates dai/dt
@@ -1657,9 +1870,9 @@ class DSSTZonal(DSSTForceModel):
         ...
     _initializeShortPeriodTerms_1__T = typing.TypeVar('_initializeShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.List[float]) -> java.util.List[ShortPeriodTerms]: ...
+    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> java.util.List[ShortPeriodTerms]: ...
     @typing.overload
-    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.List[_initializeShortPeriodTerms_1__T]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
+    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.Union[typing.List[_initializeShortPeriodTerms_1__T], jpype.JArray]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
     def registerAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Register an attitude provider.
@@ -1678,7 +1891,7 @@ class DSSTZonal(DSSTForceModel):
         ...
     _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def updateShortPeriodTerms(self, doubleArray: typing.List[float], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+    def updateShortPeriodTerms(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Update the short period terms.
         
@@ -1691,10 +1904,13 @@ class DSSTZonal(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model. The extract parameter method
+                    :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called in the method to
+                    select the right parameter corresponding to the mean state date.
                 meanStates (:class:`~org.orekit.propagation.SpacecraftState`...): mean states information: date, kinematics, attitude
         
-        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms(T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
+        public <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms (T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
         
             Update the short period terms.
         
@@ -1707,14 +1923,18 @@ class DSSTZonal(DSSTForceModel):
                 interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
         
             Parameters:
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters (all span values for each parameters) obtained for example by calling
+                    :meth:`~org.orekit.utils.ParameterDriversProvider.getParametersAllValues` on force model or
+                    :meth:`~org.orekit.propagation.integration.AbstractGradientConverter.getParameters` on gradient converter. The extract
+                    parameter method :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel.extractParameters` is called
+                    in the method to select the right parameter.
                 meanStates (:class:`~org.orekit.propagation.FieldSpacecraftState`<T>...): mean states information: date, kinematics, attitude
         
         
         """
         ...
     @typing.overload
-    def updateShortPeriodTerms(self, tArray: typing.List[_updateShortPeriodTerms_1__T], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
+    def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class DSSTZonalContext(ForceModelContext):
     """
@@ -1725,7 +1945,6 @@ class DSSTZonalContext(ForceModelContext):
     
         It performs parameters initialization at each integration step for the Zonal contribution to the central body
         gravitational perturbation.
-    
     
         Since:
             10.0
@@ -2039,6 +2258,72 @@ class FieldAbstractGaussianContributionContext(FieldForceModelContext[_FieldAbst
         """
         ...
 
+_FieldDSSTJ2SquaredClosedFormContext__T = typing.TypeVar('_FieldDSSTJ2SquaredClosedFormContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldDSSTJ2SquaredClosedFormContext(FieldForceModelContext[_FieldDSSTJ2SquaredClosedFormContext__T], typing.Generic[_FieldDSSTJ2SquaredClosedFormContext__T]):
+    """
+    public class FieldDSSTJ2SquaredClosedFormContext<T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldForceModelContext`<T>
+    
+        This class is a container for the common parameters used in
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTJ2SquaredClosedForm`.
+    
+        It performs parameters initialization at each integration step for the second-order J2-squared contribution to the
+        central body gravitational perturbation.
+    
+        Since:
+            12.0
+    """
+    def __init__(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_FieldDSSTJ2SquaredClosedFormContext__T], unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
+    def getA4(self) -> _FieldDSSTJ2SquaredClosedFormContext__T:
+        """
+            Get the semi major axis to the power 4.
+        
+            Returns:
+                the semi major axis to the power 4
+        
+        
+        """
+        ...
+    def getAlpha4(self) -> float:
+        """
+            Get the equatorial radius of the central body to the power 4.
+        
+            Returns:
+                the equatorial radius of the central body to the power 4
+        
+        
+        """
+        ...
+    def getC(self) -> _FieldDSSTJ2SquaredClosedFormContext__T:
+        """
+            Get the cosine of the inclination.
+        
+            Returns:
+                the cosine of the inclination
+        
+        
+        """
+        ...
+    def getEta(self) -> _FieldDSSTJ2SquaredClosedFormContext__T:
+        """
+            Get the eta value.
+        
+            Returns:
+                sqrt(1 - e * e)
+        
+        
+        """
+        ...
+    def getS2(self) -> _FieldDSSTJ2SquaredClosedFormContext__T:
+        """
+            Get the sine of the inclination to the power 2.
+        
+            Returns:
+                the sine of the inclination to the power 2
+        
+        
+        """
+        ...
+
 _FieldDSSTNewtonianAttractionContext__T = typing.TypeVar('_FieldDSSTNewtonianAttractionContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldDSSTNewtonianAttractionContext(FieldForceModelContext[_FieldDSSTNewtonianAttractionContext__T], typing.Generic[_FieldDSSTNewtonianAttractionContext__T]):
     """
@@ -2048,7 +2333,6 @@ class FieldDSSTNewtonianAttractionContext(FieldForceModelContext[_FieldDSSTNewto
         :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTNewtonianAttraction`.
     
         It performs parameters initialization at each integration step for the central body attraction.
-    
     
         Since:
             10.0
@@ -2074,7 +2358,6 @@ class FieldDSSTTesseralContext(FieldForceModelContext[_FieldDSSTTesseralContext_
     
         It performs parameters initialization at each integration step for the Tesseral contribution to the central body
         gravitational perturbation.
-    
     
         Since:
             10.0
@@ -2224,21 +2507,22 @@ class FieldDSSTTesseralContext(FieldForceModelContext[_FieldDSSTTesseralContext_
         """
         ...
 
-_FieldDSSTThirdBodyContext__T = typing.TypeVar('_FieldDSSTThirdBodyContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContext__T], typing.Generic[_FieldDSSTThirdBodyContext__T]):
+_FieldDSSTThirdBodyDynamicContext__T = typing.TypeVar('_FieldDSSTThirdBodyDynamicContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldDSSTThirdBodyDynamicContext(FieldForceModelContext[_FieldDSSTThirdBodyDynamicContext__T], typing.Generic[_FieldDSSTThirdBodyDynamicContext__T]):
     """
-    public class FieldDSSTThirdBodyContext<T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldForceModelContext`<T>
+    public class FieldDSSTThirdBodyDynamicContext<T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldForceModelContext`<T>
     
         This class is a container for the common "field" parameters used in
         :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTThirdBody`.
     
-        It performs parameters initialization at each integration step for the third body attraction perturbation.
-    
+        It performs parameters initialization at each integration step for the third body attraction perturbation. These
+        parameters change for each integration step.
     
         Since:
-            10.0
+            12.0
     """
-    def getA(self) -> _FieldDSSTThirdBodyContext__T:
+    def __init__(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_FieldDSSTThirdBodyDynamicContext__T], celestialBody: org.orekit.bodies.CelestialBody, tArray: typing.Union[typing.List[_FieldDSSTThirdBodyDynamicContext__T], jpype.JArray]): ...
+    def getA(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get A = sqrt(μ * a).
         
@@ -2248,7 +2532,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getAlpha(self) -> _FieldDSSTThirdBodyContext__T:
+    def getAlpha(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get direction cosine α for central body.
         
@@ -2258,17 +2542,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getAoR3Pow(self) -> typing.List[_FieldDSSTThirdBodyContext__T]:
-        """
-            Get the value of a / R3 up to power maxAR3Pow.
-        
-            Returns:
-                aoR3Pow
-        
-        
-        """
-        ...
-    def getBB(self) -> _FieldDSSTThirdBodyContext__T:
+    def getBB(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get B².
         
@@ -2278,7 +2552,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getBBB(self) -> _FieldDSSTThirdBodyContext__T:
+    def getBBB(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get B³.
         
@@ -2288,7 +2562,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getBeta(self) -> _FieldDSSTThirdBodyContext__T:
+    def getBeta(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get direction cosine β for central body.
         
@@ -2298,7 +2572,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getBoA(self) -> _FieldDSSTThirdBodyContext__T:
+    def getBoA(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get B / A.
         
@@ -2308,7 +2582,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getBoABpo(self) -> _FieldDSSTThirdBodyContext__T:
+    def getBoABpo(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get BoABpo = B / A(1 + B).
         
@@ -2318,7 +2592,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getGamma(self) -> _FieldDSSTThirdBodyContext__T:
+    def getGamma(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get direction cosine γ for central body.
         
@@ -2328,7 +2602,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getHXXX(self) -> _FieldDSSTThirdBodyContext__T:
+    def getHXXX(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get hXXX = h * Χ³.
         
@@ -2338,7 +2612,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getKXXX(self) -> _FieldDSSTThirdBodyContext__T:
+    def getKXXX(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get kXXX = h * Χ³.
         
@@ -2348,7 +2622,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getM2aoA(self) -> _FieldDSSTThirdBodyContext__T:
+    def getM2aoA(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get m2aoA = -2 * a / A.
         
@@ -2358,7 +2632,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getMCo2AB(self) -> _FieldDSSTThirdBodyContext__T:
+    def getMCo2AB(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get mCo2AB = -C / 2AB.
         
@@ -2368,37 +2642,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getMaxAR3Pow(self) -> int:
-        """
-            Get the value of max power for a/R3 in the serie expansion.
-        
-            Returns:
-                maxAR3Pow
-        
-        
-        """
-        ...
-    def getMaxEccPow(self) -> int:
-        """
-            Get the value of max power for e in the serie expansion.
-        
-            Returns:
-                maxEccPow
-        
-        
-        """
-        ...
-    def getMaxFreqF(self) -> int:
-        """
-            Get the value of max frequency of F.
-        
-            Returns:
-                maxFreqF
-        
-        
-        """
-        ...
-    def getMeanMotion(self) -> _FieldDSSTThirdBodyContext__T:
+    def getMeanMotion(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get the Keplerian mean motion.
         
@@ -2410,7 +2654,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getMuoR3(self) -> _FieldDSSTThirdBodyContext__T:
+    def getMuoR3(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get muoR3 = mu3 / R3.
         
@@ -2420,7 +2664,7 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getOoAB(self) -> _FieldDSSTThirdBodyContext__T:
+    def getOoAB(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get ooAB = 1 / (A * B).
         
@@ -2430,17 +2674,17 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getQns(self) -> typing.List[typing.List[_FieldDSSTThirdBodyContext__T]]:
+    def getR3(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
-            Get the value of Qns coefficients.
+            Get the distance from center of mass of the central body to the 3rd body.
         
             Returns:
-                Qns
+                the distance from center of mass of the central body to the 3rd body
         
         
         """
         ...
-    def getX(self) -> _FieldDSSTThirdBodyContext__T:
+    def getX(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get Χ = 1 / sqrt(1 - e²) = 1 / B.
         
@@ -2450,7 +2694,17 @@ class FieldDSSTThirdBodyContext(FieldForceModelContext[_FieldDSSTThirdBodyContex
         
         """
         ...
-    def getb(self) -> _FieldDSSTThirdBodyContext__T:
+    def getXX(self) -> _FieldDSSTThirdBodyDynamicContext__T:
+        """
+            Get Χ².
+        
+            Returns:
+                Χ²
+        
+        
+        """
+        ...
+    def getb(self) -> _FieldDSSTThirdBodyDynamicContext__T:
         """
             Get b = 1 / (1 + sqrt(1 - e²)) = 1 / (1 + B).
         
@@ -2471,7 +2725,6 @@ class FieldDSSTZonalContext(FieldForceModelContext[_FieldDSSTZonalContext__T], t
     
         It performs parameters initialization at each integration step for the Zonal contribution to the central body
         gravitational perturbation.
-    
     
         Since:
             10.0
@@ -2679,6 +2932,87 @@ class FieldDSSTZonalContext(FieldForceModelContext[_FieldDSSTZonalContext__T], t
         """
         ...
 
+class ZeisModel(J2SquaredModel):
+    """
+    public class ZeisModel extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.semianalytical.dsst.forces.J2SquaredModel`
+    
+        Zeis model for J2-squared second-order terms.
+    
+        Since:
+            12.0
+    
+        Also see:
+            "ZEIS, Eric and CEFOLA, P. Computerized algebraic utilities for the construction of nonsingular satellite theories.
+            Journal of Guidance and Control, 1980, vol. 3, no 1, p. 48-54.", "SAN-JUAN, Juan F., LÓPEZ, Rosario, et CEFOLA, Paul J.
+            A Second-Order Closed-Form $$ J_2 $$ Model for the Draper Semi-Analytical Satellite Theory. The Journal of the
+            Astronautical Sciences, 2022, p. 1-27."
+    """
+    def __init__(self): ...
+    _computeC2Z_1__T = typing.TypeVar('_computeC2Z_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def computeC2Z(self, dSSTJ2SquaredClosedFormContext: DSSTJ2SquaredClosedFormContext) -> float:
+        """
+            Get the value of the Zeis constant.
+        
+            Parameters:
+                context (:class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTJ2SquaredClosedFormContext`): model context
+        
+            Returns:
+                the value of the Zeis constant
+        
+        """
+        ...
+    @typing.overload
+    def computeC2Z(self, fieldDSSTJ2SquaredClosedFormContext: FieldDSSTJ2SquaredClosedFormContext[_computeC2Z_1__T]) -> _computeC2Z_1__T:
+        """
+            Get the value of the Zeis constant.
+        
+            Parameters:
+                context (:class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldDSSTJ2SquaredClosedFormContext`<T> context): model context
+        
+            Returns:
+                the value of the Zeis constant
+        
+        
+        """
+        ...
+    _computeMeanEquinoctialSecondOrderTerms_1__T = typing.TypeVar('_computeMeanEquinoctialSecondOrderTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def computeMeanEquinoctialSecondOrderTerms(self, dSSTJ2SquaredClosedFormContext: DSSTJ2SquaredClosedFormContext) -> typing.MutableSequence[float]:
+        """
+            Compute the J2-squared second-order terms in equinoctial elements..
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.J2SquaredModel.computeMeanEquinoctialSecondOrderTerms` in
+                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.J2SquaredModel`
+        
+            Parameters:
+                context (:class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTJ2SquaredClosedFormContext`): model context
+        
+            Returns:
+                the J2-squared second-order terms in equinoctial elements. Order must follow: [A, K, H, Q, P, M]
+        
+        """
+        ...
+    @typing.overload
+    def computeMeanEquinoctialSecondOrderTerms(self, fieldDSSTJ2SquaredClosedFormContext: FieldDSSTJ2SquaredClosedFormContext[_computeMeanEquinoctialSecondOrderTerms_1__T]) -> typing.MutableSequence[_computeMeanEquinoctialSecondOrderTerms_1__T]:
+        """
+            Compute the J2-squared second-order terms in equinoctial elements..
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.semianalytical.dsst.forces.J2SquaredModel.computeMeanEquinoctialSecondOrderTerms` in
+                interface :class:`~org.orekit.propagation.semianalytical.dsst.forces.J2SquaredModel`
+        
+            Parameters:
+                context (:class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldDSSTJ2SquaredClosedFormContext`<T> context): model context
+        
+            Returns:
+                the J2-squared second-order terms in equinoctial elements. Order must follow: [A, K, H, Q, P, M]
+        
+        
+        """
+        ...
+
 class DSSTAtmosphericDrag(AbstractGaussianContribution):
     """
     public class DSSTAtmosphericDrag extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.AbstractGaussianContribution`
@@ -2713,30 +3047,16 @@ class DSSTAtmosphericDrag(AbstractGaussianContribution):
         
         """
         ...
-    def getEventsDetectors(self) -> typing.List[org.orekit.propagation.events.EventDetector]:
-        """
-            Get the discrete events related to the model.
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> typing.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]:
-        """
-            Get the discrete events related to the model.
-        
-            Parameters:
-                field (:class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field used by default
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
+    @typing.overload
+    def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    @typing.overload
+    def getEventDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    _getFieldEventDetectors_0__T = typing.TypeVar('_getFieldEventDetectors_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _getFieldEventDetectors_1__T = typing.TypeVar('_getFieldEventDetectors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_0__T], list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_0__T]]: ...
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_1__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_1__T]]: ...
     def getRbar(self) -> float:
         """
             Get the critical distance.
@@ -2770,43 +3090,19 @@ class DSSTSolarRadiationPressure(AbstractGaussianContribution):
         :class:`~org.orekit.forces.radiation.SolarRadiationPressure`.
     """
     @typing.overload
-    def __init__(self, double: float, double2: float, double3: float, double4: float, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double5: float, double6: float): ...
+    def __init__(self, double: float, double2: float, double3: float, double4: float, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double5: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double3: float, double4: float): ...
+    def __init__(self, double: float, double2: float, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double3: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double3: float, radiationSensitive: org.orekit.forces.radiation.RadiationSensitive, double4: float): ...
+    def __init__(self, double: float, double2: float, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: org.orekit.forces.radiation.RadiationSensitive, double3: float): ...
     @typing.overload
-    def __init__(self, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double: float, radiationSensitive: org.orekit.forces.radiation.RadiationSensitive, double2: float): ...
+    def __init__(self, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: org.orekit.forces.radiation.RadiationSensitive, double: float): ...
     def getEquatorialRadius(self) -> float:
         """
             Get the central body equatorial radius.
         
             Returns:
                 central body equatorial radius (m)
-        
-        
-        """
-        ...
-    def getEventsDetectors(self) -> typing.List[org.orekit.propagation.events.EventDetector]:
-        """
-            Get the discrete events related to the model.
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
-        
-        
-        """
-        ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> typing.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]:
-        """
-            Get the discrete events related to the model.
-        
-            Parameters:
-                field (:class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field used by default
-        
-            Returns:
-                array of events detectors or null if the model is not related to any discrete events
         
         
         """
@@ -2823,28 +3119,34 @@ class DSSTSolarRadiationPressure(AbstractGaussianContribution):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.semianalytical.dsst.forces")``.
 
     AbstractGaussianContribution: typing.Type[AbstractGaussianContribution]
     AbstractGaussianContributionContext: typing.Type[AbstractGaussianContributionContext]
     DSSTAtmosphericDrag: typing.Type[DSSTAtmosphericDrag]
     DSSTForceModel: typing.Type[DSSTForceModel]
+    DSSTJ2SquaredClosedForm: typing.Type[DSSTJ2SquaredClosedForm]
+    DSSTJ2SquaredClosedFormContext: typing.Type[DSSTJ2SquaredClosedFormContext]
     DSSTNewtonianAttraction: typing.Type[DSSTNewtonianAttraction]
     DSSTNewtonianAttractionContext: typing.Type[DSSTNewtonianAttractionContext]
     DSSTSolarRadiationPressure: typing.Type[DSSTSolarRadiationPressure]
     DSSTTesseral: typing.Type[DSSTTesseral]
     DSSTTesseralContext: typing.Type[DSSTTesseralContext]
     DSSTThirdBody: typing.Type[DSSTThirdBody]
-    DSSTThirdBodyContext: typing.Type[DSSTThirdBodyContext]
+    DSSTThirdBodyDynamicContext: typing.Type[DSSTThirdBodyDynamicContext]
+    DSSTThirdBodyStaticContext: typing.Type[DSSTThirdBodyStaticContext]
     DSSTZonal: typing.Type[DSSTZonal]
     DSSTZonalContext: typing.Type[DSSTZonalContext]
     FieldAbstractGaussianContributionContext: typing.Type[FieldAbstractGaussianContributionContext]
+    FieldDSSTJ2SquaredClosedFormContext: typing.Type[FieldDSSTJ2SquaredClosedFormContext]
     FieldDSSTNewtonianAttractionContext: typing.Type[FieldDSSTNewtonianAttractionContext]
     FieldDSSTTesseralContext: typing.Type[FieldDSSTTesseralContext]
-    FieldDSSTThirdBodyContext: typing.Type[FieldDSSTThirdBodyContext]
+    FieldDSSTThirdBodyDynamicContext: typing.Type[FieldDSSTThirdBodyDynamicContext]
     FieldDSSTZonalContext: typing.Type[FieldDSSTZonalContext]
     FieldForceModelContext: typing.Type[FieldForceModelContext]
     FieldShortPeriodTerms: typing.Type[FieldShortPeriodTerms]
     ForceModelContext: typing.Type[ForceModelContext]
+    J2SquaredModel: typing.Type[J2SquaredModel]
     ShortPeriodTerms: typing.Type[ShortPeriodTerms]
+    ZeisModel: typing.Type[ZeisModel]

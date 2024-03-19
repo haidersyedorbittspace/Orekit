@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.orekit.forces.maneuvers
 import org.orekit.forces.maneuvers.trigger
 import org.orekit.propagation
@@ -23,7 +30,7 @@ class Duration(org.orekit.propagation.AdditionalStateProvider):
             :class:`~org.orekit.forces.maneuvers.jacobians.MedianDate`, :class:`~org.orekit.forces.maneuvers.jacobians.TriggerDate`
     """
     def __init__(self, string: str, string2: str, string3: str): ...
-    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the additional state.
         
@@ -54,6 +61,42 @@ class Duration(org.orekit.propagation.AdditionalStateProvider):
         
         """
         ...
+    def yields(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> bool:
+        """
+            Check if this provider should yield so another provider has an opportunity to add missing parts.
+        
+            Decision to yield is often based on an additional state being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalState` in the provided :code:`state` (but it could
+            theoretically also depend on an additional state derivative being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalStateDerivative`, or any other criterion). If for example a
+            provider needs the state transition matrix, it could implement this method as:
+        
+            .. code-block: java
+            
+             public boolean yields(final SpacecraftState state) {
+                 return !state.getAdditionalStates().containsKey("STM");
+             }
+             
+        
+            The default implementation returns :code:`false`, meaning that state data can be
+            :meth:`~org.orekit.propagation.AdditionalStateProvider.getAdditionalState` immediately.
+        
+            The column state can be computed only if the start and stop dates columns are available.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.yields` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): state to handle
+        
+            Returns:
+                true if this provider should yield so another provider has an opportunity to add missing parts as the state is
+                incrementally built up
+        
+        
+        """
+        ...
 
 class MassDepletionDelay(org.orekit.propagation.integration.AdditionalDerivativesProvider):
     """
@@ -76,20 +119,20 @@ class MassDepletionDelay(org.orekit.propagation.integration.AdditionalDerivative
     
     """
     def __init__(self, string: str, boolean: bool, maneuver: org.orekit.forces.maneuvers.Maneuver): ...
-    def derivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def combinedDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.propagation.integration.CombinedDerivatives:
         """
-            Compute the derivatives related to the additional state parameters.
+            Compute the derivatives related to the additional state (and optionally main state increments).
         
             Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives` in
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.combinedDerivatives` in
                 interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
-                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yield` method)
+                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yields` method)
         
             Returns:
-                computed derivatives
+                computed combined derivatives, which may include some incremental coupling effect to add to main state derivatives
         
         
         """
@@ -154,7 +197,7 @@ class MedianDate(org.orekit.propagation.AdditionalStateProvider):
             :class:`~org.orekit.forces.maneuvers.jacobians.Duration`, :class:`~org.orekit.forces.maneuvers.jacobians.TriggerDate`
     """
     def __init__(self, string: str, string2: str, string3: str): ...
-    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the additional state.
         
@@ -181,6 +224,42 @@ class MedianDate(org.orekit.propagation.AdditionalStateProvider):
         
             Returns:
                 name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
+        
+        
+        """
+        ...
+    def yields(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> bool:
+        """
+            Check if this provider should yield so another provider has an opportunity to add missing parts.
+        
+            Decision to yield is often based on an additional state being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalState` in the provided :code:`state` (but it could
+            theoretically also depend on an additional state derivative being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalStateDerivative`, or any other criterion). If for example a
+            provider needs the state transition matrix, it could implement this method as:
+        
+            .. code-block: java
+            
+             public boolean yields(final SpacecraftState state) {
+                 return !state.getAdditionalStates().containsKey("STM");
+             }
+             
+        
+            The default implementation returns :code:`false`, meaning that state data can be
+            :meth:`~org.orekit.propagation.AdditionalStateProvider.getAdditionalState` immediately.
+        
+            The column state can be computed only if the start and stop dates columns are available.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.yields` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): state to handle
+        
+            Returns:
+                true if this provider should yield so another provider has an opportunity to add missing parts as the state is
+                incrementally built up
         
         
         """
@@ -254,7 +333,7 @@ class TriggerDate(org.orekit.propagation.AdditionalStateProvider, org.orekit.for
             :class:`~org.orekit.forces.maneuvers.jacobians.MedianDate`, :class:`~org.orekit.forces.maneuvers.jacobians.Duration`
     """
     def __init__(self, string: str, string2: str, boolean: bool, maneuver: org.orekit.forces.maneuvers.Maneuver, double: float): ...
-    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
             Get the additional state.
         
@@ -297,17 +376,19 @@ class TriggerDate(org.orekit.propagation.AdditionalStateProvider, org.orekit.for
         ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Initialization method called at propagation start.
+            Initialize the additional state provider at the start of propagation.
         
-            The default implementation does nothing.
+            Specified by:
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.init` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Specified by:
                 :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter.init` in
                 interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter`
         
             Parameters:
-                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial spacecraft state (at the start of propagation).
-                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation
         
         
         """
@@ -349,9 +430,45 @@ class TriggerDate(org.orekit.propagation.AdditionalStateProvider, org.orekit.for
         
         """
         ...
+    def yields(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> bool:
+        """
+            Check if this provider should yield so another provider has an opportunity to add missing parts.
+        
+            Decision to yield is often based on an additional state being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalState` in the provided :code:`state` (but it could
+            theoretically also depend on an additional state derivative being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalStateDerivative`, or any other criterion). If for example a
+            provider needs the state transition matrix, it could implement this method as:
+        
+            .. code-block: java
+            
+             public boolean yields(final SpacecraftState state) {
+                 return !state.getAdditionalStates().containsKey("STM");
+             }
+             
+        
+            The default implementation returns :code:`false`, meaning that state data can be
+            :meth:`~org.orekit.propagation.AdditionalStateProvider.getAdditionalState` immediately.
+        
+            The column state can be computed only if the State Transition Matrix state is available.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.yields` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): state to handle
+        
+            Returns:
+                true if this provider should yield so another provider has an opportunity to add missing parts as the state is
+                incrementally built up
+        
+        
+        """
+        ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.maneuvers.jacobians")``.
 
     Duration: typing.Type[Duration]

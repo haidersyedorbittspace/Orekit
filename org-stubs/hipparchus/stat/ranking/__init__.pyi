@@ -1,4 +1,12 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
+import jpype
 import org.hipparchus.random
 import typing
 
@@ -6,7 +14,7 @@ import typing
 
 class NaNStrategy(java.lang.Enum['NaNStrategy']):
     """
-    public enum NaNStrategy extends Enum<:class:`~org.hipparchus.stat.ranking.NaNStrategy`>
+    public enum NaNStrategy extends :class:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.stat.ranking.NaNStrategy`>
     
         Strategies for handling NaN values in rank transformations.
     
@@ -35,25 +43,26 @@ class NaNStrategy(java.lang.Enum['NaNStrategy']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['NaNStrategy']:
+    def values() -> typing.MutableSequence['NaNStrategy']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
         
             .. code-block: java
+            
             
             for (NaNStrategy c : NaNStrategy.values())
                 System.out.println(c);
@@ -72,7 +81,7 @@ class RankingAlgorithm:
     
         Interface representing a rank transformation.
     """
-    def rank(self, doubleArray: typing.List[float]) -> typing.List[float]:
+    def rank(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Performs a rank transformation on the input data, returning an array of ranks.
         
@@ -92,7 +101,7 @@ class RankingAlgorithm:
 
 class TiesStrategy(java.lang.Enum['TiesStrategy']):
     """
-    public enum TiesStrategy extends Enum<:class:`~org.hipparchus.stat.ranking.TiesStrategy`>
+    public enum TiesStrategy extends :class:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.stat.ranking.TiesStrategy`>
     
         Strategies for handling tied values in rank transformations.
     
@@ -124,25 +133,26 @@ class TiesStrategy(java.lang.Enum['TiesStrategy']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['TiesStrategy']:
+    def values() -> typing.MutableSequence['TiesStrategy']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
         
             .. code-block: java
+            
             
             for (TiesStrategy c : TiesStrategy.values())
                 System.out.println(c);
@@ -157,7 +167,7 @@ class TiesStrategy(java.lang.Enum['TiesStrategy']):
 
 class NaturalRanking(RankingAlgorithm):
     """
-    public class NaturalRanking extends Object implements :class:`~org.hipparchus.stat.ranking.RankingAlgorithm`
+    public class NaturalRanking extends :class:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.ranking.RankingAlgorithm`
     
     
         Ranking based on the natural ordering on doubles.
@@ -166,9 +176,8 @@ class NaturalRanking(RankingAlgorithm):
         using the selected :class:`~org.hipparchus.stat.ranking.TiesStrategy`. Configuration settings are supplied in optional
         constructor arguments. Defaults are :meth:`~org.hipparchus.stat.ranking.NaNStrategy.FAILED` and
         :meth:`~org.hipparchus.stat.ranking.TiesStrategy.AVERAGE`, respectively. When using
-        :meth:`~org.hipparchus.stat.ranking.TiesStrategy.RANDOM`, a null may be supplied as a constructor argument.
-    
-        Examples:
+        :meth:`~org.hipparchus.stat.ranking.TiesStrategy.RANDOM`, a
+        :class:`~org.hipparchus.stat.ranking.https:.www.hipparchus.org.hipparchus` may be supplied as a constructor argument.
     """
     DEFAULT_NAN_STRATEGY: typing.ClassVar[NaNStrategy] = ...
     """
@@ -216,13 +225,14 @@ class NaturalRanking(RankingAlgorithm):
         
         """
         ...
-    def rank(self, doubleArray: typing.List[float]) -> typing.List[float]:
+    def rank(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
             Rank :code:`data` using the natural ordering on Doubles, with NaN values handled according to :code:`nanStrategy` and
             ties resolved using :code:`tiesStrategy.`
         
             Specified by:
-                 in interface :class:`~org.hipparchus.stat.ranking.RankingAlgorithm`
+                :meth:`~org.hipparchus.stat.ranking.RankingAlgorithm.rank` in
+                interface :class:`~org.hipparchus.stat.ranking.RankingAlgorithm`
         
             Parameters:
                 data (double[]): array to be ranked
@@ -231,15 +241,16 @@ class NaturalRanking(RankingAlgorithm):
                 array of ranks
         
             Raises:
-                : if the selected :class:`~org.hipparchus.stat.ranking.NaNStrategy` is :code:`FAILED` and a null is encountered in the
-                    input data
+                :class:`~org.hipparchus.stat.ranking.https:.www.hipparchus.org.hipparchus`: if the selected :class:`~org.hipparchus.stat.ranking.NaNStrategy` is :code:`FAILED` and a
+                    :meth:`~org.hipparchus.stat.ranking.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is` is encountered in
+                    the input data
         
         
         """
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.stat.ranking")``.
 
     NaNStrategy: typing.Type[NaNStrategy]

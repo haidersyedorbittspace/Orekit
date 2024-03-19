@@ -1,7 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
-import java.util.function
+import jpype
 import org.hipparchus
-import org.hipparchus.linear
+import org.hipparchus.analysis.differentiation
 import org.hipparchus.ode
 import org.orekit.attitudes
 import org.orekit.frames
@@ -34,6 +41,9 @@ class AbstractGradientConverter:
         
         """
         ...
+    def getParameters(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient], parameterDriversProvider: org.orekit.utils.ParameterDriversProvider) -> typing.MutableSequence[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getParametersAtStateDate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient], parameterDriversProvider: org.orekit.utils.ParameterDriversProvider) -> typing.MutableSequence[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getState(self, parameterDriversProvider: org.orekit.utils.ParameterDriversProvider) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
 
 class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
     """
@@ -54,18 +64,6 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         
             Also see:
                 :meth:`~org.orekit.propagation.AbstractPropagator.addAdditionalStateProvider`
-        
-        
-        """
-        ...
-    def addAdditionalEquations(self, additionalEquations: 'AdditionalEquations') -> None:
-        """
-            Deprecated. as of 11.1, replaced by
-            :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.addAdditionalDerivativesProvider`
-            Add a set of user-specified equations to be integrated along with the orbit propagation.
-        
-            Parameters:
-                additional (:class:`~org.orekit.propagation.integration.AdditionalEquations`): additional equations
         
         
         """
@@ -151,7 +149,20 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         """
         ...
     def getEventsDetectors(self) -> java.util.Collection[org.orekit.propagation.events.EventDetector]: ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getIntegratorName(self) -> str:
+        """
+            Get the integrator's name.
+        
+            Returns:
+                name of underlying integrator
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -191,6 +202,19 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         
             Since:
                 11.1
+        
+        
+        """
+        ...
+    def getResetAtEnd(self) -> bool:
+        """
+            Getter for the resetting flag regarding initial state.
+        
+            Returns:
+                resetting flag
+        
+            Since:
+                12.0
         
         
         """
@@ -313,182 +337,8 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         """
         ...
     class MainStateEquations:
-        def computeDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]: ...
+        def computeDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]: ...
         def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None: ...
-
-class AbstractJacobiansMapper(org.orekit.propagation.MatricesHarvester):
-    """
-    public abstract class AbstractJacobiansMapper extends :class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.MatricesHarvester`
-    
-        Base class for jacobian mapper.
-    
-        Since:
-            10.0
-    """
-    STATE_DIMENSION: typing.ClassVar[int] = ...
-    """
-    public static final int STATE_DIMENSION
-    
-        State dimension, fixed to 6.
-    
-        Since:
-            9.0
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    def analyticalDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
-        """
-            Deprecated. as of 11.1, not used anymore
-            Not used anymore.
-        
-            Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-        
-        
-        """
-        ...
-    def getAdditionalStateDimension(self) -> int:
-        """
-            Compute the length of the one-dimensional additional state array needed.
-        
-            Returns:
-                length of the one-dimensional additional state array
-        
-        
-        """
-        ...
-    def getJacobiansColumnsNames(self) -> java.util.List[str]: ...
-    def getName(self) -> str:
-        """
-            Get the name of the partial Jacobians.
-        
-            Returns:
-                name of the Jacobians
-        
-        
-        """
-        ...
-    def getParameters(self) -> int:
-        """
-            Get the number of parameters.
-        
-            Returns:
-                number of parameters
-        
-        
-        """
-        ...
-    @typing.overload
-    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None:
-        """
-            Get the Jacobian with respect to parameters from a one-dimensional additional state array.
-        
-            This method extract the data from the :code:`state` and put it in the :code:`dYdP` array.
-        
-            If no parameters have been set in the constructor, the method returns immediately and does not reference :code:`dYdP`
-            which can safely be null in this case.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-                dYdP (double[][]): placeholder where to put the Jacobian with respect to parameters
-        
-            Also see:
-                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getStateJacobian`
-        
-        
-        """
-        ...
-    @typing.overload
-    def getParametersJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
-        """
-            Get the Jacobian with respect to propagation parameters.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.MatricesHarvester.getParametersJacobian` in
-                interface :class:`~org.orekit.propagation.MatricesHarvester`
-        
-            Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-        
-            Returns:
-                Jacobian with respect to propagation parameters, or null if there are no parameters
-        
-        """
-        ...
-    def getStateJacobian(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]]) -> None:
-        """
-            Get the Jacobian with respect to state from a one-dimensional additional state array.
-        
-            This method extract the data from the :code:`state` and put it in the :code:`dYdY0` array.
-        
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-                dYdY0 (double[][]): placeholder where to put the Jacobian with respect to state
-        
-            Also see:
-                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getParametersJacobian`
-        
-        
-        """
-        ...
-    def getStateTransitionMatrix(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.linear.RealMatrix:
-        """
-            Extract state transition matrix from state.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.MatricesHarvester.getStateTransitionMatrix` in
-                interface :class:`~org.orekit.propagation.MatricesHarvester`
-        
-            Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-        
-            Returns:
-                state transition matrix, with semantics consistent with propagation, or null if no state transition matrix is available
-                :class:`~org.orekit.orbits.OrbitType`.
-        
-        
-        """
-        ...
-    def setInitialJacobians(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]], doubleArray3: typing.List[float]) -> None:
-        """
-            Set the Jacobian with respect to state into a one-dimensional additional state array.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-                dY1dY0 (double[][]): Jacobian of current state at time t₁ with respect to state at some previous time t₀
-                dY1dP (double[][]): Jacobian of current state at time t₁ with respect to parameters (may be null if there are no parameters)
-                p (double[]): placeholder where to put the one-dimensional additional state
-        
-            Also see:
-                :meth:`~org.orekit.propagation.integration.AbstractJacobiansMapper.getStateJacobian`
-        
-        
-        """
-        ...
-    def setReferenceState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
-        """
-            Set up reference state.
-        
-            This method is called whenever the global propagation reference state changes. This corresponds to the start of
-            propagation in batch least squares orbit determination or at prediction step for each measurement in Kalman filtering.
-            Its goal is to allow the harvester to compute some internal data. Analytical models like TLE use it to compute
-            analytical derivatives, semi-analytical models like DSST use it to compute short periodic terms, numerical models do not
-            use it at all.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.MatricesHarvester.setReferenceState` in
-                interface :class:`~org.orekit.propagation.MatricesHarvester`
-        
-            Parameters:
-                reference (:class:`~org.orekit.propagation.SpacecraftState`): reference state to set
-        
-        
-        """
-        ...
 
 class AdditionalDerivativesProvider:
     """
@@ -519,16 +369,19 @@ class AdditionalDerivativesProvider:
         Also see:
             :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
     """
-    def derivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
+    def combinedDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> 'CombinedDerivatives':
         """
-            Compute the derivatives related to the additional state parameters.
+            Compute the derivatives related to the additional state (and optionally main state increments).
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
-                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yield` method)
+                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yields` method)
         
             Returns:
-                computed derivatives
+                computed combined derivatives, which may include some incremental coupling effect to add to main state derivatives
+        
+            Since:
+                11.2
         
         
         """
@@ -564,89 +417,66 @@ class AdditionalDerivativesProvider:
         
         """
         ...
+    def yields(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> bool:
+        """
+            Check if this provider should yield so another provider has an opportunity to add missing parts.
+        
+            Decision to yield is often based on an additional state being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalState` in the provided :code:`state` (but it could
+            theoretically also depend on an additional state derivative being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalStateDerivative`, or any other criterion). If for example a
+            provider needs the state transition matrix, it could implement this method as:
+        
+            .. code-block: java
+            
+             public boolean yields(final SpacecraftState state) {
+                 return !state.getAdditionalStates().containsKey("STM");
+             }
+             
+        
+            The default implementation returns :code:`false`, meaning that derivative data can be
+            :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.combinedDerivatives` immediately.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): state to handle
+        
+            Returns:
+                true if this provider should yield so another provider has an opportunity to add missing parts as the state is
+                incrementally built up
+        
+        
+        """
+        ...
 
-class AdditionalEquations:
+class CombinedDerivatives:
     """
-    Deprecated. 
-    as of 11.1, replaced by :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
-    :class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public interface AdditionalEquations
+    public class CombinedDerivatives extends :class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
-        This interface allows users to add their own differential equations to a numerical propagator.
+        Container for additional derivatives.
     
-        In some cases users may need to integrate some problem-specific equations along with classical spacecraft equations of
-        motions. One example is optimal control in low thrust where adjoint parameters linked to the minimized Hamiltonian must
-        be integrated. Another example is formation flying or rendez-vous which use the Clohessy-Whiltshire equations for the
-        relative motion.
-    
-        This interface allows users to add such equations to a :class:`~org.orekit.propagation.numerical.NumericalPropagator` or
-        a :class:`~org.orekit.propagation.semianalytical.dsst.DSSTPropagator`. Users provide the equations as an implementation
-        of this interface and register it to the propagator thanks to its
-        :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.addAdditionalEquations` method. Several such
-        objects can be registered with each numerical propagator, but it is recommended to gather in the same object the sets of
-        parameters which equations can interact on each others states.
-    
-        The additional parameters are gathered in a simple p array. The additional equations compute the pDot array, which is
-        the time-derivative of the p array. Since the additional parameters p may also have an influence on the equations of
-        motion themselves that should be accumulated to the main state derivatives (for example an equation linked to a complex
-        thrust model may induce an acceleration and a mass change), the
-        :meth:`~org.orekit.propagation.integration.AdditionalEquations.computeDerivatives` method can return a double array that
-        will be *added* to the main state derivatives. This means these equations can be used as an additional force model if
-        needed. If the additional parameters have no influence at all on the main spacecraft state, a null reference may be
-        returned.
-    
-        This interface is the numerical (read not already integrated) counterpart of the
-        :class:`~org.orekit.propagation.AdditionalStateProvider` interface. It allows to append various additional state
-        parameters to any :class:`~org.orekit.propagation.numerical.NumericalPropagator` or
-        :class:`~org.orekit.propagation.semianalytical.dsst.DSSTPropagator`.
+        Since:
+            11.2
     
         Also see:
-            :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`,
-            :class:`~org.orekit.propagation.AdditionalStateProvider`
+            :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
     """
-    def computeDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> typing.List[float]:
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def getAdditionalDerivatives(self) -> typing.MutableSequence[float]:
         """
-            Deprecated. 
-            Compute the derivatives related to the additional state parameters.
-        
-            When this method is called, the spacecraft state contains the main state (orbit, attitude and mass), all the states
-            provided through the :class:`~org.orekit.propagation.AdditionalStateProvider` registered to the propagator, and the
-            additional state integrated using this equation. It does *not* contains any other states to be integrated alongside
-            during the same propagation.
-        
-            Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional state
-                pDot (double[]): placeholder where the derivatives of the additional parameters should be put
+            Get the derivatives related to the additional state.
         
             Returns:
-                cumulative effect of the equations on the main state (may be null if equations do not change main state at all)
+                additional state derivatives
         
         
         """
         ...
-    def getName(self) -> str:
+    def getMainStateDerivativesIncrements(self) -> typing.MutableSequence[float]:
         """
-            Deprecated. 
-            Get the name of the additional state.
+            Get the derivatives increments related to the main state.
         
             Returns:
-                name of the additional state
-        
-        
-        """
-        ...
-    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Deprecated. 
-            Initialize the equations at the start of propagation.
-        
-            This method will be called once at propagation start, before any calls to
-            :meth:`~org.orekit.propagation.integration.AdditionalEquations.computeDerivatives`.
-        
-            The default implementation of this method does nothing.
-        
-            Parameters:
-                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation.
-                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
+                primary state derivatives increments, or null if main state should not be incremented
         
         
         """
@@ -662,7 +492,6 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
         propagators.
     """
     def addAdditionalDerivativesProvider(self, fieldAdditionalDerivativesProvider: 'FieldAdditionalDerivativesProvider'[_FieldAbstractIntegratedPropagator__T]) -> None: ...
-    def addAdditionalEquations(self, fieldAdditionalEquations: 'FieldAdditionalEquations'[_FieldAbstractIntegratedPropagator__T]) -> None: ...
     _addEventDetector__D = typing.TypeVar('_addEventDetector__D', bound=org.orekit.propagation.events.FieldEventDetector)  # <D>
     def addEventDetector(self, d: _addEventDetector__D) -> None: ...
     def clearEventsDetectors(self) -> None:
@@ -702,7 +531,20 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
         ...
     def getEphemerisGenerator(self) -> org.orekit.propagation.FieldEphemerisGenerator[_FieldAbstractIntegratedPropagator__T]: ...
     def getEventsDetectors(self) -> java.util.Collection[org.orekit.propagation.events.FieldEventDetector[_FieldAbstractIntegratedPropagator__T]]: ...
-    def getManagedAdditionalStates(self) -> typing.List[str]:
+    def getIntegratorName(self) -> str:
+        """
+            Get the integrator's name.
+        
+            Returns:
+                name of underlying integrator
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
             Get all the names of all managed states.
         
@@ -733,6 +575,32 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
         
         """
         ...
+    def getPropagationType(self) -> org.orekit.propagation.PropagationType:
+        """
+            Get the propagation type.
+        
+            Returns:
+                propagation type.
+        
+            Since:
+                11.3.2
+        
+        
+        """
+        ...
+    def getResetAtEnd(self) -> bool:
+        """
+            Getter for the resetting flag regarding initial state.
+        
+            Returns:
+                resetting flag
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
     def isAdditionalStateManaged(self, string: str) -> bool:
         """
             Check if an additional state is managed.
@@ -741,9 +609,9 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
             states for which an :class:`~org.orekit.propagation.FieldAdditionalStateProvider` has been registered by calling the
             :meth:`~org.orekit.propagation.FieldPropagator.addAdditionalStateProvider` method. If the propagator is an
             :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`, the states for which a set of
-            :class:`~org.orekit.propagation.integration.FieldAdditionalEquations` has been registered by calling the
-            :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.addAdditionalEquations` method are also
-            counted as managed additional states.
+            :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider` has been registered by calling the
+            :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.addAdditionalDerivativesProvider` method
+            are also counted as managed additional states.
         
             Additional states that are present in the :meth:`~org.orekit.propagation.FieldPropagator.getInitialState` but have no
             evolution method registered are *not* considered as managed states. These unmanaged additional states are not lost
@@ -819,7 +687,7 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
         """
         ...
     class MainStateEquations(typing.Generic[_FieldAbstractIntegratedPropagator__MainStateEquations__T]):
-        def computeDerivatives(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__MainStateEquations__T]) -> typing.List[_FieldAbstractIntegratedPropagator__MainStateEquations__T]: ...
+        def computeDerivatives(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__MainStateEquations__T]) -> typing.MutableSequence[_FieldAbstractIntegratedPropagator__MainStateEquations__T]: ...
         def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__MainStateEquations__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__MainStateEquations__T]) -> None: ...
 
 _FieldAdditionalDerivativesProvider__T = typing.TypeVar('_FieldAdditionalDerivativesProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -853,7 +721,7 @@ class FieldAdditionalDerivativesProvider(typing.Generic[_FieldAdditionalDerivati
         Also see:
             :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`
     """
-    def derivatives(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalDerivativesProvider__T]) -> typing.List[_FieldAdditionalDerivativesProvider__T]: ...
+    def combinedDerivatives(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalDerivativesProvider__T]) -> 'FieldCombinedDerivatives'[_FieldAdditionalDerivativesProvider__T]: ...
     def getDimension(self) -> int:
         """
             Get the dimension of the generated derivative.
@@ -875,58 +743,42 @@ class FieldAdditionalDerivativesProvider(typing.Generic[_FieldAdditionalDerivati
         """
         ...
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalDerivativesProvider__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAdditionalDerivativesProvider__T]) -> None: ...
+    def yields(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalDerivativesProvider__T]) -> bool: ...
 
-_FieldAdditionalEquations__T = typing.TypeVar('_FieldAdditionalEquations__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldAdditionalEquations(typing.Generic[_FieldAdditionalEquations__T]):
+_FieldCombinedDerivatives__T = typing.TypeVar('_FieldCombinedDerivatives__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldCombinedDerivatives(typing.Generic[_FieldCombinedDerivatives__T]):
     """
-    Deprecated. 
-    as of 11.1, replaced by :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`
-    :class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public interface FieldAdditionalEquations<T extends :class:`~org.orekit.propagation.integration.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
+    public class FieldCombinedDerivatives<T extends :class:`~org.orekit.propagation.integration.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
-        This interface allows users to add their own differential equations to a numerical propagator.
+        Container for additional derivatives.
     
-        In some cases users may need to integrate some problem-specific equations along with classical spacecraft equations of
-        motions. One example is optimal control in low thrust where adjoint parameters linked to the minimized Hamiltonian must
-        be integrated. Another example is formation flying or rendez-vous which use the Clohessy-Whiltshire equations for the
-        relative motion.
-    
-        This interface allows users to add such equations to a
-        :class:`~org.orekit.propagation.numerical.FieldNumericalPropagator`. Users provide the equations as an implementation of
-        this interface and register it to the propagator thanks to its
-        :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.addAdditionalEquations` method. Several
-        such objects can be registered with each numerical propagator, but it is recommended to gather in the same object the
-        sets of parameters which equations can interact on each others states.
-    
-        The additional parameters are gathered in a simple p array. The additional equations compute the pDot array, which is
-        the time-derivative of the p array. Since the additional parameters p may also have an influence on the equations of
-        motion themselves that should be accumulated to the main state derivatives (for example an equation linked to a complex
-        thrust model may induce an acceleration and a mass change), the
-        :meth:`~org.orekit.propagation.integration.FieldAdditionalEquations.computeDerivatives` method can return a double array
-        that will be *added* to the main state derivatives. This means these equations can be used as an additional force model
-        if needed. If the additional parameters have no influence at all on the main spacecraft state, a null reference may be
-        returned.
-    
-        This interface is the numerical (read not already integrated) counterpart of the
-        :class:`~org.orekit.propagation.FieldAdditionalStateProvider` interface. It allows to append various additional state
-        parameters to any :class:`~org.orekit.propagation.numerical.FieldNumericalPropagator`.
+        Since:
+            11.2
     
         Also see:
-            :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`,
-            :class:`~org.orekit.propagation.FieldAdditionalStateProvider`
+            :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`
     """
-    def computeDerivatives(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalEquations__T], tArray: typing.List[_FieldAdditionalEquations__T]) -> typing.List[_FieldAdditionalEquations__T]: ...
-    def getName(self) -> str:
+    def __init__(self, tArray: typing.Union[typing.List[_FieldCombinedDerivatives__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldCombinedDerivatives__T], jpype.JArray]): ...
+    def getAdditionalDerivatives(self) -> typing.MutableSequence[_FieldCombinedDerivatives__T]:
         """
-            Deprecated. 
-            Get the name of the additional state.
+            Get the derivatives related to the additional state.
         
             Returns:
-                name of the additional state
+                additional state derivatives
         
         
         """
         ...
-    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalEquations__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAdditionalEquations__T]) -> None: ...
+    def getMainStateDerivativesIncrements(self) -> typing.MutableSequence[_FieldCombinedDerivatives__T]:
+        """
+            Get the derivatives increments related to the main state.
+        
+            Returns:
+                primary state derivatives increments, or null if main state should not be incremented
+        
+        
+        """
+        ...
 
 _FieldIntegratedEphemeris__T = typing.TypeVar('_FieldIntegratedEphemeris__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldIntegratedEphemeris(org.orekit.propagation.analytical.FieldAbstractAnalyticalPropagator[_FieldIntegratedEphemeris__T], org.orekit.propagation.FieldBoundedPropagator[_FieldIntegratedEphemeris__T], typing.Generic[_FieldIntegratedEphemeris__T]):
@@ -951,10 +803,7 @@ class FieldIntegratedEphemeris(org.orekit.propagation.analytical.FieldAbstractAn
         Also see:
             :class:`~org.orekit.propagation.numerical.NumericalPropagator`
     """
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate3: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldStateMapper: 'FieldStateMapper'[_FieldIntegratedEphemeris__T], propagationType: org.orekit.propagation.PropagationType, fieldDenseOutputModel: org.hipparchus.ode.FieldDenseOutputModel[_FieldIntegratedEphemeris__T], map: typing.Union[java.util.Map[str, typing.List[_FieldIntegratedEphemeris__T]], typing.Mapping[str, typing.List[_FieldIntegratedEphemeris__T]]], list: java.util.List[org.orekit.propagation.FieldAdditionalStateProvider[_FieldIntegratedEphemeris__T]], stringArray: typing.List[str]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate3: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldStateMapper: 'FieldStateMapper'[_FieldIntegratedEphemeris__T], propagationType: org.orekit.propagation.PropagationType, fieldDenseOutputModel: org.hipparchus.ode.FieldDenseOutputModel[_FieldIntegratedEphemeris__T], fieldArrayDictionary: org.orekit.utils.FieldArrayDictionary[_FieldIntegratedEphemeris__T], list: java.util.List[org.orekit.propagation.FieldAdditionalStateProvider[_FieldIntegratedEphemeris__T]], stringArray: typing.List[str]): ...
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate3: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldStateMapper: 'FieldStateMapper'[_FieldIntegratedEphemeris__T], propagationType: org.orekit.propagation.PropagationType, fieldDenseOutputModel: org.hipparchus.ode.FieldDenseOutputModel[_FieldIntegratedEphemeris__T], fieldArrayDictionary: org.orekit.utils.FieldArrayDictionary[_FieldIntegratedEphemeris__T], list: java.util.List[org.orekit.propagation.FieldAdditionalStateProvider[_FieldIntegratedEphemeris__T]], stringArray: typing.Union[typing.List[str], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     def getFrame(self) -> org.orekit.frames.Frame:
         """
             Description copied from class: :meth:`~org.orekit.propagation.FieldAbstractPropagator.getFrame`
@@ -983,6 +832,7 @@ class FieldIntegratedEphemeris(org.orekit.propagation.analytical.FieldAbstractAn
     def getMaxDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T]: ...
     def getMinDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T]: ...
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldIntegratedEphemeris__T]: ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldIntegratedEphemeris__T]) -> None: ...
 
 _FieldStateMapper__T = typing.TypeVar('_FieldStateMapper__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -1032,7 +882,7 @@ class FieldStateMapper(typing.Generic[_FieldStateMapper__T]):
         
         """
         ...
-    def getPositionAngleType(self) -> org.orekit.orbits.PositionAngle:
+    def getPositionAngleType(self) -> org.orekit.orbits.PositionAngleType:
         """
             Get propagation parameter type.
         
@@ -1044,15 +894,15 @@ class FieldStateMapper(typing.Generic[_FieldStateMapper__T]):
         ...
     def getReferenceDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]: ...
     @typing.overload
-    def mapArrayToState(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T], tArray: typing.List[_FieldStateMapper__T], tArray2: typing.List[_FieldStateMapper__T], propagationType: org.orekit.propagation.PropagationType) -> org.orekit.propagation.FieldSpacecraftState[_FieldStateMapper__T]: ...
+    def mapArrayToState(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T], tArray: typing.Union[typing.List[_FieldStateMapper__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldStateMapper__T], jpype.JArray], propagationType: org.orekit.propagation.PropagationType) -> org.orekit.propagation.FieldSpacecraftState[_FieldStateMapper__T]: ...
     @typing.overload
-    def mapArrayToState(self, t: _FieldStateMapper__T, tArray: typing.List[_FieldStateMapper__T], tArray2: typing.List[_FieldStateMapper__T], propagationType: org.orekit.propagation.PropagationType) -> org.orekit.propagation.FieldSpacecraftState[_FieldStateMapper__T]: ...
+    def mapArrayToState(self, t: _FieldStateMapper__T, tArray: typing.Union[typing.List[_FieldStateMapper__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldStateMapper__T], jpype.JArray], propagationType: org.orekit.propagation.PropagationType) -> org.orekit.propagation.FieldSpacecraftState[_FieldStateMapper__T]: ...
     def mapDateToDouble(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]) -> _FieldStateMapper__T: ...
     @typing.overload
     def mapDoubleToDate(self, t: _FieldStateMapper__T) -> org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]: ...
     @typing.overload
     def mapDoubleToDate(self, t: _FieldStateMapper__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]) -> org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]: ...
-    def mapStateToArray(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldStateMapper__T], tArray: typing.List[_FieldStateMapper__T], tArray2: typing.List[_FieldStateMapper__T]) -> None: ...
+    def mapStateToArray(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldStateMapper__T], tArray: typing.Union[typing.List[_FieldStateMapper__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldStateMapper__T], jpype.JArray]) -> None: ...
     def setPositionAngleType(self) -> None:
         """
             Set position angle type.
@@ -1082,12 +932,7 @@ class IntegratedEphemeris(org.orekit.propagation.analytical.AbstractAnalyticalPr
         Also see:
             :class:`~org.orekit.propagation.numerical.NumericalPropagator`
     """
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, absoluteDate3: org.orekit.time.AbsoluteDate, stateMapper: 'StateMapper', propagationType: org.orekit.propagation.PropagationType, denseOutputModel: org.hipparchus.ode.DenseOutputModel, map: typing.Union[java.util.Map[str, typing.List[float]], typing.Mapping[str, typing.List[float]]], list: java.util.List[org.orekit.propagation.AdditionalStateProvider], stringArray: typing.List[str]): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, absoluteDate3: org.orekit.time.AbsoluteDate, stateMapper: 'StateMapper', propagationType: org.orekit.propagation.PropagationType, denseOutputModel: org.hipparchus.ode.DenseOutputModel, doubleArrayDictionary: org.orekit.utils.DoubleArrayDictionary, list: java.util.List[org.orekit.propagation.AdditionalStateProvider], stringArray: typing.List[str]): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, absoluteDate3: org.orekit.time.AbsoluteDate, stateMapper: 'StateMapper', propagationType: org.orekit.propagation.PropagationType, denseOutputModel: org.hipparchus.ode.DenseOutputModel, doubleArrayDictionary: org.orekit.utils.DoubleArrayDictionary, list: java.util.List[org.orekit.propagation.AdditionalStateProvider], stringArray: typing.List[str], intArray: typing.List[int]): ...
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, absoluteDate3: org.orekit.time.AbsoluteDate, stateMapper: 'StateMapper', propagationType: org.orekit.propagation.PropagationType, denseOutputModel: org.hipparchus.ode.DenseOutputModel, doubleArrayDictionary: org.orekit.utils.DoubleArrayDictionary, list: java.util.List[org.orekit.propagation.AdditionalStateProvider], stringArray: typing.Union[typing.List[str], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     def getFrame(self) -> org.orekit.frames.Frame:
         """
             Description copied from class: :meth:`~org.orekit.propagation.AbstractPropagator.getFrame`
@@ -1263,7 +1108,7 @@ class StateMapper:
         
         """
         ...
-    def getPositionAngleType(self) -> org.orekit.orbits.PositionAngle:
+    def getPositionAngleType(self) -> org.orekit.orbits.PositionAngleType:
         """
             Get propagation parameter type.
         
@@ -1284,7 +1129,7 @@ class StateMapper:
         """
         ...
     @typing.overload
-    def mapArrayToState(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.List[float], doubleArray2: typing.List[float], propagationType: org.orekit.propagation.PropagationType) -> org.orekit.propagation.SpacecraftState:
+    def mapArrayToState(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], propagationType: org.orekit.propagation.PropagationType) -> org.orekit.propagation.SpacecraftState:
         """
             Map the raw double components to a spacecraft state.
         
@@ -1312,7 +1157,7 @@ class StateMapper:
         """
         ...
     @typing.overload
-    def mapArrayToState(self, double: float, doubleArray: typing.List[float], doubleArray2: typing.List[float], propagationType: org.orekit.propagation.PropagationType) -> org.orekit.propagation.SpacecraftState: ...
+    def mapArrayToState(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], propagationType: org.orekit.propagation.PropagationType) -> org.orekit.propagation.SpacecraftState: ...
     def mapDateToDouble(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
             Map a date to a raw double time offset.
@@ -1352,7 +1197,7 @@ class StateMapper:
         ...
     @typing.overload
     def mapDoubleToDate(self, double: float, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.time.AbsoluteDate: ...
-    def mapStateToArray(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float], doubleArray2: typing.List[float]) -> None:
+    def mapStateToArray(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Map a spacecraft state to raw double components.
         
@@ -1375,146 +1220,17 @@ class StateMapper:
         """
         ...
 
-class AdditionalEquationsAdapter(AdditionalDerivativesProvider):
-    """
-    Deprecated. 
-    must be removed in 12.0 when :class:`~org.orekit.propagation.integration.AdditionalEquations` is removed
-    :class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class AdditionalEquationsAdapter extends :class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
-    
-        Temporary adapter from :class:`~org.orekit.propagation.integration.AdditionalEquations` to
-        :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`.
-    
-        Since:
-            11.1
-    """
-    def __init__(self, additionalEquations: AdditionalEquations, supplier: typing.Union[java.util.function.Supplier[org.orekit.propagation.SpacecraftState], typing.Callable[[], org.orekit.propagation.SpacecraftState]]): ...
-    def derivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.List[float]:
-        """
-            Deprecated. 
-            Compute the derivatives related to the additional state parameters.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.derivatives` in
-                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
-                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yield` method)
-        
-            Returns:
-                computed derivatives
-        
-        
-        """
-        ...
-    def getDimension(self) -> int:
-        """
-            Deprecated. 
-            Get the dimension of the generated derivative.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension` in
-                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
-        
-            Returns:
-                dimension of the generated
-        
-        
-        """
-        ...
-    def getName(self) -> str:
-        """
-            Deprecated. 
-            Get the name of the additional derivatives (which will become state once integrated).
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName` in
-                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
-        
-            Returns:
-                name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
-        
-        
-        """
-        ...
-    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Deprecated. 
-            Initialize the generator at the start of propagation.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init` in
-                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
-        
-            Parameters:
-                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
-                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation
-        
-        
-        """
-        ...
 
-_FieldAdditionalEquationsAdapter__T = typing.TypeVar('_FieldAdditionalEquationsAdapter__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldAdditionalEquationsAdapter(FieldAdditionalDerivativesProvider[_FieldAdditionalEquationsAdapter__T], typing.Generic[_FieldAdditionalEquationsAdapter__T]):
-    """
-    Deprecated. 
-    must be removed in 12.0 when :class:`~org.orekit.propagation.integration.AdditionalEquations` is removed
-    :class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class FieldAdditionalEquationsAdapter<T extends :class:`~org.orekit.propagation.integration.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`<T>
-    
-        Temporary adapter from :class:`~org.orekit.propagation.integration.FieldAdditionalEquations` to
-        :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`.
-    
-        Since:
-            11.1
-    """
-    def __init__(self, fieldAdditionalEquations: FieldAdditionalEquations[_FieldAdditionalEquationsAdapter__T], supplier: typing.Union[java.util.function.Supplier[org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalEquationsAdapter__T]], typing.Callable[[], org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalEquationsAdapter__T]]]): ...
-    def derivatives(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalEquationsAdapter__T]) -> typing.List[_FieldAdditionalEquationsAdapter__T]: ...
-    def getDimension(self) -> int:
-        """
-            Deprecated. 
-            Get the dimension of the generated derivative.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider.getDimension` in
-                interface :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`
-        
-            Returns:
-                dimension of the generated
-        
-        
-        """
-        ...
-    def getName(self) -> str:
-        """
-            Deprecated. 
-            Get the name of the additional derivatives (which will become state once integrated).
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider.getName` in
-                interface :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`
-        
-            Returns:
-                name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
-        
-        
-        """
-        ...
-    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdditionalEquationsAdapter__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAdditionalEquationsAdapter__T]) -> None: ...
-
-
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.integration")``.
 
     AbstractGradientConverter: typing.Type[AbstractGradientConverter]
     AbstractIntegratedPropagator: typing.Type[AbstractIntegratedPropagator]
-    AbstractJacobiansMapper: typing.Type[AbstractJacobiansMapper]
     AdditionalDerivativesProvider: typing.Type[AdditionalDerivativesProvider]
-    AdditionalEquations: typing.Type[AdditionalEquations]
-    AdditionalEquationsAdapter: typing.Type[AdditionalEquationsAdapter]
+    CombinedDerivatives: typing.Type[CombinedDerivatives]
     FieldAbstractIntegratedPropagator: typing.Type[FieldAbstractIntegratedPropagator]
     FieldAdditionalDerivativesProvider: typing.Type[FieldAdditionalDerivativesProvider]
-    FieldAdditionalEquations: typing.Type[FieldAdditionalEquations]
-    FieldAdditionalEquationsAdapter: typing.Type[FieldAdditionalEquationsAdapter]
+    FieldCombinedDerivatives: typing.Type[FieldCombinedDerivatives]
     FieldIntegratedEphemeris: typing.Type[FieldIntegratedEphemeris]
     FieldStateMapper: typing.Type[FieldStateMapper]
     IntegratedEphemeris: typing.Type[IntegratedEphemeris]

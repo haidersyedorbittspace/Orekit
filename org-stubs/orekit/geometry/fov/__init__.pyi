@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import org.hipparchus.geometry.euclidean.threed
@@ -54,7 +61,7 @@ class FieldOfView:
             :meth:`~org.orekit.geometry.fov.FieldOfView.getMargin` into account), which correspond to sign changes of the offset.
         
             Parameters:
-                lineOfSight (Vector3D): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
+                lineOfSight (:class:`~org.orekit.geometry.fov.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
                 angularRadius (double): target body angular radius
                 trigger (:class:`~org.orekit.propagation.events.VisibilityTrigger`): visibility trigger for spherical bodies
         
@@ -73,7 +80,7 @@ class FieldOfView:
             Find the direction on Field Of View Boundary closest to a line of sight.
         
             Parameters:
-                lineOfSight (Vector3D): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
+                lineOfSight (:class:`~org.orekit.geometry.fov.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
         
             Returns:
                 direction on Field Of View Boundary closest to a line of sight
@@ -84,7 +91,7 @@ class FieldOfView:
 
 class AbstractFieldOfView(FieldOfView):
     """
-    public abstract class AbstractFieldOfView extends Object implements :class:`~org.orekit.geometry.fov.FieldOfView`
+    public abstract class AbstractFieldOfView extends :class:`~org.orekit.geometry.fov.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.geometry.fov.FieldOfView`
     
         Abstract class representing a spacecraft sensor Field Of View.
     
@@ -154,7 +161,7 @@ class PolygonalFieldOfView(AbstractFieldOfView):
             :meth:`~org.orekit.geometry.fov.FieldOfView.getMargin` into account), which correspond to sign changes of the offset.
         
             Parameters:
-                lineOfSight (Vector3D): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
+                lineOfSight (:class:`~org.orekit.geometry.fov.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
                 angularRadius (double): target body angular radius
                 trigger (:class:`~org.orekit.propagation.events.VisibilityTrigger`): visibility trigger for spherical bodies
         
@@ -173,7 +180,7 @@ class PolygonalFieldOfView(AbstractFieldOfView):
             Find the direction on Field Of View Boundary closest to a line of sight.
         
             Parameters:
-                lineOfSight (Vector3D): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
+                lineOfSight (:class:`~org.orekit.geometry.fov.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
         
             Returns:
                 direction on Field Of View Boundary closest to a line of sight
@@ -192,7 +199,7 @@ class PolygonalFieldOfView(AbstractFieldOfView):
         @staticmethod
         def valueOf(string: str) -> 'PolygonalFieldOfView.DefiningConeType': ...
         @staticmethod
-        def values() -> typing.List['PolygonalFieldOfView.DefiningConeType']: ...
+        def values() -> typing.MutableSequence['PolygonalFieldOfView.DefiningConeType']: ...
 
 class SmoothFieldOfView(AbstractFieldOfView):
     """
@@ -284,7 +291,7 @@ class CircularFieldOfView(SmoothFieldOfView):
             :meth:`~org.orekit.geometry.fov.FieldOfView.getMargin` into account), which correspond to sign changes of the offset.
         
             Parameters:
-                lineOfSight (Vector3D): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
+                lineOfSight (:class:`~org.orekit.geometry.fov.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
                 angularRadius (double): target body angular radius
                 trigger (:class:`~org.orekit.propagation.events.VisibilityTrigger`): visibility trigger for spherical bodies
         
@@ -303,7 +310,7 @@ class CircularFieldOfView(SmoothFieldOfView):
             Find the direction on Field Of View Boundary closest to a line of sight.
         
             Parameters:
-                lineOfSight (Vector3D): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
+                lineOfSight (:class:`~org.orekit.geometry.fov.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
         
             Returns:
                 direction on Field Of View Boundary closest to a line of sight
@@ -435,7 +442,7 @@ class EllipticalFieldOfView(SmoothFieldOfView):
             :meth:`~org.orekit.geometry.fov.FieldOfView.getMargin` into account), which correspond to sign changes of the offset.
         
             Parameters:
-                lineOfSight (Vector3D): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
+                lineOfSight (:class:`~org.orekit.geometry.fov.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
                 angularRadius (double): target body angular radius
                 trigger (:class:`~org.orekit.propagation.events.VisibilityTrigger`): visibility trigger for spherical bodies
         
@@ -454,7 +461,7 @@ class EllipticalFieldOfView(SmoothFieldOfView):
             Find the direction on Field Of View Boundary closest to a line of sight.
         
             Parameters:
-                lineOfSight (Vector3D): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
+                lineOfSight (:class:`~org.orekit.geometry.fov.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): line of sight from the center of the Field Of View support unit sphere to the target in spacecraft frame
         
             Returns:
                 direction on Field Of View Boundary closest to a line of sight
@@ -464,7 +471,7 @@ class EllipticalFieldOfView(SmoothFieldOfView):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.geometry.fov")``.
 
     AbstractFieldOfView: typing.Type[AbstractFieldOfView]
