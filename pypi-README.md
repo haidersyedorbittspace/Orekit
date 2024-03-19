@@ -8,7 +8,7 @@ Orekit (https://www.orekit.org/) is a low level library for space flight dynamic
     
     pip install orekit_jpype
 
-    The library also needs a dataset of varioud parameters, which can be installed with:
+The library also needs a dataset of varioud parameters, which can be installed with:
 
     pip install git+https://gitlab.orekit.org/orekit/orekit-data.git
 
