@@ -30,7 +30,9 @@ dependencies = [
 ]
 
 [project.urls]
-homepage = "https://gitlab.orekit.org/Petrush/orekit_jpype/-/tree/master"
+source = "https://gitlab.orekit.org/Petrush/orekit_jpype/-/tree/master"
+homepage = "https://www.orekit.org/"
+forum = "https://forum.orekit.org/"
 
 [project.optional-dependencies]
 tests = [
