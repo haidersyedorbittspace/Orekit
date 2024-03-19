@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.util
 import java.util.stream
+import jpype
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.attitudes
@@ -12,16 +20,15 @@ import typing
 
 
 
-class AccelerationModel:
+class AccelerationModel(org.orekit.utils.ParameterDriversProvider):
     """
-    public interface AccelerationModel
+    public interface AccelerationModel extends :class:`~org.orekit.utils.ParameterDriversProvider`
     
         Acceleration model used by empirical force.
     
         Since:
             10.3
     """
-    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialize the acceleration model at the start of the propagation.
@@ -37,7 +44,7 @@ class AccelerationModel:
         ...
     _signedAmplitude_1__T = typing.TypeVar('_signedAmplitude_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def signedAmplitude(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> float:
+    def signedAmplitude(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Compute the signed amplitude of the acceleration.
         
@@ -54,7 +61,7 @@ class AccelerationModel:
         """
         ...
     @typing.overload
-    def signedAmplitude(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_signedAmplitude_1__T], tArray: typing.List[_signedAmplitude_1__T]) -> _signedAmplitude_1__T:
+    def signedAmplitude(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_signedAmplitude_1__T], tArray: typing.Union[typing.List[_signedAmplitude_1__T], jpype.JArray]) -> _signedAmplitude_1__T:
         """
             Compute the signed amplitude of the acceleration.
         
@@ -72,9 +79,9 @@ class AccelerationModel:
         """
         ...
 
-class ParametricAcceleration(org.orekit.forces.AbstractForceModel):
+class ParametricAcceleration(org.orekit.forces.ForceModel):
     """
-    public class ParametricAcceleration extends :class:`~org.orekit.forces.AbstractForceModel`
+    public class ParametricAcceleration extends :class:`~org.orekit.forces.empirical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.ForceModel`
     
         This class implements a parametric acceleration.
     
@@ -106,13 +113,16 @@ class ParametricAcceleration(org.orekit.forces.AbstractForceModel):
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, attitudeProvider: org.orekit.attitudes.AttitudeProvider, accelerationModel: AccelerationModel): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.List[_acceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
+    def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
         """
             Compute acceleration.
         
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+        
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
-                parameters (T[]): values of the force model parameters
+                parameters (T[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
                 acceleration in same frame as state
@@ -121,13 +131,16 @@ class ParametricAcceleration(org.orekit.forces.AbstractForceModel):
         """
         ...
     @typing.overload
-    def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Compute acceleration.
         
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+        
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
-                parameters (double[]): values of the force model parameters
+                parameters (double[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
                 acceleration in same frame as state
@@ -138,6 +151,9 @@ class ParametricAcceleration(org.orekit.forces.AbstractForceModel):
         """
             Check if force models depends on position only.
         
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
+        
             Returns:
                 true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
                 attitude
@@ -145,9 +161,16 @@ class ParametricAcceleration(org.orekit.forces.AbstractForceModel):
         
         """
         ...
-    def getEventsDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]: ...
+    @typing.overload
+    def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    @typing.overload
+    def getEventDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    _getFieldEventDetectors_0__T = typing.TypeVar('_getFieldEventDetectors_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _getFieldEventDetectors_1__T = typing.TypeVar('_getFieldEventDetectors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_0__T], list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_0__T]]: ...
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_1__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_1__T]]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -156,10 +179,13 @@ class ParametricAcceleration(org.orekit.forces.AbstractForceModel):
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Initialize the force model at the start of propagation. This method will be called before any calls to
-            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`, null or
-            null
+            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`,
+            :meth:`~org.orekit.forces.ForceModel.acceleration` or :meth:`~org.orekit.forces.ForceModel.acceleration`
         
             The default implementation of this method does nothing.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.init` in interface :class:`~org.orekit.forces.ForceModel`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
@@ -169,7 +195,7 @@ class ParametricAcceleration(org.orekit.forces.AbstractForceModel):
         """
         ...
 
-class TimeSpanParametricAcceleration(org.orekit.forces.AbstractForceModel):
+class TimeSpanParametricAcceleration(org.orekit.forces.ForceModel):
     DATE_BEFORE: typing.ClassVar[str] = ...
     DATE_AFTER: typing.ClassVar[str] = ...
     @typing.overload
@@ -178,26 +204,32 @@ class TimeSpanParametricAcceleration(org.orekit.forces.AbstractForceModel):
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, attitudeProvider: org.orekit.attitudes.AttitudeProvider, accelerationModel: AccelerationModel): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.List[_acceleration_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]: ...
+    def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]: ...
     @typing.overload
-    def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
     def addAccelerationModelValidAfter(self, accelerationModel: AccelerationModel, absoluteDate: org.orekit.time.AbsoluteDate) -> None: ...
     def addAccelerationModelValidBefore(self, accelerationModel: AccelerationModel, absoluteDate: org.orekit.time.AbsoluteDate) -> None: ...
     def dependsOnPositionOnly(self) -> bool: ...
     def extractAccelerationModelRange(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> org.orekit.utils.TimeSpanMap[AccelerationModel]: ...
     _extractParameters_1__T = typing.TypeVar('_extractParameters_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def extractParameters(self, doubleArray: typing.List[float], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.List[float]: ...
+    def extractParameters(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
     @typing.overload
-    def extractParameters(self, tArray: typing.List[_extractParameters_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_extractParameters_1__T]) -> typing.List[_extractParameters_1__T]: ...
+    def extractParameters(self, tArray: typing.Union[typing.List[_extractParameters_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_extractParameters_1__T]) -> typing.MutableSequence[_extractParameters_1__T]: ...
     def getAccelerationModel(self, absoluteDate: org.orekit.time.AbsoluteDate) -> AccelerationModel: ...
     def getAccelerationModelSpan(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.utils.TimeSpanMap.Span[AccelerationModel]: ...
-    def getEventsDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
-    _getFieldEventsDetectors__T = typing.TypeVar('_getFieldEventsDetectors__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEventsDetectors(self, field: org.hipparchus.Field[_getFieldEventsDetectors__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventsDetectors__T]]: ...
+    @typing.overload
+    def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    @typing.overload
+    def getEventDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    _getFieldEventDetectors_0__T = typing.TypeVar('_getFieldEventDetectors_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _getFieldEventDetectors_1__T = typing.TypeVar('_getFieldEventDetectors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_0__T], list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_0__T]]: ...
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_1__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_1__T]]: ...
     def getFirstSpan(self) -> org.orekit.utils.TimeSpanMap.Span[AccelerationModel]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    def getTransitions(self) -> java.util.NavigableSet[org.orekit.utils.TimeSpanMap.Transition[AccelerationModel]]: ...
     _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None: ...
@@ -206,7 +238,7 @@ class TimeSpanParametricAcceleration(org.orekit.forces.AbstractForceModel):
 
 class HarmonicAccelerationModel(AccelerationModel):
     """
-    public class HarmonicAccelerationModel extends Object implements :class:`~org.orekit.forces.empirical.AccelerationModel`
+    public class HarmonicAccelerationModel extends :class:`~org.orekit.forces.empirical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.empirical.AccelerationModel`
     
         Harmonic acceleration model.
     
@@ -222,8 +254,8 @@ class HarmonicAccelerationModel(AccelerationModel):
             The default implementation of this method does nothing
         
             Specified by:
-                :meth:`~org.orekit.forces.empirical.AccelerationModel.init`Â in
-                interfaceÂ :class:`~org.orekit.forces.empirical.AccelerationModel`
+                :meth:`~org.orekit.forces.empirical.AccelerationModel.init` in
+                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
@@ -234,7 +266,7 @@ class HarmonicAccelerationModel(AccelerationModel):
         ...
     _signedAmplitude_1__T = typing.TypeVar('_signedAmplitude_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def signedAmplitude(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> float:
+    def signedAmplitude(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Compute the signed amplitude of the acceleration.
         
@@ -242,7 +274,8 @@ class HarmonicAccelerationModel(AccelerationModel):
             acceleratin is towards the opposite of the direction specified at construction.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                :meth:`~org.orekit.forces.empirical.AccelerationModel.signedAmplitude` in
+                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
@@ -254,7 +287,7 @@ class HarmonicAccelerationModel(AccelerationModel):
         """
         ...
     @typing.overload
-    def signedAmplitude(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_signedAmplitude_1__T], tArray: typing.List[_signedAmplitude_1__T]) -> _signedAmplitude_1__T:
+    def signedAmplitude(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_signedAmplitude_1__T], tArray: typing.Union[typing.List[_signedAmplitude_1__T], jpype.JArray]) -> _signedAmplitude_1__T:
         """
             Compute the signed amplitude of the acceleration.
         
@@ -262,7 +295,8 @@ class HarmonicAccelerationModel(AccelerationModel):
             acceleratin is towards the opposite of the direction specified at construction.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                :meth:`~org.orekit.forces.empirical.AccelerationModel.signedAmplitude` in
+                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
@@ -277,7 +311,7 @@ class HarmonicAccelerationModel(AccelerationModel):
 
 class PolynomialAccelerationModel(AccelerationModel):
     """
-    public class PolynomialAccelerationModel extends Object implements :class:`~org.orekit.forces.empirical.AccelerationModel`
+    public class PolynomialAccelerationModel extends :class:`~org.orekit.forces.empirical.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.empirical.AccelerationModel`
     
         Polynomial acceleration model.
     
@@ -293,8 +327,8 @@ class PolynomialAccelerationModel(AccelerationModel):
             The default implementation of this method does nothing
         
             Specified by:
-                :meth:`~org.orekit.forces.empirical.AccelerationModel.init`Â in
-                interfaceÂ :class:`~org.orekit.forces.empirical.AccelerationModel`
+                :meth:`~org.orekit.forces.empirical.AccelerationModel.init` in
+                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
@@ -305,7 +339,7 @@ class PolynomialAccelerationModel(AccelerationModel):
         ...
     _signedAmplitude_1__T = typing.TypeVar('_signedAmplitude_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def signedAmplitude(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.List[float]) -> float:
+    def signedAmplitude(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
             Compute the signed amplitude of the acceleration.
         
@@ -313,7 +347,8 @@ class PolynomialAccelerationModel(AccelerationModel):
             acceleratin is towards the opposite of the direction specified at construction.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                :meth:`~org.orekit.forces.empirical.AccelerationModel.signedAmplitude` in
+                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
@@ -325,7 +360,7 @@ class PolynomialAccelerationModel(AccelerationModel):
         """
         ...
     @typing.overload
-    def signedAmplitude(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_signedAmplitude_1__T], tArray: typing.List[_signedAmplitude_1__T]) -> _signedAmplitude_1__T:
+    def signedAmplitude(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_signedAmplitude_1__T], tArray: typing.Union[typing.List[_signedAmplitude_1__T], jpype.JArray]) -> _signedAmplitude_1__T:
         """
             Compute the signed amplitude of the acceleration.
         
@@ -333,7 +368,8 @@ class PolynomialAccelerationModel(AccelerationModel):
             acceleratin is towards the opposite of the direction specified at construction.
         
             Specified by:
-                 in interface :class:`~org.orekit.forces.empirical.AccelerationModel`
+                :meth:`~org.orekit.forces.empirical.AccelerationModel.signedAmplitude` in
+                interface :class:`~org.orekit.forces.empirical.AccelerationModel`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
@@ -347,7 +383,7 @@ class PolynomialAccelerationModel(AccelerationModel):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.empirical")``.
 
     AccelerationModel: typing.Type[AccelerationModel]

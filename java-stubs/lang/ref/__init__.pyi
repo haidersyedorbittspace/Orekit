@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util.concurrent
 import typing
@@ -54,7 +61,7 @@ class WeakReference(Reference[_WeakReference__T], typing.Generic[_WeakReference_
     def __init__(self, t: _WeakReference__T, referenceQueue: ReferenceQueue[_WeakReference__T]): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.lang.ref")``.
 
     Cleaner: typing.Type[Cleaner]

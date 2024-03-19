@@ -1,8 +1,16 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.rmi
 import java.rmi.server
 import java.util
+import jpype
 import typing
 
 
@@ -76,9 +84,9 @@ class ActivationGroupDesc(java.io.Serializable):
     def getPropertyOverrides(self) -> java.util.Properties: ...
     def hashCode(self) -> int: ...
     class CommandEnvironment(java.io.Serializable):
-        def __init__(self, string: str, stringArray: typing.List[str]): ...
+        def __init__(self, string: str, stringArray: typing.Union[typing.List[str], jpype.JArray]): ...
         def equals(self, object: typing.Any) -> bool: ...
-        def getCommandOptions(self) -> typing.List[str]: ...
+        def getCommandOptions(self) -> typing.MutableSequence[str]: ...
         def getCommandPath(self) -> str: ...
         def hashCode(self) -> int: ...
 
@@ -141,7 +149,7 @@ class UnknownObjectException(ActivationException):
     def __init__(self, string: str): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.rmi.activation")``.
 
     Activatable: typing.Type[Activatable]

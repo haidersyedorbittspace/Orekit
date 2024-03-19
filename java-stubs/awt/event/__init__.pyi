@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.awt
 import java.awt.font
 import java.lang
@@ -275,7 +282,7 @@ class FocusEvent(ComponentEvent):
         @staticmethod
         def valueOf(class_: typing.Type[_valueOf_1__T], string: str) -> _valueOf_1__T: ...
         @staticmethod
-        def values() -> typing.List['FocusEvent.Cause']: ...
+        def values() -> typing.MutableSequence['FocusEvent.Cause']: ...
 
 class HierarchyBoundsAdapter(HierarchyBoundsListener):
     def __init__(self): ...
@@ -662,7 +669,7 @@ class MouseWheelEvent(MouseEvent):
     def paramString(self) -> str: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.awt.event")``.
 
     AWTEventListener: typing.Type[AWTEventListener]

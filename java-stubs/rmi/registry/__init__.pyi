@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.rmi
 import java.rmi.server
 import typing
@@ -30,7 +37,7 @@ class LocateRegistry:
 class Registry(java.rmi.Remote):
     REGISTRY_PORT: typing.ClassVar[int] = ...
     def bind(self, string: str, remote: java.rmi.Remote) -> None: ...
-    def list(self) -> typing.List[str]: ...
+    def list(self) -> typing.MutableSequence[str]: ...
     def lookup(self, string: str) -> java.rmi.Remote: ...
     def rebind(self, string: str, remote: java.rmi.Remote) -> None: ...
     def unbind(self, string: str) -> None: ...
@@ -40,7 +47,7 @@ class RegistryHandler:
     def registryStub(self, string: str, int: int) -> Registry: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.rmi.registry")``.
 
     LocateRegistry: typing.Type[LocateRegistry]

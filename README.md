@@ -20,6 +20,7 @@ Each model has advantages and disadvantages.
 - Stable when a compiled version has been created
 - Well tested with orekit
 - Good support for JCC but mainly one person who maintains and understand the code.
+  - Easier to add custom java code to the system
 
 ### JCC Con's
 - Special classes for subclassing.
@@ -47,10 +48,16 @@ Each model has advantages and disadvantages.
 
 # Installation
     
+    if using mamba/conda:
+
     mamba install -c conda-forge jpype1
+
+
  
     git clone https://gitlab.orekit.org/Petrush/orekit_jpype.git
     pip install . -vv
+
+    The pip will also install the orekitdata package from the orekitdata git respotory.
 
  
  # Development
@@ -60,6 +67,10 @@ Each model has advantages and disadvantages.
     
     and command line:
     python -m stubgenj --convert-strings --classpath "orekit_jpype/jars/*.jar" org.orekit  org.hipparchus java
+
+    To build the wheel:
+
+    python -m build
 
 # usage
 See the example notebooks and the package test folder for examples.

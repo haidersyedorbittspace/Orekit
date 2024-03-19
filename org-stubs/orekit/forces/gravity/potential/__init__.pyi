@@ -1,6 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
+import jpype
 import org.orekit.data
 import org.orekit.time
 import typing
@@ -146,14 +154,14 @@ class GravityFieldFactory:
     @staticmethod
     def configureOceanLoadDeformationCoefficients(oceanLoadDeformationCoefficients: 'OceanLoadDeformationCoefficients') -> None: ...
     @staticmethod
-    def getConstantNormalizedProvider(int: int, int2: int) -> 'NormalizedSphericalHarmonicsProvider': ...
+    def getConstantNormalizedProvider(int: int, int2: int, absoluteDate: org.orekit.time.AbsoluteDate) -> 'NormalizedSphericalHarmonicsProvider': ...
     @staticmethod
-    def getConstantUnnormalizedProvider(int: int, int2: int) -> 'UnnormalizedSphericalHarmonicsProvider': ...
+    def getConstantUnnormalizedProvider(int: int, int2: int, absoluteDate: org.orekit.time.AbsoluteDate) -> 'UnnormalizedSphericalHarmonicsProvider': ...
     @staticmethod
     def getGravityFields() -> 'LazyLoadedGravityFields': ...
     @typing.overload
     @staticmethod
-    def getNormalizedProvider(double: float, double2: float, tideSystem: 'TideSystem', doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]]) -> 'NormalizedSphericalHarmonicsProvider':
+    def getNormalizedProvider(double: float, double2: float, tideSystem: 'TideSystem', doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> 'NormalizedSphericalHarmonicsProvider':
         """
             Create a time-independent :class:`~org.orekit.forces.gravity.potential.NormalizedSphericalHarmonicsProvider` from
             canonical coefficients.
@@ -204,7 +212,7 @@ class GravityFieldFactory:
     @staticmethod
     def getOceanTidesWaves(int: int, int2: int) -> java.util.List['OceanTidesWave']: ...
     @staticmethod
-    def getUnnormalizationFactors(int: int, int2: int) -> typing.List[typing.List[float]]:
+    def getUnnormalizationFactors(int: int, int2: int) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
             Get a un-normalization factors array.
         
@@ -225,7 +233,7 @@ class GravityFieldFactory:
         ...
     @typing.overload
     @staticmethod
-    def getUnnormalizedProvider(double: float, double2: float, tideSystem: 'TideSystem', doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]]) -> 'UnnormalizedSphericalHarmonicsProvider':
+    def getUnnormalizedProvider(double: float, double2: float, tideSystem: 'TideSystem', doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> 'UnnormalizedSphericalHarmonicsProvider':
         """
             Create a time-independent :class:`~org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider` from
             canonical coefficients.
@@ -286,19 +294,20 @@ class GravityFields:
         Also see:
             :class:`~org.orekit.forces.gravity.potential.GravityFieldFactory`
     """
-    def getConstantNormalizedProvider(self, int: int, int2: int) -> 'NormalizedSphericalHarmonicsProvider':
+    def getConstantNormalizedProvider(self, int: int, int2: int, absoluteDate: org.orekit.time.AbsoluteDate) -> 'NormalizedSphericalHarmonicsProvider':
         """
-            Get a constant gravity field normalized coefficients provider.
+            Get a constant gravity field normalized coefficients provider frozen at a given epoch.
         
             Parameters:
                 degree (int): maximal degree
                 order (int): maximal order
+                freezingDate (:class:`~org.orekit.time.AbsoluteDate`): freezing epoch
         
             Returns:
                 a gravity field coefficients provider containing already loaded data
         
             Since:
-                6.0
+                12.0
         
             Also see:
                 :meth:`~org.orekit.forces.gravity.potential.GravityFields.getNormalizedProvider`
@@ -306,19 +315,20 @@ class GravityFields:
         
         """
         ...
-    def getConstantUnnormalizedProvider(self, int: int, int2: int) -> 'UnnormalizedSphericalHarmonicsProvider':
+    def getConstantUnnormalizedProvider(self, int: int, int2: int, absoluteDate: org.orekit.time.AbsoluteDate) -> 'UnnormalizedSphericalHarmonicsProvider':
         """
-            Get a constant gravity field unnormalized coefficients provider.
+            Get a constant gravity field unnormalized coefficients provider frozen at a given epoch.
         
             Parameters:
                 degree (int): maximal degree
                 order (int): maximal order
+                freezingDate (:class:`~org.orekit.time.AbsoluteDate`): freezing epoch
         
             Returns:
                 a gravity field coefficients provider containing already loaded data
         
             Since:
-                6.0
+                12.0
         
             Also see:
                 :meth:`~org.orekit.forces.gravity.potential.GravityFields.getUnnormalizedProvider`
@@ -384,7 +394,7 @@ class OceanLoadDeformationCoefficients(java.lang.Enum['OceanLoadDeformationCoeff
     IERS_2003: typing.ClassVar['OceanLoadDeformationCoefficients'] = ...
     IERS_2010: typing.ClassVar['OceanLoadDeformationCoefficients'] = ...
     GEGOUT: typing.ClassVar['OceanLoadDeformationCoefficients'] = ...
-    def getCoefficients(self) -> typing.List[float]:
+    def getCoefficients(self) -> typing.MutableSequence[float]:
         """
             Get the load deformation coefficients for ocean tides.
         
@@ -419,7 +429,7 @@ class OceanLoadDeformationCoefficients(java.lang.Enum['OceanLoadDeformationCoeff
         """
         ...
     @staticmethod
-    def values() -> typing.List['OceanLoadDeformationCoefficients']:
+    def values() -> typing.MutableSequence['OceanLoadDeformationCoefficients']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -460,6 +470,32 @@ class OceanTidesReader(org.orekit.data.DataLoader):
         
             Returns:
                 true if coefficients can be added
+        
+        
+        """
+        ...
+    def getMaxAvailableDegree(self) -> int:
+        """
+            Get the maximal degree available in the last file parsed.
+        
+            Returns:
+                maximal degree available in the last file parsed
+        
+            Since:
+                12.0.1
+        
+        
+        """
+        ...
+    def getMaxAvailableOrder(self) -> int:
+        """
+            Get the maximal order available in the last file parsed.
+        
+            Returns:
+                maximal order available in the last file parsed
+        
+            Since:
+                12.0.1
         
         
         """
@@ -550,8 +586,8 @@ class OceanTidesWave:
         Also see:
             :class:`~org.orekit.forces.gravity.OceanTides`, :class:`~org.orekit.forces.gravity.potential.OceanTidesReader`
     """
-    def __init__(self, int: int, int2: int, int3: int, doubleArray: typing.List[typing.List[typing.List[float]]]): ...
-    def addContribution(self, bodiesElements: org.orekit.data.BodiesElements, doubleArray: typing.List[typing.List[float]], doubleArray2: typing.List[typing.List[float]]) -> None:
+    def __init__(self, int: int, int2: int, int3: int, doubleArray: typing.Union[typing.List[typing.MutableSequence[typing.MutableSequence[float]]], jpype.JArray]): ...
+    def addContribution(self, bodiesElements: org.orekit.data.BodiesElements, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None:
         """
             Add the contribution of the wave to Stokes coefficients.
         
@@ -604,7 +640,6 @@ class PotentialCoefficientsReader(org.orekit.data.DataLoader):
         implemented by a reader. The proper way to use this interface is to call the
         :class:`~org.orekit.forces.gravity.potential.GravityFieldFactory` which will determine which reader to use with the
         selected potential coefficients file.
-    
     
         Also see:
             :class:`~org.orekit.forces.gravity.potential.GravityFields`
@@ -675,9 +710,6 @@ class PotentialCoefficientsReader(org.orekit.data.DataLoader):
         
             Since:
                 6.0
-        
-            Also see:
-                :meth:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader.getConstantProvider`
         
         
         """
@@ -795,7 +827,7 @@ class TideSystem(java.lang.Enum['TideSystem']):
         """
         ...
     @staticmethod
-    def values() -> typing.List['TideSystem']:
+    def values() -> typing.MutableSequence['TideSystem']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -870,9 +902,6 @@ class EGMFormatReader(PotentialCoefficientsReader):
             Since:
                 6.0
         
-            Also see:
-                :meth:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader.getConstantProvider`
-        
         
         """
         ...
@@ -938,9 +967,6 @@ class GRGSFormatReader(PotentialCoefficientsReader):
             Returns:
                 a new provider
         
-            Also see:
-                :meth:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader.getConstantProvider`
-        
         
         """
         ...
@@ -990,9 +1016,6 @@ class ICGEMFormatReader(PotentialCoefficientsReader):
         
             Returns:
                 a new provider
-        
-            Also see:
-                :meth:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader.getConstantProvider`
         
         
         """
@@ -1118,9 +1141,9 @@ class LazyLoadedGravityFields(GravityFields):
         
         """
         ...
-    def getConstantNormalizedProvider(self, int: int, int2: int) -> 'NormalizedSphericalHarmonicsProvider':
+    def getConstantNormalizedProvider(self, int: int, int2: int, absoluteDate: org.orekit.time.AbsoluteDate) -> 'NormalizedSphericalHarmonicsProvider':
         """
-            Get a constant gravity field normalized coefficients provider.
+            Get a constant gravity field normalized coefficients provider frozen at a given epoch.
         
             If no :class:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader` has been added by calling
             :meth:`~org.orekit.forces.gravity.potential.LazyLoadedGravityFields.addPotentialCoefficientsReader` or if
@@ -1136,6 +1159,7 @@ class LazyLoadedGravityFields(GravityFields):
             Parameters:
                 degree (int): maximal degree
                 order (int): maximal order
+                freezingDate (:class:`~org.orekit.time.AbsoluteDate`): freezing epoch
         
             Returns:
                 a gravity field coefficients provider containing already loaded data
@@ -1146,9 +1170,9 @@ class LazyLoadedGravityFields(GravityFields):
         
         """
         ...
-    def getConstantUnnormalizedProvider(self, int: int, int2: int) -> 'UnnormalizedSphericalHarmonicsProvider':
+    def getConstantUnnormalizedProvider(self, int: int, int2: int, absoluteDate: org.orekit.time.AbsoluteDate) -> 'UnnormalizedSphericalHarmonicsProvider':
         """
-            Get a constant gravity field unnormalized coefficients provider.
+            Get a constant gravity field unnormalized coefficients provider frozen at a given epoch.
         
             If no :class:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader` has been added by calling
             :meth:`~org.orekit.forces.gravity.potential.LazyLoadedGravityFields.addPotentialCoefficientsReader` or if
@@ -1164,6 +1188,7 @@ class LazyLoadedGravityFields(GravityFields):
             Parameters:
                 degree (int): maximal degree
                 order (int): maximal order
+                freezingDate (:class:`~org.orekit.time.AbsoluteDate`): freezing epoch
         
             Returns:
                 a gravity field coefficients provider containing already loaded data
@@ -1314,9 +1339,6 @@ class SHMFormatReader(PotentialCoefficientsReader):
             Since:
                 6.0
         
-            Also see:
-                :meth:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader.getConstantProvider`
-        
         
         """
         ...
@@ -1385,22 +1407,6 @@ class SphericalHarmonicsProvider(TideSystemProvider):
         
             Returns:
                 mu (m³/s²)
-        
-        
-        """
-        ...
-    def getOffset(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
-        """
-            Deprecated. as of 11.1, this method is only called by deprecated methods
-            Get the offset from :meth:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider.getReferenceDate` for the
-            harmonics.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-        
-            Returns:
-                offset between current date and reference date if there is a reference date, or 0.0 if there are no reference dates
-                (i.e. if :meth:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider.getReferenceDate` returns null)
         
         
         """
@@ -1594,26 +1600,6 @@ class CachedNormalizedSphericalHarmonicsProvider(NormalizedSphericalHarmonicsPro
         
         """
         ...
-    def getOffset(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
-        """
-            Deprecated. 
-            Get the offset from :meth:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider.getReferenceDate` for the
-            harmonics.
-        
-            Specified by:
-                :meth:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider.getOffset` in
-                interface :class:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-        
-            Returns:
-                offset between current date and reference date if there is a reference date, or 0.0 if there are no reference dates
-                (i.e. if :meth:`~org.orekit.forces.gravity.potential.SphericalHarmonicsProvider.getReferenceDate` returns null)
-        
-        
-        """
-        ...
     def getReferenceDate(self) -> org.orekit.time.AbsoluteDate:
         """
             Get the reference date for the harmonics.
@@ -1663,7 +1649,7 @@ class CachedNormalizedSphericalHarmonicsProvider(NormalizedSphericalHarmonicsPro
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.gravity.potential")``.
 
     AstronomicalAmplitudeReader: typing.Type[AstronomicalAmplitudeReader]

@@ -21,6 +21,7 @@ from datetime import datetime
 
 import math
 import os
+from typing import List, Union
 from java.io import File
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DirectoryCrawler, DataContext, LazyLoadedDataContext
 from org.orekit.time import TimeScalesFactory, AbsoluteDate
@@ -39,8 +40,6 @@ import jpype
 import jpype.imports
 from jpype.types import *
 
-
-
 def download_orekit_data_curdir(filename='orekit-data.zip'):
     """
     Orekit needs a number of orientation and model parameters. An example file is available on the
@@ -54,7 +53,7 @@ def download_orekit_data_curdir(filename='orekit-data.zip'):
     url = "https://gitlab.orekit.org/orekit/orekit-data/-/archive/master/orekit-data-master.zip"
     # Download the orekit-data file and store it locally
 
-    with urlrequest.urlopen(url) as response, open("orekit-data.zip", 'wb') as out_file:
+    with urlrequest.urlopen(url) as response, open(filename, 'wb') as out_file:
         print('Downloading file from:', url)
         shutil.copyfileobj(response, out_file)
 
@@ -73,14 +72,19 @@ def clear_factories():
     clear_factory_maps(FramesFactory.class_)
 
 
-def setup_orekit_curdir(filename='orekit-data.zip'):
+
+
+def setup_orekit_curdir(filename: str='orekit-data.zip', from_pip_library: bool=False):
     """Setup the java engine with orekit.
 
     This function loads the Orekit data from either:
         - A zip in the current directory (by default orekit-data.zip),
         - A folder,
-    depending on whether `filename` is the path to a file or to a folder.
+        - From the `orekitdata` Python library, installable via pip (see below)
+    depending on whether `filename` is the path to a file or to a folder, and whether from_pip_library is True or False
 
+    The `orekitdata` library is installable with `pip install git+https://gitlab.orekit.org/orekit/orekit-data.git`
+s
     Then the function sets up the Orekit DataProviders to access it.
 
     The JVM needs to be initiated prior to calling this function:
@@ -89,35 +93,48 @@ def setup_orekit_curdir(filename='orekit-data.zip'):
 
     Args:
         filename (str): Name of zip or folder with orekit data. Default filename is 'orekit-data.zip'
-
+        from_pip_library (bool), default False: if True, will first try to load the data from the `orekitdata` python library
 
     """
 
     DM = DataContext.getDefault().getDataProvidersManager()
-    # print(DM.getProviders())
-    #if len(DM.getProviders())>0:
-    #    return      # Already loaded. Problems with loading twice...
 
-    datafile = File(filename)
-    if not datafile.exists():
-        print('File or folder:', datafile.getAbsolutePath(), ' not found')
-        print("""
+    data_load_from_library_sucessful = False
+    if from_pip_library:
+        try:
+            import orekitdata
+            datafile = File(orekitdata.__path__[0])
+            if not datafile.exists():
+                print(f"""Unable to find orekitdata library folder,
+                      will try to load Orekit data using the folder or filename {filename}""")
+            else:
+                filename = orekitdata.__path__[0]
+                data_load_from_library_sucessful = True
+        except ImportError:
+            print(f"""Failed to load orekitdata library.
+                  Install with `pip install git+https://gitlab.orekit.org/orekit/orekit-data.git`
+                  Will try to load Orekit data using the folder or filename {filename}""")
 
-        The Orekit library relies on some external data for physical models. 
-        Typical data are the Earth Orientation Parameters and the leap seconds history, 
-        both being provided by the IERS or the planetary ephemerides provided by JPL. 
-        Such data is stored in text or binary files with specific formats that Orekit knows 
-        how to read, and needs to be provided for the library to work.
+    if not data_load_from_library_sucessful:
+        datafile = File(filename)
+        if not datafile.exists():
+            print('File or folder:', datafile.getAbsolutePath(), ' not found')
+            print("""
 
-        You can download a starting file with this data from the orekit gitlab at:
-        https://gitlab.orekit.org/orekit/orekit-data
+            The Orekit library relies on some external data for physical models.
+            Typical data are the Earth Orientation Parameters and the leap seconds history,
+            both being provided by the IERS or the planetary ephemerides provided by JPL.
+            Such data is stored in text or binary files with specific formats that Orekit knows
+            how to read, and needs to be provided for the library to work.
 
-        or by the function:
-        orekit.pyhelpers.download_orekit_data_curdir()
+            You can download a starting file with this data from the orekit gitlab at:
+            https://gitlab.orekit.org/orekit/orekit-data
 
-        """)
+            or by the function:
+            orekit.pyhelpers.download_orekit_data_curdir()
 
-        return
+            """)
+            return
 
     if os.path.isdir(filename):
         crawler = DirectoryCrawler(datafile)
@@ -125,17 +142,28 @@ def setup_orekit_curdir(filename='orekit-data.zip'):
         crawler = ZipJarCrawler(datafile)
     else:
         print('filename ', filename, ' is neither a file nor a folder')
-    #clear_factories()
     DM.clearProviders()
-    #DM.clearLoadedDataNames()
-    #DM.clearFilters()
+    DM.clearLoadedDataNames()
+    DM.resetFiltersToDefault()
     DM.addProvider(crawler)
 
 
+def setup_orekit_data(filenames: Union[str, List[str], None] = None, from_pip_library: bool = True) -> None:
+    """
+    Sets up the orekit data from a file, folder or list of files/folders.
+    Can also load the data from the `orekitdata` python library. (default)
+
+    Args:
+        filenames (Union[str, List[str]]): Name of zip or folder with orekit data. Default filename is 'orekit-data.zip'
+        from_pip_library (bool), default True: if True, will first try to load the data from the `orekitdata` python library
+    
+    """
+
+    setup_orekit_curdir(filename=filenames, from_pip_library=from_pip_library)
 
 
 
-def absolutedate_to_datetime(orekit_absolutedate):
+def absolutedate_to_datetime(orekit_absolutedate: AbsoluteDate) -> datetime:
     """ Converts from orekit.AbsoluteDate objects
     to python datetime objects (utc)"""
 
@@ -153,7 +181,7 @@ def absolutedate_to_datetime(orekit_absolutedate):
                     int(1000000.0 * (seconds - math.floor(seconds))))
 
 
-def datetime_to_absolutedate(dt_date):
+def datetime_to_absolutedate(dt_date: datetime) -> AbsoluteDate:
     """ Converts from python datetime objects (utc)
     to orekit.AbsoluteDate objects.
 
@@ -173,7 +201,7 @@ def datetime_to_absolutedate(dt_date):
                         utc)
 
 
-def to_elevationmask(az, el):
+def to_elevationmask(az: List[float], el: List[float]) -> ElevationMask:
     """ Converts an array of azimuths and elevations to a
     orekit ElevationMask object. All unts in degrees.
 
@@ -190,7 +218,7 @@ def to_elevationmask(az, el):
     return ElevationMask(mask)
 
 
-def JArray_double2D(x, y):
+def JArray_double2D(x: int, y: int) -> JArray:
     """Returns an JCC wrapped 2D double array
 
     Args:

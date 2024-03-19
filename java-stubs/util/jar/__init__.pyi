@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.security
@@ -5,6 +12,7 @@ import java.security.cert
 import java.util
 import java.util.stream
 import java.util.zip
+import jpype
 import jpype.protocol
 import typing
 
@@ -72,8 +80,8 @@ class JarEntry(java.util.zip.ZipEntry):
     @typing.overload
     def __init__(self, zipEntry: java.util.zip.ZipEntry): ...
     def getAttributes(self) -> Attributes: ...
-    def getCertificates(self) -> typing.List[java.security.cert.Certificate]: ...
-    def getCodeSigners(self) -> typing.List[java.security.CodeSigner]: ...
+    def getCertificates(self) -> typing.MutableSequence[java.security.cert.Certificate]: ...
+    def getCodeSigners(self) -> typing.MutableSequence[java.security.CodeSigner]: ...
     def getRealName(self) -> str: ...
 
 class JarException(java.util.zip.ZipException):
@@ -119,9 +127,9 @@ class JarInputStream(java.util.zip.ZipInputStream):
     def getNextEntry(self) -> java.util.zip.ZipEntry: ...
     def getNextJarEntry(self) -> JarEntry: ...
     @typing.overload
-    def read(self, byteArray: typing.List[int]) -> int: ...
+    def read(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]) -> int: ...
     @typing.overload
-    def read(self, byteArray: typing.List[int], int: int, int2: int) -> int: ...
+    def read(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes], int: int, int2: int) -> int: ...
     @typing.overload
     def read(self) -> int: ...
 
@@ -192,7 +200,7 @@ class Pack200:
         def unpack(self, inputStream: java.io.InputStream, jarOutputStream: JarOutputStream) -> None: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.util.jar")``.
 
     Attributes: typing.Type[Attributes]

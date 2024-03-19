@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org.hipparchus.filtering.kalman.extended
 import org.hipparchus.filtering.kalman.linear
+import org.hipparchus.filtering.kalman.unscented
 import org.hipparchus.linear
 import typing
 
@@ -79,7 +87,7 @@ class Measurement:
 
 class ProcessEstimate:
     """
-    public class ProcessEstimate extends Object
+    public class ProcessEstimate extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Holder for process state and covariance.
     
@@ -183,7 +191,7 @@ class ProcessEstimate:
 _AbstractKalmanFilter__T = typing.TypeVar('_AbstractKalmanFilter__T', bound=Measurement)  # <T>
 class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generic[_AbstractKalmanFilter__T]):
     """
-    public abstract class AbstractKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends Object implements :class:`~org.hipparchus.filtering.kalman.KalmanFilter`<T>
+    public abstract class AbstractKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.filtering.kalman.KalmanFilter`<T>
     
         Shared parts between linear and non-linear Kalman filters.
     
@@ -195,8 +203,8 @@ class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generi
             Get the corrected state.
         
             Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.getCorrected`Â in
-                interfaceÂ :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
+                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.getCorrected` in
+                interface :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
         
             Returns:
                 corrected state
@@ -209,8 +217,8 @@ class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generi
             Get the predicted state.
         
             Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.getPredicted`Â in
-                interfaceÂ :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
+                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.getPredicted` in
+                interface :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
         
             Returns:
                 predicted state
@@ -220,7 +228,7 @@ class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generi
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.filtering.kalman")``.
 
     AbstractKalmanFilter: typing.Type[AbstractKalmanFilter]
@@ -229,3 +237,4 @@ class __module_protocol__(typing.Protocol):
     ProcessEstimate: typing.Type[ProcessEstimate]
     extended: org.hipparchus.filtering.kalman.extended.__module_protocol__
     linear: org.hipparchus.filtering.kalman.linear.__module_protocol__
+    unscented: org.hipparchus.filtering.kalman.unscented.__module_protocol__

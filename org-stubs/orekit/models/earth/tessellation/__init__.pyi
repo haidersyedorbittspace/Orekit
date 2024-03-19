@@ -1,5 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.util
+import jpype
 import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.geometry.spherical.twod
 import org.orekit.bodies
@@ -10,7 +18,7 @@ import typing
 
 class EllipsoidTessellator:
     """
-    public class EllipsoidTessellator extends Object
+    public class EllipsoidTessellator extends :class:`~org.orekit.models.earth.tessellation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class used to tessellate an interest zone on an ellipsoid in either :class:`~org.orekit.models.earth.tessellation.Tile`
         or grids of :class:`~org.orekit.bodies.GeodeticPoint`.
@@ -30,12 +38,15 @@ class EllipsoidTessellator:
     def __init__(self, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, tileAiming: 'TileAiming', int: int): ...
     @typing.overload
     @staticmethod
-    def buildSimpleZone(double: float, *doubleArray: typing.List[float]) -> org.hipparchus.geometry.spherical.twod.SphericalPolygonsSet:
+    def buildSimpleZone(double: float, *doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.spherical.twod.SphericalPolygonsSet:
         """
             Build a simple zone (connected zone without holes).
         
-            In order to build more complex zones (not connected or with holes), the user should directly call Hipparchus null
-            constructors and null if set operations are needed (union, intersection, difference ...).
+            In order to build more complex zones (not connected or with holes), the user should directly call Hipparchus
+            :class:`~org.orekit.models.earth.tessellation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.spherical.twod.SphericalPolygonsSet?is`
+            constructors and
+            :class:`~org.orekit.models.earth.tessellation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.partitioning.RegionFactory?is`
+            if set operations are needed (union, intersection, difference ...).
         
             Take care that the vertices boundary points must be given *counterclockwise*. Using the wrong order defines the
             complementary of the real zone, and will often result in tessellation failure as the zone is too wide.
@@ -58,12 +69,12 @@ class EllipsoidTessellator:
 
 class Tile(java.io.Serializable):
     """
-    public class Tile extends Object implements Serializable
+    public class Tile extends :class:`~org.orekit.models.earth.tessellation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.tessellation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Simple data structure for a quadrilateral tile shape on a body surface.
     
-        This class is devoted to simple usage only. It assumes the edges are strictly between 0 and Ã�â‚¬ radians and that the
-        angles between edges are also strictly between 0 and Ã�â‚¬ radians.
+        This class is devoted to simple usage only. It assumes the edges are strictly between 0 and π radians and that the
+        angles between edges are also strictly between 0 and π radians.
     
         Also see:
             :class:`~org.orekit.models.earth.tessellation.AlongTrackAiming`,
@@ -102,7 +113,7 @@ class Tile(java.io.Serializable):
         
         """
         ...
-    def getVertices(self) -> typing.List[org.orekit.bodies.GeodeticPoint]:
+    def getVertices(self) -> typing.MutableSequence[org.orekit.bodies.GeodeticPoint]:
         """
             Get the four vertices.
         
@@ -124,7 +135,7 @@ class TileAiming:
             Find the along tile direction for tessellation at specified point.
         
             Parameters:
-                point (Vector3D): point on the ellipsoid (Cartesian coordinates)
+                point (:class:`~org.orekit.models.earth.tessellation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point on the ellipsoid (Cartesian coordinates)
                 gp (:class:`~org.orekit.bodies.GeodeticPoint`): point on the ellipsoid (geodetic coordinates)
         
             Returns:
@@ -137,7 +148,7 @@ class TileAiming:
 
 class AlongTrackAiming(TileAiming):
     """
-    public class AlongTrackAiming extends Object implements :class:`~org.orekit.models.earth.tessellation.TileAiming`
+    public class AlongTrackAiming extends :class:`~org.orekit.models.earth.tessellation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.tessellation.TileAiming`
     
         Class used to orient tiles along an orbit track.
     
@@ -151,11 +162,11 @@ class AlongTrackAiming(TileAiming):
             Find the along tile direction for tessellation at specified point.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.tessellation.TileAiming.alongTileDirection`Â in
-                interfaceÂ :class:`~org.orekit.models.earth.tessellation.TileAiming`
+                :meth:`~org.orekit.models.earth.tessellation.TileAiming.alongTileDirection` in
+                interface :class:`~org.orekit.models.earth.tessellation.TileAiming`
         
             Parameters:
-                point (Vector3D): point on the ellipsoid (Cartesian coordinates)
+                point (:class:`~org.orekit.models.earth.tessellation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point on the ellipsoid (Cartesian coordinates)
                 gp (:class:`~org.orekit.bodies.GeodeticPoint`): point on the ellipsoid (geodetic coordinates)
         
             Returns:
@@ -168,7 +179,7 @@ class AlongTrackAiming(TileAiming):
 
 class ConstantAzimuthAiming(TileAiming):
     """
-    public class ConstantAzimuthAiming extends Object implements :class:`~org.orekit.models.earth.tessellation.TileAiming`
+    public class ConstantAzimuthAiming extends :class:`~org.orekit.models.earth.tessellation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.tessellation.TileAiming`
     
         Class used to orient tiles with respect to a geographic azimuth.
     
@@ -182,11 +193,11 @@ class ConstantAzimuthAiming(TileAiming):
             Find the along tile direction for tessellation at specified point.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.tessellation.TileAiming.alongTileDirection`Â in
-                interfaceÂ :class:`~org.orekit.models.earth.tessellation.TileAiming`
+                :meth:`~org.orekit.models.earth.tessellation.TileAiming.alongTileDirection` in
+                interface :class:`~org.orekit.models.earth.tessellation.TileAiming`
         
             Parameters:
-                point (Vector3D): point on the ellipsoid (Cartesian coordinates)
+                point (:class:`~org.orekit.models.earth.tessellation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point on the ellipsoid (Cartesian coordinates)
                 gp (:class:`~org.orekit.bodies.GeodeticPoint`): point on the ellipsoid (geodetic coordinates)
         
             Returns:
@@ -199,7 +210,7 @@ class ConstantAzimuthAiming(TileAiming):
 
 class DivertedSingularityAiming(TileAiming):
     """
-    public class DivertedSingularityAiming extends Object implements :class:`~org.orekit.models.earth.tessellation.TileAiming`
+    public class DivertedSingularityAiming extends :class:`~org.orekit.models.earth.tessellation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.tessellation.TileAiming`
     
         Class used to orient tiles such that there are no singularities within the zone of interest.
     
@@ -218,11 +229,11 @@ class DivertedSingularityAiming(TileAiming):
             Find the along tile direction for tessellation at specified point.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.tessellation.TileAiming.alongTileDirection`Â in
-                interfaceÂ :class:`~org.orekit.models.earth.tessellation.TileAiming`
+                :meth:`~org.orekit.models.earth.tessellation.TileAiming.alongTileDirection` in
+                interface :class:`~org.orekit.models.earth.tessellation.TileAiming`
         
             Parameters:
-                point (Vector3D): point on the ellipsoid (Cartesian coordinates)
+                point (:class:`~org.orekit.models.earth.tessellation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point on the ellipsoid (Cartesian coordinates)
                 gp (:class:`~org.orekit.bodies.GeodeticPoint`): point on the ellipsoid (geodetic coordinates)
         
             Returns:
@@ -234,7 +245,7 @@ class DivertedSingularityAiming(TileAiming):
     def getSingularPoints(self) -> java.util.List[org.orekit.bodies.GeodeticPoint]: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.models.earth.tessellation")``.
 
     AlongTrackAiming: typing.Type[AlongTrackAiming]

@@ -1,4 +1,0 @@
-# MANIFEST.in
-
-include *.jar
-recursive-include jars *

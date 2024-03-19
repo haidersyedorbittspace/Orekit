@@ -1,0 +1,42 @@
+[build-system]
+requires = ['hatchling']
+build-backend = 'hatchling.build'
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[project]
+name = "orekit_jpype"
+version = "12.0.2dev1"
+description = "A space dynamics library. This package is a jpype wrapping of the original orekit java code."
+readme = "pypi-README.md"
+authors = [{name = "Petrus Hyvönen", email = "petrus.hyvonen@gmail.com"}]
+license = {text = "License :: OSI Approved :: Apache Software License"}
+requires-python = ">=3.7"
+classifiers = [
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.7',
+    'Programming Language :: Python :: 3.8',
+    'Programming Language :: Python :: 3.9',
+    'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.11',
+    'Topic :: Scientific/Engineering',
+    "Operating System :: OS Independent",
+]
+
+dependencies = [
+    'jpype1',
+    'numpy'
+]
+
+[project.urls]
+homepage = "https://gitlab.orekit.org/Petrush/orekit_jpype/-/tree/master"
+
+[project.optional-dependencies]
+tests = [
+    "pytest",
+]
+
+[pytest]
+testpaths = "test"
+

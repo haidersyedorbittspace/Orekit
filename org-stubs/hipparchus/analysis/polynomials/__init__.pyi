@@ -1,4 +1,13 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
+import jpype
+import org
 import org.hipparchus
 import org.hipparchus.analysis
 import org.hipparchus.analysis.differentiation
@@ -9,7 +18,7 @@ import typing
 _FieldPolynomialFunction__T = typing.TypeVar('_FieldPolynomialFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFunction[_FieldPolynomialFunction__T], typing.Generic[_FieldPolynomialFunction__T]):
     """
-    public class FieldPolynomialFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object implements :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`<T>
+    public class FieldPolynomialFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`<T>
     
         Immutable representation of a real polynomial function with real coefficients.
     
@@ -18,7 +27,7 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
         Since:
             1.5
     """
-    def __init__(self, tArray: typing.List[_FieldPolynomialFunction__T]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_FieldPolynomialFunction__T], jpype.JArray]): ...
     def add(self, fieldPolynomialFunction: 'FieldPolynomialFunction'[_FieldPolynomialFunction__T]) -> 'FieldPolynomialFunction'[_FieldPolynomialFunction__T]: ...
     def antiDerivative(self) -> 'FieldPolynomialFunction'[_FieldPolynomialFunction__T]: ...
     def degree(self) -> int:
@@ -31,7 +40,7 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
         
         """
         ...
-    def getCoefficients(self) -> typing.List[_FieldPolynomialFunction__T]:
+    def getCoefficients(self) -> typing.MutableSequence[_FieldPolynomialFunction__T]:
         """
             Returns a copy of the coefficients array.
         
@@ -109,8 +118,8 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
             :code:`coefficients[n] * x^n + ... + coefficients[1] * x + coefficients[0]`
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`
+                :meth:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction.value` in
+                interface :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`
         
             Parameters:
                 x (:class:`~org.hipparchus.analysis.polynomials.FieldPolynomialFunction`): Argument for which the function value should be computed.
@@ -130,7 +139,7 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
 _FieldPolynomialSplineFunction__T = typing.TypeVar('_FieldPolynomialSplineFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivariateFunction[_FieldPolynomialSplineFunction__T], typing.Generic[_FieldPolynomialSplineFunction__T]):
     """
-    public class FieldPolynomialSplineFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends Object implements :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`<T>
+    public class FieldPolynomialSplineFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`<T>
     
         Represents a polynomial spline function.
     
@@ -157,9 +166,9 @@ class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivari
         Since:
             1.5
     """
-    def __init__(self, tArray: typing.List[_FieldPolynomialSplineFunction__T], fieldPolynomialFunctionArray: typing.List[FieldPolynomialFunction[_FieldPolynomialSplineFunction__T]]): ...
+    def __init__(self, tArray: typing.Union[typing.List[_FieldPolynomialSplineFunction__T], jpype.JArray], fieldPolynomialFunctionArray: typing.Union[typing.List[FieldPolynomialFunction[_FieldPolynomialSplineFunction__T]], jpype.JArray]): ...
     def getField(self) -> org.hipparchus.Field[_FieldPolynomialSplineFunction__T]: ...
-    def getKnots(self) -> typing.List[_FieldPolynomialSplineFunction__T]:
+    def getKnots(self) -> typing.MutableSequence[_FieldPolynomialSplineFunction__T]:
         """
             Get an array copy of the knot points. It returns a fresh copy of the array. Changes made to the copy will not affect the
             knots property.
@@ -180,7 +189,7 @@ class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivari
         
         """
         ...
-    def getPolynomials(self) -> typing.List[FieldPolynomialFunction[_FieldPolynomialSplineFunction__T]]: ...
+    def getPolynomials(self) -> typing.MutableSequence[FieldPolynomialFunction[_FieldPolynomialSplineFunction__T]]: ...
     def isValidPoint(self, t: _FieldPolynomialSplineFunction__T) -> bool:
         """
             Indicates whether a point is within the interpolation range.
@@ -215,8 +224,8 @@ class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivari
             details on the algorithm for computing the value of the function.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`
+                :meth:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction.value` in
+                interface :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`
         
             Parameters:
                 v (:class:`~org.hipparchus.analysis.polynomials.FieldPolynomialSplineFunction`): Point for which the function value should be computed.
@@ -236,7 +245,7 @@ class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivari
 
 class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction, org.hipparchus.analysis.FieldUnivariateFunction, java.io.Serializable):
     """
-    public class PolynomialFunction extends Object implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`, Serializable
+    public class PolynomialFunction extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`, :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Immutable representation of a real polynomial function with real coefficients.
     
@@ -245,7 +254,7 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
         Also see:
             :meth:`~serialized`
     """
-    def __init__(self, doubleArray: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     def add(self, polynomialFunction: 'PolynomialFunction') -> 'PolynomialFunction':
         """
             Add a polynomial to the instance.
@@ -283,12 +292,13 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
         ...
-    def getCoefficients(self) -> typing.List[float]:
+    def getCoefficients(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the coefficients array.
         
@@ -304,7 +314,8 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -385,7 +396,8 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
             x^2` if the negative coefficient is not the first one displayed).
         
             Overrides:
-                 in class 
+                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a string representation of the polynomial.
@@ -405,8 +417,8 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
             :code:`coefficients[n] * x^n + ... + coefficients[1] * x + coefficients[0]`
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.UnivariateFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.UnivariateFunction`
+                :meth:`~org.hipparchus.analysis.UnivariateFunction.value` in
+                interface :class:`~org.hipparchus.analysis.UnivariateFunction`
         
             Parameters:
                 x (double): Argument for which the function value should be computed.
@@ -417,13 +429,13 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
             Also see:
                 :meth:`~org.hipparchus.analysis.UnivariateFunction.value`
         
-        public <T extends :class:`~org.hipparchus.analysis.differentiation.Derivative`<T>> T value(T t) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
+        public <T extends :class:`~org.hipparchus.analysis.differentiation.Derivative`<T>> T value (T t) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
         
             Compute the value for the function.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`
+                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction.value` in
+                interface :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`
         
             Parameters:
                 t (T): the point for which the function value should be computed
@@ -435,13 +447,13 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`coefficients` is empty.
                 :class:`~org.hipparchus.exception.NullArgumentException`: if :code:`coefficients` is :code:`null`.
         
-        public <T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> T value(T t) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
+        public <T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> T value (T t) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
         
             Compute the value of the function.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.FieldUnivariateFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
+                :meth:`~org.hipparchus.analysis.FieldUnivariateFunction.value` in
+                interface :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
         
             Parameters:
                 t (T): Point at which the function value should be computed.
@@ -465,12 +477,12 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
     def value(self, t: _value_2__T) -> _value_2__T: ...
     class Parametric(org.hipparchus.analysis.ParametricUnivariateFunction):
         def __init__(self): ...
-        def gradient(self, double: float, *double2: float) -> typing.List[float]: ...
+        def gradient(self, double: float, *double2: float) -> typing.MutableSequence[float]: ...
         def value(self, double: float, *double2: float) -> float: ...
 
 class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction):
     """
-    public class PolynomialFunctionLagrangeForm extends Object implements :class:`~org.hipparchus.analysis.UnivariateFunction`
+    public class PolynomialFunctionLagrangeForm extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.UnivariateFunction`
     
         Implements the representation of a real polynomial function in ` Lagrange Form
         <http://mathworld.wolfram.com/LagrangeInterpolatingPolynomial.html>`. For reference, see **Introduction to Numerical
@@ -479,7 +491,7 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         The approximated function should be smooth enough for Lagrange polynomial to work well. Otherwise, consider using
         splines instead.
     """
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     def degree(self) -> int:
         """
             Returns the degree of the polynomial.
@@ -491,8 +503,8 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         """
         ...
     @staticmethod
-    def evaluate(doubleArray: typing.List[float], doubleArray2: typing.List[float], double3: float) -> float: ...
-    def getCoefficients(self) -> typing.List[float]:
+    def evaluate(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], double3: float) -> float: ...
+    def getCoefficients(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the coefficients array.
         
@@ -506,7 +518,7 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         
         """
         ...
-    def getInterpolatingPoints(self) -> typing.List[float]:
+    def getInterpolatingPoints(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the interpolating points array.
         
@@ -518,7 +530,7 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         
         """
         ...
-    def getInterpolatingValues(self) -> typing.List[float]:
+    def getInterpolatingValues(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the interpolating values array.
         
@@ -535,8 +547,8 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
             Calculate the function value at the given point.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.UnivariateFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.UnivariateFunction`
+                :meth:`~org.hipparchus.analysis.UnivariateFunction.value` in
+                interface :class:`~org.hipparchus.analysis.UnivariateFunction`
         
             Parameters:
                 z (double): Point at which the function value is to be computed.
@@ -553,11 +565,11 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
         """
         ...
     @staticmethod
-    def verifyInterpolationArray(doubleArray: typing.List[float], doubleArray2: typing.List[float], boolean: bool) -> bool: ...
+    def verifyInterpolationArray(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], boolean: bool) -> bool: ...
 
 class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction, org.hipparchus.analysis.FieldUnivariateFunction):
     """
-    public class PolynomialFunctionNewtonForm extends Object implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
+    public class PolynomialFunctionNewtonForm extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
     
         Implements the representation of a real polynomial function in Newton Form. For reference, see **Elementary Numerical
         Analysis**, ISBN 0070124477, chapter 2.
@@ -565,7 +577,7 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
         The formula of polynomial in Newton form is p(x) = a[0] + a[1](x-c[0]) + a[2](x-c[0])(x-c[1]) + ... +
         a[n](x-c[0])(x-c[1])...(x-c[n-1]) Note that the length of a[] is one more than the length of c[]
     """
-    def __init__(self, doubleArray: typing.List[float], doubleArray2: typing.List[float]): ...
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     def degree(self) -> int:
         """
             Returns the degree of the polynomial.
@@ -577,8 +589,8 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
         """
         ...
     @staticmethod
-    def evaluate(doubleArray: typing.List[float], doubleArray2: typing.List[float], double3: float) -> float: ...
-    def getCenters(self) -> typing.List[float]:
+    def evaluate(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], double3: float) -> float: ...
+    def getCenters(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the centers array.
         
@@ -590,7 +602,7 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
         
         """
         ...
-    def getCoefficients(self) -> typing.List[float]:
+    def getCoefficients(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of the coefficients array.
         
@@ -602,7 +614,7 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
         
         """
         ...
-    def getNewtonCoefficients(self) -> typing.List[float]:
+    def getNewtonCoefficients(self) -> typing.MutableSequence[float]:
         """
             Returns a copy of coefficients in Newton form formula.
         
@@ -622,8 +634,8 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
             Calculate the function value at the given point.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.UnivariateFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.UnivariateFunction`
+                :meth:`~org.hipparchus.analysis.UnivariateFunction.value` in
+                interface :class:`~org.hipparchus.analysis.UnivariateFunction`
         
             Parameters:
                 z (double): Point at which the function value is to be computed.
@@ -639,8 +651,8 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
             Compute the value for the function.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`
+                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction.value` in
+                interface :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`
         
             Parameters:
                 t (T): the point for which the function value should be computed
@@ -651,8 +663,8 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
             Compute the value of the function.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.FieldUnivariateFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
+                :meth:`~org.hipparchus.analysis.FieldUnivariateFunction.value` in
+                interface :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
         
             Parameters:
                 t (T): Point at which the function value should be computed.
@@ -668,7 +680,7 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
 
 class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction, org.hipparchus.analysis.FieldUnivariateFunction):
     """
-    public class PolynomialSplineFunction extends Object implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
+    public class PolynomialSplineFunction extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
     
         Represents a polynomial spline function.
     
@@ -691,8 +703,8 @@ class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.Univariat
           2.  Let :code:`j` be the index of the largest knot point that is less than or equal to :code:`x`. The value returned is
             :code:`polynomials[j](x - knot[j])`
     """
-    def __init__(self, doubleArray: typing.List[float], polynomialFunctionArray: typing.List[PolynomialFunction]): ...
-    def getKnots(self) -> typing.List[float]:
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], polynomialFunctionArray: typing.Union[typing.List[PolynomialFunction], jpype.JArray]): ...
+    def getKnots(self) -> typing.MutableSequence[float]:
         """
             Get an array copy of the knot points. It returns a fresh copy of the array. Changes made to the copy will not affect the
             knots property.
@@ -713,7 +725,7 @@ class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.Univariat
         
         """
         ...
-    def getPolynomials(self) -> typing.List[PolynomialFunction]:
+    def getPolynomials(self) -> typing.MutableSequence[PolynomialFunction]:
         """
             Get a copy of the interpolating polynomials array. It returns a fresh copy of the array. Changes made to the copy will
             not affect the polynomials property.
@@ -756,8 +768,8 @@ class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.Univariat
             details on the algorithm for computing the value of the function.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.UnivariateFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.UnivariateFunction`
+                :meth:`~org.hipparchus.analysis.UnivariateFunction.value` in
+                interface :class:`~org.hipparchus.analysis.UnivariateFunction`
         
             Parameters:
                 v (double): Point for which the function value should be computed.
@@ -777,8 +789,8 @@ class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.Univariat
             Compute the value for the function.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`
+                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction.value` in
+                interface :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`
         
             Parameters:
                 t (T): the point for which the function value should be computed
@@ -789,8 +801,8 @@ class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.Univariat
             Compute the value of the function.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.FieldUnivariateFunction.value`Â in
-                interfaceÂ :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
+                :meth:`~org.hipparchus.analysis.FieldUnivariateFunction.value` in
+                interface :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
         
             Parameters:
                 t (T): Point at which the function value should be computed.
@@ -806,7 +818,7 @@ class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.Univariat
 
 class PolynomialsUtils:
     """
-    public class PolynomialsUtils extends Object
+    public class PolynomialsUtils extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         A collection of static methods that operate on or return polynomials.
     """
@@ -815,8 +827,8 @@ class PolynomialsUtils:
         """
             Create a Chebyshev polynomial of the first kind.
         
-            Chebyshev polynomials of the first kind are orthogonal polynomials. They can be defined by the following recurrence
-            relations:
+            :class:`~org.hipparchus.analysis.polynomials.https:.en.wikipedia.org.wiki.Chebyshev_polynomials` are orthogonal
+            polynomials. They can be defined by the following recurrence relations:
         
             \( T_0(x) = 1 \\ T_1(x) = x \\ T_{k+1}(x) = 2x T_k(x) - T_{k-1}(x) \)
         
@@ -909,7 +921,7 @@ class PolynomialsUtils:
         """
         ...
     @staticmethod
-    def shift(doubleArray: typing.List[float], double2: float) -> typing.List[float]:
+    def shift(doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float) -> typing.MutableSequence[float]:
         """
             Compute the coefficients of the polynomial \(P_s(x)\) whose values at point :code:`x` will be the same as the those from
             the original polynomial \(P(x)\) when computed at :code:`x + shift`.
@@ -929,8 +941,196 @@ class PolynomialsUtils:
         """
         ...
 
+_SmoothStepFactory__FieldSmoothStepFunction__T = typing.TypeVar('_SmoothStepFactory__FieldSmoothStepFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class SmoothStepFactory:
+    """
+    public class SmoothStepFactory extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Smoothstep function factory.
+    
+        It allows for quick creation of common and generic smoothstep functions as defined
+        :class:`~org.hipparchus.analysis.polynomials.https:.en.wikipedia.org.wiki.Smoothstep`.
+    """
+    @staticmethod
+    def checkBetweenZeroAndOneIncluded(double: float) -> None: ...
+    _getClamp_0__T = typing.TypeVar('_getClamp_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    @staticmethod
+    def getClamp(field: org.hipparchus.Field[_getClamp_0__T]) -> 'SmoothStepFactory.FieldSmoothStepFunction'[_getClamp_0__T]:
+        """
+            Get the :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction`.
+        
+            Parameters:
+                field (:class:`~org.hipparchus.Field`<T> field): field of the element
+        
+            Returns:
+                clamping smoothstep function
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def getClamp() -> 'SmoothStepFactory.SmoothStepFunction':
+        """
+            Get the :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction`.
+        
+            Returns:
+                clamping smoothstep function
+        
+        """
+        ...
+    _getCubic_0__T = typing.TypeVar('_getCubic_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    @staticmethod
+    def getCubic(field: org.hipparchus.Field[_getCubic_0__T]) -> 'SmoothStepFactory.FieldSmoothStepFunction'[_getCubic_0__T]:
+        """
+            Get the :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction`.
+        
+            Parameters:
+                field (:class:`~org.hipparchus.Field`<T> field): field of the element
+        
+            Returns:
+                cubic smoothstep function
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def getCubic() -> 'SmoothStepFactory.SmoothStepFunction':
+        """
+            Get the :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction`.
+        
+            Returns:
+                cubic smoothstep function
+        
+        """
+        ...
+    _getFieldGeneralOrder__T = typing.TypeVar('_getFieldGeneralOrder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @staticmethod
+    def getFieldGeneralOrder(field: org.hipparchus.Field[_getFieldGeneralOrder__T], int: int) -> 'SmoothStepFactory.FieldSmoothStepFunction'[_getFieldGeneralOrder__T]:
+        """
+            Create a :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction` of order **2N + 1**.
+        
+            It uses the general smoothstep equation presented
+            :class:`~org.hipparchus.analysis.polynomials.https:.en.wikipedia.org.wiki.Smoothstep` : $S_{N}(x) = \sum_{n=0}^{N}
+            \begin{pmatrix} -N-1 \\ n \end{pmatrix} \begin{pmatrix} 2N+1 \\ N-n \end{pmatrix} x^{N+n+1}$
+        
+            Parameters:
+                field (:class:`~org.hipparchus.Field`<T> field): field of the element
+                N (int): determines the order of the output smoothstep function (=2N + 1)
+        
+            Returns:
+                smoothstep function of order **2N + 1**
+        
+        
+        """
+        ...
+    @staticmethod
+    def getGeneralOrder(int: int) -> 'SmoothStepFactory.SmoothStepFunction':
+        """
+            Create a :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction` of order **2N + 1**.
+        
+            It uses the general smoothstep equation presented
+            :class:`~org.hipparchus.analysis.polynomials.https:.en.wikipedia.org.wiki.Smoothstep` : $S_{N}(x) = \sum_{n=0}^{N}
+            \begin{pmatrix} -N-1 \\ n \end{pmatrix} \begin{pmatrix} 2N+1 \\ N-n \end{pmatrix} x^{N+n+1}$
+        
+            Parameters:
+                N (int): determines the order of the output smoothstep function (=2N + 1)
+        
+            Returns:
+                smoothstep function of order **2N + 1**
+        
+        
+        """
+        ...
+    _getQuadratic_0__T = typing.TypeVar('_getQuadratic_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    @staticmethod
+    def getQuadratic(field: org.hipparchus.Field[_getQuadratic_0__T]) -> 'SmoothStepFactory.FieldSmoothStepFunction'[_getQuadratic_0__T]:
+        """
+            Get the :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction`.
+        
+            Parameters:
+                field (:class:`~org.hipparchus.Field`<T> field): field of the element
+        
+            Returns:
+                clamping smoothstep function
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def getQuadratic() -> 'SmoothStepFactory.SmoothStepFunction':
+        """
+            Get the :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction`.
+        
+            Returns:
+                clamping smoothstep function
+        
+        """
+        ...
+    _getQuintic_0__T = typing.TypeVar('_getQuintic_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    @staticmethod
+    def getQuintic(field: org.hipparchus.Field[_getQuintic_0__T]) -> 'SmoothStepFactory.FieldSmoothStepFunction'[_getQuintic_0__T]:
+        """
+            Get the :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction`.
+        
+            Parameters:
+                field (:class:`~org.hipparchus.Field`<T> field): field of the element
+        
+            Returns:
+                quintic smoothstep function
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def getQuintic() -> 'SmoothStepFactory.SmoothStepFunction':
+        """
+            Get the :class:`~org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction`.
+        
+            Returns:
+                quintic smoothstep function
+        
+        """
+        ...
+    class FieldSmoothStepFunction(FieldPolynomialFunction[_SmoothStepFactory__FieldSmoothStepFunction__T], typing.Generic[_SmoothStepFactory__FieldSmoothStepFunction__T]):
+        @typing.overload
+        def value(self, double: float) -> _SmoothStepFactory__FieldSmoothStepFunction__T: ...
+        @typing.overload
+        def value(self, double: float, double2: float, t: _SmoothStepFactory__FieldSmoothStepFunction__T) -> _SmoothStepFactory__FieldSmoothStepFunction__T: ...
+        @typing.overload
+        def value(self, t: _SmoothStepFactory__FieldSmoothStepFunction__T) -> _SmoothStepFactory__FieldSmoothStepFunction__T: ...
+    class QuadraticSmoothStepFunction(org.hipparchus.analysis.polynomials.SmoothStepFactory.SmoothStepFunction):
+        _value_2__T = typing.TypeVar('_value_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+        _value_3__T = typing.TypeVar('_value_3__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
+        @typing.overload
+        def value(self, double: float) -> float: ...
+        @typing.overload
+        def value(self, double: float, double2: float, double3: float) -> float: ...
+        @typing.overload
+        def value(self, t: _value_2__T) -> _value_2__T: ...
+        @typing.overload
+        def value(self, t: _value_3__T) -> _value_3__T: ...
+    class SmoothStepFunction(PolynomialFunction):
+        _value_2__T = typing.TypeVar('_value_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+        _value_3__T = typing.TypeVar('_value_3__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
+        @typing.overload
+        def value(self, double: float) -> float: ...
+        @typing.overload
+        def value(self, double: float, double2: float, double3: float) -> float: ...
+        @typing.overload
+        def value(self, t: _value_2__T) -> _value_2__T: ...
+        @typing.overload
+        def value(self, t: _value_3__T) -> _value_3__T: ...
 
-class __module_protocol__(typing.Protocol):
+
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.analysis.polynomials")``.
 
     FieldPolynomialFunction: typing.Type[FieldPolynomialFunction]
@@ -940,3 +1140,4 @@ class __module_protocol__(typing.Protocol):
     PolynomialFunctionNewtonForm: typing.Type[PolynomialFunctionNewtonForm]
     PolynomialSplineFunction: typing.Type[PolynomialSplineFunction]
     PolynomialsUtils: typing.Type[PolynomialsUtils]
+    SmoothStepFactory: typing.Type[SmoothStepFactory]

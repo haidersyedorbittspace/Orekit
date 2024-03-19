@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
 import org.orekit.files.ccsds.definitions
@@ -12,18 +19,20 @@ import typing
 
 class AbstractWriter:
     """
-    public abstract class AbstractWriter extends Object
+    public abstract class AbstractWriter extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Top level class for writing CCSDS message sections.
     
         Since:
             11.0
     """
+    def enterSection(self, generator: org.orekit.files.ccsds.utils.generation.Generator) -> None: ...
+    def exitSection(self, generator: org.orekit.files.ccsds.utils.generation.Generator) -> None: ...
     def write(self, generator: org.orekit.files.ccsds.utils.generation.Generator) -> None: ...
 
 class HeaderKey(java.lang.Enum['HeaderKey']):
     """
-    public enum HeaderKey extends Enum<:class:`~org.orekit.files.ccsds.section.HeaderKey`>
+    public enum HeaderKey extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.section.HeaderKey`>
     
         Keywords allowed in :class:`~org.orekit.files.ccsds.section.Header`.
     
@@ -31,6 +40,7 @@ class HeaderKey(java.lang.Enum['HeaderKey']):
             11.0
     """
     COMMENT: typing.ClassVar['HeaderKey'] = ...
+    CLASSIFICATION: typing.ClassVar['HeaderKey'] = ...
     CREATION_DATE: typing.ClassVar['HeaderKey'] = ...
     ORIGINATOR: typing.ClassVar['HeaderKey'] = ...
     MESSAGE_ID: typing.ClassVar['HeaderKey'] = ...
@@ -61,20 +71,20 @@ class HeaderKey(java.lang.Enum['HeaderKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['HeaderKey']:
+    def values() -> typing.MutableSequence['HeaderKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -94,21 +104,21 @@ class HeaderKey(java.lang.Enum['HeaderKey']):
 
 class HeaderProcessingState(org.orekit.files.ccsds.utils.parsing.ProcessingState):
     """
-    public class HeaderProcessingState extends Object implements :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
+    public class HeaderProcessingState extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
     
         :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState` for :class:`~org.orekit.files.ccsds.section.Header`.
     
         Since:
             11.0
     """
-    def __init__(self, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any]): ...
+    def __init__(self, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any, typing.Any]): ...
     def processToken(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken) -> bool:
         """
             Process one token.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.ProcessingState.processToken`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.ProcessingState.processToken` in
+                interface :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
         
             Parameters:
                 token (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken`): token to process
@@ -122,7 +132,7 @@ class HeaderProcessingState(org.orekit.files.ccsds.utils.parsing.ProcessingState
 
 class KvnStructureKey(java.lang.Enum['KvnStructureKey']):
     """
-    public enum KvnStructureKey extends Enum<:class:`~org.orekit.files.ccsds.section.KvnStructureKey`>
+    public enum KvnStructureKey extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.section.KvnStructureKey`>
     
         Keys for :meth:`~org.orekit.files.ccsds.utils.FileFormat.KVN` format structure.
     
@@ -131,13 +141,13 @@ class KvnStructureKey(java.lang.Enum['KvnStructureKey']):
     """
     META: typing.ClassVar['KvnStructureKey'] = ...
     DATA: typing.ClassVar['KvnStructureKey'] = ...
-    def process(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any]) -> bool:
+    def process(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any, typing.Any]) -> bool:
         """
             Process an token.
         
             Parameters:
                 token (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken`): token to process
-                parser (:class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`<?,?> parser): file parser
+                parser (:class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`<?, ?, ?> parser): file parser
         
             Returns:
                 true of token was accepted
@@ -157,20 +167,20 @@ class KvnStructureKey(java.lang.Enum['KvnStructureKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['KvnStructureKey']:
+    def values() -> typing.MutableSequence['KvnStructureKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -190,7 +200,7 @@ class KvnStructureKey(java.lang.Enum['KvnStructureKey']):
 
 class KvnStructureProcessingState(org.orekit.files.ccsds.utils.parsing.ProcessingState):
     """
-    public class KvnStructureProcessingState extends Object implements :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
+    public class KvnStructureProcessingState extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
     
         :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState` for structure of
         :meth:`~org.orekit.files.ccsds.utils.FileFormat.KVN` CCSDS Messages.
@@ -198,14 +208,14 @@ class KvnStructureProcessingState(org.orekit.files.ccsds.utils.parsing.Processin
         Since:
             11.0
     """
-    def __init__(self, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any]): ...
+    def __init__(self, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any, typing.Any]): ...
     def processToken(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken) -> bool:
         """
             Process one token.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.ProcessingState.processToken`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.ProcessingState.processToken` in
+                interface :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
         
             Parameters:
                 token (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken`): token to process
@@ -219,7 +229,7 @@ class KvnStructureProcessingState(org.orekit.files.ccsds.utils.parsing.Processin
 
 class MetadataKey(java.lang.Enum['MetadataKey']):
     """
-    public enum MetadataKey extends Enum<:class:`~org.orekit.files.ccsds.section.MetadataKey`>
+    public enum MetadataKey extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.section.MetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.section.Metadata` entries.
     
@@ -255,20 +265,20 @@ class MetadataKey(java.lang.Enum['MetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['MetadataKey']:
+    def values() -> typing.MutableSequence['MetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -312,7 +322,7 @@ _Segment__M = typing.TypeVar('_Segment__M', bound='Metadata')  # <M>
 _Segment__D = typing.TypeVar('_Segment__D', bound='Data')  # <D>
 class Segment(typing.Generic[_Segment__M, _Segment__D]):
     """
-    public class Segment<M extends :class:`~org.orekit.files.ccsds.section.Metadata`,D extends :class:`~org.orekit.files.ccsds.section.Data`> extends Object
+    public class Segment<M extends :class:`~org.orekit.files.ccsds.section.Metadata`, D extends :class:`~org.orekit.files.ccsds.section.Data`> extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         NDM segments are (:class:`~org.orekit.files.ccsds.section.Metadata`, :class:`~org.orekit.files.ccsds.section.Data`)
         pairs.
@@ -341,10 +351,20 @@ class Segment(typing.Generic[_Segment__M, _Segment__D]):
         
         """
         ...
+    def setMetadata(self, m: _Segment__M) -> None:
+        """
+            Set the segment metadata.
+        
+            Parameters:
+                metadata (:class:`~org.orekit.files.ccsds.section.Segment`): the segment metadata
+        
+        
+        """
+        ...
 
 class XmlStructureKey(java.lang.Enum['XmlStructureKey']):
     """
-    public enum XmlStructureKey extends Enum<:class:`~org.orekit.files.ccsds.section.XmlStructureKey`>
+    public enum XmlStructureKey extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.section.XmlStructureKey`>
     
         Keys for :meth:`~org.orekit.files.ccsds.utils.FileFormat.XML` format structure.
     
@@ -356,13 +376,13 @@ class XmlStructureKey(java.lang.Enum['XmlStructureKey']):
     header: typing.ClassVar['XmlStructureKey'] = ...
     metadata: typing.ClassVar['XmlStructureKey'] = ...
     data: typing.ClassVar['XmlStructureKey'] = ...
-    def process(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any]) -> bool:
+    def process(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any, typing.Any]) -> bool:
         """
             Process an token.
         
             Parameters:
                 token (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken`): token to process
-                parser (:class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`<?,?> parser): file parser
+                parser (:class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`<?, ?, ?> parser): file parser
         
             Returns:
                 true of token was accepted
@@ -382,20 +402,20 @@ class XmlStructureKey(java.lang.Enum['XmlStructureKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['XmlStructureKey']:
+    def values() -> typing.MutableSequence['XmlStructureKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -415,7 +435,7 @@ class XmlStructureKey(java.lang.Enum['XmlStructureKey']):
 
 class XmlStructureProcessingState(org.orekit.files.ccsds.utils.parsing.ProcessingState):
     """
-    public class XmlStructureProcessingState extends Object implements :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
+    public class XmlStructureProcessingState extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
     
         :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState` for structure of
         :meth:`~org.orekit.files.ccsds.utils.FileFormat.XML` CCSDS Messages.
@@ -423,14 +443,14 @@ class XmlStructureProcessingState(org.orekit.files.ccsds.utils.parsing.Processin
         Since:
             11.0
     """
-    def __init__(self, string: str, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any]): ...
+    def __init__(self, string: str, abstractConstituentParser: org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[typing.Any, typing.Any, typing.Any]): ...
     def processToken(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken) -> bool:
         """
             Process one token.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.ProcessingState.processToken`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.ProcessingState.processToken` in
+                interface :class:`~org.orekit.files.ccsds.utils.parsing.ProcessingState`
         
             Parameters:
                 token (:class:`~org.orekit.files.ccsds.utils.lexical.ParseToken`): token to process
@@ -444,7 +464,7 @@ class XmlStructureProcessingState(org.orekit.files.ccsds.utils.parsing.Processin
 
 class CommentsContainer(Section):
     """
-    public class CommentsContainer extends Object implements :class:`~org.orekit.files.ccsds.section.Section`
+    public class CommentsContainer extends :class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.section.Section`
     
         Container for comments in various CCSDS messages.
     
@@ -474,7 +494,7 @@ class CommentsContainer(Section):
             Comments are accepted only at start. Once other content is stored in the same section, comments are refused.
         
             Parameters:
-                comment (String): comment line
+                comment (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): comment line
         
             Returns:
                 true if comment was accepted
@@ -482,63 +502,54 @@ class CommentsContainer(Section):
         
         """
         ...
-    def checkAllowed(self, double: float, object: typing.Any, enum: java.lang.Enum[typing.Any], double2: float, double3: float) -> None:
+    def checkAllowed(self, double: float, object: typing.Any, string: str, double2: float, double3: float) -> None:
         """
             Complain if a key is not allowed.
         
             Parameters:
                 version (double): format version
-                field (Object): field to check
-                key (Enum<?> key): key associated with the field
+                field (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): field to check
+                key (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): key associated with the field
                 minVersion (double): version at which key started to be allowed
                 maxVersion (double): version at which key started to be forbidden
         
         
         """
         ...
-    def checkNotNaN(self, double: float, enum: java.lang.Enum[typing.Any]) -> None:
+    def checkNotNaN(self, double: float, string: str) -> None:
         """
             Complain if a field is NaN.
         
             Parameters:
                 field (double): field to check
-                key (Enum<?> key): key associated with the field
+                key (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): key associated with the field
         
         
         """
         ...
-    def checkNotNegative(self, int: int, enum: java.lang.Enum[typing.Any]) -> None:
+    def checkNotNegative(self, int: int, string: str) -> None:
         """
             Complain if a field is negative.
         
             Parameters:
                 field (int): field to check
-                key (Enum<?> key): key associated with the field
+                key (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): key associated with the field
         
         
         """
         ...
-    def checkNotNull(self, object: typing.Any, enum: java.lang.Enum[typing.Any]) -> None:
+    def checkNotNull(self, object: typing.Any, string: str) -> None:
         """
             Complain if a field is null.
         
             Parameters:
-                field (Object): field to check
-                key (Enum<?> key): key associated with the field
+                field (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): field to check
+                key (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): key associated with the field
         
         
         """
         ...
-    def getComments(self) -> java.util.List[str]:
-        """
-            Get the comments.
-        
-            Returns:
-                comments
-        
-        
-        """
-        ...
+    def getComments(self) -> java.util.List[str]: ...
     def refuseFurtherComments(self) -> None:
         """
             Set flag to refuse further comments.
@@ -581,13 +592,23 @@ class Header(CommentsContainer):
         Since:
             10.2
     """
-    def __init__(self, double: float): ...
-    def getCreationDate(self) -> org.orekit.time.AbsoluteDate:
+    def __init__(self, double: float, double2: float): ...
+    def getClassification(self) -> str:
         """
-            Get the file creation date and time in UTC.
+            Get the classification/caveats.
         
             Returns:
-                the file creation date and time in UTC.
+                classification/caveats.
+        
+        
+        """
+        ...
+    def getCreationDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the message creation date and time in UTC.
+        
+            Returns:
+                the message creation date and time in UTC.
         
         
         """
@@ -614,17 +635,27 @@ class Header(CommentsContainer):
         ...
     def getOriginator(self) -> str:
         """
-            Get the file originator.
+            Get the message originator.
         
             Returns:
-                originator the file originator.
+                originator the message originator.
+        
+        
+        """
+        ...
+    def setClassification(self, string: str) -> None:
+        """
+            Set the classification/caveats.
+        
+            Parameters:
+                classification (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): classification/caveats to be set
         
         
         """
         ...
     def setCreationDate(self, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Set the file creation date and time in UTC.
+            Set the message creation date and time in UTC.
         
             Parameters:
                 creationDate (:class:`~org.orekit.time.AbsoluteDate`): the creation date to be set
@@ -647,17 +678,17 @@ class Header(CommentsContainer):
             Set the ID that uniquely identifies a message from a given originator.
         
             Parameters:
-                messageId (String): ID that uniquely identifies a message from a given originator
+                messageId (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): ID that uniquely identifies a message from a given originator
         
         
         """
         ...
     def setOriginator(self, string: str) -> None:
         """
-            Set the file originator.
+            Set the message originator.
         
             Parameters:
-                originator (String): the originator to be set
+                originator (:class:`~org.orekit.files.ccsds.section.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the originator to be set
         
         
         """
@@ -672,8 +703,8 @@ class Header(CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
-                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
+                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -723,8 +754,8 @@ class Metadata(CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
-                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
+                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -734,7 +765,7 @@ class Metadata(CommentsContainer):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.section")``.
 
     AbstractWriter: typing.Type[AbstractWriter]

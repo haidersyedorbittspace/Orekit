@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import org
 import org.orekit.attitudes
 import org.orekit.frames
@@ -43,7 +50,7 @@ class GNSSAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
 
 class BeidouGeo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class BeidouGeo extends Object
+    public class BeidouGeo extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for Beidou geostationary orbit navigation satellites.
     
@@ -68,7 +75,7 @@ class BeidouIGSO(org.orekit.gnss.attitude.BeidouMeo):
 
 class BeidouMeo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class BeidouMeo extends Object
+    public class BeidouMeo extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for Beidou Medium Earth Orbit navigation satellites.
     
@@ -79,7 +86,7 @@ class BeidouMeo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class GPSBlockIIA(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class GPSBlockIIA extends Object
+    public class GPSBlockIIA extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for GPS block IIA navigation satellites.
     
@@ -118,7 +125,7 @@ class GPSBlockIIA(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class GPSBlockIIF(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class GPSBlockIIF extends Object
+    public class GPSBlockIIF extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for GPS block IIF navigation satellites.
     
@@ -147,7 +154,7 @@ class GPSBlockIIF(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class GPSBlockIIR(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class GPSBlockIIR extends Object
+    public class GPSBlockIIR extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for GPS block IIR navigation satellites.
     
@@ -169,7 +176,7 @@ class GPSBlockIIR(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class Galileo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class Galileo extends Object
+    public class Galileo extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for Galileo navigation satellites.
     
@@ -191,7 +198,7 @@ class Galileo(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class GenericGNSS(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class GenericGNSS extends Object
+    public class GenericGNSS extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for navigation satellites for which no specialized model is known.
     
@@ -202,7 +209,7 @@ class GenericGNSS(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 
 class Glonass(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
     """
-    public class Glonass extends Object
+    public class Glonass extends :class:`~org.orekit.gnss.attitude.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Attitude providers for Glonass navigation satellites.
     
@@ -225,7 +232,7 @@ class Glonass(org.orekit.gnss.attitude.AbstractGNSSAttitudeProvider):
 class AbstractGNSSAttitudeProvider: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.attitude")``.
 
     AbstractGNSSAttitudeProvider: typing.Type[AbstractGNSSAttitudeProvider]

@@ -1,7 +1,15 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import java.util
 import java.util.regex
+import jpype
 import org.orekit.gnss
 import org.orekit.gnss.metric.messages
 import org.orekit.utils.units
@@ -72,6 +80,139 @@ class DataField:
         """
         ...
 
+class DataType(java.lang.Enum['DataType']):
+    """
+    public enum DataType extends :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.metric.parser.DataType`>
+    
+        Enum containing all low level data types that can be parsed to build a message.
+    
+        Since:
+            11.0
+    """
+    BIT_1: typing.ClassVar['DataType'] = ...
+    BIT_2: typing.ClassVar['DataType'] = ...
+    BIT_3: typing.ClassVar['DataType'] = ...
+    BIT_4: typing.ClassVar['DataType'] = ...
+    BIT_6: typing.ClassVar['DataType'] = ...
+    BIT_7: typing.ClassVar['DataType'] = ...
+    BIT_8: typing.ClassVar['DataType'] = ...
+    BIT_10: typing.ClassVar['DataType'] = ...
+    BIT_12: typing.ClassVar['DataType'] = ...
+    BIT_24: typing.ClassVar['DataType'] = ...
+    BIT_32: typing.ClassVar['DataType'] = ...
+    INT_6: typing.ClassVar['DataType'] = ...
+    INT_8: typing.ClassVar['DataType'] = ...
+    INT_9: typing.ClassVar['DataType'] = ...
+    INT_10: typing.ClassVar['DataType'] = ...
+    INT_11: typing.ClassVar['DataType'] = ...
+    INT_14: typing.ClassVar['DataType'] = ...
+    INT_15: typing.ClassVar['DataType'] = ...
+    INT_16: typing.ClassVar['DataType'] = ...
+    INT_17: typing.ClassVar['DataType'] = ...
+    INT_18: typing.ClassVar['DataType'] = ...
+    INT_19: typing.ClassVar['DataType'] = ...
+    INT_20: typing.ClassVar['DataType'] = ...
+    INT_21: typing.ClassVar['DataType'] = ...
+    INT_22: typing.ClassVar['DataType'] = ...
+    INT_23: typing.ClassVar['DataType'] = ...
+    INT_24: typing.ClassVar['DataType'] = ...
+    INT_25: typing.ClassVar['DataType'] = ...
+    INT_26: typing.ClassVar['DataType'] = ...
+    INT_27: typing.ClassVar['DataType'] = ...
+    INT_30: typing.ClassVar['DataType'] = ...
+    INT_31: typing.ClassVar['DataType'] = ...
+    INT_32: typing.ClassVar['DataType'] = ...
+    INT_34: typing.ClassVar['DataType'] = ...
+    INT_35: typing.ClassVar['DataType'] = ...
+    INT_38: typing.ClassVar['DataType'] = ...
+    U_INT_2: typing.ClassVar['DataType'] = ...
+    U_INT_3: typing.ClassVar['DataType'] = ...
+    U_INT_4: typing.ClassVar['DataType'] = ...
+    U_INT_5: typing.ClassVar['DataType'] = ...
+    U_INT_6: typing.ClassVar['DataType'] = ...
+    U_INT_7: typing.ClassVar['DataType'] = ...
+    U_INT_8: typing.ClassVar['DataType'] = ...
+    U_INT_9: typing.ClassVar['DataType'] = ...
+    U_INT_10: typing.ClassVar['DataType'] = ...
+    U_INT_11: typing.ClassVar['DataType'] = ...
+    U_INT_12: typing.ClassVar['DataType'] = ...
+    U_INT_13: typing.ClassVar['DataType'] = ...
+    U_INT_14: typing.ClassVar['DataType'] = ...
+    U_INT_16: typing.ClassVar['DataType'] = ...
+    U_INT_17: typing.ClassVar['DataType'] = ...
+    U_INT_18: typing.ClassVar['DataType'] = ...
+    U_INT_20: typing.ClassVar['DataType'] = ...
+    U_INT_23: typing.ClassVar['DataType'] = ...
+    U_INT_24: typing.ClassVar['DataType'] = ...
+    U_INT_25: typing.ClassVar['DataType'] = ...
+    U_INT_26: typing.ClassVar['DataType'] = ...
+    U_INT_27: typing.ClassVar['DataType'] = ...
+    U_INT_30: typing.ClassVar['DataType'] = ...
+    U_INT_32: typing.ClassVar['DataType'] = ...
+    U_INT_35: typing.ClassVar['DataType'] = ...
+    U_INT_36: typing.ClassVar['DataType'] = ...
+    INT_S_5: typing.ClassVar['DataType'] = ...
+    INT_S_11: typing.ClassVar['DataType'] = ...
+    INT_S_22: typing.ClassVar['DataType'] = ...
+    INT_S_24: typing.ClassVar['DataType'] = ...
+    INT_S_27: typing.ClassVar['DataType'] = ...
+    INT_S_32: typing.ClassVar['DataType'] = ...
+    def decode(self, encodedMessage: 'EncodedMessage') -> int:
+        """
+            Decode a piece of data extracted from an encoded message.
+        
+            Parameters:
+                message (:class:`~org.orekit.gnss.metric.parser.EncodedMessage`): encoded message providing the bits to decode
+        
+            Returns:
+                data decoded as a Long object, or null if data not available
+        
+        
+        """
+        ...
+    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
+    @typing.overload
+    @staticmethod
+    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+    @typing.overload
+    @staticmethod
+    def valueOf(string: str) -> 'DataType':
+        """
+            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
+            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
+        
+            Parameters:
+                name (:class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+        
+            Returns:
+                the enum constant with the specified name
+        
+            Raises:
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+        
+        
+        """
+        ...
+    @staticmethod
+    def values() -> typing.MutableSequence['DataType']:
+        """
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (DataType c : DataType.values())
+                System.out.println(c);
+            
+        
+            Returns:
+                an array containing the constants of this enum type, in the order they are declared
+        
+        
+        """
+        ...
+
 class EncodedMessage:
     """
     public interface EncodedMessage
@@ -129,7 +270,7 @@ class MessageType:
 
 class MessagesParser:
     """
-    public abstract class MessagesParser extends Object
+    public abstract class MessagesParser extends :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Parser for IGS encoded messages.
     
@@ -154,7 +295,7 @@ class MessagesParser:
 
 class Units:
     """
-    public class Units extends Object
+    public class Units extends :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Units used in RTCM and IGS SSR messages.
     
@@ -211,11 +352,15 @@ class Units:
     
     """
 
-class AbstractEncodedMessages(EncodedMessage):
+class AbstractEncodedMessage(EncodedMessage):
     """
-    public abstract class AbstractEncodedMessages extends Object implements :class:`~org.orekit.gnss.metric.parser.EncodedMessage`
+    public abstract class AbstractEncodedMessage extends :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.gnss.metric.parser.EncodedMessage`
     
         Encoded messages as a sequence of bytes.
+    
+        Note that only full bytes are supported. This means that for example the 300 bits message from GPS sub-frames must be
+        completed with 4 zero bits to reach 304 bits = 38 bytes, even if only the first 300 bits will be decoded and the 4 extra
+        bits in the last byte will be ignored.
     
         Since:
             11.0
@@ -226,8 +371,8 @@ class AbstractEncodedMessages(EncodedMessage):
             Extract the next n bits from the encoded message.
         
             Specified by:
-                :meth:`~org.orekit.gnss.metric.parser.EncodedMessage.extractBits`Â in
-                interfaceÂ :class:`~org.orekit.gnss.metric.parser.EncodedMessage`
+                :meth:`~org.orekit.gnss.metric.parser.EncodedMessage.extractBits` in
+                interface :class:`~org.orekit.gnss.metric.parser.EncodedMessage`
         
             Parameters:
                 n (int): number of bits to extract (cannot exceed 32 bits)
@@ -243,8 +388,8 @@ class AbstractEncodedMessages(EncodedMessage):
             Start message extraction.
         
             Specified by:
-                :meth:`~org.orekit.gnss.metric.parser.EncodedMessage.start`Â in
-                interfaceÂ :class:`~org.orekit.gnss.metric.parser.EncodedMessage`
+                :meth:`~org.orekit.gnss.metric.parser.EncodedMessage.start` in
+                interface :class:`~org.orekit.gnss.metric.parser.EncodedMessage`
         
         
         """
@@ -252,7 +397,7 @@ class AbstractEncodedMessages(EncodedMessage):
 
 class IgsSsrDataField(java.lang.Enum['IgsSsrDataField'], DataField):
     """
-    public enum IgsSsrDataField extends Enum<:class:`~org.orekit.gnss.metric.parser.IgsSsrDataField`> implements :class:`~org.orekit.gnss.metric.parser.DataField`
+    public enum IgsSsrDataField extends :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.metric.parser.IgsSsrDataField`> implements :class:`~org.orekit.gnss.metric.parser.DataField`
     
         Enum containing all intermediate level data fields that can be parsed to build an IGS SSR message.
     
@@ -312,20 +457,20 @@ class IgsSsrDataField(java.lang.Enum['IgsSsrDataField'], DataField):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['IgsSsrDataField']:
+    def values() -> typing.MutableSequence['IgsSsrDataField']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -345,7 +490,7 @@ class IgsSsrDataField(java.lang.Enum['IgsSsrDataField'], DataField):
 
 class IgsSsrMessageType(java.lang.Enum['IgsSsrMessageType'], MessageType):
     """
-    public enum IgsSsrMessageType extends Enum<:class:`~org.orekit.gnss.metric.parser.IgsSsrMessageType`> implements :class:`~org.orekit.gnss.metric.parser.MessageType`
+    public enum IgsSsrMessageType extends :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.metric.parser.IgsSsrMessageType`> implements :class:`~org.orekit.gnss.metric.parser.MessageType`
     
         Enum containing the supported IGS SSR messages types.
     
@@ -369,7 +514,7 @@ class IgsSsrMessageType(java.lang.Enum['IgsSsrMessageType'], MessageType):
             Get the message type corresponding to a message number.
         
             Parameters:
-                number (String): message number
+                number (:class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): message number
         
             Returns:
                 the message type corresponding to the message number
@@ -430,20 +575,20 @@ class IgsSsrMessageType(java.lang.Enum['IgsSsrMessageType'], MessageType):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['IgsSsrMessageType']:
+    def values() -> typing.MutableSequence['IgsSsrMessageType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -474,7 +619,7 @@ class IgsSsrMessagesParser(MessagesParser):
 
 class RtcmDataField(java.lang.Enum['RtcmDataField'], DataField):
     """
-    public enum RtcmDataField extends Enum<:class:`~org.orekit.gnss.metric.parser.RtcmDataField`> implements :class:`~org.orekit.gnss.metric.parser.DataField`
+    public enum RtcmDataField extends :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.metric.parser.RtcmDataField`> implements :class:`~org.orekit.gnss.metric.parser.DataField`
     
         Enum containing all intermediate level data fields that can be parsed to build a RTCM message.
     
@@ -485,6 +630,7 @@ class RtcmDataField(java.lang.Enum['RtcmDataField'], DataField):
     DF009: typing.ClassVar['RtcmDataField'] = ...
     DF038: typing.ClassVar['RtcmDataField'] = ...
     DF040: typing.ClassVar['RtcmDataField'] = ...
+    DF068: typing.ClassVar['RtcmDataField'] = ...
     DF071: typing.ClassVar['RtcmDataField'] = ...
     DF076: typing.ClassVar['RtcmDataField'] = ...
     DF077: typing.ClassVar['RtcmDataField'] = ...
@@ -577,6 +723,26 @@ class RtcmDataField(java.lang.Enum['RtcmDataField'], DataField):
     DF315: typing.ClassVar['RtcmDataField'] = ...
     DF316: typing.ClassVar['RtcmDataField'] = ...
     DF317: typing.ClassVar['RtcmDataField'] = ...
+    DF365: typing.ClassVar['RtcmDataField'] = ...
+    DF366: typing.ClassVar['RtcmDataField'] = ...
+    DF367: typing.ClassVar['RtcmDataField'] = ...
+    DF368: typing.ClassVar['RtcmDataField'] = ...
+    DF369: typing.ClassVar['RtcmDataField'] = ...
+    DF370: typing.ClassVar['RtcmDataField'] = ...
+    DF375: typing.ClassVar['RtcmDataField'] = ...
+    DF376: typing.ClassVar['RtcmDataField'] = ...
+    DF377: typing.ClassVar['RtcmDataField'] = ...
+    DF378: typing.ClassVar['RtcmDataField'] = ...
+    DF384: typing.ClassVar['RtcmDataField'] = ...
+    DF385: typing.ClassVar['RtcmDataField'] = ...
+    DF386: typing.ClassVar['RtcmDataField'] = ...
+    DF387: typing.ClassVar['RtcmDataField'] = ...
+    DF388: typing.ClassVar['RtcmDataField'] = ...
+    DF391: typing.ClassVar['RtcmDataField'] = ...
+    DF392: typing.ClassVar['RtcmDataField'] = ...
+    DF413: typing.ClassVar['RtcmDataField'] = ...
+    DF414: typing.ClassVar['RtcmDataField'] = ...
+    DF415: typing.ClassVar['RtcmDataField'] = ...
     DF429: typing.ClassVar['RtcmDataField'] = ...
     DF430: typing.ClassVar['RtcmDataField'] = ...
     DF431: typing.ClassVar['RtcmDataField'] = ...
@@ -606,6 +772,7 @@ class RtcmDataField(java.lang.Enum['RtcmDataField'], DataField):
     DF455: typing.ClassVar['RtcmDataField'] = ...
     DF456: typing.ClassVar['RtcmDataField'] = ...
     DF457: typing.ClassVar['RtcmDataField'] = ...
+    DF458: typing.ClassVar['RtcmDataField'] = ...
     DF488: typing.ClassVar['RtcmDataField'] = ...
     DF489: typing.ClassVar['RtcmDataField'] = ...
     DF490: typing.ClassVar['RtcmDataField'] = ...
@@ -646,20 +813,20 @@ class RtcmDataField(java.lang.Enum['RtcmDataField'], DataField):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['RtcmDataField']:
+    def values() -> typing.MutableSequence['RtcmDataField']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -679,7 +846,7 @@ class RtcmDataField(java.lang.Enum['RtcmDataField'], DataField):
 
 class RtcmMessageType(java.lang.Enum['RtcmMessageType'], MessageType):
     """
-    public enum RtcmMessageType extends Enum<:class:`~org.orekit.gnss.metric.parser.RtcmMessageType`> implements :class:`~org.orekit.gnss.metric.parser.MessageType`
+    public enum RtcmMessageType extends :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.metric.parser.RtcmMessageType`> implements :class:`~org.orekit.gnss.metric.parser.MessageType`
     
         Enum containing the supported RTCM messages types.
     
@@ -687,20 +854,29 @@ class RtcmMessageType(java.lang.Enum['RtcmMessageType'], MessageType):
             11.0
     
         Also see:
-            "RTCM STANDARD 10403.3, DIFFERENTIAL GNSS (GLOBAL NAVIGATION SATELLITE SYSTEMS) SERVICES â€“ VERSION 3, October 2016."
+            "RTCM STANDARD 10403.3, DIFFERENTIAL GNSS (GLOBAL NAVIGATION SATELLITE SYSTEMS) SERVICES – VERSION 3, October 2016."
     """
     RTCM_1019: typing.ClassVar['RtcmMessageType'] = ...
     RTCM_1020: typing.ClassVar['RtcmMessageType'] = ...
     RTCM_1042: typing.ClassVar['RtcmMessageType'] = ...
     RTCM_1044: typing.ClassVar['RtcmMessageType'] = ...
     RTCM_1045: typing.ClassVar['RtcmMessageType'] = ...
+    RTCM_1057: typing.ClassVar['RtcmMessageType'] = ...
+    RTCM_1058: typing.ClassVar['RtcmMessageType'] = ...
+    RTCM_1060: typing.ClassVar['RtcmMessageType'] = ...
+    RTCM_1063: typing.ClassVar['RtcmMessageType'] = ...
+    RTCM_1064: typing.ClassVar['RtcmMessageType'] = ...
+    RTCM_1066: typing.ClassVar['RtcmMessageType'] = ...
+    RTCM_1240: typing.ClassVar['RtcmMessageType'] = ...
+    RTCM_1241: typing.ClassVar['RtcmMessageType'] = ...
+    RTCM_1243: typing.ClassVar['RtcmMessageType'] = ...
     @staticmethod
     def getMessageType(string: str) -> 'RtcmMessageType':
         """
             Get the message type corresponding to a message number.
         
             Parameters:
-                rtcmNumber (String): message number
+                rtcmNumber (:class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): message number
         
             Returns:
                 the message type corresponding to the message number
@@ -730,20 +906,20 @@ class RtcmMessageType(java.lang.Enum['RtcmMessageType'], MessageType):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.gnss.metric.parser.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['RtcmMessageType']:
+    def values() -> typing.MutableSequence['RtcmMessageType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -772,35 +948,61 @@ class RtcmMessagesParser(MessagesParser):
     """
     def __init__(self, list: java.util.List[int]): ...
 
-class ByteArrayEncodedMessages(AbstractEncodedMessages):
+class ByteArrayEncodedMessage(AbstractEncodedMessage):
     """
-    public class ByteArrayEncodedMessages extends :class:`~org.orekit.gnss.metric.parser.AbstractEncodedMessages`
+    public class ByteArrayEncodedMessage extends :class:`~org.orekit.gnss.metric.parser.AbstractEncodedMessage`
     
-        Encoded messages as a byte array.
+        Encoded message as a byte array.
     
         Since:
             11.0
     """
-    def __init__(self, byteArray: typing.List[int]): ...
+    def __init__(self, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]): ...
     def start(self) -> None:
         """
             Start message extraction.
         
             Specified by:
-                :meth:`~org.orekit.gnss.metric.parser.EncodedMessage.start`Â in
-                interfaceÂ :class:`~org.orekit.gnss.metric.parser.EncodedMessage`
+                :meth:`~org.orekit.gnss.metric.parser.EncodedMessage.start` in
+                interface :class:`~org.orekit.gnss.metric.parser.EncodedMessage`
         
             Overrides:
-                :meth:`~org.orekit.gnss.metric.parser.AbstractEncodedMessages.start`Â in
-                classÂ :class:`~org.orekit.gnss.metric.parser.AbstractEncodedMessages`
+                :meth:`~org.orekit.gnss.metric.parser.AbstractEncodedMessage.start` in
+                class :class:`~org.orekit.gnss.metric.parser.AbstractEncodedMessage`
         
         
         """
         ...
 
-class InputStreamEncodedMessages(AbstractEncodedMessages):
+class HexadecimalSequenceEncodedMessage(AbstractEncodedMessage):
     """
-    public class InputStreamEncodedMessages extends :class:`~org.orekit.gnss.metric.parser.AbstractEncodedMessages`
+    public class HexadecimalSequenceEncodedMessage extends :class:`~org.orekit.gnss.metric.parser.AbstractEncodedMessage`
+    
+        Encoded message as an hexadecimal characters sequence.
+    
+        Since:
+            11.0
+    """
+    def __init__(self, charSequence: typing.Union[java.lang.CharSequence, str]): ...
+    def start(self) -> None:
+        """
+            Start message extraction.
+        
+            Specified by:
+                :meth:`~org.orekit.gnss.metric.parser.EncodedMessage.start` in
+                interface :class:`~org.orekit.gnss.metric.parser.EncodedMessage`
+        
+            Overrides:
+                :meth:`~org.orekit.gnss.metric.parser.AbstractEncodedMessage.start` in
+                class :class:`~org.orekit.gnss.metric.parser.AbstractEncodedMessage`
+        
+        
+        """
+        ...
+
+class InputStreamEncodedMessage(AbstractEncodedMessage):
+    """
+    public class InputStreamEncodedMessage extends :class:`~org.orekit.gnss.metric.parser.AbstractEncodedMessage`
     
         Encoded message from an input stream.
     
@@ -810,17 +1012,19 @@ class InputStreamEncodedMessages(AbstractEncodedMessages):
     def __init__(self, inputStream: java.io.InputStream): ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss.metric.parser")``.
 
-    AbstractEncodedMessages: typing.Type[AbstractEncodedMessages]
-    ByteArrayEncodedMessages: typing.Type[ByteArrayEncodedMessages]
+    AbstractEncodedMessage: typing.Type[AbstractEncodedMessage]
+    ByteArrayEncodedMessage: typing.Type[ByteArrayEncodedMessage]
     DataField: typing.Type[DataField]
+    DataType: typing.Type[DataType]
     EncodedMessage: typing.Type[EncodedMessage]
+    HexadecimalSequenceEncodedMessage: typing.Type[HexadecimalSequenceEncodedMessage]
     IgsSsrDataField: typing.Type[IgsSsrDataField]
     IgsSsrMessageType: typing.Type[IgsSsrMessageType]
     IgsSsrMessagesParser: typing.Type[IgsSsrMessagesParser]
-    InputStreamEncodedMessages: typing.Type[InputStreamEncodedMessages]
+    InputStreamEncodedMessage: typing.Type[InputStreamEncodedMessage]
     MessageType: typing.Type[MessageType]
     MessagesParser: typing.Type[MessagesParser]
     RtcmDataField: typing.Type[RtcmDataField]

@@ -29,7 +29,7 @@ orekit_jpype.initVM()
 
 
 from org.orekit.models.earth.ionosphere import KlobucharIonoModel, IonosphericModel
-from org.hipparchus.util import MathArrays, Decimal64Field, FastMath, Precision
+from org.hipparchus.util import MathArrays, Binary64Field, FastMath, Precision
 from org.orekit.bodies import GeodeticPoint, FieldGeodeticPoint
 from org.orekit.utils import PVCoordinates
 from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
@@ -125,7 +125,7 @@ class KlobucharModelTest(unittest.TestCase):
             delayMeters.getReal(), 0., self.epsilon) > 0)
 
     def testFieldDelay(self):
-        self.doTestFieldDelay(Decimal64Field.getInstance())
+        self.doTestFieldDelay(Binary64Field.getInstance())
 
 
 if __name__ == '__main__':

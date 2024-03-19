@@ -1,5 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import java.util.function
+import jpype
 import org.orekit.data
 import org.orekit.files.ccsds.definitions
 import org.orekit.files.ccsds.ndm
@@ -16,7 +25,7 @@ import typing
 
 class AngleType(java.lang.Enum['AngleType']):
     """
-    public enum AngleType extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.AngleType`>
+    public enum AngleType extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.AngleType`>
     
         Antenna geometry represented in the angle date.
     
@@ -39,20 +48,20 @@ class AngleType(java.lang.Enum['AngleType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['AngleType']:
+    def values() -> typing.MutableSequence['AngleType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -72,7 +81,7 @@ class AngleType(java.lang.Enum['AngleType']):
 
 class CorrectionApplied(java.lang.Enum['CorrectionApplied']):
     """
-    public enum CorrectionApplied extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.CorrectionApplied`>
+    public enum CorrectionApplied extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.CorrectionApplied`>
     
         Indicator for corrections application.
     
@@ -93,20 +102,20 @@ class CorrectionApplied(java.lang.Enum['CorrectionApplied']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['CorrectionApplied']:
+    def values() -> typing.MutableSequence['CorrectionApplied']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -126,7 +135,7 @@ class CorrectionApplied(java.lang.Enum['CorrectionApplied']):
 
 class DataQuality(java.lang.Enum['DataQuality']):
     """
-    public enum DataQuality extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.DataQuality`>
+    public enum DataQuality extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.DataQuality`>
     
         Quality of the data.
     
@@ -148,20 +157,20 @@ class DataQuality(java.lang.Enum['DataQuality']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['DataQuality']:
+    def values() -> typing.MutableSequence['DataQuality']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -181,7 +190,7 @@ class DataQuality(java.lang.Enum['DataQuality']):
 
 class IntegrationReference(java.lang.Enum['IntegrationReference']):
     """
-    public enum IntegrationReference extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.IntegrationReference`>
+    public enum IntegrationReference extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.IntegrationReference`>
     
         Relationship between time tag and integration interval.
     
@@ -203,20 +212,20 @@ class IntegrationReference(java.lang.Enum['IntegrationReference']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['IntegrationReference']:
+    def values() -> typing.MutableSequence['IntegrationReference']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -236,7 +245,7 @@ class IntegrationReference(java.lang.Enum['IntegrationReference']):
 
 class Observation:
     """
-    public class Observation extends Object
+    public class Observation extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         The Observation class contains the data from an observation line.
     
@@ -248,7 +257,7 @@ class Observation:
     
     
         WARNING. The same class handles many different measurements types (range, Doppler, clocks, pressure, power to noise
-        ratioÃ¢â‚¬Â¦). Since Orekit 11.0, it uses only SI units, so angular measurements have already been converted in radians,
+        ratio…). Since Orekit 11.0, it uses only SI units, so angular measurements have already been converted in radians,
         range has been converted in meters (according to the :meth:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadata.getRangeUnits`,
         Doppler has been converted to meters per second. Up to Orekit 10.x, the measurements were raw measurements as read in
         the TDM.
@@ -287,7 +296,7 @@ class Observation:
 
 class ObservationType(java.lang.Enum['ObservationType']):
     """
-    public enum ObservationType extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.ObservationType`>
+    public enum ObservationType extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.ObservationType`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.tdm.Observation` entries.
     
@@ -402,20 +411,20 @@ class ObservationType(java.lang.Enum['ObservationType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['ObservationType']:
+    def values() -> typing.MutableSequence['ObservationType']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -478,7 +487,7 @@ class ObservationsBlock(org.orekit.files.ccsds.section.CommentsContainer, org.or
 
 class RangeMode(java.lang.Enum['RangeMode']):
     """
-    public enum RangeMode extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.RangeMode`>
+    public enum RangeMode extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.RangeMode`>
     
         Type of range tones.
     
@@ -500,20 +509,20 @@ class RangeMode(java.lang.Enum['RangeMode']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['RangeMode']:
+    def values() -> typing.MutableSequence['RangeMode']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -533,7 +542,7 @@ class RangeMode(java.lang.Enum['RangeMode']):
 
 class RangeUnits(java.lang.Enum['RangeUnits']):
     """
-    public enum RangeUnits extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.RangeUnits`>
+    public enum RangeUnits extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.RangeUnits`>
     
         Units of the range observable.
     
@@ -555,20 +564,20 @@ class RangeUnits(java.lang.Enum['RangeUnits']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['RangeUnits']:
+    def values() -> typing.MutableSequence['RangeUnits']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -631,9 +640,9 @@ class RangeUnitsConverter:
         """
         ...
 
-class Tdm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.section.Header, org.orekit.files.ccsds.section.Segment['TdmMetadata', ObservationsBlock]]):
+class Tdm(org.orekit.files.ccsds.ndm.NdmConstituent['TdmHeader', org.orekit.files.ccsds.section.Segment['TdmMetadata', ObservationsBlock]]):
     """
-    public class Tdm extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<:class:`~org.orekit.files.ccsds.section.Header`,:class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadata`,:class:`~org.orekit.files.ccsds.ndm.tdm.ObservationsBlock`>>
+    public class Tdm extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmHeader`, :class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadata`, :class:`~org.orekit.files.ccsds.ndm.tdm.ObservationsBlock`>>
     
         This class stores all the information of the CCSDS Tracking Data Message parsed by TDMParser or TDMXMLParser.
     
@@ -647,14 +656,15 @@ class Tdm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     
         References:
     
-        CCSDS 503.0-B-1 recommended standard ("Tracking Data Message", Blue Book, Version 1.0, November 2007).
+        :class:`~org.orekit.files.ccsds.ndm.tdm.https:.public.ccsds.org.Pubs.503x0b1c1.pdf` ("Tracking Data Message", Blue Book,
+        Version 1.0, November 2007).
     
         Since:
             9.0
     """
     ROOT: typing.ClassVar[str] = ...
     """
-    public static final String ROOT
+    public static final :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ROOT
     
         Root element for XML files.
     
@@ -665,7 +675,7 @@ class Tdm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     FORMAT_VERSION_KEY: typing.ClassVar[str] = ...
     """
-    public static final String FORMAT_VERSION_KEY
+    public static final :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` FORMAT_VERSION_KEY
     
         Key for format version.
     
@@ -674,11 +684,11 @@ class Tdm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     
     
     """
-    def __init__(self, header: org.orekit.files.ccsds.section.Header, list: java.util.List[org.orekit.files.ccsds.section.Segment['TdmMetadata', ObservationsBlock]], iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext): ...
+    def __init__(self, tdmHeader: 'TdmHeader', list: java.util.List[org.orekit.files.ccsds.section.Segment['TdmMetadata', ObservationsBlock]], iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext): ...
 
 class TdmDataKey(java.lang.Enum['TdmDataKey']):
     """
-    public enum TdmDataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmDataKey`>
+    public enum TdmDataKey extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmDataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.tdm.Observation` entries, except the measurements themselves.
     
@@ -715,20 +725,20 @@ class TdmDataKey(java.lang.Enum['TdmDataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['TdmDataKey']:
+    def values() -> typing.MutableSequence['TdmDataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -746,6 +756,17 @@ class TdmDataKey(java.lang.Enum['TdmDataKey']):
         """
         ...
 
+class TdmHeader(org.orekit.files.ccsds.section.Header):
+    """
+    public class TdmHeader extends :class:`~org.orekit.files.ccsds.section.Header`
+    
+        Header of a CCSDS Tracking Data Message.
+    
+        Since:
+            12.0
+    """
+    def __init__(self): ...
+
 class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
     """
     public class TdmMetadata extends :class:`~org.orekit.files.ccsds.section.Metadata`
@@ -754,7 +775,8 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
     
         References:
     
-        CCSDS 503.0-B-1 recommended standard. Â§3.3 ("Tracking Data Message", Blue Book, Version 1.0, November 2007).
+        :class:`~org.orekit.files.ccsds.ndm.tdm.https:.public.ccsds.org.Pubs.503x0b1c1.pdf`. §3.3 ("Tracking Data Message",
+        Blue Book, Version 1.0, November 2007).
     
         Since:
             9.0
@@ -766,7 +788,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
             Parameters:
                 participantNumber (int): the number of the participant
-                ephemerisName (String): name of the ephemeris for the participant
+                ephemerisName (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the ephemeris for the participant
         
         
         """
@@ -777,7 +799,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
             Parameters:
                 participantNumber (int): the number of the participant to add
-                participant (String): the name of the participant to add
+                participant (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the participant to add
         
         
         """
@@ -893,7 +915,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
             Getter for the radar cross section correction.
         
             Returns:
-                the radar cross section correction in mÂ²
+                the radar cross section correction in m²
         
         
         """
@@ -959,16 +981,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def getEphemerisNames(self) -> java.util.Map[int, str]:
-        """
-            Getter for external ephemeris names for participants.
-        
-            Returns:
-                external ephemeris names for participants
-        
-        
-        """
-        ...
+    def getEphemerisNames(self) -> java.util.Map[int, str]: ...
     def getFreqOffset(self) -> float:
         """
             Getter for the freqOffset.
@@ -1029,17 +1042,8 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def getParticipants(self) -> java.util.Map[int, str]:
-        """
-            Getter for the participants.
-        
-            Returns:
-                the participants
-        
-        
-        """
-        ...
-    def getPath(self) -> typing.List[int]:
+    def getParticipants(self) -> java.util.Map[int, str]: ...
+    def getPath(self) -> typing.MutableSequence[int]:
         """
             Getter for the path.
         
@@ -1049,7 +1053,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def getPath1(self) -> typing.List[int]:
+    def getPath1(self) -> typing.MutableSequence[int]:
         """
             Getter for the path1.
         
@@ -1059,7 +1063,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def getPath2(self) -> typing.List[int]:
+    def getPath2(self) -> typing.MutableSequence[int]:
         """
             Getter for the path2.
         
@@ -1133,16 +1137,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def getReceiveDelays(self) -> java.util.Map[int, float]:
-        """
-            Getter for receiveDelays.
-        
-            Returns:
-                the receiveDelays
-        
-        
-        """
-        ...
+    def getReceiveDelays(self) -> java.util.Map[int, float]: ...
     def getReferenceFrame(self) -> org.orekit.files.ccsds.definitions.FrameFacade:
         """
             Get the the value of :code:`REFERENCE_FRAME` as an Orekit :class:`~org.orekit.frames.Frame`.
@@ -1203,16 +1198,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def getTransmitDelays(self) -> java.util.Map[int, float]:
-        """
-            Getter for the transmitDelays.
-        
-            Returns:
-                the transmitDelays
-        
-        
-        """
-        ...
+    def getTransmitDelays(self) -> java.util.Map[int, float]: ...
     def getTurnaroundDenominator(self) -> int:
         """
             Getter for the turnaroundDenominator.
@@ -1318,7 +1304,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
             Setter for the radar cross section correction.
         
             Parameters:
-                correctionRcs (double): the radar cross section correction in mÂ² to set
+                correctionRcs (double): the radar cross section correction in m² to set
         
         
         """
@@ -1394,16 +1380,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def setEphemerisNames(self, map: typing.Union[java.util.Map[int, str], typing.Mapping[int, str]]) -> None:
-        """
-            Setter for the external ephemeris names for participants.
-        
-            Parameters:
-                ephemerisNames (Map<Integer,String> ephemerisNames): external ephemeris names for participants
-        
-        
-        """
-        ...
+    def setEphemerisNames(self, map: typing.Union[java.util.Map[int, str], typing.Mapping[int, str]]) -> None: ...
     def setFreqOffset(self, double: float) -> None:
         """
             Setter for the freqOffset.
@@ -1449,7 +1426,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
             Set the interpolation method to be used.
         
             Parameters:
-                interpolationMethod (String): the interpolation method to be set
+                interpolationMethod (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the interpolation method to be set
         
         
         """
@@ -1464,17 +1441,8 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def setParticipants(self, map: typing.Union[java.util.Map[int, str], typing.Mapping[int, str]]) -> None:
-        """
-            Setter for the participants.
-        
-            Parameters:
-                participants (Map<Integer,String> participants): the participants to set
-        
-        
-        """
-        ...
-    def setPath(self, intArray: typing.List[int]) -> None:
+    def setParticipants(self, map: typing.Union[java.util.Map[int, str], typing.Mapping[int, str]]) -> None: ...
+    def setPath(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Setter for the path.
         
@@ -1484,7 +1452,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def setPath1(self, intArray: typing.List[int]) -> None:
+    def setPath1(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Setter for the path1.
         
@@ -1494,7 +1462,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
         
         """
         ...
-    def setPath2(self, intArray: typing.List[int]) -> None:
+    def setPath2(self, intArray: typing.Union[typing.List[int], jpype.JArray]) -> None:
         """
             Setter for the path2.
         
@@ -1549,21 +1517,12 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
             Setter for the receiveBand.
         
             Parameters:
-                receiveBand (String): the receiveBand to set
+                receiveBand (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the receiveBand to set
         
         
         """
         ...
-    def setReceiveDelays(self, map: typing.Union[java.util.Map[int, float], typing.Mapping[int, float]]) -> None:
-        """
-            Setter for the receiveDelays.
-        
-            Parameters:
-                receiveDelays (Map<Integer,Double> receiveDelays): the receiveDelays to set
-        
-        
-        """
-        ...
+    def setReceiveDelays(self, map: typing.Union[java.util.Map[int, float], typing.Mapping[int, float]]) -> None: ...
     def setReferenceFrame(self, frameFacade: org.orekit.files.ccsds.definitions.FrameFacade) -> None:
         """
             Set the reference frame in which data are given: used for RADEC tracking data.
@@ -1609,7 +1568,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
             Setter for the tracking data identifier.
         
             Parameters:
-                trackId (String): tracking data identifier
+                trackId (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): tracking data identifier
         
         
         """
@@ -1619,21 +1578,12 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
             Setter for the transmitBand.
         
             Parameters:
-                transmitBand (String): the transmitBand to set
+                transmitBand (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the transmitBand to set
         
         
         """
         ...
-    def setTransmitDelays(self, map: typing.Union[java.util.Map[int, float], typing.Mapping[int, float]]) -> None:
-        """
-            Setter for the transmitDelays.
-        
-            Parameters:
-                transmitDelays (Map<Integer,Double> transmitDelays): the transmitDelays to set
-        
-        
-        """
-        ...
+    def setTransmitDelays(self, map: typing.Union[java.util.Map[int, float], typing.Mapping[int, float]]) -> None: ...
     def setTurnaroundDenominator(self, int: int) -> None:
         """
             Setter for the turnaroundDenominator.
@@ -1675,7 +1625,7 @@ class TdmMetadata(org.orekit.files.ccsds.section.Metadata):
 
 class TdmMetadataKey(java.lang.Enum['TdmMetadataKey']):
     """
-    public enum TdmMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadataKey`>
+    public enum TdmMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadata` entries.
     
@@ -1767,20 +1717,20 @@ class TdmMetadataKey(java.lang.Enum['TdmMetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['TdmMetadataKey']:
+    def values() -> typing.MutableSequence['TdmMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -1798,9 +1748,9 @@ class TdmMetadataKey(java.lang.Enum['TdmMetadataKey']):
         """
         ...
 
-class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[Tdm, 'TdmParser']):
+class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[TdmHeader, Tdm, 'TdmParser']):
     """
-    public class TdmParser extends :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`<:class:`~org.orekit.files.ccsds.ndm.tdm.Tdm`,:class:`~org.orekit.files.ccsds.ndm.tdm.TdmParser`>
+    public class TdmParser extends :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmHeader`, :class:`~org.orekit.files.ccsds.ndm.tdm.Tdm`, :class:`~org.orekit.files.ccsds.ndm.tdm.TdmParser`>
     
         Class for CCSDS Tracking Data Message parsers.
     
@@ -1811,16 +1761,16 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
     
         References:
     
-        - CCSDS 503.0-B-1 recommended standard ("Tracking Data Message", Blue Book, Issue 1, November 2007).
-    
-        - CCSDS 505.0-B-1 recommended standard ("XML Specification for Navigation Data Message", Blue Book, Issue 1, December
-        2010).
+          - :class:`~org.orekit.files.ccsds.ndm.tdm.https:.public.ccsds.org.Pubs.503x0b1c1.pdf` ("Tracking Data Message", Blue Book,
+            Issue 1, November 2007)
+          - :class:`~org.orekit.files.ccsds.ndm.tdm.https:.public.ccsds.org.Pubs.505x0b1.pdf` ("XML Specification for Navigation
+            Data Message", Blue Book, Issue 1, December 2010)
     
     
         Since:
             9.0
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, rangeUnitsConverter: RangeUnitsConverter): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, rangeUnitsConverter: RangeUnitsConverter, functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def build(self) -> Tdm:
         """
             Build the file from parsed entries.
@@ -1836,8 +1786,8 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
             Finalize data after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -1850,8 +1800,8 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
             Finalize header after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -1864,8 +1814,8 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
             Finalize metadata after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -1873,13 +1823,13 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
         
         """
         ...
-    def getHeader(self) -> org.orekit.files.ccsds.section.Header:
+    def getHeader(self) -> TdmHeader:
         """
             Get file header to fill.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 file header to fill
@@ -1892,8 +1842,8 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
             Acknowledge data parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -1906,8 +1856,8 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
             Acknowledge header parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -1920,8 +1870,8 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
             Acknowledge metada parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -1934,8 +1884,8 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
             Prepare data for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -1948,8 +1898,8 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
             Prepare header for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -1962,8 +1912,8 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
             Prepare metadata for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -1982,9 +1932,9 @@ class TdmParser(org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser[T
         """
         ...
 
-class TdmWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[org.orekit.files.ccsds.section.Header, org.orekit.files.ccsds.section.Segment[TdmMetadata, ObservationsBlock], Tdm]):
+class TdmWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[TdmHeader, org.orekit.files.ccsds.section.Segment[TdmMetadata, ObservationsBlock], Tdm]):
     """
-    public class TdmWriter extends :class:`~org.orekit.files.ccsds.utils.generation.AbstractMessageWriter`<:class:`~org.orekit.files.ccsds.section.Header`,:class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadata`,:class:`~org.orekit.files.ccsds.ndm.tdm.ObservationsBlock`>,:class:`~org.orekit.files.ccsds.ndm.tdm.Tdm`>
+    public class TdmWriter extends :class:`~org.orekit.files.ccsds.utils.generation.AbstractMessageWriter`<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmHeader`, :class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadata`, :class:`~org.orekit.files.ccsds.ndm.tdm.ObservationsBlock`>, :class:`~org.orekit.files.ccsds.ndm.tdm.Tdm`>
     
         Writer for CCSDS Tracking Data Message.
     
@@ -2014,11 +1964,10 @@ class TdmWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[or
     
     """
     def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext, rangeUnitsConverter: RangeUnitsConverter): ...
-    def writeSegmentContent(self, generator: org.orekit.files.ccsds.utils.generation.Generator, double: float, segment: org.orekit.files.ccsds.section.Segment[TdmMetadata, ObservationsBlock]) -> None: ...
 
 class TimetagReference(java.lang.Enum['TimetagReference']):
     """
-    public enum TimetagReference extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.TimetagReference`>
+    public enum TimetagReference extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.TimetagReference`>
     
         Reference for time tag.
     
@@ -2039,20 +1988,20 @@ class TimetagReference(java.lang.Enum['TimetagReference']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['TimetagReference']:
+    def values() -> typing.MutableSequence['TimetagReference']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2072,7 +2021,7 @@ class TimetagReference(java.lang.Enum['TimetagReference']):
 
 class TrackingMode(java.lang.Enum['TrackingMode']):
     """
-    public enum TrackingMode extends Enum<:class:`~org.orekit.files.ccsds.ndm.tdm.TrackingMode`>
+    public enum TrackingMode extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.tdm.TrackingMode`>
     
         Tracking mode.
     
@@ -2093,20 +2042,20 @@ class TrackingMode(java.lang.Enum['TrackingMode']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['TrackingMode']:
+    def values() -> typing.MutableSequence['TrackingMode']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -2126,10 +2075,9 @@ class TrackingMode(java.lang.Enum['TrackingMode']):
 
 class IdentityConverter(RangeUnitsConverter):
     """
-    public class IdentityConverter extends Object implements :class:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter`
+    public class IdentityConverter extends :class:`~org.orekit.files.ccsds.ndm.tdm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter`
     
         Identity converter for Range Units.
-    
     
         Since:
             11.0
@@ -2140,8 +2088,8 @@ class IdentityConverter(RangeUnitsConverter):
             Convert a range expressed in meters.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter.metersToRu`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter`
+                :meth:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter.metersToRu` in
+                interface :class:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter`
         
             Parameters:
                 metadata (:class:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadata`): metadata corresponding to the observation
@@ -2159,8 +2107,8 @@ class IdentityConverter(RangeUnitsConverter):
             Convert a range expressed in :meth:`~org.orekit.files.ccsds.ndm.tdm.RangeUnits.RU`.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter.ruToMeters`Â in
-                interfaceÂ :class:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter`
+                :meth:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter.ruToMeters` in
+                interface :class:`~org.orekit.files.ccsds.ndm.tdm.RangeUnitsConverter`
         
             Parameters:
                 metadata (:class:`~org.orekit.files.ccsds.ndm.tdm.TdmMetadata`): metadata corresponding to the observation
@@ -2175,7 +2123,7 @@ class IdentityConverter(RangeUnitsConverter):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm.tdm")``.
 
     AngleType: typing.Type[AngleType]
@@ -2191,6 +2139,7 @@ class __module_protocol__(typing.Protocol):
     RangeUnitsConverter: typing.Type[RangeUnitsConverter]
     Tdm: typing.Type[Tdm]
     TdmDataKey: typing.Type[TdmDataKey]
+    TdmHeader: typing.Type[TdmHeader]
     TdmMetadata: typing.Type[TdmMetadata]
     TdmMetadataKey: typing.Type[TdmMetadataKey]
     TdmParser: typing.Type[TdmParser]

@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.io
 import java.lang
 import org.hipparchus
@@ -14,7 +21,7 @@ import typing
 
 class BodyShape(java.io.Serializable):
     """
-    public interface BodyShape extends Serializable
+    public interface BodyShape extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Interface representing the rigid surface shape of a natural body.
     
@@ -42,8 +49,8 @@ class BodyShape(java.io.Serializable):
             one that is closest to the close point.
         
             Parameters:
-                line (FieldLine<T> line): test line (may intersect the body or not)
-                close (FieldVector3D<T> close): point used for intersections selection
+                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldLine?is`<T> line): test line (may intersect the body or not)
+                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> close): point used for intersections selection
                 frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the line in given frame
         
@@ -66,8 +73,8 @@ class BodyShape(java.io.Serializable):
             one that is closest to the close point.
         
             Parameters:
-                line (Line): test line (may intersect the body or not)
-                close (Vector3D): point used for intersections selection
+                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): test line (may intersect the body or not)
+                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point used for intersections selection
                 frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
                 date (:class:`~org.orekit.time.AbsoluteDate`): date of the line in given frame
         
@@ -82,7 +89,7 @@ class BodyShape(java.io.Serializable):
             Project a point to the ground.
         
             Parameters:
-                point (Vector3D): point to project
+                point (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point to project
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): frame in which moving point is expressed
         
@@ -143,7 +150,7 @@ class BodyShape(java.io.Serializable):
             Transform a Cartesian point to a surface-relative point.
         
             Parameters:
-                point (Vector3D): Cartesian point
+                point (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): Cartesian point
                 frame (:class:`~org.orekit.frames.Frame`): frame in which Cartesian point is expressed
                 date (:class:`~org.orekit.time.AbsoluteDate`): date of the computation (used for frames conversions)
         
@@ -166,7 +173,7 @@ class BodyShape(java.io.Serializable):
             Transform a Cartesian point to a surface-relative point.
         
             Parameters:
-                point (FieldVector3D<T> point): Cartesian point
+                point (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> point): Cartesian point
                 frame (:class:`~org.orekit.frames.Frame`): frame in which Cartesian point is expressed
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the computation (used for frames conversions)
         
@@ -183,7 +190,7 @@ class BodyShape(java.io.Serializable):
 
 class CR3BPFactory:
     """
-    public class CR3BPFactory extends Object
+    public class CR3BPFactory extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Factory class creating predefined CR3BP system using CR3BPSystem class. For example, Earth-Moon CR3BP System.
     
@@ -218,7 +225,7 @@ class CR3BPFactory:
 
 class CR3BPSystem:
     """
-    public class CR3BPSystem extends Object
+    public class CR3BPSystem extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class creating, from two different celestial bodies, the corresponding system with respect to the Circular Restricted
         Three Body problem hypotheses.
@@ -376,7 +383,7 @@ class CelestialBodies:
             :class:`~org.orekit.bodies.CelestialBodyFactory`.
         
             Parameters:
-                name (String): name of the celestial body
+                name (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the celestial body
         
             Returns:
                 celestial body
@@ -525,7 +532,7 @@ class CelestialBodies:
 
 class CelestialBody(java.io.Serializable, org.orekit.utils.ExtendedPVCoordinatesProvider):
     """
-    public interface CelestialBody extends Serializable, :class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`
+    public interface CelestialBody extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`
     
         Interface for celestial bodies like Sun, Moon or solar system planets.
     
@@ -552,7 +559,7 @@ class CelestialBody(java.io.Serializable, org.orekit.utils.ExtendedPVCoordinates
             Get the attraction coefficient of the body.
         
             Returns:
-                attraction coefficient of the body (mÂ³/sÂ²)
+                attraction coefficient of the body (m³/s²)
         
         
         """
@@ -586,7 +593,7 @@ class CelestialBody(java.io.Serializable, org.orekit.utils.ExtendedPVCoordinates
 
 class CelestialBodyFactory:
     """
-    public class CelestialBodyFactory extends Object
+    public class CelestialBodyFactory extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Factory class for bodies of the solar system.
     
@@ -600,14 +607,14 @@ class CelestialBodyFactory:
         :meth:`~org.orekit.bodies.CelestialBodyFactory.getEarthMoonBarycenter`) or children from other body-centered frames. For
         example, the path from EME2000 to Jupiter-centered frame is: EME2000, Earth-Moon barycenter centered, solar system
         barycenter centered, Jupiter-centered. The defining transforms of these frames are combinations of simple linear
-        :meth:`~org.orekit.frames.Transform.Transform` transforms without any rotation. The frame axes are therefore always
+        :meth:`~org.orekit.frames.Transform.%3Cinit%3E` transforms without any rotation. The frame axes are therefore always
         parallel to :meth:`~org.orekit.frames.FramesFactory.getEME2000` frame axes.
     
         The position of the bodies provided by this class are interpolated using the JPL DE 405/DE 406 ephemerides.
     """
     SOLAR_SYSTEM_BARYCENTER: typing.ClassVar[str] = ...
     """
-    public static final String SOLAR_SYSTEM_BARYCENTER
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SOLAR_SYSTEM_BARYCENTER
     
         Predefined name for solar system barycenter.
     
@@ -618,7 +625,7 @@ class CelestialBodyFactory:
     """
     SUN: typing.ClassVar[str] = ...
     """
-    public static final String SUN
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SUN
     
         Predefined name for Sun.
     
@@ -629,7 +636,7 @@ class CelestialBodyFactory:
     """
     MERCURY: typing.ClassVar[str] = ...
     """
-    public static final String MERCURY
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MERCURY
     
         Predefined name for Mercury.
     
@@ -640,7 +647,7 @@ class CelestialBodyFactory:
     """
     VENUS: typing.ClassVar[str] = ...
     """
-    public static final String VENUS
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` VENUS
     
         Predefined name for Venus.
     
@@ -651,7 +658,7 @@ class CelestialBodyFactory:
     """
     EARTH_MOON: typing.ClassVar[str] = ...
     """
-    public static final String EARTH_MOON
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` EARTH_MOON
     
         Predefined name for Earth-Moon barycenter.
     
@@ -662,7 +669,7 @@ class CelestialBodyFactory:
     """
     EARTH: typing.ClassVar[str] = ...
     """
-    public static final String EARTH
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` EARTH
     
         Predefined name for Earth.
     
@@ -673,7 +680,7 @@ class CelestialBodyFactory:
     """
     MOON: typing.ClassVar[str] = ...
     """
-    public static final String MOON
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MOON
     
         Predefined name for Moon.
     
@@ -684,7 +691,7 @@ class CelestialBodyFactory:
     """
     MARS: typing.ClassVar[str] = ...
     """
-    public static final String MARS
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MARS
     
         Predefined name for Mars.
     
@@ -695,7 +702,7 @@ class CelestialBodyFactory:
     """
     JUPITER: typing.ClassVar[str] = ...
     """
-    public static final String JUPITER
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` JUPITER
     
         Predefined name for Jupiter.
     
@@ -706,7 +713,7 @@ class CelestialBodyFactory:
     """
     SATURN: typing.ClassVar[str] = ...
     """
-    public static final String SATURN
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SATURN
     
         Predefined name for Saturn.
     
@@ -717,7 +724,7 @@ class CelestialBodyFactory:
     """
     URANUS: typing.ClassVar[str] = ...
     """
-    public static final String URANUS
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` URANUS
     
         Predefined name for Uranus.
     
@@ -728,7 +735,7 @@ class CelestialBodyFactory:
     """
     NEPTUNE: typing.ClassVar[str] = ...
     """
-    public static final String NEPTUNE
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` NEPTUNE
     
         Predefined name for Neptune.
     
@@ -739,7 +746,7 @@ class CelestialBodyFactory:
     """
     PLUTO: typing.ClassVar[str] = ...
     """
-    public static final String PLUTO
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` PLUTO
     
         Predefined name for Pluto.
     
@@ -810,7 +817,7 @@ class CelestialBodyLoader:
             Load celestial body.
         
             Parameters:
-                name (String): name of the celestial body
+                name (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the celestial body
         
             Returns:
                 loaded celestial body
@@ -821,7 +828,7 @@ class CelestialBodyLoader:
 
 class Ellipse(java.io.Serializable):
     """
-    public class Ellipse extends Object implements Serializable
+    public class Ellipse extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Model of a 2D ellipse in 3D space.
     
@@ -871,7 +878,7 @@ class Ellipse(java.io.Serializable):
             Find the center of curvature (point on the evolute) at the nadir of a point.
         
             Parameters:
-                point (Vector2D): point in the ellipse plane
+                point (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.twod.Vector2D?is`): point in the ellipse plane
         
             Returns:
                 center of curvature of the ellipse directly at point nadir
@@ -931,7 +938,7 @@ class Ellipse(java.io.Serializable):
             Find the closest ellipse point.
         
             Parameters:
-                p (Vector2D): point in the ellipse plane to project on the ellipse itself
+                p (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.twod.Vector2D?is`): point in the ellipse plane to project on the ellipse itself
         
             Returns:
                 closest point belonging to 2D meridian ellipse
@@ -954,7 +961,7 @@ class Ellipse(java.io.Serializable):
             Project a point to the ellipse plane.
         
             Parameters:
-                p (Vector3D): point defined with respect to 3D frame
+                p (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point defined with respect to 3D frame
         
             Returns:
                 point defined with respect to ellipse
@@ -970,7 +977,7 @@ class Ellipse(java.io.Serializable):
             Create a point from its ellipse-relative coordinates.
         
             Parameters:
-                p (Vector2D): point defined with respect to ellipse
+                p (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.twod.Vector2D?is`): point defined with respect to ellipse
         
             Returns:
                 point defined with respect to 3D frame
@@ -984,7 +991,7 @@ class Ellipse(java.io.Serializable):
 
 class Ellipsoid(java.io.Serializable):
     """
-    public class Ellipsoid extends Object implements Serializable
+    public class Ellipsoid extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Modeling of a general three-axes ellipsoid.
     
@@ -1035,13 +1042,36 @@ class Ellipsoid(java.io.Serializable):
         
         """
         ...
+    _getPlaneSection_1__T = typing.TypeVar('_getPlaneSection_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
     def getPlaneSection(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D) -> Ellipse: ...
+    @typing.overload
+    def getPlaneSection(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getPlaneSection_1__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getPlaneSection_1__T]) -> 'FieldEllipse'[_getPlaneSection_1__T]: ...
+    _isInside_0__T = typing.TypeVar('_isInside_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def isInside(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_isInside_0__T]) -> bool:
+        """
+            Check if a point is inside the ellipsoid.
+        
+            Parameters:
+                point (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> point): point to check, in the ellipsoid frame
+        
+            Returns:
+                true if the point is inside the ellipsoid (or exactly on ellipsoid surface)
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    @typing.overload
     def isInside(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> bool:
         """
             Check if a point is inside the ellipsoid.
         
             Parameters:
-                point (Vector3D): point to check, in the ellipsoid frame
+                point (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point to check, in the ellipsoid frame
         
             Returns:
                 true if the point is inside the ellipsoid (or exactly on ellipsoid surface)
@@ -1049,17 +1079,81 @@ class Ellipsoid(java.io.Serializable):
             Since:
                 7.1
         
+        """
+        ...
+    _pointOnLimb_0__T = typing.TypeVar('_pointOnLimb_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pointOnLimb(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_pointOnLimb_0__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_pointOnLimb_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_pointOnLimb_0__T]: ...
+    @typing.overload
+    def pointOnLimb(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+
+_FieldEllipse__T = typing.TypeVar('_FieldEllipse__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldEllipse(typing.Generic[_FieldEllipse__T]):
+    """
+    public class FieldEllipse<T extends :class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Model of a 2D ellipse in 3D space.
+    
+        These ellipses are mainly created as plane sections of general 3D ellipsoids, but can be used for other purposes.
+    
+        Instances of this class are guaranteed to be immutable.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~org.orekit.bodies.Ellipsoid.getPlaneSection`
+    """
+    def __init__(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldEllipse__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldEllipse__T], fieldVector3D3: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldEllipse__T], t: _FieldEllipse__T, t2: _FieldEllipse__T, frame: org.orekit.frames.Frame): ...
+    def getA(self) -> _FieldEllipse__T:
+        """
+            Get the semi major axis.
+        
+            Returns:
+                semi major axis
+        
         
         """
         ...
-    def pointOnLimb(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    def getB(self) -> _FieldEllipse__T:
+        """
+            Get the semi minor axis.
+        
+            Returns:
+                semi minor axis
+        
+        
+        """
+        ...
+    def getCenter(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldEllipse__T]: ...
+    def getCenterOfCurvature(self, fieldVector2D: org.hipparchus.geometry.euclidean.twod.FieldVector2D[_FieldEllipse__T]) -> org.hipparchus.geometry.euclidean.twod.FieldVector2D[_FieldEllipse__T]: ...
+    def getFrame(self) -> org.orekit.frames.Frame:
+        """
+            Get the defining frame.
+        
+            Returns:
+                defining frame
+        
+        
+        """
+        ...
+    def getU(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldEllipse__T]: ...
+    def getV(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldEllipse__T]: ...
+    def pointAt(self, t: _FieldEllipse__T) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldEllipse__T]: ...
+    @typing.overload
+    def projectToEllipse(self, fieldVector2D: org.hipparchus.geometry.euclidean.twod.FieldVector2D[_FieldEllipse__T]) -> org.hipparchus.geometry.euclidean.twod.FieldVector2D[_FieldEllipse__T]: ...
+    @typing.overload
+    def projectToEllipse(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldEllipse__T]) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldEllipse__T]: ...
+    def toPlane(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldEllipse__T]) -> org.hipparchus.geometry.euclidean.twod.FieldVector2D[_FieldEllipse__T]: ...
+    def toSpace(self, fieldVector2D: org.hipparchus.geometry.euclidean.twod.FieldVector2D[_FieldEllipse__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldEllipse__T]: ...
 
 _FieldGeodeticPoint__T = typing.TypeVar('_FieldGeodeticPoint__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldGeodeticPoint(typing.Generic[_FieldGeodeticPoint__T]):
     """
-    public class FieldGeodeticPoint<T extends CalculusFieldElement<T>> extends Object
+    public class FieldGeodeticPoint<T extends :class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
-        Point location relative to a 2D body surface, using null.
+        Point location relative to a 2D body surface, using
+        :class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`.
     
         Instance of this class are guaranteed to be immutable.
     
@@ -1074,7 +1168,8 @@ class FieldGeodeticPoint(typing.Generic[_FieldGeodeticPoint__T]):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1095,7 +1190,7 @@ class FieldGeodeticPoint(typing.Generic[_FieldGeodeticPoint__T]):
             Get the latitude.
         
             Returns:
-                latitude, an angular value in the range [-Ï€/2, Ï€/2]
+                latitude, an angular value in the range [-π/2, π/2]
         
         
         """
@@ -1105,7 +1200,7 @@ class FieldGeodeticPoint(typing.Generic[_FieldGeodeticPoint__T]):
             Get the longitude.
         
             Returns:
-                longitude, an angular value in the range [-Ï€, Ï€]
+                longitude, an angular value in the range [-π, π]
         
         
         """
@@ -1119,7 +1214,8 @@ class FieldGeodeticPoint(typing.Generic[_FieldGeodeticPoint__T]):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1128,7 +1224,8 @@ class FieldGeodeticPoint(typing.Generic[_FieldGeodeticPoint__T]):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1136,7 +1233,7 @@ class FieldGeodeticPoint(typing.Generic[_FieldGeodeticPoint__T]):
 
 class GeodeticPoint(java.io.Serializable):
     """
-    public class GeodeticPoint extends Object implements Serializable
+    public class GeodeticPoint extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Point location relative to a 2D body surface.
     
@@ -1172,7 +1269,8 @@ class GeodeticPoint(java.io.Serializable):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1207,7 +1305,7 @@ class GeodeticPoint(java.io.Serializable):
             Get the latitude.
         
             Returns:
-                latitude, an angular value in the range [-Ï€/2, Ï€/2]
+                latitude, an angular value in the range [-π/2, π/2]
         
         
         """
@@ -1217,7 +1315,7 @@ class GeodeticPoint(java.io.Serializable):
             Get the longitude.
         
             Returns:
-                longitude, an angular value in the range [-Ï€, Ï€]
+                longitude, an angular value in the range [-π, π]
         
         
         """
@@ -1301,7 +1399,8 @@ class GeodeticPoint(java.io.Serializable):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1310,7 +1409,8 @@ class GeodeticPoint(java.io.Serializable):
         """
         
             Overrides:
-                 in class 
+                :meth:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1318,7 +1418,7 @@ class GeodeticPoint(java.io.Serializable):
 
 class IAUPole(java.io.Serializable):
     """
-    public interface IAUPole extends Serializable
+    public interface IAUPole extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Interface for IAU pole and prime meridian orientations.
     
@@ -1434,6 +1534,79 @@ class IAUPole(java.io.Serializable):
         """
         ...
 
+class Loxodrome:
+    """
+    public class Loxodrome extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Perform calculations on a loxodrome (commonly, a rhumb line) on an ellipsoid.
+    
+        A :class:`~org.orekit.bodies.https:.en.wikipedia.org.wiki.Rhumb_line` is an arc on an ellipsoid's surface that
+        intersects every meridian at the same angle.
+    
+        Since:
+            11.3
+    """
+    @typing.overload
+    def __init__(self, geodeticPoint: GeodeticPoint, double: float, oneAxisEllipsoid: 'OneAxisEllipsoid'): ...
+    @typing.overload
+    def __init__(self, geodeticPoint: GeodeticPoint, double: float, oneAxisEllipsoid: 'OneAxisEllipsoid', double2: float): ...
+    def getAltitude(self) -> float:
+        """
+            Get the altitude above the reference body.
+        
+            Returns:
+                the altitude above the reference body
+        
+        
+        """
+        ...
+    def getAzimuth(self) -> float:
+        """
+            Get the azimuth.
+        
+            Returns:
+                the azimuth
+        
+        
+        """
+        ...
+    def getBody(self) -> 'OneAxisEllipsoid':
+        """
+            Get the body on which the loxodrome is defined.
+        
+            Returns:
+                the body on which the loxodrome is defined
+        
+        
+        """
+        ...
+    def getPoint(self) -> GeodeticPoint:
+        """
+            Get the geodetic point defining the loxodrome.
+        
+            Returns:
+                the geodetic point defining the loxodrome
+        
+        
+        """
+        ...
+    def pointAtDistance(self, double: float) -> GeodeticPoint:
+        """
+            Calculate the point at the specified distance from the origin point along the loxodrome. A positive distance follows the
+            line in the azumuth direction (i.e. northward for arcs with azimuth angles :code:`[3pi/2, 2pi]` or :code:`[0, pi/2]`).
+            Negative distances travel in the opposite direction along the rhumb line. Distance is computed at the altitude of the
+            origin point.
+        
+            Parameters:
+                distance (double): the distance to travel (meters)
+        
+            Returns:
+                the point at the specified distance from the origin
+        
+        
+        """
+        ...
+
 class JPLEphemeridesLoader(org.orekit.data.AbstractSelfFeedingLoader, CelestialBodyLoader):
     """
     public class JPLEphemeridesLoader extends :class:`~org.orekit.data.AbstractSelfFeedingLoader` implements :class:`~org.orekit.bodies.CelestialBodyLoader`
@@ -1459,7 +1632,7 @@ class JPLEphemeridesLoader(org.orekit.data.AbstractSelfFeedingLoader, CelestialB
     """
     DEFAULT_DE_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final String DEFAULT_DE_SUPPORTED_NAMES
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_DE_SUPPORTED_NAMES
     
         Default supported files name pattern for JPL DE files.
     
@@ -1470,7 +1643,7 @@ class JPLEphemeridesLoader(org.orekit.data.AbstractSelfFeedingLoader, CelestialB
     """
     DEFAULT_INPOP_SUPPORTED_NAMES: typing.ClassVar[str] = ...
     """
-    public static final String DEFAULT_INPOP_SUPPORTED_NAMES
+    public static final :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_INPOP_SUPPORTED_NAMES
     
         Default supported files name pattern for IMCCE INPOP files.
     
@@ -1505,7 +1678,7 @@ class JPLEphemeridesLoader(org.orekit.data.AbstractSelfFeedingLoader, CelestialB
             GM_Sun, Mars gravity: GM4 or GM_Mar...).
         
             Parameters:
-                names (String...): alternate names of the constant
+                names (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`...): alternate names of the constant
         
             Returns:
                 value of the constant of NaN if the constant is not defined
@@ -1531,7 +1704,7 @@ class JPLEphemeridesLoader(org.orekit.data.AbstractSelfFeedingLoader, CelestialB
                 body (:class:`~org.orekit.bodies.JPLEphemeridesLoader.EphemerisType`): body for which the gravitational coefficient is requested
         
             Returns:
-                gravitational coefficient in mÂ³/sÂ²
+                gravitational coefficient in m³/s²
         
         
         """
@@ -1551,11 +1724,11 @@ class JPLEphemeridesLoader(org.orekit.data.AbstractSelfFeedingLoader, CelestialB
             Load celestial body.
         
             Specified by:
-                :meth:`~org.orekit.bodies.CelestialBodyLoader.loadCelestialBody`Â in
-                interfaceÂ :class:`~org.orekit.bodies.CelestialBodyLoader`
+                :meth:`~org.orekit.bodies.CelestialBodyLoader.loadCelestialBody` in
+                interface :class:`~org.orekit.bodies.CelestialBodyLoader`
         
             Parameters:
-                name (String): name of the celestial body
+                name (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the celestial body
         
             Returns:
                 loaded celestial body
@@ -1585,17 +1758,22 @@ class JPLEphemeridesLoader(org.orekit.data.AbstractSelfFeedingLoader, CelestialB
         @staticmethod
         def valueOf(string: str) -> 'JPLEphemeridesLoader.EphemerisType': ...
         @staticmethod
-        def values() -> typing.List['JPLEphemeridesLoader.EphemerisType']: ...
+        def values() -> typing.MutableSequence['JPLEphemeridesLoader.EphemerisType']: ...
     class RawPVProvider:
         _getRawPV_0__T = typing.TypeVar('_getRawPV_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
         @typing.overload
         def getRawPV(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getRawPV_0__T]) -> org.orekit.utils.FieldPVCoordinates[_getRawPV_0__T]: ...
         @typing.overload
         def getRawPV(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.utils.PVCoordinates: ...
+        _getRawPosition_0__T = typing.TypeVar('_getRawPosition_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+        @typing.overload
+        def getRawPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getRawPosition_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getRawPosition_0__T]: ...
+        @typing.overload
+        def getRawPosition(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
 
 class LazyLoadedCelestialBodies(CelestialBodies):
     """
-    public class LazyLoadedCelestialBodies extends Object implements :class:`~org.orekit.bodies.CelestialBodies`
+    public class LazyLoadedCelestialBodies extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.bodies.CelestialBodies`
     
         This class lazily loads auxiliary data when it is needed by a requested body. It is designed to match the behavior of
         :class:`~org.orekit.bodies.CelestialBodyFactory` in Orekit 10.0.
@@ -1612,7 +1790,7 @@ class LazyLoadedCelestialBodies(CelestialBodies):
             Add a loader for celestial bodies.
         
             Parameters:
-                name (String): name of the body (may be one of the predefined names or a user-defined name)
+                name (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the body (may be one of the predefined names or a user-defined name)
                 loader (:class:`~org.orekit.bodies.CelestialBodyLoader`): custom loader to add for the body
         
             Also see:
@@ -1629,12 +1807,13 @@ class LazyLoadedCelestialBodies(CelestialBodies):
             Add the default loaders for all predefined celestial bodies.
         
             Parameters:
-                supportedNames (String): regular expression for supported files names (may be null if the default JPL file names are used)
+                supportedNames (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported files names (may be null if the default JPL file names are used)
         
                     The default loaders look for DE405 or DE406 JPL ephemerides.
         
             Also see:
-                DE405 JPL ephemerides, DE406 JPL ephemerides,
+                :class:`~org.orekit.bodies.ftp:.ssd.jpl.nasa.gov.pub.eph.planets.Linux.de405`,
+                :class:`~org.orekit.bodies.ftp:.ssd.jpl.nasa.gov.pub.eph.planets.Linux.de406`,
                 :meth:`~org.orekit.bodies.LazyLoadedCelestialBodies.addCelestialBodyLoader`,
                 :meth:`~org.orekit.bodies.LazyLoadedCelestialBodies.addDefaultCelestialBodyLoader`,
                 :meth:`~org.orekit.bodies.LazyLoadedCelestialBodies.clearCelestialBodyLoaders`,
@@ -1643,13 +1822,14 @@ class LazyLoadedCelestialBodies(CelestialBodies):
             Add the default loaders for celestial bodies.
         
             Parameters:
-                name (String): name of the body (if not one of the predefined names, the method does nothing)
-                supportedNames (String): regular expression for supported files names (may be null if the default JPL file names are used)
+                name (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the body (if not one of the predefined names, the method does nothing)
+                supportedNames (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): regular expression for supported files names (may be null if the default JPL file names are used)
         
                     The default loaders look for DE405 or DE406 JPL ephemerides.
         
             Also see:
-                DE405 JPL ephemerides, DE406 JPL ephemerides,
+                :class:`~org.orekit.bodies.ftp:.ssd.jpl.nasa.gov.pub.eph.planets.Linux.de405`,
+                :class:`~org.orekit.bodies.ftp:.ssd.jpl.nasa.gov.pub.eph.planets.Linux.de406`,
                 :meth:`~org.orekit.bodies.LazyLoadedCelestialBodies.addCelestialBodyLoader`,
                 :meth:`~org.orekit.bodies.LazyLoadedCelestialBodies.addDefaultCelestialBodyLoader`,
                 :meth:`~org.orekit.bodies.LazyLoadedCelestialBodies.clearCelestialBodyLoaders`,
@@ -1677,7 +1857,7 @@ class LazyLoadedCelestialBodies(CelestialBodies):
             Clear the specified celestial body from the internal cache.
         
             Parameters:
-                name (String): name of the body
+                name (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the body
         
         """
         ...
@@ -1705,7 +1885,7 @@ class LazyLoadedCelestialBodies(CelestialBodies):
             :class:`~org.orekit.bodies.CelestialBodyLoader`.
         
             Parameters:
-                name (String): name of the body
+                name (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the body
         
             Also see:
                 :meth:`~org.orekit.bodies.LazyLoadedCelestialBodies.addCelestialBodyLoader`,
@@ -1729,7 +1909,7 @@ class LazyLoadedCelestialBodies(CelestialBodies):
                 :meth:`~org.orekit.bodies.CelestialBodies.getBody` in interface :class:`~org.orekit.bodies.CelestialBodies`
         
             Parameters:
-                name (String): name of the celestial body
+                name (:class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the celestial body
         
             Returns:
                 celestial body
@@ -1761,8 +1941,8 @@ class LazyLoadedCelestialBodies(CelestialBodies):
             :meth:`~org.orekit.frames.FramesFactory.getICRF` (and therefore also :meth:`~org.orekit.frames.FramesFactory.getGCRF`)
         
             Specified by:
-                :meth:`~org.orekit.bodies.CelestialBodies.getEarthMoonBarycenter`Â in
-                interfaceÂ :class:`~org.orekit.bodies.CelestialBodies`
+                :meth:`~org.orekit.bodies.CelestialBodies.getEarthMoonBarycenter` in
+                interface :class:`~org.orekit.bodies.CelestialBodies`
         
             Returns:
                 Earth-Moon barycenter bodies pair
@@ -1878,8 +2058,8 @@ class LazyLoadedCelestialBodies(CelestialBodies):
             :meth:`~org.orekit.frames.FramesFactory.getICRF` (and therefore also :meth:`~org.orekit.frames.FramesFactory.getGCRF`)
         
             Specified by:
-                :meth:`~org.orekit.bodies.CelestialBodies.getSolarSystemBarycenter`Â in
-                interfaceÂ :class:`~org.orekit.bodies.CelestialBodies`
+                :meth:`~org.orekit.bodies.CelestialBodies.getSolarSystemBarycenter` in
+                interface :class:`~org.orekit.bodies.CelestialBodies`
         
             Returns:
                 solar system barycenter aggregated body
@@ -1930,6 +2110,53 @@ class LazyLoadedCelestialBodies(CelestialBodies):
         """
         ...
 
+class LoxodromeArc(Loxodrome):
+    """
+    public class LoxodromeArc extends :class:`~org.orekit.bodies.Loxodrome`
+    
+        Loxodrome defined by a start and ending point.
+    
+        Since:
+            11.3
+    """
+    @typing.overload
+    def __init__(self, geodeticPoint: GeodeticPoint, geodeticPoint2: GeodeticPoint, oneAxisEllipsoid: 'OneAxisEllipsoid'): ...
+    @typing.overload
+    def __init__(self, geodeticPoint: GeodeticPoint, geodeticPoint2: GeodeticPoint, oneAxisEllipsoid: 'OneAxisEllipsoid', double: float): ...
+    def calculatePointAlongArc(self, double: float) -> GeodeticPoint:
+        """
+            Calculate a point at a specific percentage along the arc.
+        
+            Parameters:
+                fraction (double): the fraction along the arc to compute the point
+        
+            Returns:
+                the point along the arc
+        
+        
+        """
+        ...
+    def getDistance(self) -> float:
+        """
+            Compute the distance of the arc along the surface of the ellipsoid.
+        
+            Returns:
+                the distance (meters)
+        
+        
+        """
+        ...
+    def getFinalPoint(self) -> GeodeticPoint:
+        """
+            Get the final point of the arc.
+        
+            Returns:
+                the ending point of the arc
+        
+        
+        """
+        ...
+
 class OneAxisEllipsoid(Ellipsoid, BodyShape):
     """
     public class OneAxisEllipsoid extends :class:`~org.orekit.bodies.Ellipsoid` implements :class:`~org.orekit.bodies.BodyShape`
@@ -1944,6 +2171,80 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
             :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float, frame: org.orekit.frames.Frame): ...
+    _azimuthBetweenPoints_1__T = typing.TypeVar('_azimuthBetweenPoints_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def azimuthBetweenPoints(self, geodeticPoint: GeodeticPoint, geodeticPoint2: GeodeticPoint) -> float:
+        """
+            Compute the azimuth angle from local north between the two points. The angle is calculated clockwise from local north at
+            the origin point and follows the rhumb line to the destination point.
+        
+            Parameters:
+                origin (:class:`~org.orekit.bodies.GeodeticPoint`): the origin point, at which the azimuth angle will be computed (non-:code:`null`)
+                destination (:class:`~org.orekit.bodies.GeodeticPoint`): the destination point, to which the angle is defined (non-:code:`null`)
+        
+            Returns:
+                the resulting azimuth angle (radians, :code:`[0-2pi)`)
+        
+            Since:
+                11.3
+        
+        """
+        ...
+    @typing.overload
+    def azimuthBetweenPoints(self, fieldGeodeticPoint: FieldGeodeticPoint[_azimuthBetweenPoints_1__T], fieldGeodeticPoint2: FieldGeodeticPoint[_azimuthBetweenPoints_1__T]) -> _azimuthBetweenPoints_1__T:
+        """
+            Compute the azimuth angle from local north between the two points. The angle is calculated clockwise from local north at
+            the origin point and follows the rhumb line to the destination point.
+        
+            Parameters:
+                origin (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> origin): the origin point, at which the azimuth angle will be computed (non-:code:`null`)
+                destination (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> destination): the destination point, to which the angle is defined (non-:code:`null`)
+        
+            Returns:
+                the resulting azimuth angle (radians, :code:`[0-2pi)`)
+        
+            Since:
+                11.3
+        
+        
+        """
+        ...
+    _geodeticToIsometricLatitude_1__T = typing.TypeVar('_geodeticToIsometricLatitude_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def geodeticToIsometricLatitude(self, double: float) -> float:
+        """
+            Compute the :class:`~org.orekit.bodies.https:.mathworld.wolfram.com.IsometricLatitude` corresponding to the provided
+            latitude.
+        
+            Parameters:
+                geodeticLatitude (double): the latitude (radians, within interval :code:`[-pi/2, +pi/2]`)
+        
+            Returns:
+                the isometric latitude (radians)
+        
+            Since:
+                11.3
+        
+        """
+        ...
+    @typing.overload
+    def geodeticToIsometricLatitude(self, t: _geodeticToIsometricLatitude_1__T) -> _geodeticToIsometricLatitude_1__T:
+        """
+            Compute the :class:`~org.orekit.bodies.https:.mathworld.wolfram.com.IsometricLatitude` corresponding to the provided
+            latitude.
+        
+            Parameters:
+                geodeticLatitude (T): the latitude (radians, within interval :code:`[-pi/2, +pi/2]`)
+        
+            Returns:
+                the isometric latitude (radians)
+        
+            Since:
+                11.3
+        
+        
+        """
+        ...
     def getBodyFrame(self) -> org.orekit.frames.Frame:
         """
             Get body frame related to body shape.
@@ -1968,8 +2269,8 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
             one that is closest to the close point.
         
             Parameters:
-                line (FieldLine<T> line): test line (may intersect the body or not)
-                close (FieldVector3D<T> close): point used for intersections selection
+                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldLine?is`<T> line): test line (may intersect the body or not)
+                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> close): point used for intersections selection
                 frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the line in given frame
         
@@ -1992,8 +2293,8 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
             one that is closest to the close point.
         
             Parameters:
-                line (Line): test line (may intersect the body or not)
-                close (Vector3D): point used for intersections selection
+                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): test line (may intersect the body or not)
+                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point used for intersections selection
                 frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
                 date (:class:`~org.orekit.time.AbsoluteDate`): date of the line in given frame
         
@@ -2002,6 +2303,26 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         
             Since:
                 9.3
+        
+        """
+        ...
+    def getEccentricity(self) -> float:
+        """
+            Get the first eccentricity of the ellipsoid: e = sqrt(f * (2.0 - f)).
+        
+            Returns:
+                the eccentricity
+        
+        
+        """
+        ...
+    def getEccentricitySquared(self) -> float:
+        """
+            Get the first eccentricity squared of the ellipsoid: e^2 = f * (2.0 - f).
+        
+            Returns:
+                the eccentricity squared
+        
         
         """
         ...
@@ -2039,8 +2360,8 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
                 :meth:`~org.orekit.bodies.BodyShape.getIntersectionPoint` in interface :class:`~org.orekit.bodies.BodyShape`
         
             Parameters:
-                line (FieldLine<T> line): test line (may intersect the body or not)
-                close (FieldVector3D<T> close): point used for intersections selection
+                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldLine?is`<T> line): test line (may intersect the body or not)
+                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> close): point used for intersections selection
                 frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the line in given frame
         
@@ -2063,13 +2384,49 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
                 :meth:`~org.orekit.bodies.BodyShape.getIntersectionPoint` in interface :class:`~org.orekit.bodies.BodyShape`
         
             Parameters:
-                line (Line): test line (may intersect the body or not)
-                close (Vector3D): point used for intersections selection
+                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): test line (may intersect the body or not)
+                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point used for intersections selection
                 frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
                 date (:class:`~org.orekit.time.AbsoluteDate`): date of the line in given frame
         
             Returns:
                 intersection point at altitude zero or null if the line does not intersect the surface
+        
+        """
+        ...
+    _lowestAltitudeIntermediate_0__T = typing.TypeVar('_lowestAltitudeIntermediate_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def lowestAltitudeIntermediate(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_lowestAltitudeIntermediate_0__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_lowestAltitudeIntermediate_0__T]) -> FieldGeodeticPoint[_lowestAltitudeIntermediate_0__T]:
+        """
+            Find intermediate point of lowest altitude along a line between two endpoints.
+        
+            Parameters:
+                endpoint1 (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> endpoint1): first endpoint, in body frame
+                endpoint2 (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> endpoint2): second endpoint, in body frame
+        
+            Returns:
+                point with lowest altitude between :code:`endpoint1` and :code:`endpoint2`.
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    @typing.overload
+    def lowestAltitudeIntermediate(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D) -> GeodeticPoint:
+        """
+            Find intermediate point of lowest altitude along a line between two endpoints.
+        
+            Parameters:
+                endpoint1 (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): first endpoint, in body frame
+                endpoint2 (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): second endpoint, in body frame
+        
+            Returns:
+                point with lowest altitude between :code:`endpoint1` and :code:`endpoint2`.
+        
+            Since:
+                12.0
         
         """
         ...
@@ -2082,7 +2439,7 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
                 :meth:`~org.orekit.bodies.BodyShape.projectToGround` in interface :class:`~org.orekit.bodies.BodyShape`
         
             Parameters:
-                point (Vector3D): point to project
+                point (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point to project
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 frame (:class:`~org.orekit.frames.Frame`): frame in which moving point is expressed
         
@@ -2164,8 +2521,9 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         
             Transform a Cartesian point to a surface-relative point.
         
-            This method is based on Toshio Fukushima's algorithm which uses Halley's method. transformation from Cartesian to
-            Geodetic Coordinates Accelerated by Halley's Method, Toshio Fukushima, Journal of Geodesy 9(12):689-693, February 2006
+            This method is based on Toshio Fukushima's algorithm which uses Halley's method.
+            :class:`~org.orekit.bodies.https:.www.researchgate.net.publication.227215135_Transformation_from_Cartesian_to_Geodetic_Coordinates_Accelerated_by_Halley's_Method`,
+            Toshio Fukushima, Journal of Geodesy 9(12):689-693, February 2006
         
             Some changes have been added to the original method:
         
@@ -2174,16 +2532,61 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
               - in order to handle very flat ellipsoids
         
         
+            In some rare cases (for example very flat ellipsoid, or points close to ellipsoid center), the loop may fail to
+            converge. As this seems to happen only in degenerate cases, a design choice was to return an approximate point
+            corresponding to last iteration. This point may be incorrect and fail to give the initial point back if doing roundtrip
+            by calling :meth:`~org.orekit.bodies.OneAxisEllipsoid.transform`. This design choice was made to avoid NaNs appearing
+            for example in inter-satellites visibility checks when two satellites are almost on opposite sides of Earth. The
+            intermediate points far within the Earth should not prevent the detection algorithm to find visibility start/end.
+        
             Specified by:
                 :meth:`~org.orekit.bodies.BodyShape.transform` in interface :class:`~org.orekit.bodies.BodyShape`
         
             Parameters:
-                point (Vector3D): Cartesian point
+                point (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): Cartesian point
                 frame (:class:`~org.orekit.frames.Frame`): frame in which Cartesian point is expressed
                 date (:class:`~org.orekit.time.AbsoluteDate`): date of the computation (used for frames conversions)
         
             Returns:
                 point at the same location but as a surface-relative point
+        
+        """
+        ...
+    @typing.overload
+    def transform(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_transform_2__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_transform_2__T]) -> FieldGeodeticPoint[_transform_2__T]:
+        """
+            Transform a Cartesian point to a surface-relative point.
+        
+            This method is based on Toshio Fukushima's algorithm which uses Halley's method.
+            :class:`~org.orekit.bodies.https:.www.researchgate.net.publication.227215135_Transformation_from_Cartesian_to_Geodetic_Coordinates_Accelerated_by_Halley's_Method`,
+            Toshio Fukushima, Journal of Geodesy 9(12):689-693, February 2006
+        
+            Some changes have been added to the original method:
+        
+              - in order to handle more accurately corner cases near the pole
+              - in order to handle properly corner cases near the equatorial plane, even far inside the ellipsoid
+              - in order to handle very flat ellipsoids
+        
+        
+            In some rare cases (for example very flat ellipsoid, or points close to ellipsoid center), the loop may fail to
+            converge. As this seems to happen only in degenerate cases, a design choice was to return an approximate point
+            corresponding to last iteration. This point may be incorrect and fail to give the initial point back if doing roundtrip
+            by calling :meth:`~org.orekit.bodies.OneAxisEllipsoid.transform`. This design choice was made to avoid NaNs appearing
+            for example in inter-satellites visibility checks when two satellites are almost on opposite sides of Earth. The
+            intermediate points far within the Earth should not prevent the detection algorithm to find visibility start/end.
+        
+            Specified by:
+                :meth:`~org.orekit.bodies.BodyShape.transform` in interface :class:`~org.orekit.bodies.BodyShape`
+        
+            Parameters:
+                point (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> point): Cartesian point
+                frame (:class:`~org.orekit.frames.Frame`): frame in which Cartesian point is expressed
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the computation (used for frames conversions)
+        
+            Returns:
+                point at the same location but as a surface-relative point
+        
+        public :class:`~org.orekit.bodies.FieldGeodeticPoint`<:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.DerivativeStructure?is`> transform (:class:`~org.orekit.utils.PVCoordinates` point, :class:`~org.orekit.frames.Frame` frame, :class:`~org.orekit.time.AbsoluteDate` date)
         
             Transform a Cartesian point to a surface-relative point.
         
@@ -2199,40 +2602,12 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         """
         ...
     @typing.overload
-    def transform(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_transform_2__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_transform_2__T]) -> FieldGeodeticPoint[_transform_2__T]:
-        """
-            Transform a Cartesian point to a surface-relative point.
-        
-            This method is based on Toshio Fukushima's algorithm which uses Halley's method. transformation from Cartesian to
-            Geodetic Coordinates Accelerated by Halley's Method, Toshio Fukushima, Journal of Geodesy 9(12):689-693, February 2006
-        
-            Some changes have been added to the original method:
-        
-              - in order to handle more accurately corner cases near the pole
-              - in order to handle properly corner cases near the equatorial plane, even far inside the ellipsoid
-              - in order to handle very flat ellipsoids
-        
-        
-            Specified by:
-                :meth:`~org.orekit.bodies.BodyShape.transform` in interface :class:`~org.orekit.bodies.BodyShape`
-        
-            Parameters:
-                point (FieldVector3D<T> point): Cartesian point
-                frame (:class:`~org.orekit.frames.Frame`): frame in which Cartesian point is expressed
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the computation (used for frames conversions)
-        
-            Returns:
-                point at the same location but as a surface-relative point
-        
-        """
-        ...
-    @typing.overload
     def transform(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> FieldGeodeticPoint[org.hipparchus.analysis.differentiation.DerivativeStructure]: ...
     @typing.overload
     def transform(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> GeodeticPoint: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.bodies")``.
 
     BodyShape: typing.Type[BodyShape]
@@ -2244,9 +2619,12 @@ class __module_protocol__(typing.Protocol):
     CelestialBodyLoader: typing.Type[CelestialBodyLoader]
     Ellipse: typing.Type[Ellipse]
     Ellipsoid: typing.Type[Ellipsoid]
+    FieldEllipse: typing.Type[FieldEllipse]
     FieldGeodeticPoint: typing.Type[FieldGeodeticPoint]
     GeodeticPoint: typing.Type[GeodeticPoint]
     IAUPole: typing.Type[IAUPole]
     JPLEphemeridesLoader: typing.Type[JPLEphemeridesLoader]
     LazyLoadedCelestialBodies: typing.Type[LazyLoadedCelestialBodies]
+    Loxodrome: typing.Type[Loxodrome]
+    LoxodromeArc: typing.Type[LoxodromeArc]
     OneAxisEllipsoid: typing.Type[OneAxisEllipsoid]

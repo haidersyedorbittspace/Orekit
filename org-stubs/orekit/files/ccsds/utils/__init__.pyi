@@ -1,3 +1,10 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util.function
 import org.orekit.data
@@ -14,7 +21,7 @@ import typing
 
 class ContextBinding:
     """
-    public class ContextBinding extends Object
+    public class ContextBinding extends :class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Context for parsing/writing Navigation Data Message.
     
@@ -110,7 +117,7 @@ class ContextBinding:
 
 class FileFormat(java.lang.Enum['FileFormat']):
     """
-    public enum FileFormat extends Enum<:class:`~org.orekit.files.ccsds.utils.FileFormat`>
+    public enum FileFormat extends :class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.utils.FileFormat`>
     
         Enumerate for file format.
     
@@ -131,20 +138,20 @@ class FileFormat(java.lang.Enum['FileFormat']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['FileFormat']:
+    def values() -> typing.MutableSequence['FileFormat']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -163,7 +170,7 @@ class FileFormat(java.lang.Enum['FileFormat']):
         ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.utils")``.
 
     ContextBinding: typing.Type[ContextBinding]

@@ -1,5 +1,14 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
 import java.lang
 import java.util
+import java.util.function
+import jpype
 import org.orekit.data
 import org.orekit.files.ccsds.ndm
 import org.orekit.files.ccsds.ndm.odm
@@ -16,9 +25,9 @@ import typing
 
 
 
-class Omm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.section.Header, org.orekit.files.ccsds.section.Segment['OmmMetadata', 'OmmData']], org.orekit.time.TimeStamped):
+class Omm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.ndm.odm.OdmHeader, org.orekit.files.ccsds.section.Segment['OmmMetadata', 'OmmData']], org.orekit.time.TimeStamped):
     """
-    public class Omm extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<:class:`~org.orekit.files.ccsds.section.Header`,:class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmMetadata`,:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmData`>> implements :class:`~org.orekit.time.TimeStamped`
+    public class Omm extends :class:`~org.orekit.files.ccsds.ndm.NdmConstituent`<:class:`~org.orekit.files.ccsds.ndm.odm.OdmHeader`, :class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmMetadata`, :class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmData`>> implements :class:`~org.orekit.time.TimeStamped`
     
         This class gathers the informations present in the Orbital Mean-Elements Message (OMM).
     
@@ -27,7 +36,7 @@ class Omm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     ROOT: typing.ClassVar[str] = ...
     """
-    public static final String ROOT
+    public static final :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` ROOT
     
         Root element for XML files.
     
@@ -38,7 +47,7 @@ class Omm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     """
     FORMAT_VERSION_KEY: typing.ClassVar[str] = ...
     """
-    public static final String FORMAT_VERSION_KEY
+    public static final :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` FORMAT_VERSION_KEY
     
         Key for format version.
     
@@ -47,7 +56,7 @@ class Omm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
     
     
     """
-    def __init__(self, header: org.orekit.files.ccsds.section.Header, list: java.util.List[org.orekit.files.ccsds.section.Segment['OmmMetadata', 'OmmData']], iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext): ...
+    def __init__(self, odmHeader: org.orekit.files.ccsds.ndm.odm.OdmHeader, list: java.util.List[org.orekit.files.ccsds.section.Segment['OmmMetadata', 'OmmData']], iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext): ...
     def generateKeplerianOrbit(self) -> org.orekit.orbits.KeplerianOrbit:
         """
             Generate a keplerian orbit.
@@ -116,7 +125,7 @@ class Omm(org.orekit.files.ccsds.ndm.NdmConstituent[org.orekit.files.ccsds.secti
 
 class OmmData(org.orekit.files.ccsds.section.Data):
     """
-    public class OmmData extends Object implements :class:`~org.orekit.files.ccsds.section.Data`
+    public class OmmData extends :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.ccsds.section.Data`
     
         Container for Orbit Mean-elements Message data.
     
@@ -200,13 +209,18 @@ class OmmData(org.orekit.files.ccsds.section.Data):
         """
         ...
 
-class OmmMetadata(org.orekit.files.ccsds.ndm.odm.CommonMetadata):
+class OmmMetadata(org.orekit.files.ccsds.ndm.odm.OdmCommonMetadata):
     """
-    public class OmmMetadata extends :class:`~org.orekit.files.ccsds.ndm.odm.CommonMetadata`
+    public class OmmMetadata extends :class:`~org.orekit.files.ccsds.ndm.odm.OdmCommonMetadata`
+    
+        Metadata for Orbit Mean Messages.
+    
+        Since:
+            12.0
     """
     SGP_SGP4_THEORY: typing.ClassVar[str] = ...
     """
-    public static final String SGP_SGP4_THEORY
+    public static final :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SGP_SGP4_THEORY
     
         Constant for SGP/SGP4 mean elements theory.
     
@@ -215,9 +229,23 @@ class OmmMetadata(org.orekit.files.ccsds.ndm.odm.CommonMetadata):
     
     
     """
+    SGP4_XP_THEORY: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SGP4_XP_THEORY
+    
+        Constant for SGP4-XP mean elements theory.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     DSST_THEORY: typing.ClassVar[str] = ...
     """
-    public static final String DSST_THEORY
+    public static final :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DSST_THEORY
     
         Constant for DSST mean elements theory.
     
@@ -242,7 +270,7 @@ class OmmMetadata(org.orekit.files.ccsds.ndm.odm.CommonMetadata):
             Set the description of the Mean Element Theory.
         
             Parameters:
-                meanElementTheory (String): the mean element theory to be set
+                meanElementTheory (:class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the mean element theory to be set
         
         
         """
@@ -260,7 +288,7 @@ class OmmMetadata(org.orekit.files.ccsds.ndm.odm.CommonMetadata):
 
 class OmmMetadataKey(java.lang.Enum['OmmMetadataKey']):
     """
-    public enum OmmMetadataKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmMetadataKey`>
+    public enum OmmMetadataKey extends :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmMetadataKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmMetadata` entries.
     
@@ -295,20 +323,20 @@ class OmmMetadataKey(java.lang.Enum['OmmMetadataKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['OmmMetadataKey']:
+    def values() -> typing.MutableSequence['OmmMetadataKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -328,7 +356,7 @@ class OmmMetadataKey(java.lang.Enum['OmmMetadataKey']):
 
 class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
     """
-    public class OmmParser extends :class:`~org.orekit.files.ccsds.ndm.odm.OdmParser`<:class:`~org.orekit.files.ccsds.ndm.odm.omm.Omm`,:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmParser`>
+    public class OmmParser extends :class:`~org.orekit.files.ccsds.ndm.odm.OdmParser`<:class:`~org.orekit.files.ccsds.ndm.odm.omm.Omm`, :class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmParser`>
     
         A parser for the CCSDS OMM (Orbiter Mean-Elements Message).
     
@@ -340,7 +368,7 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
         Since:
             6.1
     """
-    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior): ...
+    def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, parsedUnitsBehavior: org.orekit.files.ccsds.ndm.ParsedUnitsBehavior, functionArray: typing.Union[typing.List[java.util.function.Function[org.orekit.files.ccsds.utils.lexical.ParseToken, java.util.List[org.orekit.files.ccsds.utils.lexical.ParseToken]]], jpype.JArray]): ...
     def build(self) -> Omm:
         """
             Build the file from parsed entries.
@@ -356,8 +384,8 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
             Finalize data after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -370,8 +398,8 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
             Finalize header after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -384,8 +412,8 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
             Finalize metadata after parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.finalizeMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -393,13 +421,13 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
         
         """
         ...
-    def getHeader(self) -> org.orekit.files.ccsds.section.Header:
+    def getHeader(self) -> org.orekit.files.ccsds.ndm.odm.OdmHeader:
         """
             Get file header to fill.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.getHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 file header to fill
@@ -413,8 +441,8 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
             Acknowledge data parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -427,8 +455,8 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
             Acknowledge header parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -441,8 +469,8 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
             Acknowledge metada parsing has started.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.inMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -455,8 +483,8 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
             Prepare data for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareData` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -469,8 +497,8 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
             Prepare header for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareHeader` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -483,8 +511,8 @@ class OmmParser(org.orekit.files.ccsds.ndm.odm.OdmParser[Omm, 'OmmParser']):
             Prepare metadata for parsing.
         
             Specified by:
-                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata`Â in
-                classÂ :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
+                :meth:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser.prepareMetadata` in
+                class :class:`~org.orekit.files.ccsds.utils.parsing.AbstractConstituentParser`
         
             Returns:
                 true if parser was able to perform the action
@@ -512,13 +540,109 @@ class OmmTle(org.orekit.files.ccsds.section.CommentsContainer):
         Since:
             6.1
     """
+    EPHEMERIS_TYPE_SGP: typing.ClassVar[int] = ...
+    """
+    public static final int EPHEMERIS_TYPE_SGP
+    
+        Constant for EPHEMERIS_TYPE SGP.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    EPHEMERIS_TYPE_SGP4: typing.ClassVar[int] = ...
+    """
+    public static final int EPHEMERIS_TYPE_SGP4
+    
+        Constant for EPHEMERIS_TYPE SGP4.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    EPHEMERIS_TYPE_PPT3: typing.ClassVar[int] = ...
+    """
+    public static final int EPHEMERIS_TYPE_PPT3
+    
+        Constant for EPHEMERIS_TYPE PPT3.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    EPHEMERIS_TYPE_SGP4_XP: typing.ClassVar[int] = ...
+    """
+    public static final int EPHEMERIS_TYPE_SGP4_XP
+    
+        Constant for EPHEMERIS_TYPE SGP4-XP.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    EPHEMERIS_TYPE_SPECIAL_PERTURBATIONS: typing.ClassVar[int] = ...
+    """
+    public static final int EPHEMERIS_TYPE_SPECIAL_PERTURBATIONS
+    
+        Constant for EPHEMERIS_TYPE Special Perturbations.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     def __init__(self): ...
+    def getAGoM(self) -> float:
+        """
+            Get the SGP4-XP solar radiation pressure-like coefficient Aγ/m.
+        
+            Returns:
+                the SGP4-XP solar radiation pressure-like coefficient Aγ/m
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
     def getBStar(self) -> float:
         """
             Get the SGP/SGP4 drag-like coefficient.
         
             Returns:
                 the SGP/SGP4 drag-like coefficient
+        
+        
+        """
+        ...
+    def getBTerm(self) -> float:
+        """
+            Get the SGP4-XP drag-like coefficient.
+        
+            Returns:
+                the SGP4-XP drag-like coefficient
+        
+            Since:
+                12.0
         
         
         """
@@ -593,12 +717,38 @@ class OmmTle(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
+    def setAGoM(self, double: float) -> None:
+        """
+            Set the SGP4-XP solar radiation pressure-like coefficient Aγ/m.
+        
+            Parameters:
+                agom (double): the SGP4-XP solar radiation pressure-like coefficient Aγ/m to be set
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
     def setBStar(self, double: float) -> None:
         """
             Set the SGP/SGP4 drag-like coefficient.
         
             Parameters:
                 bstar (double): the SGP/SGP4 drag-like coefficient to be set
+        
+        
+        """
+        ...
+    def setBTerm(self, double: float) -> None:
+        """
+            Set the SGP4-XP drag-like coefficient.
+        
+            Parameters:
+                bterm (double): the SGP4-XP drag-like coefficient to be set
+        
+            Since:
+                12.0
         
         
         """
@@ -683,8 +833,8 @@ class OmmTle(org.orekit.files.ccsds.section.CommentsContainer):
                 :meth:`~org.orekit.files.ccsds.section.Section.validate` in interface :class:`~org.orekit.files.ccsds.section.Section`
         
             Overrides:
-                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate`Â in
-                classÂ :class:`~org.orekit.files.ccsds.section.CommentsContainer`
+                :meth:`~org.orekit.files.ccsds.section.CommentsContainer.validate` in
+                class :class:`~org.orekit.files.ccsds.section.CommentsContainer`
         
             Parameters:
                 version (double): format version
@@ -695,7 +845,7 @@ class OmmTle(org.orekit.files.ccsds.section.CommentsContainer):
 
 class OmmTleKey(java.lang.Enum['OmmTleKey']):
     """
-    public enum OmmTleKey extends Enum<:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmTleKey`>
+    public enum OmmTleKey extends :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmTleKey`>
     
         Keys for :class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmTle` entries.
     
@@ -709,8 +859,10 @@ class OmmTleKey(java.lang.Enum['OmmTleKey']):
     ELEMENT_SET_NO: typing.ClassVar['OmmTleKey'] = ...
     REV_AT_EPOCH: typing.ClassVar['OmmTleKey'] = ...
     BSTAR: typing.ClassVar['OmmTleKey'] = ...
+    BTERM: typing.ClassVar['OmmTleKey'] = ...
     MEAN_MOTION_DOT: typing.ClassVar['OmmTleKey'] = ...
     MEAN_MOTION_DDOT: typing.ClassVar['OmmTleKey'] = ...
+    AGOM: typing.ClassVar['OmmTleKey'] = ...
     def process(self, parseToken: org.orekit.files.ccsds.utils.lexical.ParseToken, contextBinding: org.orekit.files.ccsds.utils.ContextBinding, ommTle: OmmTle) -> bool:
         """
             Process one token.
@@ -738,20 +890,20 @@ class OmmTleKey(java.lang.Enum['OmmTleKey']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (String): the name of the enum constant to be returned.
+                name (:class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                : if this enum type has no constant with the specified name
-                : if the argument is null
+                :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.files.ccsds.ndm.odm.omm.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
         ...
     @staticmethod
-    def values() -> typing.List['OmmTleKey']:
+    def values() -> typing.MutableSequence['OmmTleKey']:
         """
             Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
             iterate over the constants as follows:
@@ -769,9 +921,9 @@ class OmmTleKey(java.lang.Enum['OmmTleKey']):
         """
         ...
 
-class OmmWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[org.orekit.files.ccsds.section.Header, org.orekit.files.ccsds.section.Segment[OmmMetadata, OmmData], Omm]):
+class OmmWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[org.orekit.files.ccsds.ndm.odm.OdmHeader, org.orekit.files.ccsds.section.Segment[OmmMetadata, OmmData], Omm]):
     """
-    public class OmmWriter extends :class:`~org.orekit.files.ccsds.utils.generation.AbstractMessageWriter`<:class:`~org.orekit.files.ccsds.section.Header`,:class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmMetadata`,:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmData`>,:class:`~org.orekit.files.ccsds.ndm.odm.omm.Omm`>
+    public class OmmWriter extends :class:`~org.orekit.files.ccsds.utils.generation.AbstractMessageWriter`<:class:`~org.orekit.files.ccsds.ndm.odm.OdmHeader`, :class:`~org.orekit.files.ccsds.section.Segment`<:class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmMetadata`, :class:`~org.orekit.files.ccsds.ndm.odm.omm.OmmData`>, :class:`~org.orekit.files.ccsds.ndm.odm.omm.Omm`>
     
         Writer for CCSDS Orbit Mean Mean-Elements Message.
     
@@ -801,10 +953,9 @@ class OmmWriter(org.orekit.files.ccsds.utils.generation.AbstractMessageWriter[or
     
     """
     def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, dataContext: org.orekit.data.DataContext, absoluteDate: org.orekit.time.AbsoluteDate): ...
-    def writeSegmentContent(self, generator: org.orekit.files.ccsds.utils.generation.Generator, double: float, segment: org.orekit.files.ccsds.section.Segment[OmmMetadata, OmmData]) -> None: ...
 
 
-class __module_protocol__(typing.Protocol):
+class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.ccsds.ndm.odm.omm")``.
 
     Omm: typing.Type[Omm]
