@@ -72,5 +72,13 @@ Each model has advantages and disadvantages.
 
     python -m build
 
+    To upload to pypi:
+
+    python3 -m twine upload --repository testpypi dist/*     
+
+    To install:
+
+    pip install -i https://test.pypi.org/simple/ orekit-jpype==12.0.2.dev1     
+
 # usage
 See the example notebooks and the package test folder for examples.
