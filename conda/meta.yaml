@@ -28,7 +28,7 @@ requirements:
 
 test:
   imports:
-    - orekit_jpype
+    - orekit
 
   source_files:
     - test/*.py
