@@ -66,7 +66,7 @@ Each model has advantages and disadvantages.
     https://gitlab.cern.ch/scripting-tools/stubgenj
     
     and command line:
-    python -m stubgenj --convert-strings --classpath "orekit_jpype/jars/*.jar" org.orekit  org.hipparchus java
+    python -m stubgenj --convert-strings --classpath "orekit/jars/*.jar" org.orekit  org.hipparchus java
 
     To build the wheel:
 
