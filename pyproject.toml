@@ -42,3 +42,5 @@ tests = [
 [pytest]
 testpaths = "test"
 
+[tool.hatch.build.targets.wheel]
+packages = ["orekit"]
