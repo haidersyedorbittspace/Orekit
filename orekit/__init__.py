@@ -1,4 +1,4 @@
-from .orekit_jpype import initVM
+from .orekit import initVM
 
 from jpype import JArray, JDouble
 

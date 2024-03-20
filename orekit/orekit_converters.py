@@ -7,7 +7,7 @@ Importing this file will automatically implement the changes.
 """
 
 import datetime, math
-import orekit_jpype
+import orekit
 
 
 from jpype._jcustomizer import JImplementationFor, JConversion
@@ -16,7 +16,7 @@ import jpype, _jpype
 from jpype import JArray, JDouble
 
 from org.orekit.time import TimeScalesFactory, AbsoluteDate
-from orekit_jpype.pyhelpers import absolutedate_to_datetime, datetime_to_absolutedate
+from orekit.pyhelpers import absolutedate_to_datetime, datetime_to_absolutedate
 
 import os
 dirpath = os.path.dirname(os.path.abspath(__file__))
@@ -33,7 +33,7 @@ def _JObjectRepr(obj) -> str:
 _jpype._JObject.__repr__ = _JObjectRepr
 
 # Create a top level function JArray_double to mimic JCC backend
-orekit_jpype.JArray_double = JArray(JDouble)
+orekit.JArray_double = JArray(JDouble)
 
 
 # Some helper methods on selected classes

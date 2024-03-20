@@ -42,4 +42,4 @@ def initVM(vmargs:Union[str, None]=None, additional_classpaths:Union[List, None]
         print("JVM already started, resuming on started JVM")
 
     # Perform modifications for orekit
-    import orekit_jpype.orekit_converters
+    import orekit.orekit_converters
