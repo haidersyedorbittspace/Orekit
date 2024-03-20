@@ -23,9 +23,9 @@ Python version translated from Java by Petrus Hyvönen, SSC 2014
 
  """
 
-import orekit_jpype
-orekit_jpype.initVM()
-from orekit_jpype.pyhelpers import  setup_orekit_curdir
+import orekit
+orekit.initVM()
+from orekit.pyhelpers import  setup_orekit_curdir
 
 from org.orekit.frames import FramesFactory
 from org.orekit.propagation.analytical import KeplerianPropagator
@@ -44,7 +44,7 @@ from java.util import Arrays
 
 
 class KeplerianConverterTest(unittest.TestCase):
-    
+
     position = Vector3D(7.0e6, 1.0e6, 4.0e6)
     velocity = Vector3D(-500.0, 8000.0, 1000.0)
     mu = 3.9860047e14
@@ -56,15 +56,15 @@ class KeplerianConverterTest(unittest.TestCase):
                  positionOnly,
                  expectedRMS,
                  *args):
-    
+
         p =  KeplerianPropagator(orbit)
-        
+
         sample = []
         dt = 0.0
         while dt < duration:
             sample.append(p.propagate(orbit.getDate().shiftedBy(dt)))
             dt += stepSize
-        
+
 
         builder = KeplerianPropagatorBuilder(OrbitType.KEPLERIAN.convertType(orbit),
                                                                    PositionAngleType.MEAN,
@@ -73,7 +73,7 @@ class KeplerianConverterTest(unittest.TestCase):
         fitter = FiniteDifferencePropagatorConverter(builder, threshold, 1000)
 
         fitter.convert(Arrays.asList(sample), positionOnly, [])
-        
+
         self.assertAlmostEqual(fitter.getRMS(), 0.01 * expectedRMS, delta=expectedRMS)
 
         prop = fitter.getAdaptedPropagator()  #(KeplerianPropagator)
@@ -81,7 +81,7 @@ class KeplerianConverterTest(unittest.TestCase):
 
         eps = 1.0e-12
         self.assertAlmostEqual(orbit.getPVCoordinates().getPosition().getX(),
-                            fitted.getPVCoordinates().getPosition().getX(), 
+                            fitted.getPVCoordinates().getPosition().getX(),
                             delta = eps * orbit.getPVCoordinates().getPosition().getX())
         self.assertAlmostEqual(orbit.getPVCoordinates().getPosition().getY(),
                             fitted.getPVCoordinates().getPosition().getY(),
@@ -102,14 +102,14 @@ class KeplerianConverterTest(unittest.TestCase):
 
     def testConversionPositionVelocity(self):
         self.checkFit(self.orbit, 86400, 300, 1.0e-3, False, 1.89e-8)
-        
+
     def testConversionPositionOnly(self):
         self.checkFit(self.orbit, 86400, 300, 1.0e-3, True, 2.90e-8)
-        
+
 #    #@Test(expected = OrekitException.class)
-#    def testConversionWithFreeParameter(self): 
+#    def testConversionWithFreeParameter(self):
 #        self.checkFit(self.orbit, 86400, 300, 1.0e-3, True, 2.65e-8, "toto");
-    
+
     def setUp(self):
         setup_orekit_curdir("resources")
 

@@ -24,8 +24,8 @@
 """
 
 # Python orekit specifics
-import orekit_jpype
-orekit_jpype.initVM()
+import orekit
+orekit.initVM()
 
 
 from org.orekit.models.earth.ionosphere import KlobucharIonoModel, IonosphericModel

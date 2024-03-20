@@ -6,9 +6,9 @@ Python version translated from Java orekit 11.1 by Petrus Hyvönen, SSC 2022
 
  """
 
-import  orekit_jpype as orekit
+import  orekit as orekit
 orekit.initVM()
-from orekit_jpype.pyhelpers import  setup_orekit_curdir
+from orekit.pyhelpers import  setup_orekit_curdir
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
@@ -33,7 +33,7 @@ from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel
 from org.orekit.propagation.analytical import BrouwerLyddanePropagator
 from org.hipparchus.util import FastMath, MathUtils
 
-from orekit_jpype import JArray_double
+from orekit import JArray_double
 
 import unittest
 import sys
@@ -77,7 +77,7 @@ class BrouwerLyddanePropagatorTest(unittest.TestCase):
 
         inertialFrame = FramesFactory.getEME2000()
         initDate = AbsoluteDate.J2000_EPOCH.shiftedBy(584.)
-        timeshift = 60000.0 
+        timeshift = 60000.0
 
         # Initial orbit
         a = 24396159.0 # semi major axis in meters

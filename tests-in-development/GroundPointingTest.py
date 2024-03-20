@@ -1,13 +1,13 @@
 # Python orekit specifics
 import sys
-import orekit_jpype
-orekit_jpype.initVM()
+import orekit
+orekit.initVM()
 
 import unittest
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
 from java.io import File
 
-from orekit_jpype.pyhelpers import absolutedate_to_datetime
+from orekit.pyhelpers import absolutedate_to_datetime
 from org.hipparchus import CalculusFieldElement
 from org.hipparchus.analysis.differentiation import GradientField, UnivariateDerivative1, UnivariateDerivative2
 from org.hipparchus.complex import ComplexField
@@ -42,7 +42,7 @@ class GroundPointingTest(unittest.TestCase):
     EARTH_FIXED_FRAME = None
 
     def setUp(self):
-        
+
         DM = DataContext.getDefault().getDataProvidersManager()
         datafile = File('../test/resources')
         if not datafile.exists():

@@ -25,10 +25,10 @@ Java version translated to Python by Petrus Hyvönen, SSC 2017
 
 # TODO: This is outdated use of TLE converter and should be updated.
 
-import orekit_jpype
+import orekit
 
-orekit_jpype.initVM()
-from orekit_jpype.pyhelpers import setup_orekit_curdir
+orekit.initVM()
+from orekit.pyhelpers import setup_orekit_curdir
 
 from org.orekit.orbits import PositionAngle
 from org.orekit.propagation.conversion import FiniteDifferencePropagatorConverter

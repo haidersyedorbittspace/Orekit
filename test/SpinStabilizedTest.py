@@ -27,8 +27,8 @@ import sys
 import unittest
 
 # Python orekit specifics
-import orekit_jpype
-orekit_jpype.initVM()
+import orekit
+orekit.initVM()
 
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
 from java.io import File

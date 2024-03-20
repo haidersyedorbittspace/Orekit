@@ -27,9 +27,9 @@ import sys
 import unittest
 
 # Python orekit specifics
-import orekit_jpype
+import orekit
 
-orekit_jpype.initVM()
+orekit.initVM()
 
 from org.orekit.frames import FramesFactory
 from org.orekit.propagation import FieldSpacecraftState

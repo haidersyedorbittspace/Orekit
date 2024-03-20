@@ -24,9 +24,9 @@ Python version translated from Java by Petrus Hyvönen, SSC 2014
  """
 
 #Python orekit specifics
-import orekit_jpype
-orekit_jpype.initVM()
-from orekit_jpype.pyhelpers import setup_orekit_curdir
+import orekit
+orekit.initVM()
+from orekit.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
@@ -48,7 +48,7 @@ import sys
 import math
 
 class ImpulseManeuverTest(unittest.TestCase):
-    
+
     def testInclinationManeuver(self):
         initialOrbit = KeplerianOrbit(24532000.0,
                                       0.72,
@@ -73,20 +73,20 @@ class ImpulseManeuverTest(unittest.TestCase):
         propagator = KeplerianPropagator(initialOrbit,
                                          LofOffset(initialOrbit.getFrame(), LOFType.VVLH))
 
-        det = ImpulseManeuver(NodeDetector(initialOrbit, 
+        det = ImpulseManeuver(NodeDetector(initialOrbit,
                                           FramesFactory.getEME2000() ),
                                             Vector3D(dv, Vector3D.PLUS_J), 400.0)
         # det = det.of_(NodeDetector)
-        
+
         propagator.addEventDetector(det)
-                                        
+
         propagated = propagator.propagate(initialOrbit.getDate().shiftedBy(8000.0))
 
         self.assertAlmostEqual(0.0028257, propagated.getI(), delta=1.0e-6)
-        
+
 if __name__ == '__main__':
     #unittest.main()
-    
+
     suite = unittest.TestLoader().loadTestsFromTestCase(ImpulseManeuverTest)
     ret = not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
     sys.exit(ret)

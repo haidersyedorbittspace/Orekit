@@ -24,14 +24,14 @@ Python version translated from Java by Petrus Hyvönen, SSC 2014
  """
 
 # Python orekit specifics
-import orekit_jpype
+import orekit
 
-orekit_jpype.initVM()
+orekit.initVM()
 
 import sys
 import unittest
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir
+from orekit.pyhelpers import setup_orekit_curdir
 
 setup_orekit_curdir("resources")
 

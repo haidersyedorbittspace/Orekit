@@ -24,11 +24,11 @@ import unittest
 import sys
 
 # Python orekit specifics
-import orekit_jpype as orekit
+import orekit as orekit
 
 orekit.initVM()
 
-from orekit_jpype import JArray_double
+from orekit import JArray_double
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
 from java.util import Arrays, HashMap
 from java.io import File

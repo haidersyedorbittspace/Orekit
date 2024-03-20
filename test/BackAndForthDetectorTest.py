@@ -23,9 +23,9 @@ Python version translated from Java by Petrus Hyvönen, SSC 2014
 
  """
 
-import orekit_jpype
-orekit_jpype.initVM()
-from orekit_jpype.pyhelpers import  setup_orekit_curdir
+import orekit
+orekit.initVM()
+from orekit.pyhelpers import  setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.orekit.bodies import GeodeticPoint
@@ -51,7 +51,7 @@ from jpype import JImplements, JOverride, shutdownJVM
 
 @JImplements(EventHandler)
 class Visibility(object): # implements EventHandler<ElevationDetector> {
-       
+
         def __init__(self):
             self._visiNb = 0
 
@@ -70,7 +70,7 @@ class Visibility(object): # implements EventHandler<ElevationDetector> {
         @JOverride
         def resetState(self, detector,  oldState):
             return oldState
-        
+
 class BackAndForthDetectorTest(unittest.TestCase):
 
     def testBackAndForth(self):
@@ -104,7 +104,7 @@ class BackAndForthDetectorTest(unittest.TestCase):
 
         # Detector
         visi = Visibility() #.of_(ElevationDetector);
-        det = ElevationDetector(stationFrame).withConstantElevation(math.radians(10.0)).withHandler(visi)   
+        det = ElevationDetector(stationFrame).withConstantElevation(math.radians(10.0)).withHandler(visi)
         propagator.addEventDetector(det)
 
         # Forward propagation (AOS + LOS)

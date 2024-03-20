@@ -27,9 +27,9 @@ from collections import deque
 import threading
 import time
 
-import orekit_jpype
+import orekit
 
-jcc = orekit_jpype.initVM()
+jcc = orekit.initVM()
 
 from jpype import JImplements, JOverride
 

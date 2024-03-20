@@ -25,10 +25,10 @@ Python version translated from Java by Petrus Hyvönen, SSC 2019
 import sys
 import unittest
 
-import orekit_jpype
+import orekit
 
-orekit_jpype.initVM()
-from orekit_jpype.pyhelpers import setup_orekit_curdir
+orekit.initVM()
+from orekit.pyhelpers import setup_orekit_curdir
 
 setup_orekit_curdir("resources")  # orekit-data.zip shall be in current dir
 

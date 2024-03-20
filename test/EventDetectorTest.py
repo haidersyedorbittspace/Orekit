@@ -22,10 +22,10 @@
 
  """
 
-import orekit_jpype
+import orekit
 
-orekit_jpype.initVM()
-# orekit_jpype.initVM(vmargs='-Xcheck:jni,-verbose:jni,-verbose:class,-XX:+UnlockDiagnosticVMOptions')
+orekit.initVM()
+# orekit.initVM(vmargs='-Xcheck:jni,-verbose:jni,-verbose:class,-XX:+UnlockDiagnosticVMOptions')
 
 from org.orekit.frames import FramesFactory, TopocentricFrame
 from org.orekit.bodies import OneAxisEllipsoid, GeodeticPoint
@@ -48,7 +48,7 @@ import sys
 import logging
 logging.basicConfig(level=logging.DEBUG)
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir
+from orekit.pyhelpers import setup_orekit_curdir
 
 setup_orekit_curdir("resources")
 from jpype import JImplements, JOverride, JFloat, JDouble

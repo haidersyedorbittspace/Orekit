@@ -27,7 +27,7 @@ import sys
 import unittest
 
 # Python orekit specifics
-import orekit_jpype as orekit
+import orekit as orekit
 orekit.initVM()
 
 

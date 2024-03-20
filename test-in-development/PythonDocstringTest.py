@@ -23,9 +23,9 @@ Python version translated from Java by Petrus Hyvönen, SSC 2016
 
  """
 
-import orekit_jpype
+import orekit
 
-orekit_jpype.initVM()
+orekit.initVM()
 
 from org.orekit.frames import FramesFactory, TopocentricFrame
 from org.orekit.bodies import OneAxisEllipsoid, GeodeticPoint
@@ -43,7 +43,7 @@ import math
 import unittest
 import sys
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir
+from orekit.pyhelpers import setup_orekit_curdir
 
 setup_orekit_curdir("resources")
 

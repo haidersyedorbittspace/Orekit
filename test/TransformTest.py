@@ -23,10 +23,10 @@ Python version translated from Java by Petrus Hyvönen, SSC 2019
 
  """
 
-import orekit_jpype
+import orekit
 
-orekit_jpype.initVM()
-from orekit_jpype.pyhelpers import setup_orekit_curdir, datetime_to_absolutedate
+orekit.initVM()
+from orekit.pyhelpers import setup_orekit_curdir, datetime_to_absolutedate
 
 setup_orekit_curdir("resources")
 

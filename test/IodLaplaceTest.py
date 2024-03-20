@@ -27,10 +27,10 @@ import sys
 import unittest
 
 # Python orekit specifics
-import orekit_jpype as orekit
+import orekit as orekit
 orekit.initVM()
 
-from orekit_jpype.pyhelpers import  setup_orekit_curdir
+from orekit.pyhelpers import  setup_orekit_curdir
 
 
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
@@ -65,7 +65,7 @@ from PVMeasurementCreator import PVMeasurementCreator
 from org.orekit.estimation.iod import IodLaplace
 from org.orekit.utils import IERSConventions, Constants, AbsolutePVCoordinates
 from org.orekit.bodies import OneAxisEllipsoid, GeodeticPoint
-from orekit_jpype import JArray_double
+from orekit import JArray_double
 
 #from .EstimationTestUtils import EstimationTestUtils
 
