@@ -76,9 +76,22 @@ Each model has advantages and disadvantages.
 
     python3 -m twine upload --repository testpypi dist/*     
 
-    To install:
+    To install (something like):
 
-    pip install -i https://test.pypi.org/simple/ orekit-jpype==12.0.2.dev1     
+    pip install -i https://test.pypi.org/simple/ orekit-jpype==12.0.2.dev2     
 
 # usage
 See the example notebooks and the package test folder for examples.
+
+
+## Usage difference from JCC based wrapper
+
+### Casting
+In the JCC version there is sometimes needed a .cast_() method to cast the object to the correct type. This is not needed in the JPype version.
+
+### Implementation of Orekit interfaces
+In the JCC version, the interfaces are implemented as special classes named PythonClassName that is then subclassed in Python. In the JPype version, the interfaces are implemented as python classes and marked with decorators, @JImplements and @JOverride, see https://jpype.readthedocs.io/en/latest/userguide.html#proxy-method-overloading
+
+### Subclassing of Orekit abstract classes
+In the JCC version of Orekit it is possible to subclass classes from the set of PythonClassName classes. This is not possible in the Jpype version of Orekit, which is limited to implementation of interfaces only.
+
