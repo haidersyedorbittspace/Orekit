@@ -49,7 +49,6 @@ from java.util import ArrayList
 
 @JImplements(EventHandler)
 class myContinueOnEvent(object):
-        
         def __init__(self, outer_instance, orb_type) -> None:
             self.outer_instance = outer_instance
             self.orb_type = orb_type
