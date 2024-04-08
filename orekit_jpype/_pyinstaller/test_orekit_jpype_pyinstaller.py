@@ -20,7 +20,6 @@ def test_start_and_stop(tmp_path):
         '--name', name,
         '--distpath', fspath(dist),
         '--workpath', fspath(work),
-        '--collect-data', 'orekitdata',
         fspath(test_file)
     ])
 
