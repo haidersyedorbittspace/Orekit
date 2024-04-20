@@ -114,11 +114,9 @@ class MyElevationDetector():
     def resetState(self, oldState):
         return oldState
 
-    @JOverride
     def getElevation(self):
         return self.elevation
 
-    @JOverride
     def getTopocentricFrame(self):
         return self.topo
 
