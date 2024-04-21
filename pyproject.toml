@@ -1,5 +1,6 @@
 [build-system]
-requires = ['hatchling']
+requires = ['hatchling',
+            'Jpype1',"stubgenj"]
 build-backend = 'hatchling.build'
 
 [tool.hatch.metadata]

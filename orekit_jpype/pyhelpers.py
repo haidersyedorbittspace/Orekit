@@ -22,6 +22,11 @@ from datetime import datetime
 import math
 import os
 from typing import List, Union
+
+import jpype
+import jpype.imports
+from jpype.types import *
+
 from java.io import File
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DirectoryCrawler, DataContext, LazyLoadedDataContext
 from org.orekit.time import TimeScalesFactory, AbsoluteDate
@@ -36,9 +41,7 @@ try:
 except ImportError:
     import urllib as urlrequest
 
-import jpype
-import jpype.imports
-from jpype.types import *
+
 
 def download_orekit_data_curdir(filename='orekit-data.zip'):
     """
