@@ -1,0 +1,7 @@
+test-orekitjpype:
+  stage: test
+  image: $CI_REGISTRY/orekit/ci-utils/python-jpype:latest
+  script:
+    - pip install .
+    - cd test
+    - python3 -m pytest
