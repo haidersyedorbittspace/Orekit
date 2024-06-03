@@ -46,22 +46,7 @@ class _JAbsoluteDate(object):
         Returns: The AbsoluteDate as a Python datetime
 
         """
-        # offset = self.durationFrom(AbsoluteDate.JAVA_EPOCH)
-        utc = TimeScalesFactory.getUTC()
-        or_comp = self.getComponents(utc)
-        or_date = or_comp.getDate()
-        or_time = or_comp.getTime()
-        seconds = or_time.getSecond()
-        return datetime.datetime(or_date.getYear(),
-                                 or_date.getMonth(),
-                                 or_date.getDay(),
-                                 or_time.getHour(),
-                                 or_time.getMinute(),
-                                 int(math.floor(seconds)),
-                                 int(1000000.0 * (seconds - math.floor(seconds))))
-
-try:
-    import numpy as np
+        return absolutedate_to_datetime(self)
 
     @JImplementationFor("double[][]")
     class _JDouble2DArray(object):
