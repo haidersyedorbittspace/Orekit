@@ -22,13 +22,13 @@ from datetime import datetime
 import math
 import os
 from typing import List, Union
+import numpy as np
+import numpy.typing as npt
 
-import jpype
-import jpype.imports
-from jpype.types import *
+from jpype.types import JArray, JDouble
 
 from java.io import File
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DirectoryCrawler, DataContext, LazyLoadedDataContext
+from org.orekit.data import ZipJarCrawler, DirectoryCrawler, DataContext, LazyLoadedDataContext
 from org.orekit.time import TimeScalesFactory, AbsoluteDate
 from org.orekit.frames import FramesFactory
 from org.orekit.utils import ElevationMask
@@ -40,7 +40,6 @@ try:
     import urllib.request as urlrequest
 except ImportError:
     import urllib as urlrequest
-
 
 
 def download_orekit_data_curdir(filename='orekit-data.zip'):
@@ -61,12 +60,12 @@ def download_orekit_data_curdir(filename='orekit-data.zip'):
         shutil.copyfileobj(response, out_file)
 
 
-
 def clear_factory_maps(factory_class):
     for field in factory_class.getDeclaredFields():
         if Modifier.isStatic(field.getModifiers()) and Map.class_.isAssignableFrom(field.getType()):
             field.setAccessible(True)
             field.get(None).clear()
+
 
 def clear_factories():
     DataContext.setDefault(LazyLoadedDataContext())
@@ -75,9 +74,7 @@ def clear_factories():
     clear_factory_maps(FramesFactory.class_)
 
 
-
-
-def setup_orekit_curdir(filename: str='orekit-data.zip', from_pip_library: bool=False):
+def setup_orekit_curdir(filename: str = 'orekit-data.zip', from_pip_library: bool = False):
     """Setup the java engine with orekit.
 
     This function loads the Orekit data from either:
@@ -159,11 +156,10 @@ def setup_orekit_data(filenames: Union[str, List[str], None] = None, from_pip_li
     Args:
         filenames (Union[str, List[str]]): Name of zip or folder with orekit data. Default filename is 'orekit-data.zip'
         from_pip_library (bool), default True: if True, will first try to load the data from the `orekitdata` python library
-    
+
     """
 
     setup_orekit_curdir(filename=filenames, from_pip_library=from_pip_library)
-
 
 
 def absolutedate_to_datetime(orekit_absolutedate: AbsoluteDate) -> datetime:

@@ -6,17 +6,18 @@ Importing this file will automatically implement the changes.
 
 """
 
-import datetime, math
+import datetime
 import orekit_jpype
 
 
 from jpype._jcustomizer import JImplementationFor, JConversion
-import jpype, _jpype
+import _jpype
 
-from jpype import JArray, JDouble
+from jpype.types import JArray, JDouble
 
-from org.orekit.time import TimeScalesFactory, AbsoluteDate
 from orekit_jpype.pyhelpers import absolutedate_to_datetime, datetime_to_absolutedate
+
+import numpy as np
 
 import os
 dirpath = os.path.dirname(os.path.abspath(__file__))
@@ -80,4 +81,4 @@ class _JAbsoluteDate(object):
 # Conversions
 @JConversion("org.orekit.time.AbsoluteDate", instanceof=datetime.datetime)
 def _JADConversion(jcls, obj):
-    return datetime_to_absolutedate(obj)  # AbsoluteDate.JAVA_EPOCH.shiftedBy(obj.replace(tzinfo=datetime.timezone.utc).timestamp())
+    return datetime_to_absolutedate(obj)
