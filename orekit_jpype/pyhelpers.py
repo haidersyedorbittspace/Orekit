@@ -206,35 +206,39 @@ def datetime_to_absolutedate(dt_date: datetime) -> AbsoluteDate:
 
 def to_elevationmask(az: List[float], el: List[float]) -> ElevationMask:
     """ Converts an array of azimuths and elevations to a
-    orekit ElevationMask object. All unts in degrees.
+    orekit ElevationMask object. All units in degrees.
 
         mask = to_elevationmask([0, 90, 180, 270], [5,10,8,5])
 
     """
+    double_2darray = JArray_double2D(
+        np.vstack((
+            np.deg2rad(az),
+            np.deg2rad(el)
+        )).T
+    )
 
-    mask = JArray('object')(len(az))
-
-    for i in range(len(az)):
-        mask[i] = JArray('double')([math.radians(az[i]),
-                                    math.radians(el[i])])
-
-    return ElevationMask(mask)
+    return ElevationMask(double_2darray)
 
 
-def JArray_double2D(x: int, y: int) -> JArray:
-    """Returns an JCC wrapped 2D double array
-
-    Args:
-        x: Number of rows in the array
-        y: Number of columns in the array
-
-    Note that the rows and columns are returned as objects and
-    are likely needed to be casted manually.
+def np_to_JArray_double(array: npt.NDArray[np.float64]) -> JArray:
     """
+    Converts a N-dimensional numpy array of doubles to a JArray of doubles
+    Inspired from
+        https://github.com/jpype-project/jpype/blob/653ccffd1df46e4d472217d77f592326ae3d3690/test/jpypetest/test_buffer.py#L187
+    """
+    return JArray(JDouble, array.ndim)(array)
 
-    arr = JArray('object')(x)
 
-    for i in range(x):
-        arr[i] = JArray('double')(y)
+def JArray_double2D(array: npt.NDArray[np.float64]) -> JArray:
+    """
+    This function name is kept for backwards compatibility but it actually just calls np_to_JArray_double
+    """
+    return np_to_JArray_double(array=array)
 
-    return arr
+
+def JArray_double1D(array: npt.NDArray[np.float64]) -> JArray:
+    """
+    This function just calls np_to_JArray_double to convert a 1D numpy array to a JArray
+    """
+    return np_to_JArray_double(array=array)
