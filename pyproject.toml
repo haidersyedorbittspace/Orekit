@@ -1,6 +1,5 @@
 [build-system]
-requires = ['hatchling',
-            'Jpype1',"stubgenj"]
+requires = ['hatchling']
 build-backend = 'hatchling.build'
 
 [tool.hatch.metadata]
@@ -8,7 +7,7 @@ allow-direct-references = true
 
 [project]
 name = "orekit_jpype"
-version = "12.0.2dev2"
+version = "12.0.2.0"
 description = "A space dynamics library. This package is a jpype wrapping of the original orekit java code."
 readme = "pypi-README.md"
 authors = [{name = "Petrus Hyvönen", email = "petrus.hyvonen@gmail.com"}]
@@ -21,6 +20,7 @@ classifiers = [
     'Programming Language :: Python :: 3.9',
     'Programming Language :: Python :: 3.10',
     'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
     'Topic :: Scientific/Engineering',
     "Operating System :: OS Independent",
 ]
