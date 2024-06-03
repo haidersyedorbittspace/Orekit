@@ -1,6 +1,6 @@
 import jpype
 import jpype.imports  # This enables direct import of java classes
-from typing import List, Union
+from typing import List, Union, Optional
 #import jpype.beans  # This creates pythonic versions of getters / setters (as in JCC version)
 
 import os
@@ -8,14 +8,20 @@ import os
 # Get the  path of the current file, used for finding the jars directory
 dirpath = os.path.dirname(os.path.abspath(__file__))
 
-def initVM(vmargs:Union[str, None]=None, additional_classpaths:Union[List, None]=None):
+
+def initVM(vmargs: Union[str, None] = None,
+           additional_classpaths: Union[List, None] = None,
+           jvmpath: Optional[Union[str, os.PathLike]] = None):
     """
     Initializes the Java Virtual Machine (JVM) for Orekit.
 
     Args:
-        vmargs (Union[str, None], optional): Additional arguments to pass to the JVM. Defaults to None. 
+        vmargs (Union[str, None], optional): Additional arguments to pass to the JVM. Defaults to None.
              Example for debugging: vmargs='-Xcheck:jni,-verbose:jni,-verbose:class,-XX:+UnlockDiagnosticVMOptions'
         additional_classpaths (Union[List, None], optional): Additional classpaths to add to the JVM. Defaults to None.
+        jvmpath (Union[str, os.PathLike], optional): Path to the jvm library file,
+            Typically one of (``libjvm.so``, ``jvm.dll``, ...)
+            Defaults to None, in this case Jpype will look for a JDK on the system.
 
     Raises:
         FileNotFoundError: If any of the additional classpaths do not exist.
@@ -35,9 +41,9 @@ def initVM(vmargs:Union[str, None]=None, additional_classpaths:Union[List, None]
         # Start the JVM
         # '-Xcheck:jni','-verbose:jni','-verbose:class'
         if vmargs is not None:
-            jpype.startJVM(*vmargs.split(","), convertStrings=True)
+            jpype.startJVM(*vmargs.split(","), convertStrings=True, jvmpath=jvmpath)
         else:
-            jpype.startJVM( convertStrings=True)
+            jpype.startJVM(convertStrings=True, jvmpath=jvmpath)
     else:
         print("JVM already started, resuming on started JVM")
 
