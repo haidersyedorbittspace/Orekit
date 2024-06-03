@@ -65,8 +65,8 @@ class LeastSquaresBuilder:
         
         """
         ...
-    def checker(self, convergenceChecker: org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation']) -> 'LeastSquaresBuilder': ...
-    def checkerPair(self, convergenceChecker: org.hipparchus.optim.ConvergenceChecker[org.hipparchus.optim.PointVectorValuePair]) -> 'LeastSquaresBuilder': ...
+    def checker(self, convergenceChecker: typing.Union[org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], typing.Callable[[int, 'LeastSquaresProblem.Evaluation', 'LeastSquaresProblem.Evaluation'], bool]]) -> 'LeastSquaresBuilder': ...
+    def checkerPair(self, convergenceChecker: typing.Union[org.hipparchus.optim.ConvergenceChecker[org.hipparchus.optim.PointVectorValuePair], typing.Callable[[int, org.hipparchus.optim.PointVectorValuePair, org.hipparchus.optim.PointVectorValuePair], bool]]) -> 'LeastSquaresBuilder': ...
     def lazyEvaluation(self, boolean: bool) -> 'LeastSquaresBuilder':
         """
             Configure whether evaluation will be lazy or not.
@@ -107,7 +107,7 @@ class LeastSquaresBuilder:
         """
         ...
     @typing.overload
-    def model(self, multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, multivariateMatrixFunction: org.hipparchus.analysis.MultivariateMatrixFunction) -> 'LeastSquaresBuilder':
+    def model(self, multivariateVectorFunction: typing.Union[org.hipparchus.analysis.MultivariateVectorFunction, typing.Callable], multivariateMatrixFunction: typing.Union[org.hipparchus.analysis.MultivariateMatrixFunction, typing.Callable]) -> 'LeastSquaresBuilder':
         """
             Configure the model function.
         
@@ -121,7 +121,7 @@ class LeastSquaresBuilder:
         """
         ...
     @typing.overload
-    def model(self, multivariateJacobianFunction: 'MultivariateJacobianFunction') -> 'LeastSquaresBuilder':
+    def model(self, multivariateJacobianFunction: typing.Union['MultivariateJacobianFunction', typing.Callable]) -> 'LeastSquaresBuilder':
         """
             Configure the model function.
         
@@ -134,7 +134,7 @@ class LeastSquaresBuilder:
         
         """
         ...
-    def parameterValidator(self, parameterValidator: 'ParameterValidator') -> 'LeastSquaresBuilder':
+    def parameterValidator(self, parameterValidator: typing.Union['ParameterValidator', typing.Callable]) -> 'LeastSquaresBuilder':
         """
             Configure the validator of the model parameters.
         
@@ -234,20 +234,20 @@ class LeastSquaresFactory:
         ...
     @typing.overload
     @staticmethod
-    def create(multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, multivariateMatrixFunction: org.hipparchus.analysis.MultivariateMatrixFunction, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix, convergenceChecker: org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], int: int, int2: int) -> 'LeastSquaresProblem': ...
+    def create(multivariateVectorFunction: typing.Union[org.hipparchus.analysis.MultivariateVectorFunction, typing.Callable], multivariateMatrixFunction: typing.Union[org.hipparchus.analysis.MultivariateMatrixFunction, typing.Callable], doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix, convergenceChecker: typing.Union[org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], typing.Callable[[int, 'LeastSquaresProblem.Evaluation', 'LeastSquaresProblem.Evaluation'], bool]], int: int, int2: int) -> 'LeastSquaresProblem': ...
     @typing.overload
     @staticmethod
-    def create(multivariateJacobianFunction: 'MultivariateJacobianFunction', realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix, convergenceChecker: org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], int: int, int2: int) -> 'LeastSquaresProblem': ...
+    def create(multivariateJacobianFunction: typing.Union['MultivariateJacobianFunction', typing.Callable], realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix, convergenceChecker: typing.Union[org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], typing.Callable[[int, 'LeastSquaresProblem.Evaluation', 'LeastSquaresProblem.Evaluation'], bool]], int: int, int2: int) -> 'LeastSquaresProblem': ...
     @typing.overload
     @staticmethod
-    def create(multivariateJacobianFunction: 'MultivariateJacobianFunction', realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix, convergenceChecker: org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], int: int, int2: int, boolean: bool, parameterValidator: 'ParameterValidator') -> 'LeastSquaresProblem': ...
+    def create(multivariateJacobianFunction: typing.Union['MultivariateJacobianFunction', typing.Callable], realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix, convergenceChecker: typing.Union[org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], typing.Callable[[int, 'LeastSquaresProblem.Evaluation', 'LeastSquaresProblem.Evaluation'], bool]], int: int, int2: int, boolean: bool, parameterValidator: typing.Union['ParameterValidator', typing.Callable]) -> 'LeastSquaresProblem': ...
     @typing.overload
     @staticmethod
-    def create(multivariateJacobianFunction: 'MultivariateJacobianFunction', realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector, convergenceChecker: org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], int: int, int2: int) -> 'LeastSquaresProblem': ...
+    def create(multivariateJacobianFunction: typing.Union['MultivariateJacobianFunction', typing.Callable], realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector, convergenceChecker: typing.Union[org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation'], typing.Callable[[int, 'LeastSquaresProblem.Evaluation', 'LeastSquaresProblem.Evaluation'], bool]], int: int, int2: int) -> 'LeastSquaresProblem': ...
     @staticmethod
-    def evaluationChecker(convergenceChecker: org.hipparchus.optim.ConvergenceChecker[org.hipparchus.optim.PointVectorValuePair]) -> org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation']: ...
+    def evaluationChecker(convergenceChecker: typing.Union[org.hipparchus.optim.ConvergenceChecker[org.hipparchus.optim.PointVectorValuePair], typing.Callable[[int, org.hipparchus.optim.PointVectorValuePair, org.hipparchus.optim.PointVectorValuePair], bool]]) -> org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation']: ...
     @staticmethod
-    def model(multivariateVectorFunction: org.hipparchus.analysis.MultivariateVectorFunction, multivariateMatrixFunction: org.hipparchus.analysis.MultivariateMatrixFunction) -> 'MultivariateJacobianFunction':
+    def model(multivariateVectorFunction: typing.Union[org.hipparchus.analysis.MultivariateVectorFunction, typing.Callable], multivariateMatrixFunction: typing.Union[org.hipparchus.analysis.MultivariateMatrixFunction, typing.Callable]) -> 'MultivariateJacobianFunction':
         """
             Combine a :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus` with a
             :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.www.hipparchus.org.hipparchus` to produce a
@@ -689,7 +689,7 @@ class GaussNewtonOptimizer(LeastSquaresOptimizer):
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer, boolean: bool): ...
+    def __init__(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable], boolean: bool): ...
     def getDecomposer(self) -> org.hipparchus.linear.MatrixDecomposer:
         """
             Get the matrix decomposition algorithm.
@@ -739,7 +739,7 @@ class GaussNewtonOptimizer(LeastSquaresOptimizer):
         
         """
         ...
-    def withDecomposer(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer) -> 'GaussNewtonOptimizer':
+    def withDecomposer(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]) -> 'GaussNewtonOptimizer':
         """
             Configure the matrix decomposition algorithm.
         
@@ -986,7 +986,7 @@ class SequentialGaussNewtonOptimizer(LeastSquaresOptimizer):
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer, boolean: bool, evaluation: LeastSquaresProblem.Evaluation): ...
+    def __init__(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable], boolean: bool, evaluation: LeastSquaresProblem.Evaluation): ...
     def getDecomposer(self) -> org.hipparchus.linear.MatrixDecomposer:
         """
             Get the matrix decomposition algorithm.
@@ -1097,7 +1097,7 @@ class SequentialGaussNewtonOptimizer(LeastSquaresOptimizer):
         ...
     @typing.overload
     def withAPrioriData(self, realVector: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix, double: float, double2: float) -> 'SequentialGaussNewtonOptimizer': ...
-    def withDecomposer(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer) -> 'SequentialGaussNewtonOptimizer':
+    def withDecomposer(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]) -> 'SequentialGaussNewtonOptimizer':
         """
             Configure the matrix decomposition algorithm.
         

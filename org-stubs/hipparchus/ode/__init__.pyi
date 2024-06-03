@@ -730,8 +730,8 @@ class FieldODEIntegrator(typing.Generic[_FieldODEIntegrator__T]):
             :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`
     """
     def addEventDetector(self, fieldODEEventDetector: org.hipparchus.ode.events.FieldODEEventDetector[_FieldODEIntegrator__T]) -> None: ...
-    def addStepEndHandler(self, fieldODEStepEndHandler: org.hipparchus.ode.events.FieldODEStepEndHandler[_FieldODEIntegrator__T]) -> None: ...
-    def addStepHandler(self, fieldODEStepHandler: org.hipparchus.ode.sampling.FieldODEStepHandler[_FieldODEIntegrator__T]) -> None: ...
+    def addStepEndHandler(self, fieldODEStepEndHandler: typing.Union[org.hipparchus.ode.events.FieldODEStepEndHandler[_FieldODEIntegrator__T], typing.Callable[['FieldODEStateAndDerivative'[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]) -> None: ...
+    def addStepHandler(self, fieldODEStepHandler: typing.Union[org.hipparchus.ode.sampling.FieldODEStepHandler[_FieldODEIntegrator__T], typing.Callable[[org.hipparchus.ode.sampling.FieldODEStateInterpolator[org.hipparchus.CalculusFieldElement]], None]]) -> None: ...
     def clearEventDetectors(self) -> None:
         """
             Remove all the event handlers that have been added to the integrator.
@@ -1400,7 +1400,7 @@ class ODEIntegrator:
         
         """
         ...
-    def addStepEndHandler(self, oDEStepEndHandler: org.hipparchus.ode.events.ODEStepEndHandler) -> None:
+    def addStepEndHandler(self, oDEStepEndHandler: typing.Union[org.hipparchus.ode.events.ODEStepEndHandler, typing.Callable]) -> None:
         """
             Add a handler for step ends to the integrator.
         
@@ -1420,7 +1420,7 @@ class ODEIntegrator:
         
         """
         ...
-    def addStepHandler(self, oDEStepHandler: org.hipparchus.ode.sampling.ODEStepHandler) -> None:
+    def addStepHandler(self, oDEStepHandler: typing.Union[org.hipparchus.ode.sampling.ODEStepHandler, typing.Callable]) -> None:
         """
             Add a step handler to this integrator.
         
@@ -2015,8 +2015,8 @@ class AbstractFieldIntegrator(FieldODEIntegrator[_AbstractFieldIntegrator__T], t
         Base class managing common boilerplate for all integrators.
     """
     def addEventDetector(self, fieldODEEventDetector: org.hipparchus.ode.events.FieldODEEventDetector[_AbstractFieldIntegrator__T]) -> None: ...
-    def addStepEndHandler(self, fieldODEStepEndHandler: org.hipparchus.ode.events.FieldODEStepEndHandler[_AbstractFieldIntegrator__T]) -> None: ...
-    def addStepHandler(self, fieldODEStepHandler: org.hipparchus.ode.sampling.FieldODEStepHandler[_AbstractFieldIntegrator__T]) -> None: ...
+    def addStepEndHandler(self, fieldODEStepEndHandler: typing.Union[org.hipparchus.ode.events.FieldODEStepEndHandler[_AbstractFieldIntegrator__T], typing.Callable[['FieldODEStateAndDerivative'[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]) -> None: ...
+    def addStepHandler(self, fieldODEStepHandler: typing.Union[org.hipparchus.ode.sampling.FieldODEStepHandler[_AbstractFieldIntegrator__T], typing.Callable[[org.hipparchus.ode.sampling.FieldODEStateInterpolator[org.hipparchus.CalculusFieldElement]], None]]) -> None: ...
     def clearEventDetectors(self) -> None:
         """
             Remove all the event handlers that have been added to the integrator.
@@ -2174,7 +2174,7 @@ class AbstractIntegrator(ODEIntegrator):
         
         """
         ...
-    def addStepEndHandler(self, oDEStepEndHandler: org.hipparchus.ode.events.ODEStepEndHandler) -> None:
+    def addStepEndHandler(self, oDEStepEndHandler: typing.Union[org.hipparchus.ode.events.ODEStepEndHandler, typing.Callable]) -> None:
         """
             Add a handler for step ends to the integrator.
         
@@ -2194,7 +2194,7 @@ class AbstractIntegrator(ODEIntegrator):
         
         """
         ...
-    def addStepHandler(self, oDEStepHandler: org.hipparchus.ode.sampling.ODEStepHandler) -> None:
+    def addStepHandler(self, oDEStepHandler: typing.Union[org.hipparchus.ode.sampling.ODEStepHandler, typing.Callable]) -> None:
         """
             Add a step handler to this integrator.
         

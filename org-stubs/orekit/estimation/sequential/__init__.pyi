@@ -427,7 +427,7 @@ class KalmanEstimatorBuilder:
         
         """
         ...
-    def decomposer(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer) -> 'KalmanEstimatorBuilder':
+    def decomposer(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]) -> 'KalmanEstimatorBuilder':
         """
             Configure the matrix decomposer.
         
@@ -813,7 +813,7 @@ class SemiAnalyticalKalmanEstimatorBuilder:
         
         """
         ...
-    def decomposer(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer) -> 'SemiAnalyticalKalmanEstimatorBuilder':
+    def decomposer(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]) -> 'SemiAnalyticalKalmanEstimatorBuilder':
         """
             Configure the matrix decomposer.
         
@@ -1008,7 +1008,7 @@ class SemiAnalyticalUnscentedKalmanEstimatorBuilder:
         
         """
         ...
-    def decomposer(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer) -> 'SemiAnalyticalUnscentedKalmanEstimatorBuilder':
+    def decomposer(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]) -> 'SemiAnalyticalUnscentedKalmanEstimatorBuilder':
         """
             Configure the matrix decomposer.
         
@@ -1112,7 +1112,7 @@ class UnscentedKalmanEstimatorBuilder:
         
         """
         ...
-    def decomposer(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer) -> 'UnscentedKalmanEstimatorBuilder':
+    def decomposer(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]) -> 'UnscentedKalmanEstimatorBuilder':
         """
             Configure the matrix decomposer.
         
@@ -1263,8 +1263,8 @@ class KalmanEstimator(AbstractKalmanEstimator):
         
         """
         ...
-    def processMeasurements(self, iterable: typing.Union[java.lang.Iterable[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Sequence[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Set[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]]]) -> typing.MutableSequence[org.orekit.propagation.Propagator]: ...
-    def setObserver(self, kalmanObserver: KalmanObserver) -> None:
+    def processMeasurements(self, iterable: typing.Union[java.lang.Iterable[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Sequence[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Set[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> typing.MutableSequence[org.orekit.propagation.Propagator]: ...
+    def setObserver(self, kalmanObserver: typing.Union[KalmanObserver, typing.Callable]) -> None:
         """
             Set the observer.
         
@@ -1614,9 +1614,9 @@ class SemiAnalyticalKalmanEstimator(AbstractKalmanEstimator):
             Semi-analytical Approach for Orbit Determination based on Extended Kalman Filter, AAS Paper 21-614, AAS/AIAA
             Astrodynamics Specialist Conference, Big Sky, August 2021."
     """
-    def __init__(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer, dSSTPropagatorBuilder: org.orekit.propagation.conversion.DSSTPropagatorBuilder, covarianceMatrixProvider: CovarianceMatrixProvider, parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider2: CovarianceMatrixProvider): ...
+    def __init__(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable], dSSTPropagatorBuilder: org.orekit.propagation.conversion.DSSTPropagatorBuilder, covarianceMatrixProvider: CovarianceMatrixProvider, parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider2: CovarianceMatrixProvider): ...
     def processMeasurements(self, list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]]) -> org.orekit.propagation.semianalytical.dsst.DSSTPropagator: ...
-    def setObserver(self, kalmanObserver: KalmanObserver) -> None:
+    def setObserver(self, kalmanObserver: typing.Union[KalmanObserver, typing.Callable]) -> None:
         """
             Set the observer.
         
@@ -1955,7 +1955,7 @@ class SemiAnalyticalKalmanModel(KalmanEstimation, org.hipparchus.filtering.kalma
         """
         ...
     def processMeasurements(self, list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], extendedKalmanFilter: org.hipparchus.filtering.kalman.extended.ExtendedKalmanFilter[MeasurementDecorator]) -> org.orekit.propagation.semianalytical.dsst.DSSTPropagator: ...
-    def setObserver(self, kalmanObserver: KalmanObserver) -> None:
+    def setObserver(self, kalmanObserver: typing.Union[KalmanObserver, typing.Callable]) -> None:
         """
             Set the observer.
         
@@ -2041,7 +2041,7 @@ class SemiAnalyticalUnscentedKalmanEstimator(AbstractKalmanEstimator):
             11.3
     """
     def processMeasurements(self, list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]]) -> org.orekit.propagation.semianalytical.dsst.DSSTPropagator: ...
-    def setObserver(self, kalmanObserver: KalmanObserver) -> None:
+    def setObserver(self, kalmanObserver: typing.Union[KalmanObserver, typing.Callable]) -> None:
         """
             Set the observer.
         
@@ -2423,7 +2423,7 @@ class SemiAnalyticalUnscentedKalmanModel(KalmanEstimation, org.hipparchus.filter
         """
         ...
     def processMeasurements(self, list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], unscentedKalmanFilter: org.hipparchus.filtering.kalman.unscented.UnscentedKalmanFilter[MeasurementDecorator]) -> org.orekit.propagation.semianalytical.dsst.DSSTPropagator: ...
-    def setObserver(self, kalmanObserver: KalmanObserver) -> None:
+    def setObserver(self, kalmanObserver: typing.Union[KalmanObserver, typing.Callable]) -> None:
         """
             Set the observer.
         
@@ -2517,8 +2517,8 @@ class UnscentedKalmanEstimator(AbstractKalmanEstimator):
         
         """
         ...
-    def processMeasurements(self, iterable: typing.Union[java.lang.Iterable[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Sequence[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Set[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]]]) -> typing.MutableSequence[org.orekit.propagation.Propagator]: ...
-    def setObserver(self, kalmanObserver: KalmanObserver) -> None:
+    def processMeasurements(self, iterable: typing.Union[java.lang.Iterable[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Sequence[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Set[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> typing.MutableSequence[org.orekit.propagation.Propagator]: ...
+    def setObserver(self, kalmanObserver: typing.Union[KalmanObserver, typing.Callable]) -> None:
         """
             Set the observer.
         

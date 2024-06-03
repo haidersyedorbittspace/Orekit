@@ -625,7 +625,7 @@ class TidalDisplacement(StationDisplacement):
         Also see:
             :class:`~org.orekit.estimation.measurements.GroundStation`
     """
-    def __init__(self, double: float, double2: float, double3: float, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, pVCoordinatesProvider2: org.orekit.utils.PVCoordinatesProvider, iERSConventions: org.orekit.utils.IERSConventions, boolean: bool): ...
+    def __init__(self, double: float, double2: float, double3: float, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], pVCoordinatesProvider2: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], iERSConventions: org.orekit.utils.IERSConventions, boolean: bool): ...
     def displacement(self, bodiesElements: org.orekit.data.BodiesElements, frame: org.orekit.frames.Frame, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Compute displacement of a ground reference point.

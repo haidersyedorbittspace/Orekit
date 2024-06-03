@@ -470,7 +470,7 @@ class NtripClient:
     
     """
     def __init__(self, string: str, int: int): ...
-    def addObserver(self, int: int, string: str, messageObserver: MessageObserver) -> None:
+    def addObserver(self, int: int, string: str, messageObserver: typing.Union[MessageObserver, typing.Callable]) -> None:
         """
             Add an observer for an encoded messages.
         
@@ -731,7 +731,7 @@ class StreamMonitor(org.orekit.gnss.metric.parser.AbstractEncodedMessage, java.l
             11.0
     """
     def __init__(self, ntripClient: NtripClient, string: str, type: 'Type', boolean: bool, boolean2: bool, double: float, double2: float, int: int): ...
-    def addObserver(self, int: int, messageObserver: MessageObserver) -> None:
+    def addObserver(self, int: int, messageObserver: typing.Union[MessageObserver, typing.Callable]) -> None:
         """
             Add an observer for encoded messages.
         

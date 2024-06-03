@@ -271,7 +271,7 @@ class DataProvidersManager:
         
         """
         ...
-    def addProvider(self, dataProvider: DataProvider) -> None:
+    def addProvider(self, dataProvider: typing.Union[DataProvider, typing.Callable]) -> None:
         """
             Add a data provider to the supported list.
         
@@ -345,7 +345,7 @@ class DataProvidersManager:
         ...
     def getLoadedDataNames(self) -> java.util.Set[str]: ...
     def getProviders(self) -> java.util.List[DataProvider]: ...
-    def isSupported(self, dataProvider: DataProvider) -> bool:
+    def isSupported(self, dataProvider: typing.Union[DataProvider, typing.Callable]) -> bool:
         """
             Check if some provider is supported.
         
@@ -365,7 +365,7 @@ class DataProvidersManager:
         
         """
         ...
-    def removeProvider(self, dataProvider: DataProvider) -> DataProvider:
+    def removeProvider(self, dataProvider: typing.Union[DataProvider, typing.Callable]) -> DataProvider:
         """
             Remove one provider.
         
@@ -438,9 +438,9 @@ class DataSource:
     @typing.overload
     def __init__(self, string: str): ...
     @typing.overload
-    def __init__(self, string: str, readerOpener: 'DataSource.ReaderOpener'): ...
+    def __init__(self, string: str, readerOpener: typing.Union['DataSource.ReaderOpener', typing.Callable]): ...
     @typing.overload
-    def __init__(self, string: str, streamOpener: 'DataSource.StreamOpener'): ...
+    def __init__(self, string: str, streamOpener: typing.Union['DataSource.StreamOpener', typing.Callable]): ...
     @typing.overload
     def __init__(self, uRI: java.net.URI): ...
     def getName(self) -> str:
@@ -795,7 +795,7 @@ class FiltersManager:
             :class:`~org.orekit.data.DataSource`, :class:`~org.orekit.data.DataFilter`
     """
     def __init__(self): ...
-    def addFilter(self, dataFilter: DataFilter) -> None:
+    def addFilter(self, dataFilter: typing.Union[DataFilter, typing.Callable]) -> None:
         """
             Add a data filter.
         
@@ -1367,7 +1367,7 @@ class SimpleTimeStampedTableParser(typing.Generic[_SimpleTimeStampedTableParser_
         Since:
             6.1
     """
-    def __init__(self, int: int, rowConverter: 'SimpleTimeStampedTableParser.RowConverter'[_SimpleTimeStampedTableParser__T]): ...
+    def __init__(self, int: int, rowConverter: typing.Union['SimpleTimeStampedTableParser.RowConverter'[_SimpleTimeStampedTableParser__T], typing.Callable[[typing.MutableSequence[float]], _SimpleTimeStampedTableParser__T]]): ...
     def parse(self, inputStream: java.io.InputStream, string: str) -> java.util.List[_SimpleTimeStampedTableParser__T]: ...
     class RowConverter(typing.Generic[_SimpleTimeStampedTableParser__RowConverter__S]):
         def convert(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> _SimpleTimeStampedTableParser__RowConverter__S: ...

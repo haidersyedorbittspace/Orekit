@@ -7,6 +7,7 @@ else:
 
 import java.io
 import java.lang
+import java.util
 import java.util.function
 import jpype
 import org.hipparchus.linear
@@ -58,7 +59,7 @@ class AggregatableStatistic(typing.Generic[_AggregatableStatistic__T]):
         """
         ...
     @typing.overload
-    def aggregate(self, iterable: typing.Union[java.lang.Iterable[_AggregatableStatistic__T], typing.Sequence[_AggregatableStatistic__T], typing.Set[_AggregatableStatistic__T]]) -> None: ...
+    def aggregate(self, iterable: typing.Union[java.lang.Iterable[_AggregatableStatistic__T], typing.Sequence[_AggregatableStatistic__T], typing.Set[_AggregatableStatistic__T], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> None: ...
     @typing.overload
     def aggregate(self, *t: _AggregatableStatistic__T) -> None: ...
 
@@ -195,7 +196,7 @@ class StatisticalSummary:
     """
     @typing.overload
     @staticmethod
-    def aggregate(iterable: typing.Union[java.lang.Iterable['StatisticalSummary'], typing.Sequence['StatisticalSummary'], typing.Set['StatisticalSummary']]) -> 'StatisticalSummary':
+    def aggregate(iterable: typing.Union[java.lang.Iterable['StatisticalSummary'], typing.Sequence['StatisticalSummary'], typing.Set['StatisticalSummary'], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> 'StatisticalSummary':
         """
             Computes aggregated statistical summaries.
         
@@ -1306,7 +1307,7 @@ class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingSt
         """
         ...
     @typing.overload
-    def aggregate(self, iterable: typing.Union[java.lang.Iterable[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any]]) -> None:
+    def aggregate(self, iterable: typing.Union[java.lang.Iterable[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> None:
         """
             Aggregates the provided instance into this instance.
         

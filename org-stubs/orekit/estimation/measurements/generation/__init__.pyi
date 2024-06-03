@@ -514,7 +514,7 @@ class ContinuousScheduler(AbstractScheduler[_ContinuousScheduler__T], typing.Gen
         Since:
             9.3
     """
-    def __init__(self, measurementBuilder: MeasurementBuilder[_ContinuousScheduler__T], datesSelector: org.orekit.time.DatesSelector): ...
+    def __init__(self, measurementBuilder: MeasurementBuilder[_ContinuousScheduler__T], datesSelector: typing.Union[org.orekit.time.DatesSelector, typing.Callable]): ...
     def measurementIsFeasible(self, absoluteDate: org.orekit.time.AbsoluteDate) -> bool:
         """
             Check if a measurement is feasible at some date.
@@ -558,7 +558,7 @@ class EventBasedScheduler(AbstractScheduler[_EventBasedScheduler__T], typing.Gen
         Since:
             9.3
     """
-    def __init__(self, measurementBuilder: MeasurementBuilder[_EventBasedScheduler__T], datesSelector: org.orekit.time.DatesSelector, propagator: org.orekit.propagation.Propagator, eventDetector: org.orekit.propagation.events.EventDetector, signSemantic: SignSemantic): ...
+    def __init__(self, measurementBuilder: MeasurementBuilder[_EventBasedScheduler__T], datesSelector: typing.Union[org.orekit.time.DatesSelector, typing.Callable], propagator: org.orekit.propagation.Propagator, eventDetector: org.orekit.propagation.events.EventDetector, signSemantic: SignSemantic): ...
     def measurementIsFeasible(self, absoluteDate: org.orekit.time.AbsoluteDate) -> bool:
         """
             Check if a measurement is feasible at some date.

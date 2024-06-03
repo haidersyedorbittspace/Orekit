@@ -560,7 +560,7 @@ class FunctionUtils:
     """
     @typing.overload
     @staticmethod
-    def add(*univariateFunction: 'UnivariateFunction') -> 'UnivariateFunction':
+    def add(*univariateFunction: typing.Union['UnivariateFunction', typing.Callable]) -> 'UnivariateFunction':
         """
             Adds functions.
         
@@ -586,7 +586,7 @@ class FunctionUtils:
     def add(*univariateDifferentiableFunction: org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction) -> org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction: ...
     @typing.overload
     @staticmethod
-    def collector(bivariateFunction: BivariateFunction, double: float) -> 'MultivariateFunction':
+    def collector(bivariateFunction: typing.Union[BivariateFunction, typing.Callable], double: float) -> 'MultivariateFunction':
         """
             Returns a MultivariateFunction h(x[]) defined by
         
@@ -624,9 +624,9 @@ class FunctionUtils:
         ...
     @typing.overload
     @staticmethod
-    def collector(bivariateFunction: BivariateFunction, univariateFunction: 'UnivariateFunction', double: float) -> 'MultivariateFunction': ...
+    def collector(bivariateFunction: typing.Union[BivariateFunction, typing.Callable], univariateFunction: typing.Union['UnivariateFunction', typing.Callable], double: float) -> 'MultivariateFunction': ...
     @staticmethod
-    def combine(bivariateFunction: BivariateFunction, univariateFunction: 'UnivariateFunction', univariateFunction2: 'UnivariateFunction') -> 'UnivariateFunction':
+    def combine(bivariateFunction: typing.Union[BivariateFunction, typing.Callable], univariateFunction: typing.Union['UnivariateFunction', typing.Callable], univariateFunction2: typing.Union['UnivariateFunction', typing.Callable]) -> 'UnivariateFunction':
         """
             Returns the univariate function :code:`h(x) = combiner(f(x), g(x)).`
         
@@ -643,7 +643,7 @@ class FunctionUtils:
         ...
     @typing.overload
     @staticmethod
-    def compose(*univariateFunction: 'UnivariateFunction') -> 'UnivariateFunction':
+    def compose(*univariateFunction: typing.Union['UnivariateFunction', typing.Callable]) -> 'UnivariateFunction':
         """
             Composes functions.
         
@@ -720,7 +720,7 @@ class FunctionUtils:
     @staticmethod
     def derivative(univariateDifferentiableFunction: org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction, int: int) -> 'UnivariateFunction': ...
     @staticmethod
-    def fix1stArgument(bivariateFunction: BivariateFunction, double: float) -> 'UnivariateFunction':
+    def fix1stArgument(bivariateFunction: typing.Union[BivariateFunction, typing.Callable], double: float) -> 'UnivariateFunction':
         """
             Creates a unary function by fixing the first argument of a binary function.
         
@@ -735,7 +735,7 @@ class FunctionUtils:
         """
         ...
     @staticmethod
-    def fix2ndArgument(bivariateFunction: BivariateFunction, double: float) -> 'UnivariateFunction':
+    def fix2ndArgument(bivariateFunction: typing.Union[BivariateFunction, typing.Callable], double: float) -> 'UnivariateFunction':
         """
             Creates a unary function by fixing the second argument of a binary function.
         
@@ -751,7 +751,7 @@ class FunctionUtils:
         ...
     @typing.overload
     @staticmethod
-    def multiply(*univariateFunction: 'UnivariateFunction') -> 'UnivariateFunction':
+    def multiply(*univariateFunction: typing.Union['UnivariateFunction', typing.Callable]) -> 'UnivariateFunction':
         """
             Multiplies functions.
         
@@ -776,10 +776,10 @@ class FunctionUtils:
     @staticmethod
     def multiply(*univariateDifferentiableFunction: org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction) -> org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction: ...
     @staticmethod
-    def sample(univariateFunction: 'UnivariateFunction', double: float, double2: float, int: int) -> typing.MutableSequence[float]: ...
+    def sample(univariateFunction: typing.Union['UnivariateFunction', typing.Callable], double: float, double2: float, int: int) -> typing.MutableSequence[float]: ...
     @typing.overload
     @staticmethod
-    def toDifferentiable(multivariateFunction: 'MultivariateFunction', multivariateVectorFunction: 'MultivariateVectorFunction') -> org.hipparchus.analysis.differentiation.MultivariateDifferentiableFunction:
+    def toDifferentiable(multivariateFunction: typing.Union['MultivariateFunction', typing.Callable], multivariateVectorFunction: typing.Union['MultivariateVectorFunction', typing.Callable]) -> org.hipparchus.analysis.differentiation.MultivariateDifferentiableFunction:
         """
             Convert regular functions to :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`.
         
@@ -834,7 +834,7 @@ class FunctionUtils:
         ...
     @typing.overload
     @staticmethod
-    def toDifferentiable(univariateFunction: 'UnivariateFunction', *univariateFunction2: 'UnivariateFunction') -> org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction: ...
+    def toDifferentiable(univariateFunction: typing.Union['UnivariateFunction', typing.Callable], *univariateFunction2: typing.Union['UnivariateFunction', typing.Callable]) -> org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction: ...
 
 class MultivariateFunction:
     """

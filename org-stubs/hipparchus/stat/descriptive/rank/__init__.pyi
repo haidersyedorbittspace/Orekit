@@ -40,7 +40,7 @@ class Max(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, 
     @typing.overload
     def __init__(self, max: 'Max'): ...
     @typing.overload
-    def aggregate(self, iterable: typing.Union[java.lang.Iterable[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any]]) -> None:
+    def aggregate(self, iterable: typing.Union[java.lang.Iterable[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> None:
         """
             Aggregates the provided instance into this instance.
         
@@ -297,7 +297,7 @@ class Min(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, 
     @typing.overload
     def __init__(self, min: 'Min'): ...
     @typing.overload
-    def aggregate(self, iterable: typing.Union[java.lang.Iterable[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any]]) -> None:
+    def aggregate(self, iterable: typing.Union[java.lang.Iterable[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> None:
         """
             Aggregates the provided instance into this instance.
         
@@ -793,7 +793,7 @@ class RandomPercentile(org.hipparchus.stat.descriptive.AbstractStorelessUnivaria
     @typing.overload
     def __init__(self, randomPercentile: 'RandomPercentile'): ...
     @typing.overload
-    def aggregate(self, iterable: typing.Union[java.lang.Iterable[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any]]) -> None: ...
+    def aggregate(self, iterable: typing.Union[java.lang.Iterable[typing.Any], typing.Sequence[typing.Any], typing.Set[typing.Any], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> None: ...
     @typing.overload
     def aggregate(self, *t: typing.Any) -> None: ...
     @typing.overload

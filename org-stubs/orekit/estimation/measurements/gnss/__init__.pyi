@@ -88,7 +88,7 @@ class AmbiguitySolver:
         Also see:
             :class:`~org.orekit.estimation.measurements.gnss.LambdaMethod`
     """
-    def __init__(self, list: java.util.List[org.orekit.utils.ParameterDriver], integerLeastSquareSolver: 'IntegerLeastSquareSolver', ambiguityAcceptance: AmbiguityAcceptance): ...
+    def __init__(self, list: java.util.List[org.orekit.utils.ParameterDriver], integerLeastSquareSolver: typing.Union['IntegerLeastSquareSolver', typing.Callable], ambiguityAcceptance: AmbiguityAcceptance): ...
     def fixIntegerAmbiguities(self, int: int, list: java.util.List[org.orekit.utils.ParameterDriver], realMatrix: org.hipparchus.linear.RealMatrix) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def getAllAmbiguityDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def unFixAmbiguity(self, parameterDriver: org.orekit.utils.ParameterDriver) -> None:
@@ -747,7 +747,7 @@ class OneWayGNSSPhase(org.orekit.estimation.measurements.AbstractMeasurement['On
     
     
     """
-    def __init__(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, double5: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
+    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, double5: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
     def getAmbiguityDriver(self) -> org.orekit.utils.ParameterDriver:
         """
             Get the driver for phase ambiguity.
@@ -799,7 +799,7 @@ class OneWayGNSSRange(org.orekit.estimation.measurements.AbstractMeasurement['On
     
     
     """
-    def __init__(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
+    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
 
 class Phase(org.orekit.estimation.measurements.GroundReceiverMeasurement['Phase']):
     """

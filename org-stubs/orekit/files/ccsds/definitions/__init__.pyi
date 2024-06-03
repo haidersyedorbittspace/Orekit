@@ -547,7 +547,7 @@ class FrameFacade:
         """
         ...
     @staticmethod
-    def getTransform(frameFacade: 'FrameFacade', frameFacade2: 'FrameFacade', frame3: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider) -> org.orekit.frames.Transform:
+    def getTransform(frameFacade: 'FrameFacade', frameFacade2: 'FrameFacade', frame3: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable]) -> org.orekit.frames.Transform:
         """
             Get the transform between :class:`~org.orekit.files.ccsds.definitions.FrameFacade`.
         

@@ -151,7 +151,7 @@ class EventMultipleHandler(EventHandler):
             10.3
     """
     def __init__(self): ...
-    def addHandler(self, eventHandler: EventHandler) -> 'EventMultipleHandler':
+    def addHandler(self, eventHandler: typing.Union[EventHandler, typing.Callable]) -> 'EventMultipleHandler':
         """
             Add one handler to the managed handlers list.
         
@@ -164,7 +164,7 @@ class EventMultipleHandler(EventHandler):
         
         """
         ...
-    def addHandlers(self, *eventHandler: EventHandler) -> 'EventMultipleHandler':
+    def addHandlers(self, *eventHandler: typing.Union[EventHandler, typing.Callable]) -> 'EventMultipleHandler':
         """
             Add several handlers to the managed handlers list.
         
@@ -250,7 +250,7 @@ class EventMultipleHandler(EventHandler):
         
         """
         ...
-    def setHandlers(self, list: java.util.List[EventHandler]) -> None: ...
+    def setHandlers(self, list: java.util.List[typing.Union[EventHandler, typing.Callable]]) -> None: ...
 
 _FieldContinueOnEvent__T = typing.TypeVar('_FieldContinueOnEvent__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldContinueOnEvent(FieldEventHandler[_FieldContinueOnEvent__T], typing.Generic[_FieldContinueOnEvent__T]):

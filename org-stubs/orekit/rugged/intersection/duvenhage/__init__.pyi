@@ -23,7 +23,7 @@ class DuvenhageAlgorithm(org.orekit.rugged.intersection.IntersectionAlgorithm):
         The algorithm is described in the 2009 paper: `Using An Implicit Min/Max KD-Tree for Doing Efficient Terrain Line of
         Sight Calculations <http://researchspace.csir.co.za/dspace/bitstream/10204/3041/1/Duvenhage_2009.pdf>`.
     """
-    def __init__(self, tileUpdater: org.orekit.rugged.raster.TileUpdater, int: int, boolean: bool): ...
+    def __init__(self, tileUpdater: typing.Union[org.orekit.rugged.raster.TileUpdater, typing.Callable], int: int, boolean: bool): ...
     def getAlgorithmId(self) -> org.orekit.rugged.api.AlgorithmId:
         """
             Get the algorithmId.
