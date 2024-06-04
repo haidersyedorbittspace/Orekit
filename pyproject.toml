@@ -49,3 +49,12 @@ testpaths = [
 [project.entry-points.pyinstaller40]
 "hook-dirs" = "orekit_jpype._pyinstaller.entry_points:get_hook_dirs"
 "tests" = "orekit_jpype._pyinstaller.entry_points:get_PyInstaller_tests"
+
+[tool.hatch.build.targets.wheel]
+# Hatch allows installing multiple packages: https://hatch.pypa.io/1.12/config/build/#packages
+packages = [
+    "orekit_jpype",
+    "java-stubs", # stub-only package for the corresponding Java package https://peps.python.org/pep-0561/#stub-only-packages
+    "jpype-stubs", # stub-only package for the corresponding Java package https://peps.python.org/pep-0561/#stub-only-packages
+    "org-stubs" # stub-only package for the corresponding Java package https://peps.python.org/pep-0561/#stub-only-packages
+]
