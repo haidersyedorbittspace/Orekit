@@ -22,13 +22,13 @@ from datetime import datetime
 import math
 import os
 from typing import List, Union
+import numpy as np
+import numpy.typing as npt
 
-import jpype
-import jpype.imports
-from jpype.types import *
+from jpype.types import JArray, JDouble
 
 from java.io import File
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DirectoryCrawler, DataContext, LazyLoadedDataContext
+from org.orekit.data import ZipJarCrawler, DirectoryCrawler, DataContext, LazyLoadedDataContext
 from org.orekit.time import TimeScalesFactory, AbsoluteDate
 from org.orekit.frames import FramesFactory
 from org.orekit.utils import ElevationMask
@@ -40,7 +40,6 @@ try:
     import urllib.request as urlrequest
 except ImportError:
     import urllib as urlrequest
-
 
 
 def download_orekit_data_curdir(filename='orekit-data.zip'):
@@ -61,12 +60,12 @@ def download_orekit_data_curdir(filename='orekit-data.zip'):
         shutil.copyfileobj(response, out_file)
 
 
-
 def clear_factory_maps(factory_class):
     for field in factory_class.getDeclaredFields():
         if Modifier.isStatic(field.getModifiers()) and Map.class_.isAssignableFrom(field.getType()):
             field.setAccessible(True)
             field.get(None).clear()
+
 
 def clear_factories():
     DataContext.setDefault(LazyLoadedDataContext())
@@ -75,9 +74,7 @@ def clear_factories():
     clear_factory_maps(FramesFactory.class_)
 
 
-
-
-def setup_orekit_curdir(filename: str='orekit-data.zip', from_pip_library: bool=False):
+def setup_orekit_curdir(filename: str = 'orekit-data.zip', from_pip_library: bool = False):
     """Setup the java engine with orekit.
 
     This function loads the Orekit data from either:
@@ -159,11 +156,10 @@ def setup_orekit_data(filenames: Union[str, List[str], None] = None, from_pip_li
     Args:
         filenames (Union[str, List[str]]): Name of zip or folder with orekit data. Default filename is 'orekit-data.zip'
         from_pip_library (bool), default True: if True, will first try to load the data from the `orekitdata` python library
-    
+
     """
 
     setup_orekit_curdir(filename=filenames, from_pip_library=from_pip_library)
-
 
 
 def absolutedate_to_datetime(orekit_absolutedate: AbsoluteDate) -> datetime:
@@ -206,35 +202,39 @@ def datetime_to_absolutedate(dt_date: datetime) -> AbsoluteDate:
 
 def to_elevationmask(az: List[float], el: List[float]) -> ElevationMask:
     """ Converts an array of azimuths and elevations to a
-    orekit ElevationMask object. All unts in degrees.
+    orekit ElevationMask object. All units in degrees.
 
         mask = to_elevationmask([0, 90, 180, 270], [5,10,8,5])
 
     """
+    double_2darray = JArray_double2D(
+        np.vstack((
+            np.deg2rad(az),
+            np.deg2rad(el)
+        )).T
+    )
 
-    mask = JArray('object')(len(az))
-
-    for i in range(len(az)):
-        mask[i] = JArray('double')([math.radians(az[i]),
-                                    math.radians(el[i])])
-
-    return ElevationMask(mask)
+    return ElevationMask(double_2darray)
 
 
-def JArray_double2D(x: int, y: int) -> JArray:
-    """Returns an JCC wrapped 2D double array
-
-    Args:
-        x: Number of rows in the array
-        y: Number of columns in the array
-
-    Note that the rows and columns are returned as objects and
-    are likely needed to be casted manually.
+def np_to_JArray_double(array: npt.NDArray[np.float64]) -> JArray:
     """
+    Converts a N-dimensional numpy array of doubles to a JArray of doubles
+    Inspired from
+        https://github.com/jpype-project/jpype/blob/653ccffd1df46e4d472217d77f592326ae3d3690/test/jpypetest/test_buffer.py#L187
+    """
+    return JArray(JDouble, array.ndim)(array)
 
-    arr = JArray('object')(x)
 
-    for i in range(x):
-        arr[i] = JArray('double')(y)
+def JArray_double2D(array: npt.NDArray[np.float64]) -> JArray:
+    """
+    This function name is kept for backwards compatibility but it actually just calls np_to_JArray_double
+    """
+    return np_to_JArray_double(array=array)
 
-    return arr
+
+def JArray_double1D(array: npt.NDArray[np.float64]) -> JArray:
+    """
+    This function just calls np_to_JArray_double to convert a 1D numpy array to a JArray
+    """
+    return np_to_JArray_double(array=array)

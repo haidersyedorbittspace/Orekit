@@ -26,7 +26,7 @@ class DataField:
         Since:
             11.0
     """
-    def booleanValue(self, encodedMessage: 'EncodedMessage') -> bool:
+    def booleanValue(self, encodedMessage: typing.Union['EncodedMessage', typing.Callable]) -> bool:
         """
             Get the value of the field as a boolean.
         
@@ -39,7 +39,7 @@ class DataField:
         
         """
         ...
-    def doubleValue(self, encodedMessage: 'EncodedMessage') -> float:
+    def doubleValue(self, encodedMessage: typing.Union['EncodedMessage', typing.Callable]) -> float:
         """
             Get the value of the field as a double.
         
@@ -52,7 +52,7 @@ class DataField:
         
         """
         ...
-    def intValue(self, encodedMessage: 'EncodedMessage') -> int:
+    def intValue(self, encodedMessage: typing.Union['EncodedMessage', typing.Callable]) -> int:
         """
             Get the value of the field as an integer.
         
@@ -65,7 +65,7 @@ class DataField:
         
         """
         ...
-    def stringValue(self, encodedMessage: 'EncodedMessage', int: int) -> str:
+    def stringValue(self, encodedMessage: typing.Union['EncodedMessage', typing.Callable], int: int) -> str:
         """
             Get the value of the field as a String.
         
@@ -157,7 +157,7 @@ class DataType(java.lang.Enum['DataType']):
     INT_S_24: typing.ClassVar['DataType'] = ...
     INT_S_27: typing.ClassVar['DataType'] = ...
     INT_S_32: typing.ClassVar['DataType'] = ...
-    def decode(self, encodedMessage: 'EncodedMessage') -> int:
+    def decode(self, encodedMessage: typing.Union['EncodedMessage', typing.Callable]) -> int:
         """
             Decode a piece of data extracted from an encoded message.
         
@@ -253,7 +253,7 @@ class MessageType:
         Since:
             11.0
     """
-    def parse(self, encodedMessage: EncodedMessage, int: int) -> org.orekit.gnss.metric.messages.ParsedMessage:
+    def parse(self, encodedMessage: typing.Union[EncodedMessage, typing.Callable], int: int) -> org.orekit.gnss.metric.messages.ParsedMessage:
         """
             Parse an encoded message.
         
@@ -278,7 +278,7 @@ class MessagesParser:
             11.0
     """
     def __init__(self, list: java.util.List[int]): ...
-    def parse(self, encodedMessage: EncodedMessage, boolean: bool) -> org.orekit.gnss.metric.messages.ParsedMessage:
+    def parse(self, encodedMessage: typing.Union[EncodedMessage, typing.Callable], boolean: bool) -> org.orekit.gnss.metric.messages.ParsedMessage:
         """
             Parse one message.
         

@@ -806,7 +806,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
         
         """
         ...
-    def withHandler(self, fieldODEEventHandler: FieldODEEventHandler[_AbstractFieldODEDetector__E]) -> _AbstractFieldODEDetector__T: ...
+    def withHandler(self, fieldODEEventHandler: typing.Union[FieldODEEventHandler[_AbstractFieldODEDetector__E], typing.Callable[[org.hipparchus.ode.FieldODEStateAndDerivative[org.hipparchus.CalculusFieldElement], FieldODEEventDetector[org.hipparchus.CalculusFieldElement], bool], Action]]) -> _AbstractFieldODEDetector__T: ...
     @typing.overload
     def withMaxCheck(self, e: _AbstractFieldODEDetector__E) -> _AbstractFieldODEDetector__T:
         """
@@ -1041,7 +1041,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
         
         """
         ...
-    def withHandler(self, oDEEventHandler: ODEEventHandler) -> _AbstractODEDetector__T:
+    def withHandler(self, oDEEventHandler: typing.Union[ODEEventHandler, typing.Callable]) -> _AbstractODEDetector__T:
         """
             Setup the event handler to call at event occurrences.
         
@@ -1102,7 +1102,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
         
         """
         ...
-    def withSolver(self, bracketedUnivariateSolver: org.hipparchus.analysis.solvers.BracketedUnivariateSolver[org.hipparchus.analysis.UnivariateFunction]) -> _AbstractODEDetector__T: ...
+    def withSolver(self, bracketedUnivariateSolver: org.hipparchus.analysis.solvers.BracketedUnivariateSolver[typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]]) -> _AbstractODEDetector__T: ...
     def withThreshold(self, double: float) -> _AbstractODEDetector__T:
         """
             Setup the convergence threshold.
@@ -1263,7 +1263,7 @@ class FieldStepEndEventState(FieldEventState[_FieldStepEndEventState__T], typing
         Since:
             3.0
     """
-    def __init__(self, fieldODEStepEndHandler: FieldODEStepEndHandler[_FieldStepEndEventState__T]): ...
+    def __init__(self, fieldODEStepEndHandler: typing.Union[FieldODEStepEndHandler[_FieldStepEndEventState__T], typing.Callable[[org.hipparchus.ode.FieldODEStateAndDerivative[org.hipparchus.CalculusFieldElement], bool], Action]]): ...
     def doEvent(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldStepEndEventState__T]) -> FieldEventOccurrence[_FieldStepEndEventState__T]: ...
     def evaluateStep(self, fieldODEStateInterpolator: org.hipparchus.ode.sampling.FieldODEStateInterpolator[_FieldStepEndEventState__T]) -> bool: ...
     def getEventTime(self) -> _FieldStepEndEventState__T:
@@ -1302,7 +1302,7 @@ class StepEndEventState(EventState):
         Since:
             3.0
     """
-    def __init__(self, oDEStepEndHandler: ODEStepEndHandler): ...
+    def __init__(self, oDEStepEndHandler: typing.Union[ODEStepEndHandler, typing.Callable]): ...
     def doEvent(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative) -> EventOccurrence:
         """
             Notify the user's listener of the event. The event occurs wholly within this method call including a call to

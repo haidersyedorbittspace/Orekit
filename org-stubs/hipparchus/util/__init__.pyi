@@ -4718,7 +4718,7 @@ class Incrementor:
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, int: int, maxCountExceededCallback: 'Incrementor.MaxCountExceededCallback'): ...
+    def __init__(self, int: int, maxCountExceededCallback: typing.Union['Incrementor.MaxCountExceededCallback', typing.Callable]): ...
     @typing.overload
     def canIncrement(self) -> bool:
         """
@@ -4803,7 +4803,7 @@ class Incrementor:
         
         """
         ...
-    def withCallback(self, maxCountExceededCallback: 'Incrementor.MaxCountExceededCallback') -> 'Incrementor':
+    def withCallback(self, maxCountExceededCallback: typing.Union['Incrementor.MaxCountExceededCallback', typing.Callable]) -> 'Incrementor':
         """
             Creates a new instance with a given callback. The counter is reset to 0.
         
@@ -4927,7 +4927,7 @@ class IterationManager:
     @typing.overload
     def __init__(self, int: int): ...
     @typing.overload
-    def __init__(self, int: int, maxCountExceededCallback: Incrementor.MaxCountExceededCallback): ...
+    def __init__(self, int: int, maxCountExceededCallback: typing.Union[Incrementor.MaxCountExceededCallback, typing.Callable]): ...
     def addIterationListener(self, iterationListener: IterationListener) -> None:
         """
             Attaches a listener to this manager.

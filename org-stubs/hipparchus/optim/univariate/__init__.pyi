@@ -114,7 +114,7 @@ class BracketFinder:
         
         """
         ...
-    def search(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction, goalType: org.hipparchus.optim.nonlinear.scalar.GoalType, double: float, double2: float) -> None:
+    def search(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable], goalType: org.hipparchus.optim.nonlinear.scalar.GoalType, double: float, double2: float) -> None:
         """
             Search new points that bracket a local optimum of the function.
         
@@ -227,7 +227,7 @@ class UnivariateObjectiveFunction(org.hipparchus.optim.OptimizationData):
     
         Scalar function to be optimized.
     """
-    def __init__(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction): ...
+    def __init__(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]): ...
     def getObjectiveFunction(self) -> org.hipparchus.analysis.UnivariateFunction:
         """
             Gets the function to be optimized.
@@ -339,7 +339,7 @@ class BrentOptimizer(UnivariateOptimizer):
     @typing.overload
     def __init__(self, double: float, double2: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, convergenceChecker: org.hipparchus.optim.ConvergenceChecker[UnivariatePointValuePair]): ...
+    def __init__(self, double: float, double2: float, convergenceChecker: typing.Union[org.hipparchus.optim.ConvergenceChecker[UnivariatePointValuePair], typing.Callable[[int, UnivariatePointValuePair, UnivariatePointValuePair], bool]]): ...
 
 class MultiStartUnivariateOptimizer(UnivariateOptimizer):
     """

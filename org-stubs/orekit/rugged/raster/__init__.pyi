@@ -84,7 +84,7 @@ class TilesCache(typing.Generic[_TilesCache__T]):
     
         Beware, this cache is *not* thread-safe!
     """
-    def __init__(self, tileFactory: TileFactory[_TilesCache__T], tileUpdater: TileUpdater, int: int): ...
+    def __init__(self, tileFactory: typing.Union[TileFactory[_TilesCache__T], typing.Callable[[], _TilesCache__T]], tileUpdater: typing.Union[TileUpdater, typing.Callable], int: int): ...
     def getTile(self, double: float, double2: float) -> _TilesCache__T:
         """
             Get the tile covering a ground point.

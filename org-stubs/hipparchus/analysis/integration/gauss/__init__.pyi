@@ -65,7 +65,7 @@ class FieldGaussIntegrator(typing.Generic[_FieldGaussIntegrator__T]):
         
         """
         ...
-    def integrate(self, calculusFieldUnivariateFunction: org.hipparchus.analysis.CalculusFieldUnivariateFunction[_FieldGaussIntegrator__T]) -> _FieldGaussIntegrator__T: ...
+    def integrate(self, calculusFieldUnivariateFunction: typing.Union[org.hipparchus.analysis.CalculusFieldUnivariateFunction[_FieldGaussIntegrator__T], typing.Callable[[_FieldGaussIntegrator__T], _FieldGaussIntegrator__T]]) -> _FieldGaussIntegrator__T: ...
 
 _FieldGaussIntegratorFactory__T = typing.TypeVar('_FieldGaussIntegratorFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldGaussIntegratorFactory(typing.Generic[_FieldGaussIntegratorFactory__T]):
@@ -146,7 +146,7 @@ class GaussIntegrator:
         
         """
         ...
-    def integrate(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> float:
+    def integrate(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> float:
         """
             Returns an estimate of the integral of :code:`f(x) * w(x)`, where :code:`w` is a weight function that depends on the
             actual flavor of the Gauss integration scheme. The algorithm uses the points and associated weights, as passed to the
@@ -311,7 +311,7 @@ class SymmetricFieldGaussIntegrator(FieldGaussIntegrator[_SymmetricFieldGaussInt
     def __init__(self, tArray: typing.Union[typing.List[_SymmetricFieldGaussIntegrator__T], jpype.JArray], tArray2: typing.Union[typing.List[_SymmetricFieldGaussIntegrator__T], jpype.JArray]): ...
     @typing.overload
     def __init__(self, pair: org.hipparchus.util.Pair[typing.Union[typing.List[_SymmetricFieldGaussIntegrator__T], jpype.JArray], typing.Union[typing.List[_SymmetricFieldGaussIntegrator__T], jpype.JArray]]): ...
-    def integrate(self, calculusFieldUnivariateFunction: org.hipparchus.analysis.CalculusFieldUnivariateFunction[_SymmetricFieldGaussIntegrator__T]) -> _SymmetricFieldGaussIntegrator__T: ...
+    def integrate(self, calculusFieldUnivariateFunction: typing.Union[org.hipparchus.analysis.CalculusFieldUnivariateFunction[_SymmetricFieldGaussIntegrator__T], typing.Callable[[_SymmetricFieldGaussIntegrator__T], _SymmetricFieldGaussIntegrator__T]]) -> _SymmetricFieldGaussIntegrator__T: ...
 
 class SymmetricGaussIntegrator(GaussIntegrator):
     """
@@ -324,7 +324,7 @@ class SymmetricGaussIntegrator(GaussIntegrator):
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
     def __init__(self, pair: org.hipparchus.util.Pair[typing.Union[typing.List[float], jpype.JArray], typing.Union[typing.List[float], jpype.JArray]]): ...
-    def integrate(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> float:
+    def integrate(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> float:
         """
             Returns an estimate of the integral of :code:`f(x) * w(x)`, where :code:`w` is a weight function that depends on the
             actual flavor of the Gauss integration scheme. The algorithm uses the points and associated weights, as passed to the
@@ -356,7 +356,7 @@ class ConvertingRuleFactory(AbstractRuleFactory, typing.Generic[_ConvertingRuleF
         Since:
             2.0
     """
-    def __init__(self, fieldRuleFactory: FieldRuleFactory[_ConvertingRuleFactory__T]): ...
+    def __init__(self, fieldRuleFactory: typing.Union[FieldRuleFactory[_ConvertingRuleFactory__T], typing.Callable[[int], org.hipparchus.util.Pair[typing.MutableSequence[org.hipparchus.FieldElement], typing.MutableSequence[org.hipparchus.FieldElement]]]]): ...
 
 _FieldHermiteRuleFactory__T = typing.TypeVar('_FieldHermiteRuleFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldHermiteRuleFactory(FieldAbstractRuleFactory[_FieldHermiteRuleFactory__T], typing.Generic[_FieldHermiteRuleFactory__T]):

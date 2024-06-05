@@ -4,5 +4,7 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_data
 setup_orekit_data(from_pip_library=True)
 
-from org.orekit.utils import Constants
-assert(Constants.WGS84_EARTH_EQUATORIAL_RADIUS == 6378137.0)
+from org.orekit.time import TimeScalesFactory  # noqa: E402
+utc = TimeScalesFactory.getUTC()
+last_leap_second = utc.getLastKnownLeapSecond()
+assert last_leap_second.getComponents(utc).getDate().getYear() >= 2016

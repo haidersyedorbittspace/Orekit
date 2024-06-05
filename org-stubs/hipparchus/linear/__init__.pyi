@@ -2424,7 +2424,7 @@ class RealVector:
         """
         ...
     def iterator(self) -> java.util.Iterator['RealVector.Entry']: ...
-    def map(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> 'RealVector':
+    def map(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> 'RealVector':
         """
             Acts as if implemented as:
         
@@ -2548,7 +2548,7 @@ class RealVector:
         
         """
         ...
-    def mapToSelf(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> 'RealVector':
+    def mapToSelf(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> 'RealVector':
         """
             Acts as if it is implemented as:
         
@@ -3919,7 +3919,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
         """
         ...
-    def map(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> 'ArrayRealVector':
+    def map(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> 'ArrayRealVector':
         """
             Acts as if implemented as:
         
@@ -4006,7 +4006,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
         """
         ...
-    def mapToSelf(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> 'ArrayRealVector':
+    def mapToSelf(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> 'ArrayRealVector':
         """
             Acts as if it is implemented as:
         
@@ -5116,7 +5116,7 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
     @typing.overload
     def getSubMatrix(self, intArray: typing.Union[typing.List[int], jpype.JArray], intArray2: typing.Union[typing.List[int], jpype.JArray]) -> 'RealMatrix': ...
     def getTrace(self) -> float: ...
-    def map(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> 'RealMatrix':
+    def map(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> 'RealMatrix':
         """
             Acts as if implemented as:
         
@@ -5139,7 +5139,7 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
         
         """
         ...
-    def mapToSelf(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> 'RealMatrix':
+    def mapToSelf(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> 'RealMatrix':
         """
             Replace each entry by the result of applying the function to it.
         

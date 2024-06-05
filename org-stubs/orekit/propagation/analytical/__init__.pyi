@@ -38,7 +38,7 @@ class AbstractAnalyticalGradientConverter(org.orekit.propagation.integration.Abs
     @typing.overload
     def getState(self) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
     @typing.overload
-    def getState(self, parameterDriversProvider: org.orekit.utils.ParameterDriversProvider) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
+    def getState(self, parameterDriversProvider: typing.Union[org.orekit.utils.ParameterDriversProvider, typing.Callable]) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
 
 class AbstractAnalyticalMatricesHarvester(org.orekit.propagation.AbstractMatricesHarvester, org.orekit.propagation.AdditionalStateProvider):
     """
@@ -366,7 +366,7 @@ class AdapterPropagator(AbstractAnalyticalPropagator):
             :class:`~org.orekit.propagation.Propagator`, :class:`~org.orekit.forces.maneuvers.SmallManeuverAnalyticalModel`
     """
     def __init__(self, propagator: org.orekit.propagation.Propagator): ...
-    def addEffect(self, differentialEffect: 'AdapterPropagator.DifferentialEffect') -> None:
+    def addEffect(self, differentialEffect: typing.Union['AdapterPropagator.DifferentialEffect', typing.Callable]) -> None:
         """
             Add a differential effect.
         
@@ -1647,9 +1647,9 @@ class J2DifferentialEffect(AdapterPropagator.DifferentialEffect):
     @typing.overload
     def __init__(self, orbit: org.orekit.orbits.Orbit, orbit2: org.orekit.orbits.Orbit, boolean: bool, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
     @typing.overload
-    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, differentialEffect: AdapterPropagator.DifferentialEffect, boolean: bool, double: float, double2: float, double3: float): ...
+    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, differentialEffect: typing.Union[AdapterPropagator.DifferentialEffect, typing.Callable], boolean: bool, double: float, double2: float, double3: float): ...
     @typing.overload
-    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, differentialEffect: AdapterPropagator.DifferentialEffect, boolean: bool, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
+    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, differentialEffect: typing.Union[AdapterPropagator.DifferentialEffect, typing.Callable], boolean: bool, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
     @typing.overload
     def apply(self, orbit: org.orekit.orbits.Orbit) -> org.orekit.orbits.Orbit:
         """

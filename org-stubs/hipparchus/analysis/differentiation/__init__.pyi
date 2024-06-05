@@ -1688,7 +1688,7 @@ class FieldTaylorMap(typing.Generic[_FieldTaylorMap__T]):
         
         """
         ...
-    def invert(self, fieldMatrixDecomposer: org.hipparchus.linear.FieldMatrixDecomposer[_FieldTaylorMap__T]) -> 'FieldTaylorMap'[_FieldTaylorMap__T]: ...
+    def invert(self, fieldMatrixDecomposer: typing.Union[org.hipparchus.linear.FieldMatrixDecomposer[_FieldTaylorMap__T], typing.Callable[[org.hipparchus.linear.FieldMatrix[org.hipparchus.FieldElement]], org.hipparchus.linear.FieldDecompositionSolver[org.hipparchus.FieldElement]]]) -> 'FieldTaylorMap'[_FieldTaylorMap__T]: ...
     @typing.overload
     def value(self, *double: float) -> typing.MutableSequence[_FieldTaylorMap__T]:
         """
@@ -3165,7 +3165,7 @@ class TaylorMap:
         
         """
         ...
-    def invert(self, matrixDecomposer: org.hipparchus.linear.MatrixDecomposer) -> 'TaylorMap':
+    def invert(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]) -> 'TaylorMap':
         """
             Invert the instance.
         
@@ -3412,7 +3412,7 @@ class UnivariateFunctionDifferentiator:
     
         Interface defining the function differentiation operation.
     """
-    def differentiate(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> UnivariateDifferentiableFunction:
+    def differentiate(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> UnivariateDifferentiableFunction:
         """
             Create an implementation of a :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction` from a
             regular :class:`~org.hipparchus.analysis.UnivariateFunction`.
@@ -3433,7 +3433,7 @@ class UnivariateMatrixFunctionDifferentiator:
     
         Interface defining the function differentiation operation.
     """
-    def differentiate(self, univariateMatrixFunction: org.hipparchus.analysis.UnivariateMatrixFunction) -> UnivariateDifferentiableMatrixFunction:
+    def differentiate(self, univariateMatrixFunction: typing.Union[org.hipparchus.analysis.UnivariateMatrixFunction, typing.Callable]) -> UnivariateDifferentiableMatrixFunction:
         """
             Create an implementation of a :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableMatrixFunction`
             from a regular :class:`~org.hipparchus.analysis.UnivariateMatrixFunction`.
@@ -3454,7 +3454,7 @@ class UnivariateVectorFunctionDifferentiator:
     
         Interface defining the function differentiation operation.
     """
-    def differentiate(self, univariateVectorFunction: org.hipparchus.analysis.UnivariateVectorFunction) -> UnivariateDifferentiableVectorFunction:
+    def differentiate(self, univariateVectorFunction: typing.Union[org.hipparchus.analysis.UnivariateVectorFunction, typing.Callable]) -> UnivariateDifferentiableVectorFunction:
         """
             Create an implementation of a :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableVectorFunction`
             from a regular :class:`~org.hipparchus.analysis.UnivariateVectorFunction`.
@@ -5254,7 +5254,7 @@ class FiniteDifferencesDifferentiator(UnivariateFunctionDifferentiator, Univaria
     @typing.overload
     def __init__(self, int: int, double: float, double2: float, double3: float): ...
     @typing.overload
-    def differentiate(self, univariateFunction: org.hipparchus.analysis.UnivariateFunction) -> UnivariateDifferentiableFunction:
+    def differentiate(self, univariateFunction: typing.Union[org.hipparchus.analysis.UnivariateFunction, typing.Callable]) -> UnivariateDifferentiableFunction:
         """
             Create an implementation of a :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction` from a
             regular :class:`~org.hipparchus.analysis.UnivariateFunction`.
@@ -5311,9 +5311,9 @@ class FiniteDifferencesDifferentiator(UnivariateFunctionDifferentiator, Univaria
         """
         ...
     @typing.overload
-    def differentiate(self, univariateMatrixFunction: org.hipparchus.analysis.UnivariateMatrixFunction) -> UnivariateDifferentiableMatrixFunction: ...
+    def differentiate(self, univariateMatrixFunction: typing.Union[org.hipparchus.analysis.UnivariateMatrixFunction, typing.Callable]) -> UnivariateDifferentiableMatrixFunction: ...
     @typing.overload
-    def differentiate(self, univariateVectorFunction: org.hipparchus.analysis.UnivariateVectorFunction) -> UnivariateDifferentiableVectorFunction: ...
+    def differentiate(self, univariateVectorFunction: typing.Union[org.hipparchus.analysis.UnivariateVectorFunction, typing.Callable]) -> UnivariateDifferentiableVectorFunction: ...
     def getNbPoints(self) -> int:
         """
             Get the number of points to use.

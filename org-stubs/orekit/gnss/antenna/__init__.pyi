@@ -149,7 +149,7 @@ class FrequencyPattern:
     
     
     """
-    def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, phaseCenterVariationFunction: 'PhaseCenterVariationFunction'): ...
+    def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, phaseCenterVariationFunction: typing.Union['PhaseCenterVariationFunction', typing.Callable]): ...
     def getEccentricities(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the phase center eccentricities.

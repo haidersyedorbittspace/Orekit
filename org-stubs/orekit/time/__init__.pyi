@@ -32,7 +32,7 @@ class ChronologicalComparator(java.util.Comparator['TimeStamped'], java.io.Seria
             :class:`~org.orekit.time.AbsoluteDate`, :class:`~org.orekit.time.TimeStamped`, :meth:`~serialized`
     """
     def __init__(self): ...
-    def compare(self, timeStamped: 'TimeStamped', timeStamped2: 'TimeStamped') -> int:
+    def compare(self, timeStamped: typing.Union['TimeStamped', typing.Callable], timeStamped2: typing.Union['TimeStamped', typing.Callable]) -> int:
         """
             Compare two time-stamped instances.
         
@@ -677,7 +677,7 @@ class FieldChronologicalComparator(java.util.Comparator['FieldTimeStamped'[_Fiel
             :class:`~org.orekit.time.FieldAbsoluteDate`, :class:`~org.orekit.time.FieldTimeStamped`, :meth:`~serialized`
     """
     def __init__(self): ...
-    def compare(self, fieldTimeStamped: 'FieldTimeStamped'[_FieldChronologicalComparator__KK], fieldTimeStamped2: 'FieldTimeStamped'[_FieldChronologicalComparator__KK]) -> int: ...
+    def compare(self, fieldTimeStamped: typing.Union['FieldTimeStamped'[_FieldChronologicalComparator__KK], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]], fieldTimeStamped2: typing.Union['FieldTimeStamped'[_FieldChronologicalComparator__KK], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> int: ...
 
 _FieldTimeInterpolator__T = typing.TypeVar('_FieldTimeInterpolator__T', bound='FieldTimeStamped')  # <T>
 _FieldTimeInterpolator__KK = typing.TypeVar('_FieldTimeInterpolator__KK', bound=org.hipparchus.CalculusFieldElement)  # <KK>
@@ -753,7 +753,7 @@ class FieldTimeStamped(typing.Generic[_FieldTimeStamped__T]):
             :class:`~org.orekit.time.AbsoluteDate`, :class:`~org.orekit.time.ChronologicalComparator`,
             :class:`~org.orekit.utils.TimeStampedCache`
     """
-    def durationFrom(self, fieldTimeStamped: 'FieldTimeStamped'[_FieldTimeStamped__T]) -> _FieldTimeStamped__T: ...
+    def durationFrom(self, fieldTimeStamped: typing.Union['FieldTimeStamped'[_FieldTimeStamped__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> _FieldTimeStamped__T: ...
     def getDate(self) -> 'FieldAbsoluteDate'[_FieldTimeStamped__T]: ...
 
 class Month(java.lang.Enum['Month']):
@@ -1911,7 +1911,7 @@ class TimeScalesFactory(java.io.Serializable):
     @staticmethod
     def addDefaultUTCTAIOffsetsLoaders() -> None: ...
     @staticmethod
-    def addUTCTAIOffsetsLoader(uTCTAIOffsetsLoader: 'UTCTAIOffsetsLoader') -> None: ...
+    def addUTCTAIOffsetsLoader(uTCTAIOffsetsLoader: typing.Union['UTCTAIOffsetsLoader', typing.Callable]) -> None: ...
     @staticmethod
     def clearUTCTAIOffsetsLoaders() -> None: ...
     @staticmethod
@@ -1996,7 +1996,7 @@ class TimeStamped:
             :class:`~org.orekit.time.AbsoluteDate`, :class:`~org.orekit.time.ChronologicalComparator`,
             :class:`~org.orekit.utils.TimeStampedCache`
     """
-    def durationFrom(self, timeStamped: 'TimeStamped') -> float:
+    def durationFrom(self, timeStamped: typing.Union['TimeStamped', typing.Callable]) -> float:
         """
             Compute the physically elapsed duration between two instants.
         
@@ -2440,7 +2440,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
     @staticmethod
     def createMJDDate(int: int, double: float, timeScale: TimeScale) -> 'AbsoluteDate': ...
     @typing.overload
-    def durationFrom(self, timeStamped: TimeStamped) -> float:
+    def durationFrom(self, timeStamped: typing.Union[TimeStamped, typing.Callable]) -> float:
         """
             Compute the physically elapsed duration between two instants.
         
@@ -2590,7 +2590,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         
         """
         ...
-    def isAfter(self, timeStamped: TimeStamped) -> bool:
+    def isAfter(self, timeStamped: typing.Union[TimeStamped, typing.Callable]) -> bool:
         """
             Check if the instance represents a time that is strictly after another.
         
@@ -2609,7 +2609,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         
         """
         ...
-    def isAfterOrEqualTo(self, timeStamped: TimeStamped) -> bool:
+    def isAfterOrEqualTo(self, timeStamped: typing.Union[TimeStamped, typing.Callable]) -> bool:
         """
             Check if the instance represents a time that is after or equal to another.
         
@@ -2628,7 +2628,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         
         """
         ...
-    def isBefore(self, timeStamped: TimeStamped) -> bool:
+    def isBefore(self, timeStamped: typing.Union[TimeStamped, typing.Callable]) -> bool:
         """
             Check if the instance represents a time that is strictly before another.
         
@@ -2647,7 +2647,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         
         """
         ...
-    def isBeforeOrEqualTo(self, timeStamped: TimeStamped) -> bool:
+    def isBeforeOrEqualTo(self, timeStamped: typing.Union[TimeStamped, typing.Callable]) -> bool:
         """
             Check if the instance represents a time that is before or equal to another.
         
@@ -2666,7 +2666,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         
         """
         ...
-    def isBetween(self, timeStamped: TimeStamped, timeStamped2: TimeStamped) -> bool:
+    def isBetween(self, timeStamped: typing.Union[TimeStamped, typing.Callable], timeStamped2: typing.Union[TimeStamped, typing.Callable]) -> bool:
         """
             Check if the instance represents a time that is strictly between two others representing the boundaries of a time span.
             The two boundaries can be provided in any order: in other words, whether :code:`boundary` represents a time that is
@@ -2688,7 +2688,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         
         """
         ...
-    def isBetweenOrEqualTo(self, timeStamped: TimeStamped, timeStamped2: TimeStamped) -> bool:
+    def isBetweenOrEqualTo(self, timeStamped: typing.Union[TimeStamped, typing.Callable], timeStamped2: typing.Union[TimeStamped, typing.Callable]) -> bool:
         """
             Check if the instance represents a time that is between two others representing the boundaries of a time span, or equal
             to one of them. The two boundaries can be provided in any order: in other words, whether :code:`boundary` represents a
@@ -2710,7 +2710,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         
         """
         ...
-    def isCloseTo(self, timeStamped: TimeStamped, double: float) -> bool:
+    def isCloseTo(self, timeStamped: typing.Union[TimeStamped, typing.Callable], double: float) -> bool:
         """
             Check if the instance time is close to another.
         
@@ -2730,7 +2730,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         
         """
         ...
-    def isEqualTo(self, timeStamped: TimeStamped) -> bool:
+    def isEqualTo(self, timeStamped: typing.Union[TimeStamped, typing.Callable]) -> bool:
         """
             Check if the instance represents the same time as another.
         
@@ -6270,7 +6270,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
         """
         ...
     @typing.overload
-    def durationFrom(self, fieldTimeStamped: FieldTimeStamped[_FieldAbsoluteDate__T]) -> _FieldAbsoluteDate__T:
+    def durationFrom(self, fieldTimeStamped: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> _FieldAbsoluteDate__T:
         """
             Compute the physically elapsed duration between two instants.
         
@@ -6496,14 +6496,14 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
         
         """
         ...
-    def isAfter(self, fieldTimeStamped: FieldTimeStamped[_FieldAbsoluteDate__T]) -> bool: ...
-    def isAfterOrEqualTo(self, fieldTimeStamped: FieldTimeStamped[_FieldAbsoluteDate__T]) -> bool: ...
-    def isBefore(self, fieldTimeStamped: FieldTimeStamped[_FieldAbsoluteDate__T]) -> bool: ...
-    def isBeforeOrEqualTo(self, fieldTimeStamped: FieldTimeStamped[_FieldAbsoluteDate__T]) -> bool: ...
-    def isBetween(self, fieldTimeStamped: FieldTimeStamped[_FieldAbsoluteDate__T], fieldTimeStamped2: FieldTimeStamped[_FieldAbsoluteDate__T]) -> bool: ...
-    def isBetweenOrEqualTo(self, fieldTimeStamped: FieldTimeStamped[_FieldAbsoluteDate__T], fieldTimeStamped2: FieldTimeStamped[_FieldAbsoluteDate__T]) -> bool: ...
-    def isCloseTo(self, fieldTimeStamped: FieldTimeStamped[_FieldAbsoluteDate__T], double: float) -> bool: ...
-    def isEqualTo(self, fieldTimeStamped: FieldTimeStamped[_FieldAbsoluteDate__T]) -> bool: ...
+    def isAfter(self, fieldTimeStamped: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> bool: ...
+    def isAfterOrEqualTo(self, fieldTimeStamped: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> bool: ...
+    def isBefore(self, fieldTimeStamped: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> bool: ...
+    def isBeforeOrEqualTo(self, fieldTimeStamped: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> bool: ...
+    def isBetween(self, fieldTimeStamped: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]], fieldTimeStamped2: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> bool: ...
+    def isBetweenOrEqualTo(self, fieldTimeStamped: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]], fieldTimeStamped2: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> bool: ...
+    def isCloseTo(self, fieldTimeStamped: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]], double: float) -> bool: ...
+    def isEqualTo(self, fieldTimeStamped: typing.Union[FieldTimeStamped[_FieldAbsoluteDate__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> bool: ...
     def offsetFrom(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldAbsoluteDate__T], timeScale: TimeScale) -> _FieldAbsoluteDate__T: ...
     @typing.overload
     def parseCCSDSCalendarSegmentedTimeCode(self, byte: int, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes]) -> 'FieldAbsoluteDate'[_FieldAbsoluteDate__T]: ...
@@ -6768,7 +6768,7 @@ class LazyLoadedTimeScales(AbstractTimeScales):
         
         """
         ...
-    def addUTCTAIOffsetsLoader(self, uTCTAIOffsetsLoader: UTCTAIOffsetsLoader) -> None:
+    def addUTCTAIOffsetsLoader(self, uTCTAIOffsetsLoader: typing.Union[UTCTAIOffsetsLoader, typing.Callable]) -> None:
         """
             Add a loader for UTC-TAI offsets history files.
         

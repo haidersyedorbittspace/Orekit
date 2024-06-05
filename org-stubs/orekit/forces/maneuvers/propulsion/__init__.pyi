@@ -225,7 +225,7 @@ class ThrustDirectionAndAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
         """
         ...
     @staticmethod
-    def buildFromDirectionInFrame(frame: org.orekit.frames.Frame, thrustDirectionProvider: 'ThrustDirectionProvider', vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> 'ThrustDirectionAndAttitudeProvider':
+    def buildFromDirectionInFrame(frame: org.orekit.frames.Frame, thrustDirectionProvider: typing.Union['ThrustDirectionProvider', typing.Callable], vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> 'ThrustDirectionAndAttitudeProvider':
         """
             Build a ThrustDirectionAndAttitudeProvider by a variable direction in a custom frame.
         
@@ -241,7 +241,7 @@ class ThrustDirectionAndAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
         """
         ...
     @staticmethod
-    def buildFromDirectionInLOF(lOF: org.orekit.frames.LOF, thrustDirectionProvider: 'ThrustDirectionProvider', vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> 'ThrustDirectionAndAttitudeProvider':
+    def buildFromDirectionInLOF(lOF: org.orekit.frames.LOF, thrustDirectionProvider: typing.Union['ThrustDirectionProvider', typing.Callable], vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> 'ThrustDirectionAndAttitudeProvider':
         """
             Build a ThrustDirectionAndAttitudeProvider by a variable direction in a Local Orbital Frame.
         
@@ -273,7 +273,7 @@ class ThrustDirectionAndAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
         ...
     _getAttitude_1__T = typing.TypeVar('_getAttitude_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getAttitude(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.attitudes.Attitude:
+    def getAttitude(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.attitudes.Attitude:
         """
             Compute the attitude corresponding to an orbital state.
         
@@ -291,7 +291,7 @@ class ThrustDirectionAndAttitudeProvider(org.orekit.attitudes.AttitudeProvider):
         """
         ...
     @typing.overload
-    def getAttitude(self, fieldPVCoordinatesProvider: org.orekit.utils.FieldPVCoordinatesProvider[_getAttitude_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getAttitude_1__T], frame: org.orekit.frames.Frame) -> org.orekit.attitudes.FieldAttitude[_getAttitude_1__T]:
+    def getAttitude(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getAttitude_1__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getAttitude_1__T], frame: org.orekit.frames.Frame) -> org.orekit.attitudes.FieldAttitude[_getAttitude_1__T]:
         """
             Compute the attitude corresponding to an orbital state.
         
@@ -339,7 +339,7 @@ class ThrustDirectionProvider:
         Since:
             10.2
     """
-    def computeThrustDirection(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def computeThrustDirection(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Compute the thrust direction corresponding to an orbital state.
         
@@ -365,7 +365,7 @@ class ConstantThrustDirectionProvider(ThrustDirectionProvider):
             10.2
     """
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
-    def computeThrustDirection(self, pVCoordinatesProvider: org.orekit.utils.PVCoordinatesProvider, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def computeThrustDirection(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Description copied from
             interface: :meth:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionProvider.computeThrustDirection`

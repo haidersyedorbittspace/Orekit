@@ -6,17 +6,18 @@ Importing this file will automatically implement the changes.
 
 """
 
-import datetime, math
+import datetime
 import orekit_jpype
 
 
 from jpype._jcustomizer import JImplementationFor, JConversion
-import jpype, _jpype
+import _jpype
 
-from jpype import JArray, JDouble
+from jpype.types import JArray, JDouble
 
-from org.orekit.time import TimeScalesFactory, AbsoluteDate
 from orekit_jpype.pyhelpers import absolutedate_to_datetime, datetime_to_absolutedate
+
+import numpy as np
 
 import os
 dirpath = os.path.dirname(os.path.abspath(__file__))
@@ -46,22 +47,7 @@ class _JAbsoluteDate(object):
         Returns: The AbsoluteDate as a Python datetime
 
         """
-        # offset = self.durationFrom(AbsoluteDate.JAVA_EPOCH)
-        utc = TimeScalesFactory.getUTC()
-        or_comp = self.getComponents(utc)
-        or_date = or_comp.getDate()
-        or_time = or_comp.getTime()
-        seconds = or_time.getSecond()
-        return datetime.datetime(or_date.getYear(),
-                                 or_date.getMonth(),
-                                 or_date.getDay(),
-                                 or_time.getHour(),
-                                 or_time.getMinute(),
-                                 int(math.floor(seconds)),
-                                 int(1000000.0 * (seconds - math.floor(seconds))))
-
-try:
-    import numpy as np
+        return absolutedate_to_datetime(self)
 
     @JImplementationFor("double[][]")
     class _JDouble2DArray(object):
@@ -76,28 +62,23 @@ try:
             return np.array(self)
 
         def __repr__(self):
-            return f"<{self.getClass().getSimpleName()}: {np.array(self).__str__()}>"
+            np_2darray_prettier = str(self.to_numpy()).replace('\n', ',')
+            return f"<{self.getClass().getSimpleName()}: {np_2darray_prettier}>"
 
-except ImportError:
-    pass
+    @JImplementationFor("double[]")
+    class _JDoubleArray(object):
+        def to_numpy(self):
+            """
+            Get the Java Double Array as a Python numpy array
+            Returns: the Double Array as numpy array
+            """
+            return np.array(self)
 
-# @JImplementationFor("double[]")
-# class _JDoubleArray(object):
-#
-#     def to_numpy(self):
-#         """
-#         Get the Java Double Array as a Python numpy array
-#
-#         Returns: the Double Array as numpy array
-#
-#         """
-#         return np.array(self)
-#
-#    def __repr__(self):
-#        return f"<{self.getClass().getSimpleName()}: {np.array(self).__str__()}>"
+        def __repr__(self):
+            return f"<{self.getClass().getSimpleName()}: {self.to_numpy()}>"
 
 
 # Conversions
 @JConversion("org.orekit.time.AbsoluteDate", instanceof=datetime.datetime)
 def _JADConversion(jcls, obj):
-    return datetime_to_absolutedate(obj)  # AbsoluteDate.JAVA_EPOCH.shiftedBy(obj.replace(tzinfo=datetime.timezone.utc).timestamp())
+    return datetime_to_absolutedate(obj)

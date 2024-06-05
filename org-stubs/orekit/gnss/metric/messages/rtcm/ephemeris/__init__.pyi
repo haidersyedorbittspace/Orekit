@@ -43,7 +43,7 @@ class RtcmEphemerisData(org.orekit.gnss.metric.messages.rtcm.RtcmData):
         
         """
         ...
-    def setAccuracyProvider(self, accuracyProvider: org.orekit.gnss.metric.messages.common.AccuracyProvider) -> None:
+    def setAccuracyProvider(self, accuracyProvider: typing.Union[org.orekit.gnss.metric.messages.common.AccuracyProvider, typing.Callable]) -> None:
         """
             Set the accuracy provider of the ephemeris message.
         

@@ -31,7 +31,7 @@ class AbstractMessageParser(org.orekit.files.ccsds.utils.lexical.MessageParser[_
         Since:
             11.0
     """
-    def anticipateNext(self, processingState: 'ProcessingState') -> None:
+    def anticipateNext(self, processingState: typing.Union['ProcessingState', typing.Callable]) -> None:
         """
             Anticipate what next processing state should be.
         
@@ -121,7 +121,7 @@ class AbstractMessageParser(org.orekit.files.ccsds.utils.lexical.MessageParser[_
         
         """
         ...
-    def setFallback(self, processingState: 'ProcessingState') -> None:
+    def setFallback(self, processingState: typing.Union['ProcessingState', typing.Callable]) -> None:
         """
             Set fallback processing state.
         

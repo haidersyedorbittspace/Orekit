@@ -1056,7 +1056,7 @@ class RuggedBuilder:
         
         """
         ...
-    def setDigitalElevationModel(self, tileUpdater: org.orekit.rugged.raster.TileUpdater, int: int) -> 'RuggedBuilder':
+    def setDigitalElevationModel(self, tileUpdater: typing.Union[org.orekit.rugged.raster.TileUpdater, typing.Callable], int: int) -> 'RuggedBuilder':
         """
             Set the user-provided :class:`~org.orekit.rugged.raster.TileUpdater`.
         

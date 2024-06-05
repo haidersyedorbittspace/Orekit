@@ -508,7 +508,7 @@ class ConvergenceCheckerAndMultiplexer(ConvergenceChecker[_ConvergenceCheckerAnd
         Since:
             2.1
     """
-    def __init__(self, list: java.util.List[ConvergenceChecker[_ConvergenceCheckerAndMultiplexer__P]]): ...
+    def __init__(self, list: java.util.List[typing.Union[ConvergenceChecker[_ConvergenceCheckerAndMultiplexer__P], typing.Callable[[int, _ConvergenceCheckerAndMultiplexer__P, _ConvergenceCheckerAndMultiplexer__P], bool]]]): ...
     def converged(self, int: int, p: _ConvergenceCheckerAndMultiplexer__P, p2: _ConvergenceCheckerAndMultiplexer__P) -> bool:
         """
             Check if the optimization algorithm has converged.
@@ -542,7 +542,7 @@ class ConvergenceCheckerOrMultiplexer(ConvergenceChecker[_ConvergenceCheckerOrMu
         Since:
             2.1
     """
-    def __init__(self, list: java.util.List[ConvergenceChecker[_ConvergenceCheckerOrMultiplexer__P]]): ...
+    def __init__(self, list: java.util.List[typing.Union[ConvergenceChecker[_ConvergenceCheckerOrMultiplexer__P], typing.Callable[[int, _ConvergenceCheckerOrMultiplexer__P, _ConvergenceCheckerOrMultiplexer__P], bool]]]): ...
     def converged(self, int: int, p: _ConvergenceCheckerOrMultiplexer__P, p2: _ConvergenceCheckerOrMultiplexer__P) -> bool:
         """
             Check if the optimization algorithm has converged.
@@ -701,7 +701,7 @@ class BaseMultiStartMultivariateOptimizer(BaseMultivariateOptimizer[_BaseMultiSt
         This class wraps an optimizer in order to use it several times in turn with different starting points (trying to avoid
         being trapped in a local extremum when looking for a global one). *It is not a "user" class.*
     """
-    def __init__(self, baseMultivariateOptimizer: BaseMultivariateOptimizer[_BaseMultiStartMultivariateOptimizer__P], int: int, randomVectorGenerator: org.hipparchus.random.RandomVectorGenerator): ...
+    def __init__(self, baseMultivariateOptimizer: BaseMultivariateOptimizer[_BaseMultiStartMultivariateOptimizer__P], int: int, randomVectorGenerator: typing.Union[org.hipparchus.random.RandomVectorGenerator, typing.Callable]): ...
     def getEvaluations(self) -> int:
         """
             Gets the number of evaluations of the objective function. The number of evaluations corresponds to the last call to the

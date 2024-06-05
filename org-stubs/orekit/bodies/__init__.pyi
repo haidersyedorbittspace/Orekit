@@ -756,7 +756,7 @@ class CelestialBodyFactory:
     
     """
     @staticmethod
-    def addCelestialBodyLoader(string: str, celestialBodyLoader: 'CelestialBodyLoader') -> None: ...
+    def addCelestialBodyLoader(string: str, celestialBodyLoader: typing.Union['CelestialBodyLoader', typing.Callable]) -> None: ...
     @typing.overload
     @staticmethod
     def addDefaultCelestialBodyLoader(string: str) -> None: ...
@@ -1785,7 +1785,7 @@ class LazyLoadedCelestialBodies(CelestialBodies):
             :class:`~org.orekit.bodies.CelestialBodyFactory`
     """
     def __init__(self, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScales: org.orekit.time.TimeScales, frame: org.orekit.frames.Frame): ...
-    def addCelestialBodyLoader(self, string: str, celestialBodyLoader: CelestialBodyLoader) -> None:
+    def addCelestialBodyLoader(self, string: str, celestialBodyLoader: typing.Union[CelestialBodyLoader, typing.Callable]) -> None:
         """
             Add a loader for celestial bodies.
         

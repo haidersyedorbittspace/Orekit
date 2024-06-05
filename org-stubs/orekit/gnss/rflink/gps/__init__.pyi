@@ -128,7 +128,7 @@ class SubFrame:
         """
         ...
     @staticmethod
-    def parse(encodedMessage: org.orekit.gnss.metric.parser.EncodedMessage) -> 'SubFrame':
+    def parse(encodedMessage: typing.Union[org.orekit.gnss.metric.parser.EncodedMessage, typing.Callable]) -> 'SubFrame':
         """
             Builder for sub-frames.
         

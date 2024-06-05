@@ -1,5 +1,3 @@
-from .orekit_jpype import initVM
+from .orekit_jpype import initVM  # noqa: F401
 
-from jpype import JArray, JDouble
-
-# JArray_double = JArray(JDouble)
+from jpype import JArray, JDouble  # noqa: F401
