@@ -116,6 +116,10 @@ s
                   Will try to load Orekit data using the folder or filename {filename}""")
 
     if not data_load_from_library_sucessful:
+        if filename is None:
+            print("filename argument was None, unable to load orekit data from file or folder")
+            return
+
         datafile = File(filename)
         if not datafile.exists():
             print('File or folder:', datafile.getAbsolutePath(), ' not found')
@@ -148,7 +152,7 @@ s
     DM.addProvider(crawler)
 
 
-def setup_orekit_data(filenames: Union[str, List[str], None] = None, from_pip_library: bool = True) -> None:
+def setup_orekit_data(filenames: Union[str, List[str], None] = 'orekit-data.zip', from_pip_library: bool = True) -> None:
     """
     Sets up the orekit data from a file, folder or list of files/folders.
     Can also load the data from the `orekitdata` python library. (default)
