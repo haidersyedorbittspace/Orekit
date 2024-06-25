@@ -12,16 +12,113 @@ import jpype
 import org.hipparchus
 import org.orekit.bodies
 import org.orekit.data
+import org.orekit.models.earth.weather
+import org.orekit.models.earth.weather.water
 import org.orekit.time
 import org.orekit.utils
+import org.orekit.utils.units
 import typing
 
 
 
+class AzimuthalGradientCoefficients:
+    """
+    public class AzimuthalGradientCoefficients extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Container for the azimuthal gradient coefficients gn :sub:`h` , ge :sub:`h` , gn :sub:`w` and ge :sub:`w` .
+    
+        Since:
+            12.1
+    """
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    def getGeh(self) -> float:
+        """
+            Get East hydrostatic coefficient.
+        
+            Returns:
+                East hydrostatic coefficient
+        
+        
+        """
+        ...
+    def getGew(self) -> float:
+        """
+            Get East wet coefficient.
+        
+            Returns:
+                East wet coefficient
+        
+        
+        """
+        ...
+    def getGnh(self) -> float:
+        """
+            Get North hydrostatic coefficient.
+        
+            Returns:
+                North hydrostatic coefficient
+        
+        
+        """
+        ...
+    def getGnw(self) -> float:
+        """
+            Get North wet coefficient.
+        
+            Returns:
+                North wet coefficient
+        
+        
+        """
+        ...
+
+class AzimuthalGradientProvider:
+    """
+    public interface AzimuthalGradientProvider
+    
+        Provider for :class:`~org.orekit.models.earth.troposphere.AzimuthalGradientCoefficients` and
+        :class:`~org.orekit.models.earth.troposphere.FieldAzimuthalGradientCoefficients`.
+    
+        Since:
+            12.1
+    """
+    _getGradientCoefficients_1__T = typing.TypeVar('_getGradientCoefficients_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getGradientCoefficients(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> AzimuthalGradientCoefficients:
+        """
+            Get azimuthal asymmetry gradients.
+        
+            Parameters:
+                location (:class:`~org.orekit.bodies.GeodeticPoint`): location at which parameters are requested
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which parameters are requested
+        
+            Returns:
+                azimuthal asymmetry gradients or null if no gradients are available
+        
+        """
+        ...
+    @typing.overload
+    def getGradientCoefficients(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_getGradientCoefficients_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getGradientCoefficients_1__T]) -> 'FieldAzimuthalGradientCoefficients'[_getGradientCoefficients_1__T]:
+        """
+            Get azimuthal asymmetry gradients.
+        
+            Parameters:
+                location (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> location): location at which parameters are requested
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which parameters are requested
+        
+            Returns:
+                azimuthal asymmetry gradients or null if no gradients are available
+        
+        
+        """
+        ...
+
 class DiscreteTroposphericModel(org.orekit.utils.ParameterDriversProvider):
     """
-    public interface DiscreteTroposphericModel extends :class:`~org.orekit.utils.ParameterDriversProvider`
+    :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public interface DiscreteTroposphericModel extends :class:`~org.orekit.utils.ParameterDriversProvider`
     
+        Deprecated.
+        as of 12.1, replaced by :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
         Defines a tropospheric model, used to calculate the path delay imposed to electro-magnetic signals between an orbital
         satellite and a ground station.
     
@@ -38,6 +135,7 @@ class DiscreteTroposphericModel(org.orekit.utils.ParameterDriversProvider):
     @typing.overload
     def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
+            Deprecated.
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Parameters:
@@ -54,6 +152,7 @@ class DiscreteTroposphericModel(org.orekit.utils.ParameterDriversProvider):
     @typing.overload
     def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T:
         """
+            Deprecated.
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Parameters:
@@ -69,16 +168,166 @@ class DiscreteTroposphericModel(org.orekit.utils.ParameterDriversProvider):
         """
         ...
 
+_FieldAzimuthalGradientCoefficients__T = typing.TypeVar('_FieldAzimuthalGradientCoefficients__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldAzimuthalGradientCoefficients(typing.Generic[_FieldAzimuthalGradientCoefficients__T]):
+    """
+    public class FieldAzimuthalGradientCoefficients<T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Container for the azimuthal gradient coefficients gn :sub:`h` , ge :sub:`h` , gn :sub:`w` and ge :sub:`w` .
+    
+        Since:
+            12.1
+    """
+    def __init__(self, t: _FieldAzimuthalGradientCoefficients__T, t2: _FieldAzimuthalGradientCoefficients__T, t3: _FieldAzimuthalGradientCoefficients__T, t4: _FieldAzimuthalGradientCoefficients__T): ...
+    def getGeh(self) -> _FieldAzimuthalGradientCoefficients__T:
+        """
+            Get East hydrostatic coefficient.
+        
+            Returns:
+                East hydrostatic coefficient
+        
+        
+        """
+        ...
+    def getGew(self) -> _FieldAzimuthalGradientCoefficients__T:
+        """
+            Get East wet coefficient.
+        
+            Returns:
+                East wet coefficient
+        
+        
+        """
+        ...
+    def getGnh(self) -> _FieldAzimuthalGradientCoefficients__T:
+        """
+            Get North hydrostatic coefficient.
+        
+            Returns:
+                North hydrostatic coefficient
+        
+        
+        """
+        ...
+    def getGnw(self) -> _FieldAzimuthalGradientCoefficients__T:
+        """
+            Get North wet coefficient.
+        
+            Returns:
+                North wet coefficient
+        
+        
+        """
+        ...
+
+_FieldTroposphericDelay__T = typing.TypeVar('_FieldTroposphericDelay__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldTroposphericDelay(typing.Generic[_FieldTroposphericDelay__T]):
+    """
+    public class FieldTroposphericDelay<T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Container for tropospheric delay.
+    
+        Since:
+            12.1
+    """
+    def __init__(self, t: _FieldTroposphericDelay__T, t2: _FieldTroposphericDelay__T, t3: _FieldTroposphericDelay__T, t4: _FieldTroposphericDelay__T): ...
+    def getDelay(self) -> _FieldTroposphericDelay__T:
+        """
+            Get the total slanted delay (m).
+        
+            Returns:
+                total slanted delay (m)
+        
+        
+        """
+        ...
+    def getSh(self) -> _FieldTroposphericDelay__T:
+        """
+            Get slanted delay (m).
+        
+            Returns:
+                slanted delay (m)
+        
+        
+        """
+        ...
+    def getSw(self) -> _FieldTroposphericDelay__T:
+        """
+            Get wet slanted delay (m).
+        
+            Returns:
+                wet slanted delay (m)
+        
+        
+        """
+        ...
+    def getZh(self) -> _FieldTroposphericDelay__T:
+        """
+            Get hydrostatic zenith delay (m).
+        
+            Returns:
+                hydrostatic zenith delay (m)
+        
+        
+        """
+        ...
+    def getZw(self) -> _FieldTroposphericDelay__T:
+        """
+            Get wet zenith delay (m).
+        
+            Returns:
+                wet zenith delay (m)
+        
+        
+        """
+        ...
+
+_FieldViennaACoefficients__T = typing.TypeVar('_FieldViennaACoefficients__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldViennaACoefficients(typing.Generic[_FieldViennaACoefficients__T]):
+    """
+    public class FieldViennaACoefficients<T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Container for the :class:`~org.orekit.models.earth.troposphere.ViennaOne` and
+        :class:`~org.orekit.models.earth.troposphere.ViennaThree` coefficients a :sub:`h` and a :sub:`w` .
+    
+        Since:
+            12.1
+    """
+    def __init__(self, t: _FieldViennaACoefficients__T, t2: _FieldViennaACoefficients__T): ...
+    def getAh(self) -> _FieldViennaACoefficients__T:
+        """
+            Get hydrostatic coefficient.
+        
+            Returns:
+                hydrostatic coefficient
+        
+        
+        """
+        ...
+    def getAw(self) -> _FieldViennaACoefficients__T:
+        """
+            Get wet coefficient.
+        
+            Returns:
+                wet coefficient
+        
+        
+        """
+        ...
+
 class MappingFunction:
     """
-    public interface MappingFunction
+    :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public interface MappingFunction
     
+        Deprecated.
+        as of 12.1, replaced by :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
         Interface for mapping functions used in the tropospheric delay computation.
     """
     _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def mappingFactors(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
+            Deprecated.
             This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
             having the following form:
         
@@ -99,6 +348,7 @@ class MappingFunction:
     @typing.overload
     def mappingFactors(self, t: _mappingFactors_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]:
         """
+            Deprecated.
             This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
             having the following form:
         
@@ -118,6 +368,165 @@ class MappingFunction:
         """
         ...
 
+class TroposphereMappingFunction:
+    """
+    public interface TroposphereMappingFunction
+    
+        Interface for mapping functions used in the tropospheric delay computation.
+    """
+    _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - double[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - double[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        """
+        ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_1__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - T[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - T[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        
+        """
+        ...
+
+class TroposphericDelay:
+    """
+    public class TroposphericDelay extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Container for tropospheric delay.
+    
+        Since:
+            12.1
+    """
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    def getDelay(self) -> float:
+        """
+            Get the total slanted delay (m).
+        
+            Returns:
+                total slanted delay (m)
+        
+        
+        """
+        ...
+    def getSh(self) -> float:
+        """
+            Get slanted delay (m).
+        
+            Returns:
+                slanted delay (m)
+        
+        
+        """
+        ...
+    def getSw(self) -> float:
+        """
+            Get wet slanted delay (m).
+        
+            Returns:
+                wet slanted delay (m)
+        
+        
+        """
+        ...
+    def getZh(self) -> float:
+        """
+            Get hydrostatic zenith delay (m).
+        
+            Returns:
+                hydrostatic zenith delay (m)
+        
+        
+        """
+        ...
+    def getZw(self) -> float:
+        """
+            Get wet zenith delay (m).
+        
+            Returns:
+                wet zenith delay (m)
+        
+        
+        """
+        ...
+
+class TroposphericModel(org.orekit.utils.ParameterDriversProvider):
+    """
+    public interface TroposphericModel extends :class:`~org.orekit.utils.ParameterDriversProvider`
+    
+        Defines a tropospheric model, used to calculate the path delay imposed to electro-magnetic signals between an orbital
+        satellite and a ground station.
+    
+        Since:
+            12.1
+    """
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        """
+        ...
+
 class TroposphericModelUtils:
     """
     public class TroposphericModelUtils extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
@@ -126,6 +535,70 @@ class TroposphericModelUtils:
     
         Since:
             11.0
+    """
+    NANO_M: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` NANO_M
+    
+        Nanometers unit.
+    
+        Since:
+            12.1
+    
+    
+    """
+    MICRO_M: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` MICRO_M
+    
+        Micrometers unit.
+    
+        Since:
+            12.1
+    
+    
+    """
+    HECTO_PASCAL: typing.ClassVar[org.orekit.utils.units.Unit] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` HECTO_PASCAL
+    
+        HectoPascal unit.
+    
+        Since:
+            12.1
+    
+    
+    """
+    STANDARD_ATMOSPHERE: typing.ClassVar[org.orekit.models.earth.weather.PressureTemperatureHumidity] = ...
+    """
+    public static final :class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity` STANDARD_ATMOSPHERE
+    
+        Standard atmosphere.
+    
+          - altitude: 0m
+          - temperature: 20 degree Celsius
+          - pressure: 1013.25 mbar
+          - humidity: 50%
+    
+    
+        Since:
+            12.1
+    
+        Also see:
+            :meth:`~org.orekit.models.earth.troposphere.TroposphericModelUtils.STANDARD_ATMOSPHERE_PROVIDER`
+    
+    
+    """
+    STANDARD_ATMOSPHERE_PROVIDER: typing.ClassVar[org.orekit.models.earth.weather.PressureTemperatureHumidityProvider] = ...
+    """
+    public static final :class:`~org.orekit.models.earth.weather.PressureTemperatureHumidityProvider` STANDARD_ATMOSPHERE_PROVIDER
+    
+        Provider for :meth:`~org.orekit.models.earth.troposphere.TroposphericModelUtils.STANDARD_ATMOSPHERE`.
+    
+        Since:
+            12.1
+    
+    
     """
     _computeHeightCorrection_1__T = typing.TypeVar('_computeHeightCorrection_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -201,6 +674,87 @@ class TroposphericModelUtils:
             Returns:
                 the value of the function at a given elevation
         
+        
+        """
+        ...
+
+class ViennaACoefficients:
+    """
+    public class ViennaACoefficients extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Container for the :class:`~org.orekit.models.earth.troposphere.ViennaOne` and
+        :class:`~org.orekit.models.earth.troposphere.ViennaThree` coefficients a :sub:`h` and a :sub:`w` .
+    
+        Since:
+            12.1
+    """
+    def __init__(self, double: float, double2: float): ...
+    def getAh(self) -> float:
+        """
+            Get hydrostatic coefficient.
+        
+            Returns:
+                hydrostatic coefficient
+        
+        
+        """
+        ...
+    def getAw(self) -> float:
+        """
+            Get wet coefficient.
+        
+            Returns:
+                wet coefficient
+        
+        
+        """
+        ...
+
+class ViennaAProvider:
+    """
+    public interface ViennaAProvider
+    
+        Provider for :class:`~org.orekit.models.earth.troposphere.ViennaOne` and
+        :class:`~org.orekit.models.earth.troposphere.ViennaThree` coefficients a :sub:`h` and a :sub:`w` .
+    
+        Since:
+            12.1
+    """
+    _getA_0__T = typing.TypeVar('_getA_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getA(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_getA_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getA_0__T]) -> FieldViennaACoefficients[_getA_0__T]:
+        """
+            Get coefficients array for VMF mapping function.
+        
+              - double[0] = a :sub:`h`
+              - double[1] = a :sub:`w`
+        
+        
+            Parameters:
+                location (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> location): location at which parameters are requested
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which parameters are requested
+        
+            Returns:
+                the coefficients array for VMF mapping function
+        
+        
+        """
+        ...
+    @typing.overload
+    def getA(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> ViennaACoefficients:
+        """
+            Get coefficients array for VMF mapping function.
+        
+              - double[0] = a :sub:`h`
+              - double[1] = a :sub:`w`
+        
+        
+            Parameters:
+                location (:class:`~org.orekit.bodies.GeodeticPoint`): location at which parameters are requested
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which parameters are requested
+        
+            Returns:
+                the coefficients array for VMF mapping function
         
         """
         ...
@@ -412,9 +966,562 @@ class ViennaModelType(java.lang.Enum['ViennaModelType']):
         """
         ...
 
-class EstimatedTroposphericModel(DiscreteTroposphericModel):
+class AbstractChaoMappingFunction(TroposphereMappingFunction):
     """
-    public class EstimatedTroposphericModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+    public class AbstractChaoMappingFunction extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+    
+        Chao mapping function for radio wavelengths.
+    
+        Since:
+            12.1
+    
+        Also see:
+            "C. C. Chao, A model for tropospheric calibration from delay surface and radiosonde ballon measurements, 1972"
+    """
+    _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - double[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - double[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        """
+        ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_1__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - T[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - T[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        
+        """
+        ...
+
+class AbstractVienna(TroposphericModel, TroposphereMappingFunction):
+    """
+    public abstract class AbstractVienna extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`, :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+    
+        The Vienna tropospheric delay model for radio techniques.
+    
+        Since:
+            12.1
+    """
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        """
+        ...
+
+class AskneNordiusModel(TroposphericModel):
+    """
+    public class AskneNordiusModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+    
+        The Askne Nordius model.
+    
+        The hydrostatic part is equivalent to Saastamoinen, whereas the wet part takes into account
+        :meth:`~org.orekit.models.earth.weather.PressureTemperatureHumidity.getTm` and
+        :meth:`~org.orekit.models.earth.weather.PressureTemperatureHumidity.getLambda`.
+    
+        Since:
+            12.1
+    
+        Also see:
+            "J. Askne and H. Nordius, Estimation of tropospheric delay for microwaves from surface weather data, Radio Science,
+            volume 22, number 3, pages 379-386, May-June 1987", "Landskron D (2017) Modeling tropospheric delays for space geodetic
+            techniques. Dissertation, Department of Geodesy and Geoinformation, TU Wien, Supervisor: J. Böhm.
+            http://repositum.tuwien.ac.at/urn:nbn:at:at-ubtuw:1-100249"
+    """
+    LOW_ELEVATION_THRESHOLD: typing.ClassVar[float] = ...
+    """
+    public static final double LOW_ELEVATION_THRESHOLD
+    
+        Lowest acceptable elevation angle [rad].
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, troposphereMappingFunction: TroposphereMappingFunction): ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        """
+        ...
+
+class CanonicalSaastamoinenModel(TroposphericModel):
+    """
+    public class CanonicalSaastamoinenModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+    
+        The canonical Saastamoinen model.
+    
+        Estimates the path delay imposed to electro-magnetic signals by the troposphere according to the formula: \[ \delta =
+        \frac{0.002277}{\cos z (1 - 0.00266\cos 2\varphi - 0.00028 h})} \left[P+(\frac{1255}{T}+0.005)e - B(h) \tan^2 z\right]
+        \] with the following input data provided to the model:
+    
+          - z: zenith angle
+          - P: atmospheric pressure
+          - T: temperature
+          - e: partial pressure of water vapor
+    
+    
+        Since:
+            12.1
+    
+        Also see:
+            "J Saastamoinen, Atmospheric Correction for the Troposphere and Stratosphere in Radio Ranging of Satellites"
+    """
+    DEFAULT_LOW_ELEVATION_THRESHOLD: typing.ClassVar[float] = ...
+    """
+    public static final double DEFAULT_LOW_ELEVATION_THRESHOLD
+    
+        Default lowest acceptable elevation angle [rad].
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self): ...
+    def getLowElevationThreshold(self) -> float:
+        """
+            Get the low elevation threshold value for path delay computation.
+        
+            Returns:
+                low elevation threshold, in rad.
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.troposphere.CanonicalSaastamoinenModel.pathDelay`,
+                :meth:`~org.orekit.models.earth.troposphere.CanonicalSaastamoinenModel.pathDelay`
+        
+        
+        """
+        ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            The Saastamoinen model is not defined for altitudes below 0.0. for continuity reasons, we use the value for h = 0 when
+            altitude is negative.
+        
+            There are also numerical issues for elevation angles close to zero. For continuity reasons, elevations lower than a
+            threshold will use the value obtained for the threshold itself.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.troposphere.CanonicalSaastamoinenModel.getLowElevationThreshold`,
+                :meth:`~org.orekit.models.earth.troposphere.CanonicalSaastamoinenModel.setLowElevationThreshold`
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            The Saastamoinen model is not defined for altitudes below 0.0. for continuity reasons, we use the value for h = 0 when
+            altitude is negative.
+        
+            There are also numerical issues for elevation angles close to zero. For continuity reasons, elevations lower than a
+            threshold will use the value obtained for the threshold itself.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.troposphere.CanonicalSaastamoinenModel.getLowElevationThreshold`,
+                :meth:`~org.orekit.models.earth.troposphere.CanonicalSaastamoinenModel.setLowElevationThreshold`
+        
+        """
+        ...
+    def setLowElevationThreshold(self, double: float) -> None:
+        """
+            Set the low elevation threshold value for path delay computation.
+        
+            Parameters:
+                lowElevationThreshold (double): The new value for the threshold [rad]
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.troposphere.CanonicalSaastamoinenModel.pathDelay`,
+                :meth:`~org.orekit.models.earth.troposphere.CanonicalSaastamoinenModel.pathDelay`
+        
+        
+        """
+        ...
+
+class ConstantAzimuthalGradientProvider(AzimuthalGradientProvider):
+    """
+    public class ConstantAzimuthalGradientProvider extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.AzimuthalGradientProvider`
+    
+        Constant provider for :class:`~org.orekit.models.earth.troposphere.AzimuthalGradientCoefficients` and
+        :class:`~org.orekit.models.earth.troposphere.FieldAzimuthalGradientCoefficients`.
+    
+        Since:
+            12.1
+    """
+    def __init__(self, azimuthalGradientCoefficients: AzimuthalGradientCoefficients): ...
+    _getGradientCoefficients_1__T = typing.TypeVar('_getGradientCoefficients_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getGradientCoefficients(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> AzimuthalGradientCoefficients:
+        """
+            Get azimuthal asymmetry gradients.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.AzimuthalGradientProvider.getGradientCoefficients` in
+                interface :class:`~org.orekit.models.earth.troposphere.AzimuthalGradientProvider`
+        
+            Parameters:
+                location (:class:`~org.orekit.bodies.GeodeticPoint`): location at which parameters are requested
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which parameters are requested
+        
+            Returns:
+                azimuthal asymmetry gradients or null if no gradients are available
+        
+        """
+        ...
+    @typing.overload
+    def getGradientCoefficients(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_getGradientCoefficients_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getGradientCoefficients_1__T]) -> FieldAzimuthalGradientCoefficients[_getGradientCoefficients_1__T]:
+        """
+            Get azimuthal asymmetry gradients.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.AzimuthalGradientProvider.getGradientCoefficients` in
+                interface :class:`~org.orekit.models.earth.troposphere.AzimuthalGradientProvider`
+        
+            Parameters:
+                location (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> location): location at which parameters are requested
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which parameters are requested
+        
+            Returns:
+                azimuthal asymmetry gradients or null if no gradients are available
+        
+        
+        """
+        ...
+
+class ConstantTroposphericModel(TroposphericModel):
+    """
+    public class ConstantTroposphericModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+    
+        Defines a constant tropospheric model.
+    
+        Since:
+            12.1
+    """
+    def __init__(self, troposphericDelay: TroposphericDelay): ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        """
+        ...
+
+class ConstantViennaAProvider(ViennaAProvider):
+    """
+    public class ConstantViennaAProvider extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.ViennaAProvider`
+    
+        Provider for constant Vienna A coefficients.
+    
+        Since:
+            12.1
+    """
+    def __init__(self, viennaACoefficients: ViennaACoefficients): ...
+    _getA_0__T = typing.TypeVar('_getA_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getA(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_getA_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getA_0__T]) -> FieldViennaACoefficients[_getA_0__T]:
+        """
+            Get coefficients array for VMF mapping function.
+        
+              - double[0] = a :sub:`h`
+              - double[1] = a :sub:`w`
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.ViennaAProvider.getA` in
+                interface :class:`~org.orekit.models.earth.troposphere.ViennaAProvider`
+        
+            Parameters:
+                location (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> location): location at which parameters are requested
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which parameters are requested
+        
+            Returns:
+                the coefficients array for VMF mapping function
+        
+        
+        """
+        ...
+    @typing.overload
+    def getA(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> ViennaACoefficients:
+        """
+            Get coefficients array for VMF mapping function.
+        
+              - double[0] = a :sub:`h`
+              - double[1] = a :sub:`w`
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.ViennaAProvider.getA` in
+                interface :class:`~org.orekit.models.earth.troposphere.ViennaAProvider`
+        
+            Parameters:
+                location (:class:`~org.orekit.bodies.GeodeticPoint`): location at which parameters are requested
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which parameters are requested
+        
+            Returns:
+                the coefficients array for VMF mapping function
+        
+        """
+        ...
+
+class DummyMappingFunction(TroposphereMappingFunction):
+    """
+    public class DummyMappingFunction extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+    
+        Dummy mapping function.
+    
+        This mapping function just uses 1.0 as constant mapping factors, which implies the slanted tropospheric delays are equal
+        to the zenith delays. This is mainly useful when only zenith delays are needed.
+    
+        Since:
+            12.1
+    """
+    _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - double[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - double[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        """
+        ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_1__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - T[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - T[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        
+        """
+        ...
+
+class EstimatedModel(TroposphericModel):
+    """
+    public class EstimatedModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
     
         An estimated tropospheric model. The tropospheric delay is computed according to the formula:
     
@@ -428,15 +1535,18 @@ class EstimatedTroposphericModel(DiscreteTroposphericModel):
           - m :sub:`w` : Wet mapping function.
     
     
-        The mapping functions m :sub:`h` (e) and m :sub:`w` (e) are computed thanks to a
-        :meth:`~org.orekit.models.earth.troposphere.EstimatedTroposphericModel.model` initialized by the user. The user has the
-        possibility to use several mapping function models for the computations: the
+        The mapping functions m :sub:`h` (e) and m :sub:`w` (e) are computed thanks to a :code:`model` initialized by the user.
+        The user has the possibility to use several mapping function models for the computations: the
         :class:`~org.orekit.models.earth.troposphere.GlobalMappingFunctionModel`, or the
         :class:`~org.orekit.models.earth.troposphere.NiellMappingFunctionModel`
     
         The tropospheric zenith delay δ :sub:`h` is computed empirically with a
-        :class:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel` while the tropospheric total zenith delay δ
-        :sub:`t` is estimated as a :class:`~org.orekit.utils.ParameterDriver`
+        :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel` while the tropospheric total zenith delay δ
+        :sub:`t` is estimated as a :class:`~org.orekit.utils.ParameterDriver`, hence the wet part is the difference between the
+        two.
+    
+        Since:
+            12.1
     """
     TOTAL_ZENITH_DELAY: typing.ClassVar[str] = ...
     """
@@ -450,56 +1560,60 @@ class EstimatedTroposphericModel(DiscreteTroposphericModel):
     
     """
     @typing.overload
-    def __init__(self, double: float, double2: float, mappingFunction: MappingFunction, double3: float): ...
+    def __init__(self, double: float, double2: float, double3: float, troposphereMappingFunction: TroposphereMappingFunction, double4: float): ...
     @typing.overload
-    def __init__(self, mappingFunction: MappingFunction, double: float): ...
+    def __init__(self, troposphereMappingFunction: TroposphereMappingFunction, double: float): ...
+    @typing.overload
+    def __init__(self, troposphericModel: TroposphericModel, troposphereMappingFunction: TroposphereMappingFunction, double: float): ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
         """
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
         
             Parameters:
-                elevation (double): the elevation of the satellite, in radians
-                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
-                parameters (double[]): tropospheric model parameters
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-        
-            Returns:
-                the path delay due to the troposphere in m
-        
-        """
-        ...
-    @typing.overload
-    def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T:
-        """
-            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
-        
-            Parameters:
-                elevation (T): the elevation of the satellite, in radians
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
                 point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
                 parameters (T[]): tropospheric model parameters at current date
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
         
             Returns:
-                the path delay due to the troposphere in m
+                the path delay due to the troposphere
         
         
         """
         ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        """
+        ...
 
-class FixedTroposphericDelay(DiscreteTroposphericModel):
+class FixedTroposphericDelay(DiscreteTroposphericModel, TroposphericModel):
     """
-    public class FixedTroposphericDelay extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+    public class FixedTroposphericDelay extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`, :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
     
         A static tropospheric model that interpolates the actual tropospheric delay based on values read from a configuration
         file (tropospheric-delay.txt) via the :class:`~org.orekit.data.DataProvidersManager`.
@@ -514,9 +1628,11 @@ class FixedTroposphericDelay(DiscreteTroposphericModel):
     def getDefaultModel() -> 'FixedTroposphericDelay': ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
+            Deprecated.
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Specified by:
@@ -532,11 +1648,28 @@ class FixedTroposphericDelay(DiscreteTroposphericModel):
             Returns:
                 the path delay due to the troposphere in m
         
-        """
-        ...
-    @typing.overload
-    def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T:
-        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            All delays are affected to :meth:`~org.orekit.models.earth.troposphere.TroposphericDelay.getZh` and
+            :meth:`~org.orekit.models.earth.troposphere.TroposphericDelay.getSh` delays, the wet delays are arbitrarily set to 0.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public <T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T pathDelay (T elevation, :class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point, T[] parameters, :class:`~org.orekit.time.FieldAbsoluteDate`<T> date)
+        
+            Deprecated.
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Specified by:
@@ -552,13 +1685,42 @@ class FixedTroposphericDelay(DiscreteTroposphericModel):
             Returns:
                 the path delay due to the troposphere in m
         
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T: ...
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_2__T], tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_2__T]) -> FieldTroposphericDelay[_pathDelay_2__T]:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            All delays are affected to :meth:`~org.orekit.models.earth.troposphere.FieldTroposphericDelay.getZh` and
+            :meth:`~org.orekit.models.earth.troposphere.FieldTroposphericDelay.getSh` delays, the wet delays are arbitrarily set to
+            0.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
         
         """
         ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay: ...
 
-class GlobalMappingFunctionModel(MappingFunction):
+class GlobalMappingFunctionModel(MappingFunction, TroposphereMappingFunction):
     """
-    public class GlobalMappingFunctionModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.MappingFunction`
+    public class GlobalMappingFunctionModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.MappingFunction`, :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
     
         The Global Mapping Function model for radio techniques. This model is an empirical mapping function. It only needs the
         values of the station latitude, longitude, height and the date for the computations.
@@ -575,10 +1737,12 @@ class GlobalMappingFunctionModel(MappingFunction):
     def __init__(self): ...
     @typing.overload
     def __init__(self, timeScale: org.orekit.time.TimeScale): ...
-    _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _mappingFactors_2__T = typing.TypeVar('_mappingFactors_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _mappingFactors_3__T = typing.TypeVar('_mappingFactors_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def mappingFactors(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
+            Deprecated.
             This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
             having the following form:
         
@@ -598,11 +1762,29 @@ class GlobalMappingFunctionModel(MappingFunction):
             Returns:
                 a two components array containing the hydrostatic and wet mapping functions.
         
-        """
-        ...
-    @typing.overload
-    def mappingFactors(self, t: _mappingFactors_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]:
-        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - double[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - double[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public <T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T[] mappingFactors (T elevation, :class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point, :class:`~org.orekit.time.FieldAbsoluteDate`<T> date)
+        
+            Deprecated.
             This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
             having the following form:
         
@@ -622,116 +1804,215 @@ class GlobalMappingFunctionModel(MappingFunction):
             Returns:
                 a two components array containing the hydrostatic and wet mapping functions.
         
+        """
+        ...
+    @typing.overload
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
+    @typing.overload
+    def mappingFactors(self, t: _mappingFactors_2__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_2__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_2__T]) -> typing.MutableSequence[_mappingFactors_2__T]: ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_3__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_3__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_3__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_3__T]) -> typing.MutableSequence[_mappingFactors_3__T]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - T[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - T[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
         
         """
         ...
 
-class MariniMurrayModel(DiscreteTroposphericModel):
+class MariniMurray(TroposphericModel):
     """
-    public class MariniMurrayModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+    public class MariniMurray extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
     
         The Marini-Murray tropospheric delay model for laser ranging.
+    
+        Since:
+            12.1
     
         Also see:
             "Marini, J.W., and C.W. Murray, correction of Laser Range Tracking Data for Atmospheric Refraction at Elevations Above
             10 degrees, X-591-73-351, NASA GSFC, 1973"
     """
-    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    def __init__(self, double: float, unit: org.orekit.utils.units.Unit): ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    @staticmethod
-    def getStandardModel(double: float) -> 'MariniMurrayModel':
-        """
-            Create a new Marini-Murray model using a standard atmosphere model.
-        
-              - temperature: 20 degree Celsius
-              - pressure: 1013.25 mbar
-              - humidity: 50%
-        
-        
-            Parameters:
-                lambda (double): laser wavelength (c/f), nm
-        
-            Returns:
-                a Marini-Murray model with standard environmental values
-        
-        
-        """
-        ...
-    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
         """
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
         
             Parameters:
-                elevation (double): the elevation of the satellite, in radians
-                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
-                parameters (double[]): tropospheric model parameters
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-        
-            Returns:
-                the path delay due to the troposphere in m
-        
-        """
-        ...
-    @typing.overload
-    def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T:
-        """
-            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
-        
-            Parameters:
-                elevation (T): the elevation of the satellite, in radians
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
                 point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
                 parameters (T[]): tropospheric model parameters at current date
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
         
             Returns:
-                the path delay due to the troposphere in m
+                the path delay due to the troposphere
         
         
         """
         ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        """
+        ...
 
-class MendesPavlisModel(DiscreteTroposphericModel, MappingFunction):
+class MendesPavlisModel(DiscreteTroposphericModel, TroposphericModel, MappingFunction, TroposphereMappingFunction):
+    @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def __init__(self, pressureTemperatureHumidityProvider: org.orekit.models.earth.weather.PressureTemperatureHumidityProvider, double: float, unit: org.orekit.utils.units.Unit): ...
     _computeZenithDelay_1__T = typing.TypeVar('_computeZenithDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def computeZenithDelay(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
     @typing.overload
     def computeZenithDelay(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_computeZenithDelay_1__T], tArray: typing.Union[typing.List[_computeZenithDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_computeZenithDelay_1__T]) -> typing.MutableSequence[_computeZenithDelay_1__T]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    @typing.overload
     @staticmethod
     def getStandardModel(double: float) -> 'MendesPavlisModel': ...
-    _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    @staticmethod
+    def getStandardModel(double: float, unit: org.orekit.utils.units.Unit) -> 'MendesPavlisModel': ...
+    _mappingFactors_2__T = typing.TypeVar('_mappingFactors_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _mappingFactors_3__T = typing.TypeVar('_mappingFactors_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def mappingFactors(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
     @typing.overload
-    def mappingFactors(self, t: _mappingFactors_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]: ...
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
+    @typing.overload
+    def mappingFactors(self, t: _mappingFactors_2__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_2__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_2__T]) -> typing.MutableSequence[_mappingFactors_2__T]: ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_3__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_3__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_3__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_3__T]) -> typing.MutableSequence[_mappingFactors_3__T]: ...
     _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float: ...
     @typing.overload
     def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T: ...
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_2__T], tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_2__T]) -> FieldTroposphericDelay[_pathDelay_2__T]: ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay: ...
 
-class ModifiedSaastamoinenModel(DiscreteTroposphericModel):
+class ModifiedHopfieldModel(TroposphericModel):
     """
-    public class ModifiedSaastamoinenModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+    public class ModifiedHopfieldModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+    
+        The modified Hopfield model.
+    
+        This model from Hopfield 1969, 1970, 1972 is described in equations 5.105, 5.106, 5.107 and 5.108 in Guochang Xu, GPS -
+        Theory, Algorithms and Applications, Springer, 2007.
+    
+        Since:
+            12.1
+    
+        Also see:
+            "Guochang Xu, GPS - Theory, Algorithms and Applications, Springer, 2007"
+    """
+    def __init__(self): ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            The Saastamoinen model is not defined for altitudes below 0.0. for continuity reasons, we use the value for h = 0 when
+            altitude is negative.
+        
+            There are also numerical issues for elevation angles close to zero. For continuity reasons, elevations lower than a
+            threshold will use the value obtained for the threshold itself.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        """
+        ...
+
+class ModifiedSaastamoinenModel(TroposphericModel, DiscreteTroposphericModel):
+    """
+    public class ModifiedSaastamoinenModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`, :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
     
         The modified Saastamoinen model. Estimates the path delay imposed to electro-magnetic signals by the troposphere
         according to the formula:
     
         .. code-block: java
         
-         δ = 2.277e-3 / cos z * (P + (1255 / T + 0.05) * e - B * tan²
-         z) + δR
+         δ = 2.277e-3 / cos z * (P + (1255 / T + 0.05) * e - B * tan² z) + δR
          
         with the following input data provided to the model:
     
@@ -744,6 +2025,9 @@ class ModifiedSaastamoinenModel(DiscreteTroposphericModel):
     
         The model supports custom δR correction terms to be read from a configuration file (saastamoinen-correction.txt) via
         the :class:`~org.orekit.data.DataProvidersManager`.
+    
+        Since:
+            12.0
     
         Also see:
             "Guochang Xu, GPS - Theory, Algorithms and Applications, Springer, 2007"
@@ -770,12 +2054,25 @@ class ModifiedSaastamoinenModel(DiscreteTroposphericModel):
     
     
     """
+    WATER: typing.ClassVar[org.orekit.models.earth.weather.water.Wang1988] = ...
+    """
+    public static final :class:`~org.orekit.models.earth.weather.water.Wang1988` WATER
+    
+        Provider for water pressure.
+    
+    """
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float): ...
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, string: str): ...
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager): ...
+    @typing.overload
+    def __init__(self, pressureTemperatureHumidityProvider: org.orekit.models.earth.weather.PressureTemperatureHumidityProvider): ...
+    @typing.overload
+    def __init__(self, pressureTemperatureHumidityProvider: org.orekit.models.earth.weather.PressureTemperatureHumidityProvider, string: str): ...
+    @typing.overload
+    def __init__(self, pressureTemperatureHumidityProvider: org.orekit.models.earth.weather.PressureTemperatureHumidityProvider, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager): ...
     def getLowElevationThreshold(self) -> float:
         """
             Get the low elevation threshold value for path delay computation.
@@ -794,23 +2091,20 @@ class ModifiedSaastamoinenModel(DiscreteTroposphericModel):
         """
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    @staticmethod
-    def getStandardModel() -> 'ModifiedSaastamoinenModel':
+    def getPth0Provider(self) -> org.orekit.models.earth.weather.PressureTemperatureHumidityProvider:
         """
-            Create a new Saastamoinen model using a standard atmosphere model.
-        
-              - temperature: 18 degree Celsius
-              - pressure: 1013.25 mbar
-              - humidity: 50%
-        
+            Get provider for atmospheric pressure, temperature and humidity at reference altitude.
         
             Returns:
-                a Saastamoinen model with standard environmental values
+                provider for atmospheric pressure, temperature and humidity at reference altitude
         
         
         """
         ...
+    @staticmethod
+    def getStandardModel() -> 'ModifiedSaastamoinenModel': ...
     _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
@@ -834,6 +2128,32 @@ class ModifiedSaastamoinenModel(DiscreteTroposphericModel):
         
             Returns:
                 the path delay due to the troposphere in m
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.getLowElevationThreshold`,
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.setLowElevationThreshold`
+        
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            The Saastamoinen model is not defined for altitudes below 0.0. for continuity reasons, we use the value for h = 0 when
+            altitude is negative.
+        
+            There are also numerical issues for elevation angles close to zero. For continuity reasons, elevations lower than a
+            threshold will use the value obtained for the threshold itself.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
         
             Also see:
                 :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.getLowElevationThreshold`,
@@ -869,9 +2189,42 @@ class ModifiedSaastamoinenModel(DiscreteTroposphericModel):
                 :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.getLowElevationThreshold`,
                 :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.setLowElevationThreshold`
         
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_2__T], tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_2__T]) -> FieldTroposphericDelay[_pathDelay_2__T]:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            The Saastamoinen model is not defined for altitudes below 0.0. for continuity reasons, we use the value for h = 0 when
+            altitude is negative.
+        
+            There are also numerical issues for elevation angles close to zero. For continuity reasons, elevations lower than a
+            threshold will use the value obtained for the threshold itself.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.getLowElevationThreshold`,
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.setLowElevationThreshold`
+        
         
         """
         ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay: ...
     def setLowElevationThreshold(self, double: float) -> None:
         """
             Set the low elevation threshold value for path delay computation.
@@ -890,9 +2243,9 @@ class ModifiedSaastamoinenModel(DiscreteTroposphericModel):
         """
         ...
 
-class NiellMappingFunctionModel(MappingFunction):
+class NiellMappingFunctionModel(MappingFunction, TroposphereMappingFunction):
     """
-    public class NiellMappingFunctionModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.MappingFunction`
+    public class NiellMappingFunctionModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.MappingFunction`, :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
     
         The Niell Mapping Function model for radio wavelengths. This model is an empirical mapping function. It only needs the
         values of the station latitude, height and the date for the computations.
@@ -908,10 +2261,12 @@ class NiellMappingFunctionModel(MappingFunction):
     def __init__(self): ...
     @typing.overload
     def __init__(self, timeScale: org.orekit.time.TimeScale): ...
-    _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _mappingFactors_2__T = typing.TypeVar('_mappingFactors_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _mappingFactors_3__T = typing.TypeVar('_mappingFactors_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def mappingFactors(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
+            Deprecated.
             This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
             having the following form:
         
@@ -931,11 +2286,29 @@ class NiellMappingFunctionModel(MappingFunction):
             Returns:
                 a two components array containing the hydrostatic and wet mapping functions.
         
-        """
-        ...
-    @typing.overload
-    def mappingFactors(self, t: _mappingFactors_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]:
-        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - double[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - double[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public <T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T[] mappingFactors (T elevation, :class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point, :class:`~org.orekit.time.FieldAbsoluteDate`<T> date)
+        
+            Deprecated.
             This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
             having the following form:
         
@@ -955,13 +2328,42 @@ class NiellMappingFunctionModel(MappingFunction):
             Returns:
                 a two components array containing the hydrostatic and wet mapping functions.
         
+        """
+        ...
+    @typing.overload
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
+    @typing.overload
+    def mappingFactors(self, t: _mappingFactors_2__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_2__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_2__T]) -> typing.MutableSequence[_mappingFactors_2__T]: ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_3__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_3__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_3__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_3__T]) -> typing.MutableSequence[_mappingFactors_3__T]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - T[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - T[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
         
         """
         ...
 
-class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
+class TimeSpanEstimatedModel(TroposphericModel):
     """
-    public class TimeSpanEstimatedTroposphericModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+    public class TimeSpanEstimatedModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
     
         Time span estimated tropospheric model.
     
@@ -969,7 +2371,7 @@ class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
     
     
         The difference is that it has a :class:`~org.orekit.utils.TimeSpanMap` of
-        :class:`~org.orekit.models.earth.troposphere.EstimatedTroposphericModel` objects as attribute.
+        :class:`~org.orekit.models.earth.troposphere.EstimatedModel` objects as attribute.
     
     
         The idea behind this model is to allow the user to design a tropospheric model that can see its physical parameters
@@ -1003,11 +2405,186 @@ class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
     
     """
     @typing.overload
-    def __init__(self, estimatedTroposphericModel: EstimatedTroposphericModel): ...
+    def __init__(self, estimatedModel: EstimatedModel): ...
     @typing.overload
-    def __init__(self, estimatedTroposphericModel: EstimatedTroposphericModel, timeScale: org.orekit.time.TimeScale): ...
-    def addTroposphericModelValidAfter(self, estimatedTroposphericModel: EstimatedTroposphericModel, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+    def __init__(self, estimatedModel: EstimatedModel, timeScale: org.orekit.time.TimeScale): ...
+    def addTroposphericModelValidAfter(self, estimatedModel: EstimatedModel, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
+            Add a EstimatedTroposphericModel entry valid after a limit date.
+        
+        
+            Using :code:`addTroposphericModelValidAfter(entry, t)` will make :code:`entry` valid in [t, +∞[ (note the closed
+            bracket).
+        
+            Parameters:
+                model (:class:`~org.orekit.models.earth.troposphere.EstimatedModel`): EstimatedTroposphericModel entry
+                earliestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date after which the entry is valid (must be different from **all** dates already used for transitions)
+        
+        
+        """
+        ...
+    def addTroposphericModelValidBefore(self, estimatedModel: EstimatedModel, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Add an EstimatedTroposphericModel entry valid before a limit date.
+        
+        
+            Using :code:`addTroposphericValidBefore(entry, t)` will make :code:`entry` valid in ]-∞, t[ (note the open bracket).
+        
+            Parameters:
+                model (:class:`~org.orekit.models.earth.troposphere.EstimatedModel`): EstimatedTroposphericModel entry
+                latestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date before which the entry is valid (must be different from **all** dates already used for transitions)
+        
+        
+        """
+        ...
+    _extractParameters_1__T = typing.TypeVar('_extractParameters_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def extractParameters(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
+        """
+            Extract the proper parameter drivers' values from the array in input of the
+            :meth:`~org.orekit.models.earth.troposphere.TimeSpanEstimatedModel.pathDelay` method. Parameters are filtered given an
+            input date.
+        
+            Parameters:
+                parameters (double[]): the input parameters array
+                date (:class:`~org.orekit.time.AbsoluteDate`): the date
+        
+            Returns:
+                the parameters given the date
+        
+        """
+        ...
+    @typing.overload
+    def extractParameters(self, tArray: typing.Union[typing.List[_extractParameters_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_extractParameters_1__T]) -> typing.MutableSequence[_extractParameters_1__T]:
+        """
+            Extract the proper parameter drivers' values from the array in input of the
+            :meth:`~org.orekit.models.earth.troposphere.TimeSpanEstimatedModel.pathDelay` method. Parameters are filtered given an
+            input date.
+        
+            Parameters:
+                parameters (T[]): the input parameters array
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): the date
+        
+            Returns:
+                the parameters given the date
+        
+        
+        """
+        ...
+    def getFirstSpan(self) -> org.orekit.utils.TimeSpanMap.Span[EstimatedModel]: ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    def getTroposphericModel(self, absoluteDate: org.orekit.time.AbsoluteDate) -> EstimatedModel:
+        """
+            Get the :class:`~org.orekit.models.earth.troposphere.EstimatedModel` model valid at a date.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): the date of validity
+        
+            Returns:
+                the EstimatedTroposphericModel model valid at date
+        
+        
+        """
+        ...
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        """
+        ...
+
+class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
+    """
+    :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class TimeSpanEstimatedTroposphericModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+    
+        Deprecated.
+        as of 12.1, replaced by :class:`~org.orekit.models.earth.troposphere.TimeSpanEstimatedModel`
+        Time span estimated tropospheric model.
+    
+        This class is closely related to :class:`~org.orekit.models.earth.troposphere.package` class.
+    
+    
+        The difference is that it has a :class:`~org.orekit.utils.TimeSpanMap` of
+        :class:`~org.orekit.models.earth.troposphere.EstimatedTroposphericModel` objects as attribute.
+    
+    
+        The idea behind this model is to allow the user to design a tropospheric model that can see its physical parameters
+        (total zenith delay) change with time, at dates chosen by the user.
+    
+    
+    
+        Since:
+            10.2
+    """
+    DATE_BEFORE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DATE_BEFORE
+    
+        Deprecated.
+        Prefix for dates before in the tropospheric parameter drivers' name.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    DATE_AFTER: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DATE_AFTER
+    
+        Deprecated.
+        Prefix for dates after in the tropospheric parameter drivers' name.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    @typing.overload
+    def __init__(self, estimatedTroposphericModel: 'EstimatedTroposphericModel'): ...
+    @typing.overload
+    def __init__(self, estimatedTroposphericModel: 'EstimatedTroposphericModel', timeScale: org.orekit.time.TimeScale): ...
+    def addTroposphericModelValidAfter(self, estimatedTroposphericModel: 'EstimatedTroposphericModel', absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Deprecated.
             Add a EstimatedTroposphericModel entry valid after a limit date.
         
         
@@ -1021,8 +2598,9 @@ class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
         
         """
         ...
-    def addTroposphericModelValidBefore(self, estimatedTroposphericModel: EstimatedTroposphericModel, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+    def addTroposphericModelValidBefore(self, estimatedTroposphericModel: 'EstimatedTroposphericModel', absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
+            Deprecated.
             Add an EstimatedTroposphericModel entry valid before a limit date.
         
         
@@ -1039,6 +2617,7 @@ class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
     @typing.overload
     def extractParameters(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
+            Deprecated.
             Extract the proper parameter drivers' values from the array in input of the
             :meth:`~org.orekit.models.earth.troposphere.TimeSpanEstimatedTroposphericModel.pathDelay` method. Parameters are
             filtered given an input date.
@@ -1055,6 +2634,7 @@ class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
     @typing.overload
     def extractParameters(self, tArray: typing.Union[typing.List[_extractParameters_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_extractParameters_1__T]) -> typing.MutableSequence[_extractParameters_1__T]:
         """
+            Deprecated.
             Extract the proper parameter drivers' values from the array in input of the
             :meth:`~org.orekit.models.earth.troposphere.TimeSpanEstimatedTroposphericModel.pathDelay` method. Parameters are
             filtered given an input date.
@@ -1069,10 +2649,11 @@ class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
         
         """
         ...
-    def getFirstSpan(self) -> org.orekit.utils.TimeSpanMap.Span[EstimatedTroposphericModel]: ...
+    def getFirstSpan(self) -> org.orekit.utils.TimeSpanMap.Span['EstimatedTroposphericModel']: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    def getTroposphericModel(self, absoluteDate: org.orekit.time.AbsoluteDate) -> EstimatedTroposphericModel:
+    def getTroposphericModel(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'EstimatedTroposphericModel':
         """
+            Deprecated.
             Get the :class:`~org.orekit.models.earth.troposphere.EstimatedTroposphericModel` model valid at a date.
         
             Parameters:
@@ -1088,6 +2669,7 @@ class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
     @typing.overload
     def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
+            Deprecated.
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Specified by:
@@ -1108,6 +2690,7 @@ class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
     @typing.overload
     def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T:
         """
+            Deprecated.
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Specified by:
@@ -1127,70 +2710,27 @@ class TimeSpanEstimatedTroposphericModel(DiscreteTroposphericModel):
         """
         ...
 
-class ViennaOneModel(DiscreteTroposphericModel, MappingFunction):
+class TroposphereMappingFunctionAdapter(TroposphereMappingFunction):
     """
-    public class ViennaOneModel extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`, :class:`~org.orekit.models.earth.troposphere.MappingFunction`
+    :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class TroposphereMappingFunctionAdapter extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
     
-        The Vienna1 tropospheric delay model for radio techniques. The Vienna model data are given with a time interval of 6
-        hours as well as on a global 2.5° * 2.0° grid. This version considered the height correction for the hydrostatic part
-        developed by Niell, 1996.
+        Deprecated.
+        temporary adapter to be removed when :class:`~org.orekit.models.earth.troposphere.MappingFunction` is removed
+        Adapter between :class:`~org.orekit.models.earth.troposphere.MappingFunction` and
+        :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`.
     
-        Also see:
-            "Boehm, J., Werl, B., and Schuh, H., (2006), Troposhere mapping functions for GPS and very long baseline interferometry
-            from European Centre for Medium-Range Weather Forecasts operational analysis data, J. Geophy. Res., Vol. 111, B02406,
-            doi:10.1029/2005JB003629"
+        This class is a temporary adapter, it will be removed when :class:`~org.orekit.models.earth.troposphere.MappingFunction`
+        is removed.
+    
+        Since:
+            12.1
     """
-    @typing.overload
-    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
-    @typing.overload
-    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], timeScale: org.orekit.time.TimeScale): ...
-    _computeZenithDelay_1__T = typing.TypeVar('_computeZenithDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def computeZenithDelay(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
-        """
-            This method allows the computation of the zenith hydrostatic and zenith wet delay. The resulting element is an array
-            having the following form:
-        
-              - T[0] = D :sub:`hz` → zenith hydrostatic delay
-              - T[1] = D :sub:`wz` → zenith wet delay
-        
-        
-            Parameters:
-                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
-                parameters (double[]): tropospheric model parameters
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-        
-            Returns:
-                a two components array containing the zenith hydrostatic and wet delays.
-        
-        """
-        ...
-    @typing.overload
-    def computeZenithDelay(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_computeZenithDelay_1__T], tArray: typing.Union[typing.List[_computeZenithDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_computeZenithDelay_1__T]) -> typing.MutableSequence[_computeZenithDelay_1__T]:
-        """
-            This method allows the computation of the zenith hydrostatic and zenith wet delay. The resulting element is an array
-            having the following form:
-        
-              - T[0] = D :sub:`hz` → zenith hydrostatic delay
-              - T[1] = D :sub:`wz` → zenith wet delay
-        
-        
-            Parameters:
-                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
-                parameters (T[]): tropospheric model parameters
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-        
-            Returns:
-                a two components array containing the zenith hydrostatic and wet delays.
-        
-        
-        """
-        ...
-    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    def __init__(self, mappingFunction: MappingFunction): ...
     _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def mappingFactors(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
         """
+            Deprecated.
             This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
             having the following form:
         
@@ -1199,12 +2739,13 @@ class ViennaOneModel(DiscreteTroposphericModel, MappingFunction):
         
         
             Specified by:
-                :meth:`~org.orekit.models.earth.troposphere.MappingFunction.mappingFactors` in
-                interface :class:`~org.orekit.models.earth.troposphere.MappingFunction`
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
         
             Parameters:
-                elevation (double): the elevation of the satellite, in radians
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
                 point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
         
             Returns:
@@ -1213,8 +2754,9 @@ class ViennaOneModel(DiscreteTroposphericModel, MappingFunction):
         """
         ...
     @typing.overload
-    def mappingFactors(self, t: _mappingFactors_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]:
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_1__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]:
         """
+            Deprecated.
             This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
             having the following form:
         
@@ -1223,12 +2765,13 @@ class ViennaOneModel(DiscreteTroposphericModel, MappingFunction):
         
         
             Specified by:
-                :meth:`~org.orekit.models.earth.troposphere.MappingFunction.mappingFactors` in
-                interface :class:`~org.orekit.models.earth.troposphere.MappingFunction`
+                :meth:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphereMappingFunction`
         
             Parameters:
-                elevation (T): the elevation of the satellite, in radians
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
                 point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
         
             Returns:
@@ -1237,10 +2780,226 @@ class ViennaOneModel(DiscreteTroposphericModel, MappingFunction):
         
         """
         ...
+
+class TroposphericModelAdapter(TroposphericModel):
+    """
+    :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class TroposphericModelAdapter extends :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+    
+        Deprecated.
+        temporary adapter to be removed when :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel` is removed
+        Adapter between :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel` and
+        :class:`~org.orekit.models.earth.troposphere.TroposphericModel`.
+    
+        This class is a temporary adapter, it will be removed when
+        :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel` is removed.
+    
+        Since:
+            12.1
+    """
+    def __init__(self, discreteTroposphericModel: DiscreteTroposphericModel): ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _pathDelay_0__T = typing.TypeVar('_pathDelay_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_0__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_0__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_0__T], tArray: typing.Union[typing.List[_pathDelay_0__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_0__T]) -> FieldTroposphericDelay[_pathDelay_0__T]:
+        """
+            Deprecated.
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            All delays are affected to :meth:`~org.orekit.models.earth.troposphere.FieldTroposphericDelay.getZh` and
+            :meth:`~org.orekit.models.earth.troposphere.FieldTroposphericDelay.getSh` delays, the wet delays are arbitrarily set to
+            0.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters for constant default values)
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay:
+        """
+            Deprecated.
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            All delays are affected to :meth:`~org.orekit.models.earth.troposphere.TroposphericDelay.getZh` and
+            :meth:`~org.orekit.models.earth.troposphere.TroposphericDelay.getSh` delays, the wet delays are arbitrarily set to 0.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.TroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.TroposphericModel`
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters for constant default values)
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere
+        
+        """
+        ...
+
+class ChaoMappingFunction(AbstractChaoMappingFunction):
+    """
+    public class ChaoMappingFunction extends :class:`~org.orekit.models.earth.troposphere.AbstractChaoMappingFunction`
+    
+        Chao mapping function for radio wavelengths.
+    
+        Since:
+            12.1
+    
+        Also see:
+            "C. C. Chao, A model for tropospheric calibration from delay surface and radiosonde ballon measurements, 1972"
+    """
+    def __init__(self): ...
+
+class EstimatedTroposphericModel(EstimatedModel, DiscreteTroposphericModel):
+    """
+    :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class EstimatedTroposphericModel extends :class:`~org.orekit.models.earth.troposphere.EstimatedModel` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+    
+        Deprecated.
+        as of 12.1, replaced by :class:`~org.orekit.models.earth.troposphere.EstimatedModel`
+        An estimated tropospheric model. The tropospheric delay is computed according to the formula:
+    
+        δ = δ :sub:`h` * m :sub:`h` + (δ :sub:`t` - δ :sub:`h` ) * m :sub:`w`
+    
+        With:
+    
+          - δ :sub:`h` : Tropospheric zenith hydro-static delay.
+          - δ :sub:`t` : Tropospheric total zenith delay.
+          - m :sub:`h` : Hydro-static mapping function.
+          - m :sub:`w` : Wet mapping function.
+    
+    
+        The mapping functions m :sub:`h` (e) and m :sub:`w` (e) are computed thanks to a :code:`EstimatedModel.model`
+        initialized by the user. The user has the possibility to use several mapping function models for the computations: the
+        :class:`~org.orekit.models.earth.troposphere.GlobalMappingFunctionModel`, or the
+        :class:`~org.orekit.models.earth.troposphere.NiellMappingFunctionModel`
+    
+        The tropospheric zenith delay δ :sub:`h` is computed empirically with a
+        :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel` while the tropospheric total zenith delay δ
+        :sub:`t` is estimated as a :class:`~org.orekit.utils.ParameterDriver`, hence the wet part is the difference between the
+        two.
+    """
+    TOTAL_ZENITH_DELAY: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` TOTAL_ZENITH_DELAY
+    
+        Deprecated.
+        Name of the parameter of this model: the total zenith delay.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, mappingFunction: MappingFunction, double3: float): ...
+    @typing.overload
+    def __init__(self, discreteTroposphericModel: DiscreteTroposphericModel, mappingFunction: MappingFunction, double: float): ...
+    @typing.overload
+    def __init__(self, mappingFunction: MappingFunction, double: float): ...
     _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
+            Deprecated.
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+        
+            Parameters:
+                elevation (double): the elevation of the satellite, in radians
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere in m
+        
+        :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public <T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T pathDelay (T elevation, :class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point, T[] parameters, :class:`~org.orekit.time.FieldAbsoluteDate`<T> date)
+        
+            Deprecated.
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+        
+            Parameters:
+                elevation (T): the elevation of the satellite, in radians
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere in m
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T: ...
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_2__T], tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_2__T]) -> FieldTroposphericDelay[_pathDelay_2__T]: ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay: ...
+
+class MariniMurrayModel(MariniMurray, DiscreteTroposphericModel):
+    """
+    :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class MariniMurrayModel extends :class:`~org.orekit.models.earth.troposphere.MariniMurray` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+    
+        Deprecated.
+        as of 12.1, replaced by :class:`~org.orekit.models.earth.troposphere.MariniMurray`
+        The Marini-Murray tropospheric delay model for laser ranging.
+    
+        Also see:
+            "Marini, J.W., and C.W. Murray, correction of Laser Range Tracking Data for Atmospheric Refraction at Elevations Above
+            10 degrees, X-591-73-351, NASA GSFC, 1973"
+    """
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    @staticmethod
+    def getStandardModel(double: float) -> 'MariniMurrayModel':
+        """
+            Deprecated.
+            Create a new Marini-Murray model using a standard atmosphere model.
+        
+              - temperature: 20 degree Celsius
+              - pressure: 1013.25 mbar
+              - humidity: 50%
+        
+        
+            Parameters:
+                lambda (double): laser wavelength (c/f), nm
+        
+            Returns:
+                a Marini-Murray model with standard environmental values
+        
+        
+        """
+        ...
+    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+        """
+            Deprecated.
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Specified by:
@@ -1261,6 +3020,7 @@ class ViennaOneModel(DiscreteTroposphericModel, MappingFunction):
     @typing.overload
     def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T:
         """
+            Deprecated.
             Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
             Specified by:
@@ -1279,28 +3039,24 @@ class ViennaOneModel(DiscreteTroposphericModel, MappingFunction):
         
         """
         ...
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_2__T], tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_2__T]) -> FieldTroposphericDelay[_pathDelay_2__T]: ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay: ...
 
-class ViennaThreeModel(DiscreteTroposphericModel, MappingFunction):
-    @typing.overload
-    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
-    @typing.overload
-    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], timeScale: org.orekit.time.TimeScale): ...
-    _computeZenithDelay_1__T = typing.TypeVar('_computeZenithDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def computeZenithDelay(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
-    @typing.overload
-    def computeZenithDelay(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_computeZenithDelay_1__T], tArray: typing.Union[typing.List[_computeZenithDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_computeZenithDelay_1__T]) -> typing.MutableSequence[_computeZenithDelay_1__T]: ...
-    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def mappingFactors(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
-    @typing.overload
-    def mappingFactors(self, t: _mappingFactors_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]: ...
-    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float: ...
-    @typing.overload
-    def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T: ...
+class RevisedChaoMappingFunction(AbstractChaoMappingFunction):
+    """
+    public class RevisedChaoMappingFunction extends :class:`~org.orekit.models.earth.troposphere.AbstractChaoMappingFunction`
+    
+        Chao mapping function for radio wavelengths.
+    
+        The mapping function is described in A. Estefan, O. J. Sovers 1994 paper "A Comparative Survey of Current and Proposed
+        Tropospheric Refraction-Delay Models for DSN Radio Metric Data Calibration"
+    
+        Since:
+            12.1
+    """
+    def __init__(self): ...
 
 class SaastamoinenModel(ModifiedSaastamoinenModel):
     """
@@ -1342,43 +3098,402 @@ class SaastamoinenModel(ModifiedSaastamoinenModel):
     def __init__(self, double: float, double2: float, double3: float, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager): ...
     @typing.overload
     @staticmethod
-    def getStandardModel() -> ModifiedSaastamoinenModel:
+    def getStandardModel() -> ModifiedSaastamoinenModel: ...
+    @typing.overload
+    @staticmethod
+    def getStandardModel() -> 'SaastamoinenModel': ...
+    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
             Deprecated.
-            Create a new Saastamoinen model using a standard atmosphere model.
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
         
-              - temperature: 18 degree Celsius
-              - pressure: 1013.25 mbar
-              - humidity: 50%
+            The Saastamoinen model is not defined for altitudes below 0.0. for continuity reasons, we use the value for h = 0 when
+            altitude is negative.
         
+            There are also numerical issues for elevation angles close to zero. For continuity reasons, elevations lower than a
+            threshold will use the value obtained for the threshold itself.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+        
+            Overrides:
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.pathDelay` in
+                class :class:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel`
+        
+            Parameters:
+                elevation (double): the elevation of the satellite, in radians
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
         
             Returns:
-                a Saastamoinen model with standard environmental values
+                the path delay due to the troposphere in m
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.getLowElevationThreshold`,
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.setLowElevationThreshold`
+        
+        :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public <T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T pathDelay (T elevation, :class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point, T[] parameters, :class:`~org.orekit.time.FieldAbsoluteDate`<T> date)
+        
+            Deprecated.
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            The Saastamoinen model is not defined for altitudes below 0.0. for continuity reasons, we use the value for h = 0 when
+            altitude is negative.
+        
+            There are also numerical issues for elevation angles close to zero. For continuity reasons, elevations lower than a
+            threshold will use the value obtained for the threshold itself.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+        
+            Overrides:
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.pathDelay` in
+                class :class:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel`
+        
+            Parameters:
+                elevation (T): the elevation of the satellite, in radians
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere in m
+        
+            Also see:
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.getLowElevationThreshold`,
+                :meth:`~org.orekit.models.earth.troposphere.ModifiedSaastamoinenModel.setLowElevationThreshold`
         
         
         """
         ...
     @typing.overload
-    @staticmethod
-    def getStandardModel() -> 'SaastamoinenModel': ...
+    def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T: ...
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_2__T], tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_2__T]) -> FieldTroposphericDelay[_pathDelay_2__T]: ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay: ...
+
+class ViennaOne(AbstractVienna):
+    """
+    public class ViennaOne extends :class:`~org.orekit.models.earth.troposphere.AbstractVienna`
+    
+        The Vienna 1 tropospheric delay model for radio techniques. The Vienna model data are given with a time interval of 6
+        hours as well as on a global 2.5° * 2.0° grid. This version considered the height correction for the hydrostatic part
+        developed by Niell, 1996.
+    
+        Since:
+            12.1
+    
+        Also see:
+            "Boehm, J., Werl, B., and Schuh, H., (2006), Troposhere mapping functions for GPS and very long baseline interferometry
+            from European Centre for Medium-Range Weather Forecasts operational analysis data, J. Geophy. Res., Vol. 111, B02406,
+            doi:10.1029/2005JB003629"
+    """
+    def __init__(self, viennaAProvider: ViennaAProvider, azimuthalGradientProvider: AzimuthalGradientProvider, troposphericModel: TroposphericModel, timeScale: org.orekit.time.TimeScale): ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - double[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - double[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.TrackingCoordinates`): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                weather (:class:`~org.orekit.models.earth.weather.PressureTemperatureHumidity`): weather parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        """
+        ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_1__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]:
+        """
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - T[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - T[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Parameters:
+                trackingCoordinates (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> trackingCoordinates): tracking coordinates of the satellite
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                weather (:class:`~org.orekit.models.earth.weather.FieldPressureTemperatureHumidity`<T> weather): weather parameters
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        
+        """
+        ...
+
+class ViennaThree(AbstractVienna):
+    def __init__(self, viennaAProvider: ViennaAProvider, azimuthalGradientProvider: AzimuthalGradientProvider, troposphericModel: TroposphericModel, timeScale: org.orekit.time.TimeScale): ...
+    _mappingFactors_1__T = typing.TypeVar('_mappingFactors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_1__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_1__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_1__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_1__T]) -> typing.MutableSequence[_mappingFactors_1__T]: ...
+
+class ViennaOneModel(ViennaOne, DiscreteTroposphericModel, MappingFunction):
+    """
+    :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class ViennaOneModel extends :class:`~org.orekit.models.earth.troposphere.ViennaOne` implements :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`, :class:`~org.orekit.models.earth.troposphere.MappingFunction`
+    
+        Deprecated.
+        as of 12.1, replaced by :class:`~org.orekit.models.earth.troposphere.ViennaOne`
+        The Vienna1 tropospheric delay model for radio techniques. The Vienna model data are given with a time interval of 6
+        hours as well as on a global 2.5° * 2.0° grid. This version considered the height correction for the hydrostatic part
+        developed by Niell, 1996.
+    
+        Also see:
+            "Boehm, J., Werl, B., and Schuh, H., (2006), Troposhere mapping functions for GPS and very long baseline interferometry
+            from European Centre for Medium-Range Weather Forecasts operational analysis data, J. Geophy. Res., Vol. 111, B02406,
+            doi:10.1029/2005JB003629"
+    """
+    @typing.overload
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    @typing.overload
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], timeScale: org.orekit.time.TimeScale): ...
+    _computeZenithDelay_1__T = typing.TypeVar('_computeZenithDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def computeZenithDelay(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
+        """
+            Deprecated.
+            This method allows the computation of the zenith hydrostatic and zenith wet delay. The resulting element is an array
+            having the following form:
+        
+              - T[0] = D :sub:`hz` → zenith hydrostatic delay
+              - T[1] = D :sub:`wz` → zenith wet delay
+        
+        
+            Parameters:
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                a two components array containing the zenith hydrostatic and wet delays.
+        
+        """
+        ...
+    @typing.overload
+    def computeZenithDelay(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_computeZenithDelay_1__T], tArray: typing.Union[typing.List[_computeZenithDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_computeZenithDelay_1__T]) -> typing.MutableSequence[_computeZenithDelay_1__T]:
+        """
+            Deprecated.
+            This method allows the computation of the zenith hydrostatic and zenith wet delay. The resulting element is an array
+            having the following form:
+        
+              - T[0] = D :sub:`hz` → zenith hydrostatic delay
+              - T[1] = D :sub:`wz` → zenith wet delay
+        
+        
+            Parameters:
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                parameters (T[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                a two components array containing the zenith hydrostatic and wet delays.
+        
+        
+        """
+        ...
+    _mappingFactors_2__T = typing.TypeVar('_mappingFactors_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _mappingFactors_3__T = typing.TypeVar('_mappingFactors_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
+    @typing.overload
+    def mappingFactors(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
+        """
+            Deprecated.
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - double[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - double[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.MappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.MappingFunction`
+        
+            Parameters:
+                elevation (double): the elevation of the satellite, in radians
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public <T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T[] mappingFactors (T elevation, :class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point, :class:`~org.orekit.time.FieldAbsoluteDate`<T> date)
+        
+            Deprecated.
+            This method allows the computation of the hydrostatic and wet mapping functions. The resulting element is an array
+            having the following form:
+        
+              - T[0] = m :sub:`h` (e) → hydrostatic mapping function
+              - T[1] = m :sub:`w` (e) → wet mapping function
+        
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.MappingFunction.mappingFactors` in
+                interface :class:`~org.orekit.models.earth.troposphere.MappingFunction`
+        
+            Parameters:
+                elevation (T): the elevation of the satellite, in radians
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                a two components array containing the hydrostatic and wet mapping functions.
+        
+        
+        """
+        ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_2__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_2__T]) -> typing.MutableSequence[_mappingFactors_2__T]: ...
+    @typing.overload
+    def mappingFactors(self, t: _mappingFactors_3__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_3__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_3__T]) -> typing.MutableSequence[_mappingFactors_3__T]: ...
+    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+        """
+            Deprecated.
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+        
+            Parameters:
+                elevation (double): the elevation of the satellite, in radians
+                point (:class:`~org.orekit.bodies.GeodeticPoint`): station location
+                parameters (double[]): tropospheric model parameters
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                the path delay due to the troposphere in m
+        
+        :class:`~org.orekit.models.earth.troposphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public <T extends :class:`~org.orekit.models.earth.troposphere.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T pathDelay (T elevation, :class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point, T[] parameters, :class:`~org.orekit.time.FieldAbsoluteDate`<T> date)
+        
+            Deprecated.
+            Calculates the tropospheric path delay for the signal path from a ground station to a satellite.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel`
+        
+            Parameters:
+                elevation (T): the elevation of the satellite, in radians
+                point (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> point): station location
+                parameters (T[]): tropospheric model parameters at current date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+        
+            Returns:
+                the path delay due to the troposphere in m
+        
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T: ...
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_2__T], tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_2__T]) -> FieldTroposphericDelay[_pathDelay_2__T]: ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay: ...
+
+class ViennaThreeModel(ViennaThree, DiscreteTroposphericModel, MappingFunction):
+    @typing.overload
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    @typing.overload
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], timeScale: org.orekit.time.TimeScale): ...
+    _computeZenithDelay_1__T = typing.TypeVar('_computeZenithDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def computeZenithDelay(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
+    @typing.overload
+    def computeZenithDelay(self, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_computeZenithDelay_1__T], tArray: typing.Union[typing.List[_computeZenithDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_computeZenithDelay_1__T]) -> typing.MutableSequence[_computeZenithDelay_1__T]: ...
+    _mappingFactors_2__T = typing.TypeVar('_mappingFactors_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _mappingFactors_3__T = typing.TypeVar('_mappingFactors_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def mappingFactors(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
+    @typing.overload
+    def mappingFactors(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]: ...
+    @typing.overload
+    def mappingFactors(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_mappingFactors_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_mappingFactors_2__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_2__T]) -> typing.MutableSequence[_mappingFactors_2__T]: ...
+    @typing.overload
+    def mappingFactors(self, t: _mappingFactors_3__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_mappingFactors_3__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_mappingFactors_3__T]) -> typing.MutableSequence[_mappingFactors_3__T]: ...
+    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, double: float, geodeticPoint: org.orekit.bodies.GeodeticPoint, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> float: ...
+    @typing.overload
+    def pathDelay(self, t: _pathDelay_1__T, fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_1__T], tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T]) -> _pathDelay_1__T: ...
+    @typing.overload
+    def pathDelay(self, fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_pathDelay_2__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_2__T], fieldPressureTemperatureHumidity: org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_pathDelay_2__T], tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_2__T]) -> FieldTroposphericDelay[_pathDelay_2__T]: ...
+    @typing.overload
+    def pathDelay(self, trackingCoordinates: org.orekit.utils.TrackingCoordinates, geodeticPoint: org.orekit.bodies.GeodeticPoint, pressureTemperatureHumidity: org.orekit.models.earth.weather.PressureTemperatureHumidity, doubleArray: typing.Union[typing.List[float], jpype.JArray], absoluteDate: org.orekit.time.AbsoluteDate) -> TroposphericDelay: ...
 
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.models.earth.troposphere")``.
 
+    AbstractChaoMappingFunction: typing.Type[AbstractChaoMappingFunction]
+    AbstractVienna: typing.Type[AbstractVienna]
+    AskneNordiusModel: typing.Type[AskneNordiusModel]
+    AzimuthalGradientCoefficients: typing.Type[AzimuthalGradientCoefficients]
+    AzimuthalGradientProvider: typing.Type[AzimuthalGradientProvider]
+    CanonicalSaastamoinenModel: typing.Type[CanonicalSaastamoinenModel]
+    ChaoMappingFunction: typing.Type[ChaoMappingFunction]
+    ConstantAzimuthalGradientProvider: typing.Type[ConstantAzimuthalGradientProvider]
+    ConstantTroposphericModel: typing.Type[ConstantTroposphericModel]
+    ConstantViennaAProvider: typing.Type[ConstantViennaAProvider]
     DiscreteTroposphericModel: typing.Type[DiscreteTroposphericModel]
+    DummyMappingFunction: typing.Type[DummyMappingFunction]
+    EstimatedModel: typing.Type[EstimatedModel]
     EstimatedTroposphericModel: typing.Type[EstimatedTroposphericModel]
+    FieldAzimuthalGradientCoefficients: typing.Type[FieldAzimuthalGradientCoefficients]
+    FieldTroposphericDelay: typing.Type[FieldTroposphericDelay]
+    FieldViennaACoefficients: typing.Type[FieldViennaACoefficients]
     FixedTroposphericDelay: typing.Type[FixedTroposphericDelay]
     GlobalMappingFunctionModel: typing.Type[GlobalMappingFunctionModel]
     MappingFunction: typing.Type[MappingFunction]
+    MariniMurray: typing.Type[MariniMurray]
     MariniMurrayModel: typing.Type[MariniMurrayModel]
     MendesPavlisModel: typing.Type[MendesPavlisModel]
+    ModifiedHopfieldModel: typing.Type[ModifiedHopfieldModel]
     ModifiedSaastamoinenModel: typing.Type[ModifiedSaastamoinenModel]
     NiellMappingFunctionModel: typing.Type[NiellMappingFunctionModel]
+    RevisedChaoMappingFunction: typing.Type[RevisedChaoMappingFunction]
     SaastamoinenModel: typing.Type[SaastamoinenModel]
+    TimeSpanEstimatedModel: typing.Type[TimeSpanEstimatedModel]
     TimeSpanEstimatedTroposphericModel: typing.Type[TimeSpanEstimatedTroposphericModel]
+    TroposphereMappingFunction: typing.Type[TroposphereMappingFunction]
+    TroposphereMappingFunctionAdapter: typing.Type[TroposphereMappingFunctionAdapter]
+    TroposphericDelay: typing.Type[TroposphericDelay]
+    TroposphericModel: typing.Type[TroposphericModel]
+    TroposphericModelAdapter: typing.Type[TroposphericModelAdapter]
     TroposphericModelUtils: typing.Type[TroposphericModelUtils]
+    ViennaACoefficients: typing.Type[ViennaACoefficients]
+    ViennaAProvider: typing.Type[ViennaAProvider]
     ViennaModelCoefficientsLoader: typing.Type[ViennaModelCoefficientsLoader]
     ViennaModelType: typing.Type[ViennaModelType]
+    ViennaOne: typing.Type[ViennaOne]
     ViennaOneModel: typing.Type[ViennaOneModel]
+    ViennaThree: typing.Type[ViennaThree]
     ViennaThreeModel: typing.Type[ViennaThreeModel]

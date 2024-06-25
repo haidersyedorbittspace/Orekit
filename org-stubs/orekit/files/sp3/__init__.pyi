@@ -118,19 +118,72 @@ class DataUsed(java.lang.Enum['DataUsed']):
         """
         ...
 
+class NsgfV00Filter(org.orekit.data.DataFilter):
+    """
+    public class NsgfV00Filter extends :class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.data.DataFilter`
+    
+        Filter for some non-official files from CDDIS.
+    
+        Some files produced by UKRI/NERC/British Geological Survey Space Geodesy Facility (SGF) claim to be SP3c but are really
+        SP3d since they have more than 4 comments lines. This filter can be used to parse them.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :class:`~org.orekit.files.sp3.https:.forum.orekit.org.t.solved`
+    """
+    DEFAULT_V00_PATTERN: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_V00_PATTERN
+    
+        Default regular expression for NSGF V00 files.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    @typing.overload
+    def __init__(self): ...
+    @typing.overload
+    def __init__(self, string: str, function: typing.Union[java.util.function.Function[str, str], typing.Callable[[str], str]]): ...
+    def filter(self, dataSource: org.orekit.data.DataSource) -> org.orekit.data.DataSource: ...
+
 class SP3(org.orekit.files.general.EphemerisFile['SP3Coordinate', 'SP3Segment']):
     """
     public class SP3 extends :class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.EphemerisFile`<:class:`~org.orekit.files.sp3.SP3Coordinate`, :class:`~org.orekit.files.sp3.SP3Segment`>
     
         Represents a parsed SP3 orbit file.
     """
+    @typing.overload
     def __init__(self, double: float, int: int, frame: org.orekit.frames.Frame): ...
+    @typing.overload
+    def __init__(self, sP3Header: 'SP3Header', double: float, int: int, frame: org.orekit.frames.Frame): ...
     def addSatellite(self, string: str) -> None:
         """
             Add a new satellite with a given identifier to the list of stored satellites.
         
             Parameters:
                 satId (:class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the satellite identifier
+        
+        
+        """
+        ...
+    @staticmethod
+    def changeFrame(sP3: 'SP3', frame: org.orekit.frames.Frame) -> 'SP3':
+        """
+            Change the frame of an SP3 file.
+        
+            Parameters:
+                original (:class:`~org.orekit.files.sp3.SP3`): original SP3 file
+                newFrame (:class:`~org.orekit.frames.Frame`): frame to use for the changed SP3 file
+        
+            Returns:
+                changed SP3 file
+        
+            Since:
+                12.1
         
         
         """
@@ -364,6 +417,24 @@ class SP3Ephemeris(org.orekit.files.general.EphemerisFile.SatelliteEphemeris[SP3
             Parameters:
                 coord (:class:`~org.orekit.files.sp3.SP3Coordinate`): the P/V coordinate of the satellite
                 maxGap (double): maximum gap between segments
+        
+        
+        """
+        ...
+    def extractClockModel(self) -> org.orekit.time.AggregatedClockModel:
+        """
+            Extract the clock model.
+        
+            There are always 2n+1 :meth:`~org.orekit.time.AggregatedClockModel.getModels` underlying clock models when there are n
+            :meth:`~org.orekit.files.sp3.SP3Ephemeris.getSegments` in the ephemeris. This happens because there are
+            :class:`~org.orekit.utils.TimeSpanMap.Span` with :code:`null` :meth:`~org.orekit.utils.TimeSpanMap.Span.getData` before
+            the first segment, between all regular segments and after last segment.
+        
+            Returns:
+                extracted clock model
+        
+            Since:
+                12.1
         
         
         """
@@ -1033,8 +1104,10 @@ class SP3Parser(org.orekit.files.general.EphemerisFileParser[SP3]):
     """
     SP3_FRAME_CENTER_STRING: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SP3_FRAME_CENTER_STRING
+    :class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SP3_FRAME_CENTER_STRING
     
+        Deprecated.
+        as of 12.1 not used anymore
         String representation of the center of ephemeris coordinate system.
     
         Also see:
@@ -1048,6 +1121,8 @@ class SP3Parser(org.orekit.files.general.EphemerisFileParser[SP3]):
     def __init__(self, double: float, int: int, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]]): ...
     @typing.overload
     def __init__(self, double: float, int: int, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]], timeScales: org.orekit.time.TimeScales): ...
+    @staticmethod
+    def guessFrame(string: str) -> org.orekit.frames.Frame: ...
     def parse(self, dataSource: org.orekit.data.DataSource) -> SP3:
         """
             Description copied from interface: :meth:`~org.orekit.files.general.EphemerisFileParser.parse`
@@ -1083,6 +1158,19 @@ class SP3Segment(org.orekit.files.general.EphemerisFile.EphemerisSegment[SP3Coor
         
             Parameters:
                 coord (:class:`~org.orekit.files.sp3.SP3Coordinate`): the P/V coordinate of the satellite
+        
+        
+        """
+        ...
+    def extractClockModel(self) -> org.orekit.time.ClockModel:
+        """
+            Extract the clock model.
+        
+            Returns:
+                extracted clock model
+        
+            Since:
+                12.1
         
         
         """
@@ -1306,6 +1394,20 @@ class SP3Utils:
         Velocity accuracy unit.
     
     """
+    CLOCK_ADDITIONAL_STATE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` CLOCK_ADDITIONAL_STATE
+    
+        Additional state name for clock.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     CLOCK_UNIT: typing.ClassVar[org.orekit.utils.units.Unit] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` CLOCK_UNIT
@@ -1384,6 +1486,7 @@ class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.files.sp3")``.
 
     DataUsed: typing.Type[DataUsed]
+    NsgfV00Filter: typing.Type[NsgfV00Filter]
     SP3: typing.Type[SP3]
     SP3Coordinate: typing.Type[SP3Coordinate]
     SP3CoordinateHermiteInterpolator: typing.Type[SP3CoordinateHermiteInterpolator]

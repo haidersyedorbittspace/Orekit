@@ -92,7 +92,7 @@ class BasicScanAlgorithm(IntersectionAlgorithm):
         The algorithm simply computes entry and exit points at high and low altitudes, and scans all Digital Elevation Models in
         the sub-tiles defined by these two corner points. It is not designed for operational use.
     """
-    def __init__(self, tileUpdater: typing.Union[org.orekit.rugged.raster.TileUpdater, typing.Callable], int: int): ...
+    def __init__(self, tileUpdater: typing.Union[org.orekit.rugged.raster.TileUpdater, typing.Callable], int: int, boolean: bool): ...
     def getAlgorithmId(self) -> org.orekit.rugged.api.AlgorithmId:
         """
             Get the algorithmId.

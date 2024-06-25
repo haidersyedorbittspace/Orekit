@@ -21,6 +21,7 @@ import org.orekit.models.earth
 import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.events.handlers
+import org.orekit.propagation.events.intervals
 import org.orekit.propagation.sampling
 import org.orekit.time
 import org.orekit.utils
@@ -49,6 +50,23 @@ class AdaptableInterval:
         
             Returns:
                 current value of maximal time interval between events handler checks
+        
+        
+        """
+        ...
+    @staticmethod
+    def of(double: float) -> 'AdaptableInterval':
+        """
+            Method creating a constant interval provider.
+        
+            Parameters:
+                constantInterval (double): value of constant interval
+        
+            Returns:
+                adaptable interval ready to be added to an event detector
+        
+            Since:
+                12.1
         
         
         """
@@ -401,6 +419,24 @@ class FieldAdaptableInterval(typing.Generic[_FieldAdaptableInterval__T]):
             :class:`~org.orekit.propagation.events.FieldEventDetector`
     """
     def currentInterval(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdaptableInterval__T]) -> float: ...
+    _of__T = typing.TypeVar('_of__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @staticmethod
+    def of(double: float) -> 'FieldAdaptableInterval'[_of__T]:
+        """
+            Method creating a constant interval provider.
+        
+            Parameters:
+                constantInterval (double): value of constant interval
+        
+            Returns:
+                adaptable interval ready to be added to an event detector
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
 
 _FieldEnablingPredicate__T = typing.TypeVar('_FieldEnablingPredicate__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEnablingPredicate(typing.Generic[_FieldEnablingPredicate__T]):
@@ -1587,9 +1623,13 @@ class ApsideDetector(AbstractDetector['ApsideDetector']):
             :meth:`~org.orekit.propagation.Propagator.addEventDetector`
     """
     @typing.overload
+    def __init__(self, double: float): ...
+    @typing.overload
     def __init__(self, double: float, orbit: org.orekit.orbits.Orbit): ...
     @typing.overload
     def __init__(self, orbit: org.orekit.orbits.Orbit): ...
+    @typing.overload
+    def __init__(self, adaptableInterval: typing.Union[AdaptableInterval, typing.Callable], double: float, int: int, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable]): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Compute the value of the switching function. This function computes the dot product of the 2 vectors :
@@ -1608,6 +1648,163 @@ class ApsideDetector(AbstractDetector['ApsideDetector']):
         
             Returns:
                 value of the switching function
+        
+        
+        """
+        ...
+
+class BetaAngleDetector(AbstractDetector['BetaAngleDetector']):
+    """
+    public class BetaAngleDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.BetaAngleDetector`>
+    
+        Finder for beta angle crossing events.
+    
+        Locate events when the beta angle (the angle between the orbit plane and the celestial body) crosses a threshold. The
+        :meth:`~org.orekit.propagation.events.BetaAngleDetector.g` function is negative when the beta angle is above the
+        threshold and positive when the beta angle is below the threshold.
+    
+        The inertial frame provided must have it's origin centered at the satellite's orbit plane. The beta angle is computed as
+        the angle between the celestial body's position in this frame with the satellite's orbital momentum vector.
+    
+        The default implementation behavior is to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation at the first event date occurrence. This can be changed by calling
+        :meth:`~org.orekit.propagation.events.AbstractDetector.withHandler` after construction.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :meth:`~org.orekit.propagation.Propagator.addEventDetector`
+    """
+    @typing.overload
+    def __init__(self, double: float): ...
+    @typing.overload
+    def __init__(self, double: float, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], frame: org.orekit.frames.Frame): ...
+    @typing.overload
+    @staticmethod
+    def calculateBetaAngle(spacecraftState: org.orekit.propagation.SpacecraftState, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable]) -> float:
+        """
+            Calculate the beta angle between the orbit plane and the celestial body.
+        
+            This method computes the beta angle using the frame from the spacecraft state.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
+                celestialBodyProvider (:class:`~org.orekit.utils.PVCoordinatesProvider`): celestial body coordinate provider
+        
+            Returns:
+                the beta angle (radians)
+        
+            Calculate the beta angle between the orbit plane and the celestial body.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
+                celestialBodyProvider (:class:`~org.orekit.utils.PVCoordinatesProvider`): celestial body coordinate provider
+                frame (:class:`~org.orekit.frames.Frame`): inertial frame in which beta angle will be computed
+        
+            Returns:
+                the beta angle (radians)
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def calculateBetaAngle(spacecraftState: org.orekit.propagation.SpacecraftState, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], frame: org.orekit.frames.Frame) -> float: ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
+            the integrator will need to find its roots to locate the events.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.g` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.g` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                value of the switching function
+        
+        
+        """
+        ...
+    def getBetaAngleThreshold(self) -> float:
+        """
+            The beta angle threshold (radians).
+        
+            Returns:
+                the beta angle threshold (radians)
+        
+        
+        """
+        ...
+    def getCelestialBodyProvider(self) -> org.orekit.utils.PVCoordinatesProvider:
+        """
+            Coordinate provider for the celestial body.
+        
+            Returns:
+                celestial body's coordinate provider
+        
+        
+        """
+        ...
+    def getInertialFrame(self) -> org.orekit.frames.Frame:
+        """
+            The inertial frame in which beta angle is computed.
+        
+            Returns:
+                the inertial frame
+        
+        
+        """
+        ...
+    def withBetaThreshold(self, double: float) -> 'BetaAngleDetector':
+        """
+            Create a new instance with the provided beta angle threshold.
+        
+            This method does not change the current instance.
+        
+            Parameters:
+                newBetaAngleThreshold (double): the beta angle threshold (radians)
+        
+            Returns:
+                the new detector instance
+        
+        
+        """
+        ...
+    def withCelestialProvider(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable]) -> 'BetaAngleDetector':
+        """
+            Create a new instance with the provided coordinate provider.
+        
+            This method does not change the current instance.
+        
+            Parameters:
+                newProvider (:class:`~org.orekit.utils.PVCoordinatesProvider`): the new coordinate provider
+        
+            Returns:
+                the new detector instance
+        
+        
+        """
+        ...
+    def withInertialFrame(self, frame: org.orekit.frames.Frame) -> 'BetaAngleDetector':
+        """
+            Create a new instance with the provided inertial frame.
+        
+            This method does not change the current instance.
+        
+            Parameters:
+                newFrame (:class:`~org.orekit.frames.Frame`): the inertial frame
+        
+            Returns:
+                the new detector instance
         
         
         """
@@ -1841,6 +2038,58 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
     @staticmethod
     def orCombine(*eventDetector: EventDetector) -> 'BooleanDetector': ...
 
+class CylindricalShadowEclipseDetector(AbstractDetector['CylindricalShadowEclipseDetector']):
+    """
+    public class CylindricalShadowEclipseDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.CylindricalShadowEclipseDetector`>
+    
+        Event detector for eclipses from a single, infinitely-distant light source, occulted by a spherical central body. The
+        shadow region is cylindrical, a model less accurate than a conical one but more computationally-performant.
+    
+        The so-called g function is negative in eclipse, positive otherwise.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :class:`~org.orekit.propagation.events.EclipseDetector`
+    """
+    @typing.overload
+    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, adaptableInterval: typing.Union[AdaptableInterval, typing.Callable], double2: float, int: int, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable]): ...
+    @typing.overload
+    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable]): ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
+            the integrator will need to find its roots to locate the events.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.g` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.g` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                value of the switching function
+        
+        
+        """
+        ...
+    def getOccultingBodyRadius(self) -> float:
+        """
+            Getter for occulting body radius.
+        
+            Returns:
+                radius
+        
+        
+        """
+        ...
+
 class DateDetector(AbstractDetector['DateDetector'], org.orekit.time.TimeStamped):
     """
     public class DateDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.DateDetector`> implements :class:`~org.orekit.time.TimeStamped`
@@ -2004,7 +2253,7 @@ class EclipseDetector(AbstractDetector['EclipseDetector']):
             :meth:`~org.orekit.propagation.Propagator.addEventDetector`
     """
     @typing.overload
-    def __init__(self, extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
+    def __init__(self, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
     @typing.overload
     def __init__(self, occultationEngine: org.orekit.utils.OccultationEngine): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
@@ -2142,6 +2391,8 @@ class ElevationDetector(AbstractDetector['ElevationDetector']):
     def __init__(self, double: float, double2: float, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
     @typing.overload
     def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    @typing.overload
+    def __init__(self, adaptableInterval: typing.Union[AdaptableInterval, typing.Callable], double: float, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Compute the value of the switching function. This function measures the difference between the current elevation (and
@@ -2700,6 +2951,9 @@ class ExtremumApproachDetector(AbstractDetector['ExtremumApproachDetector']):
     def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable]): ...
     def computeDeltaPV(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.utils.PVCoordinates:
         """
+            Deprecated.
+            The output type of this method shall be modified in the future to improve code efficiency (though it will still give
+            access to the relative position and velocity)
             Compute the relative PV between primary and secondary objects.
         
             Parameters:
@@ -2818,10 +3072,105 @@ class FieldApsideDetector(FieldAbstractDetector['FieldApsideDetector'[_FieldApsi
             :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`
     """
     @typing.overload
+    def __init__(self, t: _FieldApsideDetector__T): ...
+    @typing.overload
     def __init__(self, t: _FieldApsideDetector__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldApsideDetector__T]): ...
     @typing.overload
     def __init__(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldApsideDetector__T]): ...
+    @typing.overload
+    def __init__(self, fieldAdaptableInterval: typing.Union[FieldAdaptableInterval[_FieldApsideDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement]], float]], t: _FieldApsideDetector__T, int: int, fieldEventHandler: typing.Union[org.orekit.propagation.events.handlers.FieldEventHandler[_FieldApsideDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]): ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldApsideDetector__T]) -> _FieldApsideDetector__T: ...
+
+_FieldBetaAngleDetector__T = typing.TypeVar('_FieldBetaAngleDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldBetaAngleDetector(FieldAbstractDetector['FieldBetaAngleDetector'[_FieldBetaAngleDetector__T], _FieldBetaAngleDetector__T], typing.Generic[_FieldBetaAngleDetector__T]):
+    """
+    public class FieldBetaAngleDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldBetaAngleDetector`<T>, T>
+    
+        Finder for beta angle crossing events.
+    
+        Locate events when the beta angle (the angle between the orbit plane and the celestial body) crosses a threshold. The
+        :meth:`~org.orekit.propagation.events.FieldBetaAngleDetector.g` function is negative when the beta angle is above the
+        threshold and positive when the beta angle is below the threshold.
+    
+        The inertial frame provided must have it's origin centered at the satellite's orbit plane. The beta angle is computed as
+        the angle between the celestial body's position in this frame with the satellite's orbital momentum vector.
+    
+        The default implementation behavior is to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation at the first event date occurrence. This can be changed by calling
+        :meth:`~org.orekit.propagation.events.FieldAbstractDetector.withHandler` after construction.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :meth:`~org.orekit.propagation.Propagator.addEventDetector`
+    """
+    @typing.overload
+    def __init__(self, t: _FieldBetaAngleDetector__T): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldBetaAngleDetector__T], t: _FieldBetaAngleDetector__T, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_FieldBetaAngleDetector__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], frame: org.orekit.frames.Frame): ...
+    _calculateBetaAngle_0__T = typing.TypeVar('_calculateBetaAngle_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _calculateBetaAngle_1__T = typing.TypeVar('_calculateBetaAngle_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    @staticmethod
+    def calculateBetaAngle(fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_calculateBetaAngle_0__T], fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_calculateBetaAngle_0__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]]) -> _calculateBetaAngle_0__T:
+        """
+            Calculate the beta angle between the orbit plane and the celestial body.
+        
+            This method computes the beta angle using the frame from the spacecraft state.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): spacecraft state
+                celestialBodyProvider (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> celestialBodyProvider): celestial body coordinate provider
+        
+            Returns:
+                the beta angle (radians)
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def calculateBetaAngle(fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_calculateBetaAngle_1__T], fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_calculateBetaAngle_1__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], frame: org.orekit.frames.Frame) -> _calculateBetaAngle_1__T:
+        """
+            Calculate the beta angle between the orbit plane and the celestial body.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): spacecraft state
+                celestialBodyProvider (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> celestialBodyProvider): celestial body coordinate provider
+                frame (:class:`~org.orekit.frames.Frame`): inertial frame in which beta angle will be computed
+        
+            Returns:
+                the beta angle (radians)
+        
+        
+        """
+        ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldBetaAngleDetector__T]) -> _FieldBetaAngleDetector__T: ...
+    def getBetaAngleThreshold(self) -> _FieldBetaAngleDetector__T:
+        """
+            The beta angle threshold (radians).
+        
+            Returns:
+                the beta angle threshold (radians)
+        
+        
+        """
+        ...
+    def getCelestialBodyProvider(self) -> org.orekit.utils.FieldPVCoordinatesProvider[_FieldBetaAngleDetector__T]: ...
+    def getInertialFrame(self) -> org.orekit.frames.Frame:
+        """
+            The inertial frame in which beta angle is computed.
+        
+            Returns:
+                the inertial frame
+        
+        
+        """
+        ...
+    def withBetaThreshold(self, t: _FieldBetaAngleDetector__T) -> 'FieldBetaAngleDetector'[_FieldBetaAngleDetector__T]: ...
+    def withCelestialProvider(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_FieldBetaAngleDetector__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]]) -> 'FieldBetaAngleDetector'[_FieldBetaAngleDetector__T]: ...
+    def withInertialFrame(self, frame: org.orekit.frames.Frame) -> 'FieldBetaAngleDetector'[_FieldBetaAngleDetector__T]: ...
 
 _FieldBooleanDetector__T = typing.TypeVar('_FieldBooleanDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldBooleanDetector(FieldAbstractDetector['FieldBooleanDetector'[_FieldBooleanDetector__T], _FieldBooleanDetector__T], typing.Generic[_FieldBooleanDetector__T]):
@@ -2901,6 +3250,39 @@ class FieldBooleanDetector(FieldAbstractDetector['FieldBooleanDetector'[_FieldBo
     @typing.overload
     @staticmethod
     def orCombine(*fieldEventDetector: FieldEventDetector[_orCombine_1__T]) -> 'FieldBooleanDetector'[_orCombine_1__T]: ...
+
+_FieldCylindricalShadowEclipseDetector__T = typing.TypeVar('_FieldCylindricalShadowEclipseDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldCylindricalShadowEclipseDetector(FieldAbstractDetector['FieldCylindricalShadowEclipseDetector'[_FieldCylindricalShadowEclipseDetector__T], _FieldCylindricalShadowEclipseDetector__T], typing.Generic[_FieldCylindricalShadowEclipseDetector__T]):
+    """
+    public class FieldCylindricalShadowEclipseDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldCylindricalShadowEclipseDetector`<T>, T>
+    
+        Event detector for eclipses from a single, infinitely-distant light source, occulted by a spherical central body. The
+        shadow region is cylindrical, a model less accurate than a conical one but more computationally-performant.
+    
+        The so-called g function is negative in eclipse, positive otherwise.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :class:`~org.orekit.propagation.events.FieldEclipseDetector`,
+            :class:`~org.orekit.propagation.events.CylindricalShadowEclipseDetector`
+    """
+    @typing.overload
+    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], t: _FieldCylindricalShadowEclipseDetector__T, fieldAdaptableInterval: typing.Union[FieldAdaptableInterval[_FieldCylindricalShadowEclipseDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement]], float]], t2: _FieldCylindricalShadowEclipseDetector__T, int: int, fieldEventHandler: typing.Union[org.orekit.propagation.events.handlers.FieldEventHandler[_FieldCylindricalShadowEclipseDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]): ...
+    @typing.overload
+    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], t: _FieldCylindricalShadowEclipseDetector__T, fieldEventHandler: typing.Union[org.orekit.propagation.events.handlers.FieldEventHandler[_FieldCylindricalShadowEclipseDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]): ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldCylindricalShadowEclipseDetector__T]) -> _FieldCylindricalShadowEclipseDetector__T: ...
+    def getOccultingBodyRadius(self) -> _FieldCylindricalShadowEclipseDetector__T:
+        """
+            Getter for occulting body radius.
+        
+            Returns:
+                radius
+        
+        
+        """
+        ...
 
 _FieldDateDetector__T = typing.TypeVar('_FieldDateDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldDateDetector(FieldAbstractDetector['FieldDateDetector'[_FieldDateDetector__T], _FieldDateDetector__T], org.orekit.time.FieldTimeStamped[_FieldDateDetector__T], typing.Generic[_FieldDateDetector__T]):
@@ -2996,7 +3378,7 @@ class FieldEclipseDetector(FieldAbstractDetector['FieldEclipseDetector'[_FieldEc
             :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`
     """
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldEclipseDetector__T], extendedPVCoordinatesProvider: org.orekit.utils.ExtendedPVCoordinatesProvider, double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
+    def __init__(self, field: org.hipparchus.Field[_FieldEclipseDetector__T], extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldEclipseDetector__T], occultationEngine: org.orekit.utils.OccultationEngine): ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEclipseDetector__T]) -> _FieldEclipseDetector__T: ...
@@ -3237,6 +3619,66 @@ class FieldEventSlopeFilter(FieldAbstractDetector['FieldEventSlopeFilter'[_Field
         ...
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventSlopeFilter__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventSlopeFilter__T]) -> None: ...
 
+_FieldExtremumApproachDetector__T = typing.TypeVar('_FieldExtremumApproachDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldExtremumApproachDetector(FieldAbstractDetector['FieldExtremumApproachDetector'[_FieldExtremumApproachDetector__T], _FieldExtremumApproachDetector__T], typing.Generic[_FieldExtremumApproachDetector__T]):
+    """
+    public class FieldExtremumApproachDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldExtremumApproachDetector`<T>, T>
+    
+        Finder for extremum approach events.
+    
+        This class finds extremum approach events (i.e. closest or farthest approach).
+    
+        The default implementation behavior is to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation at farthest approach and to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation at closest approach. This can be changed by calling
+        :meth:`~org.orekit.propagation.events.FieldAbstractDetector.withHandler` after construction (go to the end of the
+        documentation to see an example).
+    
+        As this detector needs two objects (moving relative to each other), it embeds one
+        :class:`~org.orekit.utils.FieldPVCoordinatesProvider` for the secondary object and is registered as an event detector in
+        the propagator of the primary object. The secondary object :class:`~org.orekit.utils.FieldPVCoordinatesProvider` will
+        therefore be driven by this detector (and hence by the propagator in which this detector is registered). Note that you
+        can also create this detector using a standard :class:`~org.orekit.utils.PVCoordinatesProvider`
+    
+        **In order to avoid infinite recursion, care must be taken to have the secondary object provider being *completely
+        independent* from anything else. In particular, if the provider is a propagator, it should *not* be run together in a
+        :class:`~org.orekit.propagation.PropagatorsParallelizer` with the propagator this detector is registered in. It is fine
+        however to configure two separate propagators PsA and PsB with similar settings for the secondary object and one
+        propagator Pm for the primary object and then use Psa in this detector registered within Pm while Pm and Psb are run in
+        the context of a :class:`~org.orekit.propagation.PropagatorsParallelizer`.**
+    
+        For efficiency reason during the event search loop, it is recommended to have the secondary provider be an analytical
+        propagator or an ephemeris. A numerical propagator as a secondary propagator works but is expected to be computationally
+        costly.
+    
+        Also, it is possible to detect solely one type of event using an
+        :class:`~org.orekit.propagation.events.EventSlopeFilter`. For example in order to only detect closest approach, one
+        should type the following :
+    
+        .. code-block: java
+        
+         FieldExtremumApproachDetector<Type> extremumApproachDetector = new FieldExtremumApproachDetector<>(field, secondaryPVProvider);
+         FieldEventDetector<Type> closeApproachDetector = new FieldEventSlopeFilter<>(extremumApproachDetector, FilterType.TRIGGER_ONLY_INCREASING_EVENTS);
+          
+         
+    
+        Since:
+            11.3
+    
+        Also see:
+            :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`,
+            :class:`~org.orekit.propagation.events.FieldEventSlopeFilter`, :class:`~org.orekit.propagation.events.FilterType`
+    """
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldExtremumApproachDetector__T], fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_FieldExtremumApproachDetector__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]]): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldExtremumApproachDetector__T], pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable]): ...
+    def computeDeltaPV(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldExtremumApproachDetector__T]) -> org.orekit.utils.FieldPVCoordinates[_FieldExtremumApproachDetector__T]: ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldExtremumApproachDetector__T]) -> _FieldExtremumApproachDetector__T: ...
+    def getSecondaryPVProvider(self) -> org.orekit.utils.FieldPVCoordinatesProvider[_FieldExtremumApproachDetector__T]: ...
+
 _FieldFunctionalDetector__T = typing.TypeVar('_FieldFunctionalDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldFunctionalDetector(FieldAbstractDetector['FieldFunctionalDetector'[_FieldFunctionalDetector__T], _FieldFunctionalDetector__T], typing.Generic[_FieldFunctionalDetector__T]):
     """
@@ -3300,6 +3742,54 @@ class FieldLatitudeCrossingDetector(FieldAbstractDetector['FieldLatitudeCrossing
         """
         ...
 
+_FieldLatitudeRangeCrossingDetector__T = typing.TypeVar('_FieldLatitudeRangeCrossingDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldLatitudeRangeCrossingDetector(FieldAbstractDetector['FieldLatitudeRangeCrossingDetector'[_FieldLatitudeRangeCrossingDetector__T], _FieldLatitudeRangeCrossingDetector__T], typing.Generic[_FieldLatitudeRangeCrossingDetector__T]):
+    """
+    public class FieldLatitudeRangeCrossingDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldLatitudeRangeCrossingDetector`<T>, T>
+    
+        Detector for geographic latitude crossing.
+    
+        This detector identifies when a spacecraft crosses a fixed latitude range with respect to a central body.
+    
+        Since:
+            12.0
+    """
+    @typing.overload
+    def __init__(self, t: _FieldLatitudeRangeCrossingDetector__T, t2: _FieldLatitudeRangeCrossingDetector__T, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float, double2: float): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldLatitudeRangeCrossingDetector__T], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float, double2: float): ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldLatitudeRangeCrossingDetector__T]) -> _FieldLatitudeRangeCrossingDetector__T: ...
+    def getBody(self) -> org.orekit.bodies.OneAxisEllipsoid:
+        """
+            Get the body on which the geographic zone is defined.
+        
+            Returns:
+                body on which the geographic zone is defined
+        
+        
+        """
+        ...
+    def getFromLatitude(self) -> float:
+        """
+            Get the fixed latitude range to be crossed (radians), lower boundary.
+        
+            Returns:
+                fixed lower boundary latitude range to be crossed (radians)
+        
+        
+        """
+        ...
+    def getToLatitude(self) -> float:
+        """
+            Get the fixed latitude range to be crossed (radians), upper boundary.
+        
+            Returns:
+                fixed lower boundary latitude range to be crossed (radians)
+        
+        
+        """
+        ...
+
 _FieldLongitudeCrossingDetector__T = typing.TypeVar('_FieldLongitudeCrossingDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldLongitudeCrossingDetector(FieldAbstractDetector['FieldLongitudeCrossingDetector'[_FieldLongitudeCrossingDetector__T], _FieldLongitudeCrossingDetector__T], typing.Generic[_FieldLongitudeCrossingDetector__T]):
     """
@@ -3338,6 +3828,54 @@ class FieldLongitudeCrossingDetector(FieldAbstractDetector['FieldLongitudeCrossi
         """
         ...
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldLongitudeCrossingDetector__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldLongitudeCrossingDetector__T]) -> None: ...
+
+_FieldLongitudeRangeCrossingDetector__T = typing.TypeVar('_FieldLongitudeRangeCrossingDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldLongitudeRangeCrossingDetector(FieldAbstractDetector['FieldLongitudeRangeCrossingDetector'[_FieldLongitudeRangeCrossingDetector__T], _FieldLongitudeRangeCrossingDetector__T], typing.Generic[_FieldLongitudeRangeCrossingDetector__T]):
+    """
+    public class FieldLongitudeRangeCrossingDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldLongitudeRangeCrossingDetector`<T>, T>
+    
+        Detector for geographic longitude crossing.
+    
+        This detector identifies when a spacecraft crosses a fixed longitude range with respect to a central body.
+    
+        Since:
+            12.0
+    """
+    @typing.overload
+    def __init__(self, t: _FieldLongitudeRangeCrossingDetector__T, t2: _FieldLongitudeRangeCrossingDetector__T, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float, double2: float): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldLongitudeRangeCrossingDetector__T], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float, double2: float): ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldLongitudeRangeCrossingDetector__T]) -> _FieldLongitudeRangeCrossingDetector__T: ...
+    def getBody(self) -> org.orekit.bodies.OneAxisEllipsoid:
+        """
+            Get the body on which the geographic zone is defined.
+        
+            Returns:
+                body on which the geographic zone is defined
+        
+        
+        """
+        ...
+    def getFromLongitude(self) -> float:
+        """
+            Get the fixed longitude range to be crossed (radians), lower boundary.
+        
+            Returns:
+                fixed lower boundary longitude range to be crossed (radians)
+        
+        
+        """
+        ...
+    def getToLongitude(self) -> float:
+        """
+            Get the fixed longitude range to be crossed (radians), upper boundary.
+        
+            Returns:
+                fixed upper boundary longitude range to be crossed (radians)
+        
+        
+        """
+        ...
 
 _FieldNegateDetector__T = typing.TypeVar('_FieldNegateDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldNegateDetector(FieldAbstractDetector['FieldNegateDetector'[_FieldNegateDetector__T], _FieldNegateDetector__T], typing.Generic[_FieldNegateDetector__T]):
@@ -3611,6 +4149,47 @@ class FieldParameterDrivenDateIntervalDetector(FieldAbstractDetector['FieldParam
         
         """
         ...
+
+_FieldRelativeDistanceDetector__T = typing.TypeVar('_FieldRelativeDistanceDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldRelativeDistanceDetector(FieldAbstractDetector['FieldRelativeDistanceDetector'[_FieldRelativeDistanceDetector__T], _FieldRelativeDistanceDetector__T], typing.Generic[_FieldRelativeDistanceDetector__T]):
+    """
+    public class FieldRelativeDistanceDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldRelativeDistanceDetector`<T>, T>
+    
+        Detector of specific value for the distance relative to another trajectory (using the Euclidean norm).
+    
+        The default implementation behavior is to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation. This can be changed by calling :meth:`~org.orekit.propagation.events.FieldAbstractDetector.withHandler`
+        after construction.
+    
+        As this detector needs two objects (moving relative to each other), it embeds one
+        :class:`~org.orekit.utils.FieldPVCoordinatesProvider` for the secondary object and is registered as an event detector in
+        the propagator of the primary object. The secondary object :class:`~org.orekit.utils.FieldPVCoordinatesProvider` will
+        therefore be driven by this detector (and hence by the propagator in which this detector is registered).
+    
+        For efficiency reason during the event search loop, it is recommended to have the secondary provider be an analytical
+        propagator or an ephemeris. A numerical propagator as a secondary propagator works but is expected to be computationally
+        costly.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`
+    """
+    def __init__(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_FieldRelativeDistanceDetector__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], t: _FieldRelativeDistanceDetector__T): ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldRelativeDistanceDetector__T]) -> _FieldRelativeDistanceDetector__T: ...
+    def getDistanceThreshold(self) -> _FieldRelativeDistanceDetector__T:
+        """
+            Get the relative distance threshold.
+        
+            Returns:
+                threshold triggering detection
+        
+        
+        """
+        ...
+    def getSecondaryPVProvider(self) -> org.orekit.utils.FieldPVCoordinatesProvider[_FieldRelativeDistanceDetector__T]: ...
 
 class FootprintOverlapDetector(AbstractDetector['FootprintOverlapDetector']):
     """
@@ -4247,6 +4826,76 @@ class LatitudeExtremumDetector(AbstractDetector['LatitudeExtremumDetector']):
         """
         ...
 
+class LatitudeRangeCrossingDetector(AbstractDetector['LatitudeRangeCrossingDetector']):
+    """
+    public class LatitudeRangeCrossingDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.LatitudeRangeCrossingDetector`>
+    
+        Detector for geographic latitude crossing.
+    
+        This detector identifies when a spacecraft crosses a fixed latitude range with respect to a central body.
+    
+        Since:
+            12.0
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double3: float, double4: float): ...
+    @typing.overload
+    def __init__(self, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float, double2: float): ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Compute the value of the detection function.
+        
+            The value is positive if the spacecraft latitude is inside the latitude range. It is positive if the spacecraft is
+            northward to lower boundary range and southward to upper boundary range, with respect to the fixed latitude range.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.g` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.g` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                positive if spacecraft inside the range
+        
+        
+        """
+        ...
+    def getBody(self) -> org.orekit.bodies.OneAxisEllipsoid:
+        """
+            Get the body on which the geographic zone is defined.
+        
+            Returns:
+                body on which the geographic zone is defined
+        
+        
+        """
+        ...
+    def getFromLatitude(self) -> float:
+        """
+            Get the fixed latitude range to be crossed (radians), lower boundary.
+        
+            Returns:
+                fixed lower boundary latitude range to be crossed (radians)
+        
+        
+        """
+        ...
+    def getToLatitude(self) -> float:
+        """
+            Get the fixed latitude range to be crossed (radians), upper boundary.
+        
+            Returns:
+                fixed lower boundary latitude range to be crossed (radians)
+        
+        
+        """
+        ...
+
 class LongitudeCrossingDetector(AbstractDetector['LongitudeCrossingDetector']):
     """
     public class LongitudeCrossingDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.LongitudeCrossingDetector`>
@@ -4382,6 +5031,76 @@ class LongitudeExtremumDetector(AbstractDetector['LongitudeExtremumDetector']):
         
             Returns:
                 body on which the geographic zone is defined
+        
+        
+        """
+        ...
+
+class LongitudeRangeCrossingDetector(AbstractDetector['LongitudeRangeCrossingDetector']):
+    """
+    public class LongitudeRangeCrossingDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.LongitudeRangeCrossingDetector`>
+    
+        Detector for geographic longitude crossing.
+    
+        This detector identifies when a spacecraft crosses a fixed longitude range with respect to a central body.
+    
+        Since:
+            12.0
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double3: float, double4: float): ...
+    @typing.overload
+    def __init__(self, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float, double2: float): ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Compute the value of the detection function.
+        
+            The value is positive if the spacecraft longitude is inside the longitude range. The longitude value is reflected from
+            [-PI, +PI] to [0, 2 PI] to ensure continuity.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.g` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.g` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                positive if spacecraft inside the range
+        
+        
+        """
+        ...
+    def getBody(self) -> org.orekit.bodies.OneAxisEllipsoid:
+        """
+            Get the body on which the geographic zone is defined.
+        
+            Returns:
+                body on which the geographic zone is defined
+        
+        
+        """
+        ...
+    def getFromLongitude(self) -> float:
+        """
+            Get the fixed longitude range to be crossed (radians), lower boundary.
+        
+            Returns:
+                fixed lower boundary longitude range to be crossed (radians)
+        
+        
+        """
+        ...
+    def getToLongitude(self) -> float:
+        """
+            Get the fixed longitude range to be crossed (radians), upper boundary.
+        
+            Returns:
+                fixed upper boundary longitude range to be crossed (radians)
         
         
         """
@@ -4854,6 +5573,82 @@ class PositionAngleDetector(AbstractDetector['PositionAngleDetector']):
         """
         ...
 
+class RelativeDistanceDetector(AbstractDetector['RelativeDistanceDetector']):
+    """
+    public class RelativeDistanceDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.RelativeDistanceDetector`>
+    
+        Detector of specific value for the distance relative to another trajectory (using the Euclidean norm).
+    
+        The default implementation behavior is to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation. This can be changed by calling :meth:`~org.orekit.propagation.events.AbstractDetector.withHandler` after
+        construction.
+    
+        As this detector needs two objects (moving relative to each other), it embeds one
+        :class:`~org.orekit.utils.PVCoordinatesProvider` for the secondary object and is registered as an event detector in the
+        propagator of the primary object. The secondary object :class:`~org.orekit.utils.PVCoordinatesProvider` will therefore
+        be driven by this detector (and hence by the propagator in which this detector is registered).
+    
+        **In order to avoid infinite recursion, care must be taken to have the secondary object provider being *completely
+        independent* from anything else. In particular, if the provider is a propagator, it should *not* be run together in a
+        :class:`~org.orekit.propagation.PropagatorsParallelizer` with the propagator this detector is registered in. It is fine
+        however to configure two separate propagators PsA and PsB with similar settings for the secondary object and one
+        propagator Pm for the primary object and then use Psa in this detector registered within Pm while Pm and Psb are run in
+        the context of a :class:`~org.orekit.propagation.PropagatorsParallelizer`.**
+    
+        For efficiency reason during the event search loop, it is recommended to have the secondary provider be an analytical
+        propagator or an ephemeris. A numerical propagator as a secondary propagator works but is expected to be computationally
+        costly.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :meth:`~org.orekit.propagation.Propagator.addEventDetector`
+    """
+    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float): ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            The :code:`g` is positive when the relative distance is larger or equal than the threshold, non-positive otherwise.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.g` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.g` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                value of the switching function
+        
+        
+        """
+        ...
+    def getDistanceThreshold(self) -> float:
+        """
+            Get the relative distance threshold.
+        
+            Returns:
+                threshold triggering detection
+        
+        
+        """
+        ...
+    def getSecondaryPVProvider(self) -> org.orekit.utils.PVCoordinatesProvider:
+        """
+            Get the secondary position-velocity provider stored in this instance.
+        
+            Returns:
+                the secondary position-velocity provider stored in this instance
+        
+        
+        """
+        ...
+
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.events")``.
@@ -4866,7 +5661,9 @@ class __module_protocol__(Protocol):
     AngularSeparationDetector: typing.Type[AngularSeparationDetector]
     AngularSeparationFromSatelliteDetector: typing.Type[AngularSeparationFromSatelliteDetector]
     ApsideDetector: typing.Type[ApsideDetector]
+    BetaAngleDetector: typing.Type[BetaAngleDetector]
     BooleanDetector: typing.Type[BooleanDetector]
+    CylindricalShadowEclipseDetector: typing.Type[CylindricalShadowEclipseDetector]
     DateDetector: typing.Type[DateDetector]
     EclipseDetector: typing.Type[EclipseDetector]
     ElevationDetector: typing.Type[ElevationDetector]
@@ -4885,7 +5682,9 @@ class __module_protocol__(Protocol):
     FieldAdapterDetector: typing.Type[FieldAdapterDetector]
     FieldAltitudeDetector: typing.Type[FieldAltitudeDetector]
     FieldApsideDetector: typing.Type[FieldApsideDetector]
+    FieldBetaAngleDetector: typing.Type[FieldBetaAngleDetector]
     FieldBooleanDetector: typing.Type[FieldBooleanDetector]
+    FieldCylindricalShadowEclipseDetector: typing.Type[FieldCylindricalShadowEclipseDetector]
     FieldDateDetector: typing.Type[FieldDateDetector]
     FieldEclipseDetector: typing.Type[FieldEclipseDetector]
     FieldElevationDetector: typing.Type[FieldElevationDetector]
@@ -4896,13 +5695,17 @@ class __module_protocol__(Protocol):
     FieldEventSlopeFilter: typing.Type[FieldEventSlopeFilter]
     FieldEventState: typing.Type[FieldEventState]
     FieldEventsLogger: typing.Type[FieldEventsLogger]
+    FieldExtremumApproachDetector: typing.Type[FieldExtremumApproachDetector]
     FieldFunctionalDetector: typing.Type[FieldFunctionalDetector]
     FieldLatitudeCrossingDetector: typing.Type[FieldLatitudeCrossingDetector]
+    FieldLatitudeRangeCrossingDetector: typing.Type[FieldLatitudeRangeCrossingDetector]
     FieldLongitudeCrossingDetector: typing.Type[FieldLongitudeCrossingDetector]
+    FieldLongitudeRangeCrossingDetector: typing.Type[FieldLongitudeRangeCrossingDetector]
     FieldNegateDetector: typing.Type[FieldNegateDetector]
     FieldNodeDetector: typing.Type[FieldNodeDetector]
     FieldOfViewDetector: typing.Type[FieldOfViewDetector]
     FieldParameterDrivenDateIntervalDetector: typing.Type[FieldParameterDrivenDateIntervalDetector]
+    FieldRelativeDistanceDetector: typing.Type[FieldRelativeDistanceDetector]
     FilterType: typing.Type[FilterType]
     FootprintOverlapDetector: typing.Type[FootprintOverlapDetector]
     FunctionalDetector: typing.Type[FunctionalDetector]
@@ -4913,12 +5716,16 @@ class __module_protocol__(Protocol):
     InterSatDirectViewDetector: typing.Type[InterSatDirectViewDetector]
     LatitudeCrossingDetector: typing.Type[LatitudeCrossingDetector]
     LatitudeExtremumDetector: typing.Type[LatitudeExtremumDetector]
+    LatitudeRangeCrossingDetector: typing.Type[LatitudeRangeCrossingDetector]
     LongitudeCrossingDetector: typing.Type[LongitudeCrossingDetector]
     LongitudeExtremumDetector: typing.Type[LongitudeExtremumDetector]
+    LongitudeRangeCrossingDetector: typing.Type[LongitudeRangeCrossingDetector]
     MagneticFieldDetector: typing.Type[MagneticFieldDetector]
     NegateDetector: typing.Type[NegateDetector]
     NodeDetector: typing.Type[NodeDetector]
     ParameterDrivenDateIntervalDetector: typing.Type[ParameterDrivenDateIntervalDetector]
     PositionAngleDetector: typing.Type[PositionAngleDetector]
+    RelativeDistanceDetector: typing.Type[RelativeDistanceDetector]
     VisibilityTrigger: typing.Type[VisibilityTrigger]
     handlers: org.orekit.propagation.events.handlers.__module_protocol__
+    intervals: org.orekit.propagation.events.intervals.__module_protocol__
