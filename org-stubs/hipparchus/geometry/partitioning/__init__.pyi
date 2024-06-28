@@ -18,7 +18,7 @@ _BSPTree__VanishingCutHandler__S = typing.TypeVar('_BSPTree__VanishingCutHandler
 _BSPTree__S = typing.TypeVar('_BSPTree__S', bound=org.hipparchus.geometry.Space)  # <S>
 class BSPTree(typing.Generic[_BSPTree__S]):
     """
-    public class BSPTree<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classBSPTree<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         This class represent a Binary Space Partition tree.
     
@@ -59,7 +59,9 @@ class BSPTree(typing.Generic[_BSPTree__S]):
                 :meth:`~org.hipparchus.geometry.partitioning.BSPTree.setAttribute` method
         
             Also see:
-                :meth:`~org.hipparchus.geometry.partitioning.BSPTree.setAttribute`
+        
+                  - :meth:`~org.hipparchus.geometry.partitioning.BSPTree.setAttribute`
+        
         
         
         """
@@ -79,10 +81,12 @@ class BSPTree(typing.Generic[_BSPTree__S]):
             Associate an attribute with the instance.
         
             Parameters:
-                attribute (:class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): attribute to associate with the node
+                attribute (:class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): attribute to associate with the node
         
             Also see:
-                :meth:`~org.hipparchus.geometry.partitioning.BSPTree.getAttribute`
+        
+                  - :meth:`~org.hipparchus.geometry.partitioning.BSPTree.getAttribute`
+        
         
         
         """
@@ -97,7 +101,7 @@ class BSPTree(typing.Generic[_BSPTree__S]):
 _BSPTreeVisitor__S = typing.TypeVar('_BSPTreeVisitor__S', bound=org.hipparchus.geometry.Space)  # <S>
 class BSPTreeVisitor(typing.Generic[_BSPTreeVisitor__S]):
     """
-    public interface BSPTreeVisitor<S extends :class:`~org.hipparchus.geometry.Space`>
+    public interfaceBSPTreeVisitor<S extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface is used to visit :class:`~org.hipparchus.geometry.partitioning.BSPTree` nodes.
     
@@ -115,7 +119,9 @@ class BSPTreeVisitor(typing.Generic[_BSPTreeVisitor__S]):
     
     
         Also see:
-            :class:`~org.hipparchus.geometry.partitioning.BSPTree`, :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`
+    
+              - :class:`~org.hipparchus.geometry.partitioning.BSPTree`
+              - :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`
     """
     def visitInternalNode(self, bSPTree: BSPTree[_BSPTreeVisitor__S]) -> None: ...
     def visitLeafNode(self, bSPTree: BSPTree[_BSPTreeVisitor__S]) -> None: ...
@@ -140,7 +146,7 @@ class BSPTreeVisitor(typing.Generic[_BSPTreeVisitor__S]):
 _BoundaryAttribute__S = typing.TypeVar('_BoundaryAttribute__S', bound=org.hipparchus.geometry.Space)  # <S>
 class BoundaryAttribute(typing.Generic[_BoundaryAttribute__S]):
     """
-    public class BoundaryAttribute<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classBoundaryAttribute<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Class holding boundary attributes.
     
@@ -151,7 +157,8 @@ class BoundaryAttribute(typing.Generic[_BoundaryAttribute__S]):
         This class is a simple placeholder, it does not provide any processing methods.
     
         Also see:
-            :meth:`~org.hipparchus.geometry.partitioning.Region.getTree`
+    
+              - :meth:`~org.hipparchus.geometry.partitioning.Region.getTree`
     """
     def getPlusInside(self) -> 'SubHyperplane'[_BoundaryAttribute__S]: ...
     def getPlusOutside(self) -> 'SubHyperplane'[_BoundaryAttribute__S]: ...
@@ -160,7 +167,7 @@ class BoundaryAttribute(typing.Generic[_BoundaryAttribute__S]):
 _BoundaryProjection__S = typing.TypeVar('_BoundaryProjection__S', bound=org.hipparchus.geometry.Space)  # <S>
 class BoundaryProjection(typing.Generic[_BoundaryProjection__S]):
     """
-    public class BoundaryProjection<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classBoundaryProjection<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Class holding the result of point projection on region boundary.
     
@@ -169,7 +176,8 @@ class BoundaryProjection(typing.Generic[_BoundaryProjection__S]):
         Instances of this class are guaranteed to be immutable
     
         Also see:
-            :meth:`~org.hipparchus.geometry.partitioning.AbstractRegion.projectToBoundary`
+    
+              - :meth:`~org.hipparchus.geometry.partitioning.AbstractRegion.projectToBoundary`
     """
     def __init__(self, point: org.hipparchus.geometry.Point[_BoundaryProjection__S], point2: org.hipparchus.geometry.Point[_BoundaryProjection__S], double: float): ...
     def getOffset(self) -> float:
@@ -197,7 +205,7 @@ _Embedding__S = typing.TypeVar('_Embedding__S', bound=org.hipparchus.geometry.Sp
 _Embedding__T = typing.TypeVar('_Embedding__T', bound=org.hipparchus.geometry.Space)  # <T>
 class Embedding(typing.Generic[_Embedding__S, _Embedding__T]):
     """
-    public interface Embedding<S extends :class:`~org.hipparchus.geometry.Space`, T extends :class:`~org.hipparchus.geometry.Space`>
+    public interfaceEmbedding<S extends :class:`~org.hipparchus.geometry.Space`,T extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface defines mappers between a space and one of its sub-spaces.
     
@@ -214,7 +222,8 @@ class Embedding(typing.Generic[_Embedding__S, _Embedding__T]):
         implementations.
     
         Also see:
-            :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+    
+              - :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
     """
     def toSpace(self, point: org.hipparchus.geometry.Point[_Embedding__T]) -> org.hipparchus.geometry.Point[_Embedding__S]: ...
     def toSubSpace(self, point: org.hipparchus.geometry.Point[_Embedding__S]) -> org.hipparchus.geometry.Point[_Embedding__T]: ...
@@ -222,7 +231,7 @@ class Embedding(typing.Generic[_Embedding__S, _Embedding__T]):
 _Hyperplane__S = typing.TypeVar('_Hyperplane__S', bound=org.hipparchus.geometry.Space)  # <S>
 class Hyperplane(typing.Generic[_Hyperplane__S]):
     """
-    public interface Hyperplane<S extends :class:`~org.hipparchus.geometry.Space`>
+    public interfaceHyperplane<S extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface represents an hyperplane of a space.
     
@@ -258,12 +267,14 @@ class Hyperplane(typing.Generic[_Hyperplane__S]):
 _NodesSet__S = typing.TypeVar('_NodesSet__S', bound=org.hipparchus.geometry.Space)  # <S>
 class NodesSet(java.lang.Iterable[BSPTree[_NodesSet__S]], typing.Generic[_NodesSet__S]):
     """
-    public class NodesSet<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<:class:`~org.hipparchus.geometry.partitioning.BSPTree`<S>>
+    public classNodesSet<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<:class:`~org.hipparchus.geometry.partitioning.BSPTree`<S>>
     
         Set of :class:`~org.hipparchus.geometry.partitioning.BSPTree` nodes.
     
         Also see:
-            :class:`~org.hipparchus.geometry.partitioning.BoundaryAttribute`
+    
+              - :class:`~org.hipparchus.geometry.partitioning.BoundaryAttribute`
     """
     def __init__(self): ...
     def add(self, bSPTree: BSPTree[_NodesSet__S]) -> None: ...
@@ -273,7 +284,7 @@ class NodesSet(java.lang.Iterable[BSPTree[_NodesSet__S]], typing.Generic[_NodesS
 _Region__S = typing.TypeVar('_Region__S', bound=org.hipparchus.geometry.Space)  # <S>
 class Region(typing.Generic[_Region__S]):
     """
-    public interface Region<S extends :class:`~org.hipparchus.geometry.Space`>
+    public interfaceRegion<S extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface represents a region of a space as a partition.
     
@@ -327,7 +338,7 @@ class Region(typing.Generic[_Region__S]):
             Returns:
                 true if the instance is empty
         
-        boolean isEmpty (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`> node)
+        boolean isEmpty(:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`> node)
         
             Check if the sub-tree starting at a given node is empty.
         
@@ -351,7 +362,7 @@ class Region(typing.Generic[_Region__S]):
             Returns:
                 true if the instance covers the full space
         
-        boolean isFull (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`> node)
+        boolean isFull(:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`> node)
         
             Check if the sub-tree starting at a given node covers the full space.
         
@@ -385,7 +396,7 @@ class Region(typing.Generic[_Region__S]):
 _RegionFactory__S = typing.TypeVar('_RegionFactory__S', bound=org.hipparchus.geometry.Space)  # <S>
 class RegionFactory(typing.Generic[_RegionFactory__S]):
     """
-    public class RegionFactory<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classRegionFactory<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         This class is a factory for :class:`~org.hipparchus.geometry.partitioning.Region`.
     """
@@ -399,7 +410,7 @@ class RegionFactory(typing.Generic[_RegionFactory__S]):
 
 class Side(java.lang.Enum['Side']):
     """
-    public enum Side extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.geometry.partitioning.Side`>
+    public enumSide extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.geometry.partitioning.Side`>
     
         Enumerate representing the location of an element with respect to an
         :class:`~org.hipparchus.geometry.partitioning.Hyperplane` of a space.
@@ -420,14 +431,14 @@ class Side(java.lang.Enum['Side']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
         
         
         """
@@ -435,15 +446,7 @@ class Side(java.lang.Enum['Side']):
     @staticmethod
     def values() -> typing.MutableSequence['Side']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            
-            for (Side c : Side.values())
-                System.out.println(c);
-            
+            Returns an array containing the constants of this enum type, in the order they are declared.
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -456,7 +459,7 @@ _SubHyperplane__SplitSubHyperplane__U = typing.TypeVar('_SubHyperplane__SplitSub
 _SubHyperplane__S = typing.TypeVar('_SubHyperplane__S', bound=org.hipparchus.geometry.Space)  # <S>
 class SubHyperplane(typing.Generic[_SubHyperplane__S]):
     """
-    public interface SubHyperplane<S extends :class:`~org.hipparchus.geometry.Space`>
+    public interfaceSubHyperplane<S extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface represents the remaining parts of an hyperplane after other parts have been chopped off.
     
@@ -503,7 +506,7 @@ _Transform__S = typing.TypeVar('_Transform__S', bound=org.hipparchus.geometry.Sp
 _Transform__T = typing.TypeVar('_Transform__T', bound=org.hipparchus.geometry.Space)  # <T>
 class Transform(typing.Generic[_Transform__S, _Transform__T]):
     """
-    public interface Transform<S extends :class:`~org.hipparchus.geometry.Space`, T extends :class:`~org.hipparchus.geometry.Space`>
+    public interfaceTransform<S extends :class:`~org.hipparchus.geometry.Space`,T extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface represents an inversible affine transform in a space.
     
@@ -530,7 +533,8 @@ _AbstractRegion__S = typing.TypeVar('_AbstractRegion__S', bound=org.hipparchus.g
 _AbstractRegion__T = typing.TypeVar('_AbstractRegion__T', bound=org.hipparchus.geometry.Space)  # <T>
 class AbstractRegion(Region[_AbstractRegion__S], typing.Generic[_AbstractRegion__S, _AbstractRegion__T]):
     """
-    public abstract class AbstractRegion<S extends :class:`~org.hipparchus.geometry.Space`, T extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.Region`<S>
+    public abstract classAbstractRegion<S extends :class:`~org.hipparchus.geometry.Space`,T extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.Region`<S>
     
         Abstract class for all regions, independently of geometry type or dimension.
     """
@@ -597,7 +601,7 @@ class AbstractRegion(Region[_AbstractRegion__S], typing.Generic[_AbstractRegion_
             Returns:
                 true if the instance is empty
         
-        public boolean isEmpty (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node)
+        public boolean isEmpty(:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node)
         
             Check if the sub-tree starting at a given node is empty.
         
@@ -629,7 +633,7 @@ class AbstractRegion(Region[_AbstractRegion__S], typing.Generic[_AbstractRegion_
             Returns:
                 true if the instance covers the full space
         
-        public boolean isFull (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node)
+        public boolean isFull(:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node)
         
             Check if the sub-tree starting at a given node covers the full space.
         
@@ -655,7 +659,8 @@ _AbstractSubHyperplane__S = typing.TypeVar('_AbstractSubHyperplane__S', bound=or
 _AbstractSubHyperplane__T = typing.TypeVar('_AbstractSubHyperplane__T', bound=org.hipparchus.geometry.Space)  # <T>
 class AbstractSubHyperplane(SubHyperplane[_AbstractSubHyperplane__S], typing.Generic[_AbstractSubHyperplane__S, _AbstractSubHyperplane__T]):
     """
-    public abstract class AbstractSubHyperplane<S extends :class:`~org.hipparchus.geometry.Space`, T extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S>
+    public abstract classAbstractSubHyperplane<S extends :class:`~org.hipparchus.geometry.Space`,T extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S>
     
         This class implements the dimension-independent parts of :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`.
     

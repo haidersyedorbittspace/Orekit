@@ -17,12 +17,13 @@ _Encloser__S = typing.TypeVar('_Encloser__S', bound=org.hipparchus.geometry.Spac
 _Encloser__P = typing.TypeVar('_Encloser__P', bound=org.hipparchus.geometry.Point)  # <P>
 class Encloser(typing.Generic[_Encloser__S, _Encloser__P]):
     """
-    public interface Encloser<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S>>
+    public interfaceEncloser<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>>
     
         Interface for algorithms computing enclosing balls.
     
         Also see:
-            :class:`~org.hipparchus.geometry.enclosing.EnclosingBall`
+    
+              - :class:`~org.hipparchus.geometry.enclosing.EnclosingBall`
     """
     def enclose(self, iterable: typing.Union[java.lang.Iterable[_Encloser__P], typing.Sequence[_Encloser__P], typing.Set[_Encloser__P], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> 'EnclosingBall'[_Encloser__S, _Encloser__P]: ...
 
@@ -30,13 +31,17 @@ _EnclosingBall__S = typing.TypeVar('_EnclosingBall__S', bound=org.hipparchus.geo
 _EnclosingBall__P = typing.TypeVar('_EnclosingBall__P', bound=org.hipparchus.geometry.Point)  # <P>
 class EnclosingBall(java.io.Serializable, typing.Generic[_EnclosingBall__S, _EnclosingBall__P]):
     """
-    public class EnclosingBall<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S>> extends :class:`~org.hipparchus.geometry.enclosing.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.enclosing.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classEnclosingBall<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>> extends :class:`~org.hipparchus.geometry.enclosing.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.enclosing.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class represents a ball enclosing some points.
     
         Also see:
-            :class:`~org.hipparchus.geometry.Space`, :class:`~org.hipparchus.geometry.Point`,
-            :class:`~org.hipparchus.geometry.enclosing.Encloser`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.geometry.Space`
+              - :class:`~org.hipparchus.geometry.Point`
+              - :class:`~org.hipparchus.geometry.enclosing.Encloser`
+              - :meth:`~serialized`
     """
     def __init__(self, p: _EnclosingBall__P, double: float, *p2: _EnclosingBall__P): ...
     @typing.overload
@@ -109,14 +114,15 @@ _SupportBallGenerator__S = typing.TypeVar('_SupportBallGenerator__S', bound=org.
 _SupportBallGenerator__P = typing.TypeVar('_SupportBallGenerator__P', bound=org.hipparchus.geometry.Point)  # <P>
 class SupportBallGenerator(typing.Generic[_SupportBallGenerator__S, _SupportBallGenerator__P]):
     """
-    public interface SupportBallGenerator<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S>>
+    public interfaceSupportBallGenerator<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>>
     
         Interface for generating balls based on support points.
     
         This generator is used in the :class:`~org.hipparchus.geometry.enclosing.WelzlEncloser` algorithm and its derivatives.
     
         Also see:
-            :class:`~org.hipparchus.geometry.enclosing.EnclosingBall`
+    
+              - :class:`~org.hipparchus.geometry.enclosing.EnclosingBall`
     """
     def ballOnSupport(self, list: java.util.List[_SupportBallGenerator__P]) -> EnclosingBall[_SupportBallGenerator__S, _SupportBallGenerator__P]: ...
 
@@ -124,7 +130,8 @@ _WelzlEncloser__S = typing.TypeVar('_WelzlEncloser__S', bound=org.hipparchus.geo
 _WelzlEncloser__P = typing.TypeVar('_WelzlEncloser__P', bound=org.hipparchus.geometry.Point)  # <P>
 class WelzlEncloser(Encloser[_WelzlEncloser__S, _WelzlEncloser__P], typing.Generic[_WelzlEncloser__S, _WelzlEncloser__P]):
     """
-    public class WelzlEncloser<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S>> extends :class:`~org.hipparchus.geometry.enclosing.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.enclosing.Encloser`<S, P>
+    public classWelzlEncloser<S extends :class:`~org.hipparchus.geometry.Space`,P extends :class:`~org.hipparchus.geometry.Point`<S>> extends :class:`~org.hipparchus.geometry.enclosing.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.enclosing.Encloser`<S,P>
     
         Class implementing Emo Welzl algorithm to find the smallest enclosing ball in linear time.
     

@@ -14,7 +14,7 @@ import typing
 _ExtendedKalmanFilter__T = typing.TypeVar('_ExtendedKalmanFilter__T', bound=org.hipparchus.filtering.kalman.Measurement)  # <T>
 class ExtendedKalmanFilter(org.hipparchus.filtering.kalman.AbstractKalmanFilter[_ExtendedKalmanFilter__T], typing.Generic[_ExtendedKalmanFilter__T]):
     """
-    public class ExtendedKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.AbstractKalmanFilter`<T>
+    public classExtendedKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.AbstractKalmanFilter`<T>
     
         Kalman filter for :class:`~org.hipparchus.filtering.kalman.extended.NonLinearProcess`.
     
@@ -26,7 +26,7 @@ class ExtendedKalmanFilter(org.hipparchus.filtering.kalman.AbstractKalmanFilter[
 
 class NonLinearEvolution:
     """
-    public class NonLinearEvolution extends :class:`~org.hipparchus.filtering.kalman.extended.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classNonLinearEvolution extends :class:`~org.hipparchus.filtering.kalman.extended.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Container for :class:`~org.hipparchus.filtering.kalman.extended.NonLinearProcess` evolution data.
     
@@ -34,7 +34,8 @@ class NonLinearEvolution:
             1.3
     
         Also see:
-            :class:`~org.hipparchus.filtering.kalman.extended.NonLinearProcess`
+    
+              - :class:`~org.hipparchus.filtering.kalman.extended.NonLinearProcess`
     """
     def __init__(self, double: float, realVector: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix, realMatrix2: org.hipparchus.linear.RealMatrix, realMatrix3: org.hipparchus.linear.RealMatrix): ...
     def getCurrentState(self) -> org.hipparchus.linear.RealVector:
@@ -91,7 +92,7 @@ class NonLinearEvolution:
 _NonLinearProcess__T = typing.TypeVar('_NonLinearProcess__T', bound=org.hipparchus.filtering.kalman.Measurement)  # <T>
 class NonLinearProcess(typing.Generic[_NonLinearProcess__T]):
     """
-    public interface NonLinearProcess<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>
+    public interfaceNonLinearProcess<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>
     
         Non-linear process that can be estimated by a :class:`~org.hipparchus.filtering.kalman.extended.ExtendedKalmanFilter`.
     
@@ -101,8 +102,9 @@ class NonLinearProcess(typing.Generic[_NonLinearProcess__T]):
             1.3
     
         Also see:
-            :class:`~org.hipparchus.filtering.kalman.extended.ExtendedKalmanFilter`,
-            :class:`~org.hipparchus.filtering.kalman.linear.LinearProcess`
+    
+              - :class:`~org.hipparchus.filtering.kalman.extended.ExtendedKalmanFilter`
+              - :class:`~org.hipparchus.filtering.kalman.linear.LinearProcess`
     """
     def getEvolution(self, double: float, realVector: org.hipparchus.linear.RealVector, t: _NonLinearProcess__T) -> NonLinearEvolution:
         """

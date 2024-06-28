@@ -389,6 +389,61 @@ class HansenUtilities:
         
         """
         ...
+    @staticmethod
+    def generateTesseralPolynomials(int: int, int2: int, int3: int, int4: int, int5: int, int6: int, polynomialFunctionArray: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.analysis.polynomials.PolynomialFunction]], jpype.JArray], polynomialFunctionArray2: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.analysis.polynomials.PolynomialFunction]], jpype.JArray]) -> None:
+        """
+            Generate the polynomials needed in the linear transformation.
+        
+            Parameters:
+                n0 (int): the index of the initial condition, Petre's paper
+                nMin (int): rhe minimum value for the order
+                offset (int): offset used to identify the polynomial that corresponds to a negative value of n in the internal array that starts at 0
+                slice (int): number of coefficients that will be computed with a set of roots
+                j (int): the j coefficient
+                s (int): the s coefficient
+                mpvec (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`[][]): array to store the first vector of polynomials associated to Hansen coefficients and derivatives.
+                mpvecDeriv (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`[][]): array to store the second vector of polynomials associated only to derivatives.
+        
+        
+        """
+        ...
+    @staticmethod
+    def generateThirdBodyPolynomials(int: int, int2: int, int3: int, int4: int, polynomialFunctionArray: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.analysis.polynomials.PolynomialFunction]], jpype.JArray], polynomialFunctionArray2: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.analysis.polynomials.PolynomialFunction]], jpype.JArray]) -> None:
+        """
+            Generate the polynomials needed in the linear transformation.
+        
+            Parameters:
+                n0 (int): the index of the initial condition, Petre's paper
+                nMax (int): the maximum order of n indexes
+                slice (int): number of coefficients that will be computed with a set of roots
+                s (int): the s coefficient
+                mpvec (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`[][]): array to store the first vector of polynomials associated to Hansen coefficients and derivatives.
+                mpvecDeriv (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`[][]): array to store the second vector of polynomials associated only to derivatives.
+        
+                    See Petre's paper
+        
+        
+        """
+        ...
+    @staticmethod
+    def generateZonalPolynomials(int: int, int2: int, int3: int, int4: int, int5: int, polynomialFunctionArray: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.analysis.polynomials.PolynomialFunction]], jpype.JArray], polynomialFunctionArray2: typing.Union[typing.List[typing.MutableSequence[org.hipparchus.analysis.polynomials.PolynomialFunction]], jpype.JArray]) -> None:
+        """
+            Generate the polynomials needed in the linear transformation.
+        
+            Parameters:
+                n0 (int): the index of the initial condition, Petre's paper
+                nMin (int): rhe minimum value for the order
+                offset (int): offset used to identify the polynomial that corresponds to a negative value of n in the internal array that starts at 0
+                slice (int): number of coefficients that will be computed with a set of roots
+                s (int): the s coefficient
+                mpvec (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`[][]): array to store the first vector of polynomials associated to Hansen coefficients and derivatives.
+                mpvecDeriv (:class:`~org.orekit.propagation.semianalytical.dsst.utilities.hansen.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.polynomials.PolynomialFunction?is`[][]): array to store the second vector of polynomials associated only to derivatives.
+        
+                    See Petre's paper
+        
+        
+        """
+        ...
 
 class HansenZonalLinear:
     """

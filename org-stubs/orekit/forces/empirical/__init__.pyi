@@ -149,7 +149,7 @@ class ParametricAcceleration(org.orekit.forces.ForceModel):
         ...
     def dependsOnPositionOnly(self) -> bool:
         """
-            Check if force models depends on position only.
+            Check if force model depends on position only at a given, fixed date.
         
             Specified by:
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`

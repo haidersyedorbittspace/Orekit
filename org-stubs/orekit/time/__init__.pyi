@@ -10,6 +10,7 @@ import java.io
 import java.lang
 import java.time
 import java.util
+import java.util.concurrent
 import java.util.function
 import java.util.stream
 import jpype
@@ -46,6 +47,64 @@ class ChronologicalComparator(java.util.Comparator['TimeStamped'], java.io.Seria
         
             Returns:
                 a negative integer, zero, or a positive integer as the first instance is before, simultaneous, or after the second one.
+        
+        
+        """
+        ...
+
+class ClockModel:
+    """
+    public interface ClockModel
+    
+        Offset clock model.
+    
+        Since:
+            12.1
+    """
+    _getOffset_1__T = typing.TypeVar('_getOffset_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getOffset(self, absoluteDate: 'AbsoluteDate') -> 'ClockOffset':
+        """
+            Get the clock offset at date.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which offset is requested
+        
+            Returns:
+                clock offset at specified date
+        
+        """
+        ...
+    @typing.overload
+    def getOffset(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_getOffset_1__T]) -> 'FieldClockOffset'[_getOffset_1__T]:
+        """
+            Get the clock offset at date.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which offset is requested
+        
+            Returns:
+                clock offset at specified date
+        
+        
+        """
+        ...
+    def getValidityEnd(self) -> 'AbsoluteDate':
+        """
+            Get validity end.
+        
+            Returns:
+                model validity end
+        
+        
+        """
+        ...
+    def getValidityStart(self) -> 'AbsoluteDate':
+        """
+            Get validity start.
+        
+            Returns:
+                model validity start
         
         
         """
@@ -414,6 +473,8 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
     def __init__(self, dateComponents: DateComponents, timeComponents: 'TimeComponents'): ...
     @typing.overload
     def __init__(self, dateTimeComponents: 'DateTimeComponents', double: float): ...
+    @typing.overload
+    def __init__(self, dateTimeComponents: 'DateTimeComponents', long: int, timeUnit: java.util.concurrent.TimeUnit): ...
     def compareTo(self, dateTimeComponents: 'DateTimeComponents') -> int:
         """
         
@@ -464,6 +525,7 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
         
         """
         ...
+    @typing.overload
     def offsetFrom(self, dateTimeComponents: 'DateTimeComponents') -> float:
         """
             Compute the seconds offset between two instances.
@@ -477,9 +539,28 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
             Also see:
                 :meth:`~org.orekit.time.DateTimeComponents.%3Cinit%3E`
         
+            Compute the seconds offset between two instances.
+        
+            Parameters:
+                dateTime (:class:`~org.orekit.time.DateTimeComponents`): dateTime to subtract from the instance
+                timeUnit (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is`): the desired :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is`
+        
+            Returns:
+                offset in the given timeunit between the two instants (positive if the instance is posterior to the argument), rounded
+                to the nearest integer
+                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is`
+        
+            Since:
+                12.1
+        
+            Also see:
+                :meth:`~org.orekit.time.DateTimeComponents.%3Cinit%3E`
+        
         
         """
         ...
+    @typing.overload
+    def offsetFrom(self, dateTimeComponents: 'DateTimeComponents', timeUnit: java.util.concurrent.TimeUnit) -> int: ...
     @staticmethod
     def parseDateTime(string: str) -> 'DateTimeComponents':
         """
@@ -2387,13 +2468,19 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
     @typing.overload
     def __init__(self, string: str, timeScale: TimeScale): ...
     @typing.overload
+    def __init__(self, instant: typing.Union[java.time.Instant, datetime.datetime]): ...
+    @typing.overload
     def __init__(self, instant: typing.Union[java.time.Instant, datetime.datetime], timeScale: TimeScale): ...
+    @typing.overload
+    def __init__(self, instant: typing.Union[java.time.Instant, datetime.datetime], uTCScale: 'UTCScale'): ...
     @typing.overload
     def __init__(self, date: java.util.Date, timeScale: TimeScale): ...
     @typing.overload
     def __init__(self, absoluteDate: 'AbsoluteDate', double: float): ...
     @typing.overload
     def __init__(self, absoluteDate: 'AbsoluteDate', double: float, timeScale: TimeScale): ...
+    @typing.overload
+    def __init__(self, absoluteDate: 'AbsoluteDate', long: int, timeUnit: java.util.concurrent.TimeUnit): ...
     @typing.overload
     def __init__(self, dateComponents: DateComponents, timeComponents: TimeComponents, timeScale: TimeScale): ...
     @typing.overload
@@ -2419,6 +2506,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         ...
     @staticmethod
     def createBesselianEpoch(double: float) -> 'AbsoluteDate': ...
+    @typing.overload
     @staticmethod
     def createJDDate(int: int, double: float, timeScale: TimeScale) -> 'AbsoluteDate':
         """
@@ -2432,9 +2520,31 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             Returns:
                 a new instant
         
+            Build an instance corresponding to a Julian Day date.
+        
+            This function should be preferred to :meth:`~org.orekit.time.AbsoluteDate.createMJDDate` when the target time scale has
+            a non-constant offset with respect to TAI.
+        
+            The idea is to introduce a pivot time scale that is close to the target time scale but has a constant bias with TAI.
+        
+            For example, to get a date from an MJD in TDB time scale, it's advised to use the TT time scale as a pivot scale. TT is
+            very close to TDB and has constant offset to TAI.
+        
+            Parameters:
+                jd (int): Julian day
+                secondsSinceNoon (double): seconds in the Julian day (BEWARE, Julian days start at noon, so 0.0 is noon)
+                timeScale (:class:`~org.orekit.time.TimeScale`): timescale in which the seconds in day are defined
+                pivotTimeScale (:class:`~org.orekit.time.TimeScale`): pivot timescale used as intermediate timescale
+        
+            Returns:
+                a new instant
+        
         
         """
         ...
+    @typing.overload
+    @staticmethod
+    def createJDDate(int: int, double: float, timeScale: TimeScale, timeScale2: TimeScale) -> 'AbsoluteDate': ...
     @staticmethod
     def createJulianEpoch(double: float) -> 'AbsoluteDate': ...
     @staticmethod
@@ -2463,11 +2573,38 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             Also see:
                 :meth:`~org.orekit.time.AbsoluteDate.offsetFrom`, :meth:`~org.orekit.time.AbsoluteDate.%3Cinit%3E`
         
+            Compute the physically elapsed duration between two instants.
+        
+            The returned duration is the duration physically elapsed between the two instants, using the given time unit and rounded
+            to the nearest integer, measured in a regular time scale with respect to surface of the Earth (i.e either the
+            :class:`~org.orekit.time.TAIScale`, the :class:`~org.orekit.time.TTScale` or the :class:`~org.orekit.time.GPSScale`). It
+            is the only method that gives a duration with a physical meaning.
+        
+            This method is the reverse of the :meth:`~org.orekit.time.AbsoluteDate.%3Cinit%3E` constructor.
+        
+            Parameters:
+                instant (:class:`~org.orekit.time.AbsoluteDate`): instant to subtract from the instance
+                timeUnit (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is`): :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is` precision for the
+                    offset
+        
+            Returns:
+                offset in the given timeunit between the two instants (positive if the instance is posterior to the argument), rounded
+                to the nearest integer
+                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is`
+        
+            Since:
+                12.1
+        
+            Also see:
+                :meth:`~org.orekit.time.AbsoluteDate.%3Cinit%3E`
+        
         
         """
         ...
     @typing.overload
     def durationFrom(self, absoluteDate: 'AbsoluteDate') -> float: ...
+    @typing.overload
+    def durationFrom(self, absoluteDate: 'AbsoluteDate', timeUnit: java.util.concurrent.TimeUnit) -> int: ...
     def equals(self, object: typing.Any) -> bool:
         """
             Check if the instance represents the same time as another instance.
@@ -2866,6 +3003,7 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
     @typing.overload
     @staticmethod
     def parseCCSDSUnsegmentedTimeCode(byte: int, byte2: int, byteArray: typing.Union[typing.List[int], jpype.JArray, bytes], absoluteDate: 'AbsoluteDate', absoluteDate2: 'AbsoluteDate') -> 'AbsoluteDate': ...
+    @typing.overload
     def shiftedBy(self, double: float) -> 'AbsoluteDate':
         """
             Get a time-shifted date.
@@ -2885,9 +3023,25 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
                 :meth:`~org.orekit.utils.PVCoordinates.shiftedBy`, :meth:`~org.orekit.attitudes.Attitude.shiftedBy`,
                 :meth:`~org.orekit.orbits.Orbit.shiftedBy`, :meth:`~org.orekit.propagation.SpacecraftState.shiftedBy`
         
+            Get a time-shifted date.
+        
+            Calling this method is equivalent to call :code:`new AbsoluteDate(this, shift, timeUnit)`.
+        
+            Parameters:
+                dt (long): time shift in time units
+                timeUnit (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is`): :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is` of the shift
+        
+            Returns:
+                a new date, shifted with respect to instance (which is immutable)
+        
+            Since:
+                12.1
+        
         
         """
         ...
+    @typing.overload
+    def shiftedBy(self, long: int, timeUnit: java.util.concurrent.TimeUnit) -> 'AbsoluteDate': ...
     def timeScalesOffset(self, timeScale: TimeScale, timeScale2: TimeScale) -> float:
         """
             Compute the offset between two time scales at the current instant.
@@ -2918,6 +3072,40 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
             Returns:
                 a :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.Date?is` instance representing the
                 location of the instant in the time scale
+        
+        
+        """
+        ...
+    @typing.overload
+    def toInstant(self) -> java.time.Instant:
+        """
+            Convert the instance to a Java :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.time.Instant?is`.
+            Nanosecond precision is preserved during this conversion
+        
+            Returns:
+                a :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.time.Instant?is` instance representing the
+                location of the instant in the utc time scale
+        
+            Since:
+                12.1
+        
+        """
+        ...
+    @typing.overload
+    def toInstant(self, timeScales: TimeScales) -> java.time.Instant:
+        """
+            Convert the instance to a Java :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.time.Instant?is`.
+            Nanosecond precision is preserved during this conversion
+        
+            Parameters:
+                timeScales (:class:`~org.orekit.time.TimeScales`): the timescales to use
+        
+            Returns:
+                a :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.time.Instant?is` instance representing the
+                location of the instant in the utc time scale
+        
+            Since:
+                12.1
         
         
         """
@@ -3650,18 +3838,233 @@ class AbstractTimeScales(TimeScales):
         """
         ...
 
-class BDTScale(TimeScale):
+class AggregatedClockModel(ClockModel):
     """
-    public class BDTScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class AggregatedClockModel extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.ClockModel`
     
-        Beidou system time scale.
+        Offset clock model aggregating several other clock models.
     
-        By convention, BDT = UTC on January 1st 2006.
+        Since:
+            12.1
+    """
+    def __init__(self, timeSpanMap: org.orekit.utils.TimeSpanMap[ClockModel]): ...
+    def getModels(self) -> org.orekit.utils.TimeSpanMap[ClockModel]: ...
+    _getOffset_1__T = typing.TypeVar('_getOffset_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getOffset(self, absoluteDate: AbsoluteDate) -> 'ClockOffset':
+        """
+            Get the clock offset at date.
+        
+            Specified by:
+                :meth:`~org.orekit.time.ClockModel.getOffset` in interface :class:`~org.orekit.time.ClockModel`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which offset is requested
+        
+            Returns:
+                clock offset at specified date
+        
+        """
+        ...
+    @typing.overload
+    def getOffset(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_getOffset_1__T]) -> 'FieldClockOffset'[_getOffset_1__T]:
+        """
+            Get the clock offset at date.
+        
+            Specified by:
+                :meth:`~org.orekit.time.ClockModel.getOffset` in interface :class:`~org.orekit.time.ClockModel`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which offset is requested
+        
+            Returns:
+                clock offset at specified date
+        
+        
+        """
+        ...
+    def getValidityEnd(self) -> AbsoluteDate:
+        """
+            Get validity end.
+        
+            Specified by:
+                :meth:`~org.orekit.time.ClockModel.getValidityEnd` in interface :class:`~org.orekit.time.ClockModel`
+        
+            Returns:
+                model validity end
+        
+        
+        """
+        ...
+    def getValidityStart(self) -> AbsoluteDate:
+        """
+            Get validity start.
+        
+            Specified by:
+                :meth:`~org.orekit.time.ClockModel.getValidityStart` in interface :class:`~org.orekit.time.ClockModel`
+        
+            Returns:
+                model validity start
+        
+        
+        """
+        ...
+
+class BurstSelector(DatesSelector):
+    """
+    public class BurstSelector extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.DatesSelector`
     
-        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
+        Selector generating high rate bursts of dates separated by some rest period.
+    
+        The dates can be aligned to whole steps in some time scale. So for example if a rest period of 3600s is used and the
+        alignment time scale is set to :meth:`~org.orekit.time.TimeScales.getUTC`, the earliest date of each burst will occur at
+        whole hours in UTC time.
+    
+        BEWARE! This class stores internally the last selected dates, so it is *neither* reusable across several
+        :class:`~org.orekit.estimation.measurements.generation.EventBasedScheduler` or
+        :class:`~org.orekit.estimation.measurements.generation.ContinuousScheduler` schedulers, *nor* thread-safe. A separate
+        selector should be used for each scheduler and for each thread in multi-threading context.
+    
+        Since:
+            9.3
+    """
+    def __init__(self, int: int, double: float, double2: float, timeScale: TimeScale): ...
+    def selectDates(self, absoluteDate: AbsoluteDate, absoluteDate2: AbsoluteDate) -> java.util.List[AbsoluteDate]: ...
+
+class ClockOffset(TimeStamped):
+    """
+    public class ClockOffset extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`
+    
+        Container for time stamped clock offset.
+    
+        Since:
+            12.1
+    """
+    def __init__(self, absoluteDate: AbsoluteDate, double: float, double2: float, double3: float): ...
+    def getAcceleration(self) -> float:
+        """
+            Get acceleration.
+        
+            Returns:
+                acceleration (:code:`Double.NaN` if unknown)
+        
+        
+        """
+        ...
+    def getDate(self) -> AbsoluteDate:
+        """
+            Get the date.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
+        
+            Returns:
+                date attached to the object
+        
+        
+        """
+        ...
+    def getOffset(self) -> float:
+        """
+            Get offset.
+        
+            Returns:
+                offset
+        
+        
+        """
+        ...
+    def getRate(self) -> float:
+        """
+            Get rate.
+        
+            Returns:
+                rate (:code:`Double.NaN` if unknown)
+        
+        
+        """
+        ...
+
+class ClockTimeScale(TimeScale):
+    """
+    public class ClockTimeScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    
+        Time scale with clock offset from another time scale.
+    
+        Since:
+            12.1
     
         Also see:
-            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+            :meth:`~serialized`
+    """
+    def __init__(self, string: str, timeScale: TimeScale, clockModel: ClockModel): ...
+    def getName(self) -> str:
+        """
+            Get the name time scale.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeScale.getName` in interface :class:`~org.orekit.time.TimeScale`
+        
+            Returns:
+                name of the time scale
+        
+        
+        """
+        ...
+    _offsetFromTAI_1__T = typing.TypeVar('_offsetFromTAI_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def offsetFromTAI(self, absoluteDate: AbsoluteDate) -> float:
+        """
+            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): conversion date
+        
+            Returns:
+                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
+                time scale*
+        
+            Also see:
+                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
+        
+        """
+        ...
+    @typing.overload
+    def offsetFromTAI(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_offsetFromTAI_1__T]) -> _offsetFromTAI_1__T:
+        """
+            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): conversion date
+        
+            Returns:
+                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
+                time scale*
+        
+            Also see:
+                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
+        
+        
+        """
+        ...
+
+class ConstantOffsetTimeScale(TimeScale):
+    """
+    public class ConstantOffsetTimeScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    
+        Base class for time scales with constant offset with respecto to TAI.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :meth:`~serialized`
     """
     def getName(self) -> str:
         """
@@ -3750,26 +4153,48 @@ class BDTScale(TimeScale):
         """
         ...
 
-class BurstSelector(DatesSelector):
+_FieldClockOffset__T = typing.TypeVar('_FieldClockOffset__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldClockOffset(FieldTimeStamped[_FieldClockOffset__T], typing.Generic[_FieldClockOffset__T]):
     """
-    public class BurstSelector extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.DatesSelector`
+    public class FieldClockOffset<T extends :class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.FieldTimeStamped`<T>
     
-        Selector generating high rate bursts of dates separated by some rest period.
-    
-        The dates can be aligned to whole steps in some time scale. So for example if a rest period of 3600s is used and the
-        alignment time scale is set to :meth:`~org.orekit.time.TimeScales.getUTC`, the earliest date of each burst will occur at
-        whole hours in UTC time.
-    
-        BEWARE! This class stores internally the last selected dates, so it is *neither* reusable across several
-        :class:`~org.orekit.estimation.measurements.generation.EventBasedScheduler` or
-        :class:`~org.orekit.estimation.measurements.generation.ContinuousScheduler` schedulers, *nor* thread-safe. A separate
-        selector should be used for each scheduler and for each thread in multi-threading context.
+        Container for time stamped clock offset.
     
         Since:
-            9.3
+            12.1
     """
-    def __init__(self, int: int, double: float, double2: float, timeScale: TimeScale): ...
-    def selectDates(self, absoluteDate: AbsoluteDate, absoluteDate2: AbsoluteDate) -> java.util.List[AbsoluteDate]: ...
+    def __init__(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldClockOffset__T], t: _FieldClockOffset__T, t2: _FieldClockOffset__T, t3: _FieldClockOffset__T): ...
+    def getAcceleration(self) -> _FieldClockOffset__T:
+        """
+            Get acceleration.
+        
+            Returns:
+                acceleration (:code:`null` if unknown)
+        
+        
+        """
+        ...
+    def getDate(self) -> 'FieldAbsoluteDate'[_FieldClockOffset__T]: ...
+    def getOffset(self) -> _FieldClockOffset__T:
+        """
+            Get offset.
+        
+            Returns:
+                offset
+        
+        
+        """
+        ...
+    def getRate(self) -> _FieldClockOffset__T:
+        """
+            Get rate.
+        
+            Returns:
+                rate (:code:`null` if unknown)
+        
+        
+        """
+        ...
 
 _FieldTimeShiftable__T = typing.TypeVar('_FieldTimeShiftable__T', bound='FieldTimeShiftable')  # <T>
 _FieldTimeShiftable__KK = typing.TypeVar('_FieldTimeShiftable__KK', bound=org.hipparchus.CalculusFieldElement)  # <KK>
@@ -4373,409 +4798,144 @@ class GNSSDate(java.io.Serializable, TimeStamped):
         """
         ...
 
-class GPSScale(TimeScale):
+class PerfectClockModel(ClockModel):
     """
-    public class GPSScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class PerfectClockModel extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.ClockModel`
     
-        GPS time scale.
+        Clock model for perfect clock with constant zero offset.
     
-        By convention, TGPS = TAI - 19 s.
-    
-        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
-    
-        Also see:
-            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+        Since:
+            12.1
     """
-    def getName(self) -> str:
-        """
-            Get the name time scale.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.getName` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Returns:
-                name of the time scale
-        
-        
-        """
-        ...
-    _offsetFromTAI_1__T = typing.TypeVar('_offsetFromTAI_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def __init__(self): ...
+    _getOffset_1__T = typing.TypeVar('_getOffset_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def offsetFromTAI(self, absoluteDate: AbsoluteDate) -> float:
+    def getOffset(self, absoluteDate: AbsoluteDate) -> ClockOffset:
         """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
+            Get the clock offset at date.
         
             Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
+                :meth:`~org.orekit.time.ClockModel.getOffset` in interface :class:`~org.orekit.time.ClockModel`
         
             Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): conversion date
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which offset is requested
         
             Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
+                clock offset at specified date
         
         """
         ...
     @typing.overload
-    def offsetFromTAI(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_offsetFromTAI_1__T]) -> _offsetFromTAI_1__T:
+    def getOffset(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_getOffset_1__T]) -> FieldClockOffset[_getOffset_1__T]:
         """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
+            Get the clock offset at date.
         
             Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
+                :meth:`~org.orekit.time.ClockModel.getOffset` in interface :class:`~org.orekit.time.ClockModel`
         
             Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): conversion date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which offset is requested
         
             Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
+                clock offset at specified date
         
         
         """
         ...
-    def offsetToTAI(self, dateComponents: DateComponents, timeComponents: TimeComponents) -> float:
+    def getValidityEnd(self) -> AbsoluteDate:
         """
-            Get the offset to convert locations from instance to :class:`~org.orekit.time.TAIScale`.
+            Get validity end.
         
             Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.DateComponents`): date location in the time scale
-                time (:class:`~org.orekit.time.TimeComponents`): time location in the time scale
+                :meth:`~org.orekit.time.ClockModel.getValidityEnd` in interface :class:`~org.orekit.time.ClockModel`
         
             Returns:
-                offset in seconds to add to a location in *instance time scale* to get a location in *:class:`~org.orekit.time.TAIScale`
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI`
+                model validity end
         
         
         """
         ...
-    def toString(self) -> str:
+    def getValidityStart(self) -> AbsoluteDate:
         """
+            Get validity start.
         
-            Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+            Specified by:
+                :meth:`~org.orekit.time.ClockModel.getValidityStart` in interface :class:`~org.orekit.time.ClockModel`
+        
+            Returns:
+                model validity start
         
         
         """
         ...
 
-class GalileoScale(TimeScale):
+class SampledClockModel(ClockModel):
     """
-    public class GalileoScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
+    public class SampledClockModel extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.ClockModel`
     
-        Galileo system time scale.
+        Offset clock model backed up by a sample.
     
-        By convention, TGST = UTC + 13s at Galileo epoch (1999-08-22T00:00:00Z).
-    
-        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
-    
-        Galileo System Time and GPS time are very close scales. Without any errors, they should be identical. The offset between
-        these two scales is the GGTO, it depends on the clocks used to realize the time scales. It is of the order of a few tens
-        nanoseconds. This class does not implement this offset, so it is virtually identical to the
-        :class:`~org.orekit.time.GPSScale`.
-    
-        Also see:
-            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+        Since:
+            12.1
     """
-    def getName(self) -> str:
-        """
-            Get the name time scale.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.getName` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Returns:
-                name of the time scale
-        
-        
-        """
-        ...
-    _offsetFromTAI_1__T = typing.TypeVar('_offsetFromTAI_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def __init__(self, list: java.util.List[ClockOffset], int: int): ...
+    def getCache(self) -> org.orekit.utils.ImmutableTimeStampedCache[ClockOffset]: ...
+    _getOffset_1__T = typing.TypeVar('_getOffset_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def offsetFromTAI(self, absoluteDate: AbsoluteDate) -> float:
+    def getOffset(self, absoluteDate: AbsoluteDate) -> ClockOffset:
         """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
+            Get the clock offset at date.
         
             Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
+                :meth:`~org.orekit.time.ClockModel.getOffset` in interface :class:`~org.orekit.time.ClockModel`
         
             Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): conversion date
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which offset is requested
         
             Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
+                clock offset at specified date
         
         """
         ...
     @typing.overload
-    def offsetFromTAI(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_offsetFromTAI_1__T]) -> _offsetFromTAI_1__T:
+    def getOffset(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_getOffset_1__T]) -> FieldClockOffset[_getOffset_1__T]:
         """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
+            Get the clock offset at date.
         
             Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
+                :meth:`~org.orekit.time.ClockModel.getOffset` in interface :class:`~org.orekit.time.ClockModel`
         
             Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): conversion date
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which offset is requested
         
             Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
+                clock offset at specified date
         
         
         """
         ...
-    def offsetToTAI(self, dateComponents: DateComponents, timeComponents: TimeComponents) -> float:
+    def getValidityEnd(self) -> AbsoluteDate:
         """
-            Get the offset to convert locations from instance to :class:`~org.orekit.time.TAIScale`.
+            Get validity end.
         
             Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.DateComponents`): date location in the time scale
-                time (:class:`~org.orekit.time.TimeComponents`): time location in the time scale
+                :meth:`~org.orekit.time.ClockModel.getValidityEnd` in interface :class:`~org.orekit.time.ClockModel`
         
             Returns:
-                offset in seconds to add to a location in *instance time scale* to get a location in *:class:`~org.orekit.time.TAIScale`
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI`
+                model validity end
         
         
         """
         ...
-    def toString(self) -> str:
+    def getValidityStart(self) -> AbsoluteDate:
         """
-        
-            Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-        
-        """
-        ...
-
-class IRNSSScale(TimeScale):
-    """
-    public class IRNSSScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
-    
-        IRNSS time scale (also called IRNWT for IRNSS NetWork Time).
-    
-        By convention, TIRNSS = TAI - 19 s.
-    
-        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
-    
-        Also see:
-            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
-    """
-    def getName(self) -> str:
-        """
-            Get the name time scale.
+            Get validity start.
         
             Specified by:
-                :meth:`~org.orekit.time.TimeScale.getName` in interface :class:`~org.orekit.time.TimeScale`
+                :meth:`~org.orekit.time.ClockModel.getValidityStart` in interface :class:`~org.orekit.time.ClockModel`
         
             Returns:
-                name of the time scale
-        
-        
-        """
-        ...
-    _offsetFromTAI_1__T = typing.TypeVar('_offsetFromTAI_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def offsetFromTAI(self, absoluteDate: AbsoluteDate) -> float:
-        """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): conversion date
-        
-            Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
-        
-        """
-        ...
-    @typing.overload
-    def offsetFromTAI(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_offsetFromTAI_1__T]) -> _offsetFromTAI_1__T:
-        """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): conversion date
-        
-            Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
-        
-        
-        """
-        ...
-    def offsetToTAI(self, dateComponents: DateComponents, timeComponents: TimeComponents) -> float:
-        """
-            Get the offset to convert locations from instance to :class:`~org.orekit.time.TAIScale`.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.DateComponents`): date location in the time scale
-                time (:class:`~org.orekit.time.TimeComponents`): time location in the time scale
-        
-            Returns:
-                offset in seconds to add to a location in *instance time scale* to get a location in *:class:`~org.orekit.time.TAIScale`
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI`
-        
-        
-        """
-        ...
-    def toString(self) -> str:
-        """
-        
-            Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-        
-        """
-        ...
-
-class QZSSScale(TimeScale):
-    """
-    public class QZSSScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
-    
-        QZSS time scale.
-    
-        By convention, TQZSS = TAI - 19 s.
-    
-        The time scale is defined in ` Quasi-Zenith Satellite System Navigation Service - Interface Specification for QZSS
-        <http://qzss.go.jp/en/technical/download/pdf/ps-is-qzss/is-qzss-pnt-003.pdf?t=1549268771755>` version 1.6, 2014.
-    
-        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
-    
-        Also see:
-            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
-    """
-    def getName(self) -> str:
-        """
-            Get the name time scale.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.getName` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Returns:
-                name of the time scale
-        
-        
-        """
-        ...
-    _offsetFromTAI_1__T = typing.TypeVar('_offsetFromTAI_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def offsetFromTAI(self, absoluteDate: AbsoluteDate) -> float:
-        """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): conversion date
-        
-            Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
-        
-        """
-        ...
-    @typing.overload
-    def offsetFromTAI(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_offsetFromTAI_1__T]) -> _offsetFromTAI_1__T:
-        """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): conversion date
-        
-            Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
-        
-        
-        """
-        ...
-    def offsetToTAI(self, dateComponents: DateComponents, timeComponents: TimeComponents) -> float:
-        """
-            Get the offset to convert locations from instance to :class:`~org.orekit.time.TAIScale`.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.DateComponents`): date location in the time scale
-                time (:class:`~org.orekit.time.TimeComponents`): time location in the time scale
-        
-            Returns:
-                offset in seconds to add to a location in *instance time scale* to get a location in *:class:`~org.orekit.time.TAIScale`
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI`
-        
-        
-        """
-        ...
-    def toString(self) -> str:
-        """
-        
-            Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                model validity start
         
         
         """
@@ -4844,104 +5004,6 @@ class SatelliteClockScale(TimeScale):
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): conversion date
-        
-            Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
-        
-        """
-        ...
-    @typing.overload
-    def offsetFromTAI(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_offsetFromTAI_1__T]) -> _offsetFromTAI_1__T:
-        """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): conversion date
-        
-            Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
-        
-        
-        """
-        ...
-    def offsetToTAI(self, dateComponents: DateComponents, timeComponents: TimeComponents) -> float:
-        """
-            Get the offset to convert locations from instance to :class:`~org.orekit.time.TAIScale`.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.DateComponents`): date location in the time scale
-                time (:class:`~org.orekit.time.TimeComponents`): time location in the time scale
-        
-            Returns:
-                offset in seconds to add to a location in *instance time scale* to get a location in *:class:`~org.orekit.time.TAIScale`
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI`
-        
-        
-        """
-        ...
-    def toString(self) -> str:
-        """
-        
-            Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-        
-        """
-        ...
-
-class TAIScale(TimeScale):
-    """
-    public class TAIScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
-    
-        International Atomic Time.
-    
-        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
-    
-        Also see:
-            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
-    """
-    def getName(self) -> str:
-        """
-            Get the name time scale.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.getName` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Returns:
-                name of the time scale
-        
-        
-        """
-        ...
-    _offsetFromTAI_1__T = typing.TypeVar('_offsetFromTAI_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def offsetFromTAI(self, absoluteDate: AbsoluteDate) -> float:
-        """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                taiTime (:class:`~org.orekit.time.AbsoluteDate`): conversion date
         
             Returns:
                 offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
@@ -5264,108 +5326,6 @@ class TDBScale(TimeScale):
         
             Also see:
                 :meth:`~org.orekit.time.TimeScale.offsetToTAI`
-        
-        
-        """
-        ...
-    def toString(self) -> str:
-        """
-        
-            Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-        
-        """
-        ...
-
-class TTScale(TimeScale):
-    """
-    public class TTScale extends :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeScale`
-    
-        Terrestrial Time as defined by IAU(1991) recommendation IV.
-    
-        Coordinate time at the surface of the Earth. IT is the successor of Ephemeris Time TE.
-    
-        By convention, TT = TAI + 32.184 s.
-    
-        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
-    
-        Also see:
-            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
-    """
-    def getName(self) -> str:
-        """
-            Get the name time scale.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.getName` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Returns:
-                name of the time scale
-        
-        
-        """
-        ...
-    _offsetFromTAI_1__T = typing.TypeVar('_offsetFromTAI_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def offsetFromTAI(self, absoluteDate: AbsoluteDate) -> float:
-        """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): conversion date
-        
-            Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
-        
-        """
-        ...
-    @typing.overload
-    def offsetFromTAI(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_offsetFromTAI_1__T]) -> _offsetFromTAI_1__T:
-        """
-            Get the offset to convert locations from :class:`~org.orekit.time.TAIScale` to instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): conversion date
-        
-            Returns:
-                offset in seconds to add to a location in *:class:`~org.orekit.time.TAIScale` time scale* to get a location in *instance
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI`
-        
-        
-        """
-        ...
-    def offsetToTAI(self, dateComponents: DateComponents, timeComponents: TimeComponents) -> float:
-        """
-            Get the offset to convert locations from instance to :class:`~org.orekit.time.TAIScale`.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeScale.offsetToTAI` in interface :class:`~org.orekit.time.TimeScale`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.DateComponents`): date location in the time scale
-                time (:class:`~org.orekit.time.TimeComponents`): time location in the time scale
-        
-            Returns:
-                offset in seconds to add to a location in *instance time scale* to get a location in *:class:`~org.orekit.time.TAIScale`
-                time scale*
-        
-            Also see:
-                :meth:`~org.orekit.time.TimeScale.offsetFromTAI`
         
         
         """
@@ -6031,6 +5991,40 @@ class UTCTAIOffset(TimeStamped, java.io.Serializable):
         """
         ...
 
+class BDTScale(ConstantOffsetTimeScale):
+    """
+    public class BDTScale extends :class:`~org.orekit.time.ConstantOffsetTimeScale`
+    
+        Beidou system time scale.
+    
+        By convention, BDT = UTC on January 1st 2006.
+    
+        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
+    
+        Also see:
+            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+    """
+    ...
+
+class ClockOffsetHermiteInterpolator(AbstractTimeInterpolator[ClockOffset]):
+    """
+    public class ClockOffsetHermiteInterpolator extends :class:`~org.orekit.time.AbstractTimeInterpolator`<:class:`~org.orekit.time.ClockOffset`>
+    
+        bHermite interpolator of time stamped clock offsets.
+    
+        Since:
+            12.1
+    
+        Also see:
+            
+            class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.interpolation.HermiteInterpolator?is`,
+            :class:`~org.orekit.time.TimeInterpolator`
+    """
+    @typing.overload
+    def __init__(self, int: int): ...
+    @typing.overload
+    def __init__(self, int: int, double: float): ...
+
 _FieldAbsoluteDate__T = typing.TypeVar('_FieldAbsoluteDate__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShiftable['FieldAbsoluteDate'[_FieldAbsoluteDate__T], _FieldAbsoluteDate__T], java.lang.Comparable['FieldAbsoluteDate'[_FieldAbsoluteDate__T]], typing.Generic[_FieldAbsoluteDate__T]):
     """
@@ -6113,7 +6107,11 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldAbsoluteDate__T], string: str, timeScale: TimeScale): ...
     @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldAbsoluteDate__T], instant: typing.Union[java.time.Instant, datetime.datetime]): ...
+    @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldAbsoluteDate__T], instant: typing.Union[java.time.Instant, datetime.datetime], timeScale: TimeScale): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldAbsoluteDate__T], instant: typing.Union[java.time.Instant, datetime.datetime], uTCScale: UTCScale): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldAbsoluteDate__T], date: java.util.Date, timeScale: TimeScale): ...
     @typing.overload
@@ -6125,11 +6123,15 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldAbsoluteDate__T], dateTimeComponents: DateTimeComponents, timeScale: TimeScale): ...
     @typing.overload
+    def __init__(self, absoluteDate: AbsoluteDate, long: int, timeUnit: java.util.concurrent.TimeUnit, field: org.hipparchus.Field[_FieldAbsoluteDate__T]): ...
+    @typing.overload
     def __init__(self, absoluteDate: AbsoluteDate, t: _FieldAbsoluteDate__T): ...
     @typing.overload
     def __init__(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldAbsoluteDate__T], double: float): ...
     @typing.overload
     def __init__(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldAbsoluteDate__T], double: float, timeScale: TimeScale): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldAbsoluteDate__T], long: int, timeUnit: java.util.concurrent.TimeUnit): ...
     @typing.overload
     def __init__(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldAbsoluteDate__T], t: _FieldAbsoluteDate__T): ...
     def compareTo(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldAbsoluteDate__T]) -> int: ...
@@ -6200,9 +6202,11 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
     @typing.overload
     @staticmethod
     def createGPSDate(int: int, t: _createGPSDate_1__T, timeScale: TimeScale) -> 'FieldAbsoluteDate'[_createGPSDate_1__T]: ...
-    _createJDDate__T = typing.TypeVar('_createJDDate__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _createJDDate_0__T = typing.TypeVar('_createJDDate_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _createJDDate_1__T = typing.TypeVar('_createJDDate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
     @staticmethod
-    def createJDDate(int: int, t: _createJDDate__T, timeScale: TimeScale) -> 'FieldAbsoluteDate'[_createJDDate__T]:
+    def createJDDate(int: int, t: _createJDDate_0__T, timeScale: TimeScale) -> 'FieldAbsoluteDate'[_createJDDate_0__T]:
         """
             Build an instance corresponding to a Julian Day date.
         
@@ -6214,9 +6218,31 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
             Returns:
                 a new instant
         
+            Build an instance corresponding to a Julian Day date.
+        
+            This function should be preferred to :meth:`~org.orekit.time.FieldAbsoluteDate.createJDDate` when the target time scale
+            has a non-constant offset with respect to TAI.
+        
+            The idea is to introduce a pivot time scale that is close to the target time scale but has a constant bias with TAI.
+        
+            For example, to get a date from an MJD in TDB time scale, it's advised to use the TT time scale as a pivot scale. TT is
+            very close to TDB and has constant offset to TAI.
+        
+            Parameters:
+                jd (int): Julian day
+                secondsSinceNoon (T): seconds in the Julian day (BEWARE, Julian days start at noon, so 0.0 is noon)
+                timeScale (:class:`~org.orekit.time.TimeScale`): time scale in which the seconds in day are defined
+                pivotTimeScale (:class:`~org.orekit.time.TimeScale`): pivot timescale used as intermediate timescale
+        
+            Returns:
+                a new instant
+        
         
         """
         ...
+    @typing.overload
+    @staticmethod
+    def createJDDate(int: int, t: _createJDDate_1__T, timeScale: TimeScale, timeScale2: TimeScale) -> 'FieldAbsoluteDate'[_createJDDate_1__T]: ...
     _createJulianEpoch_0__T = typing.TypeVar('_createJulianEpoch_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _createJulianEpoch_1__T = typing.TypeVar('_createJulianEpoch_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -6294,13 +6320,46 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
             Also see:
                 :meth:`~org.orekit.time.FieldAbsoluteDate.offsetFrom`, :meth:`~org.orekit.time.FieldAbsoluteDate.%3Cinit%3E`
         
+            Compute the physically elapsed duration between two instants.
+        
+            The returned duration is the number of seconds physically elapsed between the two instants, measured in a regular time
+            scale with respect to surface of the Earth (i.e either the :class:`~org.orekit.time.TAIScale`, the
+            :class:`~org.orekit.time.TTScale` or the :class:`~org.orekit.time.GPSScale`). It is the only method that gives a
+            duration with a physical meaning.
+        
+            This method gives the same result (with less computation) as calling
+            :meth:`~org.orekit.time.FieldAbsoluteDate.offsetFrom` with a second argument set to one of the regular scales cited
+            above.
+        
+            This method is the reverse of the :meth:`~org.orekit.time.FieldAbsoluteDate.%3Cinit%3E` constructor.
+        
+            Parameters:
+                instant (:class:`~org.orekit.time.AbsoluteDate`): instant to subtract from the instance
+                timeUnit (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is`): :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is` precision for the
+                    offset
+        
+            Returns:
+                offset in the given timeunit between the two instants (positive if the instance is posterior to the argument), rounded
+                to the nearest integer
+                :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.concurrent.TimeUnit?is`
+        
+            Since:
+                12.1
+        
+            Also see:
+                :meth:`~org.orekit.time.FieldAbsoluteDate.%3Cinit%3E`
+        
         
         """
         ...
     @typing.overload
     def durationFrom(self, absoluteDate: AbsoluteDate) -> _FieldAbsoluteDate__T: ...
     @typing.overload
+    def durationFrom(self, absoluteDate: AbsoluteDate, timeUnit: java.util.concurrent.TimeUnit) -> _FieldAbsoluteDate__T: ...
+    @typing.overload
     def durationFrom(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldAbsoluteDate__T]) -> _FieldAbsoluteDate__T: ...
+    @typing.overload
+    def durationFrom(self, fieldAbsoluteDate: 'FieldAbsoluteDate'[_FieldAbsoluteDate__T], timeUnit: java.util.concurrent.TimeUnit) -> _FieldAbsoluteDate__T: ...
     def equals(self, object: typing.Any) -> bool:
         """
             Check if the instance represents the same time as another instance.
@@ -6582,6 +6641,8 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
     @typing.overload
     def shiftedBy(self, double: float) -> 'FieldAbsoluteDate'[_FieldAbsoluteDate__T]: ...
     @typing.overload
+    def shiftedBy(self, long: int, timeUnit: java.util.concurrent.TimeUnit) -> 'FieldAbsoluteDate'[_FieldAbsoluteDate__T]: ...
+    @typing.overload
     def shiftedBy(self, t: _FieldAbsoluteDate__T) -> 'FieldAbsoluteDate'[_FieldAbsoluteDate__T]: ...
     def timeScalesOffset(self, timeScale: TimeScale, timeScale2: TimeScale) -> _FieldAbsoluteDate__T:
         """
@@ -6623,6 +6684,40 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
             Returns:
                 a :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.util.Date?is` instance representing the
                 location of the instant in the time scale
+        
+        
+        """
+        ...
+    @typing.overload
+    def toInstant(self) -> java.time.Instant:
+        """
+            Convert the instance to a Java :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.time.Instant?is`.
+            Nanosecond precision is preserved during this conversion
+        
+            Returns:
+                a :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.time.Instant?is` instance representing the
+                location of the instant in the utc time scale
+        
+            Since:
+                12.1
+        
+        """
+        ...
+    @typing.overload
+    def toInstant(self, timeScales: TimeScales) -> java.time.Instant:
+        """
+            Convert the instance to a Java :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.time.Instant?is`.
+            Nanosecond precision is preserved during this conversion
+        
+            Parameters:
+                timeScales (:class:`~org.orekit.time.TimeScales`): the timescales to use
+        
+            Returns:
+                a :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.time.Instant?is` instance representing the
+                location of the instant in the utc time scale
+        
+            Since:
+                12.1
         
         
         """
@@ -6728,6 +6823,100 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
     def toString(self, timeZone: java.util.TimeZone, timeScale: TimeScale) -> str: ...
     @typing.overload
     def toString(self, timeScale: TimeScale) -> str: ...
+    def toStringWithoutUtcOffset(self, timeScale: TimeScale, int: int) -> str:
+        """
+            Return a string representation of this date-time, rounded to the given precision.
+        
+            The format used is ISO8601 without the UTC offset.
+        
+            Parameters:
+                timeScale (:class:`~org.orekit.time.TimeScale`): to use to compute components.
+                fractionDigits (int): the number of digits to include after the decimal point in the string representation of the seconds. The date and time
+                    is first rounded as necessary. :code:`fractionDigits` must be greater than or equal to :code:`0`.
+        
+            Returns:
+                string representation of this date, time, and UTC offset
+        
+            Since:
+                12.2
+        
+            Also see:
+                :meth:`~org.orekit.time.FieldAbsoluteDate.toString`, :meth:`~org.orekit.time.DateTimeComponents.toString`,
+                :meth:`~org.orekit.time.DateTimeComponents.toStringWithoutUtcOffset`
+        
+        
+        """
+        ...
+
+_FieldClockOffsetHermiteInterpolator__T = typing.TypeVar('_FieldClockOffsetHermiteInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldClockOffsetHermiteInterpolator(AbstractFieldTimeInterpolator[FieldClockOffset[_FieldClockOffsetHermiteInterpolator__T], _FieldClockOffsetHermiteInterpolator__T], typing.Generic[_FieldClockOffsetHermiteInterpolator__T]):
+    """
+    public class FieldClockOffsetHermiteInterpolator<T extends :class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.time.AbstractFieldTimeInterpolator`<:class:`~org.orekit.time.FieldClockOffset`<T>, T>
+    
+        bHermite interpolator of time stamped clock offsets.
+    
+        Since:
+            12.1
+    
+        Also see:
+            
+            class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.interpolation.HermiteInterpolator?is`,
+            :class:`~org.orekit.time.TimeInterpolator`
+    """
+    @typing.overload
+    def __init__(self, int: int): ...
+    @typing.overload
+    def __init__(self, int: int, double: float): ...
+
+class GPSScale(ConstantOffsetTimeScale):
+    """
+    public class GPSScale extends :class:`~org.orekit.time.ConstantOffsetTimeScale`
+    
+        GPS time scale.
+    
+        By convention, TGPS = TAI - 19 s.
+    
+        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
+    
+        Also see:
+            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+    """
+    ...
+
+class GalileoScale(ConstantOffsetTimeScale):
+    """
+    public class GalileoScale extends :class:`~org.orekit.time.ConstantOffsetTimeScale`
+    
+        Galileo system time scale.
+    
+        By convention, TGST = UTC + 13s at Galileo epoch (1999-08-22T00:00:00Z).
+    
+        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
+    
+        Galileo System Time and GPS time are very close scales. Without any errors, they should be identical. The offset between
+        these two scales is the GGTO, it depends on the clocks used to realize the time scales. It is of the order of a few tens
+        nanoseconds. This class does not implement this offset, so it is virtually identical to the
+        :class:`~org.orekit.time.GPSScale`.
+    
+        Also see:
+            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+    """
+    ...
+
+class IRNSSScale(ConstantOffsetTimeScale):
+    """
+    public class IRNSSScale extends :class:`~org.orekit.time.ConstantOffsetTimeScale`
+    
+        IRNSS time scale (also called IRNWT for IRNSS NetWork Time).
+    
+        By convention, TIRNSS = TAI - 19 s.
+    
+        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
+    
+        Also see:
+            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+    """
+    ...
 
 class LazyLoadedTimeScales(AbstractTimeScales):
     """
@@ -6877,7 +7066,7 @@ class LazyLoadedTimeScales(AbstractTimeScales):
         
         """
         ...
-    def getQZSS(self) -> QZSSScale:
+    def getQZSS(self) -> 'QZSSScale':
         """
             Description copied from interface: :meth:`~org.orekit.time.TimeScales.getQZSS`
             Get the Quasi-Zenith Satellite System time scale.
@@ -6888,7 +7077,7 @@ class LazyLoadedTimeScales(AbstractTimeScales):
         
         """
         ...
-    def getTAI(self) -> TAIScale:
+    def getTAI(self) -> 'TAIScale':
         """
             Description copied from interface: :meth:`~org.orekit.time.TimeScales.getTAI`
             Get the International Atomic Time scale.
@@ -6932,7 +7121,7 @@ class LazyLoadedTimeScales(AbstractTimeScales):
         
         """
         ...
-    def getTT(self) -> TTScale:
+    def getTT(self) -> 'TTScale':
         """
             Description copied from interface: :meth:`~org.orekit.time.TimeScales.getTT`
             Get the Terrestrial Time scale.
@@ -7001,6 +7190,93 @@ class LazyLoadedTimeScales(AbstractTimeScales):
         """
         ...
 
+class QZSSScale(ConstantOffsetTimeScale):
+    """
+    public class QZSSScale extends :class:`~org.orekit.time.ConstantOffsetTimeScale`
+    
+        QZSS time scale.
+    
+        By convention, TQZSS = TAI - 19 s.
+    
+        The time scale is defined in ` Quasi-Zenith Satellite System Navigation Service - Interface Specification for QZSS
+        <http://qzss.go.jp/en/technical/download/pdf/ps-is-qzss/is-qzss-pnt-003.pdf?t=1549268771755>` version 1.6, 2014.
+    
+        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
+    
+        Also see:
+            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+    """
+    ...
+
+class TAIScale(ConstantOffsetTimeScale):
+    """
+    public class TAIScale extends :class:`~org.orekit.time.ConstantOffsetTimeScale`
+    
+        International Atomic Time.
+    
+        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
+    
+        Also see:
+            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+    """
+    ...
+
+class TTScale(ConstantOffsetTimeScale):
+    """
+    public class TTScale extends :class:`~org.orekit.time.ConstantOffsetTimeScale`
+    
+        Terrestrial Time as defined by IAU(1991) recommendation IV.
+    
+        Coordinate time at the surface of the Earth. IT is the successor of Ephemeris Time TE.
+    
+        By convention, TT = TAI + 32.184 s.
+    
+        This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
+    
+        Also see:
+            :class:`~org.orekit.time.AbsoluteDate`, :meth:`~serialized`
+    """
+    ...
+
+class TimeStampedDoubleAndDerivative(TimeStampedDouble):
+    """
+    public class TimeStampedDoubleAndDerivative extends :class:`~org.orekit.time.TimeStampedDouble`
+    
+        Class that associates a double, its time derivative with a date.
+    
+        Since:
+            12.1
+    """
+    def __init__(self, double: float, double2: float, absoluteDate: AbsoluteDate): ...
+    def getDerivative(self) -> float:
+        """
+            Get time derivative.
+        
+            Returns:
+                time derivztive
+        
+        
+        """
+        ...
+
+class TimeStampedDoubleAndDerivativeHermiteInterpolator(AbstractTimeInterpolator[TimeStampedDoubleAndDerivative]):
+    """
+    public class TimeStampedDoubleAndDerivativeHermiteInterpolator extends :class:`~org.orekit.time.AbstractTimeInterpolator`<:class:`~org.orekit.time.TimeStampedDoubleAndDerivative`>
+    
+        Hermite interpolator of time stamped double value.
+    
+        Also see:
+            
+            class:`~org.orekit.time.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.interpolation.HermiteInterpolator?is`,
+            :class:`~org.orekit.time.TimeInterpolator`
+    """
+    @typing.overload
+    def __init__(self): ...
+    @typing.overload
+    def __init__(self, int: int): ...
+    @typing.overload
+    def __init__(self, int: int, double: float): ...
+
 class TimeStampedDoubleHermiteInterpolator(AbstractTimeInterpolator[TimeStampedDouble]):
     """
     public class TimeStampedDoubleHermiteInterpolator extends :class:`~org.orekit.time.AbstractTimeInterpolator`<:class:`~org.orekit.time.TimeStampedDouble`>
@@ -7051,14 +7327,22 @@ class __module_protocol__(Protocol):
     AbstractFieldTimeInterpolator: typing.Type[AbstractFieldTimeInterpolator]
     AbstractTimeInterpolator: typing.Type[AbstractTimeInterpolator]
     AbstractTimeScales: typing.Type[AbstractTimeScales]
+    AggregatedClockModel: typing.Type[AggregatedClockModel]
     BDTScale: typing.Type[BDTScale]
     BurstSelector: typing.Type[BurstSelector]
     ChronologicalComparator: typing.Type[ChronologicalComparator]
+    ClockModel: typing.Type[ClockModel]
+    ClockOffset: typing.Type[ClockOffset]
+    ClockOffsetHermiteInterpolator: typing.Type[ClockOffsetHermiteInterpolator]
+    ClockTimeScale: typing.Type[ClockTimeScale]
+    ConstantOffsetTimeScale: typing.Type[ConstantOffsetTimeScale]
     DateComponents: typing.Type[DateComponents]
     DateTimeComponents: typing.Type[DateTimeComponents]
     DatesSelector: typing.Type[DatesSelector]
     FieldAbsoluteDate: typing.Type[FieldAbsoluteDate]
     FieldChronologicalComparator: typing.Type[FieldChronologicalComparator]
+    FieldClockOffset: typing.Type[FieldClockOffset]
+    FieldClockOffsetHermiteInterpolator: typing.Type[FieldClockOffsetHermiteInterpolator]
     FieldTimeInterpolator: typing.Type[FieldTimeInterpolator]
     FieldTimeShiftable: typing.Type[FieldTimeShiftable]
     FieldTimeStamped: typing.Type[FieldTimeStamped]
@@ -7074,7 +7358,9 @@ class __module_protocol__(Protocol):
     LazyLoadedTimeScales: typing.Type[LazyLoadedTimeScales]
     Month: typing.Type[Month]
     OffsetModel: typing.Type[OffsetModel]
+    PerfectClockModel: typing.Type[PerfectClockModel]
     QZSSScale: typing.Type[QZSSScale]
+    SampledClockModel: typing.Type[SampledClockModel]
     SatelliteClockScale: typing.Type[SatelliteClockScale]
     TAIScale: typing.Type[TAIScale]
     TAIUTCDatFilesLoader: typing.Type[TAIUTCDatFilesLoader]
@@ -7091,6 +7377,8 @@ class __module_protocol__(Protocol):
     TimeShiftable: typing.Type[TimeShiftable]
     TimeStamped: typing.Type[TimeStamped]
     TimeStampedDouble: typing.Type[TimeStampedDouble]
+    TimeStampedDoubleAndDerivative: typing.Type[TimeStampedDoubleAndDerivative]
+    TimeStampedDoubleAndDerivativeHermiteInterpolator: typing.Type[TimeStampedDoubleAndDerivativeHermiteInterpolator]
     TimeStampedDoubleHermiteInterpolator: typing.Type[TimeStampedDoubleHermiteInterpolator]
     TimeStampedField: typing.Type[TimeStampedField]
     TimeStampedFieldHermiteInterpolator: typing.Type[TimeStampedFieldHermiteInterpolator]

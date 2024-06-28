@@ -9,6 +9,7 @@ import java.io
 import java.lang
 import java.util
 import java.util.function
+import org.orekit.data
 import org.orekit.files.rinex
 import org.orekit.frames
 import org.orekit.gnss
@@ -126,6 +127,23 @@ class RinexClock:
         
         """
         ...
+    def extractClockModel(self, string: str, int: int) -> org.orekit.time.SampledClockModel:
+        """
+            Extract the clock model.
+        
+            Parameters:
+                name (:class:`~org.orekit.files.rinex.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): receiver/satellite name
+                nbInterpolationPoints (int): number of points to use in interpolation
+        
+            Returns:
+                extracted clock model
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
     def getAgencyName(self) -> str:
         """
             Getter for the agency name.
@@ -208,6 +226,20 @@ class RinexClock:
         
         """
         ...
+    def getEarliestEpoch(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get earliest epoch from the :meth:`~org.orekit.files.rinex.clock.RinexClock.getClockData`.
+        
+            Returns:
+                earliest epoch from the :meth:`~org.orekit.files.rinex.clock.RinexClock.getClockData`, or
+                :meth:`~org.orekit.time.AbsoluteDate.FUTURE_INFINITY` if no data has been added
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
     def getExternalClockReference(self) -> str:
         """
             Getter for the external clock reference.
@@ -244,6 +276,20 @@ class RinexClock:
         
             Returns:
                 the frame name
+        
+        
+        """
+        ...
+    def getLatestEpoch(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get latest epoch from the :meth:`~org.orekit.files.rinex.clock.RinexClock.getClockData`.
+        
+            Returns:
+                latest epoch from the :meth:`~org.orekit.files.rinex.clock.RinexClock.getClockData`, or
+                :meth:`~org.orekit.time.AbsoluteDate.PAST_INFINITY` if no data has been added
+        
+            Since:
+                12.1
         
         
         """
@@ -567,6 +613,8 @@ class RinexClock:
         
         """
         ...
+    @staticmethod
+    def splice(collection: typing.Union[java.util.Collection['RinexClock'], typing.Sequence['RinexClock'], typing.Set['RinexClock']], double: float) -> 'RinexClock': ...
     class ClockDataLine:
         def __init__(self, rinexClock: 'RinexClock', clockDataType: 'RinexClock.ClockDataType', string: str, dateComponents: org.orekit.time.DateComponents, timeComponents: org.orekit.time.TimeComponents, int: int, double: float, double2: float, double3: float, double4: float, double5: float, double6: float): ...
         def getClockAcceleration(self) -> float: ...
@@ -645,11 +693,81 @@ class RinexClockParser:
     @typing.overload
     def __init__(self, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]], timeScales: org.orekit.time.TimeScales): ...
     @typing.overload
-    def parse(self, bufferedReader: java.io.BufferedReader, string: str) -> RinexClock: ...
+    def parse(self, bufferedReader: java.io.BufferedReader, string: str) -> RinexClock:
+        """
+            Parse an IGS clock file from a stream.
+        
+            Parameters:
+                reader (:class:`~org.orekit.files.rinex.clock.https:.docs.oracle.com.javase.8.docs.api.java.io.BufferedReader?is`): containing the clock file
+                fileName (:class:`~org.orekit.files.rinex.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): file name
+        
+            Returns:
+                a parsed IGS clock file
+        
+            Also see:
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`,
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`,
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`
+        
+        """
+        ...
     @typing.overload
-    def parse(self, inputStream: java.io.InputStream) -> RinexClock: ...
+    def parse(self, inputStream: java.io.InputStream) -> RinexClock:
+        """
+            Parse an IGS clock file from an input stream using the UTF-8 charset.
+        
+            This method creates a
+            :class:`~org.orekit.files.rinex.clock.https:.docs.oracle.com.javase.8.docs.api.java.io.BufferedReader?is` from the
+            stream and as such this method may read more data than necessary from :code:`stream` and the additional data will be
+            lost. The other parse methods do not have this issue.
+        
+            Parameters:
+                stream (:class:`~org.orekit.files.rinex.clock.https:.docs.oracle.com.javase.8.docs.api.java.io.InputStream?is`): to read the IGS clock file from
+        
+            Returns:
+                a parsed IGS clock file
+        
+            Also see:
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`,
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`,
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`
+        
+            Parse an IGS clock file from a file on the local file system.
+        
+            Parameters:
+                fileName (:class:`~org.orekit.files.rinex.clock.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): file name
+        
+            Returns:
+                a parsed IGS clock file
+        
+            Also see:
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`,
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`,
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`
+        
+            Parse an IGS clock file from a :class:`~org.orekit.data.DataSource`.
+        
+            Parameters:
+                source (:class:`~org.orekit.data.DataSource`): source for clock file
+        
+            Returns:
+                a parsed IGS clock file
+        
+            Since:
+                12.1
+        
+            Also see:
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`,
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`,
+                :meth:`~org.orekit.files.rinex.clock.RinexClockParser.parse`
+        
+        
+        """
+        ...
     @typing.overload
     def parse(self, string: str) -> RinexClock: ...
+    @typing.overload
+    def parse(self, dataSource: org.orekit.data.DataSource) -> RinexClock: ...
 
 
 class __module_protocol__(Protocol):
