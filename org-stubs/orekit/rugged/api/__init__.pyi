@@ -833,6 +833,7 @@ class RuggedBuilder:
         
             Also see:
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel`,
+                :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel`,
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.getTileUpdater`
         
         
@@ -979,7 +980,21 @@ class RuggedBuilder:
         
             Also see:
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel`,
+                :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel`,
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.getMaxCachedTiles`
+        
+        
+        """
+        ...
+    def isOverlappingTiles(self) -> bool:
+        """
+            Get the flag telling if the DEM tiles are overlapping.
+        
+            Returns:
+                true if the Digital Elevation Model tiles are overlapping; false otherwise. Default = true.
+        
+            Since:
+                4.0
         
         
         """
@@ -1015,6 +1030,7 @@ class RuggedBuilder:
         
               - :meth:`~org.orekit.rugged.api.AlgorithmId.DUVENHAGE`, :meth:`~org.orekit.rugged.api.AlgorithmId.DUVENHAGE_FLAT_BODY` and
                 :meth:`~org.orekit.rugged.api.AlgorithmId.BASIC_SLOW_EXHAUSTIVE_SCAN_FOR_TESTS_ONLY` all require
+                :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel` or
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel` to be called,
               - :meth:`~org.orekit.rugged.api.AlgorithmId.CONSTANT_ELEVATION_OVER_ELLIPSOID` requires
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.setConstantElevation` to be called,
@@ -1028,6 +1044,7 @@ class RuggedBuilder:
                 the builder instance
         
             Also see:
+                :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel`,
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel`,
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.getAlgorithm`
         
@@ -1056,9 +1073,13 @@ class RuggedBuilder:
         
         """
         ...
+    @typing.overload
     def setDigitalElevationModel(self, tileUpdater: typing.Union[org.orekit.rugged.raster.TileUpdater, typing.Callable], int: int) -> 'RuggedBuilder':
         """
             Set the user-provided :class:`~org.orekit.rugged.raster.TileUpdater`.
+        
+            The DEM tiles must be overlapping, otherwise use :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel`
+            with flag set to false.
         
             Note that when the algorithm specified in :meth:`~org.orekit.rugged.api.RuggedBuilder.setAlgorithm` is either
             :meth:`~org.orekit.rugged.api.AlgorithmId.CONSTANT_ELEVATION_OVER_ELLIPSOID` or
@@ -1074,12 +1095,40 @@ class RuggedBuilder:
                 the builder instance
         
             Also see:
+                :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel`,
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.setAlgorithm`, :meth:`~org.orekit.rugged.api.RuggedBuilder.getTileUpdater`,
                 :meth:`~org.orekit.rugged.api.RuggedBuilder.getMaxCachedTiles`
+        
+            Set the user-provided :class:`~org.orekit.rugged.raster.TileUpdater`.
+        
+            Note that when the algorithm specified in :meth:`~org.orekit.rugged.api.RuggedBuilder.setAlgorithm` is either
+            :meth:`~org.orekit.rugged.api.AlgorithmId.CONSTANT_ELEVATION_OVER_ELLIPSOID` or
+            :meth:`~org.orekit.rugged.api.AlgorithmId.IGNORE_DEM_USE_ELLIPSOID`, then this method becomes irrelevant and can either
+            be not called at all, or it can be called with an updater set to :code:`null`. For all other algorithms, the updater
+            must be properly configured.
+        
+            Parameters:
+                newTileUpdater (:class:`~org.orekit.rugged.raster.TileUpdater`): updater used to load Digital Elevation Model tiles
+                newMaxCachedTiles (int): maximum number of tiles stored in the cache
+                newIsOverlappingTiles (boolean): flag to tell if the DEM tiles are overlapping: true if overlapping; false otherwise.
+        
+            Returns:
+                the builder instance
+        
+            Since:
+                4.0
+        
+            Also see:
+                :meth:`~org.orekit.rugged.api.RuggedBuilder.setDigitalElevationModel`,
+                :meth:`~org.orekit.rugged.api.RuggedBuilder.setAlgorithm`, :meth:`~org.orekit.rugged.api.RuggedBuilder.getTileUpdater`,
+                :meth:`~org.orekit.rugged.api.RuggedBuilder.getMaxCachedTiles`,
+                :meth:`~org.orekit.rugged.api.RuggedBuilder.isOverlappingTiles`
         
         
         """
         ...
+    @typing.overload
+    def setDigitalElevationModel(self, tileUpdater: typing.Union[org.orekit.rugged.raster.TileUpdater, typing.Callable], int: int, boolean: bool) -> 'RuggedBuilder': ...
     @typing.overload
     def setEllipsoid(self, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid) -> 'RuggedBuilder':
         """
@@ -1142,6 +1191,19 @@ class RuggedBuilder:
         
             Since:
                 2.0
+        
+        
+        """
+        ...
+    def setOverlappingTiles(self, boolean: bool) -> None:
+        """
+            Set the DEM overlapping tiles flag.
+        
+            Parameters:
+                newIsOverlappingTiles (boolean): flag to tell if the Digital Elevation Model tiles are overlapping: true if overlapping; false otherwise
+        
+            Since:
+                4.0
         
         
         """

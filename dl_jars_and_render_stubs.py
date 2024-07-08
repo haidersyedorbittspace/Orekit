@@ -17,8 +17,7 @@ if __name__ == '__main__':
         shutil.rmtree(javadoc_jar_folder)
 
     # Calling maven to download the JARs. Maven must be installed on your system
-    result = run(["mvn", "dependency:copy"],
-                  stdout=PIPE, stderr=PIPE, universal_newlines=True)
+    result = run(["mvn", "dependency:copy"], universal_newlines=True)
 
     jar_list = list(map(str, jar_folder.glob('**/*.jar')))
     javadoc_jar_list = list(map(str, javadoc_jar_folder.glob('**/*.jar')))
@@ -30,7 +29,7 @@ if __name__ == '__main__':
 ************* Now generating stubs *************
               """)
     else:
-        print(f"Maven called returned non-zero exit code {result.returncode}, with following stderr, exiting: {result.stderr}")
+        print(f"Maven called returned non-zero exit code {result.returncode}")
         sys.exit(result.returncode)
 
     # Removing old stubs folders

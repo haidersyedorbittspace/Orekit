@@ -88,9 +88,7 @@ class FieldShortTermEncounter2DDefinition(typing.Generic[_FieldShortTermEncounte
         """
             Compute the Mahalanobis distance computed with the other collision object projected onto the collision plane (commonly
             called B-Plane) and expressed in the rotated encounter frame (frame in which the combined covariance matrix is
-            diagonalized, see
-            :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.FieldShortTermEncounter2DDefinition.computeEncounterPlaneRotationMatrix`
-            for more details).
+            diagonalized, see :code:`computeEncounterPlaneRotationMatrix(double)` for more details).
         
             Uses a default zero threshold of 1e-15 for the computation of the diagonalizing of the projected covariance matrix.
         
@@ -107,9 +105,7 @@ class FieldShortTermEncounter2DDefinition(typing.Generic[_FieldShortTermEncounte
         """
             Compute the Mahalanobis distance computed with the other collision object projected onto the collision plane (commonly
             called B-Plane) and expressed in the rotated encounter frame (frame in which the combined covariance matrix is
-            diagonalized, see
-            :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.FieldShortTermEncounter2DDefinition.computeEncounterPlaneRotationMatrix`
-            for more details).
+            diagonalized, see :code:`computeEncounterPlaneRotationMatrix(double)` for more details).
         
             Parameters:
                 zeroThreshold (double): threshold below which values are considered equal to zero
@@ -149,9 +145,7 @@ class FieldShortTermEncounter2DDefinition(typing.Generic[_FieldShortTermEncounte
         """
             Compute the squared Mahalanobis distance computed with the other collision object projected onto the collision plane
             (commonly called B-Plane) and expressed in the rotated encounter frame (frame in which the combined covariance matrix is
-            diagonalized, see
-            :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.FieldShortTermEncounter2DDefinition.computeEncounterPlaneRotationMatrix`
-            for more details).
+            diagonalized, see :code:`computeEncounterPlaneRotationMatrix(double)` for more details).
         
             Uses a default zero threshold of 1e-15 for the computation of the diagonalizing of the projected covariance matrix.
         
@@ -168,9 +162,7 @@ class FieldShortTermEncounter2DDefinition(typing.Generic[_FieldShortTermEncounte
         """
             Compute the squared Mahalanobis distance computed with the other collision object projected onto the collision plane
             (commonly called B-Plane) and expressed in the rotated encounter frame (frame in which the combined covariance matrix is
-            diagonalized, see
-            :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.FieldShortTermEncounter2DDefinition.computeEncounterPlaneRotationMatrix`
-            for more details).
+            diagonalized, see :code:`computeEncounterPlaneRotationMatrix(double)` for more details).
         
             Parameters:
                 zeroThreshold (double): threshold below which values are considered equal to zero
@@ -337,9 +329,7 @@ class ShortTermEncounter2DDefinition:
         """
             Compute the Mahalanobis distance computed with the other collision object projected onto the collision plane (commonly
             called B-Plane) and expressed in the rotated encounter frame (frame in which the combined covariance matrix is
-            diagonalized, see
-            :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition.computeEncounterPlaneRotationMatrix`
-            for more details).
+            diagonalized, see :code:`computeEncounterPlaneRotationMatrix(double)` for more details).
         
             Uses a default zero threshold of 1e-15 for the computation of the diagonalizing of the projected covariance matrix.
         
@@ -356,9 +346,7 @@ class ShortTermEncounter2DDefinition:
         """
             Compute the Mahalanobis distance computed with the other collision object projected onto the collision plane (commonly
             called B-Plane) and expressed in the rotated encounter frame (frame in which the combined covariance matrix is
-            diagonalized, see
-            :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition.computeEncounterPlaneRotationMatrix`
-            for more details).
+            diagonalized, see :code:`computeEncounterPlaneRotationMatrix(double)` for more details).
         
             Parameters:
                 zeroThreshold (double): threshold below which values are considered equal to zero
@@ -485,9 +473,7 @@ class ShortTermEncounter2DDefinition:
         """
             Compute the squared Mahalanobis distance computed with the other collision object projected onto the collision plane
             (commonly called B-Plane) and expressed in the rotated encounter frame (frame in which the combined covariance matrix is
-            diagonalized, see
-            :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition.computeEncounterPlaneRotationMatrix`
-            for more details).
+            diagonalized, see :code:`computeEncounterPlaneRotationMatrix(double)` for more details).
         
             Uses a default zero threshold of 1e-15 for the computation of the diagonalizing of the projected covariance matrix.
         
@@ -524,9 +510,7 @@ class ShortTermEncounter2DDefinition:
         
             Compute the squared Mahalanobis distance computed with the other collision object projected onto the collision plane
             (commonly called B-Plane) and expressed in the rotated encounter frame (frame in which the combined covariance matrix is
-            diagonalized, see
-            :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition.computeEncounterPlaneRotationMatrix`
-            for more details).
+            diagonalized, see :code:`computeEncounterPlaneRotationMatrix(double)` for more details).
         
             Parameters:
                 zeroThreshold (double): threshold below which values are considered equal to zero
@@ -829,14 +813,6 @@ class AbstractAlfriend1999(AbstractShortTermEncounter2DPOCMethod):
             :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition`) rotated by the
             rotation matrix which is used to diagonalize the combined covariance matrix.
         
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
-        
             Parameters:
                 xm (T): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)
                 ym (T): other collision object projected position onto the collision plane in the rotated encounter frame y-axis (m)
@@ -868,14 +844,6 @@ class AbstractAlfriend1999(AbstractShortTermEncounter2DPOCMethod):
             The rotated encounter frame is define by the initial encounter frame (defined in
             :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition`) rotated by the
             rotation matrix which is used to diagonalize the combined covariance matrix.
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
         
             Parameters:
                 xm (double): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)
@@ -1047,14 +1015,6 @@ class AbstractShortTermEncounter1DNumerical2DPOCMethod(AbstractShortTermEncounte
             :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition`) rotated by the
             rotation matrix which is used to diagonalize the combined covariance matrix.
         
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
-        
             Parameters:
                 xm (T): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)
                 ym (T): other collision object projected position onto the collision plane in the rotated encounter frame y-axis (m)
@@ -1125,14 +1085,6 @@ class AbstractShortTermEncounter1DNumerical2DPOCMethod(AbstractShortTermEncounte
             rotation matrix which is used to diagonalize the combined covariance matrix.
         
             It uses the defaults integrator and maximum number of function evaluation when integrating.
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
         
             Parameters:
                 xm (double): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)
@@ -1223,14 +1175,6 @@ class Alfano2005(AbstractShortTermEncounter2DPOCMethod):
             :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition`) rotated by the
             rotation matrix which is used to diagonalize the combined covariance matrix.
         
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
-        
             Parameters:
                 xm (T): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)
                 ym (T): other collision object projected position onto the collision plane in the rotated encounter frame y-axis (m)
@@ -1262,14 +1206,6 @@ class Alfano2005(AbstractShortTermEncounter2DPOCMethod):
             The rotated encounter frame is define by the initial encounter frame (defined in
             :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition`) rotated by the
             rotation matrix which is used to diagonalize the combined covariance matrix.
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
         
             Parameters:
                 xm (double): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)
@@ -1365,14 +1301,6 @@ class Chan1997(AbstractShortTermEncounter2DPOCMethod):
             :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition`) rotated by the
             rotation matrix which is used to diagonalize the combined covariance matrix.
         
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
-        
             Parameters:
                 xm (T): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)
                 ym (T): other collision object projected position onto the collision plane in the rotated encounter frame y-axis (m)
@@ -1404,14 +1332,6 @@ class Chan1997(AbstractShortTermEncounter2DPOCMethod):
             The rotated encounter frame is define by the initial encounter frame (defined in
             :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition`) rotated by the
             rotation matrix which is used to diagonalize the combined covariance matrix.
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
         
             Parameters:
                 xm (double): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)
@@ -1534,14 +1454,6 @@ class Laas2015(AbstractShortTermEncounter2DPOCMethod):
             :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition`) rotated by the
             rotation matrix which is used to diagonalize the combined covariance matrix.
         
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
-        
             Parameters:
                 xm (double): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)
                 ym (double): other collision object projected position onto the collision plane in the rotated encounter frame y-axis (m)
@@ -1561,14 +1473,6 @@ class Laas2015(AbstractShortTermEncounter2DPOCMethod):
             The rotated encounter frame is define by the initial encounter frame (defined in
             :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DDefinition`) rotated by the
             rotation matrix which is used to diagonalize the combined covariance matrix.
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod.compute` in
-                interface :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.ShortTermEncounter2DPOCMethod`
-        
-            Specified by:
-                :meth:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod.compute` in
-                class :class:`~org.orekit.ssa.collision.shorttermencounter.probability.twod.AbstractShortTermEncounter2DPOCMethod`
         
             Parameters:
                 xm (T): other collision object projected position onto the collision plane in the rotated encounter frame x-axis (m)

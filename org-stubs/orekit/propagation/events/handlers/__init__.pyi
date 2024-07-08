@@ -264,6 +264,27 @@ class FieldContinueOnEvent(FieldEventHandler[_FieldContinueOnEvent__T], typing.G
     def __init__(self): ...
     def eventOccurred(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldContinueOnEvent__T], fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldContinueOnEvent__T], boolean: bool) -> org.hipparchus.ode.events.Action: ...
 
+_FieldRecallLastOccurrence__T = typing.TypeVar('_FieldRecallLastOccurrence__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldRecallLastOccurrence(FieldEventHandler[_FieldRecallLastOccurrence__T], typing.Generic[_FieldRecallLastOccurrence__T]):
+    """
+    public class FieldRecallLastOccurrence<T extends :class:`~org.orekit.propagation.events.handlers.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.handlers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.handlers.FieldEventHandler`<T>
+    
+        Event handler wrapping another, arbitrary one whilst remembering date of last detection. If never used, the cache is
+        null. If used but nothing detected, it returns past infinity in case of forward propagation and future infinity
+        otherwise.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :class:`~org.orekit.propagation.events.handlers.RecallLastOccurrence`
+    """
+    def __init__(self, fieldEventHandler: typing.Union[FieldEventHandler[_FieldRecallLastOccurrence__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], org.orekit.propagation.events.FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]): ...
+    def eventOccurred(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldRecallLastOccurrence__T], fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldRecallLastOccurrence__T], boolean: bool) -> org.hipparchus.ode.events.Action: ...
+    def getLastOccurrence(self) -> org.orekit.time.FieldAbsoluteDate[_FieldRecallLastOccurrence__T]: ...
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldRecallLastOccurrence__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldRecallLastOccurrence__T], fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldRecallLastOccurrence__T]) -> None: ...
+    def resetState(self, fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldRecallLastOccurrence__T], fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldRecallLastOccurrence__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldRecallLastOccurrence__T]: ...
+
 _FieldRecordAndContinue__Event__T = typing.TypeVar('_FieldRecordAndContinue__Event__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 _FieldRecordAndContinue__T = typing.TypeVar('_FieldRecordAndContinue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldRecordAndContinue(FieldEventHandler[_FieldRecordAndContinue__T], typing.Generic[_FieldRecordAndContinue__T]):
@@ -343,6 +364,100 @@ class FieldStopOnIncreasing(FieldEventHandler[_FieldStopOnIncreasing__T], typing
     """
     def __init__(self): ...
     def eventOccurred(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldStopOnIncreasing__T], fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldStopOnIncreasing__T], boolean: bool) -> org.hipparchus.ode.events.Action: ...
+
+class RecallLastOccurrence(EventHandler):
+    """
+    public class RecallLastOccurrence extends :class:`~org.orekit.propagation.events.handlers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.handlers.EventHandler`
+    
+        Event handler wrapping another, arbitrary one whilst remembering date of last detection. If never used, the cache is
+        null. If used but nothing detected, it returns past infinity in case of forward propagation and future infinity
+        otherwise.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :class:`~org.orekit.propagation.events.handlers.RecordAndContinue`
+    """
+    def __init__(self, eventHandler: typing.Union[EventHandler, typing.Callable]): ...
+    def eventOccurred(self, spacecraftState: org.orekit.propagation.SpacecraftState, eventDetector: org.orekit.propagation.events.EventDetector, boolean: bool) -> org.hipparchus.ode.events.Action:
+        """
+            Handle an event.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.handlers.EventHandler.eventOccurred` in
+                interface :class:`~org.orekit.propagation.events.handlers.EventHandler`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): SpaceCraft state to be used in the evaluation
+                detector (:class:`~org.orekit.propagation.events.EventDetector`): object with appropriate type that can be used in determining correct return state
+                increasing (boolean): with the event occurred in an "increasing" or "decreasing" slope direction
+        
+            Returns:
+                the Action that the calling detector should pass back to the evaluation system
+        
+        
+        """
+        ...
+    def getLastOccurrence(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Getter for last occurrence.
+        
+            Returns:
+                last date when underlying event was detected
+        
+        
+        """
+        ...
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate, eventDetector: org.orekit.propagation.events.EventDetector) -> None:
+        """
+            Initialize event handler at the start of a propagation.
+        
+            This method is called once at the start of the propagation. It may be used by the event handler to initialize some
+            internal data if needed.
+        
+            The default implementation does nothing
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.handlers.EventHandler.init` in
+                interface :class:`~org.orekit.propagation.events.handlers.EventHandler`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state
+                target (:class:`~org.orekit.time.AbsoluteDate`): target date for the propagation
+                detector (:class:`~org.orekit.propagation.events.EventDetector`): event detector related to the event handler
+        
+        
+        """
+        ...
+    def resetState(self, eventDetector: org.orekit.propagation.events.EventDetector, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.propagation.SpacecraftState:
+        """
+            Reset the state prior to continue propagation.
+        
+            This method is called after the step handler has returned and before the next step is started, but only when
+            :meth:`~org.orekit.propagation.events.handlers.EventHandler.eventOccurred` has itself returned the
+            :meth:`~org.orekit.propagation.events.handlers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+            indicator. It allows the user to reset the state for the next step, without perturbing the step handler of the finishing
+            step. If the :meth:`~org.orekit.propagation.events.handlers.EventHandler.eventOccurred` never returns the
+            :meth:`~org.orekit.propagation.events.handlers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+            indicator, this function will never be called, and it is safe to simply return null.
+        
+            The default implementation simply return its argument.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.handlers.EventHandler.resetState` in
+                interface :class:`~org.orekit.propagation.events.handlers.EventHandler`
+        
+            Parameters:
+                detector (:class:`~org.orekit.propagation.events.EventDetector`): object with appropriate type that can be used in determining correct return state
+                oldState (:class:`~org.orekit.propagation.SpacecraftState`): old state
+        
+            Returns:
+                new state
+        
+        
+        """
+        ...
 
 class RecordAndContinue(EventHandler):
     """
@@ -524,10 +639,12 @@ class __module_protocol__(Protocol):
     EventMultipleHandler: typing.Type[EventMultipleHandler]
     FieldContinueOnEvent: typing.Type[FieldContinueOnEvent]
     FieldEventHandler: typing.Type[FieldEventHandler]
+    FieldRecallLastOccurrence: typing.Type[FieldRecallLastOccurrence]
     FieldRecordAndContinue: typing.Type[FieldRecordAndContinue]
     FieldStopOnDecreasing: typing.Type[FieldStopOnDecreasing]
     FieldStopOnEvent: typing.Type[FieldStopOnEvent]
     FieldStopOnIncreasing: typing.Type[FieldStopOnIncreasing]
+    RecallLastOccurrence: typing.Type[RecallLastOccurrence]
     RecordAndContinue: typing.Type[RecordAndContinue]
     StopOnDecreasing: typing.Type[StopOnDecreasing]
     StopOnEvent: typing.Type[StopOnEvent]

@@ -18,7 +18,7 @@ import typing
 
 class DSCompiler:
     """
-    public class DSCompiler extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classDSCompiler extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Class holding "compiled" computation rules for derivative structures.
     
@@ -60,7 +60,6 @@ class DSCompiler:
     
         .. code-block: java
         
-        
            // parameter 0 is x, parameter 1 is y, parameter 2 is z
            int parameters = 3;
            DSCompiler compiler = DSCompiler.getCompiler(parameters, order);
@@ -88,7 +87,6 @@ class DSCompiler:
     
         .. code-block: java
         
-        
            // compute the product of all elements
            double[] product = new double[size];
            prod[0] = 1.0;
@@ -115,8 +113,9 @@ class DSCompiler:
          
     
         Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
     """
     _acos_1__T = typing.TypeVar('_acos_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -573,7 +572,9 @@ class DSCompiler:
                 derivation orders with respect to each parameter
         
             Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.DSCompiler.getPartialDerivativeIndex`
+        
+                  - :meth:`~org.hipparchus.analysis.differentiation.DSCompiler.getPartialDerivativeIndex`
+        
         
         
         """
@@ -595,7 +596,9 @@ class DSCompiler:
                 2.2
         
             Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.DSCompiler.getPartialDerivativeIndex`
+        
+                  - :meth:`~org.hipparchus.analysis.differentiation.DSCompiler.getPartialDerivativeIndex`
+        
         
         
         """
@@ -1395,7 +1398,8 @@ class DSCompiler:
 
 class DSFactory(java.io.Serializable):
     """
-    public class DSFactory extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classDSFactory extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Factory for :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`.
     
@@ -1407,7 +1411,9 @@ class DSFactory(java.io.Serializable):
             1.1
     
         Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+              - :meth:`~serialized`
     """
     def __init__(self, int: int, int2: int): ...
     def build(self, *double: float) -> 'DerivativeStructure': ...
@@ -1455,17 +1461,22 @@ class DSFactory(java.io.Serializable):
         def getZero(self) -> 'DerivativeStructure': ...
         def hashCode(self) -> int: ...
 
-_Derivative__T = typing.TypeVar('_Derivative__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class Derivative(org.hipparchus.CalculusFieldElement[_Derivative__T], typing.Generic[_Derivative__T]):
+class DifferentialAlgebra:
     """
-    public interface Derivative<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.CalculusFieldElement`<T>
+    public interfaceDifferentialAlgebra
     
-        Interface representing both the value and the differentials of a function.
+        Interface representing an object holding partial derivatives.
     
         Since:
-            1.7
+            3.1
+    
+        Also see:
+    
+              - :class:`~org.hipparchus.analysis.differentiation.Derivative`
+              - :class:`~org.hipparchus.analysis.differentiation.TaylorMap`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldTaylorMap`
     """
-    def compose(self, *double: float) -> _Derivative__T: ...
     def getFreeParameters(self) -> int:
         """
             Get the number of free parameters.
@@ -1478,21 +1489,10 @@ class Derivative(org.hipparchus.CalculusFieldElement[_Derivative__T], typing.Gen
         ...
     def getOrder(self) -> int:
         """
-            Get the derivation order.
+            Get the maximum derivation order.
         
             Returns:
-                derivation order
-        
-        
-        """
-        ...
-    def getPartialDerivative(self, *int: int) -> float: ...
-    def getValue(self) -> float:
-        """
-            Get the value part of the function.
-        
-            Returns:
-                value part of the value of the function
+                maximum derivation order
         
         
         """
@@ -1502,7 +1502,7 @@ _FDSFactory__DerivativeField__T = typing.TypeVar('_FDSFactory__DerivativeField__
 _FDSFactory__T = typing.TypeVar('_FDSFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FDSFactory(typing.Generic[_FDSFactory__T]):
     """
-    public class FDSFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFDSFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Factory for :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`.
     
@@ -1511,7 +1511,8 @@ class FDSFactory(typing.Generic[_FDSFactory__T]):
         Instances of this class are guaranteed to be immutable.
     
         Also see:
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+    
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
     """
     def __init__(self, field: org.hipparchus.Field[_FDSFactory__T], int: int, int2: int): ...
     @typing.overload
@@ -1546,53 +1547,11 @@ class FDSFactory(typing.Generic[_FDSFactory__T]):
         def getZero(self) -> 'FieldDerivativeStructure'[_FDSFactory__DerivativeField__T]: ...
         def hashCode(self) -> int: ...
 
-_FieldDerivative__S = typing.TypeVar('_FieldDerivative__S', bound=org.hipparchus.CalculusFieldElement)  # <S>
-_FieldDerivative__T = typing.TypeVar('_FieldDerivative__T', bound='FieldDerivative')  # <T>
-class FieldDerivative(org.hipparchus.CalculusFieldElement[_FieldDerivative__T], typing.Generic[_FieldDerivative__S, _FieldDerivative__T]):
-    """
-    public interface FieldDerivative<S extends :class:`~org.hipparchus.CalculusFieldElement`<S>, T extends FieldDerivative<S, T>> extends :class:`~org.hipparchus.CalculusFieldElement`<T>
-    
-        Interface representing both the value and the differentials of a function.
-    
-        Since:
-            1.7
-    """
-    def getFreeParameters(self) -> int:
-        """
-            Get the number of free parameters.
-        
-            Returns:
-                number of free parameters
-        
-        
-        """
-        ...
-    def getOrder(self) -> int:
-        """
-            Get the derivation order.
-        
-            Returns:
-                derivation order
-        
-        
-        """
-        ...
-    def getPartialDerivative(self, *int: int) -> _FieldDerivative__S: ...
-    def getValue(self) -> _FieldDerivative__S:
-        """
-            Get the value part of the function.
-        
-            Returns:
-                value part of the value of the function
-        
-        
-        """
-        ...
-
 _FieldGradientField__T = typing.TypeVar('_FieldGradientField__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldGradientField(org.hipparchus.Field['FieldGradient'[_FieldGradientField__T]], typing.Generic[_FieldGradientField__T]):
     """
-    public class FieldGradientField<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.FieldGradient`<T>>
+    public classFieldGradientField<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.FieldGradient`<T>>
     
         Field for :class:`~org.hipparchus.analysis.differentiation.Gradient` instances.
     
@@ -1603,8 +1562,8 @@ class FieldGradientField(org.hipparchus.Field['FieldGradient'[_FieldGradientFiel
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1632,92 +1591,18 @@ class FieldGradientField(org.hipparchus.Field['FieldGradient'[_FieldGradientFiel
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
         ...
-
-_FieldTaylorMap__T = typing.TypeVar('_FieldTaylorMap__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldTaylorMap(typing.Generic[_FieldTaylorMap__T]):
-    """
-    public class FieldTaylorMap<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Container for a Taylor map.
-    
-        A Taylor map is a set of n :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` \((f_1, f_2, \ldots,
-        f_n)\) depending on m parameters \((p_1, p_2, \ldots, p_m)\), with positive n and m.
-    
-        Since:
-            2.2
-    """
-    @typing.overload
-    def __init__(self, tArray: typing.Union[typing.List[_FieldTaylorMap__T], jpype.JArray], fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldTaylorMap__T]], jpype.JArray]): ...
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldTaylorMap__T], int: int, int2: int, int3: int): ...
-    def compose(self, fieldTaylorMap: 'FieldTaylorMap'[_FieldTaylorMap__T]) -> 'FieldTaylorMap'[_FieldTaylorMap__T]: ...
-    def getFunction(self, int: int) -> 'FieldDerivativeStructure'[_FieldTaylorMap__T]: ...
-    def getNbFunctions(self) -> int:
-        """
-            Get the number of functions of the map.
-        
-            Returns:
-                number of functions of the map
-        
-        
-        """
-        ...
-    def getNbParameters(self) -> int:
-        """
-            Get the number of parameters of the map.
-        
-            Returns:
-                number of parameters of the map
-        
-        
-        """
-        ...
-    def getPoint(self) -> typing.MutableSequence[_FieldTaylorMap__T]:
-        """
-            Get the point at which map is evaluated.
-        
-            Returns:
-                point at which map is evaluated
-        
-        
-        """
-        ...
-    def invert(self, fieldMatrixDecomposer: typing.Union[org.hipparchus.linear.FieldMatrixDecomposer[_FieldTaylorMap__T], typing.Callable[[org.hipparchus.linear.FieldMatrix[org.hipparchus.FieldElement]], org.hipparchus.linear.FieldDecompositionSolver[org.hipparchus.FieldElement]]]) -> 'FieldTaylorMap'[_FieldTaylorMap__T]: ...
-    @typing.overload
-    def value(self, *double: float) -> typing.MutableSequence[_FieldTaylorMap__T]:
-        """
-            Evaluate Taylor expansion of the map at some offset.
-        
-            Parameters:
-                deltaP (double...): parameters offsets \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\)
-        
-            Returns:
-                value of the Taylor expansion at \((p_1 + \Delta p_1, p_2 + \Delta p_2, \ldots, p_n + \Delta p_n)\)
-        
-            Evaluate Taylor expansion of the map at some offset.
-        
-            Parameters:
-                deltaP (:class:`~org.hipparchus.analysis.differentiation.FieldTaylorMap`...): parameters offsets \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\)
-        
-            Returns:
-                value of the Taylor expansion at \((p_1 + \Delta p_1, p_2 + \Delta p_2, \ldots, p_n + \Delta p_n)\)
-        
-        
-        """
-        ...
-    @typing.overload
-    def value(self, *t: _FieldTaylorMap__T) -> typing.MutableSequence[_FieldTaylorMap__T]: ...
 
 _FieldUnivariateDerivative1Field__T = typing.TypeVar('_FieldUnivariateDerivative1Field__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldUnivariateDerivative1Field(org.hipparchus.Field['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1Field__T]], typing.Generic[_FieldUnivariateDerivative1Field__T]):
     """
-    public class FieldUnivariateDerivative1Field<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<T>>
+    public classFieldUnivariateDerivative1Field<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<T>>
     
         Field for :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1` instances.
     
@@ -1728,8 +1613,8 @@ class FieldUnivariateDerivative1Field(org.hipparchus.Field['FieldUnivariateDeriv
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1756,8 +1641,8 @@ class FieldUnivariateDerivative1Field(org.hipparchus.Field['FieldUnivariateDeriv
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1766,7 +1651,8 @@ class FieldUnivariateDerivative1Field(org.hipparchus.Field['FieldUnivariateDeriv
 _FieldUnivariateDerivative2Field__T = typing.TypeVar('_FieldUnivariateDerivative2Field__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldUnivariateDerivative2Field(org.hipparchus.Field['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2Field__T]], typing.Generic[_FieldUnivariateDerivative2Field__T]):
     """
-    public class FieldUnivariateDerivative2Field<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<T>>
+    public classFieldUnivariateDerivative2Field<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<T>>
     
         Field for :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2` instances.
     
@@ -1777,8 +1663,8 @@ class FieldUnivariateDerivative2Field(org.hipparchus.Field['FieldUnivariateDeriv
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1805,8 +1691,8 @@ class FieldUnivariateDerivative2Field(org.hipparchus.Field['FieldUnivariateDeriv
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1814,7 +1700,8 @@ class FieldUnivariateDerivative2Field(org.hipparchus.Field['FieldUnivariateDeriv
 
 class GradientField(org.hipparchus.Field['Gradient']):
     """
-    public class GradientField extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.Gradient`>
+    public classGradientField extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.Gradient`>
     
         Field for :class:`~org.hipparchus.analysis.differentiation.Gradient` instances.
     
@@ -1825,8 +1712,8 @@ class GradientField(org.hipparchus.Field['Gradient']):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1882,8 +1769,8 @@ class GradientField(org.hipparchus.Field['Gradient']):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1891,7 +1778,8 @@ class GradientField(org.hipparchus.Field['Gradient']):
 
 class GradientFunction(org.hipparchus.analysis.MultivariateVectorFunction):
     """
-    public class GradientFunction extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.MultivariateVectorFunction`
+    public classGradientFunction extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.MultivariateVectorFunction`
     
         Class representing the gradient of a multivariate function.
     
@@ -1918,7 +1806,8 @@ class GradientFunction(org.hipparchus.analysis.MultivariateVectorFunction):
 
 class JacobianFunction(org.hipparchus.analysis.MultivariateMatrixFunction):
     """
-    public class JacobianFunction extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.MultivariateMatrixFunction`
+    public classJacobianFunction extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.MultivariateMatrixFunction`
     
         Class representing the Jacobian of a multivariate vector function.
     
@@ -1947,7 +1836,7 @@ class JacobianFunction(org.hipparchus.analysis.MultivariateMatrixFunction):
 
 class MultivariateDifferentiableFunction(org.hipparchus.analysis.MultivariateFunction):
     """
-    public interface MultivariateDifferentiableFunction extends :class:`~org.hipparchus.analysis.MultivariateFunction`
+    public interfaceMultivariateDifferentiableFunctionextends :class:`~org.hipparchus.analysis.MultivariateFunction`
     
         Extension of :class:`~org.hipparchus.analysis.MultivariateFunction` representing a multivariate differentiable real
         function.
@@ -1959,7 +1848,7 @@ class MultivariateDifferentiableFunction(org.hipparchus.analysis.MultivariateFun
 
 class MultivariateDifferentiableVectorFunction(org.hipparchus.analysis.MultivariateVectorFunction):
     """
-    public interface MultivariateDifferentiableVectorFunction extends :class:`~org.hipparchus.analysis.MultivariateVectorFunction`
+    public interfaceMultivariateDifferentiableVectorFunctionextends :class:`~org.hipparchus.analysis.MultivariateVectorFunction`
     
         Extension of :class:`~org.hipparchus.analysis.MultivariateVectorFunction` representing a multivariate differentiable
         vectorial function.
@@ -1969,1243 +1858,10 @@ class MultivariateDifferentiableVectorFunction(org.hipparchus.analysis.Multivari
     @typing.overload
     def value(self, derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]) -> typing.MutableSequence['DerivativeStructure']: ...
 
-class SparseGradient(org.hipparchus.CalculusFieldElement['SparseGradient'], java.io.Serializable):
-    """
-    public class SparseGradient extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.analysis.differentiation.SparseGradient`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
-    
-        First derivative computation with large number of variables.
-    
-        This class plays a similar role to :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`, with a focus
-        on efficiency when dealing with large number of independent variables and most computation depend only on a few of them,
-        and when only first derivative is desired. When these conditions are met, this class should be much faster than
-        :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` and use less memory.
-    
-        Also see:
-            :meth:`~serialized`
-    """
-    def abs(self) -> 'SparseGradient':
-        """
-            absolute value.
-        
-            Just another name for :meth:`~org.hipparchus.CalculusFieldElement.norm`
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.abs` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                abs(this)
-        
-        
-        """
-        ...
-    def acos(self) -> 'SparseGradient':
-        """
-            Arc cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.acos` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                acos(this)
-        
-        
-        """
-        ...
-    def acosh(self) -> 'SparseGradient':
-        """
-            Inverse hyperbolic cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.acosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                acosh(this)
-        
-        
-        """
-        ...
-    @typing.overload
-    def add(self, double: float) -> 'SparseGradient':
-        """
-            Compute this + a.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.add` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): element to add
-        
-            Returns:
-                a new element representing this + a
-        
-            '+' operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.add` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                c (double): right hand side parameter of the operator
-        
-            Returns:
-                this+a
-        
-        
-        """
-        ...
-    @typing.overload
-    def add(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
-    def addInPlace(self, sparseGradient: 'SparseGradient') -> None:
-        """
-            Add in place.
-        
-            This method is designed to be faster when used multiple times in a loop.
-        
-            The instance is changed here, in order to not change the instance the
-            :meth:`~org.hipparchus.analysis.differentiation.SparseGradient.add` method should be used.
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): instance to add
-        
-        
-        """
-        ...
-    def asin(self) -> 'SparseGradient':
-        """
-            Arc sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.asin` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                asin(this)
-        
-        
-        """
-        ...
-    def asinh(self) -> 'SparseGradient':
-        """
-            Inverse hyperbolic sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.asinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                asin(this)
-        
-        
-        """
-        ...
-    def atan(self) -> 'SparseGradient':
-        """
-            Arc tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.atan` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                atan(this)
-        
-        
-        """
-        ...
-    @typing.overload
-    def atan2(self, sparseGradient: 'SparseGradient') -> 'SparseGradient':
-        """
-            Two arguments arc tangent operation.
-        
-            Beware of the order or arguments! As this is based on a two-arguments functions, in order to be consistent with
-            arguments order, the instance is the *first* argument and the single provided argument is the *second* argument. In
-            order to be consistent with programming languages :code:`atan2`, this method computes :code:`atan2(this, x)`, i.e. the
-            instance represents the :code:`y` argument and the :code:`x` argument is the one passed as a single argument. This may
-            seem confusing especially for users of Wolfram alpha, as this site is *not* consistent with programming languages
-            :code:`atan2` two-arguments arc tangent and puts :code:`x` as its first argument.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.atan2` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                x (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second argument of the arc tangent
-        
-            Returns:
-        public static :class:`~org.hipparchus.analysis.differentiation.SparseGradient` atan2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient` y, :class:`~org.hipparchus.analysis.differentiation.SparseGradient` x)
-        
-            Two arguments arc tangent operation.
-        
-            Parameters:
-                y (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first argument of the arc tangent
-                x (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second argument of the arc tangent
-        
-            Returns:
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def atan2(sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient') -> 'SparseGradient': ...
-    def atanh(self) -> 'SparseGradient':
-        """
-            Inverse hyperbolic tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.atanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                atanh(this)
-        
-        
-        """
-        ...
-    def cbrt(self) -> 'SparseGradient':
-        """
-            Cubic root.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.cbrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                cubic root of the instance
-        
-        
-        """
-        ...
-    def ceil(self) -> 'SparseGradient':
-        """
-            Get the smallest whole number larger than instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.ceil` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                ceil(this)
-        
-        
-        """
-        ...
-    def compose(self, *double: float) -> 'SparseGradient':
-        """
-            Compute composition of the instance by a univariate function.
-        
-            Parameters:
-                f (double...): array of value and derivatives of the function at the current point (i.e.
-                    [f(:meth:`~org.hipparchus.analysis.differentiation.SparseGradient.getValue`),
-                    f'(:meth:`~org.hipparchus.analysis.differentiation.SparseGradient.getValue`),
-                    f''(:meth:`~org.hipparchus.analysis.differentiation.SparseGradient.getValue`)...]).
-        
-            Returns:
-                f(this)
-        
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the number of elements in the array is not equal to 2 (i.e. value and first derivative)
-        
-        
-        """
-        ...
-    @typing.overload
-    def copySign(self, double: float) -> 'SparseGradient':
-        """
-            Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                sign (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): the sign for the returned value
-        
-            Returns:
-                the instance with the same sign as the :code:`sign` argument
-        
-            Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                sign (double): the sign for the returned value
-        
-            Returns:
-                the instance with the same sign as the :code:`sign` argument
-        
-        
-        """
-        ...
-    @typing.overload
-    def copySign(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
-    def cos(self) -> 'SparseGradient':
-        """
-            Cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.cos` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                cos(this)
-        
-        
-        """
-        ...
-    def cosh(self) -> 'SparseGradient':
-        """
-            Hyperbolic cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.cosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                cosh(this)
-        
-        
-        """
-        ...
-    @staticmethod
-    def createConstant(double: float) -> 'SparseGradient':
-        """
-            Factory method creating a constant.
-        
-            Parameters:
-                value (double): value of the constant
-        
-            Returns:
-                a new instance
-        
-        
-        """
-        ...
-    @staticmethod
-    def createVariable(int: int, double: float) -> 'SparseGradient':
-        """
-            Factory method creating an independent variable.
-        
-            Parameters:
-                idx (int): index of the variable
-                value (double): value of the variable
-        
-            Returns:
-                a new instance
-        
-        
-        """
-        ...
-    @typing.overload
-    def divide(self, double: float) -> 'SparseGradient':
-        """
-            Compute this ÷ a.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): element to divide by
-        
-            Returns:
-                a new element representing this ÷ a
-        
-            '÷' operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                c (double): right hand side parameter of the operator
-        
-            Returns:
-                this÷a
-        
-        
-        """
-        ...
-    @typing.overload
-    def divide(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
-    def equals(self, object: typing.Any) -> bool:
-        """
-            Test for the equality of two sparse gradients.
-        
-            Sparse gradients are considered equal if they have the same value and the same derivatives.
-        
-            Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
-        
-            Returns:
-                true if two sparse gradients are equal
-        
-        
-        """
-        ...
-    def exp(self) -> 'SparseGradient':
-        """
-            Exponential.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.exp` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                exponential of the instance
-        
-        
-        """
-        ...
-    def expm1(self) -> 'SparseGradient':
-        """
-            Exponential minus 1.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.expm1` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                exponential minus one of the instance
-        
-        
-        """
-        ...
-    def floor(self) -> 'SparseGradient':
-        """
-            Get the largest whole number smaller than instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.floor` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                floor(this)
-        
-        
-        """
-        ...
-    def getDerivative(self, int: int) -> float:
-        """
-            Get the derivative with respect to a particular index variable.
-        
-            Parameters:
-                index (int): index to differentiate with.
-        
-            Returns:
-                derivative with respect to a particular index variable
-        
-        
-        """
-        ...
-    def getField(self) -> org.hipparchus.Field['SparseGradient']: ...
-    def getPi(self) -> 'SparseGradient':
-        """
-            Get the Archimedes constant π.
-        
-            Archimedes constant is the ratio of a circle's circumference to its diameter.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.getPi` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                Archimedes constant π
-        
-        
-        """
-        ...
-    def getReal(self) -> float:
-        """
-            Get the real value of the number.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.getReal` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                real value
-        
-        
-        """
-        ...
-    def getValue(self) -> float:
-        """
-            Get the value of the function.
-        
-            Returns:
-                value of the function.
-        
-        
-        """
-        ...
-    def hashCode(self) -> int:
-        """
-            Get a hashCode for the derivative structure.
-        
-            Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Returns:
-                a hash code value for this object
-        
-        
-        """
-        ...
-    @typing.overload
-    def hypot(self, sparseGradient: 'SparseGradient') -> 'SparseGradient':
-        """
-            Returns the hypotenuse of a triangle with sides :code:`this` and :code:`y` - sqrt(*this* :sup:`2`  +*y* :sup:`2` )
-            avoiding intermediate overflow or underflow.
-        
-              - If either argument is infinite, then the result is positive infinity.
-              - else, if either argument is NaN then the result is NaN.
-        
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.hypot` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                y (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): a value
-        
-            Returns:
-                sqrt(*this* :sup:`2`  +*y* :sup:`2` )
-        
-            Returns the hypotenuse of a triangle with sides :code:`x` and :code:`y` - sqrt(*x* :sup:`2`  +*y* :sup:`2` ) avoiding
-            intermediate overflow or underflow.
-        
-              - If either argument is infinite, then the result is positive infinity.
-              - else, if either argument is NaN then the result is NaN.
-        
-        
-            Parameters:
-                x (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): a value
-                y (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): a value
-        
-            Returns:
-                sqrt(*x* :sup:`2`  +*y* :sup:`2` )
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def hypot(sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient') -> 'SparseGradient': ...
-    @typing.overload
-    def linearCombination(self, double: float, sparseGradient: 'SparseGradient', double2: float, sparseGradient2: 'SparseGradient') -> 'SparseGradient':
-        """
-            Compute a linear combination.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
-                interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the first term
-                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
-                a2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the second term
-                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
-        
-            Returns:
-                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
-        
-            Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
-            Compute a linear combination.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
-                interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a1 (double): first factor of the first term
-                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
-                a2 (double): first factor of the second term
-                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
-        
-            Returns:
-                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
-        
-            Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
-            Compute a linear combination.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
-                interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the first term
-                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
-                a2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the second term
-                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
-                a3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the third term
-                b3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the third term
-        
-            Returns:
-                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
-        
-            Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
-            Compute a linear combination.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
-                interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a1 (double): first factor of the first term
-                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
-                a2 (double): first factor of the second term
-                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
-                a3 (double): first factor of the third term
-                b3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the third term
-        
-            Returns:
-                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
-        
-            Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
-            Compute a linear combination.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
-                interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the first term
-                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
-                a2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the second term
-                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
-                a3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the third term
-                b3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the third term
-                a4 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the fourth term
-                b4 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the fourth term
-        
-            Returns:
-                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
-        
-            Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
-            Compute a linear combination.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
-                interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a1 (double): first factor of the first term
-                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
-                a2 (double): first factor of the second term
-                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
-                a3 (double): first factor of the third term
-                b3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the third term
-                a4 (double): first factor of the fourth term
-                b4 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the fourth term
-        
-            Returns:
-                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
-        
-            Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
-        
-        """
-        ...
-    @typing.overload
-    def linearCombination(self, double: float, sparseGradient: 'SparseGradient', double2: float, sparseGradient2: 'SparseGradient', double3: float, sparseGradient3: 'SparseGradient') -> 'SparseGradient': ...
-    @typing.overload
-    def linearCombination(self, double: float, sparseGradient: 'SparseGradient', double2: float, sparseGradient2: 'SparseGradient', double3: float, sparseGradient3: 'SparseGradient', double4: float, sparseGradient4: 'SparseGradient') -> 'SparseGradient': ...
-    @typing.overload
-    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], sparseGradientArray: typing.Union[typing.List['SparseGradient'], jpype.JArray]) -> 'SparseGradient':
-        """
-            Compute a linear combination.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
-                interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (double[]): Factors.
-                b (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`[]): Factors.
-        
-            Returns:
-                :code:`Σ :sub:`i` a :sub:`i` b :sub:`i``.
-        
-        """
-        ...
-    @typing.overload
-    def linearCombination(self, sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient', sparseGradient3: 'SparseGradient', sparseGradient4: 'SparseGradient') -> 'SparseGradient': ...
-    @typing.overload
-    def linearCombination(self, sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient', sparseGradient3: 'SparseGradient', sparseGradient4: 'SparseGradient', sparseGradient5: 'SparseGradient', sparseGradient6: 'SparseGradient') -> 'SparseGradient': ...
-    @typing.overload
-    def linearCombination(self, sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient', sparseGradient3: 'SparseGradient', sparseGradient4: 'SparseGradient', sparseGradient5: 'SparseGradient', sparseGradient6: 'SparseGradient', sparseGradient7: 'SparseGradient', sparseGradient8: 'SparseGradient') -> 'SparseGradient': ...
-    @typing.overload
-    def linearCombination(self, sparseGradientArray: typing.Union[typing.List['SparseGradient'], jpype.JArray], sparseGradientArray2: typing.Union[typing.List['SparseGradient'], jpype.JArray]) -> 'SparseGradient': ...
-    def log(self) -> 'SparseGradient':
-        """
-            Natural logarithm.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.log` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                logarithm of the instance
-        
-        
-        """
-        ...
-    def log10(self) -> 'SparseGradient':
-        """
-            Base 10 logarithm.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.log10` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                base 10 logarithm of the instance
-        
-        
-        """
-        ...
-    def log1p(self) -> 'SparseGradient':
-        """
-            Shifted natural logarithm.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.log1p` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                logarithm of one plus the instance
-        
-        
-        """
-        ...
-    @typing.overload
-    def multiply(self, double: float) -> 'SparseGradient':
-        """
-            Compute this × a.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): element to multiply
-        
-            Returns:
-                a new element representing this × a
-        
-            '×' operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                c (double): right hand side parameter of the operator
-        
-            Returns:
-                this×a
-        
-            Compute n × this. Multiplication by an integer number is defined as the following sum \[ n \times \mathrm{this} =
-            \sum_{i=1}^n \mathrm{this} \]
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                n (int): Number of times :code:`this` must be added to itself.
-        
-            Returns:
-                A new element representing n × this.
-        
-        
-        """
-        ...
-    @typing.overload
-    def multiply(self, int: int) -> 'SparseGradient': ...
-    @typing.overload
-    def multiply(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
-    def multiplyInPlace(self, sparseGradient: 'SparseGradient') -> None:
-        """
-            Multiply in place.
-        
-            This method is designed to be faster when used multiple times in a loop.
-        
-            The instance is changed here, in order to not change the instance the
-            :meth:`~org.hipparchus.analysis.differentiation.SparseGradient.add` method should be used.
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): instance to multiply
-        
-        
-        """
-        ...
-    def negate(self) -> 'SparseGradient':
-        """
-            Returns the additive inverse of :code:`this` element.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.negate` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                the opposite of :code:`this`.
-        
-        
-        """
-        ...
-    def newInstance(self, double: float) -> 'SparseGradient':
-        """
-            Create an instance corresponding to a constant real value.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.newInstance` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                v (double): constant real value
-        
-            Returns:
-                instance corresponding to a constant real value
-        
-        
-        """
-        ...
-    def numVars(self) -> int:
-        """
-            Find the number of variables.
-        
-            Returns:
-                number of variables
-        
-        
-        """
-        ...
-    @typing.overload
-    def pow(self, double: float) -> 'SparseGradient':
-        """
-            Power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                p (double): power to apply
-        
-            Returns:
-                this :sup:`p`
-        
-            Integer power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                n (int): power to apply
-        
-            Returns:
-                this :sup:`n`
-        
-            Power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                e (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): exponent
-        
-            Returns:
-                this :sup:`e`
-        
-            Compute a :sup:`x` where a is a double and x a :class:`~org.hipparchus.analysis.differentiation.SparseGradient`
-        
-            Parameters:
-                a (double): number to exponentiate
-                x (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): power to apply
-        
-            Returns:
-                a :sup:`x`
-        
-        
-        """
-        ...
-    @typing.overload
-    def pow(self, int: int) -> 'SparseGradient': ...
-    @typing.overload
-    def pow(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
-    @typing.overload
-    @staticmethod
-    def pow(double: float, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
-    def reciprocal(self) -> 'SparseGradient':
-        """
-            Returns the multiplicative inverse of :code:`this` element.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.reciprocal` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                the inverse of :code:`this`.
-        
-        
-        """
-        ...
-    @typing.overload
-    def remainder(self, double: float) -> 'SparseGradient':
-        """
-            IEEE remainder operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.remainder` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this - n × a where n is the closest integer to this/a
-        
-            IEEE remainder operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.remainder` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): right hand side parameter of the operator
-        
-            Returns:
-                this - n × a where n is the closest integer to this/a
-        
-        
-        """
-        ...
-    @typing.overload
-    def remainder(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
-    def rint(self) -> 'SparseGradient':
-        """
-            Get the whole number that is the nearest to the instance, or the even one if x is exactly half way between two integers.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.rint` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                a double number r such that r is an integer r - 0.5 ≤ this ≤ r + 0.5
-        
-        
-        """
-        ...
-    def rootN(self, int: int) -> 'SparseGradient':
-        """
-            N :sup:`th` root.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.rootN` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                n (int): order of the root
-        
-            Returns:
-                n :sup:`th` root of the instance
-        
-        
-        """
-        ...
-    def scalb(self, int: int) -> 'SparseGradient':
-        """
-            Multiply the instance by a power of 2.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.scalb` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                n (int): power of 2
-        
-            Returns:
-                this × 2 :sup:`n`
-        
-        
-        """
-        ...
-    def sign(self) -> 'SparseGradient':
-        """
-            Compute the sign of the instance. The sign is -1 for negative numbers, +1 for positive numbers and 0 otherwise, for
-            Complex number, it is extended on the unit circle (equivalent to z/|z|, with special handling for 0 and NaN)
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sign` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                -1.0, -0.0, +0.0, +1.0 or NaN depending on sign of a
-        
-        
-        """
-        ...
-    def sin(self) -> 'SparseGradient':
-        """
-            Sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sin` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                sin(this)
-        
-        
-        """
-        ...
-    def sinCos(self) -> org.hipparchus.util.FieldSinCos['SparseGradient']: ...
-    def sinh(self) -> 'SparseGradient':
-        """
-            Hyperbolic sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                sinh(this)
-        
-        
-        """
-        ...
-    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['SparseGradient']: ...
-    def sqrt(self) -> 'SparseGradient':
-        """
-            Square root.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sqrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                square root of the instance
-        
-        
-        """
-        ...
-    @typing.overload
-    def subtract(self, double: float) -> 'SparseGradient':
-        """
-            Compute this - a.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.subtract` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): element to subtract
-        
-            Returns:
-                a new element representing this - a
-        
-            '-' operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                c (double): right hand side parameter of the operator
-        
-            Returns:
-                this-a
-        
-        
-        """
-        ...
-    @typing.overload
-    def subtract(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
-    def tan(self) -> 'SparseGradient':
-        """
-            Tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.tan` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                tan(this)
-        
-        
-        """
-        ...
-    def tanh(self) -> 'SparseGradient':
-        """
-            Hyperbolic tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.tanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                tanh(this)
-        
-        
-        """
-        ...
-    def taylor(self, *double: float) -> float:
-        """
-            Evaluate Taylor expansion of a sparse gradient.
-        
-            Parameters:
-                delta (double...): parameters offsets (Δx, Δy, ...)
-        
-            Returns:
-                value of the Taylor expansion at x + Δx, y + Δy, ...
-        
-        
-        """
-        ...
-    def toDegrees(self) -> 'SparseGradient':
-        """
-            Convert radians to degrees, with error of less than 0.5 ULP
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.toDegrees` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                instance converted into degrees
-        
-        
-        """
-        ...
-    def toRadians(self) -> 'SparseGradient':
-        """
-            Convert degrees to radians, with error of less than 0.5 ULP
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.toRadians` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                instance converted into radians
-        
-        
-        """
-        ...
-    def ulp(self) -> 'SparseGradient':
-        """
-            Compute least significant bit (Unit in Last Position) for a number.
-        
-            The :code:`ulp` function is a step function, hence all its derivatives are 0.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.ulp` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                ulp(this)
-        
-            Since:
-                2.0
-        
-        
-        """
-        ...
-
-class TaylorMap:
-    """
-    public class TaylorMap extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Container for a Taylor map.
-    
-        A Taylor map is a set of n :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` \((f_1, f_2, \ldots,
-        f_n)\) depending on m parameters \((p_1, p_2, \ldots, p_m)\), with positive n and m.
-    
-        Since:
-            2.2
-    """
-    @typing.overload
-    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]): ...
-    @typing.overload
-    def __init__(self, int: int, int2: int, int3: int): ...
-    def compose(self, taylorMap: 'TaylorMap') -> 'TaylorMap':
-        """
-            Compose the instance with another Taylor map as \(\mathrm{this} \circ \mathrm{other}\).
-        
-            Parameters:
-                other (:class:`~org.hipparchus.analysis.differentiation.TaylorMap`): map with which instance must be composed
-        
-            Returns:
-                composed map \(\mathrm{this} \circ \mathrm{other}\)
-        
-        
-        """
-        ...
-    def getFunction(self, int: int) -> 'DerivativeStructure':
-        """
-            Get a function from the map.
-        
-            Parameters:
-                i (int): index of the function (must be between 0 included and
-                    :meth:`~org.hipparchus.analysis.differentiation.TaylorMap.getNbFunctions` excluded
-        
-            Returns:
-                function at index i
-        
-        
-        """
-        ...
-    def getNbFunctions(self) -> int:
-        """
-            Get the number of functions of the map.
-        
-            Returns:
-                number of functions of the map
-        
-        
-        """
-        ...
-    def getNbParameters(self) -> int:
-        """
-            Get the number of parameters of the map.
-        
-            Returns:
-                number of parameters of the map
-        
-        
-        """
-        ...
-    def getPoint(self) -> typing.MutableSequence[float]:
-        """
-            Get the point at which map is evaluated.
-        
-            Returns:
-                point at which map is evaluated
-        
-        
-        """
-        ...
-    def invert(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]) -> 'TaylorMap':
-        """
-            Invert the instance.
-        
-            Consider :meth:`~org.hipparchus.analysis.differentiation.TaylorMap.value` of the map with small parameters offsets
-            \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\) which leads to evaluation offsets \((f_1 + df_1, f_2 + df_2, \ldots,
-            f_n + df_n)\). The map inversion defines a Taylor map that computes \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\)
-            from \((df_1, df_2, \ldots, df_n)\).
-        
-            The map must be square to be invertible (i.e. the number of functions and the number of parameters in the functions must
-            match)
-        
-            Parameters:
-                decomposer (:class:`~org.hipparchus.linear.MatrixDecomposer`): matrix decomposer to user for inverting the linear part
-        
-            Returns:
-                inverted map
-        
-            Also see:
-                :class:`~org.hipparchus.analysis.differentiation.https:.doi.org.10.1016.S1076`
-        
-        
-        """
-        ...
-    def value(self, *double: float) -> typing.MutableSequence[float]:
-        """
-            Evaluate Taylor expansion of the map at some offset.
-        
-            Parameters:
-                deltaP (double...): parameters offsets \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\)
-        
-            Returns:
-                value of the Taylor expansion at \((p_1 + \Delta p_1, p_2 + \Delta p_2, \ldots, p_n + \Delta p_n)\)
-        
-        
-        """
-        ...
-
 class UnivariateDerivative1Field(org.hipparchus.Field['UnivariateDerivative1'], java.io.Serializable):
     """
-    public class UnivariateDerivative1Field extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classUnivariateDerivative1Field extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Field for :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1` instances.
     
@@ -3215,14 +1871,15 @@ class UnivariateDerivative1Field(org.hipparchus.Field['UnivariateDerivative1'], 
             1.7
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def equals(self, object: typing.Any) -> bool:
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -3275,8 +1932,8 @@ class UnivariateDerivative1Field(org.hipparchus.Field['UnivariateDerivative1'], 
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -3284,7 +1941,8 @@ class UnivariateDerivative1Field(org.hipparchus.Field['UnivariateDerivative1'], 
 
 class UnivariateDerivative2Field(org.hipparchus.Field['UnivariateDerivative2'], java.io.Serializable):
     """
-    public class UnivariateDerivative2Field extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classUnivariateDerivative2Field extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Field for :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2` instances.
     
@@ -3294,14 +1952,15 @@ class UnivariateDerivative2Field(org.hipparchus.Field['UnivariateDerivative2'], 
             1.7
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def equals(self, object: typing.Any) -> bool:
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -3354,8 +2013,8 @@ class UnivariateDerivative2Field(org.hipparchus.Field['UnivariateDerivative2'], 
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -3363,7 +2022,7 @@ class UnivariateDerivative2Field(org.hipparchus.Field['UnivariateDerivative2'], 
 
 class UnivariateDifferentiableFunction(org.hipparchus.analysis.UnivariateFunction):
     """
-    public interface UnivariateDifferentiableFunction extends :class:`~org.hipparchus.analysis.UnivariateFunction`
+    public interfaceUnivariateDifferentiableFunctionextends :class:`~org.hipparchus.analysis.UnivariateFunction`
     
         Interface for univariate functions derivatives.
     
@@ -3371,10 +2030,11 @@ class UnivariateDifferentiableFunction(org.hipparchus.analysis.UnivariateFunctio
         function. The derivative is computed with respect to the input variable.
     
         Also see:
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateFunctionDifferentiator`
+    
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateFunctionDifferentiator`
     """
-    _value_1__T = typing.TypeVar('_value_1__T', bound=Derivative)  # <T>
+    _value_1__T = typing.TypeVar('_value_1__T', bound='Derivative')  # <T>
     @typing.overload
     def value(self, double: float) -> float: ...
     @typing.overload
@@ -3382,12 +2042,12 @@ class UnivariateDifferentiableFunction(org.hipparchus.analysis.UnivariateFunctio
 
 class UnivariateDifferentiableMatrixFunction(org.hipparchus.analysis.UnivariateMatrixFunction):
     """
-    public interface UnivariateDifferentiableMatrixFunction extends :class:`~org.hipparchus.analysis.UnivariateMatrixFunction`
+    public interfaceUnivariateDifferentiableMatrixFunctionextends :class:`~org.hipparchus.analysis.UnivariateMatrixFunction`
     
         Extension of :class:`~org.hipparchus.analysis.UnivariateMatrixFunction` representing a univariate differentiable matrix
         function.
     """
-    _value_1__T = typing.TypeVar('_value_1__T', bound=Derivative)  # <T>
+    _value_1__T = typing.TypeVar('_value_1__T', bound='Derivative')  # <T>
     @typing.overload
     def value(self, double: float) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
     @typing.overload
@@ -3395,12 +2055,12 @@ class UnivariateDifferentiableMatrixFunction(org.hipparchus.analysis.UnivariateM
 
 class UnivariateDifferentiableVectorFunction(org.hipparchus.analysis.UnivariateVectorFunction):
     """
-    public interface UnivariateDifferentiableVectorFunction extends :class:`~org.hipparchus.analysis.UnivariateVectorFunction`
+    public interfaceUnivariateDifferentiableVectorFunctionextends :class:`~org.hipparchus.analysis.UnivariateVectorFunction`
     
         Extension of :class:`~org.hipparchus.analysis.UnivariateVectorFunction` representing a univariate differentiable
         vectorial function.
     """
-    _value_1__T = typing.TypeVar('_value_1__T', bound=Derivative)  # <T>
+    _value_1__T = typing.TypeVar('_value_1__T', bound='Derivative')  # <T>
     @typing.overload
     def value(self, double: float) -> typing.MutableSequence[float]: ...
     @typing.overload
@@ -3408,7 +2068,7 @@ class UnivariateDifferentiableVectorFunction(org.hipparchus.analysis.UnivariateV
 
 class UnivariateFunctionDifferentiator:
     """
-    public interface UnivariateFunctionDifferentiator
+    public interfaceUnivariateFunctionDifferentiator
     
         Interface defining the function differentiation operation.
     """
@@ -3429,7 +2089,7 @@ class UnivariateFunctionDifferentiator:
 
 class UnivariateMatrixFunctionDifferentiator:
     """
-    public interface UnivariateMatrixFunctionDifferentiator
+    public interfaceUnivariateMatrixFunctionDifferentiator
     
         Interface defining the function differentiation operation.
     """
@@ -3450,7 +2110,7 @@ class UnivariateMatrixFunctionDifferentiator:
 
 class UnivariateVectorFunctionDifferentiator:
     """
-    public interface UnivariateVectorFunctionDifferentiator
+    public interfaceUnivariateVectorFunctionDifferentiator
     
         Interface defining the function differentiation operation.
     """
@@ -3469,55 +2129,17 @@ class UnivariateVectorFunctionDifferentiator:
         """
         ...
 
-class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializable):
+_Derivative__T = typing.TypeVar('_Derivative__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class Derivative(org.hipparchus.CalculusFieldElement[_Derivative__T], DifferentialAlgebra, typing.Generic[_Derivative__T]):
     """
-    public class DerivativeStructure extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.Derivative`<:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interfaceDerivative<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>extends :class:`~org.hipparchus.CalculusFieldElement`<T>, :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
     
-        Class representing both the value and the differentials of a function.
+        Interface representing both the value and the differentials of a function.
     
-        This class is the workhorse of the differentiation package.
-    
-        This class is an implementation of the extension to Rall's numbers described in Dan Kalman's paper `Doubly Recursive
-        Multivariate Automatic Differentiation <http://www.dankalman.net/AUhome/pdffiles/mmgautodiff.pdf>`, Mathematics
-        Magazine, vol. 75, no. 3, June 2002. Rall's numbers are an extension to the real numbers used throughout mathematical
-        expressions; they hold the derivative together with the value of a function. Dan Kalman's derivative structures hold all
-        partial derivatives up to any specified order, with respect to any number of free parameters. Rall's numbers therefore
-        can be seen as derivative structures for order one derivative and one free parameter, and real numbers can be seen as
-        derivative structures with zero order derivative and no free parameters.
-    
-        :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` instances can be used directly thanks to the
-        arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
-    
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
-        Implementing complex expression can also be done by developing computation code using standard primitive double values
-        and to use :class:`~org.hipparchus.analysis.differentiation.UnivariateFunctionDifferentiator` to create the
-        :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`-based instances. This method is simpler but may be
-        limited in the accuracy and derivation orders and may be computationally intensive (this is typically the case for
-        :class:`~org.hipparchus.analysis.differentiation.FiniteDifferencesDifferentiator`.
-    
-        Instances of this class are guaranteed to be immutable.
-    
-        Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DSCompiler`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`, :meth:`~serialized`
+        Since:
+            1.7
     """
-    def abs(self) -> 'DerivativeStructure':
-        """
-            absolute value.
-        
-            Just another name for :meth:`~org.hipparchus.CalculusFieldElement.norm`
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.abs` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                abs(this)
-        
-        
-        """
-        ...
-    def acos(self) -> 'DerivativeStructure':
+    def acos(self) -> _Derivative__T:
         """
             Arc cosine operation.
         
@@ -3530,21 +2152,8 @@ class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializabl
         
         """
         ...
-    def acosh(self) -> 'DerivativeStructure':
-        """
-            Inverse hyperbolic cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.acosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                acosh(this)
-        
-        
-        """
-        ...
     @typing.overload
-    def add(self, double: float) -> 'DerivativeStructure':
+    def add(self, t: _Derivative__T) -> _Derivative__T:
         """
             '+' operator.
         
@@ -3557,174 +2166,13 @@ class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializabl
             Returns:
                 this+a
         
-        public :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` add (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` a) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
-        
-            Compute this + a.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.add` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): element to add
-        
-            Returns:
-                a new element representing this + a
-        
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
-        
         
         """
         ...
     @typing.overload
-    def add(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    def asin(self) -> 'DerivativeStructure':
-        """
-            Arc sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.asin` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                asin(this)
-        
-        
-        """
-        ...
-    def asinh(self) -> 'DerivativeStructure':
-        """
-            Inverse hyperbolic sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.asinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                asin(this)
-        
-        
-        """
-        ...
-    def atan(self) -> 'DerivativeStructure':
-        """
-            Arc tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.atan` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                atan(this)
-        
-        
-        """
-        ...
-    @typing.overload
-    def atan2(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure':
-        """
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders are inconsistent
-        
-        public static :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` atan2 (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` y, :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` x) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
-        
-            Two arguments arc tangent operation.
-        
-            Parameters:
-                y (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): first argument of the arc tangent
-                x (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): second argument of the arc tangent
-        
-            Returns:
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def atan2(derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    def atanh(self) -> 'DerivativeStructure':
-        """
-            Inverse hyperbolic tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.atanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                atanh(this)
-        
-        
-        """
-        ...
-    def cbrt(self) -> 'DerivativeStructure':
-        """
-            Cubic root.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.cbrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                cubic root of the instance
-        
-        
-        """
-        ...
-    def ceil(self) -> 'DerivativeStructure':
-        """
-            Get the smallest whole number larger than instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.ceil` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                ceil(this)
-        
-        
-        """
-        ...
-    def compose(self, *double: float) -> 'DerivativeStructure': ...
-    @typing.overload
-    def copySign(self, double: float) -> 'DerivativeStructure':
-        """
-            Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                sign (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): the sign for the returned value
-        
-            Returns:
-                the instance with the same sign as the :code:`sign` argument
-        
-            Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                sign (double): the sign for the returned value
-        
-            Returns:
-                the instance with the same sign as the :code:`sign` argument
-        
-        
-        """
-        ...
-    @typing.overload
-    def copySign(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    def cos(self) -> 'DerivativeStructure':
-        """
-            Cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.cos` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                cos(this)
-        
-        
-        """
-        ...
-    def cosh(self) -> 'DerivativeStructure':
+    def add(self, double: float) -> _Derivative__T: ...
+    def compose(self, *double: float) -> _Derivative__T: ...
+    def cosh(self) -> _Derivative__T:
         """
             Hyperbolic cosine operation.
         
@@ -3737,1180 +2185,6 @@ class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializabl
         
         """
         ...
-    def differentiate(self, int: int, int2: int) -> 'DerivativeStructure':
-        """
-            Differentiate w.r.t. one independent variable.
-        
-            Rigorously, if the derivatives of a function are known up to order N, the ones of its M-th derivative w.r.t. a given
-            variable (seen as a function itself) are only known up to order N-M. However, this method still casts the output as a
-            DerivativeStructure of order N with zeroes for the higher order terms.
-        
-            Parameters:
-                varIndex (int): Index of independent variable w.r.t. which differentiation is done.
-                differentiationOrder (int): Number of times the differentiation operator must be applied. If non-positive, call the integration operator instead.
-        
-            Returns:
-                DerivativeStructure on which differentiation operator has been applied a certain number of times
-        
-            Since:
-                2.2
-        
-        
-        """
-        ...
-    @typing.overload
-    def divide(self, double: float) -> 'DerivativeStructure':
-        """
-            '÷' operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this÷a
-        
-        public :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` divide (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` a) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
-        
-            Compute this ÷ a.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): element to divide by
-        
-            Returns:
-                a new element representing this ÷ a
-        
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
-        
-        
-        """
-        ...
-    @typing.overload
-    def divide(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    def equals(self, object: typing.Any) -> bool:
-        """
-            Test for the equality of two derivative structures.
-        
-            Derivative structures are considered equal if they have the same number of free parameters, the same derivation order,
-            and the same derivatives.
-        
-            Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
-        
-            Returns:
-                true if two derivative structures are equal
-        
-        
-        """
-        ...
-    def exp(self) -> 'DerivativeStructure':
-        """
-            Exponential.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.exp` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                exponential of the instance
-        
-        
-        """
-        ...
-    def expm1(self) -> 'DerivativeStructure':
-        """
-            Exponential minus 1.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.expm1` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                exponential minus one of the instance
-        
-        
-        """
-        ...
-    def floor(self) -> 'DerivativeStructure':
-        """
-            Get the largest whole number smaller than instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.floor` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                floor(this)
-        
-        
-        """
-        ...
-    def getAllDerivatives(self) -> typing.MutableSequence[float]:
-        """
-            Get all partial derivatives.
-        
-            Returns:
-                a fresh copy of partial derivatives, in an array sorted according to
-                :meth:`~org.hipparchus.analysis.differentiation.DSCompiler.getPartialDerivativeIndex`
-        
-        
-        """
-        ...
-    def getExponent(self) -> int:
-        """
-            Return the exponent of the instance value, removing the bias.
-        
-            For double numbers of the form 2 :sup:`x` , the unbiased exponent is exactly x.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.getExponent` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                exponent for instance in IEEE754 representation, without bias
-        
-        
-        """
-        ...
-    def getFactory(self) -> DSFactory:
-        """
-            Get the factory that built the instance.
-        
-            Returns:
-                factory that built the instance
-        
-        
-        """
-        ...
-    def getField(self) -> org.hipparchus.Field['DerivativeStructure']: ...
-    def getFreeParameters(self) -> int:
-        """
-            Description copied from interface: :meth:`~org.hipparchus.analysis.differentiation.Derivative.getFreeParameters`
-            Get the number of free parameters.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.Derivative.getFreeParameters` in
-                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
-        
-            Returns:
-                number of free parameters
-        
-        
-        """
-        ...
-    def getOrder(self) -> int:
-        """
-            Description copied from interface: :meth:`~org.hipparchus.analysis.differentiation.Derivative.getOrder`
-            Get the derivation order.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.Derivative.getOrder` in
-                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
-        
-            Returns:
-                derivation order
-        
-        
-        """
-        ...
-    def getPartialDerivative(self, *int: int) -> float: ...
-    def getPi(self) -> 'DerivativeStructure':
-        """
-            Get the Archimedes constant π.
-        
-            Archimedes constant is the ratio of a circle's circumference to its diameter.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.getPi` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                Archimedes constant π
-        
-        
-        """
-        ...
-    def getReal(self) -> float:
-        """
-            Get the real value of the number.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.getReal` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                real value
-        
-        
-        """
-        ...
-    def getValue(self) -> float:
-        """
-            Get the value part of the derivative structure.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.Derivative.getValue` in
-                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
-        
-            Returns:
-                value part of the derivative structure
-        
-            Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getPartialDerivative`
-        
-        
-        """
-        ...
-    def hashCode(self) -> int:
-        """
-            Get a hashCode for the derivative structure.
-        
-            Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Returns:
-                a hash code value for this object
-        
-        
-        """
-        ...
-    @typing.overload
-    def hypot(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    @typing.overload
-    @staticmethod
-    def hypot(derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    def integrate(self, int: int, int2: int) -> 'DerivativeStructure':
-        """
-            Integrate w.r.t. one independent variable.
-        
-            Rigorously, if the derivatives of a function are known up to order N, the ones of its M-th integral w.r.t. a given
-            variable (seen as a function itself) are actually known up to order N+M. However, this method still casts the output as
-            a DerivativeStructure of order N. The integration constants are systematically set to zero.
-        
-            Parameters:
-                varIndex (int): Index of independent variable w.r.t. which integration is done.
-                integrationOrder (int): Number of times the integration operator must be applied. If non-positive, call the differentiation operator.
-        
-            Returns:
-                DerivativeStructure on which integration operator has been applied a certain number of times.
-        
-            Since:
-                2.2
-        
-        
-        """
-        ...
-    @typing.overload
-    def linearCombination(self, double: float, derivativeStructure: 'DerivativeStructure', double2: float, derivativeStructure2: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    @typing.overload
-    def linearCombination(self, double: float, derivativeStructure: 'DerivativeStructure', double2: float, derivativeStructure2: 'DerivativeStructure', double3: float, derivativeStructure3: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    @typing.overload
-    def linearCombination(self, double: float, derivativeStructure: 'DerivativeStructure', double2: float, derivativeStructure2: 'DerivativeStructure', double3: float, derivativeStructure3: 'DerivativeStructure', double4: float, derivativeStructure4: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    @typing.overload
-    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]) -> 'DerivativeStructure': ...
-    @typing.overload
-    def linearCombination(self, derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure', derivativeStructure3: 'DerivativeStructure', derivativeStructure4: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    @typing.overload
-    def linearCombination(self, derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure', derivativeStructure3: 'DerivativeStructure', derivativeStructure4: 'DerivativeStructure', derivativeStructure5: 'DerivativeStructure', derivativeStructure6: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    @typing.overload
-    def linearCombination(self, derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure', derivativeStructure3: 'DerivativeStructure', derivativeStructure4: 'DerivativeStructure', derivativeStructure5: 'DerivativeStructure', derivativeStructure6: 'DerivativeStructure', derivativeStructure7: 'DerivativeStructure', derivativeStructure8: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    @typing.overload
-    def linearCombination(self, derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray], derivativeStructureArray2: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]) -> 'DerivativeStructure': ...
-    def log(self) -> 'DerivativeStructure':
-        """
-            Natural logarithm.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.log` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                logarithm of the instance
-        
-        
-        """
-        ...
-    def log10(self) -> 'DerivativeStructure':
-        """
-            Base 10 logarithm.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.log10` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                base 10 logarithm of the instance
-        
-        
-        """
-        ...
-    def log1p(self) -> 'DerivativeStructure':
-        """
-            Shifted natural logarithm.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.log1p` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                logarithm of one plus the instance
-        
-        
-        """
-        ...
-    @typing.overload
-    def multiply(self, double: float) -> 'DerivativeStructure':
-        """
-            Compute n × this. Multiplication by an integer number is defined as the following sum \[ n \times \mathrm{this} =
-            \sum_{i=1}^n \mathrm{this} \]
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                n (int): Number of times :code:`this` must be added to itself.
-        
-            Returns:
-                A new element representing n × this.
-        
-            '×' operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this×a
-        
-        public :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` multiply (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` a) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
-        
-            Compute this × a.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): element to multiply
-        
-            Returns:
-                a new element representing this × a
-        
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
-        
-        
-        """
-        ...
-    @typing.overload
-    def multiply(self, int: int) -> 'DerivativeStructure': ...
-    @typing.overload
-    def multiply(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    def negate(self) -> 'DerivativeStructure':
-        """
-            Returns the additive inverse of :code:`this` element.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.negate` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                the opposite of :code:`this`.
-        
-        
-        """
-        ...
-    def newInstance(self, double: float) -> 'DerivativeStructure':
-        """
-            Create an instance corresponding to a constant real value.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.newInstance` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                value (double): constant real value
-        
-            Returns:
-                instance corresponding to a constant real value
-        
-        
-        """
-        ...
-    @typing.overload
-    def pow(self, double: float) -> 'DerivativeStructure':
-        """
-            Compute a :sup:`x` where a is a double and x a :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
-        
-            Parameters:
-                a (double): number to exponentiate
-                x (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): power to apply
-        
-            Returns:
-                a :sup:`x`
-        
-            Power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                p (double): power to apply
-        
-            Returns:
-                this :sup:`p`
-        
-            Integer power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                n (int): power to apply
-        
-            Returns:
-                this :sup:`n`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` pow (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
-        
-            Power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                e (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): exponent
-        
-            Returns:
-                this :sup:`e`
-        
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
-        
-        
-        """
-        ...
-    @typing.overload
-    def pow(self, int: int) -> 'DerivativeStructure': ...
-    @typing.overload
-    def pow(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    @typing.overload
-    @staticmethod
-    def pow(double: float, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    def rebase(self, *derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure':
-        """
-            Rebase instance with respect to low level parameter functions.
-        
-            The instance is considered to be a function of
-            :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getFreeParameters` up to order
-            :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getOrder` \(f(p_0, p_1, \ldots p_{n-1})\). Its
-            :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getPartialDerivative` are therefore \(f,
-            \frac{\partial f}{\partial p_0}, \frac{\partial f}{\partial p_1}, \ldots \frac{\partial^2 f}{\partial p_0^2},
-            \frac{\partial^2 f}{\partial p_0 p_1}, \ldots \frac{\partial^o f}{\partial p_{n-1}^o}\). The free parameters \(p_0, p_1,
-            \ldots p_{n-1}\) are considered to be functions of \(m\) lower level other parameters \(q_0, q_1, \ldots q_{m-1}\).
-            \( \begin{align} p_0 & = p_0(q_0, q_1, \ldots q_{m-1})\\ p_1 & = p_1(q_0, q_1, \ldots q_{m-1})\\ p_{n-1} & =
-            p_{n-1}(q_0, q_1, \ldots q_{m-1}) \end{align}\)
-        
-            This method compute the composition of the partial derivatives of \(f\) and the partial derivatives of \(p_0, p_1,
-            \ldots p_{n-1}\), i.e. the :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getPartialDerivative` of
-            the value returned will be \(f, \frac{\partial f}{\partial q_0}, \frac{\partial f}{\partial q_1}, \ldots
-            \frac{\partial^2 f}{\partial q_0^2}, \frac{\partial^2 f}{\partial q_0 q_1}, \ldots \frac{\partial^o f}{\partial
-            q_{m-1}^o}\).
-        
-            The number of parameters must match
-            :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getFreeParameters` and the derivation orders of the
-            instance and parameters must also match.
-        
-            Parameters:
-                p (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`...): base parameters with respect to which partial derivatives were computed in the instance
-        
-            Returns:
-                derivative structure with partial derivatives computed with respect to the lower level parameters used in the \(p_i\)
-        
-            Since:
-                2.2
-        
-        
-        """
-        ...
-    def reciprocal(self) -> 'DerivativeStructure':
-        """
-            Returns the multiplicative inverse of :code:`this` element.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.reciprocal` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                the inverse of :code:`this`.
-        
-        
-        """
-        ...
-    @typing.overload
-    def remainder(self, double: float) -> 'DerivativeStructure':
-        """
-            IEEE remainder operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.remainder` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this - n × a where n is the closest integer to this/a
-        
-        public :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` remainder (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` a) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
-        
-            IEEE remainder operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.remainder` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): right hand side parameter of the operator
-        
-            Returns:
-                this - n × a where n is the closest integer to this/a
-        
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
-        
-        
-        """
-        ...
-    @typing.overload
-    def remainder(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    def rint(self) -> 'DerivativeStructure':
-        """
-            Get the whole number that is the nearest to the instance, or the even one if x is exactly half way between two integers.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.rint` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                a double number r such that r is an integer r - 0.5 ≤ this ≤ r + 0.5
-        
-        
-        """
-        ...
-    def rootN(self, int: int) -> 'DerivativeStructure':
-        """
-            N :sup:`th` root.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.rootN` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                n (int): order of the root
-        
-            Returns:
-                n :sup:`th` root of the instance
-        
-        
-        """
-        ...
-    def scalb(self, int: int) -> 'DerivativeStructure':
-        """
-            Multiply the instance by a power of 2.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.scalb` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                n (int): power of 2
-        
-            Returns:
-                this × 2 :sup:`n`
-        
-        
-        """
-        ...
-    def sign(self) -> 'DerivativeStructure':
-        """
-            Compute the sign of the instance. The sign is -1 for negative numbers, +1 for positive numbers and 0 otherwise, for
-            Complex number, it is extended on the unit circle (equivalent to z/|z|, with special handling for 0 and NaN)
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sign` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                -1.0, -0.0, +0.0, +1.0 or NaN depending on sign of a
-        
-        
-        """
-        ...
-    def sin(self) -> 'DerivativeStructure':
-        """
-            Sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sin` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                sin(this)
-        
-        
-        """
-        ...
-    def sinCos(self) -> org.hipparchus.util.FieldSinCos['DerivativeStructure']: ...
-    def sinh(self) -> 'DerivativeStructure':
-        """
-            Hyperbolic sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                sinh(this)
-        
-        
-        """
-        ...
-    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['DerivativeStructure']: ...
-    def sqrt(self) -> 'DerivativeStructure':
-        """
-            Square root.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sqrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                square root of the instance
-        
-        
-        """
-        ...
-    @typing.overload
-    def subtract(self, double: float) -> 'DerivativeStructure':
-        """
-            '-' operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this-a
-        
-        public :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` subtract (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` a) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
-        
-            Compute this - a.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.subtract` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Parameters:
-                a (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): element to subtract
-        
-            Returns:
-                a new element representing this - a
-        
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
-        
-        
-        """
-        ...
-    @typing.overload
-    def subtract(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
-    def tan(self) -> 'DerivativeStructure':
-        """
-            Tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.tan` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                tan(this)
-        
-        
-        """
-        ...
-    def tanh(self) -> 'DerivativeStructure':
-        """
-            Hyperbolic tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.tanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                tanh(this)
-        
-        
-        """
-        ...
-    def taylor(self, *double: float) -> float: ...
-    def toDegrees(self) -> 'DerivativeStructure':
-        """
-            Convert radians to degrees, with error of less than 0.5 ULP
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.toDegrees` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                instance converted into degrees
-        
-        
-        """
-        ...
-    def toRadians(self) -> 'DerivativeStructure':
-        """
-            Convert degrees to radians, with error of less than 0.5 ULP
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.toRadians` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                instance converted into radians
-        
-        
-        """
-        ...
-    def ulp(self) -> 'DerivativeStructure':
-        """
-            Compute least significant bit (Unit in Last Position) for a number.
-        
-            The :code:`ulp` function is a step function, hence all its derivatives are 0.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.ulp` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                ulp(this)
-        
-            Since:
-                2.0
-        
-        
-        """
-        ...
-
-_FieldDerivativeStructure__T = typing.TypeVar('_FieldDerivativeStructure__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]], typing.Generic[_FieldDerivativeStructure__T]):
-    """
-    public class FieldDerivativeStructure<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`<T, :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T>>
-    
-        Class representing both the value and the differentials of a function.
-    
-        This class is similar to :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` except function
-        parameters and value can be any :class:`~org.hipparchus.CalculusFieldElement`.
-    
-        Instances of this class are guaranteed to be immutable.
-    
-        Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.FDSFactory`,
-            :class:`~org.hipparchus.analysis.differentiation.DSCompiler`
-    """
-    def abs(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def acos(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def acosh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def add(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def add(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def add(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def asin(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def asinh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def atan(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    _atan2_1__T = typing.TypeVar('_atan2_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def atan2(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]:
-        """
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders are inconsistent
-        
-        public static <T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> atan2 (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> y, :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> x) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
-        
-            Two arguments arc tangent operation.
-        
-            Parameters:
-                y (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> y): first argument of the arc tangent
-                x (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> x): second argument of the arc tangent
-        
-            Returns:
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def atan2(fieldDerivativeStructure: 'FieldDerivativeStructure'[_atan2_1__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_atan2_1__T]) -> 'FieldDerivativeStructure'[_atan2_1__T]: ...
-    def atanh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def cbrt(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def ceil(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def compose(self, *t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def compose(self, *double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def copySign(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def copySign(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def copySign(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def cos(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def cosh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def differentiate(self, int: int, int2: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def divide(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def divide(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def divide(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def exp(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def expm1(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def floor(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def getAllDerivatives(self) -> typing.MutableSequence[_FieldDerivativeStructure__T]:
-        """
-            Get all partial derivatives.
-        
-            Returns:
-                a fresh copy of partial derivatives, in an array sorted according to
-                :meth:`~org.hipparchus.analysis.differentiation.DSCompiler.getPartialDerivativeIndex`
-        
-        
-        """
-        ...
-    def getExponent(self) -> int:
-        """
-            Return the exponent of the instance value, removing the bias.
-        
-            For double numbers of the form 2 :sup:`x` , the unbiased exponent is exactly x.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.getExponent` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                exponent for instance in IEEE754 representation, without bias
-        
-        
-        """
-        ...
-    def getFactory(self) -> FDSFactory[_FieldDerivativeStructure__T]: ...
-    def getField(self) -> org.hipparchus.Field['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]: ...
-    def getFreeParameters(self) -> int:
-        """
-            Description copied from interface: :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getFreeParameters`
-            Get the number of free parameters.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getFreeParameters` in
-                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
-        
-            Returns:
-                number of free parameters
-        
-        
-        """
-        ...
-    def getOrder(self) -> int:
-        """
-            Description copied from interface: :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getOrder`
-            Get the derivation order.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getOrder` in
-                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
-        
-            Returns:
-                derivation order
-        
-        
-        """
-        ...
-    def getPartialDerivative(self, *int: int) -> _FieldDerivativeStructure__T: ...
-    def getPi(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def getReal(self) -> float:
-        """
-            Get the real value of the number.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.getReal` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                real value
-        
-        
-        """
-        ...
-    def getValue(self) -> _FieldDerivativeStructure__T:
-        """
-            Get the value part of the derivative structure.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getValue` in
-                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
-        
-            Returns:
-                value part of the derivative structure
-        
-            Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getPartialDerivative`
-        
-        
-        """
-        ...
-    _hypot_1__T = typing.TypeVar('_hypot_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def hypot(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    @staticmethod
-    def hypot(fieldDerivativeStructure: 'FieldDerivativeStructure'[_hypot_1__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_hypot_1__T]) -> 'FieldDerivativeStructure'[_hypot_1__T]: ...
-    def integrate(self, int: int, int2: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double2: float, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double2: float, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double3: float, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double2: float, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double3: float, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double4: float, fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, t: _FieldDerivativeStructure__T, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t2: _FieldDerivativeStructure__T, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, t: _FieldDerivativeStructure__T, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t2: _FieldDerivativeStructure__T, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t3: _FieldDerivativeStructure__T, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, t: _FieldDerivativeStructure__T, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t2: _FieldDerivativeStructure__T, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t3: _FieldDerivativeStructure__T, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t4: _FieldDerivativeStructure__T, fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, tArray: typing.Union[typing.List[_FieldDerivativeStructure__T], jpype.JArray], fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure5: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure6: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure5: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure6: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure7: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure8: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray], fieldDerivativeStructureArray2: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def log(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def log10(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def log1p(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def multiply(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def multiply(self, int: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def multiply(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def multiply(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def negate(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def newInstance(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    _pow_3__T = typing.TypeVar('_pow_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def pow(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def pow(self, int: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def pow(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    @staticmethod
-    def pow(double: float, fieldDerivativeStructure: 'FieldDerivativeStructure'[_pow_3__T]) -> 'FieldDerivativeStructure'[_pow_3__T]:
-        """
-            Compute a :sup:`x` where a is a double and x a
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
-        
-            Parameters:
-                a (double): number to exponentiate
-                x (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> x): power to apply
-        
-            Returns:
-                a :sup:`x`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> pow (double p)
-        
-            Power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                p (double): power to apply
-        
-            Returns:
-                this :sup:`p`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> pow (int n)
-        
-            Integer power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                n (int): power to apply
-        
-            Returns:
-                this :sup:`n`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> pow (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
-        
-            Power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                e (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> e): exponent
-        
-            Returns:
-                this :sup:`e`
-        
-            Raises:
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
-        
-        
-        """
-        ...
-    def rebase(self, *fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def reciprocal(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def remainder(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def remainder(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def remainder(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def rint(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def rootN(self, int: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def scalb(self, int: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def sign(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def sin(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def sinCos(self) -> org.hipparchus.util.FieldSinCos['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]: ...
-    def sinh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]: ...
-    def sqrt(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def subtract(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def subtract(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def subtract(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def tan(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def tanh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    @typing.overload
-    def taylor(self, *t: _FieldDerivativeStructure__T) -> _FieldDerivativeStructure__T: ...
-    @typing.overload
-    def taylor(self, *double: float) -> _FieldDerivativeStructure__T: ...
-    def toDegrees(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def toRadians(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-    def ulp(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
-
-_FieldGradient__T = typing.TypeVar('_FieldGradient__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldGradient(FieldDerivative[_FieldGradient__T, 'FieldGradient'[_FieldGradient__T]], typing.Generic[_FieldGradient__T]):
-    """
-    public class FieldGradient<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`<T, :class:`~org.hipparchus.analysis.differentiation.FieldGradient`<T>>
-    
-        Class representing both the value and the differentials of a function.
-    
-        This class is a stripped-down version of :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` with
-        :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getOrder` limited to one. It should have less
-        overhead than :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` in its domain.
-    
-        This class is an implementation of Rall's numbers. Rall's numbers are an extension to the real numbers used throughout
-        mathematical expressions; they hold the derivative together with the value of a function.
-    
-        :class:`~org.hipparchus.analysis.differentiation.FieldGradient` instances can be used directly thanks to the arithmetic
-        operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
-    
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
-    
-        Instances of this class are guaranteed to be immutable.
-    
-        Since:
-            1.7
-    
-        Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.Gradient`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`
-    """
-    @typing.overload
-    def __init__(self, t: _FieldGradient__T, *t2: _FieldGradient__T): ...
-    @typing.overload
-    def __init__(self, fieldDerivativeStructure: FieldDerivativeStructure[_FieldGradient__T]): ...
-    def abs(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def acos(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def acosh(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def add(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def add(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def add(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def asin(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def asinh(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def atan(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def atan2(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def atanh(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def cbrt(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def ceil(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def compose(self, t: _FieldGradient__T, t2: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
-    _constant__T = typing.TypeVar('_constant__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def constant(int: int, t: _constant__T) -> 'FieldGradient'[_constant__T]:
-        """
-            Build an instance corresponding to a constant value.
-        
-            Parameters:
-                freeParameters (int): number of free parameters (i.e. dimension of the gradient)
-                value (T): constant value of the function
-        
-            Returns:
-                a :code:`FieldGradient` with a constant value and all derivatives set to 0.0
-        
-        
-        """
-        ...
-    @typing.overload
-    def copySign(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def copySign(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def copySign(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def cos(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def cosh(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def divide(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def divide(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def divide(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def equals(self, object: typing.Any) -> bool:
-        """
-            Test for the equality of two univariate derivatives.
-        
-            univariate derivatives are considered equal if they have the same derivatives.
-        
-            Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
-        
-            Returns:
-                true if two univariate derivatives are equal
-        
-        
-        """
-        ...
-    def exp(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def expm1(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def floor(self) -> 'FieldGradient'[_FieldGradient__T]: ...
     def getExponent(self) -> int:
         """
             Return the exponent of the instance, removing the bias.
@@ -4926,50 +2200,7 @@ class FieldGradient(FieldDerivative[_FieldGradient__T, 'FieldGradient'[_FieldGra
         
         """
         ...
-    def getField(self) -> FieldGradientField[_FieldGradient__T]: ...
-    def getFreeParameters(self) -> int:
-        """
-            Get the number of free parameters.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getFreeParameters` in
-                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
-        
-            Returns:
-                number of free parameters
-        
-        
-        """
-        ...
-    def getGradient(self) -> typing.MutableSequence[_FieldGradient__T]:
-        """
-            Get the gradient part of the function.
-        
-            Returns:
-                gradient part of the value of the function
-        
-        
-        """
-        ...
-    def getOrder(self) -> int:
-        """
-            Get the derivation order.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getOrder` in
-                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
-        
-            Returns:
-                derivation order
-        
-        
-        """
-        ...
-    @typing.overload
-    def getPartialDerivative(self, int: int) -> _FieldGradient__T: ...
-    @typing.overload
-    def getPartialDerivative(self, *int: int) -> _FieldGradient__T: ...
-    def getPi(self) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def getPartialDerivative(self, *int: int) -> float: ...
     def getReal(self) -> float:
         """
             Get the real value of the number.
@@ -4983,13 +2214,9 @@ class FieldGradient(FieldDerivative[_FieldGradient__T, 'FieldGradient'[_FieldGra
         
         """
         ...
-    def getValue(self) -> _FieldGradient__T:
+    def getValue(self) -> float:
         """
             Get the value part of the function.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getValue` in
-                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
         
             Returns:
                 value part of the value of the function
@@ -4997,113 +2224,29 @@ class FieldGradient(FieldDerivative[_FieldGradient__T, 'FieldGradient'[_FieldGra
         
         """
         ...
-    def getValueField(self) -> org.hipparchus.Field[_FieldGradient__T]: ...
-    def hashCode(self) -> int:
+    def log10(self) -> _Derivative__T:
         """
-            Get a hashCode for the univariate derivative.
+            Base 10 logarithm.
         
-            Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log10` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Returns:
-                a hash code value for this object
+                base 10 logarithm of the instance
         
         
         """
         ...
-    def hypot(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
     @typing.overload
-    def linearCombination(self, double: float, fieldGradient: 'FieldGradient'[_FieldGradient__T], double2: float, fieldGradient2: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldGradient: 'FieldGradient'[_FieldGradient__T], double2: float, fieldGradient2: 'FieldGradient'[_FieldGradient__T], double3: float, fieldGradient3: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldGradient: 'FieldGradient'[_FieldGradient__T], double2: float, fieldGradient2: 'FieldGradient'[_FieldGradient__T], double3: float, fieldGradient3: 'FieldGradient'[_FieldGradient__T], double4: float, fieldGradient4: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldGradientArray: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def linearCombination(self, t: _FieldGradient__T, fieldGradient: 'FieldGradient'[_FieldGradient__T], t2: _FieldGradient__T, fieldGradient2: 'FieldGradient'[_FieldGradient__T], t3: _FieldGradient__T, fieldGradient3: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def linearCombination(self, tArray: typing.Union[typing.List[_FieldGradient__T], jpype.JArray], fieldGradientArray: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldGradient: 'FieldGradient'[_FieldGradient__T], fieldGradient2: 'FieldGradient'[_FieldGradient__T], fieldGradient3: 'FieldGradient'[_FieldGradient__T], fieldGradient4: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldGradient: 'FieldGradient'[_FieldGradient__T], fieldGradient2: 'FieldGradient'[_FieldGradient__T], fieldGradient3: 'FieldGradient'[_FieldGradient__T], fieldGradient4: 'FieldGradient'[_FieldGradient__T], fieldGradient5: 'FieldGradient'[_FieldGradient__T], fieldGradient6: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldGradient: 'FieldGradient'[_FieldGradient__T], fieldGradient2: 'FieldGradient'[_FieldGradient__T], fieldGradient3: 'FieldGradient'[_FieldGradient__T], fieldGradient4: 'FieldGradient'[_FieldGradient__T], fieldGradient5: 'FieldGradient'[_FieldGradient__T], fieldGradient6: 'FieldGradient'[_FieldGradient__T], fieldGradient7: 'FieldGradient'[_FieldGradient__T], fieldGradient8: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldGradientArray: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray], fieldGradientArray2: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def log(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def log10(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def log1p(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def multiply(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def multiply(self, int: int) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def multiply(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def multiply(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def negate(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def newInstance(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def newInstance(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
-    _pow_3__T = typing.TypeVar('_pow_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def pow(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def pow(self, int: int) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def pow(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    @staticmethod
-    def pow(double: float, fieldGradient: 'FieldGradient'[_pow_3__T]) -> 'FieldGradient'[_pow_3__T]:
+    def pow(self, t: _Derivative__T) -> _Derivative__T:
         """
-            Compute a :sup:`x` where a is a double and x a :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
-        
-            Parameters:
-                a (double): number to exponentiate
-                x (:class:`~org.hipparchus.analysis.differentiation.FieldGradient`<T> x): power to apply
-        
-            Returns:
-                a :sup:`x`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.FieldGradient`<:class:`~org.hipparchus.analysis.differentiation.FieldGradient`> pow (double p)
-        
             Power operation.
         
             Specified by:
                 :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
-                p (double): power to apply
-        
-            Returns:
-                this :sup:`p`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.FieldGradient`<:class:`~org.hipparchus.analysis.differentiation.FieldGradient`> pow (int n)
-        
-            Integer power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                n (int): power to apply
-        
-            Returns:
-                this :sup:`n`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.FieldGradient`<:class:`~org.hipparchus.analysis.differentiation.FieldGradient`> pow (:class:`~org.hipparchus.analysis.differentiation.FieldGradient`<:class:`~org.hipparchus.analysis.differentiation.FieldGradient`> e)
-        
-            Power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                e (:class:`~org.hipparchus.analysis.differentiation.FieldGradient`<:class:`~org.hipparchus.analysis.differentiation.FieldGradient`> e): exponent
+                e (:class:`~org.hipparchus.analysis.differentiation.Derivative`): exponent
         
             Returns:
                 this :sup:`e`
@@ -5111,100 +2254,386 @@ class FieldGradient(FieldDerivative[_FieldGradient__T, 'FieldGradient'[_FieldGra
         
         """
         ...
-    def reciprocal(self) -> 'FieldGradient'[_FieldGradient__T]: ...
     @typing.overload
-    def remainder(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def pow(self, double: float) -> _Derivative__T: ...
     @typing.overload
-    def remainder(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def pow(self, int: int) -> _Derivative__T: ...
     @typing.overload
-    def remainder(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def rint(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def rootN(self, int: int) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def scalb(self, int: int) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def sign(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def sin(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def sinCos(self) -> org.hipparchus.util.FieldSinCos['FieldGradient'[_FieldGradient__T]]: ...
-    def sinh(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['FieldGradient'[_FieldGradient__T]]: ...
-    def sqrt(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def subtract(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def subtract(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def subtract(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def tan(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def tanh(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    @typing.overload
-    def taylor(self, *double: float) -> _FieldGradient__T:
+    def remainder(self, t: _Derivative__T) -> _Derivative__T:
         """
-            Evaluate Taylor expansion of a gradient.
+            IEEE remainder operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.remainder` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
-                delta (double...): parameters offsets (Δx, Δy, ...)
+                a (double): right hand side parameter of the operator
         
             Returns:
-                value of the Taylor expansion at x + Δx, y + Δy, ...
-        
-            Evaluate Taylor expansion of a gradient.
-        
-            Parameters:
-                delta (:class:`~org.hipparchus.analysis.differentiation.FieldGradient`...): parameters offsets (Δx, Δy, ...)
-        
-            Returns:
-                value of the Taylor expansion at x + Δx, y + Δy, ...
+                this - n × a where n is the closest integer to this/a
         
         
         """
         ...
     @typing.overload
-    def taylor(self, *t: _FieldGradient__T) -> _FieldGradient__T: ...
-    def toDegrees(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def toDerivativeStructure(self) -> FieldDerivativeStructure[_FieldGradient__T]: ...
-    def toRadians(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    def ulp(self) -> 'FieldGradient'[_FieldGradient__T]: ...
-    _variable__T = typing.TypeVar('_variable__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def variable(int: int, int2: int, t: _variable__T) -> 'FieldGradient'[_variable__T]:
+    def remainder(self, double: float) -> _Derivative__T: ...
+    def sinh(self) -> _Derivative__T:
         """
-            Build a :code:`Gradient` representing a variable.
+            Hyperbolic sine operation.
         
-            Instances built using this method are considered to be the free variables with respect to which differentials are
-            computed. As such, their differential with respect to themselves is +1.
-        
-            Parameters:
-                freeParameters (int): number of free parameters (i.e. dimension of the gradient)
-                index (int): index of the variable (from 0 to :meth:`~org.hipparchus.analysis.differentiation.FieldGradient.getFreeParameters` - 1)
-                value (T): value of the variable
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Returns:
-                a :code:`FieldGradient` with a constant value and all derivatives set to 0.0 except the one at :code:`index` which will
-                be set to 1.0
+                sinh(this)
+        
+        
+        """
+        ...
+    @typing.overload
+    def subtract(self, double: float) -> _Derivative__T:
+        """
+            '-' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a (double): right hand side parameter of the operator
+        
+            Returns:
+                this-a
+        
+        
+        """
+        ...
+    @typing.overload
+    def subtract(self, t: _Derivative__T) -> _Derivative__T: ...
+    def withValue(self, double: float) -> _Derivative__T:
+        """
+            Create a new object with new value (zeroth-order derivative, as passed as input) and same derivatives of order one and
+            above.
+        
+            This default implementation is there so that no API gets broken by the next release, which is not a major one. Custom
+            inheritors should probably overwrite it.
+        
+            Parameters:
+                value (double): zeroth-order derivative of new represented function
+        
+            Returns:
+                new object with changed value
+        
+            Since:
+                3.1
         
         
         """
         ...
 
-_FieldUnivariateDerivative__S = typing.TypeVar('_FieldUnivariateDerivative__S', bound=org.hipparchus.CalculusFieldElement)  # <S>
-_FieldUnivariateDerivative__T = typing.TypeVar('_FieldUnivariateDerivative__T', bound='FieldUnivariateDerivative')  # <T>
-class FieldUnivariateDerivative(FieldDerivative[_FieldUnivariateDerivative__S, _FieldUnivariateDerivative__T], typing.Generic[_FieldUnivariateDerivative__S, _FieldUnivariateDerivative__T]):
+_FieldDerivative__S = typing.TypeVar('_FieldDerivative__S', bound=org.hipparchus.CalculusFieldElement)  # <S>
+_FieldDerivative__T = typing.TypeVar('_FieldDerivative__T', bound='FieldDerivative')  # <T>
+class FieldDerivative(org.hipparchus.CalculusFieldElement[_FieldDerivative__T], DifferentialAlgebra, typing.Generic[_FieldDerivative__S, _FieldDerivative__T]):
     """
-    public abstract class FieldUnivariateDerivative<S extends :class:`~org.hipparchus.CalculusFieldElement`<S>, T extends FieldUnivariateDerivative<S, T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`<S, T>
+    public interfaceFieldDerivative<S extends :class:`~org.hipparchus.CalculusFieldElement`<S>,T extends FieldDerivative<S,T>>extends :class:`~org.hipparchus.CalculusFieldElement`<T>, :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
     
-        Abstract class representing both the value and the differentials of a function.
+        Interface representing both the value and the differentials of a function.
     
         Since:
             1.7
+    
+        Also see:
+    
+              - :class:`~org.hipparchus.analysis.differentiation.Derivative`
     """
-    def __init__(self): ...
-    def getDerivative(self, int: int) -> _FieldUnivariateDerivative__S: ...
+    def acos(self) -> _FieldDerivative__T:
+        """
+            Arc cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.acos` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                acos(this)
+        
+        
+        """
+        ...
+    @typing.overload
+    def add(self, t: _FieldDerivative__T) -> _FieldDerivative__T:
+        """
+            '+' operator.
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.FieldDerivative`): right hand side parameter of the operator
+        
+            Returns:
+                this+a
+        
+            Since:
+                3.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def add(self, double: float) -> _FieldDerivative__T: ...
+    @typing.overload
+    def add(self, s2: _FieldDerivative__S) -> _FieldDerivative__T: ...
+    def ceil(self) -> _FieldDerivative__T:
+        """
+            Get the smallest whole number larger than instance.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.ceil` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                ceil(this)
+        
+        
+        """
+        ...
+    def cosh(self) -> _FieldDerivative__T:
+        """
+            Hyperbolic cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                cosh(this)
+        
+        
+        """
+        ...
+    def floor(self) -> _FieldDerivative__T:
+        """
+            Get the largest whole number smaller than instance.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.floor` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                floor(this)
+        
+        
+        """
+        ...
+    def getExponent(self) -> int:
+        """
+            Return the exponent of the instance, removing the bias.
+        
+            For double numbers of the form 2 :sup:`x` , the unbiased exponent is exactly x.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getExponent` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                exponent for the instance, without bias
+        
+        
+        """
+        ...
+    def getPartialDerivative(self, *int: int) -> _FieldDerivative__S: ...
+    def getReal(self) -> float:
+        """
+            Get the real value of the number.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.getReal` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Returns:
+                real value
+        
+        
+        """
+        ...
+    def getValue(self) -> _FieldDerivative__S:
+        """
+            Get the value part of the function.
+        
+            Returns:
+                value part of the value of the function
+        
+        
+        """
+        ...
+    def log10(self) -> _FieldDerivative__T:
+        """
+            Base 10 logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log10` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                base 10 logarithm of the instance
+        
+        
+        """
+        ...
+    @typing.overload
+    def newInstance(self, double: float) -> _FieldDerivative__T:
+        """
+            Create an instance corresponding to a constant Field value.
+        
+            This default implementation is there so that no API gets broken by the next release, which is not a major one. Custom
+            inheritors should probably overwrite it.
+        
+            Parameters:
+                value (:class:`~org.hipparchus.analysis.differentiation.FieldDerivative`): constant value
+        
+            Returns:
+                instance corresponding to a constant Field value
+        
+            Since:
+                3.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def newInstance(self, s2: _FieldDerivative__S) -> _FieldDerivative__T: ...
+    @typing.overload
+    def pow(self, double: float) -> _FieldDerivative__T:
+        """
+            Power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                e (:class:`~org.hipparchus.analysis.differentiation.FieldDerivative`): exponent
+        
+            Returns:
+                this :sup:`e`
+        
+        
+        """
+        ...
+    @typing.overload
+    def pow(self, int: int) -> _FieldDerivative__T: ...
+    @typing.overload
+    def pow(self, t: _FieldDerivative__T) -> _FieldDerivative__T: ...
+    def rint(self) -> _FieldDerivative__T:
+        """
+            Get the whole number that is the nearest to the instance, or the even one if x is exactly half way between two integers.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.rint` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                a double number r such that r is an integer r - 0.5 ≤ this ≤ r + 0.5
+        
+        
+        """
+        ...
+    def sign(self) -> _FieldDerivative__T:
+        """
+            Compute the sign of the instance. The sign is -1 for negative numbers, +1 for positive numbers and 0 otherwise, for
+            Complex number, it is extended on the unit circle (equivalent to z/|z|, with special handling for 0 and NaN)
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sign` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                -1.0, -0.0, +0.0, +1.0 or NaN depending on sign of a
+        
+        
+        """
+        ...
+    def sinh(self) -> _FieldDerivative__T:
+        """
+            Hyperbolic sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                sinh(this)
+        
+        
+        """
+        ...
+    @typing.overload
+    def subtract(self, double: float) -> _FieldDerivative__T:
+        """
+            '-' operator.
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.FieldDerivative`): right hand side parameter of the operator
+        
+            Returns:
+                this-a
+        
+            Since:
+                3.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def subtract(self, t: _FieldDerivative__T) -> _FieldDerivative__T: ...
+    @typing.overload
+    def subtract(self, s2: _FieldDerivative__S) -> _FieldDerivative__T: ...
+    def ulp(self) -> _FieldDerivative__T:
+        """
+            Compute least significant bit (Unit in Last Position) for a number.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.ulp` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                ulp(this)
+        
+        
+        """
+        ...
+    def withValue(self, s2: _FieldDerivative__S) -> _FieldDerivative__T:
+        """
+            Create a new object with new value (zeroth-order derivative, as passed as input) and same derivatives of order one and
+            above.
+        
+            This default implementation is there so that no API gets broken by the next release, which is not a major one. Custom
+            inheritors should probably overwrite it.
+        
+            Parameters:
+                value (:class:`~org.hipparchus.analysis.differentiation.FieldDerivative`): zeroth-order derivative of new represented function
+        
+            Returns:
+                new object with changed value
+        
+            Since:
+                3.1
+        
+        
+        """
+        ...
+
+_FieldTaylorMap__T = typing.TypeVar('_FieldTaylorMap__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldTaylorMap(DifferentialAlgebra, typing.Generic[_FieldTaylorMap__T]):
+    """
+    public classFieldTaylorMap<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+    
+        Container for a Taylor map.
+    
+        A Taylor map is a set of n :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` \((f_1, f_2, \ldots,
+        f_n)\) depending on m parameters \((p_1, p_2, \ldots, p_m)\), with positive n and m.
+    
+        Since:
+            2.2
+    """
+    @typing.overload
+    def __init__(self, tArray: typing.Union[typing.List[_FieldTaylorMap__T], jpype.JArray], fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldTaylorMap__T]], jpype.JArray]): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldTaylorMap__T], int: int, int2: int, int3: int): ...
+    def compose(self, fieldTaylorMap: 'FieldTaylorMap'[_FieldTaylorMap__T]) -> 'FieldTaylorMap'[_FieldTaylorMap__T]: ...
     def getFreeParameters(self) -> int:
         """
             Get the number of free parameters.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getFreeParameters` in
-                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
         
             Returns:
                 number of free parameters
@@ -5212,12 +2641,82 @@ class FieldUnivariateDerivative(FieldDerivative[_FieldUnivariateDerivative__S, _
         
         """
         ...
-    def getPartialDerivative(self, *int: int) -> _FieldUnivariateDerivative__S: ...
-    def toDerivativeStructure(self) -> FieldDerivativeStructure[_FieldUnivariateDerivative__S]: ...
+    def getFunction(self, int: int) -> 'FieldDerivativeStructure'[_FieldTaylorMap__T]: ...
+    def getNbFunctions(self) -> int:
+        """
+            Get the number of functions of the map.
+        
+            Returns:
+                number of functions of the map
+        
+        
+        """
+        ...
+    def getNbParameters(self) -> int:
+        """
+            Deprecated.
+            Get the number of parameters of the map.
+        
+            Returns:
+                number of parameters of the map
+        
+        
+        """
+        ...
+    def getOrder(self) -> int:
+        """
+            Get the maximum derivation order.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                maximum derivation order
+        
+        
+        """
+        ...
+    def getPoint(self) -> typing.MutableSequence[_FieldTaylorMap__T]:
+        """
+            Get the point at which map is evaluated.
+        
+            Returns:
+                point at which map is evaluated
+        
+        
+        """
+        ...
+    def invert(self, fieldMatrixDecomposer: typing.Union[org.hipparchus.linear.FieldMatrixDecomposer[_FieldTaylorMap__T], typing.Callable[[org.hipparchus.linear.FieldMatrix[org.hipparchus.FieldElement]], org.hipparchus.linear.FieldDecompositionSolver[org.hipparchus.FieldElement]]]) -> 'FieldTaylorMap'[_FieldTaylorMap__T]: ...
+    @typing.overload
+    def value(self, *double: float) -> typing.MutableSequence[_FieldTaylorMap__T]:
+        """
+            Evaluate Taylor expansion of the map at some offset.
+        
+            Parameters:
+                deltaP (double...): parameters offsets \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\)
+        
+            Returns:
+                value of the Taylor expansion at \((p_1 + \Delta p_1, p_2 + \Delta p_2, \ldots, p_n + \Delta p_n)\)
+        
+            Evaluate Taylor expansion of the map at some offset.
+        
+            Parameters:
+                deltaP (:class:`~org.hipparchus.analysis.differentiation.FieldTaylorMap`...): parameters offsets \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\)
+        
+            Returns:
+                value of the Taylor expansion at \((p_1 + \Delta p_1, p_2 + \Delta p_2, \ldots, p_n + \Delta p_n)\)
+        
+        
+        """
+        ...
+    @typing.overload
+    def value(self, *t: _FieldTaylorMap__T) -> typing.MutableSequence[_FieldTaylorMap__T]: ...
 
 class FiniteDifferencesDifferentiator(UnivariateFunctionDifferentiator, UnivariateVectorFunctionDifferentiator, UnivariateMatrixFunctionDifferentiator, java.io.Serializable):
     """
-    public class FiniteDifferencesDifferentiator extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.UnivariateFunctionDifferentiator`, :class:`~org.hipparchus.analysis.differentiation.UnivariateVectorFunctionDifferentiator`, :class:`~org.hipparchus.analysis.differentiation.UnivariateMatrixFunctionDifferentiator`, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classFiniteDifferencesDifferentiator extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.UnivariateFunctionDifferentiator`, :class:`~org.hipparchus.analysis.differentiation.UnivariateVectorFunctionDifferentiator`, :class:`~org.hipparchus.analysis.differentiation.UnivariateMatrixFunctionDifferentiator`, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Univariate functions differentiator using finite differences.
     
@@ -5247,7 +2746,8 @@ class FiniteDifferencesDifferentiator(UnivariateFunctionDifferentiator, Univaria
         This example shows that the small step size is really bad, even simply for second order derivative!
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, int: int, double: float): ...
@@ -5335,9 +2835,2962 @@ class FiniteDifferencesDifferentiator(UnivariateFunctionDifferentiator, Univaria
         """
         ...
 
-class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Gradient'], java.io.Serializable):
+class TaylorMap(DifferentialAlgebra):
     """
-    public class Gradient extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.Derivative`<:class:`~org.hipparchus.analysis.differentiation.Gradient`>, :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.analysis.differentiation.Gradient`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classTaylorMap extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+    
+        Container for a Taylor map.
+    
+        A Taylor map is a set of n :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` \((f_1, f_2, \ldots,
+        f_n)\) depending on m parameters \((p_1, p_2, \ldots, p_m)\), with positive n and m.
+    
+        Since:
+            2.2
+    """
+    @typing.overload
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]): ...
+    @typing.overload
+    def __init__(self, int: int, int2: int, int3: int): ...
+    def compose(self, taylorMap: 'TaylorMap') -> 'TaylorMap':
+        """
+            Compose the instance with another Taylor map as \(\mathrm{this} \circ \mathrm{other}\).
+        
+            Parameters:
+                other (:class:`~org.hipparchus.analysis.differentiation.TaylorMap`): map with which instance must be composed
+        
+            Returns:
+                composed map \(\mathrm{this} \circ \mathrm{other}\)
+        
+        
+        """
+        ...
+    def getFreeParameters(self) -> int:
+        """
+            Get the number of free parameters.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                number of free parameters
+        
+        
+        """
+        ...
+    def getFunction(self, int: int) -> 'DerivativeStructure':
+        """
+            Get a function from the map.
+        
+            Parameters:
+                i (int): index of the function (must be between 0 included and
+                    :meth:`~org.hipparchus.analysis.differentiation.TaylorMap.getNbFunctions` excluded
+        
+            Returns:
+                function at index i
+        
+        
+        """
+        ...
+    def getNbFunctions(self) -> int:
+        """
+            Get the number of functions of the map.
+        
+            Returns:
+                number of functions of the map
+        
+        
+        """
+        ...
+    def getNbParameters(self) -> int:
+        """
+            Deprecated.
+            Get the number of parameters of the map.
+        
+            Returns:
+                number of parameters of the map
+        
+        
+        """
+        ...
+    def getOrder(self) -> int:
+        """
+            Get the maximum derivation order.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                maximum derivation order
+        
+        
+        """
+        ...
+    def getPoint(self) -> typing.MutableSequence[float]:
+        """
+            Get the point at which map is evaluated.
+        
+            Returns:
+                point at which map is evaluated
+        
+        
+        """
+        ...
+    def invert(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]) -> 'TaylorMap':
+        """
+            Invert the instance.
+        
+            Consider :meth:`~org.hipparchus.analysis.differentiation.TaylorMap.value` of the map with small parameters offsets
+            \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\) which leads to evaluation offsets \((f_1 + df_1, f_2 + df_2, \ldots,
+            f_n + df_n)\). The map inversion defines a Taylor map that computes \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\)
+            from \((df_1, df_2, \ldots, df_n)\).
+        
+            The map must be square to be invertible (i.e. the number of functions and the number of parameters in the functions must
+            match)
+        
+            Parameters:
+                decomposer (:class:`~org.hipparchus.linear.MatrixDecomposer`): matrix decomposer to user for inverting the linear part
+        
+            Returns:
+                inverted map
+        
+            Also see:
+        
+                  - :class:`~org.hipparchus.analysis.differentiation.https:.doi.org.10.1016.S1076`
+        
+        
+        
+        """
+        ...
+    def value(self, *double: float) -> typing.MutableSequence[float]:
+        """
+            Evaluate Taylor expansion of the map at some offset.
+        
+            Parameters:
+                deltaP (double...): parameters offsets \((\Delta p_1, \Delta p_2, \ldots, \Delta p_n)\)
+        
+            Returns:
+                value of the Taylor expansion at \((p_1 + \Delta p_1, p_2 + \Delta p_2, \ldots, p_n + \Delta p_n)\)
+        
+        
+        """
+        ...
+
+_Derivative1__T = typing.TypeVar('_Derivative1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class Derivative1(Derivative[_Derivative1__T], typing.Generic[_Derivative1__T]):
+    """
+    public interfaceDerivative1<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>extends :class:`~org.hipparchus.analysis.differentiation.Derivative`<T>
+    
+        Interface representing an object holding partial derivatives up to first order.
+    
+        Since:
+            3.1
+    
+        Also see:
+    
+              - :class:`~org.hipparchus.analysis.differentiation.Derivative`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.Gradient`
+              - :class:`~org.hipparchus.analysis.differentiation.SparseGradient`
+    """
+    def acos(self) -> _Derivative1__T:
+        """
+            Arc cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.acos` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.acos` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Returns:
+                acos(this)
+        
+        
+        """
+        ...
+    def acosh(self) -> _Derivative1__T:
+        """
+            Inverse hyperbolic cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.acosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                acosh(this)
+        
+        
+        """
+        ...
+    def asin(self) -> _Derivative1__T:
+        """
+            Arc sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.asin` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                asin(this)
+        
+        
+        """
+        ...
+    def asinh(self) -> _Derivative1__T:
+        """
+            Inverse hyperbolic sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.asinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                asin(this)
+        
+        
+        """
+        ...
+    def atan(self) -> _Derivative1__T:
+        """
+            Arc tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.atan` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                atan(this)
+        
+        
+        """
+        ...
+    def atanh(self) -> _Derivative1__T:
+        """
+            Inverse hyperbolic tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.atanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                atanh(this)
+        
+        
+        """
+        ...
+    def cbrt(self) -> _Derivative1__T:
+        """
+            Cubic root.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cbrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                cubic root of the instance
+        
+        
+        """
+        ...
+    @typing.overload
+    def compose(self, *double: float) -> _Derivative1__T:
+        """
+            Compute composition of the instance by a univariate function differentiable at order 1.
+        
+            Parameters:
+                f0 (double): value of function
+                f1 (double): first-order derivative
+        
+            Returns:
+                f(this)
+        
+        
+        """
+        ...
+    @typing.overload
+    def compose(self, double: float, double2: float) -> _Derivative1__T: ...
+    def cos(self) -> _Derivative1__T:
+        """
+            Cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cos` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                cos(this)
+        
+        
+        """
+        ...
+    def cosh(self) -> _Derivative1__T:
+        """
+            Hyperbolic cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.cosh` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Returns:
+                cosh(this)
+        
+        
+        """
+        ...
+    def exp(self) -> _Derivative1__T:
+        """
+            Exponential.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.exp` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                exponential of the instance
+        
+        
+        """
+        ...
+    def expm1(self) -> _Derivative1__T:
+        """
+            Exponential minus 1.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.expm1` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                exponential minus one of the instance
+        
+        
+        """
+        ...
+    def getOrder(self) -> int:
+        """
+            Get the maximum derivation order.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                maximum derivation order
+        
+        
+        """
+        ...
+    def log(self) -> _Derivative1__T:
+        """
+            Natural logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                logarithm of the instance
+        
+        
+        """
+        ...
+    def log10(self) -> _Derivative1__T:
+        """
+            Base 10 logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log10` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.log10` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Returns:
+                base 10 logarithm of the instance
+        
+        
+        """
+        ...
+    def log1p(self) -> _Derivative1__T:
+        """
+            Shifted natural logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log1p` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                logarithm of one plus the instance
+        
+        
+        """
+        ...
+    def reciprocal(self) -> _Derivative1__T:
+        """
+            Returns the multiplicative inverse of :code:`this` element.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Returns:
+                the inverse of :code:`this`.
+        
+        
+        """
+        ...
+    def rootN(self, int: int) -> _Derivative1__T:
+        """
+            N :sup:`th` root.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.rootN` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                n (int): order of the root
+        
+            Returns:
+                n :sup:`th` root of the instance
+        
+        
+        """
+        ...
+    def sin(self) -> _Derivative1__T:
+        """
+            Sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sin` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                sin(this)
+        
+        
+        """
+        ...
+    def sinCos(self) -> org.hipparchus.util.FieldSinCos[_Derivative1__T]: ...
+    def sinh(self) -> _Derivative1__T:
+        """
+            Hyperbolic sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.sinh` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Returns:
+                sinh(this)
+        
+        
+        """
+        ...
+    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh[_Derivative1__T]: ...
+    def sqrt(self) -> _Derivative1__T:
+        """
+            Square root.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sqrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                square root of the instance
+        
+        
+        """
+        ...
+    def square(self) -> _Derivative1__T:
+        """
+            Compute this × this.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.square` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                a new element representing this × this
+        
+        
+        """
+        ...
+    def tan(self) -> _Derivative1__T:
+        """
+            Tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.tan` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                tan(this)
+        
+        
+        """
+        ...
+    def tanh(self) -> _Derivative1__T:
+        """
+            Hyperbolic tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.tanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                tanh(this)
+        
+        
+        """
+        ...
+
+class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializable):
+    """
+    public classDerivativeStructure extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.Derivative`<:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    
+        Class representing both the value and the differentials of a function.
+    
+        This class is the workhorse of the differentiation package.
+    
+        This class is an implementation of the extension to Rall's numbers described in Dan Kalman's paper `Doubly Recursive
+        Multivariate Automatic Differentiation <http://www.dankalman.net/AUhome/pdffiles/mmgautodiff.pdf>`, Mathematics
+        Magazine, vol. 75, no. 3, June 2002. Rall's numbers are an extension to the real numbers used throughout mathematical
+        expressions; they hold the derivative together with the value of a function. Dan Kalman's derivative structures hold all
+        partial derivatives up to any specified order, with respect to any number of free parameters. Rall's numbers therefore
+        can be seen as derivative structures for order one derivative and one free parameter, and real numbers can be seen as
+        derivative structures with zero order derivative and no free parameters.
+    
+        :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` instances can be used directly thanks to the
+        arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
+    
+        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
+        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+        Implementing complex expression can also be done by developing computation code using standard primitive double values
+        and to use :class:`~org.hipparchus.analysis.differentiation.UnivariateFunctionDifferentiator` to create the
+        :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`-based instances. This method is simpler but may be
+        limited in the accuracy and derivation orders and may be computationally intensive (this is typically the case for
+        :class:`~org.hipparchus.analysis.differentiation.FiniteDifferencesDifferentiator`.
+    
+        Instances of this class are guaranteed to be immutable.
+    
+        Also see:
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DSCompiler`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+              - :meth:`~serialized`
+    """
+    def abs(self) -> 'DerivativeStructure':
+        """
+            absolute value.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.abs` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                abs(this)
+        
+        
+        """
+        ...
+    def acos(self) -> 'DerivativeStructure':
+        """
+            Arc cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.acos` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.acos` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Returns:
+                acos(this)
+        
+        
+        """
+        ...
+    def acosh(self) -> 'DerivativeStructure':
+        """
+            Inverse hyperbolic cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.acosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                acosh(this)
+        
+        
+        """
+        ...
+    @typing.overload
+    def add(self, double: float) -> org.hipparchus.CalculusFieldElement: ...
+    @typing.overload
+    def add(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    def asin(self) -> 'DerivativeStructure':
+        """
+            Arc sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.asin` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                asin(this)
+        
+        
+        """
+        ...
+    def asinh(self) -> 'DerivativeStructure':
+        """
+            Inverse hyperbolic sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.asinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                asin(this)
+        
+        
+        """
+        ...
+    def atan(self) -> 'DerivativeStructure':
+        """
+            Arc tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.atan` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                atan(this)
+        
+        
+        """
+        ...
+    @typing.overload
+    def atan2(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure':
+        """
+            Raises:
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders are inconsistent
+        
+        public static :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` atan2(:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` y, :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` x) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        
+            Two arguments arc tangent operation.
+        
+            Parameters:
+                y (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): first argument of the arc tangent
+                x (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): second argument of the arc tangent
+        
+            Returns:
+            Raises:
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def atan2(derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    def atanh(self) -> 'DerivativeStructure':
+        """
+            Inverse hyperbolic tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.atanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                atanh(this)
+        
+        
+        """
+        ...
+    def compose(self, *double: float) -> 'DerivativeStructure': ...
+    @typing.overload
+    def copySign(self, double: float) -> 'DerivativeStructure':
+        """
+            Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                sign (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): the sign for the returned value
+        
+            Returns:
+                the instance with the same sign as the :code:`sign` argument
+        
+            Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                sign (double): the sign for the returned value
+        
+            Returns:
+                the instance with the same sign as the :code:`sign` argument
+        
+        
+        """
+        ...
+    @typing.overload
+    def copySign(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    def cos(self) -> 'DerivativeStructure':
+        """
+            Cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cos` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                cos(this)
+        
+        
+        """
+        ...
+    def cosh(self) -> 'DerivativeStructure':
+        """
+            Hyperbolic cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.cosh` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Returns:
+                cosh(this)
+        
+        
+        """
+        ...
+    def differentiate(self, int: int, int2: int) -> 'DerivativeStructure':
+        """
+            Differentiate w.r.t. one independent variable.
+        
+            Rigorously, if the derivatives of a function are known up to order N, the ones of its M-th derivative w.r.t. a given
+            variable (seen as a function itself) are only known up to order N-M. However, this method still casts the output as a
+            DerivativeStructure of order N with zeroes for the higher order terms.
+        
+            Parameters:
+                varIndex (int): Index of independent variable w.r.t. which differentiation is done.
+                differentiationOrder (int): Number of times the differentiation operator must be applied. If non-positive, call the integration operator instead.
+        
+            Returns:
+                DerivativeStructure on which differentiation operator has been applied a certain number of times
+        
+            Since:
+                2.2
+        
+        
+        """
+        ...
+    @typing.overload
+    def divide(self, double: float) -> 'DerivativeStructure':
+        """
+            '÷' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a (double): right hand side parameter of the operator
+        
+            Returns:
+                this÷a
+        
+        public :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` divide(:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` a) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        
+            Compute this ÷ a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): element to divide by
+        
+            Returns:
+                a new element representing this ÷ a
+        
+            Raises:
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
+        
+        
+        """
+        ...
+    @typing.overload
+    def divide(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two derivative structures.
+        
+            Derivative structures are considered equal if they have the same number of free parameters, the same derivation order,
+            and the same derivatives.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
+        
+            Returns:
+                true if two derivative structures are equal
+        
+        
+        """
+        ...
+    def exp(self) -> 'DerivativeStructure':
+        """
+            Exponential.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.exp` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                exponential of the instance
+        
+        
+        """
+        ...
+    def expm1(self) -> 'DerivativeStructure':
+        """
+            Exponential minus 1.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.expm1` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                exponential minus one of the instance
+        
+        
+        """
+        ...
+    def getAllDerivatives(self) -> typing.MutableSequence[float]:
+        """
+            Get all partial derivatives.
+        
+            Returns:
+                a fresh copy of partial derivatives, in an array sorted according to
+                :meth:`~org.hipparchus.analysis.differentiation.DSCompiler.getPartialDerivativeIndex`
+        
+        
+        """
+        ...
+    def getFactory(self) -> DSFactory:
+        """
+            Get the factory that built the instance.
+        
+            Returns:
+                factory that built the instance
+        
+        
+        """
+        ...
+    def getField(self) -> org.hipparchus.Field['DerivativeStructure']: ...
+    def getFreeParameters(self) -> int:
+        """
+            Get the number of free parameters.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                number of free parameters
+        
+        
+        """
+        ...
+    def getOrder(self) -> int:
+        """
+            Get the maximum derivation order.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                maximum derivation order
+        
+        
+        """
+        ...
+    def getPartialDerivative(self, *int: int) -> float: ...
+    def getPi(self) -> 'DerivativeStructure':
+        """
+            Get the Archimedes constant π.
+        
+            Archimedes constant is the ratio of a circle's circumference to its diameter.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getPi` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                Archimedes constant π
+        
+        
+        """
+        ...
+    def getValue(self) -> float:
+        """
+            Get the value part of the derivative structure.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.getValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Returns:
+                value part of the derivative structure
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getPartialDerivative`
+        
+        
+        
+        """
+        ...
+    def hashCode(self) -> int:
+        """
+            Get a hashCode for the derivative structure.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Returns:
+                a hash code value for this object
+        
+        
+        """
+        ...
+    @typing.overload
+    def hypot(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    @typing.overload
+    @staticmethod
+    def hypot(derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    def integrate(self, int: int, int2: int) -> 'DerivativeStructure':
+        """
+            Integrate w.r.t. one independent variable.
+        
+            Rigorously, if the derivatives of a function are known up to order N, the ones of its M-th integral w.r.t. a given
+            variable (seen as a function itself) are actually known up to order N+M. However, this method still casts the output as
+            a DerivativeStructure of order N. The integration constants are systematically set to zero.
+        
+            Parameters:
+                varIndex (int): Index of independent variable w.r.t. which integration is done.
+                integrationOrder (int): Number of times the integration operator must be applied. If non-positive, call the differentiation operator.
+        
+            Returns:
+                DerivativeStructure on which integration operator has been applied a certain number of times.
+        
+            Since:
+                2.2
+        
+        
+        """
+        ...
+    @typing.overload
+    def linearCombination(self, double: float, derivativeStructure: 'DerivativeStructure', double2: float, derivativeStructure2: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    @typing.overload
+    def linearCombination(self, double: float, derivativeStructure: 'DerivativeStructure', double2: float, derivativeStructure2: 'DerivativeStructure', double3: float, derivativeStructure3: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    @typing.overload
+    def linearCombination(self, double: float, derivativeStructure: 'DerivativeStructure', double2: float, derivativeStructure2: 'DerivativeStructure', double3: float, derivativeStructure3: 'DerivativeStructure', double4: float, derivativeStructure4: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    @typing.overload
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]) -> 'DerivativeStructure': ...
+    @typing.overload
+    def linearCombination(self, derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure', derivativeStructure3: 'DerivativeStructure', derivativeStructure4: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    @typing.overload
+    def linearCombination(self, derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure', derivativeStructure3: 'DerivativeStructure', derivativeStructure4: 'DerivativeStructure', derivativeStructure5: 'DerivativeStructure', derivativeStructure6: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    @typing.overload
+    def linearCombination(self, derivativeStructure: 'DerivativeStructure', derivativeStructure2: 'DerivativeStructure', derivativeStructure3: 'DerivativeStructure', derivativeStructure4: 'DerivativeStructure', derivativeStructure5: 'DerivativeStructure', derivativeStructure6: 'DerivativeStructure', derivativeStructure7: 'DerivativeStructure', derivativeStructure8: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    @typing.overload
+    def linearCombination(self, derivativeStructureArray: typing.Union[typing.List['DerivativeStructure'], jpype.JArray], derivativeStructureArray2: typing.Union[typing.List['DerivativeStructure'], jpype.JArray]) -> 'DerivativeStructure': ...
+    def log(self) -> 'DerivativeStructure':
+        """
+            Natural logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                logarithm of the instance
+        
+        
+        """
+        ...
+    def log10(self) -> 'DerivativeStructure':
+        """
+            Base 10 logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log10` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.log10` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Returns:
+                base 10 logarithm of the instance
+        
+        
+        """
+        ...
+    def log1p(self) -> 'DerivativeStructure':
+        """
+            Shifted natural logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log1p` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                logarithm of one plus the instance
+        
+        
+        """
+        ...
+    @typing.overload
+    def multiply(self, int: int) -> org.hipparchus.FieldElement:
+        """
+            '×' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a (double): right hand side parameter of the operator
+        
+            Returns:
+                this×a
+        
+        public :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` multiply(:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` a) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        
+            Compute this × a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): element to multiply
+        
+            Returns:
+                a new element representing this × a
+        
+            Raises:
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
+        
+        
+        """
+        ...
+    @typing.overload
+    def multiply(self, double: float) -> 'DerivativeStructure': ...
+    @typing.overload
+    def multiply(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    def negate(self) -> 'DerivativeStructure':
+        """
+            Returns the additive inverse of :code:`this` element.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.negate` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Returns:
+                the opposite of :code:`this`.
+        
+        
+        """
+        ...
+    def newInstance(self, double: float) -> 'DerivativeStructure':
+        """
+            Create an instance corresponding to a constant real value.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.newInstance` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                value (double): constant real value
+        
+            Returns:
+                instance corresponding to a constant real value
+        
+        
+        """
+        ...
+    @typing.overload
+    def pow(self, double: float) -> 'DerivativeStructure':
+        """
+            Compute a :sup:`x` where a is a double and x a :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+        
+            Parameters:
+                a (double): number to exponentiate
+                x (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): power to apply
+        
+            Returns:
+                a :sup:`x`
+        
+            Power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                p (double): power to apply
+        
+            Returns:
+                this :sup:`p`
+        
+            Integer power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                n (int): power to apply
+        
+            Returns:
+                this :sup:`n`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` pow(:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        
+            Power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.pow` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Parameters:
+                e (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`): exponent
+        
+            Returns:
+                this :sup:`e`
+        
+            Raises:
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
+        
+        
+        """
+        ...
+    @typing.overload
+    def pow(self, int: int) -> 'DerivativeStructure': ...
+    @typing.overload
+    def pow(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    @typing.overload
+    @staticmethod
+    def pow(double: float, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    def rebase(self, *derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure':
+        """
+            Rebase instance with respect to low level parameter functions.
+        
+            The instance is considered to be a function of
+            :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getFreeParameters` up to order
+            :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getOrder` \(f(p_0, p_1, \ldots p_{n-1})\). Its
+            :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getPartialDerivative` are therefore \(f,
+            \frac{\partial f}{\partial p_0}, \frac{\partial f}{\partial p_1}, \ldots \frac{\partial^2 f}{\partial p_0^2},
+            \frac{\partial^2 f}{\partial p_0 p_1}, \ldots \frac{\partial^o f}{\partial p_{n-1}^o}\). The free parameters \(p_0, p_1,
+            \ldots p_{n-1}\) are considered to be functions of \(m\) lower level other parameters \(q_0, q_1, \ldots q_{m-1}\).
+            \( \begin{align} p_0 & = p_0(q_0, q_1, \ldots q_{m-1})\\ p_1 & = p_1(q_0, q_1, \ldots q_{m-1})\\ p_{n-1} & =
+            p_{n-1}(q_0, q_1, \ldots q_{m-1}) \end{align}\)
+        
+            This method compute the composition of the partial derivatives of \(f\) and the partial derivatives of \(p_0, p_1,
+            \ldots p_{n-1}\), i.e. the :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getPartialDerivative` of
+            the value returned will be \(f, \frac{\partial f}{\partial q_0}, \frac{\partial f}{\partial q_1}, \ldots
+            \frac{\partial^2 f}{\partial q_0^2}, \frac{\partial^2 f}{\partial q_0 q_1}, \ldots \frac{\partial^o f}{\partial
+            q_{m-1}^o}\).
+        
+            The number of parameters must match
+            :meth:`~org.hipparchus.analysis.differentiation.DerivativeStructure.getFreeParameters` and the derivation orders of the
+            instance and parameters must also match.
+        
+            Parameters:
+                p (:class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`...): base parameters with respect to which partial derivatives were computed in the instance
+        
+            Returns:
+                derivative structure with partial derivatives computed with respect to the lower level parameters used in the \(p_i\)
+        
+            Since:
+                2.2
+        
+        
+        """
+        ...
+    def reciprocal(self) -> 'DerivativeStructure':
+        """
+            Returns the multiplicative inverse of :code:`this` element.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Returns:
+                the inverse of :code:`this`.
+        
+        
+        """
+        ...
+    @typing.overload
+    def remainder(self, double: float) -> org.hipparchus.CalculusFieldElement: ...
+    @typing.overload
+    def remainder(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    def rootN(self, int: int) -> 'DerivativeStructure':
+        """
+            N :sup:`th` root.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.rootN` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                n (int): order of the root
+        
+            Returns:
+                n :sup:`th` root of the instance
+        
+        
+        """
+        ...
+    def scalb(self, int: int) -> 'DerivativeStructure':
+        """
+            Multiply the instance by a power of 2.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.scalb` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                n (int): power of 2
+        
+            Returns:
+                this × 2 :sup:`n`
+        
+        
+        """
+        ...
+    def sin(self) -> 'DerivativeStructure':
+        """
+            Sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sin` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                sin(this)
+        
+        
+        """
+        ...
+    def sinCos(self) -> org.hipparchus.util.FieldSinCos['DerivativeStructure']: ...
+    def sinh(self) -> 'DerivativeStructure':
+        """
+            Hyperbolic sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.sinh` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Returns:
+                sinh(this)
+        
+        
+        """
+        ...
+    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['DerivativeStructure']: ...
+    def sqrt(self) -> 'DerivativeStructure':
+        """
+            Square root.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sqrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                square root of the instance
+        
+        
+        """
+        ...
+    def square(self) -> 'DerivativeStructure':
+        """
+            Compute this × this.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.square` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                a new element representing this × this
+        
+        
+        """
+        ...
+    @typing.overload
+    def subtract(self, double: float) -> org.hipparchus.CalculusFieldElement: ...
+    @typing.overload
+    def subtract(self, derivativeStructure: 'DerivativeStructure') -> 'DerivativeStructure': ...
+    def tan(self) -> 'DerivativeStructure':
+        """
+            Tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.tan` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                tan(this)
+        
+        
+        """
+        ...
+    def tanh(self) -> 'DerivativeStructure':
+        """
+            Hyperbolic tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.tanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                tanh(this)
+        
+        
+        """
+        ...
+    def taylor(self, *double: float) -> float: ...
+    def toDegrees(self) -> 'DerivativeStructure':
+        """
+            Convert radians to degrees, with error of less than 0.5 ULP
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.toDegrees` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                instance converted into degrees
+        
+        
+        """
+        ...
+    def toRadians(self) -> 'DerivativeStructure':
+        """
+            Convert degrees to radians, with error of less than 0.5 ULP
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.toRadians` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                instance converted into radians
+        
+        
+        """
+        ...
+    def withValue(self, double: float) -> 'DerivativeStructure':
+        """
+            Create a new object with new value (zeroth-order derivative, as passed as input) and same derivatives of order one and
+            above.
+        
+            This default implementation is there so that no API gets broken by the next release, which is not a major one. Custom
+            inheritors should probably overwrite it.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.withValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Parameters:
+                value (double): zeroth-order derivative of new represented function
+        
+            Returns:
+                new object with changed value
+        
+        
+        """
+        ...
+
+_FieldDerivative1__S = typing.TypeVar('_FieldDerivative1__S', bound=org.hipparchus.CalculusFieldElement)  # <S>
+_FieldDerivative1__T = typing.TypeVar('_FieldDerivative1__T', bound=FieldDerivative)  # <T>
+class FieldDerivative1(FieldDerivative[_FieldDerivative1__S, _FieldDerivative1__T], typing.Generic[_FieldDerivative1__S, _FieldDerivative1__T]):
+    """
+    public interfaceFieldDerivative1<S extends :class:`~org.hipparchus.CalculusFieldElement`<S>,T extends :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`<S,T>>extends :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`<S,T>
+    
+        Interface representing a Field object holding partial derivatives up to first order.
+    
+        Since:
+            3.1
+    
+        Also see:
+    
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
+              - :class:`~org.hipparchus.analysis.differentiation.Derivative1`
+    """
+    def acos(self) -> _FieldDerivative1__T:
+        """
+            Arc cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.acos` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.acos` in
+                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+        
+            Returns:
+                acos(this)
+        
+        
+        """
+        ...
+    def acosh(self) -> _FieldDerivative1__T:
+        """
+            Inverse hyperbolic cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.acosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                acosh(this)
+        
+        
+        """
+        ...
+    def asin(self) -> _FieldDerivative1__T:
+        """
+            Arc sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.asin` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                asin(this)
+        
+        
+        """
+        ...
+    def asinh(self) -> _FieldDerivative1__T:
+        """
+            Inverse hyperbolic sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.asinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                asin(this)
+        
+        
+        """
+        ...
+    def atan(self) -> _FieldDerivative1__T:
+        """
+            Arc tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.atan` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                atan(this)
+        
+        
+        """
+        ...
+    def atanh(self) -> _FieldDerivative1__T:
+        """
+            Inverse hyperbolic tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.atanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                atanh(this)
+        
+        
+        """
+        ...
+    def cbrt(self) -> _FieldDerivative1__T:
+        """
+            Cubic root.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cbrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                cubic root of the instance
+        
+        
+        """
+        ...
+    def compose(self, s2: _FieldDerivative1__S, s3: _FieldDerivative1__S) -> _FieldDerivative1__T:
+        """
+            Compute composition of the instance by a univariate function differentiable at order 1.
+        
+            Parameters:
+                f0 (:class:`~org.hipparchus.analysis.differentiation.FieldDerivative1`): value of function
+                f1 (:class:`~org.hipparchus.analysis.differentiation.FieldDerivative1`): first-order derivative
+        
+            Returns:
+                f(this)
+        
+        
+        """
+        ...
+    def cos(self) -> _FieldDerivative1__T:
+        """
+            Cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cos` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                cos(this)
+        
+        
+        """
+        ...
+    def cosh(self) -> _FieldDerivative1__T:
+        """
+            Hyperbolic cosine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.cosh` in
+                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+        
+            Returns:
+                cosh(this)
+        
+        
+        """
+        ...
+    def exp(self) -> _FieldDerivative1__T:
+        """
+            Exponential.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.exp` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                exponential of the instance
+        
+        
+        """
+        ...
+    def expm1(self) -> _FieldDerivative1__T:
+        """
+            Exponential minus 1.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.expm1` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                exponential minus one of the instance
+        
+        
+        """
+        ...
+    def getOrder(self) -> int:
+        """
+            Get the maximum derivation order.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                maximum derivation order
+        
+        
+        """
+        ...
+    def log(self) -> _FieldDerivative1__T:
+        """
+            Natural logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                logarithm of the instance
+        
+        
+        """
+        ...
+    def log10(self) -> _FieldDerivative1__T:
+        """
+            Base 10 logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log10` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.log10` in
+                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+        
+            Returns:
+                base 10 logarithm of the instance
+        
+        
+        """
+        ...
+    def log1p(self) -> _FieldDerivative1__T:
+        """
+            Shifted natural logarithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.log1p` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                logarithm of one plus the instance
+        
+        
+        """
+        ...
+    def reciprocal(self) -> _FieldDerivative1__T:
+        """
+            Returns the multiplicative inverse of :code:`this` element.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Returns:
+                the inverse of :code:`this`.
+        
+        
+        """
+        ...
+    def sin(self) -> _FieldDerivative1__T:
+        """
+            Sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sin` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                sin(this)
+        
+        
+        """
+        ...
+    def sinCos(self) -> org.hipparchus.util.FieldSinCos[_FieldDerivative1__T]: ...
+    def sinh(self) -> _FieldDerivative1__T:
+        """
+            Hyperbolic sine operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.sinh` in
+                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+        
+            Returns:
+                sinh(this)
+        
+        
+        """
+        ...
+    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh[_FieldDerivative1__T]: ...
+    def sqrt(self) -> _FieldDerivative1__T:
+        """
+            Square root.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sqrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                square root of the instance
+        
+        
+        """
+        ...
+    def square(self) -> _FieldDerivative1__T:
+        """
+            Compute this × this.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.square` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                a new element representing this × this
+        
+        
+        """
+        ...
+    def tan(self) -> _FieldDerivative1__T:
+        """
+            Tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.tan` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                tan(this)
+        
+        
+        """
+        ...
+    def tanh(self) -> _FieldDerivative1__T:
+        """
+            Hyperbolic tangent operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.tanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                tanh(this)
+        
+        
+        """
+        ...
+
+_FieldDerivativeStructure__T = typing.TypeVar('_FieldDerivativeStructure__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]], typing.Generic[_FieldDerivativeStructure__T]):
+    """
+    public classFieldDerivativeStructure<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`<T,:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T>>
+    
+        Class representing both the value and the differentials of a function.
+    
+        This class is similar to :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` except function
+        parameters and value can be any :class:`~org.hipparchus.CalculusFieldElement`.
+    
+        Instances of this class are guaranteed to be immutable.
+    
+        Also see:
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.FDSFactory`
+              - :class:`~org.hipparchus.analysis.differentiation.DSCompiler`
+    """
+    def abs(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def acos(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def acosh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def add(self, s2: org.hipparchus.CalculusFieldElement) -> _FieldDerivativeStructure__T: ...
+    @typing.overload
+    def add(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def add(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def asin(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def asinh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def atan(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    _atan2_1__T = typing.TypeVar('_atan2_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def atan2(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]:
+        """
+            Raises:
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders are inconsistent
+        
+        public static <T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> atan2(:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> y, :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> x) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        
+            Two arguments arc tangent operation.
+        
+            Parameters:
+                y (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> y): first argument of the arc tangent
+                x (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> x): second argument of the arc tangent
+        
+            Returns:
+            Raises:
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def atan2(fieldDerivativeStructure: 'FieldDerivativeStructure'[_atan2_1__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_atan2_1__T]) -> 'FieldDerivativeStructure'[_atan2_1__T]: ...
+    def atanh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def compose(self, *t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def compose(self, *double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def copySign(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def copySign(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def copySign(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def cos(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def cosh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def differentiate(self, int: int, int2: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def divide(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def divide(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def divide(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def exp(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def expm1(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def getAllDerivatives(self) -> typing.MutableSequence[_FieldDerivativeStructure__T]:
+        """
+            Get all partial derivatives.
+        
+            Returns:
+                a fresh copy of partial derivatives, in an array sorted according to
+                :meth:`~org.hipparchus.analysis.differentiation.DSCompiler.getPartialDerivativeIndex`
+        
+        
+        """
+        ...
+    def getFactory(self) -> FDSFactory[_FieldDerivativeStructure__T]: ...
+    def getField(self) -> org.hipparchus.Field['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]: ...
+    def getFreeParameters(self) -> int:
+        """
+            Description copied from
+            interface: :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters`
+            Get the number of free parameters.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                number of free parameters
+        
+        
+        """
+        ...
+    def getOrder(self) -> int:
+        """
+            Description copied from interface: :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder`
+            Get the maximum derivation order.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                maximum derivation order
+        
+        
+        """
+        ...
+    def getPartialDerivative(self, *int: int) -> _FieldDerivativeStructure__T: ...
+    def getPi(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def getValue(self) -> _FieldDerivativeStructure__T:
+        """
+            Get the value part of the derivative structure.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+        
+            Returns:
+                value part of the derivative structure
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getPartialDerivative`
+        
+        
+        
+        """
+        ...
+    _hypot_1__T = typing.TypeVar('_hypot_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def hypot(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    @staticmethod
+    def hypot(fieldDerivativeStructure: 'FieldDerivativeStructure'[_hypot_1__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_hypot_1__T]) -> 'FieldDerivativeStructure'[_hypot_1__T]: ...
+    def integrate(self, int: int, int2: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double2: float, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double2: float, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double3: float, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double2: float, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double3: float, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], double4: float, fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, t: _FieldDerivativeStructure__T, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t2: _FieldDerivativeStructure__T, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, t: _FieldDerivativeStructure__T, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t2: _FieldDerivativeStructure__T, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t3: _FieldDerivativeStructure__T, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, t: _FieldDerivativeStructure__T, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t2: _FieldDerivativeStructure__T, fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t3: _FieldDerivativeStructure__T, fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], t4: _FieldDerivativeStructure__T, fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, tArray: typing.Union[typing.List[_FieldDerivativeStructure__T], jpype.JArray], fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure5: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure6: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure2: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure3: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure4: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure5: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure6: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure7: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T], fieldDerivativeStructure8: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldDerivativeStructureArray: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray], fieldDerivativeStructureArray2: typing.Union[typing.List['FieldDerivativeStructure'[_FieldDerivativeStructure__T]], jpype.JArray]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def log(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def log10(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def log1p(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def multiply(self, int: int) -> _FieldDerivativeStructure__T: ...
+    @typing.overload
+    def multiply(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def multiply(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def multiply(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def negate(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def newInstance(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def newInstance(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    _pow_3__T = typing.TypeVar('_pow_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pow(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def pow(self, int: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def pow(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    @staticmethod
+    def pow(double: float, fieldDerivativeStructure: 'FieldDerivativeStructure'[_pow_3__T]) -> 'FieldDerivativeStructure'[_pow_3__T]:
+        """
+            Compute a :sup:`x` where a is a double and x a
+            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+        
+            Parameters:
+                a (double): number to exponentiate
+                x (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<T> x): power to apply
+        
+            Returns:
+                a :sup:`x`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> pow(double p)
+        
+            Power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                p (double): power to apply
+        
+            Returns:
+                this :sup:`p`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> pow(int n)
+        
+            Integer power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                n (int): power to apply
+        
+            Returns:
+                this :sup:`n`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> pow(:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        
+            Power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.pow` in
+                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+        
+            Parameters:
+                e (:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`<:class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`> e): exponent
+        
+            Returns:
+                this :sup:`e`
+        
+            Raises:
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if number of free parameters or orders do not match
+        
+        
+        """
+        ...
+    def rebase(self, *fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def reciprocal(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def remainder(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def remainder(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def remainder(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def rootN(self, int: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def scalb(self, int: int) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def sin(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def sinCos(self) -> org.hipparchus.util.FieldSinCos['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]: ...
+    def sinh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]: ...
+    def sqrt(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def square(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def subtract(self, s2: org.hipparchus.CalculusFieldElement) -> _FieldDerivativeStructure__T: ...
+    @typing.overload
+    def subtract(self, double: float) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def subtract(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def tan(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def tanh(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    @typing.overload
+    def taylor(self, *t: _FieldDerivativeStructure__T) -> _FieldDerivativeStructure__T: ...
+    @typing.overload
+    def taylor(self, *double: float) -> _FieldDerivativeStructure__T: ...
+    def toDegrees(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def toRadians(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def withValue(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+
+_FieldUnivariateDerivative__S = typing.TypeVar('_FieldUnivariateDerivative__S', bound=org.hipparchus.CalculusFieldElement)  # <S>
+_FieldUnivariateDerivative__T = typing.TypeVar('_FieldUnivariateDerivative__T', bound='FieldUnivariateDerivative')  # <T>
+class FieldUnivariateDerivative(FieldDerivative[_FieldUnivariateDerivative__S, _FieldUnivariateDerivative__T], typing.Generic[_FieldUnivariateDerivative__S, _FieldUnivariateDerivative__T]):
+    """
+    public abstract classFieldUnivariateDerivative<S extends :class:`~org.hipparchus.CalculusFieldElement`<S>,T extends FieldUnivariateDerivative<S,T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`<S,T>
+    
+        Abstract class representing both the value and the differentials of a function.
+    
+        Since:
+            1.7
+    """
+    def __init__(self): ...
+    def getDerivative(self, int: int) -> _FieldUnivariateDerivative__S: ...
+    def getFreeParameters(self) -> int:
+        """
+            Get the number of free parameters.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                number of free parameters
+        
+        
+        """
+        ...
+    def getPartialDerivative(self, *int: int) -> _FieldUnivariateDerivative__S: ...
+    def toDerivativeStructure(self) -> FieldDerivativeStructure[_FieldUnivariateDerivative__S]: ...
+
+_UnivariateDerivative__T = typing.TypeVar('_UnivariateDerivative__T', bound='UnivariateDerivative')  # <T>
+class UnivariateDerivative(Derivative[_UnivariateDerivative__T], java.io.Serializable, java.lang.Comparable[_UnivariateDerivative__T], typing.Generic[_UnivariateDerivative__T]):
+    """
+    public abstract classUnivariateDerivative<T extends UnivariateDerivative<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.Derivative`<T>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`<T>
+    
+        Abstract class representing both the value and the differentials of a function.
+    
+        Since:
+            1.7
+    
+        Also see:
+    
+              - :meth:`~serialized`
+    """
+    def __init__(self): ...
+    def getDerivative(self, int: int) -> float: ...
+    def getFreeParameters(self) -> int:
+        """
+            Get the number of free parameters.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                number of free parameters
+        
+        
+        """
+        ...
+    def getPartialDerivative(self, *int: int) -> float: ...
+    def toDerivativeStructure(self) -> DerivativeStructure:
+        """
+            Convert the instance to a :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`.
+        
+            Returns:
+                derivative structure with same value and derivative as the instance
+        
+        
+        """
+        ...
+
+_FieldGradient__T = typing.TypeVar('_FieldGradient__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldGradient(FieldDerivative1[_FieldGradient__T, 'FieldGradient'[_FieldGradient__T]], typing.Generic[_FieldGradient__T]):
+    """
+    public classFieldGradient<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.FieldDerivative1`<T,:class:`~org.hipparchus.analysis.differentiation.FieldGradient`<T>>
+    
+        Class representing both the value and the differentials of a function.
+    
+        This class is a stripped-down version of :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` with
+        :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getOrder` limited to one. It should have less
+        overhead than :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` in its domain.
+    
+        This class is an implementation of Rall's numbers. Rall's numbers are an extension to the real numbers used throughout
+        mathematical expressions; they hold the derivative together with the value of a function.
+    
+        :class:`~org.hipparchus.analysis.differentiation.FieldGradient` instances can be used directly thanks to the arithmetic
+        operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
+    
+        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
+        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+    
+        Instances of this class are guaranteed to be immutable.
+    
+        Since:
+            1.7
+    
+        Also see:
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.Gradient`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`
+    """
+    @typing.overload
+    def __init__(self, t: _FieldGradient__T, *t2: _FieldGradient__T): ...
+    @typing.overload
+    def __init__(self, fieldDerivativeStructure: FieldDerivativeStructure[_FieldGradient__T]): ...
+    def abs(self) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def add(self, s2: org.hipparchus.CalculusFieldElement) -> _FieldGradient__T: ...
+    @typing.overload
+    def add(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def add(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def atan2(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def compose(self, t: _FieldGradient__T, t2: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
+    _constant__T = typing.TypeVar('_constant__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @staticmethod
+    def constant(int: int, t: _constant__T) -> 'FieldGradient'[_constant__T]:
+        """
+            Build an instance corresponding to a constant value.
+        
+            Parameters:
+                freeParameters (int): number of free parameters (i.e. dimension of the gradient)
+                value (T): constant value of the function
+        
+            Returns:
+                a :code:`FieldGradient` with a constant value and all derivatives set to 0.0
+        
+        
+        """
+        ...
+    @typing.overload
+    def copySign(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def copySign(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def copySign(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def divide(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def divide(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def divide(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two univariate derivatives.
+        
+            univariate derivatives are considered equal if they have the same derivatives.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
+        
+            Returns:
+                true if two univariate derivatives are equal
+        
+        
+        """
+        ...
+    def getField(self) -> FieldGradientField[_FieldGradient__T]: ...
+    def getFreeParameters(self) -> int:
+        """
+            Get the number of free parameters.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
+        
+            Returns:
+                number of free parameters
+        
+        
+        """
+        ...
+    def getGradient(self) -> typing.MutableSequence[_FieldGradient__T]:
+        """
+            Get the gradient part of the function.
+        
+            Returns:
+                gradient part of the value of the function
+        
+        
+        """
+        ...
+    @typing.overload
+    def getPartialDerivative(self, int: int) -> _FieldGradient__T: ...
+    @typing.overload
+    def getPartialDerivative(self, *int: int) -> _FieldGradient__T: ...
+    def getPi(self) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def getValue(self) -> _FieldGradient__T:
+        """
+            Get the value part of the function.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+        
+            Returns:
+                value part of the value of the function
+        
+        
+        """
+        ...
+    def getValueField(self) -> org.hipparchus.Field[_FieldGradient__T]: ...
+    def hashCode(self) -> int:
+        """
+            Get a hashCode for the univariate derivative.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Returns:
+                a hash code value for this object
+        
+        
+        """
+        ...
+    def hypot(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldGradient: 'FieldGradient'[_FieldGradient__T], double2: float, fieldGradient2: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldGradient: 'FieldGradient'[_FieldGradient__T], double2: float, fieldGradient2: 'FieldGradient'[_FieldGradient__T], double3: float, fieldGradient3: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldGradient: 'FieldGradient'[_FieldGradient__T], double2: float, fieldGradient2: 'FieldGradient'[_FieldGradient__T], double3: float, fieldGradient3: 'FieldGradient'[_FieldGradient__T], double4: float, fieldGradient4: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldGradientArray: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, t: _FieldGradient__T, fieldGradient: 'FieldGradient'[_FieldGradient__T], t2: _FieldGradient__T, fieldGradient2: 'FieldGradient'[_FieldGradient__T], t3: _FieldGradient__T, fieldGradient3: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, tArray: typing.Union[typing.List[_FieldGradient__T], jpype.JArray], fieldGradientArray: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldGradient: 'FieldGradient'[_FieldGradient__T], fieldGradient2: 'FieldGradient'[_FieldGradient__T], fieldGradient3: 'FieldGradient'[_FieldGradient__T], fieldGradient4: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldGradient: 'FieldGradient'[_FieldGradient__T], fieldGradient2: 'FieldGradient'[_FieldGradient__T], fieldGradient3: 'FieldGradient'[_FieldGradient__T], fieldGradient4: 'FieldGradient'[_FieldGradient__T], fieldGradient5: 'FieldGradient'[_FieldGradient__T], fieldGradient6: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldGradient: 'FieldGradient'[_FieldGradient__T], fieldGradient2: 'FieldGradient'[_FieldGradient__T], fieldGradient3: 'FieldGradient'[_FieldGradient__T], fieldGradient4: 'FieldGradient'[_FieldGradient__T], fieldGradient5: 'FieldGradient'[_FieldGradient__T], fieldGradient6: 'FieldGradient'[_FieldGradient__T], fieldGradient7: 'FieldGradient'[_FieldGradient__T], fieldGradient8: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldGradientArray: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray], fieldGradientArray2: typing.Union[typing.List['FieldGradient'[_FieldGradient__T]], jpype.JArray]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def multiply(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def multiply(self, int: int) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def multiply(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def multiply(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def negate(self) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def newInstance(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def newInstance(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
+    _pow_3__T = typing.TypeVar('_pow_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pow(self, t: _FieldGradient__T) -> _FieldGradient__T: ...
+    @typing.overload
+    def pow(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def pow(self, int: int) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    @staticmethod
+    def pow(double: float, fieldGradient: 'FieldGradient'[_pow_3__T]) -> 'FieldGradient'[_pow_3__T]:
+        """
+            Compute a :sup:`x` where a is a double and x a :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
+        
+            Parameters:
+                a (double): number to exponentiate
+                x (:class:`~org.hipparchus.analysis.differentiation.FieldGradient`<T> x): power to apply
+        
+            Returns:
+                a :sup:`x`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.FieldGradient`<:class:`~org.hipparchus.analysis.differentiation.FieldGradient`> pow(double p)
+        
+            Power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                p (double): power to apply
+        
+            Returns:
+                this :sup:`p`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.FieldGradient`<:class:`~org.hipparchus.analysis.differentiation.FieldGradient`> pow(int n)
+        
+            Integer power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                n (int): power to apply
+        
+            Returns:
+                this :sup:`n`
+        
+        
+        """
+        ...
+    @typing.overload
+    def remainder(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def remainder(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def remainder(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def rootN(self, int: int) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def scalb(self, int: int) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def sinCos(self) -> org.hipparchus.util.FieldSinCos['FieldGradient'[_FieldGradient__T]]: ...
+    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['FieldGradient'[_FieldGradient__T]]: ...
+    @typing.overload
+    def subtract(self, s2: org.hipparchus.CalculusFieldElement) -> _FieldGradient__T: ...
+    @typing.overload
+    def subtract(self, double: float) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def subtract(self, fieldGradient: 'FieldGradient'[_FieldGradient__T]) -> 'FieldGradient'[_FieldGradient__T]: ...
+    @typing.overload
+    def taylor(self, *double: float) -> _FieldGradient__T:
+        """
+            Evaluate Taylor expansion of a gradient.
+        
+            Parameters:
+                delta (double...): parameters offsets (Δx, Δy, ...)
+        
+            Returns:
+                value of the Taylor expansion at x + Δx, y + Δy, ...
+        
+            Evaluate Taylor expansion of a gradient.
+        
+            Parameters:
+                delta (:class:`~org.hipparchus.analysis.differentiation.FieldGradient`...): parameters offsets (Δx, Δy, ...)
+        
+            Returns:
+                value of the Taylor expansion at x + Δx, y + Δy, ...
+        
+        
+        """
+        ...
+    @typing.overload
+    def taylor(self, *t: _FieldGradient__T) -> _FieldGradient__T: ...
+    def toDegrees(self) -> 'FieldGradient'[_FieldGradient__T]: ...
+    def toDerivativeStructure(self) -> FieldDerivativeStructure[_FieldGradient__T]: ...
+    def toRadians(self) -> 'FieldGradient'[_FieldGradient__T]: ...
+    _variable__T = typing.TypeVar('_variable__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @staticmethod
+    def variable(int: int, int2: int, t: _variable__T) -> 'FieldGradient'[_variable__T]:
+        """
+            Build a :code:`Gradient` representing a variable.
+        
+            Instances built using this method are considered to be the free variables with respect to which differentials are
+            computed. As such, their differential with respect to themselves is +1.
+        
+            Parameters:
+                freeParameters (int): number of free parameters (i.e. dimension of the gradient)
+                index (int): index of the variable (from 0 to :meth:`~org.hipparchus.analysis.differentiation.FieldGradient.getFreeParameters` - 1)
+                value (T): value of the variable
+        
+            Returns:
+                a :code:`FieldGradient` with a constant value and all derivatives set to 0.0 except the one at :code:`index` which will
+                be set to 1.0
+        
+        
+        """
+        ...
+    def withValue(self, t: _FieldGradient__T) -> 'FieldGradient'[_FieldGradient__T]: ...
+
+_FieldUnivariateDerivative1__T = typing.TypeVar('_FieldUnivariateDerivative1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldUnivariateDerivative1(FieldUnivariateDerivative[_FieldUnivariateDerivative1__T, 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], FieldDerivative1[_FieldUnivariateDerivative1__T, 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], typing.Generic[_FieldUnivariateDerivative1__T]):
+    """
+    public classFieldUnivariateDerivative1<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative`<T,:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<T>>
+    implements :class:`~org.hipparchus.analysis.differentiation.FieldDerivative1`<T,:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<T>>
+    
+        Class representing both the value and the differentials of a function.
+    
+        This class is a stripped-down version of :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` with
+        only one :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getFreeParameters` and
+        :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getOrder` also limited to one. It should have
+        less overhead than :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` in its domain.
+    
+        This class is an implementation of Rall's numbers. Rall's numbers are an extension to the real numbers used throughout
+        mathematical expressions; they hold the derivative together with the value of a function.
+    
+        :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1` instances can be used directly thanks to
+        the arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
+    
+        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
+        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+    
+        Instances of this class are guaranteed to be immutable.
+    
+        Since:
+            1.7
+    
+        Also see:
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.Gradient`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
+    """
+    @typing.overload
+    def __init__(self, t: _FieldUnivariateDerivative1__T, t2: _FieldUnivariateDerivative1__T): ...
+    @typing.overload
+    def __init__(self, fieldDerivativeStructure: FieldDerivativeStructure[_FieldUnivariateDerivative1__T]): ...
+    def abs(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def add(self, s2: org.hipparchus.CalculusFieldElement) -> _FieldUnivariateDerivative1__T: ...
+    @typing.overload
+    def add(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def add(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def atan2(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def compose(self, t: _FieldUnivariateDerivative1__T, t2: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def copySign(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def copySign(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def copySign(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def divide(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def divide(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def divide(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two univariate derivatives.
+        
+            univariate derivatives are considered equal if they have the same derivatives.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
+        
+            Returns:
+                true if two univariate derivatives are equal
+        
+        
+        """
+        ...
+    def getDerivative(self, int: int) -> _FieldUnivariateDerivative1__T:
+        """
+            Get a derivative from the univariate derivative.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative.getDerivative` in
+                class :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative`
+        
+            Parameters:
+                n (int): derivation order (must be between 0 and :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder`,
+                    both inclusive)
+        
+            Returns:
+                n :sup:`th` derivative, or :code:`NaN` if n is either negative or strictly larger than
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder`
+        
+        
+        """
+        ...
+    def getField(self) -> FieldUnivariateDerivative1Field[_FieldUnivariateDerivative1__T]: ...
+    def getFirstDerivative(self) -> _FieldUnivariateDerivative1__T:
+        """
+            Get the first derivative.
+        
+            Returns:
+                first derivative
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1.getValue`
+        
+        
+        
+        """
+        ...
+    def getPi(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def getValue(self) -> _FieldUnivariateDerivative1__T:
+        """
+            Get the value part of the univariate derivative.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldDerivative.getValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.FieldDerivative`
+        
+            Returns:
+                value part of the univariate derivative
+        
+        
+        """
+        ...
+    def getValueField(self) -> org.hipparchus.Field[_FieldUnivariateDerivative1__T]: ...
+    def hashCode(self) -> int:
+        """
+            Get a hashCode for the univariate derivative.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Returns:
+                a hash code value for this object
+        
+        
+        """
+        ...
+    def hypot(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double2: float, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double2: float, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double3: float, fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double2: float, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double3: float, fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double4: float, fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldUnivariateDerivative1Array: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, t: _FieldUnivariateDerivative1__T, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], t2: _FieldUnivariateDerivative1__T, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], t3: _FieldUnivariateDerivative1__T, fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, tArray: typing.Union[typing.List[_FieldUnivariateDerivative1__T], jpype.JArray], fieldUnivariateDerivative1Array: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative15: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative16: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative15: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative16: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative17: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative18: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldUnivariateDerivative1Array: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray], fieldUnivariateDerivative1Array2: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def multiply(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def multiply(self, int: int) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def multiply(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def multiply(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def negate(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def newInstance(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def newInstance(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    _pow_3__T = typing.TypeVar('_pow_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pow(self, t: _FieldUnivariateDerivative1__T) -> _FieldUnivariateDerivative1__T: ...
+    @typing.overload
+    def pow(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def pow(self, int: int) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    @staticmethod
+    def pow(double: float, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_pow_3__T]) -> 'FieldUnivariateDerivative1'[_pow_3__T]:
+        """
+            Compute a :sup:`x` where a is a double and x a
+            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`
+        
+            Parameters:
+                a (double): number to exponentiate
+                x (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<T> x): power to apply
+        
+            Returns:
+                a :sup:`x`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`> pow(double p)
+        
+            Power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                p (double): power to apply
+        
+            Returns:
+                this :sup:`p`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`> pow(int n)
+        
+            Integer power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                n (int): power to apply
+        
+            Returns:
+                this :sup:`n`
+        
+        
+        """
+        ...
+    @typing.overload
+    def remainder(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def remainder(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def remainder(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def rootN(self, int: int) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def scalb(self, int: int) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def subtract(self, s2: org.hipparchus.CalculusFieldElement) -> _FieldUnivariateDerivative1__T: ...
+    @typing.overload
+    def subtract(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def subtract(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    @typing.overload
+    def taylor(self, double: float) -> _FieldUnivariateDerivative1__T:
+        """
+            Evaluate Taylor expansion of a univariate derivative.
+        
+            Parameters:
+                delta (double): parameter offset Δx
+        
+            Returns:
+                value of the Taylor expansion at x + Δx
+        
+            Evaluate Taylor expansion of a univariate derivative.
+        
+            Parameters:
+                delta (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`): parameter offset Δx
+        
+            Returns:
+                value of the Taylor expansion at x + Δx
+        
+        
+        """
+        ...
+    @typing.overload
+    def taylor(self, t: _FieldUnivariateDerivative1__T) -> _FieldUnivariateDerivative1__T: ...
+    def toDegrees(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def toDerivativeStructure(self) -> FieldDerivativeStructure[_FieldUnivariateDerivative1__T]: ...
+    def toRadians(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+    def withValue(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
+
+_FieldUnivariateDerivative2__T = typing.TypeVar('_FieldUnivariateDerivative2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldUnivariateDerivative2(FieldUnivariateDerivative[_FieldUnivariateDerivative2__T, 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], typing.Generic[_FieldUnivariateDerivative2__T]):
+    """
+    public classFieldUnivariateDerivative2<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative`<T,:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<T>>
+    
+        Class representing both the value and the differentials of a function.
+    
+        This class is a stripped-down version of :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` with
+        only one :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getFreeParameters` and
+        :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getOrder` limited to two. It should have less
+        overhead than :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` in its domain.
+    
+        This class is an implementation of Rall's numbers. Rall's numbers are an extension to the real numbers used throughout
+        mathematical expressions; they hold the derivative together with the value of a function.
+    
+        :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2` instances can be used directly thanks to
+        the arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
+    
+        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
+        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+    
+        Instances of this class are guaranteed to be immutable.
+    
+        Since:
+            1.7
+    
+        Also see:
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.Gradient`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
+    """
+    @typing.overload
+    def __init__(self, t: _FieldUnivariateDerivative2__T, t2: _FieldUnivariateDerivative2__T, t3: _FieldUnivariateDerivative2__T): ...
+    @typing.overload
+    def __init__(self, fieldDerivativeStructure: FieldDerivativeStructure[_FieldUnivariateDerivative2__T]): ...
+    def abs(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def acos(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def acosh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def add(self, s2: org.hipparchus.CalculusFieldElement) -> _FieldUnivariateDerivative2__T: ...
+    @typing.overload
+    def add(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def add(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def asin(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def asinh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def atan(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def atan2(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def atanh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def cbrt(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def compose(self, t: _FieldUnivariateDerivative2__T, t2: _FieldUnivariateDerivative2__T, t3: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def copySign(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def copySign(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def copySign(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def cos(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def cosh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def divide(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def divide(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def divide(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two univariate derivatives.
+        
+            univariate derivatives are considered equal if they have the same derivatives.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
+        
+            Returns:
+                true if two univariate derivatives are equal
+        
+        
+        """
+        ...
+    def exp(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def expm1(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def getDerivative(self, int: int) -> _FieldUnivariateDerivative2__T:
+        """
+            Get a derivative from the univariate derivative.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative.getDerivative` in
+                class :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative`
+        
+            Parameters:
+                n (int): derivation order (must be between 0 and
+                    :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getOrder`, both inclusive)
+        
+            Returns:
+                n :sup:`th` derivative, or :code:`NaN` if n is either negative or strictly larger than
+                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getOrder`
+        
+        
+        """
+        ...
+    def getField(self) -> FieldUnivariateDerivative2Field[_FieldUnivariateDerivative2__T]: ...
+    def getFirstDerivative(self) -> _FieldUnivariateDerivative2__T:
+        """
+            Get the first derivative.
+        
+            Returns:
+                first derivative
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getValue`
+        
+        
+        
+        """
+        ...
+    def getOrder(self) -> int:
+        """
+            Get the derivation order.
+        
+            Returns:
+                derivation order
+        
+        
+        """
+        ...
+    def getPi(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def getSecondDerivative(self) -> _FieldUnivariateDerivative2__T:
+        """
+            Get the second derivative.
+        
+            Returns:
+                second derivative
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getValue`
+                  - :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getFirstDerivative`
+        
+        
+        
+        """
+        ...
+    def getValue(self) -> _FieldUnivariateDerivative2__T:
+        """
+            Get the value part of the univariate derivative.
+        
+            Returns:
+                value part of the univariate derivative
+        
+        
+        """
+        ...
+    def getValueField(self) -> org.hipparchus.Field[_FieldUnivariateDerivative2__T]: ...
+    def hashCode(self) -> int:
+        """
+            Get a hashCode for the univariate derivative.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Returns:
+                a hash code value for this object
+        
+        
+        """
+        ...
+    def hypot(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double2: float, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double2: float, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double3: float, fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, double: float, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double2: float, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double3: float, fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double4: float, fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldUnivariateDerivative2Array: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, t: _FieldUnivariateDerivative2__T, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], t2: _FieldUnivariateDerivative2__T, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], t3: _FieldUnivariateDerivative2__T, fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, tArray: typing.Union[typing.List[_FieldUnivariateDerivative2__T], jpype.JArray], fieldUnivariateDerivative2Array: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative25: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative26: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative25: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative26: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative27: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative28: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def linearCombination(self, fieldUnivariateDerivative2Array: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray], fieldUnivariateDerivative2Array2: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def log(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def log10(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def log1p(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def multiply(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def multiply(self, int: int) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def multiply(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def multiply(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def negate(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def newInstance(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def newInstance(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    _pow_3__T = typing.TypeVar('_pow_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pow(self, t: _FieldUnivariateDerivative2__T) -> _FieldUnivariateDerivative2__T: ...
+    @typing.overload
+    def pow(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def pow(self, int: int) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    @staticmethod
+    def pow(double: float, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_pow_3__T]) -> 'FieldUnivariateDerivative2'[_pow_3__T]:
+        """
+            Compute a :sup:`x` where a is a double and x a
+            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`
+        
+            Parameters:
+                a (double): number to exponentiate
+                x (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<T> x): power to apply
+        
+            Returns:
+                a :sup:`x`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`> pow(double p)
+        
+            Power operation.
+        
+            Parameters:
+                p (double): power to apply
+        
+            Returns:
+                this :sup:`p`
+        
+        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`> pow(int n)
+        
+            Integer power operation.
+        
+            Parameters:
+                n (int): power to apply
+        
+            Returns:
+                this :sup:`n`
+        
+        
+        """
+        ...
+    def reciprocal(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def remainder(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def remainder(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def remainder(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def rootN(self, int: int) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def scalb(self, int: int) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def sin(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def sinCos(self) -> org.hipparchus.util.FieldSinCos['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]]: ...
+    def sinh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]]: ...
+    def sqrt(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def square(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def subtract(self, s2: org.hipparchus.CalculusFieldElement) -> _FieldUnivariateDerivative2__T: ...
+    @typing.overload
+    def subtract(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def subtract(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def tan(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def tanh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    @typing.overload
+    def taylor(self, double: float) -> _FieldUnivariateDerivative2__T:
+        """
+            Evaluate Taylor expansion a univariate derivative.
+        
+            Parameters:
+                delta (double): parameter offset Δx
+        
+            Returns:
+                value of the Taylor expansion at x + Δx
+        
+            Evaluate Taylor expansion a univariate derivative.
+        
+            Parameters:
+                delta (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`): parameter offset Δx
+        
+            Returns:
+                value of the Taylor expansion at x + Δx
+        
+        
+        """
+        ...
+    @typing.overload
+    def taylor(self, t: _FieldUnivariateDerivative2__T) -> _FieldUnivariateDerivative2__T: ...
+    def toDegrees(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def toDerivativeStructure(self) -> FieldDerivativeStructure[_FieldUnivariateDerivative2__T]: ...
+    def toRadians(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def withValue(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+
+class Gradient(Derivative1['Gradient'], java.io.Serializable):
+    """
+    public classGradient extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.Derivative1`<:class:`~org.hipparchus.analysis.differentiation.Gradient`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Class representing both the value and the differentials of a function.
     
@@ -5360,13 +5813,15 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
             1.7
     
         Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldGradient`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, *double2: float): ...
@@ -5375,8 +5830,6 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
     def abs(self) -> 'Gradient':
         """
             absolute value.
-        
-            Just another name for :meth:`~org.hipparchus.CalculusFieldElement.norm`
         
             Specified by:
                 :meth:`~org.hipparchus.CalculusFieldElement.abs` in interface :class:`~org.hipparchus.CalculusFieldElement`
@@ -5387,46 +5840,9 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         
         """
         ...
-    def acos(self) -> 'Gradient':
-        """
-            Arc cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.acos` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                acos(this)
-        
-        
-        """
-        ...
-    def acosh(self) -> 'Gradient':
-        """
-            Inverse hyperbolic cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.acosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                acosh(this)
-        
-        
-        """
-        ...
     @typing.overload
-    def add(self, double: float) -> 'Gradient':
+    def add(self, double: float) -> org.hipparchus.CalculusFieldElement:
         """
-            '+' operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.add` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this+a
-        
             Compute this + a.
         
             Specified by:
@@ -5443,45 +5859,6 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         ...
     @typing.overload
     def add(self, gradient: 'Gradient') -> 'Gradient': ...
-    def asin(self) -> 'Gradient':
-        """
-            Arc sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.asin` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                asin(this)
-        
-        
-        """
-        ...
-    def asinh(self) -> 'Gradient':
-        """
-            Inverse hyperbolic sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.asinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                asin(this)
-        
-        
-        """
-        ...
-    def atan(self) -> 'Gradient':
-        """
-            Arc tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.atan` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                atan(this)
-        
-        
-        """
-        ...
     def atan2(self, gradient: 'Gradient') -> 'Gradient':
         """
             Two arguments arc tangent operation.
@@ -5503,45 +5880,26 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         
         """
         ...
-    def atanh(self) -> 'Gradient':
+    @typing.overload
+    def compose(self, double: float, double2: float) -> 'Gradient':
         """
-            Inverse hyperbolic tangent operation.
+            Compute composition of the instance by a univariate function differentiable at order 1.
         
             Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.atanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative1.compose` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative1`
+        
+            Parameters:
+                f0 (double): value of function
+                f1 (double): first-order derivative
         
             Returns:
-                atanh(this)
+                f(this)
         
         
         """
         ...
-    def cbrt(self) -> 'Gradient':
-        """
-            Cubic root.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.cbrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                cubic root of the instance
-        
-        
-        """
-        ...
-    def ceil(self) -> 'Gradient':
-        """
-            Get the smallest whole number larger than instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.ceil` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                ceil(this)
-        
-        
-        """
-        ...
+    @typing.overload
     def compose(self, *double: float) -> 'Gradient':
         """
             Compute composition of the instance by a univariate function.
@@ -5558,7 +5916,6 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         
             Returns:
                 f(this)
-        
         
         """
         ...
@@ -5607,32 +5964,6 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         ...
     @typing.overload
     def copySign(self, gradient: 'Gradient') -> 'Gradient': ...
-    def cos(self) -> 'Gradient':
-        """
-            Cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.cos` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                cos(this)
-        
-        
-        """
-        ...
-    def cosh(self) -> 'Gradient':
-        """
-            Hyperbolic cosine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.cosh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                cosh(this)
-        
-        
-        """
-        ...
     @typing.overload
     def divide(self, double: float) -> 'Gradient':
         """
@@ -5648,6 +5979,9 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
                 this÷a
         
             Compute this ÷ a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
@@ -5670,68 +6004,14 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
             univariate derivatives are considered equal if they have the same derivatives.
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two univariate derivatives are equal
-        
-        
-        """
-        ...
-    def exp(self) -> 'Gradient':
-        """
-            Exponential.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.exp` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                exponential of the instance
-        
-        
-        """
-        ...
-    def expm1(self) -> 'Gradient':
-        """
-            Exponential minus 1.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.expm1` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                exponential minus one of the instance
-        
-        
-        """
-        ...
-    def floor(self) -> 'Gradient':
-        """
-            Get the largest whole number smaller than instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.floor` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                floor(this)
-        
-        
-        """
-        ...
-    def getExponent(self) -> int:
-        """
-            Return the exponent of the instance, removing the bias.
-        
-            For double numbers of the form 2 :sup:`x` , the unbiased exponent is exactly x.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.getExponent` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                exponent for the instance, without bias
         
         
         """
@@ -5754,8 +6034,8 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
             Get the number of free parameters.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.Derivative.getFreeParameters` in
-                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
         
             Returns:
                 number of free parameters
@@ -5771,21 +6051,9 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
                 gradient part of the value of the function
         
             Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.Gradient.getPartialDerivative`
         
+                  - :meth:`~org.hipparchus.analysis.differentiation.Gradient.getPartialDerivative`
         
-        """
-        ...
-    def getOrder(self) -> int:
-        """
-            Get the derivation order.
-        
-            Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.Derivative.getOrder` in
-                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
-        
-            Returns:
-                derivation order
         
         
         """
@@ -5794,34 +6062,6 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
     def getPartialDerivative(self, int: int) -> float: ...
     @typing.overload
     def getPartialDerivative(self, *int: int) -> float: ...
-    def getPi(self) -> 'Gradient':
-        """
-            Get the Archimedes constant π.
-        
-            Archimedes constant is the ratio of a circle's circumference to its diameter.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.getPi` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                Archimedes constant π
-        
-        
-        """
-        ...
-    def getReal(self) -> float:
-        """
-            Get the real value of the number.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.getReal` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                real value
-        
-        
-        """
-        ...
     def getValue(self) -> float:
         """
             Get the value part of the function.
@@ -5841,8 +6081,8 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
             Get a hashCode for the univariate derivative.
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object
@@ -5890,8 +6130,10 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -5909,8 +6151,10 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -5930,8 +6174,10 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -5951,8 +6197,10 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -5974,8 +6222,10 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -5997,8 +6247,10 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
         
         """
@@ -6046,50 +6298,14 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
     def linearCombination(self, gradient: 'Gradient', gradient2: 'Gradient', gradient3: 'Gradient', gradient4: 'Gradient', gradient5: 'Gradient', gradient6: 'Gradient', gradient7: 'Gradient', gradient8: 'Gradient') -> 'Gradient': ...
     @typing.overload
     def linearCombination(self, gradientArray: typing.Union[typing.List['Gradient'], jpype.JArray], gradientArray2: typing.Union[typing.List['Gradient'], jpype.JArray]) -> 'Gradient': ...
-    def log(self) -> 'Gradient':
-        """
-            Natural logarithm.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.log` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                logarithm of the instance
-        
-        
-        """
-        ...
-    def log10(self) -> 'Gradient':
-        """
-            Base 10 logarithm.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.log10` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                base 10 logarithm of the instance
-        
-        
-        """
-        ...
-    def log1p(self) -> 'Gradient':
-        """
-            Shifted natural logarithm.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.log1p` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                logarithm of one plus the instance
-        
-        
-        """
-        ...
     @typing.overload
     def multiply(self, double: float) -> 'Gradient':
         """
             Compute n × this. Multiplication by an integer number is defined as the following sum \[ n \times \mathrm{this} =
             \sum_{i=1}^n \mathrm{this} \]
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
@@ -6159,7 +6375,7 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         """
         ...
     @typing.overload
-    def pow(self, double: float) -> 'Gradient':
+    def pow(self, t: org.hipparchus.CalculusFieldElement) -> org.hipparchus.CalculusFieldElement:
         """
             Compute a :sup:`x` where a is a double and x a :class:`~org.hipparchus.analysis.differentiation.Gradient`
         
@@ -6192,57 +6408,19 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
             Returns:
                 this :sup:`n`
         
-            Power operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                e (:class:`~org.hipparchus.analysis.differentiation.Gradient`): exponent
-        
-            Returns:
-                this :sup:`e`
-        
         
         """
         ...
+    @typing.overload
+    def pow(self, double: float) -> 'Gradient': ...
     @typing.overload
     def pow(self, int: int) -> 'Gradient': ...
     @typing.overload
-    def pow(self, gradient: 'Gradient') -> 'Gradient': ...
-    @typing.overload
     @staticmethod
     def pow(double: float, gradient: 'Gradient') -> 'Gradient': ...
-    def reciprocal(self) -> 'Gradient':
-        """
-            Returns the multiplicative inverse of :code:`this` element.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.reciprocal` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                the inverse of :code:`this`.
-        
-        
-        """
-        ...
     @typing.overload
-    def remainder(self, double: float) -> 'Gradient':
+    def remainder(self, double: float) -> org.hipparchus.CalculusFieldElement:
         """
-            IEEE remainder operator.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.remainder` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this - n × a where n is the closest integer to this/a
-        
             IEEE remainder operator.
         
             Specified by:
@@ -6259,35 +6437,6 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         ...
     @typing.overload
     def remainder(self, gradient: 'Gradient') -> 'Gradient': ...
-    def rint(self) -> 'Gradient':
-        """
-            Get the whole number that is the nearest to the instance, or the even one if x is exactly half way between two integers.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.rint` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                a double number r such that r is an integer r - 0.5 ≤ this ≤ r + 0.5
-        
-        
-        """
-        ...
-    def rootN(self, int: int) -> 'Gradient':
-        """
-            N :sup:`th` root.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.rootN` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                n (int): order of the root
-        
-            Returns:
-                n :sup:`th` root of the instance
-        
-        
-        """
-        ...
     def scalb(self, int: int) -> 'Gradient':
         """
             Multiply the instance by a power of 2.
@@ -6304,76 +6453,15 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         
         """
         ...
-    def sign(self) -> 'Gradient':
-        """
-            Compute the sign of the instance. The sign is -1 for negative numbers, +1 for positive numbers and 0 otherwise, for
-            Complex number, it is extended on the unit circle (equivalent to z/|z|, with special handling for 0 and NaN)
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sign` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                -1.0, -0.0, +0.0, +1.0 or NaN depending on sign of a
-        
-        
-        """
-        ...
-    def sin(self) -> 'Gradient':
-        """
-            Sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sin` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                sin(this)
-        
-        
-        """
-        ...
     def sinCos(self) -> org.hipparchus.util.FieldSinCos['Gradient']: ...
-    def sinh(self) -> 'Gradient':
-        """
-            Hyperbolic sine operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sinh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                sinh(this)
-        
-        
-        """
-        ...
     def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['Gradient']: ...
-    def sqrt(self) -> 'Gradient':
-        """
-            Square root.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.sqrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                square root of the instance
-        
-        
-        """
-        ...
     @typing.overload
-    def subtract(self, double: float) -> 'Gradient':
+    def subtract(self, double: float) -> org.hipparchus.CalculusFieldElement:
         """
-            '-' operator.
+            Compute this - a.
         
             Specified by:
                 :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this-a
-        
-            Compute this - a.
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.subtract` in interface :class:`~org.hipparchus.FieldElement`
@@ -6389,32 +6477,6 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         ...
     @typing.overload
     def subtract(self, gradient: 'Gradient') -> 'Gradient': ...
-    def tan(self) -> 'Gradient':
-        """
-            Tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.tan` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                tan(this)
-        
-        
-        """
-        ...
-    def tanh(self) -> 'Gradient':
-        """
-            Hyperbolic tangent operation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.tanh` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                tanh(this)
-        
-        
-        """
-        ...
     def taylor(self, *double: float) -> float:
         """
             Evaluate Taylor expansion a derivative structure.
@@ -6464,24 +6526,6 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         
         """
         ...
-    def ulp(self) -> 'Gradient':
-        """
-            Compute least significant bit (Unit in Last Position) for a number.
-        
-            The :code:`ulp` function is a step function, hence all its derivatives are 0.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.ulp` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                ulp(this)
-        
-            Since:
-                2.0
-        
-        
-        """
-        ...
     @staticmethod
     def variable(int: int, int2: int, double: float) -> 'Gradient':
         """
@@ -6502,29 +6546,299 @@ class Gradient(Derivative['Gradient'], org.hipparchus.CalculusFieldElement['Grad
         
         """
         ...
+    def withValue(self, double: float) -> 'Gradient':
+        """
+            Create a new object with new value (zeroth-order derivative, as passed as input) and same derivatives of order one and
+            above.
+        
+            This default implementation is there so that no API gets broken by the next release, which is not a major one. Custom
+            inheritors should probably overwrite it.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.withValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Parameters:
+                v (double): zeroth-order derivative of new represented function
+        
+            Returns:
+                new object with changed value
+        
+        
+        """
+        ...
 
-_UnivariateDerivative__T = typing.TypeVar('_UnivariateDerivative__T', bound='UnivariateDerivative')  # <T>
-class UnivariateDerivative(Derivative[_UnivariateDerivative__T], java.io.Serializable, java.lang.Comparable[_UnivariateDerivative__T], typing.Generic[_UnivariateDerivative__T]):
+class SparseGradient(Derivative1['SparseGradient'], java.io.Serializable):
     """
-    public abstract class UnivariateDerivative<T extends UnivariateDerivative<T>> extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.Derivative`<T>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<T>
+    public classSparseGradient extends :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.Derivative1`<:class:`~org.hipparchus.analysis.differentiation.SparseGradient`>, :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
-        Abstract class representing both the value and the differentials of a function.
+        First derivative computation with large number of variables.
     
-        Since:
-            1.7
+        This class plays a similar role to :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`, with a focus
+        on efficiency when dealing with large number of independent variables and most computation depend only on a few of them,
+        and when only first derivative is desired. When these conditions are met, this class should be much faster than
+        :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` and use less memory.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
-    def __init__(self): ...
-    def getDerivative(self, int: int) -> float: ...
+    def abs(self) -> 'SparseGradient':
+        """
+            absolute value.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.abs` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                abs(this)
+        
+        
+        """
+        ...
+    @typing.overload
+    def add(self, double: float) -> org.hipparchus.CalculusFieldElement:
+        """
+            Compute this + a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.add` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): element to add
+        
+            Returns:
+                a new element representing this + a
+        
+        
+        """
+        ...
+    @typing.overload
+    def add(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
+    def addInPlace(self, sparseGradient: 'SparseGradient') -> None:
+        """
+            Add in place.
+        
+            This method is designed to be faster when used multiple times in a loop.
+        
+            The instance is changed here, in order to not change the instance the
+            :meth:`~org.hipparchus.analysis.differentiation.SparseGradient.add` method should be used.
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): instance to add
+        
+        
+        """
+        ...
+    @typing.overload
+    def atan2(self, sparseGradient: 'SparseGradient') -> 'SparseGradient':
+        """
+            Two arguments arc tangent operation.
+        
+            Beware of the order or arguments! As this is based on a two-arguments functions, in order to be consistent with
+            arguments order, the instance is the *first* argument and the single provided argument is the *second* argument. In
+            order to be consistent with programming languages :code:`atan2`, this method computes :code:`atan2(this, x)`, i.e. the
+            instance represents the :code:`y` argument and the :code:`x` argument is the one passed as a single argument. This may
+            seem confusing especially for users of Wolfram alpha, as this site is *not* consistent with programming languages
+            :code:`atan2` two-arguments arc tangent and puts :code:`x` as its first argument.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.atan2` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                x (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second argument of the arc tangent
+        
+            Returns:
+        public static :class:`~org.hipparchus.analysis.differentiation.SparseGradient` atan2(:class:`~org.hipparchus.analysis.differentiation.SparseGradient` y, :class:`~org.hipparchus.analysis.differentiation.SparseGradient` x)
+        
+            Two arguments arc tangent operation.
+        
+            Parameters:
+                y (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first argument of the arc tangent
+                x (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second argument of the arc tangent
+        
+            Returns:
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def atan2(sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient') -> 'SparseGradient': ...
+    @typing.overload
+    def compose(self, double: float, double2: float) -> 'SparseGradient':
+        """
+            Compute composition of the instance by a univariate function differentiable at order 1.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative1.compose` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative1`
+        
+            Parameters:
+                f0 (double): value of function
+                f1 (double): first-order derivative
+        
+            Returns:
+                f(this)
+        
+        
+        """
+        ...
+    @typing.overload
+    def compose(self, *double: float) -> 'SparseGradient':
+        """
+            Compute composition of the instance by a univariate function.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.compose` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Parameters:
+                f (double...): array of value and derivatives of the function at the current point (i.e.
+                    [f(:meth:`~org.hipparchus.analysis.differentiation.SparseGradient.getValue`),
+                    f'(:meth:`~org.hipparchus.analysis.differentiation.SparseGradient.getValue`),
+                    f''(:meth:`~org.hipparchus.analysis.differentiation.SparseGradient.getValue`)...]).
+        
+            Returns:
+                f(this)
+        
+            Raises:
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the number of elements in the array is not equal to 2 (i.e. value and first derivative)
+        
+        """
+        ...
+    @typing.overload
+    def copySign(self, double: float) -> 'SparseGradient':
+        """
+            Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                sign (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): the sign for the returned value
+        
+            Returns:
+                the instance with the same sign as the :code:`sign` argument
+        
+            Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                sign (double): the sign for the returned value
+        
+            Returns:
+                the instance with the same sign as the :code:`sign` argument
+        
+        
+        """
+        ...
+    @typing.overload
+    def copySign(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
+    @staticmethod
+    def createConstant(double: float) -> 'SparseGradient':
+        """
+            Factory method creating a constant.
+        
+            Parameters:
+                value (double): value of the constant
+        
+            Returns:
+                a new instance
+        
+        
+        """
+        ...
+    @staticmethod
+    def createVariable(int: int, double: float) -> 'SparseGradient':
+        """
+            Factory method creating an independent variable.
+        
+            Parameters:
+                idx (int): index of the variable
+                value (double): value of the variable
+        
+            Returns:
+                a new instance
+        
+        
+        """
+        ...
+    @typing.overload
+    def divide(self, double: float) -> 'SparseGradient':
+        """
+            Compute this ÷ a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): element to divide by
+        
+            Returns:
+                a new element representing this ÷ a
+        
+            '÷' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                c (double): right hand side parameter of the operator
+        
+            Returns:
+                this÷a
+        
+        
+        """
+        ...
+    @typing.overload
+    def divide(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two sparse gradients.
+        
+            Sparse gradients are considered equal if they have the same value and the same derivatives.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
+        
+            Returns:
+                true if two sparse gradients are equal
+        
+        
+        """
+        ...
+    def getDerivative(self, int: int) -> float:
+        """
+            Get the derivative with respect to a particular index variable.
+        
+            Parameters:
+                index (int): index to differentiate with.
+        
+            Returns:
+                derivative with respect to a particular index variable
+        
+        
+        """
+        ...
+    def getField(self) -> org.hipparchus.Field['SparseGradient']: ...
     def getFreeParameters(self) -> int:
         """
             Get the number of free parameters.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.Derivative.getFreeParameters` in
-                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+                :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters` in
+                interface :class:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra`
         
             Returns:
                 number of free parameters
@@ -6533,193 +6847,42 @@ class UnivariateDerivative(Derivative[_UnivariateDerivative__T], java.io.Seriali
         """
         ...
     def getPartialDerivative(self, *int: int) -> float: ...
-    def toDerivativeStructure(self) -> DerivativeStructure:
+    def getPi(self) -> 'SparseGradient':
         """
-            Convert the instance to a :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`.
+            Get the Archimedes constant π.
         
-            Returns:
-                derivative structure with same value and derivative as the instance
-        
-        
-        """
-        ...
-
-_FieldUnivariateDerivative1__T = typing.TypeVar('_FieldUnivariateDerivative1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldUnivariateDerivative1(FieldUnivariateDerivative[_FieldUnivariateDerivative1__T, 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], typing.Generic[_FieldUnivariateDerivative1__T]):
-    """
-    public class FieldUnivariateDerivative1<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative`<T, :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<T>>
-    
-        Class representing both the value and the differentials of a function.
-    
-        This class is a stripped-down version of :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` with
-        only one :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getFreeParameters` and
-        :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getOrder` also limited to one. It should have
-        less overhead than :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` in its domain.
-    
-        This class is an implementation of Rall's numbers. Rall's numbers are an extension to the real numbers used throughout
-        mathematical expressions; they hold the derivative together with the value of a function.
-    
-        :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1` instances can be used directly thanks to
-        the arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
-    
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
-    
-        Instances of this class are guaranteed to be immutable.
-    
-        Since:
-            1.7
-    
-        Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.Gradient`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
-    """
-    @typing.overload
-    def __init__(self, t: _FieldUnivariateDerivative1__T, t2: _FieldUnivariateDerivative1__T): ...
-    @typing.overload
-    def __init__(self, fieldDerivativeStructure: FieldDerivativeStructure[_FieldUnivariateDerivative1__T]): ...
-    def abs(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def acos(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def acosh(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def add(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def add(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def add(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def asin(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def asinh(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def atan(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def atan2(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def atanh(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def cbrt(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def ceil(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def compose(self, t: _FieldUnivariateDerivative1__T, t2: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def copySign(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def copySign(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def copySign(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def cos(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def cosh(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def divide(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def divide(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def divide(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def equals(self, object: typing.Any) -> bool:
-        """
-            Test for the equality of two univariate derivatives.
-        
-            univariate derivatives are considered equal if they have the same derivatives.
-        
-            Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
-        
-            Returns:
-                true if two univariate derivatives are equal
-        
-        
-        """
-        ...
-    def exp(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def expm1(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def floor(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def getDerivative(self, int: int) -> _FieldUnivariateDerivative1__T:
-        """
-            Get a derivative from the univariate derivative.
+            Archimedes constant is the ratio of a circle's circumference to its diameter.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative.getDerivative` in
-                class :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative`
-        
-            Parameters:
-                n (int): derivation order (must be between 0 and
-                    :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1.getOrder`, both inclusive)
+                :meth:`~org.hipparchus.CalculusFieldElement.getPi` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Returns:
-                n :sup:`th` derivative, or :code:`NaN` if n is either negative or strictly larger than
-                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1.getOrder`
+                Archimedes constant π
         
         
         """
         ...
-    def getExponent(self) -> int:
+    def getValue(self) -> float:
         """
-            Return the exponent of the instance, removing the bias.
+            Get the value of the function.
         
-            For double numbers of the form 2 :sup:`x` , the unbiased exponent is exactly x.
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.getValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
         
             Returns:
-                exponent for the instance, without bias
+                value of the function.
         
         
         """
         ...
-    def getField(self) -> FieldUnivariateDerivative1Field[_FieldUnivariateDerivative1__T]: ...
-    def getFirstDerivative(self) -> _FieldUnivariateDerivative1__T:
-        """
-            Get the first derivative.
-        
-            Returns:
-                first derivative
-        
-            Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1.getValue`
-        
-        
-        """
-        ...
-    def getOrder(self) -> int:
-        """
-            Get the derivation order.
-        
-            Returns:
-                derivation order
-        
-        
-        """
-        ...
-    def getPi(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def getReal(self) -> float:
-        """
-            Get the real value of the number.
-        
-            Returns:
-                real value
-        
-        
-        """
-        ...
-    def getValue(self) -> _FieldUnivariateDerivative1__T:
-        """
-            Get the value part of the univariate derivative.
-        
-            Returns:
-                value part of the univariate derivative
-        
-        
-        """
-        ...
-    def getValueField(self) -> org.hipparchus.Field[_FieldUnivariateDerivative1__T]: ...
     def hashCode(self) -> int:
         """
-            Get a hashCode for the univariate derivative.
+            Get a hashCode for the derivative structure.
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object
@@ -6727,402 +6890,328 @@ class FieldUnivariateDerivative1(FieldUnivariateDerivative[_FieldUnivariateDeriv
         
         """
         ...
-    def hypot(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     @typing.overload
-    def linearCombination(self, double: float, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double2: float, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double2: float, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double3: float, fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double2: float, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double3: float, fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], double4: float, fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldUnivariateDerivative1Array: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def linearCombination(self, t: _FieldUnivariateDerivative1__T, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], t2: _FieldUnivariateDerivative1__T, fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], t3: _FieldUnivariateDerivative1__T, fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def linearCombination(self, tArray: typing.Union[typing.List[_FieldUnivariateDerivative1__T], jpype.JArray], fieldUnivariateDerivative1Array: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative15: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative16: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative12: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative13: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative14: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative15: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative16: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative17: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T], fieldUnivariateDerivative18: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative1Array: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray], fieldUnivariateDerivative1Array2: typing.Union[typing.List['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]], jpype.JArray]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def log(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def log10(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def log1p(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def multiply(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def multiply(self, int: int) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def multiply(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def multiply(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def negate(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def newInstance(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    _pow_3__T = typing.TypeVar('_pow_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def pow(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def pow(self, int: int) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def pow(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    @staticmethod
-    def pow(double: float, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_pow_3__T]) -> 'FieldUnivariateDerivative1'[_pow_3__T]:
+    def hypot(self, sparseGradient: 'SparseGradient') -> 'SparseGradient':
         """
-            Compute a :sup:`x` where a is a double and x a
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`
+            Returns the hypotenuse of a triangle with sides :code:`this` and :code:`y` - sqrt(*this* :sup:`2`  +*y* :sup:`2` )
+            avoiding intermediate overflow or underflow.
         
-            Parameters:
-                a (double): number to exponentiate
-                x (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<T> x): power to apply
+              - If either argument is infinite, then the result is positive infinity.
+              - else, if either argument is NaN then the result is NaN.
         
-            Returns:
-                a :sup:`x`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`> pow (double p)
-        
-            Power operation.
-        
-            Parameters:
-                p (double): power to apply
-        
-            Returns:
-                this :sup:`p`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`> pow (int n)
-        
-            Integer power operation.
-        
-            Parameters:
-                n (int): power to apply
-        
-            Returns:
-                this :sup:`n`
-        
-        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`> pow (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`> e)
-        
-            Power operation.
-        
-            Parameters:
-                e (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`> e): exponent
-        
-            Returns:
-                this :sup:`e`
-        
-        
-        """
-        ...
-    def reciprocal(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def remainder(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def remainder(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def remainder(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def rint(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def rootN(self, int: int) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def scalb(self, int: int) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def sign(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def sin(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def sinCos(self) -> org.hipparchus.util.FieldSinCos['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]]: ...
-    def sinh(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]]: ...
-    def sqrt(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def subtract(self, double: float) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def subtract(self, t: _FieldUnivariateDerivative1__T) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def subtract(self, fieldUnivariateDerivative1: 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def tan(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def tanh(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    @typing.overload
-    def taylor(self, double: float) -> _FieldUnivariateDerivative1__T:
-        """
-            Evaluate Taylor expansion of a univariate derivative.
-        
-            Parameters:
-                delta (double): parameter offset Δx
-        
-            Returns:
-                value of the Taylor expansion at x + Δx
-        
-            Evaluate Taylor expansion of a univariate derivative.
-        
-            Parameters:
-                delta (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`): parameter offset Δx
-        
-            Returns:
-                value of the Taylor expansion at x + Δx
-        
-        
-        """
-        ...
-    @typing.overload
-    def taylor(self, t: _FieldUnivariateDerivative1__T) -> _FieldUnivariateDerivative1__T: ...
-    def toDegrees(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def toDerivativeStructure(self) -> FieldDerivativeStructure[_FieldUnivariateDerivative1__T]: ...
-    def toRadians(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-    def ulp(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
-
-_FieldUnivariateDerivative2__T = typing.TypeVar('_FieldUnivariateDerivative2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldUnivariateDerivative2(FieldUnivariateDerivative[_FieldUnivariateDerivative2__T, 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], typing.Generic[_FieldUnivariateDerivative2__T]):
-    """
-    public class FieldUnivariateDerivative2<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative`<T, :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<T>>
-    
-        Class representing both the value and the differentials of a function.
-    
-        This class is a stripped-down version of :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` with
-        only one :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getFreeParameters` and
-        :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getOrder` limited to two. It should have less
-        overhead than :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure` in its domain.
-    
-        This class is an implementation of Rall's numbers. Rall's numbers are an extension to the real numbers used throughout
-        mathematical expressions; they hold the derivative together with the value of a function.
-    
-        :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2` instances can be used directly thanks to
-        the arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
-    
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
-    
-        Instances of this class are guaranteed to be immutable.
-    
-        Since:
-            1.7
-    
-        Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.Gradient`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
-    """
-    @typing.overload
-    def __init__(self, t: _FieldUnivariateDerivative2__T, t2: _FieldUnivariateDerivative2__T, t3: _FieldUnivariateDerivative2__T): ...
-    @typing.overload
-    def __init__(self, fieldDerivativeStructure: FieldDerivativeStructure[_FieldUnivariateDerivative2__T]): ...
-    def abs(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def acos(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def acosh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def add(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def add(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def add(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def asin(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def asinh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def atan(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def atan2(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def atanh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def cbrt(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def ceil(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def compose(self, t: _FieldUnivariateDerivative2__T, t2: _FieldUnivariateDerivative2__T, t3: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def copySign(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def copySign(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def copySign(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def cos(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def cosh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def divide(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def divide(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def divide(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def equals(self, object: typing.Any) -> bool:
-        """
-            Test for the equality of two univariate derivatives.
-        
-            univariate derivatives are considered equal if they have the same derivatives.
-        
-            Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
-        
-            Returns:
-                true if two univariate derivatives are equal
-        
-        
-        """
-        ...
-    def exp(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def expm1(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def floor(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def getDerivative(self, int: int) -> _FieldUnivariateDerivative2__T:
-        """
-            Get a derivative from the univariate derivative.
         
             Specified by:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative.getDerivative` in
-                class :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative`
+                :meth:`~org.hipparchus.CalculusFieldElement.hypot` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
-                n (int): derivation order (must be between 0 and
-                    :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getOrder`, both inclusive)
+                y (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): a value
         
             Returns:
-                n :sup:`th` derivative, or :code:`NaN` if n is either negative or strictly larger than
-                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getOrder`
+                sqrt(*this* :sup:`2`  +*y* :sup:`2` )
+        
+            Returns the hypotenuse of a triangle with sides :code:`x` and :code:`y` - sqrt(*x* :sup:`2`  +*y* :sup:`2` ) avoiding
+            intermediate overflow or underflow.
+        
+              - If either argument is infinite, then the result is positive infinity.
+              - else, if either argument is NaN then the result is NaN.
+        
+        
+            Parameters:
+                x (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): a value
+                y (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): a value
+        
+            Returns:
+                sqrt(*x* :sup:`2`  +*y* :sup:`2` )
         
         
         """
         ...
-    def getExponent(self) -> int:
-        """
-            Return the exponent of the instance, removing the bias.
-        
-            For double numbers of the form 2 :sup:`x` , the unbiased exponent is exactly x.
-        
-            Returns:
-                exponent for the instance, without bias
-        
-        
-        """
-        ...
-    def getField(self) -> FieldUnivariateDerivative2Field[_FieldUnivariateDerivative2__T]: ...
-    def getFirstDerivative(self) -> _FieldUnivariateDerivative2__T:
-        """
-            Get the first derivative.
-        
-            Returns:
-                first derivative
-        
-            Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getValue`
-        
-        
-        """
-        ...
-    def getOrder(self) -> int:
-        """
-            Get the derivation order.
-        
-            Returns:
-                derivation order
-        
-        
-        """
-        ...
-    def getPi(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def getReal(self) -> float:
-        """
-            Get the real value of the number.
-        
-            Returns:
-                real value
-        
-        
-        """
-        ...
-    def getSecondDerivative(self) -> _FieldUnivariateDerivative2__T:
-        """
-            Get the second derivative.
-        
-            Returns:
-                second derivative
-        
-            Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getValue`,
-                :meth:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2.getFirstDerivative`
-        
-        
-        """
-        ...
-    def getValue(self) -> _FieldUnivariateDerivative2__T:
-        """
-            Get the value part of the univariate derivative.
-        
-            Returns:
-                value part of the univariate derivative
-        
-        
-        """
-        ...
-    def getValueField(self) -> org.hipparchus.Field[_FieldUnivariateDerivative2__T]: ...
-    def hashCode(self) -> int:
-        """
-            Get a hashCode for the univariate derivative.
-        
-            Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Returns:
-                a hash code value for this object
-        
-        
-        """
-        ...
-    def hypot(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double2: float, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double2: float, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double3: float, fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, double: float, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double2: float, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double3: float, fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], double4: float, fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], fieldUnivariateDerivative2Array: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, t: _FieldUnivariateDerivative2__T, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], t2: _FieldUnivariateDerivative2__T, fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], t3: _FieldUnivariateDerivative2__T, fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, tArray: typing.Union[typing.List[_FieldUnivariateDerivative2__T], jpype.JArray], fieldUnivariateDerivative2Array: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative25: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative26: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative22: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative23: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative24: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative25: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative26: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative27: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T], fieldUnivariateDerivative28: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def linearCombination(self, fieldUnivariateDerivative2Array: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray], fieldUnivariateDerivative2Array2: typing.Union[typing.List['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]], jpype.JArray]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def log(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def log10(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def log1p(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def multiply(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def multiply(self, int: int) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def multiply(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def multiply(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def negate(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def newInstance(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    _pow_3__T = typing.TypeVar('_pow_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def pow(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def pow(self, int: int) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def pow(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     @typing.overload
     @staticmethod
-    def pow(double: float, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_pow_3__T]) -> 'FieldUnivariateDerivative2'[_pow_3__T]:
+    def hypot(sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient') -> 'SparseGradient': ...
+    @typing.overload
+    def linearCombination(self, double: float, sparseGradient: 'SparseGradient', double2: float, sparseGradient2: 'SparseGradient') -> 'SparseGradient':
         """
-            Compute a :sup:`x` where a is a double and x a
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`
+            Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
-                a (double): number to exponentiate
-                x (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<T> x): power to apply
+                a1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the first term
+                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
+                a2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the second term
+                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
         
             Returns:
-                a :sup:`x`
+                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
-        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`> pow (double p)
+            Also see:
         
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+        
+            Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a1 (double): first factor of the first term
+                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
+                a2 (double): first factor of the second term
+                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
+        
+            Returns:
+                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+        
+            Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the first term
+                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
+                a2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the second term
+                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
+                a3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the third term
+                b3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the third term
+        
+            Returns:
+                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+        
+            Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a1 (double): first factor of the first term
+                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
+                a2 (double): first factor of the second term
+                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
+                a3 (double): first factor of the third term
+                b3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the third term
+        
+            Returns:
+                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+        
+            Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the first term
+                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
+                a2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the second term
+                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
+                a3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the third term
+                b3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the third term
+                a4 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): first factor of the fourth term
+                b4 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the fourth term
+        
+            Returns:
+                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+        
+            Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a1 (double): first factor of the first term
+                b1 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the first term
+                a2 (double): first factor of the second term
+                b2 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the second term
+                a3 (double): first factor of the third term
+                b3 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the third term
+                a4 (double): first factor of the fourth term
+                b4 (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): second factor of the fourth term
+        
+            Returns:
+                a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+        
+        
+        """
+        ...
+    @typing.overload
+    def linearCombination(self, double: float, sparseGradient: 'SparseGradient', double2: float, sparseGradient2: 'SparseGradient', double3: float, sparseGradient3: 'SparseGradient') -> 'SparseGradient': ...
+    @typing.overload
+    def linearCombination(self, double: float, sparseGradient: 'SparseGradient', double2: float, sparseGradient2: 'SparseGradient', double3: float, sparseGradient3: 'SparseGradient', double4: float, sparseGradient4: 'SparseGradient') -> 'SparseGradient': ...
+    @typing.overload
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], sparseGradientArray: typing.Union[typing.List['SparseGradient'], jpype.JArray]) -> 'SparseGradient':
+        """
+            Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a (double[]): Factors.
+                b (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`[]): Factors.
+        
+            Returns:
+                :code:`Σ :sub:`i` a :sub:`i` b :sub:`i``.
+        
+        """
+        ...
+    @typing.overload
+    def linearCombination(self, sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient', sparseGradient3: 'SparseGradient', sparseGradient4: 'SparseGradient') -> 'SparseGradient': ...
+    @typing.overload
+    def linearCombination(self, sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient', sparseGradient3: 'SparseGradient', sparseGradient4: 'SparseGradient', sparseGradient5: 'SparseGradient', sparseGradient6: 'SparseGradient') -> 'SparseGradient': ...
+    @typing.overload
+    def linearCombination(self, sparseGradient: 'SparseGradient', sparseGradient2: 'SparseGradient', sparseGradient3: 'SparseGradient', sparseGradient4: 'SparseGradient', sparseGradient5: 'SparseGradient', sparseGradient6: 'SparseGradient', sparseGradient7: 'SparseGradient', sparseGradient8: 'SparseGradient') -> 'SparseGradient': ...
+    @typing.overload
+    def linearCombination(self, sparseGradientArray: typing.Union[typing.List['SparseGradient'], jpype.JArray], sparseGradientArray2: typing.Union[typing.List['SparseGradient'], jpype.JArray]) -> 'SparseGradient': ...
+    @typing.overload
+    def multiply(self, double: float) -> 'SparseGradient':
+        """
+            Compute this × a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): element to multiply
+        
+            Returns:
+                a new element representing this × a
+        
+            '×' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                c (double): right hand side parameter of the operator
+        
+            Returns:
+                this×a
+        
+            Compute n × this. Multiplication by an integer number is defined as the following sum \[ n \times \mathrm{this} =
+            \sum_{i=1}^n \mathrm{this} \]
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                n (int): Number of times :code:`this` must be added to itself.
+        
+            Returns:
+                A new element representing n × this.
+        
+        
+        """
+        ...
+    @typing.overload
+    def multiply(self, int: int) -> 'SparseGradient': ...
+    @typing.overload
+    def multiply(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
+    def multiplyInPlace(self, sparseGradient: 'SparseGradient') -> None:
+        """
+            Multiply in place.
+        
+            This method is designed to be faster when used multiple times in a loop.
+        
+            The instance is changed here, in order to not change the instance the
+            :meth:`~org.hipparchus.analysis.differentiation.SparseGradient.add` method should be used.
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): instance to multiply
+        
+        
+        """
+        ...
+    def negate(self) -> 'SparseGradient':
+        """
+            Returns the additive inverse of :code:`this` element.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.negate` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Returns:
+                the opposite of :code:`this`.
+        
+        
+        """
+        ...
+    def newInstance(self, double: float) -> 'SparseGradient':
+        """
+            Create an instance corresponding to a constant real value.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.newInstance` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                v (double): constant real value
+        
+            Returns:
+                instance corresponding to a constant real value
+        
+        
+        """
+        ...
+    def numVars(self) -> int:
+        """
+            Deprecated.
+            Find the number of variables.
+        
+            Returns:
+                number of variables
+        
+        
+        """
+        ...
+    @typing.overload
+    def pow(self, t: org.hipparchus.CalculusFieldElement) -> org.hipparchus.CalculusFieldElement:
+        """
             Power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 p (double): power to apply
@@ -7130,9 +7219,10 @@ class FieldUnivariateDerivative2(FieldUnivariateDerivative[_FieldUnivariateDeriv
             Returns:
                 this :sup:`p`
         
-        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`> pow (int n)
-        
             Integer power operation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 n (int): power to apply
@@ -7140,75 +7230,179 @@ class FieldUnivariateDerivative2(FieldUnivariateDerivative[_FieldUnivariateDeriv
             Returns:
                 this :sup:`n`
         
-        public :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`> pow (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`> e)
-        
-            Power operation.
+            Compute a :sup:`x` where a is a double and x a :class:`~org.hipparchus.analysis.differentiation.SparseGradient`
         
             Parameters:
-                e (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`<:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`> e): exponent
+                a (double): number to exponentiate
+                x (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): power to apply
         
             Returns:
-                this :sup:`e`
-        
-        
-        """
-        ...
-    def reciprocal(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def remainder(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def remainder(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def remainder(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def rint(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def rootN(self, int: int) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def scalb(self, int: int) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def sign(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def sin(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def sinCos(self) -> org.hipparchus.util.FieldSinCos['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]]: ...
-    def sinh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]]: ...
-    def sqrt(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def subtract(self, double: float) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def subtract(self, t: _FieldUnivariateDerivative2__T) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def subtract(self, fieldUnivariateDerivative2: 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def tan(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def tanh(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    @typing.overload
-    def taylor(self, double: float) -> _FieldUnivariateDerivative2__T:
-        """
-            Evaluate Taylor expansion a univariate derivative.
-        
-            Parameters:
-                delta (double): parameter offset Δx
-        
-            Returns:
-                value of the Taylor expansion at x + Δx
-        
-            Evaluate Taylor expansion a univariate derivative.
-        
-            Parameters:
-                delta (:class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`): parameter offset Δx
-        
-            Returns:
-                value of the Taylor expansion at x + Δx
+                a :sup:`x`
         
         
         """
         ...
     @typing.overload
-    def taylor(self, t: _FieldUnivariateDerivative2__T) -> _FieldUnivariateDerivative2__T: ...
-    def toDegrees(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def toDerivativeStructure(self) -> FieldDerivativeStructure[_FieldUnivariateDerivative2__T]: ...
-    def toRadians(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
-    def ulp(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def pow(self, double: float) -> 'SparseGradient': ...
+    @typing.overload
+    def pow(self, int: int) -> 'SparseGradient': ...
+    @typing.overload
+    @staticmethod
+    def pow(double: float, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
+    @typing.overload
+    def remainder(self, double: float) -> 'SparseGradient':
+        """
+            IEEE remainder operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.remainder` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.remainder` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Parameters:
+                a (double): right hand side parameter of the operator
+        
+            Returns:
+                this - n × a where n is the closest integer to this/a
+        
+            IEEE remainder operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.remainder` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): right hand side parameter of the operator
+        
+            Returns:
+                this - n × a where n is the closest integer to this/a
+        
+        
+        """
+        ...
+    @typing.overload
+    def remainder(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
+    def scalb(self, int: int) -> 'SparseGradient':
+        """
+            Multiply the instance by a power of 2.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.scalb` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                n (int): power of 2
+        
+            Returns:
+                this × 2 :sup:`n`
+        
+        
+        """
+        ...
+    def sqrt(self) -> 'SparseGradient':
+        """
+            Square root.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.sqrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative1.sqrt` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative1`
+        
+            Returns:
+                square root of the instance
+        
+        
+        """
+        ...
+    @typing.overload
+    def subtract(self, double: float) -> org.hipparchus.CalculusFieldElement:
+        """
+            Compute this - a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.subtract` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                a (:class:`~org.hipparchus.analysis.differentiation.SparseGradient`): element to subtract
+        
+            Returns:
+                a new element representing this - a
+        
+        
+        """
+        ...
+    @typing.overload
+    def subtract(self, sparseGradient: 'SparseGradient') -> 'SparseGradient': ...
+    def taylor(self, *double: float) -> float:
+        """
+            Evaluate Taylor expansion of a sparse gradient.
+        
+            Parameters:
+                delta (double...): parameters offsets (Δx, Δy, ...)
+        
+            Returns:
+                value of the Taylor expansion at x + Δx, y + Δy, ...
+        
+        
+        """
+        ...
+    def toDegrees(self) -> 'SparseGradient':
+        """
+            Convert radians to degrees, with error of less than 0.5 ULP
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.toDegrees` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                instance converted into degrees
+        
+        
+        """
+        ...
+    def toRadians(self) -> 'SparseGradient':
+        """
+            Convert degrees to radians, with error of less than 0.5 ULP
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.toRadians` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                instance converted into radians
+        
+        
+        """
+        ...
+    def withValue(self, double: float) -> 'SparseGradient':
+        """
+            Create a new object with new value (zeroth-order derivative, as passed as input) and same derivatives of order one and
+            above.
+        
+            This default implementation is there so that no API gets broken by the next release, which is not a major one. Custom
+            inheritors should probably overwrite it.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.withValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Parameters:
+                v (double): zeroth-order derivative of new represented function
+        
+            Returns:
+                new object with changed value
+        
+        
+        """
+        ...
 
-class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
+class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1'], Derivative1['UnivariateDerivative1']):
     """
-    public class UnivariateDerivative1 extends :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`>
+    public classUnivariateDerivative1 extends :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`>
+    implements :class:`~org.hipparchus.analysis.differentiation.Derivative1`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`>
     
         Class representing both the value and the differentials of a function.
     
@@ -7232,13 +7426,15 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
             1.7
     
         Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.Gradient`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldGradient`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.Gradient`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
+              - :meth:`~serialized`
     """
     PI: typing.ClassVar['UnivariateDerivative1'] = ...
     """
@@ -7259,7 +7455,8 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         """
             absolute value.
         
-            Just another name for :meth:`~org.hipparchus.CalculusFieldElement.norm`
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.abs` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Returns:
                 abs(this)
@@ -7267,38 +7464,13 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         
         """
         ...
-    def acos(self) -> 'UnivariateDerivative1':
-        """
-            Arc cosine operation.
-        
-            Returns:
-                acos(this)
-        
-        
-        """
-        ...
-    def acosh(self) -> 'UnivariateDerivative1':
-        """
-            Inverse hyperbolic cosine operation.
-        
-            Returns:
-                acosh(this)
-        
-        
-        """
-        ...
     @typing.overload
-    def add(self, double: float) -> 'UnivariateDerivative1':
+    def add(self, double: float) -> org.hipparchus.CalculusFieldElement:
         """
-            '+' operator.
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this+a
-        
             Compute this + a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.add` in interface :class:`~org.hipparchus.FieldElement`
         
             Parameters:
                 a (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): element to add
@@ -7311,36 +7483,6 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         ...
     @typing.overload
     def add(self, univariateDerivative1: 'UnivariateDerivative1') -> 'UnivariateDerivative1': ...
-    def asin(self) -> 'UnivariateDerivative1':
-        """
-            Arc sine operation.
-        
-            Returns:
-                asin(this)
-        
-        
-        """
-        ...
-    def asinh(self) -> 'UnivariateDerivative1':
-        """
-            Inverse hyperbolic sine operation.
-        
-            Returns:
-                asin(this)
-        
-        
-        """
-        ...
-    def atan(self) -> 'UnivariateDerivative1':
-        """
-            Arc tangent operation.
-        
-            Returns:
-                atan(this)
-        
-        
-        """
-        ...
     def atan2(self, univariateDerivative1: 'UnivariateDerivative1') -> 'UnivariateDerivative1':
         """
             Two arguments arc tangent operation.
@@ -7352,40 +7494,13 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
             seem confusing especially for users of Wolfram alpha, as this site is *not* consistent with programming languages
             :code:`atan2` two-arguments arc tangent and puts :code:`x` as its first argument.
         
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.atan2` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
             Parameters:
                 x (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): second argument of the arc tangent
         
             Returns:
-        
-        """
-        ...
-    def atanh(self) -> 'UnivariateDerivative1':
-        """
-            Inverse hyperbolic tangent operation.
-        
-            Returns:
-                atanh(this)
-        
-        
-        """
-        ...
-    def cbrt(self) -> 'UnivariateDerivative1':
-        """
-            Cubic root.
-        
-            Returns:
-                cubic root of the instance
-        
-        
-        """
-        ...
-    def ceil(self) -> 'UnivariateDerivative1':
-        """
-            Get the smallest whole number larger than instance.
-        
-            Returns:
-                ceil(this)
-        
         
         """
         ...
@@ -7395,15 +7510,44 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
             Comparison performed considering that derivatives are intrinsically linked to monomials in the corresponding Taylor
             expansion and that the higher the degree, the smaller the term.
         
+            Specified by:
+                
+                meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.compareTo` in
+                interface :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`
+        
             Since:
                 3.0
         
         
         """
         ...
+    @typing.overload
+    def compose(self, double: float, double2: float) -> 'UnivariateDerivative1':
+        """
+            Compute composition of the instance by a univariate function differentiable at order 1.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative1.compose` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative1`
+        
+            Parameters:
+                ff0 (double): value of function
+                ff1 (double): first-order derivative
+        
+            Returns:
+                f(this)
+        
+        
+        """
+        ...
+    @typing.overload
     def compose(self, *double: float) -> 'UnivariateDerivative1':
         """
             Compute composition of the instance by a univariate function.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.compose` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
         
             Parameters:
                 f (double...): array of value and derivatives of the function at the current point (i.e.
@@ -7414,13 +7558,15 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
             Returns:
                 f(this)
         
-        
         """
         ...
     @typing.overload
     def copySign(self, double: float) -> 'UnivariateDerivative1':
         """
             Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 sign (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): the sign for the returned value
@@ -7429,6 +7575,9 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 the instance with the same sign as the :code:`sign` argument
         
             Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.copySign` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 sign (double): the sign for the returned value
@@ -7441,30 +7590,13 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         ...
     @typing.overload
     def copySign(self, univariateDerivative1: 'UnivariateDerivative1') -> 'UnivariateDerivative1': ...
-    def cos(self) -> 'UnivariateDerivative1':
-        """
-            Cosine operation.
-        
-            Returns:
-                cos(this)
-        
-        
-        """
-        ...
-    def cosh(self) -> 'UnivariateDerivative1':
-        """
-            Hyperbolic cosine operation.
-        
-            Returns:
-                cosh(this)
-        
-        
-        """
-        ...
     @typing.overload
     def divide(self, double: float) -> 'UnivariateDerivative1':
         """
             '÷' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 a (double): right hand side parameter of the operator
@@ -7473,6 +7605,12 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 this÷a
         
             Compute this ÷ a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
         
             Parameters:
                 a (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): element to divide by
@@ -7492,44 +7630,14 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
             univariate derivatives are considered equal if they have the same derivatives.
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two univariate derivatives are equal
-        
-        
-        """
-        ...
-    def exp(self) -> 'UnivariateDerivative1':
-        """
-            Exponential.
-        
-            Returns:
-                exponential of the instance
-        
-        
-        """
-        ...
-    def expm1(self) -> 'UnivariateDerivative1':
-        """
-            Exponential minus 1.
-        
-            Returns:
-                exponential minus one of the instance
-        
-        
-        """
-        ...
-    def floor(self) -> 'UnivariateDerivative1':
-        """
-            Get the largest whole number smaller than instance.
-        
-            Returns:
-                floor(this)
         
         
         """
@@ -7543,8 +7651,8 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 class :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative`
         
             Parameters:
-                n (int): derivation order (must be between 0 and :meth:`~org.hipparchus.analysis.differentiation.Derivative.getOrder`, both
-                    inclusive)
+                n (int): derivation order (must be between 0 and :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder`,
+                    both inclusive)
         
             Returns:
                 n :sup:`th` derivative
@@ -7552,21 +7660,12 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         
         """
         ...
-    def getExponent(self) -> int:
-        """
-            Return the exponent of the instance, removing the bias.
-        
-            For double numbers of the form 2 :sup:`x` , the unbiased exponent is exactly x.
-        
-            Returns:
-                exponent for the instance, without bias
-        
-        
-        """
-        ...
     def getField(self) -> UnivariateDerivative1Field:
         """
             Get the :class:`~org.hipparchus.Field` to which the instance belongs.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.getField` in interface :class:`~org.hipparchus.FieldElement`
         
             Returns:
                 :class:`~org.hipparchus.Field` to which the instance belongs
@@ -7582,17 +7681,9 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 first derivative
         
             Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1.getValue`
         
+                  - :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1.getValue`
         
-        """
-        ...
-    def getOrder(self) -> int:
-        """
-            Get the derivation order.
-        
-            Returns:
-                derivation order
         
         
         """
@@ -7603,18 +7694,11 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         
             Archimedes constant is the ratio of a circle's circumference to its diameter.
         
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getPi` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
             Returns:
                 Archimedes constant π
-        
-        
-        """
-        ...
-    def getReal(self) -> float:
-        """
-            Get the real value of the number.
-        
-            Returns:
-                real value
         
         
         """
@@ -7622,6 +7706,10 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
     def getValue(self) -> float:
         """
             Get the value part of the function.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.getValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
         
             Returns:
                 value part of the value of the function
@@ -7634,8 +7722,8 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
             Get a hashCode for the univariate derivative.
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object
@@ -7652,6 +7740,9 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
               - else, if either argument is NaN then the result is NaN.
         
         
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.hypot` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
             Parameters:
                 y (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): a value
         
@@ -7666,6 +7757,10 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         """
             Compute a linear combination.
         
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
+        
             Parameters:
                 a1 (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): first factor of the first term
                 b1 (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): second factor of the first term
@@ -7676,10 +7771,16 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 a1 (double): first factor of the first term
@@ -7691,10 +7792,16 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 a1 (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): first factor of the first term
@@ -7708,10 +7815,16 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 a1 (double): first factor of the first term
@@ -7725,10 +7838,16 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 a1 (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): first factor of the first term
@@ -7744,10 +7863,16 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 a1 (double): first factor of the first term
@@ -7763,8 +7888,10 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
         
         """
@@ -7778,6 +7905,10 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         """
             Compute a linear combination.
         
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
+        
             Parameters:
                 a (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`[]): Factors.
                 b (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`[]): Factors.
@@ -7786,6 +7917,10 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 :code:`Σ :sub:`i` a :sub:`i` b :sub:`i``.
         
             Compute a linear combination.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination` in
+                interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 a (double[]): Factors.
@@ -7804,41 +7939,17 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
     def linearCombination(self, univariateDerivative1: 'UnivariateDerivative1', univariateDerivative12: 'UnivariateDerivative1', univariateDerivative13: 'UnivariateDerivative1', univariateDerivative14: 'UnivariateDerivative1', univariateDerivative15: 'UnivariateDerivative1', univariateDerivative16: 'UnivariateDerivative1', univariateDerivative17: 'UnivariateDerivative1', univariateDerivative18: 'UnivariateDerivative1') -> 'UnivariateDerivative1': ...
     @typing.overload
     def linearCombination(self, univariateDerivative1Array: typing.Union[typing.List['UnivariateDerivative1'], jpype.JArray], univariateDerivative1Array2: typing.Union[typing.List['UnivariateDerivative1'], jpype.JArray]) -> 'UnivariateDerivative1': ...
-    def log(self) -> 'UnivariateDerivative1':
-        """
-            Natural logarithm.
-        
-            Returns:
-                logarithm of the instance
-        
-        
-        """
-        ...
-    def log10(self) -> 'UnivariateDerivative1':
-        """
-            Base 10 logarithm.
-        
-            Returns:
-                base 10 logarithm of the instance
-        
-        
-        """
-        ...
-    def log1p(self) -> 'UnivariateDerivative1':
-        """
-            Shifted natural logarithm.
-        
-            Returns:
-                logarithm of one plus the instance
-        
-        
-        """
-        ...
     @typing.overload
     def multiply(self, double: float) -> 'UnivariateDerivative1':
         """
             Compute n × this. Multiplication by an integer number is defined as the following sum \[ n \times \mathrm{this} =
             \sum_{i=1}^n \mathrm{this} \]
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
         
             Parameters:
                 n (int): Number of times :code:`this` must be added to itself.
@@ -7848,6 +7959,9 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         
             '×' operator.
         
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
             Parameters:
                 a (double): right hand side parameter of the operator
         
@@ -7855,6 +7969,9 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
                 this×a
         
             Compute this × a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
         
             Parameters:
                 a (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): element to multiply
@@ -7873,6 +7990,9 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         """
             Returns the additive inverse of :code:`this` element.
         
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.negate` in interface :class:`~org.hipparchus.FieldElement`
+        
             Returns:
                 the opposite of :code:`this`.
         
@@ -7882,6 +8002,9 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
     def newInstance(self, double: float) -> 'UnivariateDerivative1':
         """
             Create an instance corresponding to a constant real value.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.newInstance` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 value (double): constant real value
@@ -7893,7 +8016,7 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         """
         ...
     @typing.overload
-    def pow(self, double: float) -> 'UnivariateDerivative1':
+    def pow(self, t: org.hipparchus.CalculusFieldElement) -> org.hipparchus.CalculusFieldElement:
         """
             Compute a :sup:`x` where a is a double and x a :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`
         
@@ -7906,6 +8029,9 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         
             Power operation.
         
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
             Parameters:
                 p (double): power to apply
         
@@ -7914,52 +8040,32 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         
             Integer power operation.
         
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.pow` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
             Parameters:
                 n (int): power to apply
         
             Returns:
                 this :sup:`n`
         
-            Power operation.
-        
-            Parameters:
-                e (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): exponent
-        
-            Returns:
-                this :sup:`e`
-        
         
         """
         ...
+    @typing.overload
+    def pow(self, double: float) -> 'UnivariateDerivative1': ...
     @typing.overload
     def pow(self, int: int) -> 'UnivariateDerivative1': ...
     @typing.overload
-    def pow(self, univariateDerivative1: 'UnivariateDerivative1') -> 'UnivariateDerivative1': ...
-    @typing.overload
     @staticmethod
     def pow(double: float, univariateDerivative1: 'UnivariateDerivative1') -> 'UnivariateDerivative1': ...
-    def reciprocal(self) -> 'UnivariateDerivative1':
-        """
-            Returns the multiplicative inverse of :code:`this` element.
-        
-            Returns:
-                the inverse of :code:`this`.
-        
-        
-        """
-        ...
     @typing.overload
-    def remainder(self, double: float) -> 'UnivariateDerivative1':
+    def remainder(self, double: float) -> org.hipparchus.CalculusFieldElement:
         """
             IEEE remainder operator.
         
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this - n × a where n is the closest integer to this/a
-        
-            IEEE remainder operator.
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.remainder` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 a (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): right hand side parameter of the operator
@@ -7972,32 +8078,12 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         ...
     @typing.overload
     def remainder(self, univariateDerivative1: 'UnivariateDerivative1') -> 'UnivariateDerivative1': ...
-    def rint(self) -> 'UnivariateDerivative1':
-        """
-            Get the whole number that is the nearest to the instance, or the even one if x is exactly half way between two integers.
-        
-            Returns:
-                a double number r such that r is an integer r - 0.5 ≤ this ≤ r + 0.5
-        
-        
-        """
-        ...
-    def rootN(self, int: int) -> 'UnivariateDerivative1':
-        """
-            N :sup:`th` root.
-        
-            Parameters:
-                n (int): order of the root
-        
-            Returns:
-                n :sup:`th` root of the instance
-        
-        
-        """
-        ...
     def scalb(self, int: int) -> 'UnivariateDerivative1':
         """
             Multiply the instance by a power of 2.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.scalb` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Parameters:
                 n (int): power of 2
@@ -8008,61 +8094,16 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         
         """
         ...
-    def sign(self) -> 'UnivariateDerivative1':
-        """
-            Compute the sign of the instance. The sign is -1 for negative numbers, +1 for positive numbers and 0 otherwise, for
-            Complex number, it is extended on the unit circle (equivalent to z/|z|, with special handling for 0 and NaN)
-        
-            Returns:
-                -1.0, -0.0, +0.0, +1.0 or NaN depending on sign of a
-        
-        
-        """
-        ...
-    def sin(self) -> 'UnivariateDerivative1':
-        """
-            Sine operation.
-        
-            Returns:
-                sin(this)
-        
-        
-        """
-        ...
-    def sinCos(self) -> org.hipparchus.util.FieldSinCos['UnivariateDerivative1']: ...
-    def sinh(self) -> 'UnivariateDerivative1':
-        """
-            Hyperbolic sine operation.
-        
-            Returns:
-                sinh(this)
-        
-        
-        """
-        ...
-    def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['UnivariateDerivative1']: ...
-    def sqrt(self) -> 'UnivariateDerivative1':
-        """
-            Square root.
-        
-            Returns:
-                square root of the instance
-        
-        
-        """
-        ...
     @typing.overload
-    def subtract(self, double: float) -> 'UnivariateDerivative1':
+    def subtract(self, double: float) -> org.hipparchus.CalculusFieldElement:
         """
-            '-' operator.
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this-a
-        
             Compute this - a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.subtract` in interface :class:`~org.hipparchus.FieldElement`
         
             Parameters:
                 a (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1`): element to subtract
@@ -8075,26 +8116,6 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         ...
     @typing.overload
     def subtract(self, univariateDerivative1: 'UnivariateDerivative1') -> 'UnivariateDerivative1': ...
-    def tan(self) -> 'UnivariateDerivative1':
-        """
-            Tangent operation.
-        
-            Returns:
-                tan(this)
-        
-        
-        """
-        ...
-    def tanh(self) -> 'UnivariateDerivative1':
-        """
-            Hyperbolic tangent operation.
-        
-            Returns:
-                tanh(this)
-        
-        
-        """
-        ...
     def taylor(self, double: float) -> float:
         """
             Evaluate Taylor expansion a univariate derivative.
@@ -8111,6 +8132,9 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
     def toDegrees(self) -> 'UnivariateDerivative1':
         """
             Convert radians to degrees, with error of less than 0.5 ULP
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.toDegrees` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Returns:
                 instance converted into degrees
@@ -8136,23 +8160,32 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
         """
             Convert degrees to radians, with error of less than 0.5 ULP
         
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.toRadians` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
             Returns:
                 instance converted into radians
         
         
         """
         ...
-    def ulp(self) -> 'UnivariateDerivative1':
+    def withValue(self, double: float) -> 'UnivariateDerivative1':
         """
-            Compute least significant bit (Unit in Last Position) for a number.
+            Create a new object with new value (zeroth-order derivative, as passed as input) and same derivatives of order one and
+            above.
         
-            The :code:`ulp` function is a step function, hence all its derivatives are 0.
+            This default implementation is there so that no API gets broken by the next release, which is not a major one. Custom
+            inheritors should probably overwrite it.
+        
+            Specified by:
+                :meth:`~org.hipparchus.analysis.differentiation.Derivative.withValue` in
+                interface :class:`~org.hipparchus.analysis.differentiation.Derivative`
+        
+            Parameters:
+                value (double): zeroth-order derivative of new represented function
         
             Returns:
-                ulp(this)
-        
-            Since:
-                2.0
+                new object with changed value
         
         
         """
@@ -8160,7 +8193,7 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1']):
 
 class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
     """
-    public class UnivariateDerivative2 extends :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`>
+    public classUnivariateDerivative2 extends :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`>
     
         Class representing both the value and the differentials of a function.
     
@@ -8184,13 +8217,15 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
             1.7
     
         Also see:
-            :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.Gradient`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`,
-            :class:`~org.hipparchus.analysis.differentiation.FieldGradient`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.Gradient`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2`
+              - :class:`~org.hipparchus.analysis.differentiation.FieldGradient`
+              - :meth:`~serialized`
     """
     PI: typing.ClassVar['UnivariateDerivative2'] = ...
     """
@@ -8210,8 +8245,6 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
     def abs(self) -> 'UnivariateDerivative2':
         """
             absolute value.
-        
-            Just another name for :meth:`~org.hipparchus.CalculusFieldElement.norm`
         
             Returns:
                 abs(this)
@@ -8240,16 +8273,8 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         """
         ...
     @typing.overload
-    def add(self, double: float) -> 'UnivariateDerivative2':
+    def add(self, double: float) -> org.hipparchus.CalculusFieldElement:
         """
-            '+' operator.
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this+a
-        
             Compute this + a.
         
             Parameters:
@@ -8327,16 +8352,6 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         
             Returns:
                 cubic root of the instance
-        
-        
-        """
-        ...
-    def ceil(self) -> 'UnivariateDerivative2':
-        """
-            Get the smallest whole number larger than instance.
-        
-            Returns:
-                ceil(this)
         
         
         """
@@ -8444,11 +8459,11 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
             univariate derivatives are considered equal if they have the same derivatives.
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two univariate derivatives are equal
@@ -8476,16 +8491,6 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         
         """
         ...
-    def floor(self) -> 'UnivariateDerivative2':
-        """
-            Get the largest whole number smaller than instance.
-        
-            Returns:
-                floor(this)
-        
-        
-        """
-        ...
     def getDerivative(self, int: int) -> float:
         """
             Get a derivative from the univariate derivative.
@@ -8495,23 +8500,11 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
                 class :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative`
         
             Parameters:
-                n (int): derivation order (must be between 0 and :meth:`~org.hipparchus.analysis.differentiation.Derivative.getOrder`, both
-                    inclusive)
+                n (int): derivation order (must be between 0 and :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder`,
+                    both inclusive)
         
             Returns:
                 n :sup:`th` derivative
-        
-        
-        """
-        ...
-    def getExponent(self) -> int:
-        """
-            Return the exponent of the instance, removing the bias.
-        
-            For double numbers of the form 2 :sup:`x` , the unbiased exponent is exactly x.
-        
-            Returns:
-                exponent for the instance, without bias
         
         
         """
@@ -8534,18 +8527,20 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
                 first derivative
         
             Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2.getValue`,
-                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2.getSecondDerivative`
+        
+                  - :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2.getValue`
+                  - :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2.getSecondDerivative`
+        
         
         
         """
         ...
     def getOrder(self) -> int:
         """
-            Get the derivation order.
+            Get the maximum derivation order.
         
             Returns:
-                derivation order
+                maximum derivation order
         
         
         """
@@ -8562,16 +8557,6 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         
         """
         ...
-    def getReal(self) -> float:
-        """
-            Get the real value of the number.
-        
-            Returns:
-                real value
-        
-        
-        """
-        ...
     def getSecondDerivative(self) -> float:
         """
             Get the second derivative.
@@ -8580,8 +8565,10 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
                 second derivative
         
             Also see:
-                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2.getValue`,
-                :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2.getFirstDerivative`
+        
+                  - :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2.getValue`
+                  - :meth:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2.getFirstDerivative`
+        
         
         
         """
@@ -8601,8 +8588,8 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
             Get a hashCode for the univariate derivative.
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object
@@ -8643,8 +8630,10 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -8658,8 +8647,10 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -8675,8 +8666,10 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -8692,8 +8685,10 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -8711,8 +8706,10 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -8730,8 +8727,10 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
         
         """
@@ -8860,7 +8859,7 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         """
         ...
     @typing.overload
-    def pow(self, double: float) -> 'UnivariateDerivative2':
+    def pow(self, t: org.hipparchus.CalculusFieldElement) -> org.hipparchus.CalculusFieldElement:
         """
             Compute a :sup:`x` where a is a double and x a :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`
         
@@ -8887,21 +8886,13 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
             Returns:
                 this :sup:`n`
         
-            Power operation.
-        
-            Parameters:
-                e (:class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2`): exponent
-        
-            Returns:
-                this :sup:`e`
-        
         
         """
         ...
     @typing.overload
-    def pow(self, int: int) -> 'UnivariateDerivative2': ...
+    def pow(self, double: float) -> 'UnivariateDerivative2': ...
     @typing.overload
-    def pow(self, univariateDerivative2: 'UnivariateDerivative2') -> 'UnivariateDerivative2': ...
+    def pow(self, int: int) -> 'UnivariateDerivative2': ...
     @typing.overload
     @staticmethod
     def pow(double: float, univariateDerivative2: 'UnivariateDerivative2') -> 'UnivariateDerivative2': ...
@@ -8916,16 +8907,8 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         """
         ...
     @typing.overload
-    def remainder(self, double: float) -> 'UnivariateDerivative2':
+    def remainder(self, double: float) -> org.hipparchus.CalculusFieldElement:
         """
-            IEEE remainder operator.
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
-        
-            Returns:
-                this - n × a where n is the closest integer to this/a
-        
             IEEE remainder operator.
         
             Parameters:
@@ -8939,16 +8922,6 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         ...
     @typing.overload
     def remainder(self, univariateDerivative2: 'UnivariateDerivative2') -> 'UnivariateDerivative2': ...
-    def rint(self) -> 'UnivariateDerivative2':
-        """
-            Get the whole number that is the nearest to the instance, or the even one if x is exactly half way between two integers.
-        
-            Returns:
-                a double number r such that r is an integer r - 0.5 ≤ this ≤ r + 0.5
-        
-        
-        """
-        ...
     def rootN(self, int: int) -> 'UnivariateDerivative2':
         """
             N :sup:`th` root.
@@ -8971,17 +8944,6 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         
             Returns:
                 this × 2 :sup:`n`
-        
-        
-        """
-        ...
-    def sign(self) -> 'UnivariateDerivative2':
-        """
-            Compute the sign of the instance. The sign is -1 for negative numbers, +1 for positive numbers and 0 otherwise, for
-            Complex number, it is extended on the unit circle (equivalent to z/|z|, with special handling for 0 and NaN)
-        
-            Returns:
-                -1.0, -0.0, +0.0, +1.0 or NaN depending on sign of a
         
         
         """
@@ -9018,17 +8980,19 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         
         """
         ...
-    @typing.overload
-    def subtract(self, double: float) -> 'UnivariateDerivative2':
+    def square(self) -> 'UnivariateDerivative2':
         """
-            '-' operator.
-        
-            Parameters:
-                a (double): right hand side parameter of the operator
+            Compute this × this.
         
             Returns:
-                this-a
+                a new element representing this × this
         
+        
+        """
+        ...
+    @typing.overload
+    def subtract(self, double: float) -> org.hipparchus.CalculusFieldElement:
+        """
             Compute this - a.
         
             Parameters:
@@ -9109,17 +9073,20 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         
         """
         ...
-    def ulp(self) -> 'UnivariateDerivative2':
+    def withValue(self, double: float) -> 'UnivariateDerivative2':
         """
-            Compute least significant bit (Unit in Last Position) for a number.
+            Description copied from interface: :meth:`~org.hipparchus.analysis.differentiation.Derivative.withValue`
+            Create a new object with new value (zeroth-order derivative, as passed as input) and same derivatives of order one and
+            above.
         
-            The :code:`ulp` function is a step function, hence all its derivatives are 0.
+            This default implementation is there so that no API gets broken by the next release, which is not a major one. Custom
+            inheritors should probably overwrite it.
+        
+            Parameters:
+                value (double): zeroth-order derivative of new represented function
         
             Returns:
-                ulp(this)
-        
-            Since:
-                2.0
+                new object with changed value
         
         
         """
@@ -9132,9 +9099,12 @@ class __module_protocol__(Protocol):
     DSCompiler: typing.Type[DSCompiler]
     DSFactory: typing.Type[DSFactory]
     Derivative: typing.Type[Derivative]
+    Derivative1: typing.Type[Derivative1]
     DerivativeStructure: typing.Type[DerivativeStructure]
+    DifferentialAlgebra: typing.Type[DifferentialAlgebra]
     FDSFactory: typing.Type[FDSFactory]
     FieldDerivative: typing.Type[FieldDerivative]
+    FieldDerivative1: typing.Type[FieldDerivative1]
     FieldDerivativeStructure: typing.Type[FieldDerivativeStructure]
     FieldGradient: typing.Type[FieldGradient]
     FieldGradientField: typing.Type[FieldGradientField]

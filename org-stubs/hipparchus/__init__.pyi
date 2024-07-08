@@ -29,14 +29,15 @@ import typing
 _Field__T = typing.TypeVar('_Field__T', bound='FieldElement')  # <T>
 class Field(typing.Generic[_Field__T]):
     """
-    public interface Field<T extends :class:`~org.hipparchus.FieldElement`<T>>
+    public interfaceField<T extends :class:`~org.hipparchus.FieldElement`<T>>
     
         Interface representing a `field <http://mathworld.wolfram.com/Field.html>`.
     
         Classes implementing this interface will often be singletons.
     
         Also see:
-            :class:`~org.hipparchus.FieldElement`
+    
+              - :class:`~org.hipparchus.FieldElement`
     """
     def getOne(self) -> _Field__T:
         """
@@ -69,12 +70,13 @@ class Field(typing.Generic[_Field__T]):
 _FieldElement__T = typing.TypeVar('_FieldElement__T', bound='FieldElement')  # <T>
 class FieldElement(typing.Generic[_FieldElement__T]):
     """
-    public interface FieldElement<T extends FieldElement<T>>
+    public interfaceFieldElement<T extends FieldElement<T>>
     
         Interface representing `field <http://mathworld.wolfram.com/Field.html>` elements.
     
         Also see:
-            :class:`~org.hipparchus.Field`
+    
+              - :class:`~org.hipparchus.Field`
     """
     def add(self, t: _FieldElement__T) -> _FieldElement__T: ...
     def divide(self, t: _FieldElement__T) -> _FieldElement__T: ...
@@ -119,7 +121,7 @@ class FieldElement(typing.Generic[_FieldElement__T]):
             Returns:
                 A new element representing n × this.
         
-        :class:`~org.hipparchus.FieldElement` multiply (:class:`~org.hipparchus.FieldElement` a) throws :class:`~org.hipparchus.exception.NullArgumentException`
+        :class:`~org.hipparchus.FieldElement` multiply(:class:`~org.hipparchus.FieldElement` a) throws :class:`~org.hipparchus.exception.NullArgumentException`
         
             Compute this × a.
         
@@ -153,7 +155,7 @@ class FieldElement(typing.Generic[_FieldElement__T]):
 _CalculusFieldElement__T = typing.TypeVar('_CalculusFieldElement__T', bound=FieldElement)  # <T>
 class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generic[_CalculusFieldElement__T]):
     """
-    public interface CalculusFieldElement<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.FieldElement`<T>
+    public interfaceCalculusFieldElement<T extends :class:`~org.hipparchus.FieldElement`<T>>extends :class:`~org.hipparchus.FieldElement`<T>
     
         Interface representing a `field <http://mathworld.wolfram.com/Field.html>` with calculus capabilities (sin, cos, ...).
     
@@ -161,13 +163,12 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
             1.7
     
         Also see:
-            :class:`~org.hipparchus.FieldElement`
+    
+              - :class:`~org.hipparchus.FieldElement`
     """
     def abs(self) -> _CalculusFieldElement__T:
         """
             absolute value.
-        
-            Just another name for :meth:`~org.hipparchus.CalculusFieldElement.norm`
         
             Returns:
                 abs(this)
@@ -196,7 +197,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         """
         ...
     @typing.overload
-    def add(self, double: float) -> _CalculusFieldElement__T:
+    def add(self, t: _CalculusFieldElement__T) -> _CalculusFieldElement__T:
         """
             '+' operator.
         
@@ -210,7 +211,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         """
         ...
     @typing.overload
-    def add(self, t: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
+    def add(self, double: float) -> _CalculusFieldElement__T: ...
     def asin(self) -> _CalculusFieldElement__T:
         """
             Arc sine operation.
@@ -280,7 +281,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         """
         ...
     @typing.overload
-    def copySign(self, double: float) -> _CalculusFieldElement__T:
+    def copySign(self, t: _CalculusFieldElement__T) -> _CalculusFieldElement__T:
         """
             Returns the instance with the sign of the argument. A NaN :code:`sign` argument is treated as positive.
         
@@ -302,7 +303,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         """
         ...
     @typing.overload
-    def copySign(self, t: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
+    def copySign(self, double: float) -> _CalculusFieldElement__T: ...
     def cos(self) -> _CalculusFieldElement__T:
         """
             Cosine operation.
@@ -333,6 +334,17 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         
             Returns:
                 this÷a
+        
+            Compute this ÷ a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                a (:class:`~org.hipparchus.CalculusFieldElement`): element to divide by
+        
+            Returns:
+                a new element representing this ÷ a
         
         
         """
@@ -431,7 +443,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         """
         ...
     @typing.overload
-    def linearCombination(self, double: float, t: _CalculusFieldElement__T, double2: float, t2: _CalculusFieldElement__T) -> _CalculusFieldElement__T:
+    def linearCombination(self, t: _CalculusFieldElement__T, t2: _CalculusFieldElement__T, t3: _CalculusFieldElement__T, t4: _CalculusFieldElement__T) -> _CalculusFieldElement__T:
         """
             Compute a linear combination.
         
@@ -445,8 +457,10 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -460,8 +474,10 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -477,8 +493,10 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -494,8 +512,10 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -513,8 +533,10 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -532,26 +554,28 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
         
         """
         ...
-    @typing.overload
-    def linearCombination(self, double: float, t: _CalculusFieldElement__T, double2: float, t2: _CalculusFieldElement__T, double3: float, t3: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
-    @typing.overload
-    def linearCombination(self, double: float, t: _CalculusFieldElement__T, double2: float, t2: _CalculusFieldElement__T, double3: float, t3: _CalculusFieldElement__T, double4: float, t4: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
-    @typing.overload
-    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], tArray: typing.Union[typing.List[_CalculusFieldElement__T], jpype.JArray]) -> _CalculusFieldElement__T: ...
-    @typing.overload
-    def linearCombination(self, t: _CalculusFieldElement__T, t2: _CalculusFieldElement__T, t3: _CalculusFieldElement__T, t4: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
     @typing.overload
     def linearCombination(self, t: _CalculusFieldElement__T, t2: _CalculusFieldElement__T, t3: _CalculusFieldElement__T, t4: _CalculusFieldElement__T, t5: _CalculusFieldElement__T, t6: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
     @typing.overload
     def linearCombination(self, t: _CalculusFieldElement__T, t2: _CalculusFieldElement__T, t3: _CalculusFieldElement__T, t4: _CalculusFieldElement__T, t5: _CalculusFieldElement__T, t6: _CalculusFieldElement__T, t7: _CalculusFieldElement__T, t8: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
     @typing.overload
     def linearCombination(self, tArray: typing.Union[typing.List[_CalculusFieldElement__T], jpype.JArray], tArray2: typing.Union[typing.List[_CalculusFieldElement__T], jpype.JArray]) -> _CalculusFieldElement__T: ...
+    @typing.overload
+    def linearCombination(self, double: float, t: _CalculusFieldElement__T, double2: float, t2: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
+    @typing.overload
+    def linearCombination(self, double: float, t: _CalculusFieldElement__T, double2: float, t2: _CalculusFieldElement__T, double3: float, t3: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
+    @typing.overload
+    def linearCombination(self, double: float, t: _CalculusFieldElement__T, double2: float, t2: _CalculusFieldElement__T, double3: float, t3: _CalculusFieldElement__T, double4: float, t4: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
+    @typing.overload
+    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], tArray: typing.Union[typing.List[_CalculusFieldElement__T], jpype.JArray]) -> _CalculusFieldElement__T: ...
     def log(self) -> _CalculusFieldElement__T:
         """
             Natural logarithm.
@@ -583,7 +607,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         """
         ...
     @typing.overload
-    def multiply(self, double: float) -> _CalculusFieldElement__T:
+    def multiply(self, t: _CalculusFieldElement__T) -> _CalculusFieldElement__T:
         """
             '×' operator.
         
@@ -593,13 +617,25 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
             Returns:
                 this×a
         
+            Compute n × this. Multiplication by an integer number is defined as the following sum \[ n \times \mathrm{this} =
+            \sum_{i=1}^n \mathrm{this} \]
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                n (int): Number of times :code:`this` must be added to itself.
+        
+            Returns:
+                A new element representing n × this.
+        
         
         """
         ...
     @typing.overload
-    def multiply(self, int: int) -> _CalculusFieldElement__T: ...
+    def multiply(self, double: float) -> _CalculusFieldElement__T: ...
     @typing.overload
-    def multiply(self, t: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
+    def multiply(self, int: int) -> _CalculusFieldElement__T: ...
     def newInstance(self, double: float) -> _CalculusFieldElement__T:
         """
             Create an instance corresponding to a constant real value.
@@ -627,7 +663,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         """
         ...
     @typing.overload
-    def pow(self, double: float) -> _CalculusFieldElement__T:
+    def pow(self, t: _CalculusFieldElement__T) -> _CalculusFieldElement__T:
         """
             Power operation.
         
@@ -645,7 +681,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
             Returns:
                 this :sup:`n`
         
-        :class:`~org.hipparchus.CalculusFieldElement` pow (:class:`~org.hipparchus.CalculusFieldElement` e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        :class:`~org.hipparchus.CalculusFieldElement` pow(:class:`~org.hipparchus.CalculusFieldElement` e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Power operation.
         
@@ -662,22 +698,9 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         """
         ...
     @typing.overload
-    def pow(self, int: int) -> _CalculusFieldElement__T: ...
+    def pow(self, double: float) -> _CalculusFieldElement__T: ...
     @typing.overload
-    def pow(self, t: _CalculusFieldElement__T) -> _CalculusFieldElement__T: ...
-    def reciprocal(self) -> _CalculusFieldElement__T:
-        """
-            Returns the multiplicative inverse of :code:`this` element.
-        
-            Specified by:
-                :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
-        
-            Returns:
-                the inverse of :code:`this`.
-        
-        
-        """
-        ...
+    def pow(self, int: int) -> _CalculusFieldElement__T: ...
     @typing.overload
     def remainder(self, double: float) -> _CalculusFieldElement__T:
         """
@@ -791,6 +814,19 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         
         """
         ...
+    def square(self) -> _CalculusFieldElement__T:
+        """
+            Compute this × this.
+        
+            Returns:
+                a new element representing this × this
+        
+            Since:
+                3.1
+        
+        
+        """
+        ...
     @typing.overload
     def subtract(self, double: float) -> _CalculusFieldElement__T:
         """
@@ -801,6 +837,17 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
         
             Returns:
                 this-a
+        
+            Compute this - a.
+        
+            Specified by:
+                :meth:`~org.hipparchus.FieldElement.subtract` in interface :class:`~org.hipparchus.FieldElement`
+        
+            Parameters:
+                a (:class:`~org.hipparchus.CalculusFieldElement`): element to subtract
+        
+            Returns:
+                a new element representing this - a
         
         
         """

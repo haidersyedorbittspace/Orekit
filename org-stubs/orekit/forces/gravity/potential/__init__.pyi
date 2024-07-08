@@ -1353,7 +1353,7 @@ class SphericalHarmonicsProvider(TideSystemProvider):
         Two interfaces are provided to distinguish between normalized and un-normalized coefficients:
         :class:`~org.orekit.forces.gravity.potential.NormalizedSphericalHarmonicsProvider` and
         :class:`~org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider`. To account for gravity
-        pertubations all providers are capable of providing the coefficients on specific dates, using the
+        perturbations all providers are capable of providing the coefficients on specific dates, using the
         :meth:`~org.orekit.forces.gravity.potential.NormalizedSphericalHarmonicsProvider.onDate` methods.
     
         Typical usage when evaluating the geopotential:
@@ -1361,7 +1361,7 @@ class SphericalHarmonicsProvider(TideSystemProvider):
         .. code-block: java
         
              NormalizedSphericalHarmonicsProvider provider = ...;
-             NormalizedShpericalHarmonics coeffs = provider.onDate(date);
+             NormalizedSphericalHarmonics coeffs = provider.onDate(date);
              double c20 = coeffs.getNormalizedCnm(2, 0);
          
     
@@ -1436,6 +1436,22 @@ class NormalizedSphericalHarmonicsProvider(SphericalHarmonicsProvider):
         Also see:
             :class:`~org.orekit.forces.gravity.potential.GravityFields`
     """
+    def getNormalizedC20(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+        """
+            Get the normalized coefficient of degree 2 and order 0 at a specific instance in time.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): of evaluation (may be null if model is not time-dependent)
+        
+            Returns:
+                normalized C20 on :code:`date`.
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
     def onDate(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'NormalizedSphericalHarmonicsProvider.NormalizedSphericalHarmonics':
         """
             Get the normalized spherical harmonic coefficients at a specific instance in time.
@@ -1506,6 +1522,22 @@ class UnnormalizedSphericalHarmonicsProvider(SphericalHarmonicsProvider):
         Also see:
             :class:`~org.orekit.forces.gravity.potential.GravityFields`
     """
+    def getUnnormalizedC20(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+        """
+            Get the un-normalized coefficient of degree 2 and order 0 at a specific instance in time.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): of evaluation (may be null if model is not time-dependent)
+        
+            Returns:
+                un-normalized C20 on :code:`date`.
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
     def onDate(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'UnnormalizedSphericalHarmonicsProvider.UnnormalizedSphericalHarmonics':
         """
             Get the un-normalized spherical harmonic coefficients at a specific instance in time.
