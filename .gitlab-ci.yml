@@ -38,7 +38,7 @@ flake8:
       codequality: gl-code-quality-report.json
     expire_in: 1 month
 
-test-and-coverage:
+test:
   stage: test
   image: python:$PYTHON_VERSION-bookworm
   parallel:
@@ -50,10 +50,23 @@ test-and-coverage:
     - python3 -m pip install .
     - cd test
     - python3 -m pytest PyhelpersTest.py # First test setup_orekit_data without the orekitdata library
-    - pip install git+https://gitlab.orekit.org/orekit/orekit-data.git
-    - python3 -m pytest --cov=orekit_jpype --cov-report term --cov-report xml:coverage.xml
+    - python3 -m pip install git+https://gitlab.orekit.org/orekit/orekit-data.git
+    - python3 -m pytest
     - cd ../tests-jvm
     - find . -name "*.py" -exec python3 -m pytest {} \;
+
+coverage:
+  stage: test
+  image: python:3.11-bookworm
+  script:
+    - source venv/bin/activate
+    - export JAVA_HOME=`python3 set_java_home.py`
+    - python3 -m pip install .
+    - cd test
+    - python3 -m pip install git+https://gitlab.orekit.org/orekit/orekit-data.git
+    - python3 -m pytest --cov --cov-report term --cov-report xml:coverage.xml
+
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
     reports:
       coverage_report:
