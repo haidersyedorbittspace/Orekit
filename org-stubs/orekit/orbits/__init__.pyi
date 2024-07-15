@@ -796,6 +796,9 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
     
         Since:
             9.0
+    
+        Also see:
+            :class:`~org.orekit.orbits.Orbit`
     """
     def addKeplerContribution(self, positionAngleType: 'PositionAngleType', t: _FieldOrbit__T, tArray: typing.Union[typing.List[_FieldOrbit__T], jpype.JArray]) -> None:
         """
@@ -874,12 +877,12 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
         ...
     def getEquinoctialExDot(self) -> _FieldOrbit__T:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -896,12 +899,12 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
         ...
     def getEquinoctialEyDot(self) -> _FieldOrbit__T:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -1718,23 +1721,23 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         ...
     def getEquinoctialEx(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector derivative.
+            Get the first component of the equinoctial eccentricity vector.
         
             Returns:
-                first component of the equinoctial eccentricity vector derivative
+                first component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialExDot(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
             Since:
                 9.0
@@ -1747,23 +1750,23 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         ...
     def getEquinoctialEy(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector derivative.
+            Get the second component of the equinoctial eccentricity vector.
         
             Returns:
-                second component of the equinoctial eccentricity vector derivative
+                second component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialEyDot(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
             Since:
                 9.0
@@ -3143,20 +3146,20 @@ class CartesianOrbit(Orbit):
         ...
     def getEquinoctialEx(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector derivative.
+            Get the first component of the equinoctial eccentricity vector.
         
             Specified by:
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEx` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector derivative
+                first component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialExDot(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
@@ -3165,7 +3168,7 @@ class CartesianOrbit(Orbit):
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialExDot` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
@@ -3175,20 +3178,20 @@ class CartesianOrbit(Orbit):
         ...
     def getEquinoctialEy(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector derivative.
+            Get the second component of the equinoctial eccentricity vector.
         
             Specified by:
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEy` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector derivative
+                second component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialEyDot(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
@@ -3197,7 +3200,7 @@ class CartesianOrbit(Orbit):
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEyDot` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
@@ -3772,20 +3775,20 @@ class CircularOrbit(Orbit, PositionAngleBased):
         ...
     def getEquinoctialEx(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector derivative.
+            Get the first component of the equinoctial eccentricity vector.
         
             Specified by:
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEx` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector derivative
+                first component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialExDot(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
@@ -3794,7 +3797,7 @@ class CircularOrbit(Orbit, PositionAngleBased):
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialExDot` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
@@ -3804,20 +3807,20 @@ class CircularOrbit(Orbit, PositionAngleBased):
         ...
     def getEquinoctialEy(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector derivative.
+            Get the second component of the equinoctial eccentricity vector.
         
             Specified by:
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEy` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector derivative
+                second component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialEyDot(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
@@ -3826,7 +3829,7 @@ class CircularOrbit(Orbit, PositionAngleBased):
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEyDot` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
@@ -4286,20 +4289,20 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         ...
     def getEquinoctialEx(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector derivative.
+            Get the first component of the equinoctial eccentricity vector.
         
             Specified by:
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEx` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector derivative
+                first component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialExDot(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
@@ -4308,7 +4311,7 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialExDot` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
@@ -4318,20 +4321,20 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         ...
     def getEquinoctialEy(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector derivative.
+            Get the second component of the equinoctial eccentricity vector.
         
             Specified by:
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEy` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector derivative
+                second component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialEyDot(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
@@ -4340,7 +4343,7 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEyDot` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
@@ -4785,7 +4788,7 @@ class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_F
         ...
     def getEquinoctialExDot(self) -> _FieldCartesianOrbit__T:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
@@ -4793,7 +4796,7 @@ class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_F
                 :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialExDot` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -4813,7 +4816,7 @@ class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_F
         ...
     def getEquinoctialEyDot(self) -> _FieldCartesianOrbit__T:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
@@ -4821,7 +4824,7 @@ class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_F
                 :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialEyDot` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -5349,7 +5352,7 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
         ...
     def getEquinoctialExDot(self) -> _FieldCircularOrbit__T:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
@@ -5357,7 +5360,7 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
                 :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialExDot` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -5377,7 +5380,7 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
         ...
     def getEquinoctialEyDot(self) -> _FieldCircularOrbit__T:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
@@ -5385,7 +5388,7 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
                 :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialEyDot` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -5828,7 +5831,7 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
         ...
     def getEquinoctialExDot(self) -> _FieldEquinoctialOrbit__T:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
@@ -5836,7 +5839,7 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
                 :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialExDot` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -5856,7 +5859,7 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
         ...
     def getEquinoctialEyDot(self) -> _FieldEquinoctialOrbit__T:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
@@ -5864,7 +5867,7 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
                 :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialEyDot` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -6359,7 +6362,7 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
         ...
     def getEquinoctialExDot(self) -> _FieldKeplerianOrbit__T:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
@@ -6367,7 +6370,7 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
                 :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialExDot` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -6387,7 +6390,7 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
         ...
     def getEquinoctialEyDot(self) -> _FieldKeplerianOrbit__T:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is null.
         
@@ -6395,7 +6398,7 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
                 :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialEyDot` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
         
         """
@@ -7024,20 +7027,20 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
         ...
     def getEquinoctialEx(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector derivative.
+            Get the first component of the equinoctial eccentricity vector.
         
             Specified by:
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEx` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector derivative
+                first component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialExDot(self) -> float:
         """
-            Get the first component of the equinoctial eccentricity vector.
+            Get the first component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
@@ -7046,7 +7049,7 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialExDot` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                first component of the equinoctial eccentricity vector
+                first component of the equinoctial eccentricity vector derivative
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
@@ -7056,20 +7059,20 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
         ...
     def getEquinoctialEy(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector derivative.
+            Get the second component of the equinoctial eccentricity vector.
         
             Specified by:
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEy` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector derivative
+                second component of the equinoctial eccentricity vector
         
         
         """
         ...
     def getEquinoctialEyDot(self) -> float:
         """
-            Get the second component of the equinoctial eccentricity vector.
+            Get the second component of the equinoctial eccentricity vector derivative.
         
             If the orbit was created without derivatives, the value returned is
             :meth:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
@@ -7078,7 +7081,7 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
                 :meth:`~org.orekit.orbits.Orbit.getEquinoctialEyDot` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                second component of the equinoctial eccentricity vector
+                second component of the equinoctial eccentricity vector derivative
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.hasDerivatives`

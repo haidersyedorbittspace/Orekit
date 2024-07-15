@@ -346,6 +346,50 @@ class IntervalEventTrigger(AbstractManeuverTriggers, typing.Generic[_IntervalEve
         
         """
         ...
+    _init_0__D = typing.TypeVar('_init_0__D', bound=org.hipparchus.CalculusFieldElement)  # <D>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__D], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__D]) -> None:
+        """
+            Initialization method called at propagation start.
+        
+            The default implementation does nothing.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.init` in
+                interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+        
+            Overrides:
+                :meth:`~org.orekit.forces.maneuvers.trigger.AbstractManeuverTriggers.init` in
+                class :class:`~org.orekit.forces.maneuvers.trigger.AbstractManeuverTriggers`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<D> initialState): initial spacecraft state (at the start of propagation).
+                target (:class:`~org.orekit.time.FieldAbsoluteDate`<D> target): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+        
+        """
+        ...
+    @typing.overload
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Initialization method called at propagation start.
+        
+            The default implementation does nothing.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers.init` in
+                interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggers`
+        
+            Overrides:
+                :meth:`~org.orekit.forces.maneuvers.trigger.AbstractManeuverTriggers.init` in
+                class :class:`~org.orekit.forces.maneuvers.trigger.AbstractManeuverTriggers`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial spacecraft state (at the start of propagation).
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+        """
+        ...
 
 _StartStopEventsTrigger__A = typing.TypeVar('_StartStopEventsTrigger__A', bound=org.orekit.propagation.events.AbstractDetector)  # <A>
 _StartStopEventsTrigger__O = typing.TypeVar('_StartStopEventsTrigger__O', bound=org.orekit.propagation.events.AbstractDetector)  # <O>

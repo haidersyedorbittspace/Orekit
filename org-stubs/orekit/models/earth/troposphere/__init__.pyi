@@ -2102,7 +2102,23 @@ class ModifiedSaastamoinenModel(TroposphericModel, DiscreteTroposphericModel):
         """
         ...
     @staticmethod
-    def getStandardModel() -> 'ModifiedSaastamoinenModel': ...
+    def getStandardModel() -> 'ModifiedSaastamoinenModel':
+        """
+            Create a new Saastamoinen model using a standard atmosphere model.
+        
+              - altitude: 0m
+              - temperature: 18 degree Celsius
+              - pressure: 1013.25 mbar
+              - humidity: 50%
+              - @link :class:`~org.orekit.models.earth.weather.water.Wang1988` model to compute water vapor pressure
+        
+        
+            Returns:
+                a Saastamoinen model with standard environmental values
+        
+        
+        """
+        ...
     _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
