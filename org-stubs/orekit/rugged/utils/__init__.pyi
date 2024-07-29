@@ -7,7 +7,6 @@ else:
 
 import java.io
 import java.util
-import jpype
 import org.hipparchus
 import org.hipparchus.analysis.differentiation
 import org.hipparchus.geometry.euclidean.threed
@@ -18,93 +17,6 @@ import org.orekit.utils
 import typing
 
 
-
-class AbsoluteDateArrayHandling:
-    """
-    public class AbsoluteDateArrayHandling extends :class:`~org.orekit.rugged.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        AbsoluteDateArrayHandling consist of additions to AbsoluteDate to handle arrays.
-    """
-    def __init__(self, absoluteDateArray: typing.Union[typing.List[org.orekit.time.AbsoluteDate], jpype.JArray]): ...
-    def durationFrom(self, absoluteDateArray: typing.Union[typing.List[org.orekit.time.AbsoluteDate], jpype.JArray]) -> typing.MutableSequence[float]:
-        """
-            Get array with durations between instances dates and corresponding given dates If instance dates = [date1, date2, ...,
-            daten] and argument datesForDuration = [d1, d2, ..., dn] then this function will return [date1 durationFrom d1, date2
-            durationFrom d2, ..., daten durationFrom dn]. If duration from from all arguments dates wants to be compute on each date
-            see :meth:`~org.orekit.rugged.utils.AbsoluteDateArrayHandling.multipleDurationFrom`.
-        
-            Parameters:
-                datesForDuration (org.orekit.time.AbsoluteDate[]): dates for which we want to compute the duration form instances dates. Warning must have same length as instance dates.
-        
-            Returns:
-                a array of double representing durations between instance dates and corresponding argument dates
-        
-        
-        """
-        ...
-    def getDates(self) -> typing.MutableSequence[org.orekit.time.AbsoluteDate]:
-        """
-            Get instance dates array.
-        
-            Returns:
-                dates array
-        
-        
-        """
-        ...
-    def multipleDurationFrom(self, absoluteDateArray: typing.Union[typing.List[org.orekit.time.AbsoluteDate], jpype.JArray]) -> typing.MutableSequence[typing.MutableSequence[float]]:
-        """
-            Get array with durations between instances dates and given dates If instance dates = [date1, date2, ..., daten] and
-            argument datesForDuration = [d1, d2, ..., dn] then this function will return a matrix [[date1 durationFrom d1, date1
-            durationFrom d2, ..., date1 durationFrom dn], [date2 durationFrom d1, date2 durationFrom d2, ..., date2 durationFrom
-            dn], [...] [daten durationFrom d1, daten durationFrom d2, ..., date1 durationFrom dn]]. If ones want to compute duration
-            from only 1 date corresponding to 1 instance date see
-            :meth:`~org.orekit.rugged.utils.AbsoluteDateArrayHandling.durationFrom`.
-        
-            Parameters:
-                datesForDuration (org.orekit.time.AbsoluteDate[]): dates for which we want to compute the duration form instances dates
-        
-            Returns:
-                a matrix of double representing durations from instance dates If instance dates = [date1, date2, ..., daten] each line
-                correspond to one date (for example date1 duration from all given dates in arguments (building the different columns))
-        
-        
-        """
-        ...
-    def multipleShiftedBy(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[typing.MutableSequence[org.orekit.time.AbsoluteDate]]:
-        """
-            Get time-shifted dates for several dates or several time shifts. If instance dates = [date1, date2, ..., daten] and
-            argument dts = [dts1, dts2, ..., dtsn] then this function will return a matrix [[date1 shiftedby dts1, date1 shiftedBy
-            dts2, ..., date1 shiftedBy dtsn], [date2 shiftedby dts1, date2 shiftedBy dts2, ..., date2 shiftedBy dtsn], [...] [daten
-            shiftedby dts1, daten shiftedBy dts2, ..., date1 shiftedBy dtsn]]. If ones want to apply only 1 time shift corresponding
-            to 1 date see :meth:`~org.orekit.rugged.utils.AbsoluteDateArrayHandling.shiftedBy`.
-        
-            Parameters:
-                dts (double[]): time shifts array in seconds we want to apply to dates
-        
-            Returns:
-                a matrix of new dates, shifted with respect to wanted time shifts. If instance dates = [date1, date2, ..., daten] each
-                line correspond to one date (for example date1 shiftedBy all timeshifts (building the different columns))
-        
-        
-        """
-        ...
-    def shiftedBy(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[org.orekit.time.AbsoluteDate]:
-        """
-            Get time-shifted dates for several dates and corresponding time shifts. If instance dates = [date1, date2, ..., daten]
-            and argument dts = [dts1, dts2, ..., dtsn] then this function will return [date1 shiftedby dts1, date2 shiftedBy dts2,
-            ..., daten shiftedBy dtsn]. If several time shift want to be applied on each date see
-            :meth:`~org.orekit.rugged.utils.AbsoluteDateArrayHandling.multipleShiftedBy`.
-        
-            Parameters:
-                dts (double[]): time shifts array in seconds we want to apply to corresponding dates. Warning, must be same length as dates.
-        
-            Returns:
-                an 1D array of new dates, shifted with respect to wanted corresponding time shifts.
-        
-        
-        """
-        ...
 
 _DerivativeGenerator__T = typing.TypeVar('_DerivativeGenerator__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
 class DerivativeGenerator(typing.Generic[_DerivativeGenerator__T]):
@@ -571,10 +483,10 @@ class SpacecraftToObservedBody(java.io.Serializable):
 
 class DSGenerator(DerivativeGenerator[org.hipparchus.analysis.differentiation.DerivativeStructure]):
     """
+    Deprecated. 
+    as of 2.2, replaced by :class:`~org.orekit.rugged.utils.DerivativeGenerator`
     public interface DSGenerator extends :class:`~org.orekit.rugged.utils.DerivativeGenerator`<org.hipparchus.analysis.differentiation.DerivativeStructure>
     
-        Deprecated.
-        as of 2.2, replaced by :class:`~org.orekit.rugged.utils.DerivativeGenerator`
         Generator for :code:`DerivativeStructure` instances from :code:`ParameterDriver`.
     
         Note that this interface is for Rugged library internal use only.
@@ -670,7 +582,6 @@ class MinSelector(Selector):
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.rugged.utils")``.
 
-    AbsoluteDateArrayHandling: typing.Type[AbsoluteDateArrayHandling]
     DSGenerator: typing.Type[DSGenerator]
     DerivativeGenerator: typing.Type[DerivativeGenerator]
     ExtendedEllipsoid: typing.Type[ExtendedEllipsoid]

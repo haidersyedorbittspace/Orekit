@@ -15,53 +15,9 @@ import typing
 
 
 
-class GaussMarkovGenerator:
-    """
-    public classGaussMarkovGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    
-        This class is a Gauss-Markov order 1 autoregressive process generator for scalars.
-    
-        Since:
-            3.1
-    """
-    def __init__(self, double: float, double2: float, randomGenerator: 'RandomGenerator'): ...
-    def getStationarySigma(self) -> float:
-        """
-            Get the standard deviation of the stationary process.
-        
-            Returns:
-                standard deviation of the stationary process
-        
-        
-        """
-        ...
-    def getTau(self) -> float:
-        """
-            Get the correlation time.
-        
-            Returns:
-                correlation time
-        
-        
-        """
-        ...
-    def next(self, double: float) -> float:
-        """
-            Generate next step in the autoregressive process.
-        
-            Parameters:
-                deltaT (double): time step since previous estimate (unused at first call)
-        
-            Returns:
-                a random scalar obeying autoregressive model
-        
-        
-        """
-        ...
-
 class NormalizedRandomGenerator:
     """
-    public interfaceNormalizedRandomGenerator
+    public interface NormalizedRandomGenerator
     
         This interface represent a normalized random generator for scalars. Normalized generator provide null mean and unit
         standard deviation scalars.
@@ -82,7 +38,7 @@ class NormalizedRandomGenerator:
 
 class RandomGenerator:
     """
-    public interfaceRandomGenerator
+    public interface RandomGenerator
     
         Interface for generators of random number sequences.
     """
@@ -184,7 +140,7 @@ class RandomGenerator:
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -213,7 +169,7 @@ class RandomGenerator:
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -252,7 +208,7 @@ class RandomGenerator:
 
 class RandomVectorGenerator:
     """
-    public interfaceRandomVectorGenerator
+    public interface RandomVectorGenerator
     
         This interface represents a random generator for whole vectors.
     """
@@ -269,8 +225,7 @@ class RandomVectorGenerator:
 
 class CorrelatedRandomVectorGenerator(RandomVectorGenerator):
     """
-    public classCorrelatedRandomVectorGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.RandomVectorGenerator`
+    public class CorrelatedRandomVectorGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.RandomVectorGenerator`
     
         A :class:`~org.hipparchus.random.RandomVectorGenerator` that generates vectors with with correlated components.
     
@@ -317,9 +272,7 @@ class CorrelatedRandomVectorGenerator(RandomVectorGenerator):
                 rank of the square matrix.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.random.CorrelatedRandomVectorGenerator.getRootMatrix`
-        
+                :meth:`~org.hipparchus.random.CorrelatedRandomVectorGenerator.getRootMatrix`
         
         
         """
@@ -333,9 +286,7 @@ class CorrelatedRandomVectorGenerator(RandomVectorGenerator):
                 root of the square matrix
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.random.CorrelatedRandomVectorGenerator.getRank`
-        
+                :meth:`~org.hipparchus.random.CorrelatedRandomVectorGenerator.getRank`
         
         
         """
@@ -358,8 +309,7 @@ class CorrelatedRandomVectorGenerator(RandomVectorGenerator):
 
 class GaussianRandomGenerator(NormalizedRandomGenerator):
     """
-    public classGaussianRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.NormalizedRandomGenerator`
+    public class GaussianRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.NormalizedRandomGenerator`
     
         This class is a gaussian normalized random generator for scalars.
     
@@ -383,14 +333,14 @@ class GaussianRandomGenerator(NormalizedRandomGenerator):
 
 class HaltonSequenceGenerator(RandomVectorGenerator):
     """
-    public classHaltonSequenceGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.RandomVectorGenerator`
+    public class HaltonSequenceGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.RandomVectorGenerator`
     
         Implementation of a Halton sequence.
     
         A Halton sequence is a low-discrepancy sequence generating points in the interval [0, 1] according to
     
         .. code-block: java
+        
         
            H(n) = d_0 / b + d_1 / b^2 .... d_j / b^j+1
         
@@ -412,9 +362,8 @@ class HaltonSequenceGenerator(RandomVectorGenerator):
     
     
         Also see:
-    
-              - `Halton sequence (Wikipedia) <http://en.wikipedia.org/wiki/Halton_sequence>`
-              - :class:`~org.hipparchus.random.https:.lirias.kuleuven.be.bitstream.123456789.131168.1.mcm2005_bartv.pdf`
+            `Halton sequence (Wikipedia) <http://en.wikipedia.org/wiki/Halton_sequence>`,
+            :class:`~org.hipparchus.random.https:.lirias.kuleuven.be.bitstream.123456789.131168.1.mcm2005_bartv.pdf`
     """
     @typing.overload
     def __init__(self, int: int): ...
@@ -449,15 +398,13 @@ class HaltonSequenceGenerator(RandomVectorGenerator):
 
 class RandomAdaptor(java.util.Random, RandomGenerator):
     """
-    public classRandomAdaptor extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
-    implements :class:`~org.hipparchus.random.RandomGenerator`
+    public class RandomAdaptor extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is` implements :class:`~org.hipparchus.random.RandomGenerator`
     
-        Extension of :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random` wrapping a
+        Extension of :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is` wrapping a
         :class:`~org.hipparchus.random.RandomGenerator`.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self, randomGenerator: RandomGenerator): ...
     def nextBoolean(self) -> bool:
@@ -465,14 +412,11 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
             Returns the next pseudorandom, uniformly distributed :code:`boolean` value from this random number generator's sequence.
         
             Specified by:
-                :code:`nextBoolean` in interface :code:`java.util.random.RandomGenerator`
-        
-            Specified by:
                 :meth:`~org.hipparchus.random.RandomGenerator.nextBoolean` in interface :class:`~org.hipparchus.random.RandomGenerator`
         
             Overrides:
-                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.nextBoolean` in
-                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
+                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.html?is` in
+                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is`
         
             Returns:
                 the next pseudorandom, uniformly distributed :code:`boolean` value from this random number generator's sequence
@@ -487,14 +431,11 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
             the length of the byte array.
         
             Specified by:
-                :code:`nextBytes` in interface :code:`java.util.random.RandomGenerator`
-        
-            Specified by:
                 :meth:`~org.hipparchus.random.RandomGenerator.nextBytes` in interface :class:`~org.hipparchus.random.RandomGenerator`
         
             Overrides:
-                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.nextBytes` in
-                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
+                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.html?is` in
+                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is`
         
             Parameters:
                 bytes (byte[]): the non-null byte array in which to put the random bytes
@@ -517,25 +458,17 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         
         """
         ...
-    @typing.overload
-    def nextDouble(self, double: float) -> float: ...
-    @typing.overload
-    def nextDouble(self, double: float, double2: float) -> float: ...
-    @typing.overload
     def nextDouble(self) -> float:
         """
             Returns the next pseudorandom, uniformly distributed :code:`double` value between :code:`0.0` and :code:`1.0` from this
             random number generator's sequence.
         
             Specified by:
-                :code:`nextDouble` in interface :code:`java.util.random.RandomGenerator`
-        
-            Specified by:
                 :meth:`~org.hipparchus.random.RandomGenerator.nextDouble` in interface :class:`~org.hipparchus.random.RandomGenerator`
         
             Overrides:
-                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.nextDouble` in
-                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
+                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.html?is` in
+                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is`
         
             Returns:
                 the next pseudorandom, uniformly distributed :code:`double` value between :code:`0.0` and :code:`1.0` from this random
@@ -544,25 +477,17 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         
         """
         ...
-    @typing.overload
-    def nextFloat(self, float: float) -> float: ...
-    @typing.overload
-    def nextFloat(self, float: float, float2: float) -> float: ...
-    @typing.overload
     def nextFloat(self) -> float:
         """
             Returns the next pseudorandom, uniformly distributed :code:`float` value between :code:`0.0` and :code:`1.0` from this
             random number generator's sequence.
         
             Specified by:
-                :code:`nextFloat` in interface :code:`java.util.random.RandomGenerator`
-        
-            Specified by:
                 :meth:`~org.hipparchus.random.RandomGenerator.nextFloat` in interface :class:`~org.hipparchus.random.RandomGenerator`
         
             Overrides:
-                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.nextFloat` in
-                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
+                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.html?is` in
+                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is`
         
             Returns:
                 the next pseudorandom, uniformly distributed :code:`float` value between :code:`0.0` and :code:`1.0` from this random
@@ -571,24 +496,18 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         
         """
         ...
-    @typing.overload
-    def nextGaussian(self, double: float, double2: float) -> float: ...
-    @typing.overload
     def nextGaussian(self) -> float:
         """
             Returns the next pseudorandom, Gaussian ("normally") distributed :code:`double` value with mean :code:`0.0` and standard
             deviation :code:`1.0` from this random number generator's sequence.
         
             Specified by:
-                :code:`nextGaussian` in interface :code:`java.util.random.RandomGenerator`
-        
-            Specified by:
                 :meth:`~org.hipparchus.random.RandomGenerator.nextGaussian` in
                 interface :class:`~org.hipparchus.random.RandomGenerator`
         
             Overrides:
-                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.nextGaussian` in
-                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
+                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.html?is` in
+                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is`
         
             Returns:
                 the next pseudorandom, Gaussian ("normally") distributed :code:`double` value with mean :code:`0.0` and standard
@@ -598,22 +517,17 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         """
         ...
     @typing.overload
-    def nextInt(self, int: int, int2: int) -> int: ...
-    @typing.overload
     def nextInt(self) -> int:
         """
             Returns the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence. All
             2 :sup:`32` possible :code:`int` values should be produced with (approximately) equal probability.
         
             Specified by:
-                :code:`nextInt` in interface :code:`java.util.random.RandomGenerator`
-        
-            Specified by:
                 :meth:`~org.hipparchus.random.RandomGenerator.nextInt` in interface :class:`~org.hipparchus.random.RandomGenerator`
         
             Overrides:
-                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.nextInt` in
-                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
+                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.html?is` in
+                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is`
         
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
@@ -627,14 +541,11 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
             (exclusive), drawn from this random number generator's sequence.
         
             Specified by:
-                :code:`nextInt` in interface :code:`java.util.random.RandomGenerator`
-        
-            Specified by:
                 :meth:`~org.hipparchus.random.RandomGenerator.nextInt` in interface :class:`~org.hipparchus.random.RandomGenerator`
         
             Overrides:
-                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.nextInt` in
-                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
+                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.html?is` in
+                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is`
         
             Parameters:
                 n (int): the bound on the random number to be returned. Must be positive.
@@ -643,13 +554,11 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
         ...
-    @typing.overload
-    def nextLong(self, long: int, long2: int) -> int: ...
     @typing.overload
     def nextLong(self) -> int:
         """
@@ -657,14 +566,11 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
             All 2 :sup:`64` possible :code:`long` values should be produced with (approximately) equal probability.
         
             Specified by:
-                :code:`nextLong` in interface :code:`java.util.random.RandomGenerator`
-        
-            Specified by:
                 :meth:`~org.hipparchus.random.RandomGenerator.nextLong` in interface :class:`~org.hipparchus.random.RandomGenerator`
         
             Overrides:
-                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.nextLong` in
-                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
+                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.html?is` in
+                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is`
         
             Returns:
                 the next pseudorandom, uniformly distributed :code:`long` value from this random number generator's sequence
@@ -676,9 +582,6 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         """
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
-        
-            Specified by:
-                :code:`nextLong` in interface :code:`java.util.random.RandomGenerator`
         
             Specified by:
                 :meth:`~org.hipparchus.random.RandomGenerator.nextLong` in interface :class:`~org.hipparchus.random.RandomGenerator`
@@ -737,8 +640,8 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
                 :meth:`~org.hipparchus.random.RandomGenerator.setSeed` in interface :class:`~org.hipparchus.random.RandomGenerator`
         
             Overrides:
-                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.setSeed` in
-                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random`
+                :meth:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random.html?is` in
+                class :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is`
         
             Parameters:
                 seed (long): the seed value
@@ -753,8 +656,7 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
 
 class SobolSequenceGenerator(RandomVectorGenerator):
     """
-    public classSobolSequenceGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.RandomVectorGenerator`
+    public class SobolSequenceGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.RandomVectorGenerator`
     
         Implementation of a Sobol sequence.
     
@@ -771,9 +673,8 @@ class SobolSequenceGenerator(RandomVectorGenerator):
     
     
         Also see:
-    
-              - `Sobol sequence (Wikipedia) <http://en.wikipedia.org/wiki/Sobol_sequence>`
-              - `Sobol sequence direction numbers <http://web.maths.unsw.edu.au/~fkuo/sobol/>`
+            `Sobol sequence (Wikipedia) <http://en.wikipedia.org/wiki/Sobol_sequence>`, `Sobol sequence direction numbers
+            <http://web.maths.unsw.edu.au/~fkuo/sobol/>`
     """
     @typing.overload
     def __init__(self, int: int): ...
@@ -808,8 +709,7 @@ class SobolSequenceGenerator(RandomVectorGenerator):
 
 class StableRandomGenerator(NormalizedRandomGenerator):
     """
-    public classStableRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.NormalizedRandomGenerator`
+    public class StableRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.NormalizedRandomGenerator`
     
     
         This class provides a stable normalized random generator. It samples from a stable distribution with location parameter
@@ -836,8 +736,7 @@ class StableRandomGenerator(NormalizedRandomGenerator):
 
 class SynchronizedRandomGenerator(RandomGenerator):
     """
-    public classSynchronizedRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.RandomGenerator`
+    public class SynchronizedRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.RandomGenerator`
     
         Any :class:`~org.hipparchus.random.RandomGenerator` implementation can be thread-safe if it is used through an instance
         of this class. This is achieved by enclosing calls to the methods of the actual generator inside the overridden
@@ -1041,8 +940,7 @@ class SynchronizedRandomGenerator(RandomGenerator):
 
 class UncorrelatedRandomVectorGenerator(RandomVectorGenerator):
     """
-    public classUncorrelatedRandomVectorGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.RandomVectorGenerator`
+    public class UncorrelatedRandomVectorGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.RandomVectorGenerator`
     
         A :class:`~org.hipparchus.random.RandomVectorGenerator` that generates vectors with uncorrelated components.
     
@@ -1070,8 +968,7 @@ class UncorrelatedRandomVectorGenerator(RandomVectorGenerator):
 
 class UniformRandomGenerator(NormalizedRandomGenerator):
     """
-    public classUniformRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.NormalizedRandomGenerator`
+    public class UniformRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.NormalizedRandomGenerator`
     
         This class implements a normalized uniform random generator.
     
@@ -1098,8 +995,7 @@ class UniformRandomGenerator(NormalizedRandomGenerator):
 
 class UnitSphereRandomVectorGenerator(RandomVectorGenerator):
     """
-    public classUnitSphereRandomVectorGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.RandomVectorGenerator`
+    public class UnitSphereRandomVectorGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.RandomVectorGenerator`
     
         Generate random vectors isotropically located on the surface of a sphere.
     """
@@ -1124,8 +1020,7 @@ class UnitSphereRandomVectorGenerator(RandomVectorGenerator):
 
 class AbstractWell(org.hipparchus.random.IntRandomGenerator, java.io.Serializable):
     """
-    public abstract classAbstractWell extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public abstract class AbstractWell extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         This abstract class implements the WELL class of pseudo-random number generator from François Panneton, Pierre L'Ecuyer
         and Makoto Matsumoto.
@@ -1137,9 +1032,7 @@ class AbstractWell(org.hipparchus.random.IntRandomGenerator, java.io.Serializabl
         <http://www.iro.umontreal.ca/~lecuyer/myftp/papers/wellrng-errata.txt>`.
     
         Also see:
-    
-              - `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`
-              - :meth:`~serialized`
+            `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`, :meth:`~serialized`
     """
     def nextInt(self) -> int:
         """
@@ -1150,7 +1043,7 @@ class AbstractWell(org.hipparchus.random.IntRandomGenerator, java.io.Serializabl
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`
+        public int nextInt (int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -1165,7 +1058,7 @@ class AbstractWell(org.hipparchus.random.IntRandomGenerator, java.io.Serializabl
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -1209,8 +1102,7 @@ class AbstractWell(org.hipparchus.random.IntRandomGenerator, java.io.Serializabl
 
 class ISAACRandom(org.hipparchus.random.IntRandomGenerator, java.io.Serializable):
     """
-    public classISAACRandom extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class ISAACRandom extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         A fast cryptographic pseudo-random number generator.
     
@@ -1222,9 +1114,8 @@ class ISAACRandom(org.hipparchus.random.IntRandomGenerator, java.io.Serializable
         This code is based (with minor changes and improvements) on the original implementation of the algorithm by Bob Jenkins.
     
         Also see:
-    
-              - ` ISAAC: a fast cryptographic pseudo-random number generator <http://burtleburtle.net/bob/rand/isaacafa.html>`
-              - :meth:`~serialized`
+            ` ISAAC: a fast cryptographic pseudo-random number generator <http://burtleburtle.net/bob/rand/isaacafa.html>`,
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1244,7 +1135,7 @@ class ISAACRandom(org.hipparchus.random.IntRandomGenerator, java.io.Serializable
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`
+        public int nextInt (int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -1259,7 +1150,7 @@ class ISAACRandom(org.hipparchus.random.IntRandomGenerator, java.io.Serializable
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -1302,15 +1193,13 @@ class ISAACRandom(org.hipparchus.random.IntRandomGenerator, java.io.Serializable
 
 class JDKRandomGenerator(org.hipparchus.random.IntRandomGenerator, java.io.Serializable):
     """
-    public classJDKRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class JDKRandomGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         A :class:`~org.hipparchus.random.RandomGenerator` adapter that delegates the random number generation to the standard
-        :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random` class.
+        :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.util.Random?is` class.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1342,7 +1231,7 @@ class JDKRandomGenerator(org.hipparchus.random.IntRandomGenerator, java.io.Seria
             Parameters:
                 bytes (byte[]): the non-null byte array in which to put the random bytes
         
-        public void nextBytes(byte[] bytes, int start, int len)
+        public void nextBytes (byte[] bytes, int start, int len)
         
             Generates random bytes and places them into a user-supplied byte array.
         
@@ -1444,7 +1333,7 @@ class JDKRandomGenerator(org.hipparchus.random.IntRandomGenerator, java.io.Seria
             Returns:
                 the next pseudorandom, uniformly distributed :code:`long` value from this random number generator's sequence
         
-        public long nextLong(long n)
+        public long nextLong (long n)
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -1504,8 +1393,7 @@ class JDKRandomGenerator(org.hipparchus.random.IntRandomGenerator, java.io.Seria
 
 class MersenneTwister(org.hipparchus.random.IntRandomGenerator, java.io.Serializable):
     """
-    public classMersenneTwister extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class MersenneTwister extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         This class implements a powerful pseudo-random number generator developed by Makoto Matsumoto and Takuji Nishimura
         during 1996-1997.
@@ -1547,8 +1435,7 @@ class MersenneTwister(org.hipparchus.random.IntRandomGenerator, java.io.Serializ
             THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.**
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1570,7 +1457,7 @@ class MersenneTwister(org.hipparchus.random.IntRandomGenerator, java.io.Serializ
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`
+        public int nextInt (int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -1585,7 +1472,7 @@ class MersenneTwister(org.hipparchus.random.IntRandomGenerator, java.io.Serializ
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -1632,14 +1519,12 @@ class MersenneTwister(org.hipparchus.random.IntRandomGenerator, java.io.Serializ
 
 class RandomDataGenerator(org.hipparchus.random.ForwardingRandomGenerator, RandomGenerator, java.io.Serializable):
     """
-    public classRandomDataGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.random.RandomGenerator`, :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class RandomDataGenerator extends :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.random.RandomGenerator`, :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         A class for generating random data.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1763,7 +1648,7 @@ class RandomDataGenerator(org.hipparchus.random.ForwardingRandomGenerator, Rando
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n)
+        public int nextInt (int n)
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -1903,7 +1788,7 @@ class RandomDataGenerator(org.hipparchus.random.ForwardingRandomGenerator, Rando
 
 class Well1024a(AbstractWell):
     """
-    public classWell1024a extends :class:`~org.hipparchus.random.AbstractWell`
+    public class Well1024a extends :class:`~org.hipparchus.random.AbstractWell`
     
         This class implements the WELL1024a pseudo-random number generator from François Panneton, Pierre L'Ecuyer and Makoto
         Matsumoto.
@@ -1914,9 +1799,7 @@ class Well1024a(AbstractWell):
         <http://www.iro.umontreal.ca/~lecuyer/myftp/papers/wellrng-errata.txt>`.
     
         Also see:
-    
-              - `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`
-              - :meth:`~serialized`
+            `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1938,7 +1821,7 @@ class Well1024a(AbstractWell):
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`
+        public int nextInt (int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -1953,7 +1836,7 @@ class Well1024a(AbstractWell):
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -1961,7 +1844,7 @@ class Well1024a(AbstractWell):
 
 class Well19937a(AbstractWell):
     """
-    public classWell19937a extends :class:`~org.hipparchus.random.AbstractWell`
+    public class Well19937a extends :class:`~org.hipparchus.random.AbstractWell`
     
         This class implements the WELL19937a pseudo-random number generator from François Panneton, Pierre L'Ecuyer and Makoto
         Matsumoto.
@@ -1972,9 +1855,7 @@ class Well19937a(AbstractWell):
         <http://www.iro.umontreal.ca/~lecuyer/myftp/papers/wellrng-errata.txt>`.
     
         Also see:
-    
-              - `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`
-              - :meth:`~serialized`
+            `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1996,7 +1877,7 @@ class Well19937a(AbstractWell):
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`
+        public int nextInt (int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -2011,7 +1892,7 @@ class Well19937a(AbstractWell):
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -2019,7 +1900,7 @@ class Well19937a(AbstractWell):
 
 class Well19937c(AbstractWell):
     """
-    public classWell19937c extends :class:`~org.hipparchus.random.AbstractWell`
+    public class Well19937c extends :class:`~org.hipparchus.random.AbstractWell`
     
         This class implements the WELL19937c pseudo-random number generator from François Panneton, Pierre L'Ecuyer and Makoto
         Matsumoto.
@@ -2030,9 +1911,7 @@ class Well19937c(AbstractWell):
         <http://www.iro.umontreal.ca/~lecuyer/myftp/papers/wellrng-errata.txt>`.
     
         Also see:
-    
-              - `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`
-              - :meth:`~serialized`
+            `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -2054,7 +1933,7 @@ class Well19937c(AbstractWell):
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`
+        public int nextInt (int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -2069,7 +1948,7 @@ class Well19937c(AbstractWell):
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -2077,7 +1956,7 @@ class Well19937c(AbstractWell):
 
 class Well44497a(AbstractWell):
     """
-    public classWell44497a extends :class:`~org.hipparchus.random.AbstractWell`
+    public class Well44497a extends :class:`~org.hipparchus.random.AbstractWell`
     
         This class implements the WELL44497a pseudo-random number generator from François Panneton, Pierre L'Ecuyer and Makoto
         Matsumoto.
@@ -2088,9 +1967,7 @@ class Well44497a(AbstractWell):
         <http://www.iro.umontreal.ca/~lecuyer/myftp/papers/wellrng-errata.txt>`.
     
         Also see:
-    
-              - `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`
-              - :meth:`~serialized`
+            `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -2112,7 +1989,7 @@ class Well44497a(AbstractWell):
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`
+        public int nextInt (int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -2127,7 +2004,7 @@ class Well44497a(AbstractWell):
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -2135,7 +2012,7 @@ class Well44497a(AbstractWell):
 
 class Well44497b(AbstractWell):
     """
-    public classWell44497b extends :class:`~org.hipparchus.random.AbstractWell`
+    public class Well44497b extends :class:`~org.hipparchus.random.AbstractWell`
     
         This class implements the WELL44497b pseudo-random number generator from François Panneton, Pierre L'Ecuyer and Makoto
         Matsumoto.
@@ -2146,9 +2023,7 @@ class Well44497b(AbstractWell):
         <http://www.iro.umontreal.ca/~lecuyer/myftp/papers/wellrng-errata.txt>`.
     
         Also see:
-    
-              - `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`
-              - :meth:`~serialized`
+            `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -2170,7 +2045,7 @@ class Well44497b(AbstractWell):
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`
+        public int nextInt (int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -2185,7 +2060,7 @@ class Well44497b(AbstractWell):
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -2193,7 +2068,7 @@ class Well44497b(AbstractWell):
 
 class Well512a(AbstractWell):
     """
-    public classWell512a extends :class:`~org.hipparchus.random.AbstractWell`
+    public class Well512a extends :class:`~org.hipparchus.random.AbstractWell`
     
         This class implements the WELL512a pseudo-random number generator from François Panneton, Pierre L'Ecuyer and Makoto
         Matsumoto.
@@ -2204,9 +2079,7 @@ class Well512a(AbstractWell):
         <http://www.iro.umontreal.ca/~lecuyer/myftp/papers/wellrng-errata.txt>`.
     
         Also see:
-    
-              - `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`
-              - :meth:`~serialized`
+            `WELL Random number generator <http://www.iro.umontreal.ca/~panneton/WELLRNG.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -2228,7 +2101,7 @@ class Well512a(AbstractWell):
             Returns:
                 the next pseudorandom, uniformly distributed :code:`int` value from this random number generator's sequence
         
-        public int nextInt(int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`
+        public int nextInt (int n) throws :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`
         
             Returns a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and the specified value
             (exclusive), drawn from this random number generator's sequence.
@@ -2243,7 +2116,7 @@ class Well512a(AbstractWell):
                 a pseudorandom, uniformly distributed :code:`int` value between 0 (inclusive) and n (exclusive).
         
             Raises:
-                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if n is not positive.
+                :class:`~org.hipparchus.random.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if n is not positive.
         
         
         """
@@ -2260,7 +2133,6 @@ class __module_protocol__(Protocol):
     AbstractWell: typing.Type[AbstractWell]
     CorrelatedRandomVectorGenerator: typing.Type[CorrelatedRandomVectorGenerator]
     ForwardingRandomGenerator: typing.Type[ForwardingRandomGenerator]
-    GaussMarkovGenerator: typing.Type[GaussMarkovGenerator]
     GaussianRandomGenerator: typing.Type[GaussianRandomGenerator]
     HaltonSequenceGenerator: typing.Type[HaltonSequenceGenerator]
     ISAACRandom: typing.Type[ISAACRandom]

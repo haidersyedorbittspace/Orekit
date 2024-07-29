@@ -17,8 +17,7 @@ import typing
 
 class GeometricMean(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, org.hipparchus.stat.descriptive.AggregatableStatistic['GeometricMean'], java.io.Serializable):
     """
-    public classGeometricMean extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
-    implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.moment.GeometricMean`>, :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class GeometricMean extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.moment.GeometricMean`>, :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Returns the ` geometric mean <http://www.xycoon.com/geometric_mean.htm>` of the available values.
     
@@ -37,8 +36,7 @@ class GeometricMean(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateS
         synchronized externally.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -162,8 +160,7 @@ class GeometricMean(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateS
 
 class Kurtosis(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, java.io.Serializable):
     """
-    public classKurtosis extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
-    implements :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class Kurtosis extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Computes the Kurtosis of the available values.
     
@@ -182,8 +179,7 @@ class Kurtosis(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatis
         synchronized externally.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -288,8 +284,7 @@ class Kurtosis(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatis
 
 class Mean(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, org.hipparchus.stat.descriptive.AggregatableStatistic['Mean'], org.hipparchus.stat.descriptive.WeightedEvaluation, java.io.Serializable):
     """
-    public classMean extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
-    implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.moment.Mean`>, :class:`~org.hipparchus.stat.descriptive.WeightedEvaluation`, :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class Mean extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.moment.Mean`>, :class:`~org.hipparchus.stat.descriptive.WeightedEvaluation`, :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Computes the arithmetic mean of a set of values. Uses the definitional formula:
     
@@ -322,8 +317,7 @@ class Mean(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic,
         synchronized externally.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -454,8 +448,7 @@ class Mean(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic,
 
 class SemiVariance(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, java.io.Serializable):
     """
-    public classSemiVariance extends :class:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic`
-    implements :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class SemiVariance extends :class:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Computes the semivariance of a set of values with respect to a given cutoff value.
     
@@ -481,8 +474,7 @@ class SemiVariance(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, 
         ensure correct results.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     UPSIDE_VARIANCE: typing.ClassVar['SemiVariance.Direction'] = ...
     """
@@ -603,8 +595,7 @@ class SemiVariance(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, 
 
 class Skewness(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, java.io.Serializable):
     """
-    public classSkewness extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
-    implements :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class Skewness extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Computes the skewness of the available values.
     
@@ -623,8 +614,7 @@ class Skewness(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatis
         synchronized externally.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -731,8 +721,7 @@ class Skewness(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatis
 
 class StandardDeviation(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, java.io.Serializable):
     """
-    public classStandardDeviation extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
-    implements :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class StandardDeviation extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Computes the sample standard deviation.
     
@@ -749,8 +738,7 @@ class StandardDeviation(org.hipparchus.stat.descriptive.AbstractStorelessUnivari
         synchronized externally.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -883,8 +871,7 @@ class StandardDeviation(org.hipparchus.stat.descriptive.AbstractStorelessUnivari
 
 class Variance(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, org.hipparchus.stat.descriptive.AggregatableStatistic['Variance'], org.hipparchus.stat.descriptive.WeightedEvaluation, java.io.Serializable):
     """
-    public classVariance extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
-    implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.moment.Variance`>, :class:`~org.hipparchus.stat.descriptive.WeightedEvaluation`, :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class Variance extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.moment.Variance`>, :class:`~org.hipparchus.stat.descriptive.WeightedEvaluation`, :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Computes the variance of the available values. By default, the unbiased "sample variance" definitional formula is used:
     
@@ -917,8 +904,7 @@ class Variance(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatis
         synchronized externally.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1096,8 +1082,7 @@ class ThirdMoment: ...
 
 class SecondMoment(FirstMoment, org.hipparchus.stat.descriptive.AggregatableStatistic['SecondMoment'], java.io.Serializable):
     """
-    public classSecondMoment extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
-    implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.moment.SecondMoment`>, :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class SecondMoment extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.moment.SecondMoment`>, :class:`~org.hipparchus.stat.descriptive.moment.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Computes a statistic related to the Second Central Moment. Specifically, what is computed is the sum of squared
         deviations from the sample mean.
@@ -1121,8 +1106,7 @@ class SecondMoment(FirstMoment, org.hipparchus.stat.descriptive.AggregatableStat
         synchronized externally.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1146,7 +1130,7 @@ class SecondMoment(FirstMoment, org.hipparchus.stat.descriptive.AggregatableStat
             Aggregates the results of the provided instance into this instance.
         
             Parameters:
-                other (org.hipparchus.stat.descriptive.moment.FirstMoment): the instance to aggregate from
+                other (:class:`~org.hipparchus.stat.descriptive.moment.https:.www.hipparchus.org.hipparchus`): the instance to aggregate from
         
         
         """

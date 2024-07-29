@@ -16,7 +16,7 @@ import typing
 _KalmanFilter__T = typing.TypeVar('_KalmanFilter__T', bound='Measurement')  # <T>
 class KalmanFilter(typing.Generic[_KalmanFilter__T]):
     """
-    public interfaceKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>
+    public interface KalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>
     
         Interface representing a Kalman filter.
     
@@ -47,7 +47,7 @@ class KalmanFilter(typing.Generic[_KalmanFilter__T]):
 
 class Measurement:
     """
-    public interfaceMeasurement
+    public interface Measurement
     
         Interface defining a measurement on process.
     
@@ -87,7 +87,7 @@ class Measurement:
 
 class ProcessEstimate:
     """
-    public classProcessEstimate extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class ProcessEstimate extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Holder for process state and covariance.
     
@@ -191,8 +191,7 @@ class ProcessEstimate:
 _AbstractKalmanFilter__T = typing.TypeVar('_AbstractKalmanFilter__T', bound=Measurement)  # <T>
 class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generic[_AbstractKalmanFilter__T]):
     """
-    public abstract classAbstractKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.filtering.kalman.KalmanFilter`<T>
+    public abstract class AbstractKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.filtering.kalman.KalmanFilter`<T>
     
         Shared parts between linear and non-linear Kalman filters.
     

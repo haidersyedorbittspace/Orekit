@@ -1285,7 +1285,7 @@ class IonosphereKlobucharMessage(IonosphereBaseMessage):
                 α coefficients (s/radⁿ)
         
             Also see:
-                :code:`S_PER_SC_N`
+                :meth:`~org.orekit.files.rinex.navigation.IonosphereKlobucharMessage.S_PER_SC_N`
         
         
         """
@@ -1301,7 +1301,7 @@ class IonosphereKlobucharMessage(IonosphereBaseMessage):
                 β coefficients (s/radⁿ)
         
             Also see:
-                :code:`S_PER_SC_N`
+                :meth:`~org.orekit.files.rinex.navigation.IonosphereKlobucharMessage.S_PER_SC_N`
         
         
         """
@@ -1328,7 +1328,7 @@ class IonosphereKlobucharMessage(IonosphereBaseMessage):
                 alphaI (double): α coefficient to set (s/radⁿ)
         
             Also see:
-                :code:`S_PER_SC_N`
+                :meth:`~org.orekit.files.rinex.navigation.IonosphereKlobucharMessage.S_PER_SC_N`
         
         
         """
@@ -1345,7 +1345,7 @@ class IonosphereKlobucharMessage(IonosphereBaseMessage):
                 betaI (double): β coefficient to set (s/radⁿ)
         
             Also see:
-                :code:`S_PER_SC_N`
+                :meth:`~org.orekit.files.rinex.navigation.IonosphereKlobucharMessage.S_PER_SC_N`
         
         
         """

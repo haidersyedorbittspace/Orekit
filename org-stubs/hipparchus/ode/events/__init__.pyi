@@ -17,7 +17,7 @@ import typing
 
 class Action(java.lang.Enum['Action']):
     """
-    public enumAction extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.ode.events.Action`>
+    public enum Action extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.ode.events.Action`>
     
         Enumerate for actions to be performed when an event occurs during ODE integration.
     """
@@ -38,14 +38,14 @@ class Action(java.lang.Enum['Action']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
+                :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -53,7 +53,15 @@ class Action(java.lang.Enum['Action']):
     @staticmethod
     def values() -> typing.MutableSequence['Action']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared.
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            
+            for (Action c : Action.values())
+                System.out.println(c);
+            
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -64,7 +72,7 @@ class Action(java.lang.Enum['Action']):
 
 class AdaptableInterval:
     """
-    :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface`public interfaceAdaptableInterval
+    :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface AdaptableInterval
     
         This interface represents an event checking interval that depends on state.
     
@@ -72,8 +80,7 @@ class AdaptableInterval:
             3.0
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.events.ODEEventDetector`
+            :class:`~org.hipparchus.ode.events.ODEEventDetector`
     """
     def currentInterval(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative) -> float:
         """
@@ -91,7 +98,7 @@ class AdaptableInterval:
 
 class EventOccurrence:
     """
-    public classEventOccurrence extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class EventOccurrence extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class to hold the data related to an event occurrence that is needed to decide how to modify integration.
     
@@ -132,7 +139,7 @@ class EventOccurrence:
 
 class EventState:
     """
-    public interfaceEventState
+    public interface EventState
     
         This interface handles the state for either one :class:`~org.hipparchus.ode.events.ODEEventHandler` or one
         :class:`~org.hipparchus.ode.events.ODEStepEndHandler` during integration steps.
@@ -187,7 +194,7 @@ class EventState:
 _FieldAdaptableInterval__T = typing.TypeVar('_FieldAdaptableInterval__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAdaptableInterval(typing.Generic[_FieldAdaptableInterval__T]):
     """
-    :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface`public interfaceFieldAdaptableInterval<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
+    :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface FieldAdaptableInterval<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents an event checking interval that depends on state.
     
@@ -195,15 +202,14 @@ class FieldAdaptableInterval(typing.Generic[_FieldAdaptableInterval__T]):
             3.0
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.events.ODEEventDetector`
+            :class:`~org.hipparchus.ode.events.ODEEventDetector`
     """
     def currentInterval(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldAdaptableInterval__T]) -> float: ...
 
 _FieldEventOccurrence__T = typing.TypeVar('_FieldEventOccurrence__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEventOccurrence(typing.Generic[_FieldEventOccurrence__T]):
     """
-    public classFieldEventOccurrence<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FieldEventOccurrence<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class to hold the data related to an event occurrence that is needed to decide how to modify integration.
     """
@@ -233,7 +239,7 @@ class FieldEventOccurrence(typing.Generic[_FieldEventOccurrence__T]):
 _FieldEventState__T = typing.TypeVar('_FieldEventState__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEventState(typing.Generic[_FieldEventState__T]):
     """
-    public interfaceFieldEventState<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
+    public interface FieldEventState<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface handles the state for either one :class:`~org.hipparchus.ode.events.FieldODEEventHandler` or one
         :class:`~org.hipparchus.ode.events.FieldODEStepEndHandler` during integration steps.
@@ -258,7 +264,7 @@ class FieldEventState(typing.Generic[_FieldEventState__T]):
 _FieldODEEventDetector__T = typing.TypeVar('_FieldODEEventDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEEventDetector(typing.Generic[_FieldODEEventDetector__T]):
     """
-    public interfaceFieldODEEventDetector<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
+    public interface FieldODEEventDetector<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents a handler for discrete events triggered during ODE integration.
     
@@ -285,8 +291,7 @@ class FieldODEEventDetector(typing.Generic[_FieldODEEventDetector__T]):
             3.0
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.events.package`
+            :class:`~org.hipparchus.ode.events.package`
     """
     def g(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEEventDetector__T]) -> _FieldODEEventDetector__T: ...
     def getHandler(self) -> 'FieldODEEventHandler'[_FieldODEEventDetector__T]: ...
@@ -307,7 +312,7 @@ class FieldODEEventDetector(typing.Generic[_FieldODEEventDetector__T]):
 _FieldODEEventHandler__T = typing.TypeVar('_FieldODEEventHandler__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEEventHandler(typing.Generic[_FieldODEEventHandler__T]):
     """
-    public interfaceFieldODEEventHandler<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
+    public interface FieldODEEventHandler<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents a handler for discrete events triggered during ODE integration.
     
@@ -331,8 +336,7 @@ class FieldODEEventHandler(typing.Generic[_FieldODEEventHandler__T]):
         custom handlers.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.events.package`
+            :class:`~org.hipparchus.ode.events.package`
     """
     def eventOccurred(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEEventHandler__T], fieldODEEventDetector: FieldODEEventDetector[_FieldODEEventHandler__T], boolean: bool) -> Action: ...
     def init(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEEventHandler__T], t: _FieldODEEventHandler__T, fieldODEEventDetector: FieldODEEventDetector[_FieldODEEventHandler__T]) -> None: ...
@@ -341,7 +345,7 @@ class FieldODEEventHandler(typing.Generic[_FieldODEEventHandler__T]):
 _FieldODEStepEndHandler__T = typing.TypeVar('_FieldODEStepEndHandler__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEStepEndHandler(typing.Generic[_FieldODEStepEndHandler__T]):
     """
-    public interfaceFieldODEStepEndHandler<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
+    public interface FieldODEStepEndHandler<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents a handler for discrete events triggered during ODE integration at each step end.
     
@@ -349,8 +353,7 @@ class FieldODEStepEndHandler(typing.Generic[_FieldODEStepEndHandler__T]):
             3.0
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.events.package`
+            :class:`~org.hipparchus.ode.events.package`
     """
     def init(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEStepEndHandler__T], t: _FieldODEStepEndHandler__T) -> None: ...
     def resetState(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEStepEndHandler__T]) -> org.hipparchus.ode.FieldODEState[_FieldODEStepEndHandler__T]: ...
@@ -358,7 +361,7 @@ class FieldODEStepEndHandler(typing.Generic[_FieldODEStepEndHandler__T]):
 
 class FilterType(java.lang.Enum['FilterType']):
     """
-    public enumFilterType extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.ode.events.FilterType`>
+    public enum FilterType extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.ode.events.FilterType`>
     
         Enumerate for :class:`~org.hipparchus.ode.events.EventSlopeFilter`.
     """
@@ -376,14 +379,14 @@ class FilterType(java.lang.Enum['FilterType']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
+                :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -391,7 +394,15 @@ class FilterType(java.lang.Enum['FilterType']):
     @staticmethod
     def values() -> typing.MutableSequence['FilterType']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared.
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            
+            for (FilterType c : FilterType.values())
+                System.out.println(c);
+            
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -402,7 +413,7 @@ class FilterType(java.lang.Enum['FilterType']):
 
 class ODEEventDetector:
     """
-    public interfaceODEEventDetector
+    public interface ODEEventDetector
     
         This interface represents a detector for discrete events triggered during ODE integration.
     
@@ -428,8 +439,7 @@ class ODEEventDetector:
             3.0
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.events.package`
+            :class:`~org.hipparchus.ode.events.package`
     """
     def g(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative) -> float:
         """
@@ -469,9 +479,7 @@ class ODEEventDetector:
                 value of the g switching function
         
             Also see:
-        
-                  - :class:`~org.hipparchus.ode.events.package`
-        
+                :class:`~org.hipparchus.ode.events.package`
         
         
         """
@@ -526,7 +534,7 @@ class ODEEventDetector:
 
 class ODEEventHandler:
     """
-    public interfaceODEEventHandler
+    public interface ODEEventHandler
     
         This interface represents a handler for discrete events triggered during ODE integration.
     
@@ -552,8 +560,7 @@ class ODEEventHandler:
             3.0
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.events.package`
+            :class:`~org.hipparchus.ode.events.package`
     """
     def eventOccurred(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEEventDetector: ODEEventDetector, boolean: bool) -> Action:
         """
@@ -639,7 +646,7 @@ class ODEEventHandler:
 
 class ODEStepEndHandler:
     """
-    public interfaceODEStepEndHandler
+    public interface ODEStepEndHandler
     
         This interface represents a handler for discrete events triggered during ODE integration at each step end.
     
@@ -647,8 +654,7 @@ class ODEStepEndHandler:
             3.0
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.events.package`
+            :class:`~org.hipparchus.ode.events.package`
     """
     def init(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, double: float) -> None:
         """
@@ -731,8 +737,7 @@ _AbstractFieldODEDetector__T = typing.TypeVar('_AbstractFieldODEDetector__T', bo
 _AbstractFieldODEDetector__E = typing.TypeVar('_AbstractFieldODEDetector__E', bound=org.hipparchus.CalculusFieldElement)  # <E>
 class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__E], typing.Generic[_AbstractFieldODEDetector__T, _AbstractFieldODEDetector__E]):
     """
-    public abstract classAbstractFieldODEDetector<T extends AbstractFieldODEDetector<T,E>,E extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<E>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.events.FieldODEEventDetector`<E>
+    public abstract class AbstractFieldODEDetector<T extends AbstractFieldODEDetector<T, E>, E extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<E>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.events.FieldODEEventDetector`<E>
     
         Base class for #@link :class:`~org.hipparchus.ode.events.FieldODEEventDetector`.
     
@@ -746,9 +751,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
         Default maximum checking interval (s).
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -759,9 +762,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
         Default convergence threshold (s).
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -772,9 +773,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
         Default maximum number of iterations in the event time search.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -821,7 +820,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
             Returns:
                 a new detector with updated configuration (the instance is not changed)
         
-        public :class:`~org.hipparchus.ode.events.AbstractFieldODEDetector` withMaxCheck(:class:`~org.hipparchus.ode.events.FieldAdaptableInterval`<:class:`~org.hipparchus.ode.events.AbstractFieldODEDetector`> newMaxCheck)
+        public :class:`~org.hipparchus.ode.events.AbstractFieldODEDetector` withMaxCheck (:class:`~org.hipparchus.ode.events.FieldAdaptableInterval`<:class:`~org.hipparchus.ode.events.AbstractFieldODEDetector`> newMaxCheck)
         
             Setup the maximum checking interval.
         
@@ -871,9 +870,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
                 a new detector with updated configuration (the instance is not changed)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.events.AbstractFieldODEDetector.withSolver`
-        
+                :meth:`~org.hipparchus.ode.events.AbstractFieldODEDetector.withSolver`
         
         
         """
@@ -882,8 +879,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
 _AbstractODEDetector__T = typing.TypeVar('_AbstractODEDetector__T', bound='AbstractODEDetector')  # <T>
 class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector__T]):
     """
-    public abstract classAbstractODEDetector<T extends AbstractODEDetector<T>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.events.ODEEventDetector`
+    public abstract class AbstractODEDetector<T extends AbstractODEDetector<T>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.events.ODEEventDetector`
     
         Base class for #@link :class:`~org.hipparchus.ode.events.ODEEventDetector`.
     
@@ -897,9 +893,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
         Default maximum checking interval (s).
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -910,9 +904,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
         Default convergence threshold (s).
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -923,9 +915,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
         Default maximum number of iterations in the event time search.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -970,9 +960,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
                 value of the g switching function
         
             Also see:
-        
-                  - :class:`~org.hipparchus.ode.events.package`
-        
+                :class:`~org.hipparchus.ode.events.package`
         
         
         """
@@ -1129,9 +1117,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
                 a new detector with updated configuration (the instance is not changed)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.events.AbstractODEDetector.withSolver`
-        
+                :meth:`~org.hipparchus.ode.events.AbstractODEDetector.withSolver`
         
         
         """
@@ -1139,8 +1125,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
 
 class DetectorBasedEventState(EventState):
     """
-    public classDetectorBasedEventState extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.events.EventState`
+    public class DetectorBasedEventState extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.events.EventState`
     
         This class handles the state for one :class:`~org.hipparchus.ode.events.ODEEventHandler` during integration steps.
     
@@ -1238,8 +1223,7 @@ class DetectorBasedEventState(EventState):
 _FieldDetectorBasedEventState__T = typing.TypeVar('_FieldDetectorBasedEventState__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldDetectorBasedEventState(FieldEventState[_FieldDetectorBasedEventState__T], typing.Generic[_FieldDetectorBasedEventState__T]):
     """
-    public classFieldDetectorBasedEventState<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.events.FieldEventState`<T>
+    public class FieldDetectorBasedEventState<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.events.FieldEventState`<T>
     
         This class handles the state for one :class:`~org.hipparchus.ode.events.FieldODEEventHandler` during integration steps.
     
@@ -1272,8 +1256,7 @@ class FieldDetectorBasedEventState(FieldEventState[_FieldDetectorBasedEventState
 _FieldStepEndEventState__T = typing.TypeVar('_FieldStepEndEventState__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldStepEndEventState(FieldEventState[_FieldStepEndEventState__T], typing.Generic[_FieldStepEndEventState__T]):
     """
-    public classFieldStepEndEventState<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.events.FieldEventState`<T>
+    public class FieldStepEndEventState<T extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.events.FieldEventState`<T>
     
         This class handles the state for one :class:`~org.hipparchus.ode.events.ODEEventHandler` that triggers at step end.
     
@@ -1312,8 +1295,7 @@ class FieldStepEndEventState(FieldEventState[_FieldStepEndEventState__T], typing
 
 class StepEndEventState(EventState):
     """
-    public classStepEndEventState extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.events.EventState`
+    public class StepEndEventState extends :class:`~org.hipparchus.ode.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.events.EventState`
     
         This class handles the state for one :class:`~org.hipparchus.ode.events.ODEEventHandler` that triggers at step end.
     
@@ -1412,7 +1394,7 @@ class StepEndEventState(EventState):
 _EventSlopeFilter__T = typing.TypeVar('_EventSlopeFilter__T', bound=ODEEventDetector)  # <T>
 class EventSlopeFilter(AbstractODEDetector['EventSlopeFilter'[_EventSlopeFilter__T]], typing.Generic[_EventSlopeFilter__T]):
     """
-    public classEventSlopeFilter<T extends :class:`~org.hipparchus.ode.events.ODEEventDetector`> extends :class:`~org.hipparchus.ode.events.AbstractODEDetector`<:class:`~org.hipparchus.ode.events.EventSlopeFilter`<T>>
+    public class EventSlopeFilter<T extends :class:`~org.hipparchus.ode.events.ODEEventDetector`> extends :class:`~org.hipparchus.ode.events.AbstractODEDetector`<:class:`~org.hipparchus.ode.events.EventSlopeFilter`<T>>
     
         Wrapper used to detect only increasing or decreasing events.
     
@@ -1483,9 +1465,7 @@ class EventSlopeFilter(AbstractODEDetector['EventSlopeFilter'[_EventSlopeFilter_
                 value of the g switching function
         
             Also see:
-        
-                  - :class:`~org.hipparchus.ode.events.package`
-        
+                :class:`~org.hipparchus.ode.events.package`
         
         
         """
@@ -1532,7 +1512,7 @@ _FieldEventSlopeFilter__T = typing.TypeVar('_FieldEventSlopeFilter__T', bound=Fi
 _FieldEventSlopeFilter__E = typing.TypeVar('_FieldEventSlopeFilter__E', bound=org.hipparchus.CalculusFieldElement)  # <E>
 class FieldEventSlopeFilter(AbstractFieldODEDetector['FieldEventSlopeFilter'[_FieldEventSlopeFilter__T, _FieldEventSlopeFilter__E], _FieldEventSlopeFilter__E], typing.Generic[_FieldEventSlopeFilter__T, _FieldEventSlopeFilter__E]):
     """
-    public classFieldEventSlopeFilter<T extends :class:`~org.hipparchus.ode.events.FieldODEEventDetector`<E>,E extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<E>> extends :class:`~org.hipparchus.ode.events.AbstractFieldODEDetector`<:class:`~org.hipparchus.ode.events.FieldEventSlopeFilter`<T,E>,E>
+    public class FieldEventSlopeFilter<T extends :class:`~org.hipparchus.ode.events.FieldODEEventDetector`<E>, E extends :class:`~org.hipparchus.ode.events.https:.www.hipparchus.org.hipparchus`<E>> extends :class:`~org.hipparchus.ode.events.AbstractFieldODEDetector`<:class:`~org.hipparchus.ode.events.FieldEventSlopeFilter`<T, E>, E>
     
         Wrapper used to detect only increasing or decreasing events.
     

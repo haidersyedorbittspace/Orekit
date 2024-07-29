@@ -79,9 +79,6 @@ class ClockCorrectionsProvider(org.orekit.propagation.AdditionalStateProvider):
         """
             Get the name of the additional state.
         
-            If a provider just modifies one of the basic elements (orbit, attitude or mass) without adding any new state, it should
-            return the empty string as its name.
-        
             Specified by:
                 :meth:`~org.orekit.propagation.AdditionalStateProvider.getName` in
                 interface :class:`~org.orekit.propagation.AdditionalStateProvider`

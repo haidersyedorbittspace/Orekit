@@ -8,7 +8,6 @@ else:
 import java.lang
 import java.util
 import jpype
-import org
 import org.hipparchus.analysis
 import org.hipparchus.filtering.kalman
 import org.hipparchus.filtering.kalman.extended
@@ -1276,6 +1275,307 @@ class KalmanEstimator(AbstractKalmanEstimator):
         """
         ...
 
+class KalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.extended.NonLinearProcess[MeasurementDecorator]):
+    """
+    public class KalmanModel extends :class:`~org.orekit.estimation.sequential.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.sequential.KalmanEstimation`, :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess?is`<:class:`~org.orekit.estimation.sequential.MeasurementDecorator`>
+    
+        Class defining the process model dynamics to use with a :class:`~org.orekit.estimation.sequential.KalmanEstimator`.
+    
+        Since:
+            9.2
+    """
+    def __init__(self, list: java.util.List[org.orekit.propagation.conversion.PropagatorBuilder], list2: java.util.List[CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: CovarianceMatrixProvider): ...
+    def finalizeEstimation(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], processEstimate: org.hipparchus.filtering.kalman.ProcessEstimate) -> None:
+        """
+            Finalize estimation.
+        
+            Parameters:
+                observedMeasurement (:class:`~org.orekit.estimation.measurements.ObservedMeasurement`<?> observedMeasurement): measurement that has just been processed
+                estimate (:class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.ProcessEstimate?is`): corrected estimate
+        
+        
+        """
+        ...
+    def getBuilders(self) -> java.util.List[org.orekit.propagation.conversion.PropagatorBuilder]: ...
+    def getCorrectedMeasurement(self) -> org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]:
+        """
+            Get the estimated measurement.
+        
+            This estimation has been evaluated on the last corrected orbits
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getCorrectedMeasurement` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                corrected measurement
+        
+        
+        """
+        ...
+    def getCorrectedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
+        """
+            Get the corrected spacecraft states.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getCorrectedSpacecraftStates` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                corrected spacecraft states
+        
+        
+        """
+        ...
+    def getCurrentDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the current date.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getCurrentDate` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                current date
+        
+        
+        """
+        ...
+    def getCurrentMeasurementNumber(self) -> int:
+        """
+            Get the current measurement number.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getCurrentMeasurementNumber` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                current measurement number
+        
+        
+        """
+        ...
+    def getEstimate(self) -> org.hipparchus.filtering.kalman.ProcessEstimate:
+        """
+            Get the current corrected estimate.
+        
+            Returns:
+                current corrected estimate
+        
+        
+        """
+        ...
+    def getEstimatedMeasurementsParameters(self) -> org.orekit.utils.ParameterDriversList:
+        """
+            Get the list of estimated measurements parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getEstimatedMeasurementsParameters` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the list of estimated measurements parameters
+        
+        
+        """
+        ...
+    def getEstimatedOrbitalParameters(self) -> org.orekit.utils.ParameterDriversList:
+        """
+            Get the list of estimated orbital parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getEstimatedOrbitalParameters` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the list of estimated orbital parameters
+        
+        
+        """
+        ...
+    def getEstimatedPropagationParameters(self) -> org.orekit.utils.ParameterDriversList:
+        """
+            Get the list of estimated propagation parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getEstimatedPropagationParameters` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the list of estimated propagation parameters
+        
+        
+        """
+        ...
+    def getEstimatedPropagators(self) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
+        """
+            Get the propagators estimated with the values set in the propagators builders.
+        
+            Returns:
+                propagators based on the current values in the builder
+        
+        
+        """
+        ...
+    def getEvolution(self, double: float, realVector: org.hipparchus.linear.RealVector, measurementDecorator: MeasurementDecorator) -> org.hipparchus.filtering.kalman.extended.NonLinearEvolution:
+        """
+        
+            Specified by:
+                
+                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess.html?is` in
+                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess?is`
+        
+        
+        """
+        ...
+    def getInnovation(self, measurementDecorator: MeasurementDecorator, nonLinearEvolution: org.hipparchus.filtering.kalman.extended.NonLinearEvolution, realMatrix: org.hipparchus.linear.RealMatrix) -> org.hipparchus.linear.RealVector:
+        """
+        
+            Specified by:
+                
+                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess.html?is` in
+                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess?is`
+        
+        
+        """
+        ...
+    def getPhysicalEstimatedCovarianceMatrix(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the "physical" estimated covariance matrix (i.e. not normalized)
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalEstimatedCovarianceMatrix` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the "physical" estimated covariance matrix
+        
+        
+        """
+        ...
+    def getPhysicalEstimatedState(self) -> org.hipparchus.linear.RealVector:
+        """
+            Get the "physical" estimated state (i.e. not normalized)
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalEstimatedState` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the "physical" estimated state
+        
+        
+        """
+        ...
+    def getPhysicalInnovationCovarianceMatrix(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the physical innovation covariance matrix.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalInnovationCovarianceMatrix` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                physical innovation covariance matrix (may be null for initial process estimate or if the measurement has been ignored)
+        
+        
+        """
+        ...
+    def getPhysicalKalmanGain(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the physical Kalman gain matrix.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalKalmanGain` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                Kalman gain matrix (may be null for initial process estimate or if the measurement has been ignored)
+        
+        
+        """
+        ...
+    def getPhysicalMeasurementJacobian(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the physical Jacobian of the measurement with respect to the state (H matrix).
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalMeasurementJacobian` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                physical Jacobian of the measurement with respect to the state (may be null for initial process estimate or if the
+                measurement has been ignored)
+        
+        
+        """
+        ...
+    def getPhysicalStateTransitionMatrix(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get physical state transition matrix between previous state and estimated (but not yet corrected) state.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalStateTransitionMatrix` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                state transition matrix between previous state and estimated state (but not yet corrected) (may be null for initial
+                process estimate)
+        
+        
+        """
+        ...
+    def getPredictedMeasurement(self) -> org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]:
+        """
+            Get the predicted measurement.
+        
+            This estimation has been evaluated on the last predicted orbits
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPredictedMeasurement` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                predicted measurement
+        
+        
+        """
+        ...
+    def getPredictedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
+        """
+            Get the predicted spacecraft states.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPredictedSpacecraftStates` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                predicted spacecraft states
+        
+        
+        """
+        ...
+    def getReferenceTrajectories(self) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
+        """
+            Getter for the reference trajectories.
+        
+            Returns:
+                the referencetrajectories
+        
+        
+        """
+        ...
+    def setReferenceTrajectories(self, propagatorArray: typing.Union[typing.List[org.orekit.propagation.Propagator], jpype.JArray]) -> None:
+        """
+            Setter for the reference trajectories.
+        
+            Parameters:
+                referenceTrajectories (:class:`~org.orekit.propagation.Propagator`[]): the reference trajectories to be setted
+        
+        
+        """
+        ...
+
 class SemiAnalyticalKalmanEstimator(AbstractKalmanEstimator):
     """
     public class SemiAnalyticalKalmanEstimator extends :class:`~org.orekit.estimation.sequential.AbstractKalmanEstimator`
@@ -2229,6 +2529,297 @@ class UnscentedKalmanEstimator(AbstractKalmanEstimator):
         """
         ...
 
+class UnscentedKalmanModel(KalmanEstimation, org.hipparchus.filtering.kalman.unscented.UnscentedProcess[MeasurementDecorator]):
+    """
+    public class UnscentedKalmanModel extends :class:`~org.orekit.estimation.sequential.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.sequential.KalmanEstimation`, :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess?is`<:class:`~org.orekit.estimation.sequential.MeasurementDecorator`>
+    
+        Class defining the process model dynamics to use with a
+        :class:`~org.orekit.estimation.sequential.UnscentedKalmanEstimator`.
+    
+        Since:
+            11.3
+    """
+    def finalizeEstimation(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], processEstimate: org.hipparchus.filtering.kalman.ProcessEstimate) -> None:
+        """
+            Finalize estimation.
+        
+            Parameters:
+                observedMeasurement (:class:`~org.orekit.estimation.measurements.ObservedMeasurement`<?> observedMeasurement): measurement that has just been processed
+                estimate (:class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.ProcessEstimate?is`): corrected estimate
+        
+        
+        """
+        ...
+    def getCorrectedMeasurement(self) -> org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]:
+        """
+            Get the estimated measurement.
+        
+            This estimation has been evaluated on the last corrected orbits
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getCorrectedMeasurement` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                corrected measurement
+        
+        
+        """
+        ...
+    def getCorrectedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
+        """
+            Get the corrected spacecraft states.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getCorrectedSpacecraftStates` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                corrected spacecraft states
+        
+        
+        """
+        ...
+    def getCurrentDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the current date.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getCurrentDate` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                current date
+        
+        
+        """
+        ...
+    def getCurrentMeasurementNumber(self) -> int:
+        """
+            Get the current measurement number.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getCurrentMeasurementNumber` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                current measurement number
+        
+        
+        """
+        ...
+    def getEstimate(self) -> org.hipparchus.filtering.kalman.ProcessEstimate:
+        """
+            Get the current corrected estimate.
+        
+            Returns:
+                current corrected estimate
+        
+        
+        """
+        ...
+    def getEstimatedMeasurementsParameters(self) -> org.orekit.utils.ParameterDriversList:
+        """
+            Get the list of estimated measurements parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getEstimatedMeasurementsParameters` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the list of estimated measurements parameters
+        
+        
+        """
+        ...
+    def getEstimatedOrbitalParameters(self) -> org.orekit.utils.ParameterDriversList:
+        """
+            Get the list of estimated orbital parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getEstimatedOrbitalParameters` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the list of estimated orbital parameters
+        
+        
+        """
+        ...
+    def getEstimatedPropagationParameters(self) -> org.orekit.utils.ParameterDriversList:
+        """
+            Get the list of estimated propagation parameters.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getEstimatedPropagationParameters` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the list of estimated propagation parameters
+        
+        
+        """
+        ...
+    def getEstimatedPropagators(self) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
+        """
+            Get the propagators estimated with the values set in the propagators builders.
+        
+            Returns:
+                propagators based on the current values in the builder
+        
+        
+        """
+        ...
+    def getEvolution(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], measurementDecorator: MeasurementDecorator) -> org.hipparchus.filtering.kalman.unscented.UnscentedEvolution:
+        """
+        
+            Specified by:
+                
+                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess.html?is` in
+                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess?is`
+        
+        
+        """
+        ...
+    def getInnovation(self, measurementDecorator: MeasurementDecorator, realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix) -> org.hipparchus.linear.RealVector:
+        """
+        
+            Specified by:
+                
+                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess.html?is` in
+                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess?is`
+        
+        
+        """
+        ...
+    def getPhysicalEstimatedCovarianceMatrix(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the "physical" estimated covariance matrix (i.e. not normalized)
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalEstimatedCovarianceMatrix` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the "physical" estimated covariance matrix
+        
+        
+        """
+        ...
+    def getPhysicalEstimatedState(self) -> org.hipparchus.linear.RealVector:
+        """
+            Get the "physical" estimated state (i.e. not normalized)
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalEstimatedState` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                the "physical" estimated state
+        
+        
+        """
+        ...
+    def getPhysicalInnovationCovarianceMatrix(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the physical innovation covariance matrix.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalInnovationCovarianceMatrix` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                physical innovation covariance matrix (may be null for initial process estimate or if the measurement has been ignored)
+        
+        
+        """
+        ...
+    def getPhysicalKalmanGain(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the physical Kalman gain matrix.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalKalmanGain` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                Kalman gain matrix (may be null for initial process estimate or if the measurement has been ignored)
+        
+        
+        """
+        ...
+    def getPhysicalMeasurementJacobian(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the physical Jacobian of the measurement with respect to the state (H matrix).
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalMeasurementJacobian` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                physical Jacobian of the measurement with respect to the state (may be null for initial process estimate or if the
+                measurement has been ignored)
+        
+        
+        """
+        ...
+    def getPhysicalStateTransitionMatrix(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get physical state transition matrix between previous state and estimated (but not yet corrected) state.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPhysicalStateTransitionMatrix` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                state transition matrix between previous state and estimated state (but not yet corrected) (may be null for initial
+                process estimate)
+        
+        
+        """
+        ...
+    def getPredictedMeasurement(self) -> org.orekit.estimation.measurements.EstimatedMeasurement[typing.Any]:
+        """
+            Get the predicted measurement.
+        
+            This estimation has been evaluated on the last predicted orbits
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPredictedMeasurement` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                predicted measurement
+        
+        
+        """
+        ...
+    def getPredictedMeasurements(self, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], measurementDecorator: MeasurementDecorator) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
+        """
+        
+            Specified by:
+                
+                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess.html?is` in
+                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess?is`
+        
+        
+        """
+        ...
+    def getPredictedSpacecraftStates(self) -> typing.MutableSequence[org.orekit.propagation.SpacecraftState]:
+        """
+            Get the predicted spacecraft states.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.sequential.KalmanEstimation.getPredictedSpacecraftStates` in
+                interface :class:`~org.orekit.estimation.sequential.KalmanEstimation`
+        
+            Returns:
+                predicted spacecraft states
+        
+        
+        """
+        ...
+
 class ConstantProcessNoise(AbstractCovarianceMatrixProvider):
     """
     public class ConstantProcessNoise extends :class:`~org.orekit.estimation.sequential.AbstractCovarianceMatrixProvider`
@@ -2400,127 +2991,6 @@ class UnivariateProcessNoise(AbstractCovarianceMatrixProvider):
         """
         ...
 
-class KalmanModel(org.orekit.estimation.sequential.KalmanEstimationCommon, org.hipparchus.filtering.kalman.extended.NonLinearProcess[MeasurementDecorator]):
-    """
-    public class KalmanModel extends :class:`~org.orekit.estimation.sequential.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess?is`<:class:`~org.orekit.estimation.sequential.MeasurementDecorator`>
-    
-        Class defining the process model dynamics to use with a :class:`~org.orekit.estimation.sequential.KalmanEstimator`.
-    
-        Since:
-            9.2
-    """
-    def __init__(self, list: java.util.List[org.orekit.propagation.conversion.PropagatorBuilder], list2: java.util.List[CovarianceMatrixProvider], parameterDriversList: org.orekit.utils.ParameterDriversList, covarianceMatrixProvider: CovarianceMatrixProvider): ...
-    def finalizeEstimation(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], processEstimate: org.hipparchus.filtering.kalman.ProcessEstimate) -> None:
-        """
-            Finalize estimation.
-        
-            Parameters:
-                observedMeasurement (:class:`~org.orekit.estimation.measurements.ObservedMeasurement`<?> observedMeasurement): measurement that has just been processed
-                estimate (:class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.ProcessEstimate?is`): corrected estimate
-        
-        
-        """
-        ...
-    def getEvolution(self, double: float, realVector: org.hipparchus.linear.RealVector, measurementDecorator: MeasurementDecorator) -> org.hipparchus.filtering.kalman.extended.NonLinearEvolution:
-        """
-        
-            Specified by:
-                
-                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess.html?is` in
-                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess?is`
-        
-        
-        """
-        ...
-    def getInnovation(self, measurementDecorator: MeasurementDecorator, nonLinearEvolution: org.hipparchus.filtering.kalman.extended.NonLinearEvolution, realMatrix: org.hipparchus.linear.RealMatrix) -> org.hipparchus.linear.RealVector:
-        """
-        
-            Specified by:
-                
-                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess.html?is` in
-                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.extended.NonLinearProcess?is`
-        
-        
-        """
-        ...
-    def getReferenceTrajectories(self) -> typing.MutableSequence[org.orekit.propagation.Propagator]:
-        """
-            Getter for the reference trajectories.
-        
-            Returns:
-                the referencetrajectories
-        
-        
-        """
-        ...
-    def setReferenceTrajectories(self, propagatorArray: typing.Union[typing.List[org.orekit.propagation.Propagator], jpype.JArray]) -> None:
-        """
-            Setter for the reference trajectories.
-        
-            Parameters:
-                referenceTrajectories (:class:`~org.orekit.propagation.Propagator`[]): the reference trajectories to be setted
-        
-        
-        """
-        ...
-
-class UnscentedKalmanModel(org.orekit.estimation.sequential.KalmanEstimationCommon, org.hipparchus.filtering.kalman.unscented.UnscentedProcess[MeasurementDecorator]):
-    """
-    public class UnscentedKalmanModel extends :class:`~org.orekit.estimation.sequential.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess?is`<:class:`~org.orekit.estimation.sequential.MeasurementDecorator`>
-    
-        Class defining the process model dynamics to use with a
-        :class:`~org.orekit.estimation.sequential.UnscentedKalmanEstimator`.
-    
-        Since:
-            11.3
-    """
-    def finalizeEstimation(self, observedMeasurement: org.orekit.estimation.measurements.ObservedMeasurement[typing.Any], processEstimate: org.hipparchus.filtering.kalman.ProcessEstimate) -> None:
-        """
-            Finalize estimation.
-        
-            Parameters:
-                observedMeasurement (:class:`~org.orekit.estimation.measurements.ObservedMeasurement`<?> observedMeasurement): measurement that has just been processed
-                estimate (:class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.ProcessEstimate?is`): corrected estimate
-        
-        
-        """
-        ...
-    def getEvolution(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], measurementDecorator: MeasurementDecorator) -> org.hipparchus.filtering.kalman.unscented.UnscentedEvolution:
-        """
-        
-            Specified by:
-                
-                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess.html?is` in
-                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess?is`
-        
-        
-        """
-        ...
-    def getInnovation(self, measurementDecorator: MeasurementDecorator, realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix) -> org.hipparchus.linear.RealVector:
-        """
-        
-            Specified by:
-                
-                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess.html?is` in
-                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess?is`
-        
-        
-        """
-        ...
-    def getPredictedMeasurements(self, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], measurementDecorator: MeasurementDecorator) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
-        """
-        
-            Specified by:
-                
-                meth:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess.html?is` in
-                interface :class:`~org.orekit.estimation.sequential.https:.www.hipparchus.org.apidocs.org.hipparchus.filtering.kalman.unscented.UnscentedProcess?is`
-        
-        
-        """
-        ...
-
-class KalmanEstimationCommon: ...
-
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.estimation.sequential")``.
@@ -2530,7 +3000,6 @@ class __module_protocol__(Protocol):
     ConstantProcessNoise: typing.Type[ConstantProcessNoise]
     CovarianceMatrixProvider: typing.Type[CovarianceMatrixProvider]
     KalmanEstimation: typing.Type[KalmanEstimation]
-    KalmanEstimationCommon: typing.Type[KalmanEstimationCommon]
     KalmanEstimator: typing.Type[KalmanEstimator]
     KalmanEstimatorBuilder: typing.Type[KalmanEstimatorBuilder]
     KalmanEstimatorUtil: typing.Type[KalmanEstimatorUtil]

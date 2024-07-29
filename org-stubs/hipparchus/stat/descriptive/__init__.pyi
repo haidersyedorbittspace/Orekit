@@ -24,7 +24,7 @@ import typing
 _AggregatableStatistic__T = typing.TypeVar('_AggregatableStatistic__T')  # <T>
 class AggregatableStatistic(typing.Generic[_AggregatableStatistic__T]):
     """
-    public interfaceAggregatableStatistic<T>
+    public interface AggregatableStatistic<T>
     
         An interface for statistics that can aggregate results.
     """
@@ -42,7 +42,7 @@ class AggregatableStatistic(typing.Generic[_AggregatableStatistic__T]):
             Raises:
                 :class:`~org.hipparchus.stat.descriptive.https:.www.hipparchus.org.hipparchus`: if either others or any instance is null
         
-        default void aggregate(:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<:class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`> others)
+        default void aggregate (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<:class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`> others)
         
             Aggregates the results from the provided instances into this instance.
         
@@ -50,7 +50,7 @@ class AggregatableStatistic(typing.Generic[_AggregatableStatistic__T]):
             after this operation should be the same as if a single statistic would have been applied over the combined dataset.
         
             Parameters:
-                others (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<:class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`> others): the other instances to aggregate into this instance
+                others (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<:class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`> others): the other instances to aggregate into this instance
         
             Raises:
                 :class:`~org.hipparchus.stat.descriptive.https:.www.hipparchus.org.hipparchus`: if either others or any instance is null
@@ -65,7 +65,7 @@ class AggregatableStatistic(typing.Generic[_AggregatableStatistic__T]):
 
 class StatisticalMultivariateSummary:
     """
-    public interfaceStatisticalMultivariateSummary
+    public interface StatisticalMultivariateSummary
     
         Reporting interface for basic multivariate statistics.
     """
@@ -190,7 +190,7 @@ class StatisticalMultivariateSummary:
 
 class StatisticalSummary:
     """
-    public interfaceStatisticalSummary
+    public interface StatisticalSummary
     
         Reporting interface for basic univariate statistics.
     """
@@ -213,7 +213,7 @@ class StatisticalSummary:
             Raises:
                 :class:`~org.hipparchus.stat.descriptive.https:.www.hipparchus.org.hipparchus`: if the input is null
         
-        static :class:`~org.hipparchus.stat.descriptive.StatisticalSummary` aggregate(:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<? extends :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`> statistics)
+        static :class:`~org.hipparchus.stat.descriptive.StatisticalSummary` aggregate (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<? extends :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`> statistics)
         
             Computes aggregated statistical summaries.
         
@@ -222,7 +222,7 @@ class StatisticalSummary:
             over the combined dataset.
         
             Parameters:
-                statistics (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<? extends :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`> statistics): iterable of StatisticalSummary instances to aggregate
+                statistics (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<? extends :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`> statistics): iterable of StatisticalSummary instances to aggregate
         
             Returns:
                 summary statistics for the combined dataset
@@ -309,7 +309,7 @@ class StatisticalSummary:
 
 class StorelessMultivariateStatistic:
     """
-    public interfaceStorelessMultivariateStatistic
+    public interface StorelessMultivariateStatistic
     
         Base interface implemented by storeless multivariate statistics.
     """
@@ -362,7 +362,7 @@ class StorelessMultivariateStatistic:
 
 class UnivariateStatistic(org.hipparchus.util.MathArrays.Function):
     """
-    public interfaceUnivariateStatisticextends :class:`~org.hipparchus.stat.descriptive.https:.www.hipparchus.org.hipparchus`
+    public interface UnivariateStatistic extends :class:`~org.hipparchus.stat.descriptive.https:.www.hipparchus.org.hipparchus`
     
         Base interface implemented by all statistics.
     """
@@ -383,7 +383,7 @@ class UnivariateStatistic(org.hipparchus.util.MathArrays.Function):
 
 class WeightedEvaluation:
     """
-    public interfaceWeightedEvaluation
+    public interface WeightedEvaluation
     
         Weighted evaluation for statistics.
     """
@@ -394,8 +394,7 @@ class WeightedEvaluation:
 
 class AbstractUnivariateStatistic(UnivariateStatistic):
     """
-    public abstract classAbstractUnivariateStatistic extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.stat.descriptive.UnivariateStatistic`
+    public abstract class AbstractUnivariateStatistic extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.descriptive.UnivariateStatistic`
     
         Abstract base class for implementations of the :class:`~org.hipparchus.stat.descriptive.UnivariateStatistic` interface.
     """
@@ -440,11 +439,9 @@ class AbstractUnivariateStatistic(UnivariateStatistic):
                 values (double[]): data array to store (may be null to remove stored data)
         
             Also see:
+                :meth:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic.evaluate`
         
-                  - :meth:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic.evaluate`
-        
-        
-        public void setData(double[] values, int begin, int length) throws :class:`~org.hipparchus.stat.descriptive.https:.www.hipparchus.org.hipparchus`
+        public void setData (double[] values, int begin, int length) throws :class:`~org.hipparchus.stat.descriptive.https:.www.hipparchus.org.hipparchus`
         
             Set the data array. The input array is copied, not referenced.
         
@@ -457,9 +454,7 @@ class AbstractUnivariateStatistic(UnivariateStatistic):
                 :class:`~org.hipparchus.stat.descriptive.https:.www.hipparchus.org.hipparchus`: if values is null or the indices are not valid
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic.evaluate`
-        
+                :meth:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic.evaluate`
         
         
         """
@@ -469,8 +464,7 @@ class AbstractUnivariateStatistic(UnivariateStatistic):
 
 class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsumer, java.io.Serializable):
     """
-    public classDescriptiveStatistics extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class DescriptiveStatistics extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer?is`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Maintains a dataset of values of a single variable and computes descriptive statistics based on stored data.
     
@@ -486,8 +480,7 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
         Note: this class is not threadsafe.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -500,8 +493,8 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
         
             Specified by:
                 
-                meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer.accept` in
-                interface :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer`
+                meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer.html?is` in
+                interface :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer?is`
         
         
         """
@@ -569,9 +562,7 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
                 The geometricMean, Double.NaN if no values have been added, or if any negative values have been added.
         
             Also see:
-        
-                  - ` Geometric mean <http://www.xycoon.com/geometric_mean.htm>`
-        
+                ` Geometric mean <http://www.xycoon.com/geometric_mean.htm>`
         
         
         """
@@ -651,9 +642,7 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
                 The population variance, Double.NaN if no values have been added, or 0.0 for a single value set.
         
             Also see:
-        
-                  - ` Population variance <http://en.wikibooks.org/wiki/Statistics/Summary/Variance>`
-        
+                ` Population variance <http://en.wikibooks.org/wiki/Statistics/Summary/Variance>`
         
         
         """
@@ -666,9 +655,7 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
                 The quadratic mean or :code:`Double.NaN` if no values have been added.
         
             Also see:
-        
-                  - ` Root Mean Square <http://mathworld.wolfram.com/Root-Mean-Square.html>`
-        
+                ` Root Mean Square <http://mathworld.wolfram.com/Root-Mean-Square.html>`
         
         
         """
@@ -776,8 +763,8 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
             on a separate line.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 String with line feeds displaying statistics
@@ -788,8 +775,7 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
 
 class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Serializable):
     """
-    public classMultivariateSummaryStatistics extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.stat.descriptive.StatisticalMultivariateSummary`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class MultivariateSummaryStatistics extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.descriptive.StatisticalMultivariateSummary`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Computes summary statistics for a stream of n-tuples added using the
         :meth:`~org.hipparchus.stat.descriptive.MultivariateSummaryStatistics.addValue` method. The data values are not stored
@@ -806,8 +792,7 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         Note: This class is not thread-safe.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, int: int): ...
@@ -826,11 +811,11 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
             values as this.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                object (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): the object to test equality against.
+                object (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): the object to test equality against.
         
             Returns:
                 true if object equals this
@@ -1005,8 +990,8 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
             Returns hash code based on values of statistics
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 hash code
@@ -1019,8 +1004,8 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
             Generates a text report displaying summary statistics from values that have been added.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 String with line feeds displaying statistics
@@ -1031,14 +1016,12 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
 
 class StatisticalSummaryValues(java.io.Serializable, StatisticalSummary):
     """
-    public classStatisticalSummaryValues extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`, :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`
+    public class StatisticalSummaryValues extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`
     
         Value object representing the results of a univariate statistical summary.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float, long: int, double3: float, double4: float, double5: float): ...
     def equals(self, object: typing.Any) -> bool:
@@ -1047,11 +1030,11 @@ class StatisticalSummaryValues(java.io.Serializable, StatisticalSummary):
             this.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                object (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): the object to test equality against.
+                object (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): the object to test equality against.
         
             Returns:
                 true if object equals this
@@ -1169,8 +1152,8 @@ class StatisticalSummaryValues(java.io.Serializable, StatisticalSummary):
             Returns hash code based on values of statistics
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 hash code
@@ -1183,8 +1166,8 @@ class StatisticalSummaryValues(java.io.Serializable, StatisticalSummary):
             Generates a text report displaying values of statistics. Each statistic is displayed on a separate line.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 String with line feeds displaying statistics
@@ -1195,7 +1178,7 @@ class StatisticalSummaryValues(java.io.Serializable, StatisticalSummary):
 
 class StorelessUnivariateStatistic(UnivariateStatistic, java.util.function.DoubleConsumer):
     """
-    public interfaceStorelessUnivariateStatisticextends :class:`~org.hipparchus.stat.descriptive.UnivariateStatistic`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer`
+    public interface StorelessUnivariateStatistic extends :class:`~org.hipparchus.stat.descriptive.UnivariateStatistic`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer?is`
     
         Extends the definition of :class:`~org.hipparchus.stat.descriptive.UnivariateStatistic` with
         :meth:`~org.hipparchus.stat.descriptive.StorelessUnivariateStatistic.increment` and
@@ -1214,8 +1197,8 @@ class StorelessUnivariateStatistic(UnivariateStatistic, java.util.function.Doubl
         
             Specified by:
                 
-                meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer.accept` in
-                interface :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer`
+                meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer.html?is` in
+                interface :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer?is`
         
         
         """
@@ -1281,8 +1264,7 @@ class StorelessUnivariateStatistic(UnivariateStatistic, java.util.function.Doubl
 
 class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingStatistics'], java.util.function.DoubleConsumer, java.io.Serializable):
     """
-    public classStreamingStatistics extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`, :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.StreamingStatistics`>, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class StreamingStatistics extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.descriptive.StatisticalSummary`, :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.StreamingStatistics`>, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer?is`, :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Computes summary statistics for a stream of data values added using the
         :meth:`~org.hipparchus.stat.descriptive.StreamingStatistics.addValue` method. The data values are not stored in memory,
@@ -1297,8 +1279,7 @@ class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingSt
         Note: This class is not thread-safe.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1309,8 +1290,8 @@ class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingSt
         
             Specified by:
                 
-                meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer.accept` in
-                interface :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer`
+                meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer.html?is` in
+                interface :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer?is`
         
         
         """
@@ -1383,11 +1364,11 @@ class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingSt
             this.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                object (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): the object to test equality against.
+                object (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): the object to test equality against.
         
             Returns:
                 true if object equals this
@@ -1611,8 +1592,8 @@ class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingSt
             Returns hash code based on values of statistics.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 hash code
@@ -1625,8 +1606,8 @@ class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingSt
             Generates a text report displaying summary statistics from values that have been added.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 String with line feeds displaying statistics
@@ -1645,8 +1626,7 @@ class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingSt
 
 class AbstractStorelessUnivariateStatistic(StorelessUnivariateStatistic):
     """
-    public abstract classAbstractStorelessUnivariateStatistic extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.stat.descriptive.StorelessUnivariateStatistic`
+    public abstract class AbstractStorelessUnivariateStatistic extends :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.descriptive.StorelessUnivariateStatistic`
     
         Abstract base class for implementations of the :class:`~org.hipparchus.stat.descriptive.StorelessUnivariateStatistic`
         interface.
@@ -1690,11 +1670,11 @@ class AbstractStorelessUnivariateStatistic(StorelessUnivariateStatistic):
             returning the same values as this for :code:`getResult()` and :code:`getN()`.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                object (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): object to test equality against.
+                object (:class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): object to test equality against.
         
             Returns:
                 true if object returns the same value as this
@@ -1721,8 +1701,8 @@ class AbstractStorelessUnivariateStatistic(StorelessUnivariateStatistic):
             Returns hash code based on getResult() and getN().
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 hash code
@@ -1748,8 +1728,8 @@ class AbstractStorelessUnivariateStatistic(StorelessUnivariateStatistic):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """

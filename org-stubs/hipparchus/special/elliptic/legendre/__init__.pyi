@@ -13,7 +13,7 @@ import typing
 
 class LegendreEllipticIntegral:
     """
-    public classLegendreEllipticIntegral extends :class:`~org.hipparchus.special.elliptic.legendre.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class LegendreEllipticIntegral extends :class:`~org.hipparchus.special.elliptic.legendre.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Complete and incomplete elliptic integrals in Legendre form.
     
@@ -43,13 +43,12 @@ class LegendreEllipticIntegral:
             2.0
     
         Also see:
-    
-              - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-              - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`
-              - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`
-              - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`
-              - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`
-              - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
+            :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`,
+            :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`,
+            :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`,
+            :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`,
+            :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`,
+            :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
     """
     _bigD_2__T = typing.TypeVar('_bigD_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _bigD_3__T = typing.TypeVar('_bigD_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -73,9 +72,7 @@ class LegendreEllipticIntegral:
                 complete elliptic integral D(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
         
             Get the complete elliptic integral D(m) = [K(m) - E(m)]/m.
         
@@ -91,9 +88,7 @@ class LegendreEllipticIntegral:
                 complete elliptic integral D(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
         
             Get the incomplete elliptic integral D(φ, m) = [F(φ, m) - E(φ, m)]/m.
         
@@ -110,9 +105,7 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral D(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
         
             Get the incomplete elliptic integral D(φ, m) = [F(φ, m) - E(φ, m)]/m.
         
@@ -132,9 +125,7 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral D(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
         
         """
         ...
@@ -159,9 +150,7 @@ class LegendreEllipticIntegral:
                 complete elliptic integral D(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
         
             Get the complete elliptic integral D(m) = [K(m) - E(m)]/m.
         
@@ -177,9 +166,7 @@ class LegendreEllipticIntegral:
                 complete elliptic integral D(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
         
             Get the incomplete elliptic integral D(φ, m) = [F(φ, m) - E(φ, m)]/m.
         
@@ -196,9 +183,7 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral D(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
         
         """
         ...
@@ -224,9 +209,7 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral D(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigD`
         
         
         """
@@ -266,11 +249,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the second kind E(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the complete elliptic integral of the second kind E(m).
         
@@ -286,11 +267,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the second kind E(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the second kind E(φ, m).
         
@@ -307,11 +286,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the second kind E(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the second kind E(φ, m).
         
@@ -331,11 +308,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the second kind E(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the second kind E(φ, m) using numerical integration.
         
@@ -359,11 +334,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the second kind E(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -388,11 +361,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the second kind E(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the complete elliptic integral of the second kind E(m).
         
@@ -408,11 +379,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the second kind E(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the second kind E(φ, m).
         
@@ -429,11 +398,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the second kind E(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -459,11 +426,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the second kind E(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -508,11 +473,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the second kind E(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigE`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheSecondKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         
         """
@@ -540,11 +503,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the first kind F(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the first kind F(φ, m).
         
@@ -565,11 +526,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the first kind F(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the first kind F(φ, m) using numerical integration.
         
@@ -594,11 +553,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the first kind F(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -622,11 +579,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the first kind F(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the first kind F(φ, m).
         
@@ -647,11 +602,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the first kind F(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -691,11 +644,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the first kind F(φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         
         """
@@ -721,12 +672,10 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the first kind K(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigKPrime`
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigF`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigKPrime`,
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigF`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the complete elliptic integral of the first kind K(m).
         
@@ -743,12 +692,10 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the first kind K(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigKPrime`
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigF`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigKPrime`,
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigF`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -771,12 +718,10 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the first kind K(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigKPrime`
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigF`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigKPrime`,
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigF`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the complete elliptic integral of the first kind K(m).
         
@@ -793,12 +738,10 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the first kind K(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigKPrime`
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigF`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigKPrime`,
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigF`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         
         """
@@ -830,11 +773,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the first kind K'(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the complete elliptic integral of the first kind K'(m).
         
@@ -851,11 +792,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the first kind K'(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -878,11 +817,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the first kind K'(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the complete elliptic integral of the first kind K'(m).
         
@@ -899,11 +836,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the first kind K'(m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigK`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.CompleteEllipticIntegraloftheFirstKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         
         """
@@ -939,11 +874,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the third kind Π(n, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the complete elliptic integral of the third kind Π(n, m).
         
@@ -961,11 +894,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the third kind Π(n, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the third kind Π(n, φ, m).
         
@@ -984,11 +915,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the third kind Π(n, φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the third kind Π(n, φ, m).
         
@@ -1010,11 +939,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the third kind Π(n, φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the third kind Π(n, φ, m) using numerical integration.
         
@@ -1039,11 +966,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the third kind Π(n, φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -1070,11 +995,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the third kind Π(n, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the complete elliptic integral of the third kind Π(n, m).
         
@@ -1092,11 +1015,9 @@ class LegendreEllipticIntegral:
                 complete elliptic integral of the third kind Π(n, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
             Get the incomplete elliptic integral of the third kind Π(n, φ, m).
         
@@ -1115,11 +1036,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the third kind Π(n, φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -1147,11 +1066,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the third kind Π(n, φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         """
         ...
@@ -1198,11 +1115,9 @@ class LegendreEllipticIntegral:
                 incomplete elliptic integral of the third kind Π(n, φ, m)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`
-                  - :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
-        
+                :meth:`~org.hipparchus.special.elliptic.legendre.LegendreEllipticIntegral.bigPi`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.mathworld.wolfram.com.EllipticIntegraloftheThirdKind`,
+                :class:`~org.hipparchus.special.elliptic.legendre.https:.en.wikipedia.org.wiki.Elliptic_integral`
         
         
         """

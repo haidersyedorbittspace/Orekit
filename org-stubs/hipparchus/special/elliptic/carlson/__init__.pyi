@@ -13,7 +13,7 @@ import typing
 
 class CarlsonEllipticIntegral:
     """
-    public classCarlsonEllipticIntegral extends :class:`~org.hipparchus.special.elliptic.carlson.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class CarlsonEllipticIntegral extends :class:`~org.hipparchus.special.elliptic.carlson.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Elliptic integrals in Carlson symmetric form.
     

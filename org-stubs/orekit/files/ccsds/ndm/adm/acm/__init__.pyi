@@ -1468,11 +1468,11 @@ class AttitudeDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def getRateProcessNoiseStdDev(self) -> float:
         """
-            Get process noise standard deviation if :code:`rateStates` is
+            Get process noise standard deviation if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
             :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.ANGVEL`.
         
             Returns:
-                process noise standard deviation if :code:`rateStates` is
+                process noise standard deviation if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
                 :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.ANGVEL`
         
         
@@ -1491,20 +1491,24 @@ class AttitudeDetermination(org.orekit.files.ccsds.section.CommentsContainer):
     def getSensorsUsed(self) -> java.util.List['AttitudeDeterminationSensor']: ...
     def getSigmaU(self) -> float:
         """
-            Get rate random walk if :code:`rateStates` is :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`.
+            Get rate random walk if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
+            :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`.
         
             Returns:
-                rate random walk if :code:`rateStates` is :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`
+                rate random walk if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
+                :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`
         
         
         """
         ...
     def getSigmaV(self) -> float:
         """
-            Get angle random walk if :code:`rateStates` is :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`.
+            Get angle random walk if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
+            :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`.
         
             Returns:
-                angle random walk if :code:`rateStates` is :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`
+                angle random walk if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
+                :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`
         
         
         """
@@ -1593,11 +1597,11 @@ class AttitudeDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setRateProcessNoiseStdDev(self, double: float) -> None:
         """
-            Set process noise standard deviation if :code:`rateStates` is
+            Set process noise standard deviation if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
             :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.ANGVEL`.
         
             Parameters:
-                rateProcessNoiseStdDev (double): process noise standard deviation if :code:`rateStates` is
+                rateProcessNoiseStdDev (double): process noise standard deviation if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
                     :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.ANGVEL`
         
         
@@ -1615,20 +1619,24 @@ class AttitudeDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         ...
     def setSigmaU(self, double: float) -> None:
         """
-            Set rate random walk if :code:`rateStates` is :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`.
+            Set rate random walk if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
+            :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`.
         
             Parameters:
-                sigmaU (double): rate random walk if :code:`rateStates` is :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`
+                sigmaU (double): rate random walk if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
+                    :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`
         
         
         """
         ...
     def setSigmaV(self, double: float) -> None:
         """
-            Set angle random walk if :code:`rateStates` is :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`.
+            Set angle random walk if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
+            :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`.
         
             Parameters:
-                sigmaV (double): angle random walk if :code:`rateStates` is :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`
+                sigmaV (double): angle random walk if :meth:`~org.orekit.files.ccsds.ndm.adm.acm.AttitudeDetermination.rateStates` is
+                    :meth:`~org.orekit.files.ccsds.ndm.adm.acm.RateElementsType.GYRO_BIAS`
         
         
         """

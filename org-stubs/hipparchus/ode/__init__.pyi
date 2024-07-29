@@ -21,7 +21,7 @@ import typing
 
 class ComplexODEConverter:
     """
-    public classComplexODEConverter extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class ComplexODEConverter extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This class converts :class:`~org.hipparchus.ode.ComplexOrdinaryDifferentialEquation` into
         :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`.
@@ -44,6 +44,7 @@ class ComplexODEConverter:
     
         .. code-block: java
         
+        
            ODEIntegrator                       integrator       = ...build some integrator...;
            ComplexOrdinaryDifferentialEquation complexEquations = ...set up the complex problem...;
            ComplexODEState                     initialState     = ...set up initial state...;
@@ -62,9 +63,8 @@ class ComplexODEConverter:
             1.4
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.ComplexOrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
+            :class:`~org.hipparchus.ode.ComplexOrdinaryDifferentialEquation`,
+            :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
     """
     def __init__(self): ...
     def convertEquations(self, complexOrdinaryDifferentialEquation: 'ComplexOrdinaryDifferentialEquation') -> 'OrdinaryDifferentialEquation':
@@ -121,8 +121,7 @@ class ComplexODEConverter:
 
 class ComplexODEState(java.io.Serializable):
     """
-    public classComplexODEState extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class ComplexODEState extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Container for time, main and secondary state vectors.
     
@@ -130,12 +129,8 @@ class ComplexODEState(java.io.Serializable):
             1.4
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.ComplexOrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.SecondaryODE`
-              - :class:`~org.hipparchus.ode.ODEIntegrator`
-              - :class:`~org.hipparchus.ode.ODEStateAndDerivative`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.ComplexOrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.SecondaryODE`,
+            :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.ODEStateAndDerivative`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray]): ...
@@ -150,10 +145,8 @@ class ComplexODEState(java.io.Serializable):
                 :meth:`~org.hipparchus.ode.ComplexODEState.getSecondaryState` in increasing index order
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getPrimaryState`
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getSecondaryState`
-        
+                :meth:`~org.hipparchus.ode.ComplexODEState.getPrimaryState`,
+                :meth:`~org.hipparchus.ode.ComplexODEState.getSecondaryState`
         
         
         """
@@ -168,10 +161,8 @@ class ComplexODEState(java.io.Serializable):
                 dimension of the complete set of equations
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getPrimaryStateDimension`
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getSecondaryStateDimension`
-        
+                :meth:`~org.hipparchus.ode.ComplexODEState.getPrimaryStateDimension`,
+                :meth:`~org.hipparchus.ode.ComplexODEState.getSecondaryStateDimension`
         
         
         """
@@ -194,10 +185,8 @@ class ComplexODEState(java.io.Serializable):
                 primary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getSecondaryState`
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getCompleteState`
-        
+                :meth:`~org.hipparchus.ode.ComplexODEState.getSecondaryState`,
+                :meth:`~org.hipparchus.ode.ComplexODEState.getCompleteState`
         
         
         """
@@ -210,10 +199,8 @@ class ComplexODEState(java.io.Serializable):
                 primary state dimension
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getSecondaryStateDimension`
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getCompleteStateDimension`
-        
+                :meth:`~org.hipparchus.ode.ComplexODEState.getSecondaryStateDimension`,
+                :meth:`~org.hipparchus.ode.ComplexODEState.getCompleteStateDimension`
         
         
         """
@@ -230,10 +217,8 @@ class ComplexODEState(java.io.Serializable):
                 secondary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getPrimaryState`
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getCompleteState`
-        
+                :meth:`~org.hipparchus.ode.ComplexODEState.getPrimaryState`,
+                :meth:`~org.hipparchus.ode.ComplexODEState.getCompleteState`
         
         
         """
@@ -250,10 +235,8 @@ class ComplexODEState(java.io.Serializable):
                 secondary state dimension
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getPrimaryStateDimension`
-                  - :meth:`~org.hipparchus.ode.ComplexODEState.getCompleteStateDimension`
-        
+                :meth:`~org.hipparchus.ode.ComplexODEState.getPrimaryStateDimension`,
+                :meth:`~org.hipparchus.ode.ComplexODEState.getCompleteStateDimension`
         
         
         """
@@ -271,7 +254,7 @@ class ComplexODEState(java.io.Serializable):
 
 class ComplexOrdinaryDifferentialEquation:
     """
-    public interfaceComplexOrdinaryDifferentialEquation
+    public interface ComplexOrdinaryDifferentialEquation
     
         This interface represents a first order differential equations set for
         :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`.
@@ -280,9 +263,7 @@ class ComplexOrdinaryDifferentialEquation:
             1.4
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.ComplexODEConverter`
+            :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.ComplexODEConverter`
     """
     def computeDerivatives(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray]) -> typing.MutableSequence[org.hipparchus.complex.Complex]:
         """
@@ -328,7 +309,7 @@ class ComplexOrdinaryDifferentialEquation:
 
 class ComplexSecondaryODE:
     """
-    public interfaceComplexSecondaryODE
+    public interface ComplexSecondaryODE
     
         This interface allows users to add secondary differential equations to a primary set of differential equations.
     
@@ -345,9 +326,7 @@ class ComplexSecondaryODE:
             1.4
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.ExpandableODE`
-              - :class:`~org.hipparchus.ode.ComplexODEConverter`
+            :class:`~org.hipparchus.ode.ExpandableODE`, :class:`~org.hipparchus.ode.ComplexODEConverter`
     """
     def computeDerivatives(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray2: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray3: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray]) -> typing.MutableSequence[org.hipparchus.complex.Complex]: ...
     def getDimension(self) -> int:
@@ -381,8 +360,7 @@ class ComplexSecondaryODE:
 
 class DenseOutputModel(org.hipparchus.ode.sampling.ODEStepHandler, java.io.Serializable):
     """
-    public classDenseOutputModel extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.sampling.ODEStepHandler`, :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class DenseOutputModel extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.sampling.ODEStepHandler`, :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         This class stores all information provided by an ODE integrator during the integration process and build a continuous
         model of the solution from this.
@@ -416,10 +394,8 @@ class DenseOutputModel(org.hipparchus.ode.sampling.ODEStepHandler, java.io.Seria
         in :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator`).
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.sampling.ODEStepHandler`
-              - :class:`~org.hipparchus.ode.sampling.ODEStateInterpolator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.sampling.ODEStepHandler`, :class:`~org.hipparchus.ode.sampling.ODEStateInterpolator`,
+            :meth:`~serialized`
     """
     def __init__(self): ...
     def append(self, denseOutputModel: 'DenseOutputModel') -> None: ...
@@ -507,17 +483,14 @@ class DenseOutputModel(org.hipparchus.ode.sampling.ODEStepHandler, java.io.Seria
 
 class EquationsMapper(java.io.Serializable):
     """
-    public classEquationsMapper extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class EquationsMapper extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Class mapping the part of a complete state or derivative that pertains to a specific differential equation.
     
         Instances of this class are guaranteed to be immutable.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.SecondaryODE`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.SecondaryODE`, :meth:`~serialized`
     """
     def extractEquationData(self, int: int, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     def getNumberOfEquations(self) -> int:
@@ -547,7 +520,7 @@ class EquationsMapper(java.io.Serializable):
 
 class ExpandableODE:
     """
-    public classExpandableODE extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class ExpandableODE extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This class represents a combined set of first order differential equations, with at least a primary set of equations
         expandable by some sets of secondary equations.
@@ -561,9 +534,7 @@ class ExpandableODE:
         know where the primary set ends and so where the secondary sets begin.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.VariationalEquation`
+            :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.VariationalEquation`
     """
     def __init__(self, ordinaryDifferentialEquation: 'OrdinaryDifferentialEquation'): ...
     def addSecondaryEquations(self, secondaryODE: 'SecondaryODE') -> int:
@@ -622,8 +593,7 @@ class ExpandableODE:
 _FieldDenseOutputModel__T = typing.TypeVar('_FieldDenseOutputModel__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldDenseOutputModel(org.hipparchus.ode.sampling.FieldODEStepHandler[_FieldDenseOutputModel__T], typing.Generic[_FieldDenseOutputModel__T]):
     """
-    public classFieldDenseOutputModel<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`<T>
+    public class FieldDenseOutputModel<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`<T>
     
         This class stores all information provided by an ODE integrator during the integration process and build a continuous
         model of the solution from this.
@@ -652,9 +622,8 @@ class FieldDenseOutputModel(org.hipparchus.ode.sampling.FieldODEStepHandler[_Fie
         settings in :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeFieldIntegrator`).
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`
-              - :class:`~org.hipparchus.ode.sampling.FieldODEStateInterpolator`
+            :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`,
+            :class:`~org.hipparchus.ode.sampling.FieldODEStateInterpolator`
     """
     def __init__(self): ...
     def append(self, fieldDenseOutputModel: 'FieldDenseOutputModel'[_FieldDenseOutputModel__T]) -> None: ...
@@ -686,17 +655,14 @@ class FieldDenseOutputModel(org.hipparchus.ode.sampling.FieldODEStepHandler[_Fie
 _FieldEquationsMapper__T = typing.TypeVar('_FieldEquationsMapper__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEquationsMapper(java.io.Serializable, typing.Generic[_FieldEquationsMapper__T]):
     """
-    public classFieldEquationsMapper<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class FieldEquationsMapper<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Class mapping the part of a complete state or derivative that pertains to a set of differential equations.
     
         Instances of this class are guaranteed to be immutable.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.FieldExpandableODE`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.FieldExpandableODE`, :meth:`~serialized`
     """
     def extractEquationData(self, int: int, tArray: typing.Union[typing.List[_FieldEquationsMapper__T], jpype.JArray]) -> typing.MutableSequence[_FieldEquationsMapper__T]: ...
     def getNumberOfEquations(self) -> int:
@@ -727,7 +693,7 @@ class FieldEquationsMapper(java.io.Serializable, typing.Generic[_FieldEquationsM
 _FieldExpandableODE__T = typing.TypeVar('_FieldExpandableODE__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldExpandableODE(typing.Generic[_FieldExpandableODE__T]):
     """
-    public classFieldExpandableODE<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FieldExpandableODE<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This class represents a combined set of first order differential equations, with at least a primary set of equations
         expandable by some sets of secondary equations.
@@ -741,9 +707,7 @@ class FieldExpandableODE(typing.Generic[_FieldExpandableODE__T]):
         know where the primary set ends and so where the secondary sets begin.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.FieldSecondaryODE`
+            :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.FieldSecondaryODE`
     """
     def __init__(self, fieldOrdinaryDifferentialEquation: 'FieldOrdinaryDifferentialEquation'[_FieldExpandableODE__T]): ...
     def addSecondaryEquations(self, fieldSecondaryODE: 'FieldSecondaryODE'[_FieldExpandableODE__T]) -> int: ...
@@ -755,7 +719,7 @@ class FieldExpandableODE(typing.Generic[_FieldExpandableODE__T]):
 _FieldODEIntegrator__T = typing.TypeVar('_FieldODEIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEIntegrator(typing.Generic[_FieldODEIntegrator__T]):
     """
-    public interfaceFieldODEIntegrator<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>>
+    public interface FieldODEIntegrator<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents a first order integrator for differential equations.
     
@@ -763,8 +727,7 @@ class FieldODEIntegrator(typing.Generic[_FieldODEIntegrator__T]):
         which can be handled should implement the :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation` interface.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`
+            :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`
     """
     def addEventDetector(self, fieldODEEventDetector: org.hipparchus.ode.events.FieldODEEventDetector[_FieldODEIntegrator__T]) -> None: ...
     def addStepEndHandler(self, fieldODEStepEndHandler: typing.Union[org.hipparchus.ode.events.FieldODEStepEndHandler[_FieldODEIntegrator__T], typing.Callable[['FieldODEStateAndDerivative'[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]) -> None: ...
@@ -777,10 +740,8 @@ class FieldODEIntegrator(typing.Generic[_FieldODEIntegrator__T]):
                 3.0
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.addEventDetector`
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.getEventDetectors`
-        
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.addEventDetector`,
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.getEventDetectors`
         
         
         """
@@ -793,10 +754,8 @@ class FieldODEIntegrator(typing.Generic[_FieldODEIntegrator__T]):
                 3.0
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.addStepEndHandler`
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.getStepEndHandlers`
-        
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.addStepEndHandler`,
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.getStepEndHandlers`
         
         
         """
@@ -806,10 +765,8 @@ class FieldODEIntegrator(typing.Generic[_FieldODEIntegrator__T]):
             Remove all the step handlers that have been added to the integrator.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.addStepHandler`
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.getStepHandlers`
-        
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.addStepHandler`,
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.getStepHandlers`
         
         
         """
@@ -886,16 +843,13 @@ class FieldODEIntegrator(typing.Generic[_FieldODEIntegrator__T]):
 _FieldODEState__T = typing.TypeVar('_FieldODEState__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEState(typing.Generic[_FieldODEState__T]):
     """
-    public classFieldODEState<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FieldODEState<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Container for time, main and secondary state vectors.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.FieldSecondaryODE`
-              - :class:`~org.hipparchus.ode.FieldODEIntegrator`
-              - :class:`~org.hipparchus.ode.FieldODEStateAndDerivative`
+            :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.FieldSecondaryODE`,
+            :class:`~org.hipparchus.ode.FieldODEIntegrator`, :class:`~org.hipparchus.ode.FieldODEStateAndDerivative`
     """
     @typing.overload
     def __init__(self, t: _FieldODEState__T, tArray: typing.Union[typing.List[_FieldODEState__T], jpype.JArray]): ...
@@ -910,10 +864,7 @@ class FieldODEState(typing.Generic[_FieldODEState__T]):
                 :meth:`~org.hipparchus.ode.FieldODEState.getSecondaryState` in increasing index order
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEState.getPrimaryState`
-                  - :meth:`~org.hipparchus.ode.FieldODEState.getSecondaryState`
-        
+                :meth:`~org.hipparchus.ode.FieldODEState.getPrimaryState`, :meth:`~org.hipparchus.ode.FieldODEState.getSecondaryState`
         
         
         """
@@ -948,10 +899,7 @@ class FieldODEState(typing.Generic[_FieldODEState__T]):
                 primary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEState.getSecondaryState`
-                  - :meth:`~org.hipparchus.ode.FieldODEState.getCompleteState`
-        
+                :meth:`~org.hipparchus.ode.FieldODEState.getSecondaryState`, :meth:`~org.hipparchus.ode.FieldODEState.getCompleteState`
         
         
         """
@@ -964,10 +912,8 @@ class FieldODEState(typing.Generic[_FieldODEState__T]):
                 primary state dimension
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEState.getSecondaryStateDimension`
-                  - :meth:`~org.hipparchus.ode.FieldODEState.getCompleteStateDimension`
-        
+                :meth:`~org.hipparchus.ode.FieldODEState.getSecondaryStateDimension`,
+                :meth:`~org.hipparchus.ode.FieldODEState.getCompleteStateDimension`
         
         
         """
@@ -1014,7 +960,7 @@ class FieldODEState(typing.Generic[_FieldODEState__T]):
 _FieldOrdinaryDifferentialEquation__T = typing.TypeVar('_FieldOrdinaryDifferentialEquation__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldOrdinaryDifferentialEquation(typing.Generic[_FieldOrdinaryDifferentialEquation__T]):
     """
-    public interfaceFieldOrdinaryDifferentialEquation<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>>
+    public interface FieldOrdinaryDifferentialEquation<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents a first order differential equations set.
     
@@ -1030,8 +976,7 @@ class FieldOrdinaryDifferentialEquation(typing.Generic[_FieldOrdinaryDifferentia
         implement it are allowed to handle them as they want.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.FieldODEIntegrator`
+            :class:`~org.hipparchus.ode.FieldODEIntegrator`
     """
     def computeDerivatives(self, t: _FieldOrdinaryDifferentialEquation__T, tArray: typing.Union[typing.List[_FieldOrdinaryDifferentialEquation__T], jpype.JArray]) -> typing.MutableSequence[_FieldOrdinaryDifferentialEquation__T]:
         """
@@ -1078,7 +1023,7 @@ class FieldOrdinaryDifferentialEquation(typing.Generic[_FieldOrdinaryDifferentia
 _FieldSecondaryODE__T = typing.TypeVar('_FieldSecondaryODE__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldSecondaryODE(typing.Generic[_FieldSecondaryODE__T]):
     """
-    public interfaceFieldSecondaryODE<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>>
+    public interface FieldSecondaryODE<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface allows users to add secondary differential equations to a primary set of differential equations.
     
@@ -1091,9 +1036,7 @@ class FieldSecondaryODE(typing.Generic[_FieldSecondaryODE__T]):
         :meth:`~org.hipparchus.ode.FieldExpandableODE.addSecondaryEquations` method.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.FieldExpandableODE`
+            :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.FieldExpandableODE`
     """
     def computeDerivatives(self, t: _FieldSecondaryODE__T, tArray: typing.Union[typing.List[_FieldSecondaryODE__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldSecondaryODE__T], jpype.JArray], tArray3: typing.Union[typing.List[_FieldSecondaryODE__T], jpype.JArray]) -> typing.MutableSequence[_FieldSecondaryODE__T]: ...
     def getDimension(self) -> int:
@@ -1127,8 +1070,7 @@ class FieldSecondaryODE(typing.Generic[_FieldSecondaryODE__T]):
 
 class LocalizedODEFormats(java.lang.Enum['LocalizedODEFormats'], org.hipparchus.exception.Localizable):
     """
-    public enumLocalizedODEFormats extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.ode.LocalizedODEFormats`>
-    implements :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`
+    public enum LocalizedODEFormats extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.ode.LocalizedODEFormats`> implements :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`
     
         Enumeration for localized messages formats used in exceptions messages.
     
@@ -1180,14 +1122,14 @@ class LocalizedODEFormats(java.lang.Enum['LocalizedODEFormats'], org.hipparchus.
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
+                :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -1195,7 +1137,15 @@ class LocalizedODEFormats(java.lang.Enum['LocalizedODEFormats'], org.hipparchus.
     @staticmethod
     def values() -> typing.MutableSequence['LocalizedODEFormats']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared.
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            
+            for (LocalizedODEFormats c : LocalizedODEFormats.values())
+                System.out.println(c);
+            
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -1207,7 +1157,7 @@ class LocalizedODEFormats(java.lang.Enum['LocalizedODEFormats'], org.hipparchus.
 _MultistepFieldIntegrator__T = typing.TypeVar('_MultistepFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class MultistepFieldIntegrator(org.hipparchus.ode.nonstiff.AdaptiveStepsizeFieldIntegrator[_MultistepFieldIntegrator__T], typing.Generic[_MultistepFieldIntegrator__T]):
     """
-    public abstract classMultistepFieldIntegrator<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeFieldIntegrator`<T>
+    public abstract class MultistepFieldIntegrator<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeFieldIntegrator`<T>
     
         This class is the base class for multistep integrators for Ordinary Differential Equations.
     
@@ -1226,9 +1176,8 @@ class MultistepFieldIntegrator(org.hipparchus.ode.nonstiff.AdaptiveStepsizeField
         :sup:`1/order` .
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonFieldIntegrator`
     """
     def getMaxGrowth(self) -> float:
         """
@@ -1305,7 +1254,7 @@ class MultistepFieldIntegrator(org.hipparchus.ode.nonstiff.AdaptiveStepsizeField
 
 class MultistepIntegrator(org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator):
     """
-    public abstract classMultistepIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator`
+    public abstract class MultistepIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator`
     
         This class is the base class for multistep integrators for Ordinary Differential Equations.
     
@@ -1324,9 +1273,8 @@ class MultistepIntegrator(org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator
         :sup:`1/order` .
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonIntegrator`
     """
     def getMaxGrowth(self) -> float:
         """
@@ -1424,7 +1372,7 @@ class MultistepIntegrator(org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator
 
 class ODEIntegrator:
     """
-    public interfaceODEIntegrator
+    public interface ODEIntegrator
     
         This interface represents a first order integrator for differential equations.
     
@@ -1432,10 +1380,8 @@ class ODEIntegrator:
         which can be handled should implement the :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation` interface.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.sampling.ODEStepHandler`
-              - :class:`~org.hipparchus.ode.events.ODEEventHandler`
+            :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.sampling.ODEStepHandler`,
+            :class:`~org.hipparchus.ode.events.ODEEventHandler`
     """
     def addEventDetector(self, oDEEventDetector: org.hipparchus.ode.events.ODEEventDetector) -> None:
         """
@@ -1448,10 +1394,8 @@ class ODEIntegrator:
                 3.0
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getEventDetectors`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.clearEventDetectors`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.getEventDetectors`,
+                :meth:`~org.hipparchus.ode.ODEIntegrator.clearEventDetectors`
         
         
         """
@@ -1470,10 +1414,8 @@ class ODEIntegrator:
                 3.0
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getStepEndHandlers`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepEndHandlers`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.getStepEndHandlers`,
+                :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepEndHandlers`
         
         
         """
@@ -1488,10 +1430,7 @@ class ODEIntegrator:
                 handler (:class:`~org.hipparchus.ode.sampling.ODEStepHandler`): handler for the accepted steps
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getStepHandlers`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepHandlers`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.getStepHandlers`, :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepHandlers`
         
         
         """
@@ -1504,10 +1443,7 @@ class ODEIntegrator:
                 3.0
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.addEventDetector`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getEventDetectors`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.addEventDetector`, :meth:`~org.hipparchus.ode.ODEIntegrator.getEventDetectors`
         
         
         """
@@ -1520,10 +1456,8 @@ class ODEIntegrator:
                 3.0
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.addStepEndHandler`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getStepEndHandlers`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.addStepEndHandler`,
+                :meth:`~org.hipparchus.ode.ODEIntegrator.getStepEndHandlers`
         
         
         """
@@ -1533,10 +1467,7 @@ class ODEIntegrator:
             Remove all the step handlers that have been added to the integrator.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.addStepHandler`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getStepHandlers`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.addStepHandler`, :meth:`~org.hipparchus.ode.ODEIntegrator.getStepHandlers`
         
         
         """
@@ -1630,18 +1561,13 @@ class ODEIntegrator:
 
 class ODEState(java.io.Serializable):
     """
-    public classODEState extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class ODEState extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Container for time, main and secondary state vectors.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.SecondaryODE`
-              - :class:`~org.hipparchus.ode.ODEIntegrator`
-              - :class:`~org.hipparchus.ode.ODEStateAndDerivative`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.SecondaryODE`,
+            :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.ODEStateAndDerivative`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
@@ -1656,10 +1582,7 @@ class ODEState(java.io.Serializable):
                 :meth:`~org.hipparchus.ode.ODEState.getSecondaryState` in increasing index order
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEState.getPrimaryState`
-                  - :meth:`~org.hipparchus.ode.ODEState.getSecondaryState`
-        
+                :meth:`~org.hipparchus.ode.ODEState.getPrimaryState`, :meth:`~org.hipparchus.ode.ODEState.getSecondaryState`
         
         
         """
@@ -1674,10 +1597,8 @@ class ODEState(java.io.Serializable):
                 dimension of the complete set of equations
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEState.getPrimaryStateDimension`
-                  - :meth:`~org.hipparchus.ode.ODEState.getSecondaryStateDimension`
-        
+                :meth:`~org.hipparchus.ode.ODEState.getPrimaryStateDimension`,
+                :meth:`~org.hipparchus.ode.ODEState.getSecondaryStateDimension`
         
         
         """
@@ -1700,10 +1621,7 @@ class ODEState(java.io.Serializable):
                 primary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEState.getSecondaryState`
-                  - :meth:`~org.hipparchus.ode.ODEState.getCompleteState`
-        
+                :meth:`~org.hipparchus.ode.ODEState.getSecondaryState`, :meth:`~org.hipparchus.ode.ODEState.getCompleteState`
         
         
         """
@@ -1716,10 +1634,8 @@ class ODEState(java.io.Serializable):
                 primary state dimension
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEState.getSecondaryStateDimension`
-                  - :meth:`~org.hipparchus.ode.ODEState.getCompleteStateDimension`
-        
+                :meth:`~org.hipparchus.ode.ODEState.getSecondaryStateDimension`,
+                :meth:`~org.hipparchus.ode.ODEState.getCompleteStateDimension`
         
         
         """
@@ -1736,10 +1652,7 @@ class ODEState(java.io.Serializable):
                 secondary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEState.getPrimaryState`
-                  - :meth:`~org.hipparchus.ode.ODEState.getCompleteState`
-        
+                :meth:`~org.hipparchus.ode.ODEState.getPrimaryState`, :meth:`~org.hipparchus.ode.ODEState.getCompleteState`
         
         
         """
@@ -1756,10 +1669,8 @@ class ODEState(java.io.Serializable):
                 secondary state dimension
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEState.getPrimaryStateDimension`
-                  - :meth:`~org.hipparchus.ode.ODEState.getCompleteStateDimension`
-        
+                :meth:`~org.hipparchus.ode.ODEState.getPrimaryStateDimension`,
+                :meth:`~org.hipparchus.ode.ODEState.getCompleteStateDimension`
         
         
         """
@@ -1777,7 +1688,7 @@ class ODEState(java.io.Serializable):
 
 class OrdinaryDifferentialEquation:
     """
-    public interfaceOrdinaryDifferentialEquation
+    public interface OrdinaryDifferentialEquation
     
         This interface represents a first order differential equations set.
     
@@ -1793,10 +1704,8 @@ class OrdinaryDifferentialEquation:
         implement it are allowed to handle them as they want.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.ODEIntegrator`
-              - :class:`~org.hipparchus.ode.FirstOrderConverter`
-              - :class:`~org.hipparchus.ode.SecondOrderODE`
+            :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.FirstOrderConverter`,
+            :class:`~org.hipparchus.ode.SecondOrderODE`
     """
     def computeDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
@@ -1842,7 +1751,7 @@ class OrdinaryDifferentialEquation:
 
 class ParameterConfiguration:
     """
-    public classParameterConfiguration extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class ParameterConfiguration extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Simple container pairing a parameter name with a step in order to compute the associated Jacobian matrix by finite
         difference.
@@ -1872,7 +1781,7 @@ class ParameterConfiguration:
 
 class Parameterizable:
     """
-    public interfaceParameterizable
+    public interface Parameterizable
     
         This interface enables to process any parameterizable object.
     """
@@ -1884,15 +1793,13 @@ class Parameterizable:
             Supported parameters are those listed by :meth:`~org.hipparchus.ode.Parameterizable.getParametersNames`.
         
             Parameters:
-                name (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): parameter name to check
+                name (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter name to check
         
             Returns:
                 true if the parameter is supported
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.Parameterizable.getParametersNames`
-        
+                :meth:`~org.hipparchus.ode.Parameterizable.getParametersNames`
         
         
         """
@@ -1900,7 +1807,7 @@ class Parameterizable:
 
 class SecondOrderODE:
     """
-    public interfaceSecondOrderODE
+    public interface SecondOrderODE
     
         This interface represents a second order differential equations set.
     
@@ -1917,9 +1824,7 @@ class SecondOrderODE:
         implement it are allowed to handle them as they want.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.FirstOrderConverter`
-              - :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
+            :class:`~org.hipparchus.ode.FirstOrderConverter`, :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
     """
     def computeSecondDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
@@ -1949,7 +1854,7 @@ class SecondOrderODE:
 
 class SecondaryODE:
     """
-    public interfaceSecondaryODE
+    public interface SecondaryODE
     
         This interface allows users to add secondary differential equations to a primary set of differential equations.
     
@@ -1962,8 +1867,7 @@ class SecondaryODE:
         :meth:`~org.hipparchus.ode.ExpandableODE.addSecondaryEquations` method.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.ExpandableODE`
+            :class:`~org.hipparchus.ode.ExpandableODE`
     """
     def computeDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     def getDimension(self) -> int:
@@ -1997,7 +1901,7 @@ class SecondaryODE:
 
 class VariationalEquation:
     """
-    public classVariationalEquation extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class VariationalEquation extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This class defines a set of :class:`~org.hipparchus.ode.SecondaryODE` to compute the global Jacobian matrices with
         respect to the initial state vector and, if any, to some parameters of the primary ODE set.
@@ -2016,6 +1920,7 @@ class VariationalEquation:
         methods of this class. The proper scheduling is the following one:
     
         .. code-block: java
+        
         
            // set up equations
            ODEJacobiansProvider jode       = new MyODE(...);
@@ -2043,12 +1948,9 @@ class VariationalEquation:
         not have the correct dimension.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.ExpandableODE`
-              - :class:`~org.hipparchus.ode.ODEJacobiansProvider`
-              - :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.NamedParameterJacobianProvider`
-              - :class:`~org.hipparchus.ode.ParametersController`
+            :class:`~org.hipparchus.ode.ExpandableODE`, :class:`~org.hipparchus.ode.ODEJacobiansProvider`,
+            :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.NamedParameterJacobianProvider`,
+            :class:`~org.hipparchus.ode.ParametersController`
     """
     @typing.overload
     def __init__(self, expandableODE: ExpandableODE, oDEJacobiansProvider: 'ODEJacobiansProvider'): ...
@@ -2073,7 +1975,7 @@ class VariationalEquation:
         
             Parameters:
                 state (:class:`~org.hipparchus.ode.ODEState`): state from which to extract Jacobian matrix
-                pName (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): name of the parameter for the computed Jacobian matrix
+                pName (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the parameter for the computed Jacobian matrix
         
             Returns:
                 Jacobian matrix dY/dP with respect to the named parameter
@@ -2108,8 +2010,7 @@ class VariationalEquation:
 _AbstractFieldIntegrator__T = typing.TypeVar('_AbstractFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class AbstractFieldIntegrator(FieldODEIntegrator[_AbstractFieldIntegrator__T], typing.Generic[_AbstractFieldIntegrator__T]):
     """
-    public abstract classAbstractFieldIntegrator<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.FieldODEIntegrator`<T>
+    public abstract class AbstractFieldIntegrator<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.FieldODEIntegrator`<T>
     
         Base class managing common boilerplate for all integrators.
     """
@@ -2125,10 +2026,8 @@ class AbstractFieldIntegrator(FieldODEIntegrator[_AbstractFieldIntegrator__T], t
                 interface :class:`~org.hipparchus.ode.FieldODEIntegrator`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.addEventDetector`
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.getEventDetectors`
-        
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.addEventDetector`,
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.getEventDetectors`
         
         
         """
@@ -2142,10 +2041,8 @@ class AbstractFieldIntegrator(FieldODEIntegrator[_AbstractFieldIntegrator__T], t
                 interface :class:`~org.hipparchus.ode.FieldODEIntegrator`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.addStepEndHandler`
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.getStepEndHandlers`
-        
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.addStepEndHandler`,
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.getStepEndHandlers`
         
         
         """
@@ -2159,10 +2056,8 @@ class AbstractFieldIntegrator(FieldODEIntegrator[_AbstractFieldIntegrator__T], t
                 interface :class:`~org.hipparchus.ode.FieldODEIntegrator`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.addStepHandler`
-                  - :meth:`~org.hipparchus.ode.FieldODEIntegrator.getStepHandlers`
-        
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.addStepHandler`,
+                :meth:`~org.hipparchus.ode.FieldODEIntegrator.getStepHandlers`
         
         
         """
@@ -2258,8 +2153,7 @@ class AbstractFieldIntegrator(FieldODEIntegrator[_AbstractFieldIntegrator__T], t
 
 class AbstractIntegrator(ODEIntegrator):
     """
-    public abstract classAbstractIntegrator extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.ODEIntegrator`
+    public abstract class AbstractIntegrator extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.ODEIntegrator`
     
         Base class managing common boilerplate for all integrators.
     """
@@ -2274,10 +2168,8 @@ class AbstractIntegrator(ODEIntegrator):
                 detector (:class:`~org.hipparchus.ode.events.ODEEventDetector`): event detector
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getEventDetectors`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.clearEventDetectors`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.getEventDetectors`,
+                :meth:`~org.hipparchus.ode.ODEIntegrator.clearEventDetectors`
         
         
         """
@@ -2296,10 +2188,8 @@ class AbstractIntegrator(ODEIntegrator):
                 handler (:class:`~org.hipparchus.ode.events.ODEStepEndHandler`): handler for step ends
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getStepEndHandlers`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepEndHandlers`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.getStepEndHandlers`,
+                :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepEndHandlers`
         
         
         """
@@ -2317,10 +2207,7 @@ class AbstractIntegrator(ODEIntegrator):
                 handler (:class:`~org.hipparchus.ode.sampling.ODEStepHandler`): handler for the accepted steps
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getStepHandlers`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepHandlers`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.getStepHandlers`, :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepHandlers`
         
         
         """
@@ -2333,10 +2220,7 @@ class AbstractIntegrator(ODEIntegrator):
                 :meth:`~org.hipparchus.ode.ODEIntegrator.clearEventDetectors` in interface :class:`~org.hipparchus.ode.ODEIntegrator`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.addEventDetector`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getEventDetectors`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.addEventDetector`, :meth:`~org.hipparchus.ode.ODEIntegrator.getEventDetectors`
         
         
         """
@@ -2349,10 +2233,8 @@ class AbstractIntegrator(ODEIntegrator):
                 :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepEndHandlers` in interface :class:`~org.hipparchus.ode.ODEIntegrator`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.addStepEndHandler`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getStepEndHandlers`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.addStepEndHandler`,
+                :meth:`~org.hipparchus.ode.ODEIntegrator.getStepEndHandlers`
         
         
         """
@@ -2365,10 +2247,7 @@ class AbstractIntegrator(ODEIntegrator):
                 :meth:`~org.hipparchus.ode.ODEIntegrator.clearStepHandlers` in interface :class:`~org.hipparchus.ode.ODEIntegrator`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.addStepHandler`
-                  - :meth:`~org.hipparchus.ode.ODEIntegrator.getStepHandlers`
-        
+                :meth:`~org.hipparchus.ode.ODEIntegrator.addStepHandler`, :meth:`~org.hipparchus.ode.ODEIntegrator.getStepHandlers`
         
         
         """
@@ -2478,8 +2357,7 @@ class AbstractIntegrator(ODEIntegrator):
 
 class AbstractParameterizable(Parameterizable):
     """
-    public abstract classAbstractParameterizable extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.Parameterizable`
+    public abstract class AbstractParameterizable extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.Parameterizable`
     
         This abstract class provides boilerplate parameters list.
     """
@@ -2495,15 +2373,13 @@ class AbstractParameterizable(Parameterizable):
                 :meth:`~org.hipparchus.ode.Parameterizable.isSupported` in interface :class:`~org.hipparchus.ode.Parameterizable`
         
             Parameters:
-                name (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): parameter name to check
+                name (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter name to check
         
             Returns:
                 true if the parameter is supported
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.Parameterizable.getParametersNames`
-        
+                :meth:`~org.hipparchus.ode.Parameterizable.getParametersNames`
         
         
         """
@@ -2511,16 +2387,13 @@ class AbstractParameterizable(Parameterizable):
 
 class ComplexODEStateAndDerivative(ComplexODEState):
     """
-    public classComplexODEStateAndDerivative extends :class:`~org.hipparchus.ode.ComplexODEState`
+    public class ComplexODEStateAndDerivative extends :class:`~org.hipparchus.ode.ComplexODEState`
     
         Container for time, main and secondary state vectors as well as their derivatives.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.ComplexOrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.ComplexSecondaryODE`
-              - :class:`~org.hipparchus.ode.ODEIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.ComplexOrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.ComplexSecondaryODE`,
+            :class:`~org.hipparchus.ode.ODEIntegrator`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, complexArray: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray], complexArray2: typing.Union[typing.List[org.hipparchus.complex.Complex], jpype.JArray]): ...
@@ -2536,10 +2409,8 @@ class ComplexODEStateAndDerivative(ComplexODEState):
                 :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getSecondaryDerivative` in increasing index order
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getPrimaryDerivative`
-                  - :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getSecondaryDerivative`
-        
+                :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getPrimaryDerivative`,
+                :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getSecondaryDerivative`
         
         
         """
@@ -2552,10 +2423,8 @@ class ComplexODEStateAndDerivative(ComplexODEState):
                 derivative of the primary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getSecondaryDerivative`
-                  - :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getCompleteDerivative`
-        
+                :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getSecondaryDerivative`,
+                :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getCompleteDerivative`
         
         
         """
@@ -2572,10 +2441,8 @@ class ComplexODEStateAndDerivative(ComplexODEState):
                 derivative of the secondary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getPrimaryDerivative`
-                  - :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getCompleteDerivative`
-        
+                :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getPrimaryDerivative`,
+                :meth:`~org.hipparchus.ode.ComplexODEStateAndDerivative.getCompleteDerivative`
         
         
         """
@@ -2584,15 +2451,13 @@ class ComplexODEStateAndDerivative(ComplexODEState):
 _FieldODEStateAndDerivative__T = typing.TypeVar('_FieldODEStateAndDerivative__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEStateAndDerivative(FieldODEState[_FieldODEStateAndDerivative__T], typing.Generic[_FieldODEStateAndDerivative__T]):
     """
-    public classFieldODEStateAndDerivative<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.FieldODEState`<T>
+    public class FieldODEStateAndDerivative<T extends :class:`~org.hipparchus.ode.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.FieldODEState`<T>
     
         Container for time, main and secondary state vectors as well as their derivatives.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.FieldSecondaryODE`
-              - :class:`~org.hipparchus.ode.FieldODEIntegrator`
+            :class:`~org.hipparchus.ode.FieldOrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.FieldSecondaryODE`,
+            :class:`~org.hipparchus.ode.FieldODEIntegrator`
     """
     @typing.overload
     def __init__(self, t: _FieldODEStateAndDerivative__T, tArray: typing.Union[typing.List[_FieldODEStateAndDerivative__T], jpype.JArray], tArray2: typing.Union[typing.List[_FieldODEStateAndDerivative__T], jpype.JArray]): ...
@@ -2607,10 +2472,8 @@ class FieldODEStateAndDerivative(FieldODEState[_FieldODEStateAndDerivative__T], 
                 followed by all :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getSecondaryDerivative` in increasing index order
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getPrimaryDerivative`
-                  - :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getSecondaryDerivative`
-        
+                :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getPrimaryDerivative`,
+                :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getSecondaryDerivative`
         
         
         """
@@ -2623,10 +2486,8 @@ class FieldODEStateAndDerivative(FieldODEState[_FieldODEStateAndDerivative__T], 
                 derivative of the primary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getSecondaryDerivative`
-                  - :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getCompleteDerivative`
-        
+                :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getSecondaryDerivative`,
+                :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getCompleteDerivative`
         
         
         """
@@ -2643,10 +2504,8 @@ class FieldODEStateAndDerivative(FieldODEState[_FieldODEStateAndDerivative__T], 
                 derivative of the secondary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getPrimaryDerivative`
-                  - :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getCompleteDerivative`
-        
+                :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getPrimaryDerivative`,
+                :meth:`~org.hipparchus.ode.FieldODEStateAndDerivative.getCompleteDerivative`
         
         
         """
@@ -2654,8 +2513,7 @@ class FieldODEStateAndDerivative(FieldODEState[_FieldODEStateAndDerivative__T], 
 
 class FirstOrderConverter(OrdinaryDifferentialEquation):
     """
-    public classFirstOrderConverter extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
+    public class FirstOrderConverter extends :class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
     
         This class converts second order differential equations to first order ones.
     
@@ -2676,10 +2534,8 @@ class FirstOrderConverter(OrdinaryDifferentialEquation):
         problem as a first order one and then avoid using this class.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.ODEIntegrator`
-              - :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.SecondOrderODE`
+            :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`,
+            :class:`~org.hipparchus.ode.SecondOrderODE`
     """
     def __init__(self, secondOrderODE: SecondOrderODE): ...
     def computeDerivatives(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
@@ -2719,7 +2575,7 @@ class FirstOrderConverter(OrdinaryDifferentialEquation):
 
 class NamedParameterJacobianProvider(Parameterizable):
     """
-    public interfaceNamedParameterJacobianProviderextends :class:`~org.hipparchus.ode.Parameterizable`
+    public interface NamedParameterJacobianProvider extends :class:`~org.hipparchus.ode.Parameterizable`
     
         Interface to compute exactly Jacobian matrix for some parameter when computing
         :class:`~org.hipparchus.ode.VariationalEquation`.
@@ -2728,16 +2584,13 @@ class NamedParameterJacobianProvider(Parameterizable):
 
 class ODEStateAndDerivative(ODEState):
     """
-    public classODEStateAndDerivative extends :class:`~org.hipparchus.ode.ODEState`
+    public class ODEStateAndDerivative extends :class:`~org.hipparchus.ode.ODEState`
     
         Container for time, main and secondary state vectors as well as their derivatives.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`
-              - :class:`~org.hipparchus.ode.SecondaryODE`
-              - :class:`~org.hipparchus.ode.ODEIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.SecondaryODE`,
+            :class:`~org.hipparchus.ode.ODEIntegrator`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
@@ -2752,10 +2605,8 @@ class ODEStateAndDerivative(ODEState):
                 followed by all :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getSecondaryDerivative` in increasing index order
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getPrimaryDerivative`
-                  - :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getSecondaryDerivative`
-        
+                :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getPrimaryDerivative`,
+                :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getSecondaryDerivative`
         
         
         """
@@ -2768,10 +2619,8 @@ class ODEStateAndDerivative(ODEState):
                 derivative of the primary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getSecondaryDerivative`
-                  - :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getCompleteDerivative`
-        
+                :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getSecondaryDerivative`,
+                :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getCompleteDerivative`
         
         
         """
@@ -2788,10 +2637,8 @@ class ODEStateAndDerivative(ODEState):
                 derivative of the secondary state at time
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getPrimaryDerivative`
-                  - :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getCompleteDerivative`
-        
+                :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getPrimaryDerivative`,
+                :meth:`~org.hipparchus.ode.ODEStateAndDerivative.getCompleteDerivative`
         
         
         """
@@ -2799,7 +2646,7 @@ class ODEStateAndDerivative(ODEState):
 
 class ParametersController(Parameterizable):
     """
-    public interfaceParametersControllerextends :class:`~org.hipparchus.ode.Parameterizable`
+    public interface ParametersController extends :class:`~org.hipparchus.ode.Parameterizable`
     
         Interface to compute by finite difference Jacobian matrix for some parameter when computing
         :class:`~org.hipparchus.ode.VariationalEquation`.
@@ -2809,7 +2656,7 @@ class ParametersController(Parameterizable):
 
 class ODEJacobiansProvider(OrdinaryDifferentialEquation, NamedParameterJacobianProvider):
     """
-    public interfaceODEJacobiansProviderextends :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.NamedParameterJacobianProvider`
+    public interface ODEJacobiansProvider extends :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation`, :class:`~org.hipparchus.ode.NamedParameterJacobianProvider`
     
         Interface expanding :class:`~org.hipparchus.ode.OrdinaryDifferentialEquation` in order to compute exactly the Jacobian
         matrices for :class:`~org.hipparchus.ode.VariationalEquation`.
@@ -2829,15 +2676,13 @@ class ODEJacobiansProvider(OrdinaryDifferentialEquation, NamedParameterJacobianP
                 :meth:`~org.hipparchus.ode.Parameterizable.isSupported` in interface :class:`~org.hipparchus.ode.Parameterizable`
         
             Parameters:
-                name (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): parameter name to check
+                name (:class:`~org.hipparchus.ode.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): parameter name to check
         
             Returns:
                 true if the parameter is supported
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.Parameterizable.getParametersNames`
-        
+                :meth:`~org.hipparchus.ode.Parameterizable.getParametersNames`
         
         
         """

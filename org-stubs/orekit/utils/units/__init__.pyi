@@ -8,7 +8,6 @@ else:
 import java.io
 import java.lang
 import java.util
-import org.hipparchus
 import org.hipparchus.fraction
 import typing
 
@@ -376,7 +375,6 @@ class Unit(java.io.Serializable):
         
         """
         ...
-    _fromSI_2__T = typing.TypeVar('_fromSI_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def fromSI(self, double: float) -> float:
         """
@@ -396,24 +394,11 @@ class Unit(java.io.Serializable):
             Returns:
                 value in instance units
         
+        
         """
         ...
     @typing.overload
     def fromSI(self, double: float) -> float: ...
-    @typing.overload
-    def fromSI(self, t: _fromSI_2__T) -> _fromSI_2__T:
-        """
-            Convert a value from SI units.
-        
-            Parameters:
-                value (T): value SI unit
-        
-            Returns:
-                value in instance units
-        
-        
-        """
-        ...
     def getAngle(self) -> org.hipparchus.fraction.Fraction:
         """
             Get the angle exponent.
@@ -657,7 +642,6 @@ class Unit(java.io.Serializable):
         
         """
         ...
-    _toSI_2__T = typing.TypeVar('_toSI_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def toSI(self, double: float) -> float:
         """
@@ -677,27 +661,11 @@ class Unit(java.io.Serializable):
             Returns:
                 value in SI units
         
+        
         """
         ...
     @typing.overload
     def toSI(self, double: float) -> float: ...
-    @typing.overload
-    def toSI(self, t: _toSI_2__T) -> _toSI_2__T:
-        """
-            Convert a value to SI units.
-        
-            Parameters:
-                value (T): value instance unit
-        
-            Returns:
-                value in SI units
-        
-            Since:
-                12.1
-        
-        
-        """
-        ...
     def toString(self) -> str:
         """
         

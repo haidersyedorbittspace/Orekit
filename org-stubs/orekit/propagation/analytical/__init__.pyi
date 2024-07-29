@@ -9,7 +9,6 @@ import java.util
 import jpype
 import org.hipparchus
 import org.hipparchus.analysis.differentiation
-import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.linear
 import org.orekit.attitudes
 import org.orekit.forces.gravity.potential
@@ -17,7 +16,6 @@ import org.orekit.frames
 import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.analytical.gnss
-import org.orekit.propagation.analytical.intelsat
 import org.orekit.propagation.analytical.tle
 import org.orekit.propagation.events
 import org.orekit.propagation.integration
@@ -95,9 +93,6 @@ class AbstractAnalyticalMatricesHarvester(org.orekit.propagation.AbstractMatrice
     def getName(self) -> str:
         """
             Get the name of the additional state.
-        
-            If a provider just modifies one of the basic elements (orbit, attitude or mass) without adding any new state, it should
-            return the empty string as its name.
         
             Specified by:
                 :meth:`~org.orekit.propagation.AdditionalStateProvider.getName` in
@@ -496,15 +491,16 @@ class AggregateBoundedPropagator(AbstractAnalyticalPropagator, org.orekit.propag
         ...
     def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates:
         """
-            Description copied from interface: :meth:`~org.orekit.propagation.Propagator.getPVCoordinates`
+            Description copied from class: :meth:`~org.orekit.propagation.AbstractPropagator.getPVCoordinates`
             Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.Propagator.getPVCoordinates` in interface :class:`~org.orekit.propagation.Propagator`
         
             Specified by:
                 :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
                 interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.AbstractPropagator.getPVCoordinates` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -516,30 +512,7 @@ class AggregateBoundedPropagator(AbstractAnalyticalPropagator, org.orekit.propag
         
         """
         ...
-    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.Propagator.getPosition`
-            Get the position of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.Propagator.getPosition` in interface :class:`~org.orekit.propagation.Propagator`
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                position of the body (m and)
-        
-        
-        """
-        ...
     def getPropagators(self) -> java.util.NavigableMap[org.orekit.time.AbsoluteDate, org.orekit.propagation.BoundedPropagator]: ...
-    def getPropagatorsMap(self) -> org.orekit.utils.TimeSpanMap[org.orekit.propagation.BoundedPropagator]: ...
     def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Description copied from class: :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`
@@ -574,11 +547,11 @@ class BrouwerLyddanePropagator(AbstractAnalyticalPropagator, org.orekit.utils.Pa
         By default, Brouwer-Lyddane model considers only the perturbations due to zonal harmonics. However, for low Earth
         orbits, the magnitude of the perturbative acceleration due to atmospheric drag can be significant. Warren Phipps' 1992
         thesis considered the atmospheric drag by time derivatives of the *mean* mean anomaly using the catch-all coefficient
-        :code:`M2Driver`. Beware that M2Driver must have only 1 span on its TimeSpanMap value. Usually, M2 is adjusted during an
-        orbit determination process and it represents the combination of all unmodeled secular along-track effects (i.e. not
-        just the atmospheric drag). The behavior of M2 is close to the
-        :meth:`~org.orekit.propagation.analytical.tle.TLE.getBStar` parameter for the TLE. If the value of M2 is equal to
-        :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
+        :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2Driver`. Beware that M2Driver must have only 1 span
+        on its TimeSpanMap value. Usually, M2 is adjusted during an orbit determination process and it represents the
+        combination of all unmodeled secular along-track effects (i.e. not just the atmospheric drag). The behavior of M2 is
+        close to the :meth:`~org.orekit.propagation.analytical.tle.TLE.getBStar` parameter for the TLE. If the value of M2 is
+        equal to :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
         considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit type. However, the value
         of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/s². The along-track effects,
         represented by the secular rates of the mean semi-major axis and eccentricity, are computed following Eq. 2.38, 2.41,
@@ -1284,8 +1257,9 @@ class FieldBrouwerLyddanePropagator(FieldAbstractAnalyticalPropagator[_FieldBrou
         By default, Brouwer-Lyddane model considers only the perturbations due to zonal harmonics. However, for low Earth
         orbits, the magnitude of the perturbative acceleration due to atmospheric drag can be significant. Warren Phipps' 1992
         thesis considered the atmospheric drag by time derivatives of the *mean* mean anomaly using the catch-all coefficient
-        :code:`M2Driver`. Usually, M2 is adjusted during an orbit determination process and it represents the combination of all
-        unmodeled secular along-track effects (i.e. not just the atmospheric drag). The behavior of M2 is close to the
+        :meth:`~org.orekit.propagation.analytical.FieldBrouwerLyddanePropagator.M2Driver`. Usually, M2 is adjusted during an
+        orbit determination process and it represents the combination of all unmodeled secular along-track effects (i.e. not
+        just the atmospheric drag). The behavior of M2 is close to the
         :meth:`~org.orekit.propagation.analytical.tle.FieldTLE.getBStar` parameter for the TLE. If the value of M2 is equal to
         :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
         considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit type. However, the value
@@ -1730,5 +1704,4 @@ class __module_protocol__(Protocol):
     J2DifferentialEffect: typing.Type[J2DifferentialEffect]
     KeplerianPropagator: typing.Type[KeplerianPropagator]
     gnss: org.orekit.propagation.analytical.gnss.__module_protocol__
-    intelsat: org.orekit.propagation.analytical.intelsat.__module_protocol__
     tle: org.orekit.propagation.analytical.tle.__module_protocol__

@@ -448,7 +448,7 @@ class Maneuver(org.orekit.forces.ForceModel):
         ...
     def dependsOnPositionOnly(self) -> bool:
         """
-            Check if force model depends on position only at a given, fixed date.
+            Check if force models depends on position only.
         
             Specified by:
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
@@ -503,36 +503,6 @@ class Maneuver(org.orekit.forces.ForceModel):
         
         """
         ...
-    _getManeuverTriggersParameters_1__T = typing.TypeVar('_getManeuverTriggersParameters_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getManeuverTriggersParameters(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
-        """
-            Extract maneuver triggers' parameters from the parameters' array called in by the ForceModel interface. Convention:
-            Propulsion parameters are given before maneuver triggers parameters
-        
-            Parameters:
-                parameters (double[]): parameters' array called in by ForceModel interface
-        
-            Returns:
-                maneuver triggers' parameters
-        
-        """
-        ...
-    @typing.overload
-    def getManeuverTriggersParameters(self, tArray: typing.Union[typing.List[_getManeuverTriggersParameters_1__T], jpype.JArray]) -> typing.MutableSequence[_getManeuverTriggersParameters_1__T]:
-        """
-            Extract maneuver triggers' parameters from the parameters' array called in by the ForceModel interface. Convention:
-            Propulsion parameters are given before maneuver triggers parameters
-        
-            Parameters:
-                parameters (T[]): parameters' array called in by ForceModel interface
-        
-            Returns:
-                maneuver triggers' parameters
-        
-        
-        """
-        ...
     def getName(self) -> str:
         """
             Get the name of the maneuver. The name can be in the propulsion model, in the maneuver triggers or both. If it is in
@@ -552,36 +522,6 @@ class Maneuver(org.orekit.forces.ForceModel):
         
             Returns:
                 the propulsion model
-        
-        
-        """
-        ...
-    _getPropulsionModelParameters_1__T = typing.TypeVar('_getPropulsionModelParameters_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getPropulsionModelParameters(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
-        """
-            Extract propulsion model parameters from the parameters' array called in by the ForceModel interface. Convention:
-            Propulsion parameters are given before maneuver triggers parameters
-        
-            Parameters:
-                parameters (double[]): parameters' array called in by ForceModel interface
-        
-            Returns:
-                propulsion model parameters
-        
-        """
-        ...
-    @typing.overload
-    def getPropulsionModelParameters(self, tArray: typing.Union[typing.List[_getPropulsionModelParameters_1__T], jpype.JArray]) -> typing.MutableSequence[_getPropulsionModelParameters_1__T]:
-        """
-            Extract propulsion model parameters from the parameters' array called in by the ForceModel interface. Convention:
-            Propulsion parameters are given before maneuver triggers parameters
-        
-            Parameters:
-                parameters (T[]): parameters' array called in by ForceModel interface
-        
-            Returns:
-                propulsion model parameters
         
         
         """
@@ -659,10 +599,6 @@ class SmallManeuverAnalyticalModel(org.orekit.propagation.analytical.AdapterProp
     def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
     @typing.overload
     def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, frame: org.orekit.frames.Frame, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
-    @typing.overload
-    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, orbitType: org.orekit.orbits.OrbitType, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
-    @typing.overload
-    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, orbitType: org.orekit.orbits.OrbitType, frame: org.orekit.frames.Frame, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
     @typing.overload
     def apply(self, orbit: org.orekit.orbits.Orbit) -> org.orekit.orbits.Orbit:
         """
