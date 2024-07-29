@@ -10,7 +10,6 @@ import java.lang
 import java.util
 import org.orekit.bodies
 import org.orekit.data
-import org.orekit.frames
 import org.orekit.gnss.antenna
 import org.orekit.gnss.attitude
 import org.orekit.gnss.metric
@@ -215,70 +214,167 @@ class DOPComputer:
         """
         ...
 
-class IGSUtils:
+class Frequency(java.lang.Enum['Frequency']):
     """
-    public class IGSUtils extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public enum Frequency extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.Frequency`>
     
-        Utility for IGS files.
+        Enumerate for GNSS frequencies.
     
         Since:
-            12.1
+            9.2
     """
-    @staticmethod
-    def frameName(frame: org.orekit.frames.Frame) -> str:
+    G01: typing.ClassVar['Frequency'] = ...
+    G02: typing.ClassVar['Frequency'] = ...
+    G05: typing.ClassVar['Frequency'] = ...
+    R01: typing.ClassVar['Frequency'] = ...
+    R02: typing.ClassVar['Frequency'] = ...
+    R03: typing.ClassVar['Frequency'] = ...
+    R04: typing.ClassVar['Frequency'] = ...
+    R06: typing.ClassVar['Frequency'] = ...
+    E01: typing.ClassVar['Frequency'] = ...
+    E05: typing.ClassVar['Frequency'] = ...
+    E07: typing.ClassVar['Frequency'] = ...
+    E08: typing.ClassVar['Frequency'] = ...
+    E06: typing.ClassVar['Frequency'] = ...
+    C01: typing.ClassVar['Frequency'] = ...
+    C02: typing.ClassVar['Frequency'] = ...
+    C05: typing.ClassVar['Frequency'] = ...
+    C06: typing.ClassVar['Frequency'] = ...
+    C07: typing.ClassVar['Frequency'] = ...
+    C08: typing.ClassVar['Frequency'] = ...
+    B01: typing.ClassVar['Frequency'] = ...
+    B02: typing.ClassVar['Frequency'] = ...
+    B03: typing.ClassVar['Frequency'] = ...
+    B1C: typing.ClassVar['Frequency'] = ...
+    B1A: typing.ClassVar['Frequency'] = ...
+    B2A: typing.ClassVar['Frequency'] = ...
+    B2B: typing.ClassVar['Frequency'] = ...
+    B08: typing.ClassVar['Frequency'] = ...
+    B3A: typing.ClassVar['Frequency'] = ...
+    J01: typing.ClassVar['Frequency'] = ...
+    J02: typing.ClassVar['Frequency'] = ...
+    J05: typing.ClassVar['Frequency'] = ...
+    J06: typing.ClassVar['Frequency'] = ...
+    I05: typing.ClassVar['Frequency'] = ...
+    I09: typing.ClassVar['Frequency'] = ...
+    S01: typing.ClassVar['Frequency'] = ...
+    S05: typing.ClassVar['Frequency'] = ...
+    F0: typing.ClassVar[float] = ...
+    """
+    public static final double F0
+    
+        Common frequency F0 in MHz (10.23 MHz).
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def getMHzFrequency(self) -> float:
         """
-            Guess a frame name.
-        
-            If the frame is not compatible with :meth:`~org.orekit.gnss.IGSUtils.guessFrame`, an exception will be triggered
-        
-            Parameters:
-                frame (:class:`~org.orekit.frames.Frame`): frame from which we want the name
+            Get the value of the frequency in MHz.
         
             Returns:
-                name compatible with :meth:`~org.orekit.gnss.IGSUtils.guessFrame`
+                value of the frequency in MHz
         
-            Since:
-                12.1
+            Also see:
+                :meth:`~org.orekit.gnss.Frequency.F0`, :meth:`~org.orekit.gnss.Frequency.getRatio`,
+                :meth:`~org.orekit.gnss.Frequency.getWavelength`
         
         
         """
         ...
-    @typing.overload
-    @staticmethod
-    def guessFrame(string: str) -> org.orekit.frames.Frame:
+    def getName(self) -> str:
         """
-            Default string to :class:`~org.orekit.frames.Frame` conversion for :class:`~org.orekit.files.sp3.SP3Parser` or
-            :class:`~org.orekit.files.rinex.clock.RinexClockParser`.
-        
-            Various frame names are supported:
-        
-              - IGS##, or ITR##, or ITRF##, or SLR##, where ## is a two digits number, then this number will be used to build the
-                appropriate :class:`~org.orekit.frames.ITRFVersion`
-              - GCRF (left or right justified) for GCRF inertial frame
-              - EME00 or EME2K for EME2000 inertial frame
-              - for all other names (for example if name is UNDEF or WGS84), then a default :meth:`~org.orekit.frames.Frames.getITRF`
-                frame will be selected
-        
-        
-            Note that using inertial frames in classical products like SP3 files is non-standard, it is supported by Orekit, but may
-            not be supported by other programs, so they should be used with caution when writing files.
-        
-            Parameters:
-                frames (:class:`~org.orekit.frames.Frames`): frames factory
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): of the frame.
+            Get the RINEX name for the frequency.
         
             Returns:
-                guessed frame
-        
-            Since:
-                12.1
+                RINEX name for the frequency
         
         
         """
         ...
+    def getRatio(self) -> float:
+        """
+            Get the ratio f/f0, where :meth:`~org.orekit.gnss.Frequency.F0` is the common frequency.
+        
+            Returns:
+                ratio f/f0, where :meth:`~org.orekit.gnss.Frequency.F0` is the common frequency
+        
+            Also see:
+                :meth:`~org.orekit.gnss.Frequency.F0`, :meth:`~org.orekit.gnss.Frequency.getMHzFrequency`
+        
+        
+        """
+        ...
+    def getSatelliteSystem(self) -> 'SatelliteSystem':
+        """
+            Get the satellite system for which this frequency is defined.
+        
+            Returns:
+                satellite system for which this frequency is defined
+        
+        
+        """
+        ...
+    def getWavelength(self) -> float:
+        """
+            Get the wavelength in meters.
+        
+            Returns:
+                wavelength in meters
+        
+            Since:
+                10.1
+        
+            Also see:
+                :meth:`~org.orekit.gnss.Frequency.getMHzFrequency`
+        
+        
+        """
+        ...
+    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
     @typing.overload
     @staticmethod
-    def guessFrame(frames: org.orekit.frames.Frames, string: str) -> org.orekit.frames.Frame: ...
+    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+    @typing.overload
+    @staticmethod
+    def valueOf(string: str) -> 'Frequency':
+        """
+            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
+            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
+        
+            Parameters:
+                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+        
+            Returns:
+                the enum constant with the specified name
+        
+            Raises:
+                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+        
+        
+        """
+        ...
+    @staticmethod
+    def values() -> typing.MutableSequence['Frequency']:
+        """
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (Frequency c : Frequency.values())
+                System.out.println(c);
+            
+        
+            Returns:
+                an array containing the constants of this enum type, in the order they are declared
+        
+        
+        """
+        ...
 
 class MeasurementType(java.lang.Enum['MeasurementType']):
     """
@@ -738,7 +834,7 @@ class ObservationType(java.lang.Enum['ObservationType']):
     SB: typing.ClassVar['ObservationType'] = ...
     SC: typing.ClassVar['ObservationType'] = ...
     SD: typing.ClassVar['ObservationType'] = ...
-    def getFrequency(self, satelliteSystem: 'SatelliteSystem') -> 'Frequency':
+    def getFrequency(self, satelliteSystem: 'SatelliteSystem') -> Frequency:
         """
             Get the frequency for a specified satellite system.
         
@@ -809,42 +905,6 @@ class ObservationType(java.lang.Enum['ObservationType']):
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
-        
-        
-        """
-        ...
-
-class RadioWave:
-    """
-    public interface RadioWave
-    
-        Top level interface for radio waves.
-    
-        Since:
-            12.1
-    """
-    def getFrequency(self) -> float:
-        """
-            Get the value of the frequency in Hz.
-        
-            Returns:
-                value of the frequency in Hz
-        
-            Also see:
-                :meth:`~org.orekit.gnss.RadioWave.getWavelength`
-        
-        
-        """
-        ...
-    def getWavelength(self) -> float:
-        """
-            Get the wavelength in meters.
-        
-            Returns:
-                wavelength in meters
-        
-            Also see:
-                :meth:`~org.orekit.gnss.RadioWave.getFrequency`
         
         
         """
@@ -1377,205 +1437,6 @@ class YUMAParser(org.orekit.data.AbstractSelfFeedingLoader, org.orekit.data.Data
         """
         ...
 
-class GnssSignal(RadioWave):
-    """
-    public interface GnssSignal extends :class:`~org.orekit.gnss.RadioWave`
-    
-        Intermediate level interface for radio waves related to GNSS common frequency.
-    
-        Since:
-            12.1
-    """
-    F0: typing.ClassVar[float] = ...
-    """
-    static final double F0
-    
-        Common frequency F0 in Hz (10.23 MHz).
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    def getRatio(self) -> float:
-        """
-            Get the ratio f/f0, where :meth:`~org.orekit.gnss.GnssSignal.F0` is the common frequency.
-        
-            Returns:
-                ratio f/f0, where :meth:`~org.orekit.gnss.GnssSignal.F0` is the common frequency
-        
-            Also see:
-                :meth:`~org.orekit.gnss.GnssSignal.F0`, :meth:`~org.orekit.gnss.RadioWave.getFrequency`
-        
-        
-        """
-        ...
-
-class Frequency(java.lang.Enum['Frequency'], GnssSignal):
-    """
-    public enum Frequency extends :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.gnss.Frequency`> implements :class:`~org.orekit.gnss.GnssSignal`
-    
-        Enumerate for GNSS frequencies.
-    
-        Since:
-            9.2
-    """
-    G01: typing.ClassVar['Frequency'] = ...
-    G02: typing.ClassVar['Frequency'] = ...
-    G05: typing.ClassVar['Frequency'] = ...
-    R01: typing.ClassVar['Frequency'] = ...
-    R02: typing.ClassVar['Frequency'] = ...
-    R03: typing.ClassVar['Frequency'] = ...
-    R04: typing.ClassVar['Frequency'] = ...
-    R06: typing.ClassVar['Frequency'] = ...
-    E01: typing.ClassVar['Frequency'] = ...
-    E05: typing.ClassVar['Frequency'] = ...
-    E07: typing.ClassVar['Frequency'] = ...
-    E08: typing.ClassVar['Frequency'] = ...
-    E06: typing.ClassVar['Frequency'] = ...
-    C01: typing.ClassVar['Frequency'] = ...
-    C02: typing.ClassVar['Frequency'] = ...
-    C05: typing.ClassVar['Frequency'] = ...
-    C06: typing.ClassVar['Frequency'] = ...
-    C07: typing.ClassVar['Frequency'] = ...
-    C08: typing.ClassVar['Frequency'] = ...
-    B01: typing.ClassVar['Frequency'] = ...
-    B02: typing.ClassVar['Frequency'] = ...
-    B03: typing.ClassVar['Frequency'] = ...
-    B1C: typing.ClassVar['Frequency'] = ...
-    B1A: typing.ClassVar['Frequency'] = ...
-    B2A: typing.ClassVar['Frequency'] = ...
-    B2B: typing.ClassVar['Frequency'] = ...
-    B08: typing.ClassVar['Frequency'] = ...
-    B3A: typing.ClassVar['Frequency'] = ...
-    J01: typing.ClassVar['Frequency'] = ...
-    J02: typing.ClassVar['Frequency'] = ...
-    J05: typing.ClassVar['Frequency'] = ...
-    J06: typing.ClassVar['Frequency'] = ...
-    I05: typing.ClassVar['Frequency'] = ...
-    I09: typing.ClassVar['Frequency'] = ...
-    S01: typing.ClassVar['Frequency'] = ...
-    S05: typing.ClassVar['Frequency'] = ...
-    F0: typing.ClassVar[float] = ...
-    """
-    :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final double F0
-    
-        Deprecated.
-        as of 12.1, replaced by :meth:`~org.orekit.gnss.GnssSignal.F0`
-        Common frequency F0 in MHz (10.23 MHz).
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    def getFrequency(self) -> float:
-        """
-            Get the value of the frequency in Hz.
-        
-            Specified by:
-                :meth:`~org.orekit.gnss.RadioWave.getFrequency` in interface :class:`~org.orekit.gnss.RadioWave`
-        
-            Returns:
-                value of the frequency in Hz
-        
-            Also see:
-                :meth:`~org.orekit.gnss.RadioWave.getWavelength`
-        
-        
-        """
-        ...
-    def getMHzFrequency(self) -> float:
-        """
-            Deprecated.
-            as of 12.1 replaced by :meth:`~org.orekit.gnss.Frequency.getFrequency`
-            Get the value of the frequency in MHz.
-        
-            Returns:
-                value of the frequency in MHz
-        
-        
-        """
-        ...
-    def getName(self) -> str:
-        """
-            Get the RINEX name for the frequency.
-        
-            Returns:
-                RINEX name for the frequency
-        
-        
-        """
-        ...
-    def getRatio(self) -> float:
-        """
-            Get the ratio f/f0, where :meth:`~org.orekit.gnss.GnssSignal.F0` is the common frequency.
-        
-            Specified by:
-                :meth:`~org.orekit.gnss.GnssSignal.getRatio` in interface :class:`~org.orekit.gnss.GnssSignal`
-        
-            Returns:
-                ratio f/f0, where :meth:`~org.orekit.gnss.GnssSignal.F0` is the common frequency
-        
-            Also see:
-                :meth:`~org.orekit.gnss.GnssSignal.F0`, :meth:`~org.orekit.gnss.RadioWave.getFrequency`
-        
-        
-        """
-        ...
-    def getSatelliteSystem(self) -> SatelliteSystem:
-        """
-            Get the satellite system for which this frequency is defined.
-        
-            Returns:
-                satellite system for which this frequency is defined
-        
-        
-        """
-        ...
-    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
-    @typing.overload
-    @staticmethod
-    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
-    @typing.overload
-    @staticmethod
-    def valueOf(string: str) -> 'Frequency':
-        """
-            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
-            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
-        
-            Parameters:
-                name (:class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
-        
-            Returns:
-                the enum constant with the specified name
-        
-            Raises:
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
-        
-        
-        """
-        ...
-    @staticmethod
-    def values() -> typing.MutableSequence['Frequency']:
-        """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            for (Frequency c : Frequency.values())
-                System.out.println(c);
-            
-        
-            Returns:
-                an array containing the constants of this enum type, in the order they are declared
-        
-        
-        """
-        ...
-
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.gnss")``.
@@ -1583,12 +1444,9 @@ class __module_protocol__(Protocol):
     DOP: typing.Type[DOP]
     DOPComputer: typing.Type[DOPComputer]
     Frequency: typing.Type[Frequency]
-    GnssSignal: typing.Type[GnssSignal]
-    IGSUtils: typing.Type[IGSUtils]
     MeasurementType: typing.Type[MeasurementType]
     ObservationTimeScale: typing.Type[ObservationTimeScale]
     ObservationType: typing.Type[ObservationType]
-    RadioWave: typing.Type[RadioWave]
     SEMParser: typing.Type[SEMParser]
     SatInSystem: typing.Type[SatInSystem]
     SatelliteSystem: typing.Type[SatelliteSystem]

@@ -16,16 +16,14 @@ import typing
 
 class AbstractRealDistribution(org.hipparchus.distribution.RealDistribution, java.io.Serializable):
     """
-    public abstract classAbstractRealDistribution extends :class:`~org.hipparchus.distribution.continuous.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.distribution.RealDistribution`, :class:`~org.hipparchus.distribution.continuous.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public abstract class AbstractRealDistribution extends :class:`~org.hipparchus.distribution.continuous.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.distribution.RealDistribution`, :class:`~org.hipparchus.distribution.continuous.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Base class for probability distributions on the reals.
     
         Default implementations are provided for some of the methods that do not vary from distribution to distribution.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def inverseCumulativeProbability(self, double: float) -> float: ...
     def logDensity(self, double: float) -> float:
@@ -57,14 +55,12 @@ class AbstractRealDistribution(org.hipparchus.distribution.RealDistribution, jav
 
 class BetaDistribution(AbstractRealDistribution):
     """
-    public classBetaDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class BetaDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implements the Beta distribution.
     
         Also see:
-    
-              - `Beta distribution <http://en.wikipedia.org/wiki/Beta_distribution>`
-              - :meth:`~serialized`
+            `Beta distribution <http://en.wikipedia.org/wiki/Beta_distribution>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, double2: float): ...
@@ -217,15 +213,13 @@ class BetaDistribution(AbstractRealDistribution):
 
 class CauchyDistribution(AbstractRealDistribution):
     """
-    public classCauchyDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class CauchyDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the Cauchy distribution.
     
         Also see:
-    
-              - `Cauchy distribution (Wikipedia) <http://en.wikipedia.org/wiki/Cauchy_distribution>`
-              - `Cauchy Distribution (MathWorld) <http://mathworld.wolfram.com/CauchyDistribution.html>`
-              - :meth:`~serialized`
+            `Cauchy distribution (Wikipedia) <http://en.wikipedia.org/wiki/Cauchy_distribution>`, `Cauchy Distribution (MathWorld)
+            <http://mathworld.wolfram.com/CauchyDistribution.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -348,15 +342,13 @@ class CauchyDistribution(AbstractRealDistribution):
 
 class ChiSquaredDistribution(AbstractRealDistribution):
     """
-    public classChiSquaredDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class ChiSquaredDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the chi-squared distribution.
     
         Also see:
-    
-              - `Chi-squared distribution (Wikipedia) <http://en.wikipedia.org/wiki/Chi-squared_distribution>`
-              - `Chi-squared Distribution (MathWorld) <http://mathworld.wolfram.com/Chi-SquaredDistribution.html>`
-              - :meth:`~serialized`
+            `Chi-squared distribution (Wikipedia) <http://en.wikipedia.org/wiki/Chi-squared_distribution>`, `Chi-squared
+            Distribution (MathWorld) <http://mathworld.wolfram.com/Chi-SquaredDistribution.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float): ...
@@ -496,13 +488,12 @@ class ChiSquaredDistribution(AbstractRealDistribution):
 
 class ConstantRealDistribution(AbstractRealDistribution):
     """
-    public classConstantRealDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class ConstantRealDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the constant real distribution.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self, double: float): ...
     def cumulativeProbability(self, double: float) -> float:
@@ -599,7 +590,7 @@ class ConstantRealDistribution(AbstractRealDistribution):
 
 class EnumeratedRealDistribution(AbstractRealDistribution):
     """
-    public classEnumeratedRealDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class EnumeratedRealDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of a real-valued :class:`~org.hipparchus.distribution.EnumeratedDistribution`.
     
@@ -609,8 +600,7 @@ class EnumeratedRealDistribution(AbstractRealDistribution):
         statistics.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
@@ -729,15 +719,13 @@ class EnumeratedRealDistribution(AbstractRealDistribution):
 
 class ExponentialDistribution(AbstractRealDistribution):
     """
-    public classExponentialDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class ExponentialDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the exponential distribution.
     
         Also see:
-    
-              - `Exponential distribution (Wikipedia) <http://en.wikipedia.org/wiki/Exponential_distribution>`
-              - `Exponential distribution (MathWorld) <http://mathworld.wolfram.com/ExponentialDistribution.html>`
-              - :meth:`~serialized`
+            `Exponential distribution (Wikipedia) <http://en.wikipedia.org/wiki/Exponential_distribution>`, `Exponential
+            distribution (MathWorld) <http://mathworld.wolfram.com/ExponentialDistribution.html>`, :meth:`~serialized`
     """
     def __init__(self, double: float): ...
     def cumulativeProbability(self, double: float) -> float:
@@ -880,15 +868,13 @@ class ExponentialDistribution(AbstractRealDistribution):
 
 class FDistribution(AbstractRealDistribution):
     """
-    public classFDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class FDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the F-distribution.
     
         Also see:
-    
-              - `F-distribution (Wikipedia) <http://en.wikipedia.org/wiki/F-distribution>`
-              - `F-distribution (MathWorld) <http://mathworld.wolfram.com/F-Distribution.html>`
-              - :meth:`~serialized`
+            `F-distribution (Wikipedia) <http://en.wikipedia.org/wiki/F-distribution>`, `F-distribution (MathWorld)
+            <http://mathworld.wolfram.com/F-Distribution.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, double2: float): ...
@@ -1051,15 +1037,13 @@ class FDistribution(AbstractRealDistribution):
 
 class GammaDistribution(AbstractRealDistribution):
     """
-    public classGammaDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class GammaDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the Gamma distribution.
     
         Also see:
-    
-              - `Gamma distribution (Wikipedia) <http://en.wikipedia.org/wiki/Gamma_distribution>`
-              - `Gamma distribution (MathWorld) <http://mathworld.wolfram.com/GammaDistribution.html>`
-              - :meth:`~serialized`
+            `Gamma distribution (Wikipedia) <http://en.wikipedia.org/wiki/Gamma_distribution>`, `Gamma distribution (MathWorld)
+            <http://mathworld.wolfram.com/GammaDistribution.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, double2: float): ...
@@ -1215,15 +1199,13 @@ class GammaDistribution(AbstractRealDistribution):
 
 class GumbelDistribution(AbstractRealDistribution):
     """
-    public classGumbelDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class GumbelDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         This class implements the Gumbel distribution.
     
         Also see:
-    
-              - `Gumbel Distribution (Wikipedia) <http://en.wikipedia.org/wiki/Gumbel_distribution>`
-              - `Gumbel Distribution (Mathworld) <http://mathworld.wolfram.com/GumbelDistribution.html>`
-              - :meth:`~serialized`
+            `Gumbel Distribution (Wikipedia) <http://en.wikipedia.org/wiki/Gumbel_distribution>`, `Gumbel Distribution (Mathworld)
+            <http://mathworld.wolfram.com/GumbelDistribution.html>`, :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float): ...
     def cumulativeProbability(self, double: float) -> float:
@@ -1340,14 +1322,12 @@ class GumbelDistribution(AbstractRealDistribution):
 
 class LaplaceDistribution(AbstractRealDistribution):
     """
-    public classLaplaceDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class LaplaceDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         This class implements the Laplace distribution.
     
         Also see:
-    
-              - `Laplace distribution (Wikipedia) <http://en.wikipedia.org/wiki/Laplace_distribution>`
-              - :meth:`~serialized`
+            `Laplace distribution (Wikipedia) <http://en.wikipedia.org/wiki/Laplace_distribution>`, :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float): ...
     def cumulativeProbability(self, double: float) -> float:
@@ -1464,13 +1444,12 @@ class LaplaceDistribution(AbstractRealDistribution):
 
 class LevyDistribution(AbstractRealDistribution):
     """
-    public classLevyDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class LevyDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         This class implements the ` Lévy distribution <http://en.wikipedia.org/wiki/L%C3%A9vy_distribution>`.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float): ...
     def cumulativeProbability(self, double: float) -> float:
@@ -1482,6 +1461,7 @@ class LevyDistribution(AbstractRealDistribution):
             From Wikipedia: the cumulative distribution function is
         
             .. code-block: java
+            
             
              f(x; u, c) = erfc (√ (c / 2 (x - u )))
              
@@ -1630,7 +1610,7 @@ class LevyDistribution(AbstractRealDistribution):
 
 class LogNormalDistribution(AbstractRealDistribution):
     """
-    public classLogNormalDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class LogNormalDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the log-normal (gaussian) distribution.
     
@@ -1646,10 +1626,8 @@ class LogNormalDistribution(AbstractRealDistribution):
     
     
         Also see:
-    
-              - ` Log-normal distribution (Wikipedia) <http://en.wikipedia.org/wiki/Log-normal_distribution>`
-              - ` Log Normal distribution (MathWorld) <http://mathworld.wolfram.com/LogNormalDistribution.html>`
-              - :meth:`~serialized`
+            ` Log-normal distribution (Wikipedia) <http://en.wikipedia.org/wiki/Log-normal_distribution>`, ` Log Normal distribution
+            (MathWorld) <http://mathworld.wolfram.com/LogNormalDistribution.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1820,15 +1798,13 @@ class LogNormalDistribution(AbstractRealDistribution):
 
 class LogisticDistribution(AbstractRealDistribution):
     """
-    public classLogisticDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class LogisticDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         This class implements the Logistic distribution.
     
         Also see:
-    
-              - `Logistic Distribution (Wikipedia) <http://en.wikipedia.org/wiki/Logistic_distribution>`
-              - `Logistic Distribution (Mathworld) <http://mathworld.wolfram.com/LogisticDistribution.html>`
-              - :meth:`~serialized`
+            `Logistic Distribution (Wikipedia) <http://en.wikipedia.org/wiki/Logistic_distribution>`, `Logistic Distribution
+            (Mathworld) <http://mathworld.wolfram.com/LogisticDistribution.html>`, :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float): ...
     def cumulativeProbability(self, double: float) -> float:
@@ -1945,14 +1921,12 @@ class LogisticDistribution(AbstractRealDistribution):
 
 class NakagamiDistribution(AbstractRealDistribution):
     """
-    public classNakagamiDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class NakagamiDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         This class implements the Nakagami distribution.
     
         Also see:
-    
-              - `Nakagami Distribution (Wikipedia) <http://en.wikipedia.org/wiki/Nakagami_distribution>`
-              - :meth:`~serialized`
+            `Nakagami Distribution (Wikipedia) <http://en.wikipedia.org/wiki/Nakagami_distribution>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, double2: float): ...
@@ -2071,15 +2045,13 @@ class NakagamiDistribution(AbstractRealDistribution):
 
 class NormalDistribution(AbstractRealDistribution):
     """
-    public classNormalDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class NormalDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the normal (gaussian) distribution.
     
         Also see:
-    
-              - `Normal distribution (Wikipedia) <http://en.wikipedia.org/wiki/Normal_distribution>`
-              - `Normal distribution (MathWorld) <http://mathworld.wolfram.com/NormalDistribution.html>`
-              - :meth:`~serialized`
+            `Normal distribution (Wikipedia) <http://en.wikipedia.org/wiki/Normal_distribution>`, `Normal distribution (MathWorld)
+            <http://mathworld.wolfram.com/NormalDistribution.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -2234,13 +2206,14 @@ class NormalDistribution(AbstractRealDistribution):
 
 class ParetoDistribution(AbstractRealDistribution):
     """
-    public classParetoDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class ParetoDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the Pareto distribution.
     
         **Parameters:** The probability distribution function of :code:`X` is given by (for :code:`x >= k`):
     
         .. code-block: java
+        
         
           α * k^α / x^(α + 1)
          
@@ -2250,10 +2223,8 @@ class ParetoDistribution(AbstractRealDistribution):
     
     
         Also see:
-    
-              - ` Pareto distribution (Wikipedia) <http://en.wikipedia.org/wiki/Pareto_distribution>`
-              - ` Pareto distribution (MathWorld) <http://mathworld.wolfram.com/ParetoDistribution.html>`
-              - :meth:`~serialized`
+            ` Pareto distribution (Wikipedia) <http://en.wikipedia.org/wiki/Pareto_distribution>`, ` Pareto distribution (MathWorld)
+            <http://mathworld.wolfram.com/ParetoDistribution.html>`, :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -2434,13 +2405,12 @@ class ParetoDistribution(AbstractRealDistribution):
 
 class TDistribution(AbstractRealDistribution):
     """
-    public classTDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class TDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of Student's t-distribution.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float): ...
@@ -2591,14 +2561,12 @@ class TDistribution(AbstractRealDistribution):
 
 class TriangularDistribution(AbstractRealDistribution):
     """
-    public classTriangularDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class TriangularDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the triangular real distribution.
     
         Also see:
-    
-              - ` Triangular distribution (Wikipedia) <http://en.wikipedia.org/wiki/Triangular_distribution>`
-              - :meth:`~serialized`
+            ` Triangular distribution (Wikipedia) <http://en.wikipedia.org/wiki/Triangular_distribution>`, :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float, double3: float): ...
     def cumulativeProbability(self, double: float) -> float:
@@ -2722,14 +2690,13 @@ class TriangularDistribution(AbstractRealDistribution):
 
 class UniformRealDistribution(AbstractRealDistribution):
     """
-    public classUniformRealDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class UniformRealDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the uniform real distribution.
     
         Also see:
-    
-              - ` Uniform distribution (continuous), at Wikipedia <http://en.wikipedia.org/wiki/Uniform_distribution_(continuous)>`
-              - :meth:`~serialized`
+            ` Uniform distribution (continuous), at Wikipedia <http://en.wikipedia.org/wiki/Uniform_distribution_(continuous)>`,
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -2833,16 +2800,14 @@ class UniformRealDistribution(AbstractRealDistribution):
 
 class WeibullDistribution(AbstractRealDistribution):
     """
-    public classWeibullDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
+    public class WeibullDistribution extends :class:`~org.hipparchus.distribution.continuous.AbstractRealDistribution`
     
         Implementation of the Weibull distribution. This implementation uses the two parameter form of the distribution defined
         by ` Weibull Distribution <http://mathworld.wolfram.com/WeibullDistribution.html>`, equations (1) and (2).
     
         Also see:
-    
-              - `Weibull distribution (Wikipedia) <http://en.wikipedia.org/wiki/Weibull_distribution>`
-              - `Weibull distribution (MathWorld) <http://mathworld.wolfram.com/WeibullDistribution.html>`
-              - :meth:`~serialized`
+            `Weibull distribution (Wikipedia) <http://en.wikipedia.org/wiki/Weibull_distribution>`, `Weibull distribution
+            (MathWorld) <http://mathworld.wolfram.com/WeibullDistribution.html>`, :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float): ...
     def cumulativeProbability(self, double: float) -> float:

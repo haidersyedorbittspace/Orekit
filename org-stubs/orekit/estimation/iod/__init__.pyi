@@ -92,7 +92,8 @@ class IodGibbs:
         Gibbs position-based Initial Orbit Determination (IOD) algorithm.
     
         An orbit is determined from three position vectors. This method requires the vectors to be coplanar. Orekit uses a
-        :code:`default coplanar threshold of 5°`. Reference: Vallado, D., Fundamentals of Astrodynamics and Applications
+        :meth:`~org.orekit.estimation.iod.IodGibbs.COPLANAR_THRESHOLD`. Reference: Vallado, D., Fundamentals of Astrodynamics
+        and Applications
     
         Since:
             8.0

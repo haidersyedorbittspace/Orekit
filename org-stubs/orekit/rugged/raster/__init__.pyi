@@ -12,68 +12,6 @@ import typing
 
 
 
-class EarthHemisphere(java.lang.Enum['EarthHemisphere']):
-    """
-    public enum EarthHemisphere extends :class:`~org.orekit.rugged.raster.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.rugged.raster.EarthHemisphere`>
-    
-        Enumerate for Earth hemispheres for tiles definition.
-    
-        For Latitude: NORTH / SOUTH
-    
-        For Longitude: WESTEXTREME / WEST / EAST / EASTEXTREME
-    
-        Since:
-            4.0
-    """
-    SOUTH: typing.ClassVar['EarthHemisphere'] = ...
-    NORTH: typing.ClassVar['EarthHemisphere'] = ...
-    WESTEXTREME: typing.ClassVar['EarthHemisphere'] = ...
-    WEST: typing.ClassVar['EarthHemisphere'] = ...
-    EAST: typing.ClassVar['EarthHemisphere'] = ...
-    EASTEXTREME: typing.ClassVar['EarthHemisphere'] = ...
-    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
-    @typing.overload
-    @staticmethod
-    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
-    @typing.overload
-    @staticmethod
-    def valueOf(string: str) -> 'EarthHemisphere':
-        """
-            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
-            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
-        
-            Parameters:
-                name (:class:`~org.orekit.rugged.raster.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
-        
-            Returns:
-                the enum constant with the specified name
-        
-            Raises:
-                :class:`~org.orekit.rugged.raster.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.rugged.raster.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
-        
-        
-        """
-        ...
-    @staticmethod
-    def values() -> typing.MutableSequence['EarthHemisphere']:
-        """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            for (EarthHemisphere c : EarthHemisphere.values())
-                System.out.println(c);
-            
-        
-            Returns:
-                an array containing the constants of this enum type, in the order they are declared
-        
-        
-        """
-        ...
-
 _TileFactory__T = typing.TypeVar('_TileFactory__T', bound='Tile')  # <T>
 class TileFactory(typing.Generic[_TileFactory__T]):
     """
@@ -146,14 +84,14 @@ class TilesCache(typing.Generic[_TilesCache__T]):
     
         Beware, this cache is *not* thread-safe!
     """
-    def __init__(self, tileFactory: typing.Union[TileFactory[_TilesCache__T], typing.Callable[[], _TilesCache__T]], tileUpdater: typing.Union[TileUpdater, typing.Callable], int: int, boolean: bool): ...
+    def __init__(self, tileFactory: typing.Union[TileFactory[_TilesCache__T], typing.Callable[[], _TilesCache__T]], tileUpdater: typing.Union[TileUpdater, typing.Callable], int: int): ...
     def getTile(self, double: float, double2: float) -> _TilesCache__T:
         """
             Get the tile covering a ground point.
         
             Parameters:
-                latitude (double): ground point latitude (rad)
-                longitude (double): ground point longitude (rad)
+                latitude (double): ground point latitude
+                longitude (double): ground point longitude
         
             Returns:
                 tile covering the ground point
@@ -961,7 +899,6 @@ class SimpleTile(Tile):
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.rugged.raster")``.
 
-    EarthHemisphere: typing.Type[EarthHemisphere]
     SimpleTile: typing.Type[SimpleTile]
     SimpleTileFactory: typing.Type[SimpleTileFactory]
     Tile: typing.Type[Tile]

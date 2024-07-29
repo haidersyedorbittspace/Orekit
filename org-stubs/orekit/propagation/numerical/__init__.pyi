@@ -247,7 +247,7 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
          
     
         By default, at the end of the propagation, the propagator resets the initial state to the final state, thus allowing a
-        new propagation to be started from there without recomputing the part already performed. This behaviour can be changed
+        new propagation to be started from there without recomputing the part already performed. This behaviour can be chenged
         by calling :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.setResetAtEnd`.
     
         Beware the same instance cannot be used simultaneously by different threads, the class is *not* thread-safe.
@@ -294,6 +294,7 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
         
         """
         ...
+    def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldNumericalPropagator__T], frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldNumericalPropagator__T]: ...
     def getPositionAngleType(self) -> org.orekit.orbits.PositionAngleType:
         """
             Get propagation parameter type.
@@ -704,7 +705,7 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
          
     
         By default, at the end of the propagation, the propagator resets the initial state to the final state, thus allowing a
-        new propagation to be started from there without recomputing the part already performed. This behaviour can be changed
+        new propagation to be started from there without recomputing the part already performed. This behaviour can be chenged
         by calling :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.setResetAtEnd`.
     
         Beware the same instance cannot be used simultaneously by different threads, the class is *not* thread-safe.
@@ -749,6 +750,28 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             Returns:
                 orbit type used for propagation, null for propagating using :class:`~org.orekit.utils.AbsolutePVCoordinates` rather than
                 :class:`~org.orekit.orbits.Orbit`
+        
+        
+        """
+        ...
+    def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates:
+        """
+            Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.AbstractPropagator.getPVCoordinates` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
+        
+            Returns:
+                time-stamped position/velocity of the body (m and m/s)
         
         
         """
@@ -823,7 +846,7 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
         
             Setting the central attraction coefficient is equivalent to
             :meth:`~org.orekit.propagation.numerical.NumericalPropagator.addForceModel` a
-            :class:`~org.orekit.forces.gravity.NewtonianAttraction` force model. *
+            :class:`~org.orekit.forces.gravity.NewtonianAttraction` force model.
         
             Overrides:
                 :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.setMu` in

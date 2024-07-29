@@ -7,13 +7,11 @@ else:
 
 import java.lang
 import java.util
-import org.hipparchus.geometry.euclidean.threed
 import org.orekit.attitudes
 import org.orekit.bodies
 import org.orekit.data
 import org.orekit.frames
 import org.orekit.propagation
-import org.orekit.propagation.analytical
 import org.orekit.time
 import org.orekit.utils
 import typing
@@ -200,131 +198,6 @@ class EphemerisFileWriter:
     @typing.overload
     def write(self, string: str, ephemerisFile: typing.Union[EphemerisFile[_write_1__C, _write_1__S], typing.Callable[[], java.util.Map[str, EphemerisFile.SatelliteEphemeris[org.orekit.utils.TimeStampedPVCoordinates, EphemerisFile.EphemerisSegment]]]]) -> None: ...
 
-_EphemerisSegmentPropagator__C = typing.TypeVar('_EphemerisSegmentPropagator__C', bound=org.orekit.utils.TimeStampedPVCoordinates)  # <C>
-class EphemerisSegmentPropagator(org.orekit.propagation.analytical.AbstractAnalyticalPropagator, org.orekit.propagation.BoundedPropagator, typing.Generic[_EphemerisSegmentPropagator__C]):
-    """
-    public class EphemerisSegmentPropagator<C extends :class:`~org.orekit.utils.TimeStampedPVCoordinates`> extends :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator` implements :class:`~org.orekit.propagation.BoundedPropagator`
-    
-        A :class:`~org.orekit.propagation.Propagator` based on a
-        :class:`~org.orekit.files.general.EphemerisFile.EphemerisSegment`.
-    
-        The :meth:`~org.orekit.files.general.EphemerisSegmentPropagator.getPVCoordinates` is implemented without using the
-        :meth:`~org.orekit.propagation.AbstractPropagator.propagate` methods so using this class as a
-        :class:`~org.orekit.utils.PVCoordinatesProvider` still behaves as expected when the ephemeris file did not have a valid
-        gravitational parameter.
-    """
-    def __init__(self, ephemerisSegment: EphemerisFile.EphemerisSegment[_EphemerisSegmentPropagator__C], attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
-    def getInitialState(self) -> org.orekit.propagation.SpacecraftState:
-        """
-            Description copied from class: :meth:`~org.orekit.propagation.AbstractPropagator.getInitialState`
-            Get the propagator initial state.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.Propagator.getInitialState` in interface :class:`~org.orekit.propagation.Propagator`
-        
-            Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getInitialState` in
-                class :class:`~org.orekit.propagation.AbstractPropagator`
-        
-            Returns:
-                initial state
-        
-        
-        """
-        ...
-    def getMaxDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate`
-            Get the last date of the range.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
-        
-            Returns:
-                the last date of the range
-        
-        
-        """
-        ...
-    def getMinDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate`
-            Get the first date of the range.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
-        
-            Returns:
-                the first date of the range
-        
-        
-        """
-        ...
-    def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.Propagator.getPVCoordinates`
-            Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.Propagator.getPVCoordinates` in interface :class:`~org.orekit.propagation.Propagator`
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                time-stamped position/velocity of the body (m and m/s)
-        
-        
-        """
-        ...
-    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.Propagator.getPosition`
-            Get the position of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.Propagator.getPosition` in interface :class:`~org.orekit.propagation.Propagator`
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                position of the body (m and)
-        
-        
-        """
-        ...
-    def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
-        """
-            Description copied from class: :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`
-            Reset the propagator initial state.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.Propagator.resetInitialState` in interface :class:`~org.orekit.propagation.Propagator`
-        
-            Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState` in
-                class :class:`~org.orekit.propagation.AbstractPropagator`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
-        
-        
-        """
-        ...
-
 class OrekitAttitudeEphemerisFile(AttitudeEphemerisFile[org.orekit.utils.TimeStampedAngularCoordinates, 'OrekitAttitudeEphemerisFile.OrekitAttitudeEphemerisSegment']):
     """
     public class OrekitAttitudeEphemerisFile extends :class:`~org.orekit.files.general.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.files.general.AttitudeEphemerisFile`<:class:`~org.orekit.utils.TimeStampedAngularCoordinates`, :class:`~org.orekit.files.general.OrekitAttitudeEphemerisFile.OrekitAttitudeEphemerisSegment`>
@@ -432,6 +305,5 @@ class __module_protocol__(Protocol):
     EphemerisFile: typing.Type[EphemerisFile]
     EphemerisFileParser: typing.Type[EphemerisFileParser]
     EphemerisFileWriter: typing.Type[EphemerisFileWriter]
-    EphemerisSegmentPropagator: typing.Type[EphemerisSegmentPropagator]
     OrekitAttitudeEphemerisFile: typing.Type[OrekitAttitudeEphemerisFile]
     OrekitEphemerisFile: typing.Type[OrekitEphemerisFile]

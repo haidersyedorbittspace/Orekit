@@ -11,14 +11,13 @@ import typing
 
 class BinomialProportion:
     """
-    public classBinomialProportion extends :class:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class BinomialProportion extends :class:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Utility methods to generate confidence intervals for a binomial proportion.
     
         Also see:
-    
-              - ` Binomial proportion confidence interval (Wikipedia)
-                <http://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval>`
+            ` Binomial proportion confidence interval (Wikipedia)
+            <http://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval>`
     """
     @staticmethod
     def getAgrestiCoullInterval(int: int, double: float, double2: float) -> 'ConfidenceInterval': ...
@@ -31,7 +30,7 @@ class BinomialProportion:
 
 class ConfidenceInterval:
     """
-    public classConfidenceInterval extends :class:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class ConfidenceInterval extends :class:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Represents an interval estimate of a population parameter.
     """
@@ -71,8 +70,8 @@ class ConfidenceInterval:
             Get String representation of the confidence interval.
         
             Overrides:
-                :meth:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.stat.interval.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 String representation of the confidence interval

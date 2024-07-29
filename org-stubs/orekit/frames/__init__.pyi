@@ -715,7 +715,6 @@ class FieldStaticTransform(org.orekit.time.TimeStamped, typing.Generic[_FieldSta
         
         """
         ...
-    def getFieldDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldStaticTransform__T]: ...
     _getIdentity__T = typing.TypeVar('_getIdentity__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
     def getIdentity(field: org.hipparchus.Field[_getIdentity__T]) -> 'FieldStaticTransform'[_getIdentity__T]:
@@ -733,7 +732,6 @@ class FieldStaticTransform(org.orekit.time.TimeStamped, typing.Generic[_FieldSta
         ...
     def getInverse(self) -> 'FieldStaticTransform'[_FieldStaticTransform__T]: ...
     def getRotation(self) -> org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldStaticTransform__T]: ...
-    def getStaticInverse(self) -> 'FieldStaticTransform'[_FieldStaticTransform__T]: ...
     def getTranslation(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldStaticTransform__T]: ...
     _of_0__T = typing.TypeVar('_of_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _of_1__T = typing.TypeVar('_of_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -913,51 +911,6 @@ class Frame(java.io.Serializable):
             Returns:
                 a frozen version of the instance
         
-        
-        """
-        ...
-    _getKinematicTransformTo_0__T = typing.TypeVar('_getKinematicTransformTo_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getKinematicTransformTo(self, frame: 'Frame', fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getKinematicTransformTo_0__T]) -> 'FieldKinematicTransform'[_getKinematicTransformTo_0__T]:
-        """
-            Get the kinematic portion of the transform from the instance to another frame. The returned transform is kinematic in
-            the sense that it includes translations and rotations, with rates, but cannot transform an acceleration vector.
-        
-            This method is often more performant than :meth:`~org.orekit.frames.Frame.getTransformTo` when accelerations are not
-            needed.
-        
-            Parameters:
-                destination (:class:`~org.orekit.frames.Frame`): destination frame to which we want to transform vectors
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): the date (*must* be non-null, which is a more stringent condition * than in
-                    :meth:`~org.orekit.frames.Frame.getKinematicTransformTo`)
-        
-            Returns:
-                kinematic transform from the instance to the destination frame
-        
-            Since:
-                12.1
-        
-        
-        """
-        ...
-    @typing.overload
-    def getKinematicTransformTo(self, frame: 'Frame', absoluteDate: org.orekit.time.AbsoluteDate) -> 'KinematicTransform':
-        """
-            Get the kinematic portion of the transform from the instance to another frame. The returned transform is kinematic in
-            the sense that it includes translations and rotations, with rates, but cannot transform an acceleration vector.
-        
-            This method is often more performant than :meth:`~org.orekit.frames.Frame.getTransformTo` when accelerations are not
-            needed.
-        
-            Parameters:
-                destination (:class:`~org.orekit.frames.Frame`): destination frame to which we want to transform vectors
-                date (:class:`~org.orekit.time.AbsoluteDate`): the date (can be null if it is sure than no date dependent frame is used)
-        
-            Returns:
-                kinematic transform from the instance to the destination frame
-        
-            Since:
-                12.1
         
         """
         ...
@@ -2228,21 +2181,6 @@ class StaticTransform(org.orekit.time.TimeStamped):
         
         """
         ...
-    def getStaticInverse(self) -> 'StaticTransform':
-        """
-            Get the inverse transform of the instance in static form (without rates). This enables to create a purely static
-            inverse, as inheritors such as :class:`~org.orekit.frames.Transform` may have a relatively computationally-heavy
-            #getInverse() method.
-        
-            Returns:
-                inverse static transform of the instance
-        
-            Since:
-                12.1
-        
-        
-        """
-        ...
     def getTranslation(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the underlying elementary translation.
@@ -2402,46 +2340,6 @@ class TransformProvider(java.io.Serializable):
     
         The transform provider interface is mainly used to define the transform between a frame and its parent frame.
     """
-    _getKinematicTransform_0__T = typing.TypeVar('_getKinematicTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getKinematicTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getKinematicTransform_0__T]) -> 'FieldKinematicTransform'[_getKinematicTransform_0__T]:
-        """
-            Get a transform for position and velocity, not acceleration.
-        
-            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
-            override it for better performance.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date.
-        
-            Returns:
-                the kinematic transform.
-        
-            Since:
-                12.1
-        
-        
-        """
-        ...
-    @typing.overload
-    def getKinematicTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'KinematicTransform':
-        """
-            Get a transform for position and velocity, not acceleration.
-        
-            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
-            override it for better performance.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date.
-        
-            Returns:
-                the kinematic transform.
-        
-            Since:
-                12.1
-        
-        """
-        ...
     _getStaticTransform_0__T = typing.TypeVar('_getStaticTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def getStaticTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getStaticTransform_0__T]) -> FieldStaticTransform[_getStaticTransform_0__T]:
@@ -2468,7 +2366,7 @@ class TransformProvider(java.io.Serializable):
         """
             Get a transform for only rotations and translations on the specified date.
         
-            The default implementation calls :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
+            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
             override it for better performance.
         
             Parameters:
@@ -2727,181 +2625,182 @@ class FactoryManagedFrame(Frame):
         """
         ...
 
-_FieldKinematicTransform__T = typing.TypeVar('_FieldKinematicTransform__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldKinematicTransform(FieldStaticTransform[_FieldKinematicTransform__T], typing.Generic[_FieldKinematicTransform__T]):
+_FieldTransform__T = typing.TypeVar('_FieldTransform__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldTransform(org.orekit.time.FieldTimeShiftable['FieldTransform'[_FieldTransform__T], _FieldTransform__T], FieldStaticTransform[_FieldTransform__T], typing.Generic[_FieldTransform__T]):
     """
-    public interface FieldKinematicTransform<T extends :class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.frames.FieldStaticTransform`<T>
+    public class FieldTransform<T extends :class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.FieldTimeShiftable`<:class:`~org.orekit.frames.FieldTransform`<T>, T>, :class:`~org.orekit.frames.FieldStaticTransform`<T>
     
-        A transform that only includes translation and rotation as well as their respective rates. It is kinematic in the sense
-        that it cannot transform an acceleration vector.
+        Transformation class in three-dimensional space.
+    
+        This class represents the transformation engine between :class:`~org.orekit.frames.Frame`. It is used both to define the
+        relationship between each frame and its parent frame and to gather all individual transforms into one operation when
+        converting between frames far away from each other.
+    
+        The convention used in OREKIT is vectorial transformation. It means that a transformation is defined as a transform to
+        apply to the coordinates of a vector expressed in the old frame to obtain the same vector expressed in the new frame.
+    
+        Instances of this class are guaranteed to be immutable.
+    
+        Examples
+    ----------
+    
+    
+        Example of translation from R :sub:`A` to R :sub:`B`
+    ------------------------------------------------------
+    
+    
+        We want to transform the :class:`~org.orekit.utils.FieldPVCoordinates` PV :sub:`A` to PV :sub:`B` with :
+    
+        PV :sub:`A` = ({1, 0, 0}, {2, 0, 0}, {3, 0, 0});
+    
+    
+        PV :sub:`B` = ({0, 0, 0}, {0, 0, 0}, {0, 0, 0});
+    
+        The transform to apply then is defined as follows :
+    
+        .. code-block: java
+        
+         Vector3D translation  = new Vector3D(-1, 0, 0);
+         Vector3D velocity     = new Vector3D(-2, 0, 0);
+         Vector3D acceleration = new Vector3D(-3, 0, 0);
+        
+         Transform R1toR2 = new Transform(date, translation, velocity, acceleration);
+        
+         PVB = R1toR2.transformPVCoordinate(PVA);
+         
+    
+        Example of rotation from R :sub:`A` to R :sub:`B`
+    ---------------------------------------------------
+    
+    
+        We want to transform the :class:`~org.orekit.utils.FieldPVCoordinates` PV :sub:`A` to PV :sub:`B` with
+    
+        PV :sub:`A` = ({1, 0, 0}, { 1, 0, 0});
+    
+    
+        PV :sub:`B` = ({0, 1, 0}, {-2, 1, 0});
+    
+        The transform to apply then is defined as follows :
+    
+        .. code-block: java
+        
+         Rotation rotation = new Rotation(Vector3D.PLUS_K, FastMath.PI / 2);
+         Vector3D rotationRate = new Vector3D(0, 0, -2);
+        
+         Transform R1toR2 = new Transform(rotation, rotationRate);
+        
+         PVB = R1toR2.transformPVCoordinates(PVA);
+         
     
         Since:
-            12.1
-    
-        Also see:
-            :class:`~org.orekit.frames.FieldStaticTransform`, :class:`~org.orekit.frames.FieldTransform`,
-            :class:`~org.orekit.frames.KinematicTransform`
+            9.0
     """
-    _compose__T = typing.TypeVar('_compose__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def compose(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_compose__T], fieldKinematicTransform: 'FieldKinematicTransform'[_compose__T], fieldKinematicTransform2: 'FieldKinematicTransform'[_compose__T]) -> 'FieldKinematicTransform'[_compose__T]:
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldTransform__T], transform: 'Transform'): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldTransform__T]): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T], fieldVector3D3: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldTransform: 'FieldTransform'[_FieldTransform__T], fieldTransform2: 'FieldTransform'[_FieldTransform__T]): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldAngularCoordinates: org.orekit.utils.FieldAngularCoordinates[_FieldTransform__T]): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]): ...
+    def freeze(self) -> 'FieldTransform'[_FieldTransform__T]: ...
+    def getAcceleration(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
+    def getAngular(self) -> org.orekit.utils.FieldAngularCoordinates[_FieldTransform__T]: ...
+    def getCartesian(self) -> org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]: ...
+    def getDate(self) -> org.orekit.time.AbsoluteDate:
         """
-            Build a transform by combining two existing ones.
+            Get the date.
         
-            Note that the dates of the two existing transformed are *ignored*, and the combined transform date is set to the date
-            supplied in this constructor without any attempt to shift the raw transforms. This is a design choice allowing user full
-            control of the combination.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the transform
-                first (:class:`~org.orekit.frames.FieldKinematicTransform`<T> first): first transform applied
-                second (:class:`~org.orekit.frames.FieldKinematicTransform`<T> second): second transform applied
+            Specified by:
+                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
         
             Returns:
-                the newly created kinematic transform that has the same effect as applying :code:`first`, then :code:`second`.
-        
-            Also see:
-                :meth:`~org.orekit.frames.FieldKinematicTransform.of`
+                date attached to the object
         
         
         """
         ...
-    _compositeRotationRate__T = typing.TypeVar('_compositeRotationRate__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def compositeRotationRate(fieldKinematicTransform: 'FieldKinematicTransform'[_compositeRotationRate__T], fieldKinematicTransform2: 'FieldKinematicTransform'[_compositeRotationRate__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_compositeRotationRate__T]:
-        """
-            Compute a composite rotation rate.
-        
-            Parameters:
-                first (:class:`~org.orekit.frames.FieldKinematicTransform`<T> first): first applied transform
-                second (:class:`~org.orekit.frames.FieldKinematicTransform`<T> second): second applied transform
-        
-            Returns:
-                rotation rate part of the composite transform
-        
-        
-        """
-        ...
-    _compositeVelocity__T = typing.TypeVar('_compositeVelocity__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def compositeVelocity(fieldKinematicTransform: 'FieldKinematicTransform'[_compositeVelocity__T], fieldKinematicTransform2: 'FieldKinematicTransform'[_compositeVelocity__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_compositeVelocity__T]:
-        """
-            Compute a composite velocity.
-        
-            Parameters:
-                first (:class:`~org.orekit.frames.FieldKinematicTransform`<T> first): first applied transform
-                second (:class:`~org.orekit.frames.FieldKinematicTransform`<T> second): second applied transform
-        
-            Returns:
-                velocity part of the composite transform
-        
-        
-        """
-        ...
+    def getFieldDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTransform__T]: ...
     _getIdentity__T = typing.TypeVar('_getIdentity__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def getIdentity(field: org.hipparchus.Field[_getIdentity__T]) -> 'FieldKinematicTransform'[_getIdentity__T]:
+    def getIdentity(field: org.hipparchus.Field[_getIdentity__T]) -> 'FieldTransform'[_getIdentity__T]:
         """
-            Get the identity kinematic transform.
+            Get the identity transform.
         
             Parameters:
-                field (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field used by default
+                field (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field for the components
         
             Returns:
-                identity transform.
+                identity transform
         
         
         """
         ...
-    def getInverse(self) -> 'FieldKinematicTransform'[_FieldKinematicTransform__T]: ...
-    def getRotationRate(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldKinematicTransform__T]: ...
-    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldKinematicTransform__T]: ...
-    _of_0__T = typing.TypeVar('_of_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _of_1__T = typing.TypeVar('_of_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _of_2__T = typing.TypeVar('_of_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _of_3__T = typing.TypeVar('_of_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    @staticmethod
-    def of(field: org.hipparchus.Field[_of_0__T], kinematicTransform: 'KinematicTransform') -> 'FieldKinematicTransform'[_of_0__T]:
+    def getInverse(self) -> 'FieldTransform'[_FieldTransform__T]: ...
+    def getJacobian(self, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, tArray: typing.Union[typing.List[typing.MutableSequence[_FieldTransform__T]], jpype.JArray]) -> None:
         """
-            Create a new kinematic transform from a translation and its rate.
+            Compute the Jacobian of the :meth:`~org.orekit.frames.FieldTransform.transformPVCoordinates` method of the transform.
+        
+            Element :code:`jacobian[i][j]` is the derivative of Cartesian coordinate i of the transformed
+            :class:`~org.orekit.utils.FieldPVCoordinates` with respect to Cartesian coordinate j of the input
+            :class:`~org.orekit.utils.FieldPVCoordinates` in method
+            :meth:`~org.orekit.frames.FieldTransform.transformPVCoordinates`.
+        
+            This definition implies that if we define position-velocity coordinates :code:`PV₁ =
+            transform.transformPVCoordinates(PV₀)` then their differentials dPV₁ and dPV₀ will obey the following relation
+            where J is the matrix computed by this method: :code:`dPV₁ = J × dPV₀`
         
             Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): of translation.
-                pvCoordinates (:class:`~org.orekit.utils.FieldPVCoordinates`<T> pvCoordinates): translation (with rate) to apply, expressed in the old frame. That is, the opposite of the coordinates of the new origin
-                    in the old frame.
-        
-            Returns:
-                the newly created kinematic transform.
-        
-            Also see:
-                :meth:`~org.orekit.frames.FieldKinematicTransform.of`
-        
-            Create a new kinematic transform from a non-Field version.
-        
-            Parameters:
-                field (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field.
-                kinematicTransform (:class:`~org.orekit.frames.KinematicTransform`): non-Field kinematic transform
-        
-            Returns:
-                the newly created kinematic transform.
-        
-            Also see:
-                :meth:`~org.orekit.frames.FieldKinematicTransform.of`
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def of(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_of_1__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_of_1__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_of_1__T]) -> 'FieldKinematicTransform'[_of_1__T]:
-        """
-            Create a new kinematic transform from a rotation and zero, constant translation.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): of translation.
-                rotation (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): to apply after the translation. That is after translating applying this rotation produces positions expressed in the new
-                    frame.
-                rotationRate (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> rotationRate): rate of rotation
-        
-            Returns:
-                the newly created kinematic transform.
-        
-            Also see:
-                :meth:`~org.orekit.frames.FieldKinematicTransform.of`
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def of(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_of_2__T], fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_of_2__T]) -> 'FieldKinematicTransform'[_of_2__T]: ...
-    @typing.overload
-    @staticmethod
-    def of(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_of_3__T], fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_of_3__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_of_3__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_of_3__T]) -> 'FieldKinematicTransform'[_of_3__T]:
-        """
-            Create a new kinematic transform from a translation and rotation.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): of translation.
-                pvCoordinates (:class:`~org.orekit.utils.FieldPVCoordinates`<T> pvCoordinates): translation (with rate) to apply, expressed in the old frame. That is, the opposite of the coordinates of the new origin
-                    in the old frame.
-                rotation (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldRotation?is`<T> rotation): to apply after the translation. That is after translating applying this rotation produces positions expressed in the new
-                    frame.
-                rotationRate (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> rotationRate): rate of rotation
-        
-            Returns:
-                the newly created kinematic transform.
-        
-            Also see:
-                :meth:`~org.orekit.frames.FieldKinematicTransform.compose`, :meth:`~org.orekit.frames.FieldKinematicTransform.of`,
-                :meth:`~org.orekit.frames.FieldKinematicTransform.of`
+                selector (:class:`~org.orekit.utils.CartesianDerivativesFilter`): selector specifying the size of the upper left corner that must be filled (either 3x3 for positions only, 6x6 for
+                    positions and velocities, 9x9 for positions, velocities and accelerations)
+                jacobian (:class:`~org.orekit.frames.FieldTransform`[][]):             placeholder matrix whose upper-left corner is to be filled with the Jacobian, the rest of the matrix remaining untouched
         
         
         """
         ...
+    def getRotation(self) -> org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldTransform__T]: ...
+    def getRotationAcceleration(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
+    def getRotationRate(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
+    def getTranslation(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
+    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
+    _interpolate_0__T = typing.TypeVar('_interpolate_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _interpolate_1__T = typing.TypeVar('_interpolate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _interpolate_2__T = typing.TypeVar('_interpolate_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def transformOnlyPV(self, fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_FieldKinematicTransform__T]) -> org.orekit.utils.FieldPVCoordinates[_FieldKinematicTransform__T]: ...
+    @staticmethod
+    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_0__T], collection: typing.Union[java.util.Collection['FieldTransform'[_interpolate_0__T]], typing.Sequence['FieldTransform'[_interpolate_0__T]], typing.Set['FieldTransform'[_interpolate_0__T]]]) -> 'FieldTransform'[_interpolate_0__T]: ...
     @typing.overload
-    def transformOnlyPV(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldKinematicTransform__T]) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldKinematicTransform__T]: ...
+    @staticmethod
+    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_1__T], cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, collection: typing.Union[java.util.Collection['FieldTransform'[_interpolate_1__T]], typing.Sequence['FieldTransform'[_interpolate_1__T]], typing.Set['FieldTransform'[_interpolate_1__T]]]) -> 'FieldTransform'[_interpolate_1__T]: ...
+    @typing.overload
+    @staticmethod
+    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_2__T], cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, stream: java.util.stream.Stream['FieldTransform'[_interpolate_2__T]]) -> 'FieldTransform'[_interpolate_2__T]: ...
+    @typing.overload
+    def shiftedBy(self, double: float) -> 'FieldTransform'[_FieldTransform__T]: ...
+    @typing.overload
+    def shiftedBy(self, t: _FieldTransform__T) -> 'FieldTransform'[_FieldTransform__T]: ...
+    def staticShiftedBy(self, t: _FieldTransform__T) -> FieldStaticTransform[_FieldTransform__T]: ...
+    def toStaticTransform(self) -> FieldStaticTransform[_FieldTransform__T]: ...
+    @typing.overload
+    def transformPVCoordinates(self, fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]) -> org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]: ...
+    @typing.overload
+    def transformPVCoordinates(self, pVCoordinates: org.orekit.utils.PVCoordinates) -> org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]: ...
+    @typing.overload
+    def transformPVCoordinates(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldTransform__T]) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldTransform__T]: ...
+    @typing.overload
+    def transformPVCoordinates(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldTransform__T]: ...
 
 class FixedTransformProvider(TransformProvider):
     """
@@ -2915,7 +2814,7 @@ class FixedTransformProvider(TransformProvider):
     def __init__(self, transform: 'Transform'): ...
     _getTransform_0__T = typing.TypeVar('_getTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> 'FieldTransform'[_getTransform_0__T]:
+    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> FieldTransform[_getTransform_0__T]:
         """
             Get the :class:`~org.orekit.frames.FieldTransform` corresponding to specified date.
         
@@ -3007,7 +2906,7 @@ class HelmertTransformation(TransformProvider):
         """
             Get a transform for only rotations and translations on the specified date.
         
-            The default implementation calls :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
+            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
             override it for better performance.
         
             Specified by:
@@ -3024,7 +2923,7 @@ class HelmertTransformation(TransformProvider):
         ...
     _getTransform_0__T = typing.TypeVar('_getTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> 'FieldTransform'[_getTransform_0__T]:
+    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> FieldTransform[_getTransform_0__T]:
         """
             Get the :class:`~org.orekit.frames.FieldTransform` corresponding to specified date.
         
@@ -3268,11 +3167,6 @@ class ITRFVersion(java.lang.Enum['ITRFVersion']):
         ...
     class Converter(TransformProvider):
         def getDestination(self) -> 'ITRFVersion': ...
-        _getKinematicTransform_0__T = typing.TypeVar('_getKinematicTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-        @typing.overload
-        def getKinematicTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getKinematicTransform_0__T]) -> FieldKinematicTransform[_getKinematicTransform_0__T]: ...
-        @typing.overload
-        def getKinematicTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'KinematicTransform': ...
         def getOrigin(self) -> 'ITRFVersion': ...
         _getStaticTransform_0__T = typing.TypeVar('_getStaticTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
         @typing.overload
@@ -3281,7 +3175,7 @@ class ITRFVersion(java.lang.Enum['ITRFVersion']):
         def getStaticTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> StaticTransform: ...
         _getTransform_0__T = typing.TypeVar('_getTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
         @typing.overload
-        def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> 'FieldTransform'[_getTransform_0__T]: ...
+        def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> FieldTransform[_getTransform_0__T]: ...
         @typing.overload
         def getTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'Transform': ...
 
@@ -3396,7 +3290,7 @@ class InterpolatingTransformProvider(TransformProvider):
         ...
     _getTransform_0__T = typing.TypeVar('_getTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> 'FieldTransform'[_getTransform_0__T]:
+    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> FieldTransform[_getTransform_0__T]:
         """
             Get the :class:`~org.orekit.frames.FieldTransform` corresponding to specified date.
         
@@ -3428,215 +3322,6 @@ class InterpolatingTransformProvider(TransformProvider):
         
         """
         ...
-
-class KinematicTransform(StaticTransform):
-    """
-    public interface KinematicTransform extends :class:`~org.orekit.frames.StaticTransform`
-    
-        A transform that only includes translation and rotation as well as their respective rates. It is kinematic in the sense
-        that it cannot transform an acceleration vector.
-    
-        Since:
-            12.1
-    
-        Also see:
-            :class:`~org.orekit.frames.StaticTransform`, :class:`~org.orekit.frames.Transform`
-    """
-    @staticmethod
-    def compose(absoluteDate: org.orekit.time.AbsoluteDate, kinematicTransform: 'KinematicTransform', kinematicTransform2: 'KinematicTransform') -> 'KinematicTransform':
-        """
-            Build a transform by combining two existing ones.
-        
-            Note that the dates of the two existing transformed are *ignored*, and the combined transform date is set to the date
-            supplied in this constructor without any attempt to shift the raw transforms. This is a design choice allowing user full
-            control of the combination.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): date of the transform
-                first (:class:`~org.orekit.frames.KinematicTransform`): first transform applied
-                second (:class:`~org.orekit.frames.KinematicTransform`): second transform applied
-        
-            Returns:
-                the newly created kinematic transform that has the same effect as applying :code:`first`, then :code:`second`.
-        
-            Also see:
-                :meth:`~org.orekit.frames.KinematicTransform.of`
-        
-        
-        """
-        ...
-    @staticmethod
-    def compositeRotationRate(kinematicTransform: 'KinematicTransform', kinematicTransform2: 'KinematicTransform') -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Compute a composite rotation rate.
-        
-            Parameters:
-                first (:class:`~org.orekit.frames.KinematicTransform`): first applied transform
-                second (:class:`~org.orekit.frames.KinematicTransform`): second applied transform
-        
-            Returns:
-                rotation rate part of the composite transform
-        
-        
-        """
-        ...
-    @staticmethod
-    def compositeVelocity(kinematicTransform: 'KinematicTransform', kinematicTransform2: 'KinematicTransform') -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Compute a composite velocity.
-        
-            Parameters:
-                first (:class:`~org.orekit.frames.KinematicTransform`): first applied transform
-                second (:class:`~org.orekit.frames.KinematicTransform`): second applied transform
-        
-            Returns:
-                velocity part of the composite transform
-        
-        
-        """
-        ...
-    @staticmethod
-    def getIdentity() -> 'KinematicTransform':
-        """
-            Get the identity kinematic transform.
-        
-            Returns:
-                identity transform.
-        
-        
-        """
-        ...
-    def getInverse(self) -> 'KinematicTransform':
-        """
-            Get the inverse transform of the instance.
-        
-            Specified by:
-                :meth:`~org.orekit.frames.StaticTransform.getInverse` in interface :class:`~org.orekit.frames.StaticTransform`
-        
-            Returns:
-                inverse transform of the instance
-        
-        
-        """
-        ...
-    def getRotationRate(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the first time derivative of the rotation.
-        
-            The norm represents the angular rate.
-        
-            Returns:
-                First time derivative of the rotation
-        
-            Also see:
-                :meth:`~org.orekit.frames.StaticTransform.getRotation`
-        
-        
-        """
-        ...
-    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the first time derivative of the translation.
-        
-            Returns:
-                first time derivative of the translation
-        
-            Also see:
-                :meth:`~org.orekit.frames.StaticTransform.getTranslation`
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def of(absoluteDate: org.orekit.time.AbsoluteDate, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> 'KinematicTransform':
-        """
-            Create a new kinematic transform from a rotation and zero, constant translation.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): of translation.
-                rotation (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): to apply after the translation. That is after translating applying this rotation produces positions expressed in the new
-                    frame.
-                rotationRate (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): rate of rotation
-        
-            Returns:
-                the newly created kinematic transform.
-        
-            Also see:
-                :meth:`~org.orekit.frames.KinematicTransform.of`
-        
-            Create a new kinematic transform from a translation and rotation.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): of translation.
-                pvCoordinates (:class:`~org.orekit.utils.PVCoordinates`): translation (with rate) to apply, expressed in the old frame. That is, the opposite of the coordinates of the new origin
-                    in the old frame.
-                rotation (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): to apply after the translation. That is after translating applying this rotation produces positions expressed in the new
-                    frame.
-                rotationRate (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): rate of rotation
-        
-            Returns:
-                the newly created kinematic transform.
-        
-            Also see:
-                :meth:`~org.orekit.frames.KinematicTransform.compose`, :meth:`~org.orekit.frames.KinematicTransform.of`,
-                :meth:`~org.orekit.frames.KinematicTransform.of`
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def of(absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinates: org.orekit.utils.PVCoordinates) -> 'KinematicTransform':
-        """
-            Create a new kinematic transform from a translation and its rate.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): of translation.
-                pvCoordinates (:class:`~org.orekit.utils.PVCoordinates`): translation (with rate) to apply, expressed in the old frame. That is, the opposite of the coordinates of the new origin
-                    in the old frame.
-        
-            Returns:
-                the newly created kinematic transform.
-        
-            Also see:
-                :meth:`~org.orekit.frames.KinematicTransform.of`
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def of(absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinates: org.orekit.utils.PVCoordinates, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> 'KinematicTransform': ...
-    @typing.overload
-    def transformOnlyPV(self, pVCoordinates: org.orekit.utils.PVCoordinates) -> org.orekit.utils.PVCoordinates:
-        """
-            Transform :class:`~org.orekit.utils.PVCoordinates`, without the acceleration vector.
-        
-            Parameters:
-                pv (:class:`~org.orekit.utils.PVCoordinates`): the position-velocity couple to transform.
-        
-            Returns:
-                transformed position-velocity
-        
-            Transform :class:`~org.orekit.utils.TimeStampedPVCoordinates`, without the acceleration vector.
-        
-            In order to allow the user more flexibility, this method does *not* check for consistency between the transform
-            :meth:`~org.orekit.time.TimeStamped.getDate` and the time-stamped position-velocity
-            :meth:`~org.orekit.utils.TimeStampedPVCoordinates.getDate`. The returned value will always have the same
-            :meth:`~org.orekit.utils.TimeStampedPVCoordinates.getDate` as the input argument, regardless of the instance
-            :meth:`~org.orekit.time.TimeStamped.getDate`.
-        
-            Parameters:
-                pv (:class:`~org.orekit.utils.TimeStampedPVCoordinates`): the position-velocity couple to transform.
-        
-            Returns:
-                transformed position-velocity
-        
-        
-        """
-        ...
-    @typing.overload
-    def transformOnlyPV(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates) -> org.orekit.utils.TimeStampedPVCoordinates: ...
 
 class L1Frame(Frame):
     """
@@ -3687,7 +3372,7 @@ class L1TransformProvider(TransformProvider):
         """
             Get a transform for only rotations and translations on the specified date.
         
-            The default implementation calls :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
+            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
             override it for better performance.
         
             Specified by:
@@ -3704,7 +3389,7 @@ class L1TransformProvider(TransformProvider):
         ...
     _getTransform_0__T = typing.TypeVar('_getTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> 'FieldTransform'[_getTransform_0__T]:
+    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> FieldTransform[_getTransform_0__T]:
         """
             Get the :class:`~org.orekit.frames.FieldTransform` corresponding to specified date.
         
@@ -4183,7 +3868,7 @@ class ShiftingTransformProvider(TransformProvider):
         """
             Get a transform for only rotations and translations on the specified date.
         
-            The default implementation calls :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
+            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
             override it for better performance.
         
             Specified by:
@@ -4210,7 +3895,7 @@ class ShiftingTransformProvider(TransformProvider):
         ...
     _getTransform_0__T = typing.TypeVar('_getTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> 'FieldTransform'[_getTransform_0__T]:
+    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTransform_0__T]) -> FieldTransform[_getTransform_0__T]:
         """
             Get the :class:`~org.orekit.frames.FieldTransform` corresponding to specified date.
         
@@ -4578,42 +4263,6 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
         
         """
         ...
-    _getTopocentricPosition_0__T = typing.TypeVar('_getTopocentricPosition_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    @staticmethod
-    def getTopocentricPosition(fieldTrackingCoordinates: org.orekit.utils.FieldTrackingCoordinates[_getTopocentricPosition_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getTopocentricPosition_0__T]:
-        """
-            Get the topocentric position from :class:`~org.orekit.utils.FieldTrackingCoordinates`.
-        
-            Parameters:
-                coords (:class:`~org.orekit.utils.FieldTrackingCoordinates`<T> coords): The coordinates that are to be converted.
-        
-            Returns:
-                The topocentric coordinates.
-        
-            Since:
-                12.1
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def getTopocentricPosition(trackingCoordinates: org.orekit.utils.TrackingCoordinates) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the topocentric position from :class:`~org.orekit.utils.TrackingCoordinates`.
-        
-            Parameters:
-                coords (:class:`~org.orekit.utils.TrackingCoordinates`): The coordinates that are to be converted.
-        
-            Returns:
-                The topocentric coordinates.
-        
-            Since:
-                12.1
-        
-        """
-        ...
     _getTrackingCoordinates_0__T = typing.TypeVar('_getTrackingCoordinates_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def getTrackingCoordinates(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getTrackingCoordinates_0__T], frame: Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTrackingCoordinates_0__T]) -> org.orekit.utils.FieldTrackingCoordinates[_getTrackingCoordinates_0__T]:
@@ -4698,6 +4347,423 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
         """
         ...
 
+class Transform(org.orekit.time.TimeShiftable['Transform'], java.io.Serializable, StaticTransform):
+    """
+    public class Transform extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.frames.Transform`>, :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.frames.StaticTransform`
+    
+        Transformation class in three dimensional space.
+    
+        This class represents the transformation engine between :class:`~org.orekit.frames.Frame`. It is used both to define the
+        relationship between each frame and its parent frame and to gather all individual transforms into one operation when
+        converting between frames far away from each other.
+    
+        The convention used in OREKIT is vectorial transformation. It means that a transformation is defined as a transform to
+        apply to the coordinates of a vector expressed in the old frame to obtain the same vector expressed in the new frame.
+    
+        Instances of this class are guaranteed to be immutable.
+    
+        Examples
+    ----------
+    
+    
+        Example of translation from R :sub:`A` to R :sub:`B`
+    ------------------------------------------------------
+    
+    
+        We want to transform the :class:`~org.orekit.utils.PVCoordinates` PV :sub:`A` to PV :sub:`B` with :
+    
+        PV :sub:`A` = ({1, 0, 0}, {2, 0, 0}, {3, 0, 0});
+    
+    
+        PV :sub:`B` = ({0, 0, 0}, {0, 0, 0}, {0, 0, 0});
+    
+        The transform to apply then is defined as follows :
+    
+        .. code-block: java
+        
+         Vector3D translation  = new Vector3D(-1, 0, 0);
+         Vector3D velocity     = new Vector3D(-2, 0, 0);
+         Vector3D acceleration = new Vector3D(-3, 0, 0);
+        
+         Transform R1toR2 = new Transform(date, translation, velocity, acceleration);
+        
+         PVB = R1toR2.transformPVCoordinates(PVA);
+         
+    
+        Example of rotation from R :sub:`A` to R :sub:`B`
+    ---------------------------------------------------
+    
+    
+        We want to transform the :class:`~org.orekit.utils.PVCoordinates` PV :sub:`A` to PV :sub:`B` with
+    
+        PV :sub:`A` = ({1, 0, 0}, { 1, 0, 0});
+    
+    
+        PV :sub:`B` = ({0, 1, 0}, {-2, 1, 0});
+    
+        The transform to apply then is defined as follows :
+    
+        .. code-block: java
+        
+         Rotation rotation = new Rotation(Vector3D.PLUS_K, FastMath.PI / 2);
+         Vector3D rotationRate = new Vector3D(0, 0, -2);
+        
+         Transform R1toR2 = new Transform(rotation, rotationRate);
+        
+         PVB = R1toR2.transformPVCoordinates(PVA);
+         
+    
+        Also see:
+            :meth:`~serialized`
+    """
+    IDENTITY: typing.ClassVar['Transform'] = ...
+    """
+    public static final :class:`~org.orekit.frames.Transform` IDENTITY
+    
+        Identity transform.
+    
+    """
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, rotation: org.hipparchus.geometry.euclidean.threed.Rotation): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D3: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, transform: 'Transform', transform2: 'Transform'): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, angularCoordinates: org.orekit.utils.AngularCoordinates): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinates: org.orekit.utils.PVCoordinates): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinates: org.orekit.utils.PVCoordinates, angularCoordinates: org.orekit.utils.AngularCoordinates): ...
+    def freeze(self) -> 'Transform':
+        """
+            Get a frozen transform.
+        
+            This method creates a copy of the instance but frozen in time, i.e. with velocity, acceleration and rotation rate forced
+            to zero.
+        
+            Returns:
+                a new transform, without any time-dependent parts
+        
+        
+        """
+        ...
+    def getAcceleration(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the second time derivative of the translation.
+        
+            Returns:
+                second time derivative of the translation
+        
+            Also see:
+                :meth:`~org.orekit.frames.Transform.getCartesian`, :meth:`~org.orekit.frames.Transform.getTranslation`,
+                :meth:`~org.orekit.frames.Transform.getVelocity`
+        
+        
+        """
+        ...
+    def getAngular(self) -> org.orekit.utils.AngularCoordinates:
+        """
+            Get the underlying elementary angular part.
+        
+            A transform can be uniquely represented as an elementary translation followed by an elementary rotation. This method
+            returns this unique elementary rotation with its derivative.
+        
+            Returns:
+                underlying elementary angular part
+        
+            Also see:
+                :meth:`~org.orekit.frames.Transform.getRotation`, :meth:`~org.orekit.frames.Transform.getRotationRate`,
+                :meth:`~org.orekit.frames.Transform.getRotationAcceleration`
+        
+        
+        """
+        ...
+    def getCartesian(self) -> org.orekit.utils.PVCoordinates:
+        """
+            Get the underlying elementary Cartesian part.
+        
+            A transform can be uniquely represented as an elementary translation followed by an elementary rotation. This method
+            returns this unique elementary translation with its derivative.
+        
+            Returns:
+                underlying elementary Cartesian part
+        
+            Also see:
+                :meth:`~org.orekit.frames.Transform.getTranslation`, :meth:`~org.orekit.frames.Transform.getVelocity`
+        
+        
+        """
+        ...
+    def getDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the date.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
+        
+            Returns:
+                date attached to the object
+        
+        
+        """
+        ...
+    def getInverse(self) -> 'Transform':
+        """
+            Get the inverse transform of the instance.
+        
+            Specified by:
+                :meth:`~org.orekit.frames.StaticTransform.getInverse` in interface :class:`~org.orekit.frames.StaticTransform`
+        
+            Returns:
+                inverse transform of the instance
+        
+        
+        """
+        ...
+    def getJacobian(self, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None:
+        """
+            Compute the Jacobian of the :meth:`~org.orekit.frames.Transform.transformPVCoordinates` method of the transform.
+        
+            Element :code:`jacobian[i][j]` is the derivative of Cartesian coordinate i of the transformed
+            :class:`~org.orekit.utils.PVCoordinates` with respect to Cartesian coordinate j of the input
+            :class:`~org.orekit.utils.PVCoordinates` in method :meth:`~org.orekit.frames.Transform.transformPVCoordinates`.
+        
+            This definition implies that if we define position-velocity coordinates
+        
+            .. code-block: java
+            
+             PV₁ = transform.transformPVCoordinates(PV₀), then
+             
+        
+            their differentials dPV₁ and dPV₀ will obey the following relation where J is the matrix computed by this method:
+        
+            .. code-block: java
+            
+             dPV₁ = J × dPV₀
+             
+        
+            Parameters:
+                selector (:class:`~org.orekit.utils.CartesianDerivativesFilter`): selector specifying the size of the upper left corner that must be filled (either 3x3 for positions only, 6x6 for
+                    positions and velocities, 9x9 for positions, velocities and accelerations)
+                jacobian (double[][]):             placeholder matrix whose upper-left corner is to be filled with the Jacobian, the rest of the matrix remaining untouched
+        
+        
+        """
+        ...
+    def getRotation(self) -> org.hipparchus.geometry.euclidean.threed.Rotation:
+        """
+            Get the underlying elementary rotation.
+        
+            A transform can be uniquely represented as an elementary translation followed by an elementary rotation. This method
+            returns this unique elementary rotation.
+        
+            Specified by:
+                :meth:`~org.orekit.frames.StaticTransform.getRotation` in interface :class:`~org.orekit.frames.StaticTransform`
+        
+            Returns:
+                underlying elementary rotation
+        
+            Also see:
+                :meth:`~org.orekit.frames.Transform.getAngular`, :meth:`~org.orekit.frames.Transform.getRotationRate`,
+                :meth:`~org.orekit.frames.Transform.getRotationAcceleration`
+        
+        
+        """
+        ...
+    def getRotationAcceleration(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the second time derivative of the rotation.
+        
+            Returns:
+                Second time derivative of the rotation
+        
+            Also see:
+                :meth:`~org.orekit.frames.Transform.getAngular`, :meth:`~org.orekit.frames.Transform.getRotation`,
+                :meth:`~org.orekit.frames.Transform.getRotationRate`
+        
+        
+        """
+        ...
+    def getRotationRate(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the first time derivative of the rotation.
+        
+            The norm represents the angular rate.
+        
+            Returns:
+                First time derivative of the rotation
+        
+            Also see:
+                :meth:`~org.orekit.frames.Transform.getAngular`, :meth:`~org.orekit.frames.Transform.getRotation`,
+                :meth:`~org.orekit.frames.Transform.getRotationAcceleration`
+        
+        
+        """
+        ...
+    def getTranslation(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the underlying elementary translation.
+        
+            A transform can be uniquely represented as an elementary translation followed by an elementary rotation. This method
+            returns this unique elementary translation.
+        
+            Specified by:
+                :meth:`~org.orekit.frames.StaticTransform.getTranslation` in interface :class:`~org.orekit.frames.StaticTransform`
+        
+            Returns:
+                underlying elementary translation
+        
+            Also see:
+                :meth:`~org.orekit.frames.Transform.getCartesian`, :meth:`~org.orekit.frames.Transform.getVelocity`,
+                :meth:`~org.orekit.frames.Transform.getAcceleration`
+        
+        
+        """
+        ...
+    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the first time derivative of the translation.
+        
+            Returns:
+                first time derivative of the translation
+        
+            Also see:
+                :meth:`~org.orekit.frames.Transform.getCartesian`, :meth:`~org.orekit.frames.Transform.getTranslation`,
+                :meth:`~org.orekit.frames.Transform.getAcceleration`
+        
+        
+        """
+        ...
+    @typing.overload
+    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, stream: java.util.stream.Stream['Transform']) -> 'Transform': ...
+    @typing.overload
+    @staticmethod
+    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, collection: typing.Union[java.util.Collection['Transform'], typing.Sequence['Transform'], typing.Set['Transform']]) -> 'Transform': ...
+    def shiftedBy(self, double: float) -> 'Transform':
+        """
+            Get a time-shifted instance.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
+        
+            Parameters:
+                dt (double): time shift in seconds
+        
+            Returns:
+                a new instance, shifted with respect to instance (which is not changed)
+        
+        
+        """
+        ...
+    def staticShiftedBy(self, double: float) -> StaticTransform:
+        """
+            Shift the transform in time considering all rates, then return only the translation and rotation portion of the
+            transform.
+        
+            Parameters:
+                dt (double): time shift in seconds.
+        
+            Returns:
+                shifted transform as a static transform. It is static in the sense that it can only be used to transform directions and
+                positions, but not velocities or accelerations.
+        
+            Also see:
+                :meth:`~org.orekit.frames.Transform.shiftedBy`
+        
+        
+        """
+        ...
+    def toStaticTransform(self) -> StaticTransform:
+        """
+            Create a so-called static transform from the instance.
+        
+            Returns:
+                static part of the transform. It is static in the sense that it can only be used to transform directions and positions,
+                but not velocities or accelerations.
+        
+            Also see:
+                :class:`~org.orekit.frames.StaticTransform`
+        
+        
+        """
+        ...
+    _transformPVCoordinates_0__T = typing.TypeVar('_transformPVCoordinates_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _transformPVCoordinates_2__T = typing.TypeVar('_transformPVCoordinates_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def transformPVCoordinates(self, fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_transformPVCoordinates_0__T]) -> org.orekit.utils.FieldPVCoordinates[_transformPVCoordinates_0__T]:
+        """
+            Transform :class:`~org.orekit.utils.FieldPVCoordinates` including kinematic effects.
+        
+            Parameters:
+                pv (:class:`~org.orekit.utils.FieldPVCoordinates`<T> pv): position-velocity to transform.
+        
+            Returns:
+                transformed position-velocity
+        
+            Transform :class:`~org.orekit.utils.TimeStampedFieldPVCoordinates` including kinematic effects.
+        
+            In order to allow the user more flexibility, this method does *not* check for consistency between the transform
+            :meth:`~org.orekit.frames.Transform.getDate` and the time-stamped position-velocity
+            :meth:`~org.orekit.utils.TimeStampedFieldPVCoordinates.getDate`. The returned value will always have the same
+            :meth:`~org.orekit.utils.TimeStampedFieldPVCoordinates.getDate` as the input argument, regardless of the instance
+            :meth:`~org.orekit.frames.Transform.getDate`.
+        
+            Parameters:
+                pv (:class:`~org.orekit.utils.TimeStampedFieldPVCoordinates`<T> pv): time-stamped position-velocity to transform.
+        
+            Returns:
+                transformed time-stamped position-velocity
+        
+            Since:
+                7.0
+        
+        
+        """
+        ...
+    @typing.overload
+    def transformPVCoordinates(self, pVCoordinates: org.orekit.utils.PVCoordinates) -> org.orekit.utils.PVCoordinates:
+        """
+            Transform :class:`~org.orekit.utils.PVCoordinates` including kinematic effects.
+        
+            Parameters:
+                pva (:class:`~org.orekit.utils.PVCoordinates`): the position-velocity-acceleration triplet to transform.
+        
+            Returns:
+                transformed position-velocity-acceleration
+        
+            Transform :class:`~org.orekit.utils.TimeStampedPVCoordinates` including kinematic effects.
+        
+            In order to allow the user more flexibility, this method does *not* check for consistency between the transform
+            :meth:`~org.orekit.frames.Transform.getDate` and the time-stamped position-velocity
+            :meth:`~org.orekit.utils.TimeStampedPVCoordinates.getDate`. The returned value will always have the same
+            :meth:`~org.orekit.utils.TimeStampedPVCoordinates.getDate` as the input argument, regardless of the instance
+            :meth:`~org.orekit.frames.Transform.getDate`.
+        
+            Parameters:
+                pv (:class:`~org.orekit.utils.TimeStampedPVCoordinates`): time-stamped position-velocity to transform.
+        
+            Returns:
+                transformed time-stamped position-velocity
+        
+            Since:
+                7.0
+        
+        """
+        ...
+    @typing.overload
+    def transformPVCoordinates(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_transformPVCoordinates_2__T]) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_transformPVCoordinates_2__T]: ...
+    @typing.overload
+    def transformPVCoordinates(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates) -> org.orekit.utils.TimeStampedPVCoordinates: ...
+
 class TwoBodiesBaryFrame(Frame):
     """
     public class TwoBodiesBaryFrame extends :class:`~org.orekit.frames.Frame`
@@ -4747,10 +4813,10 @@ class UpdatableFrame(Frame):
             :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, frame: Frame, transform: 'Transform', string: str): ...
+    def __init__(self, frame: Frame, transform: Transform, string: str): ...
     @typing.overload
-    def __init__(self, frame: Frame, transform: 'Transform', string: str, boolean: bool): ...
-    def updateTransform(self, frame: Frame, frame2: Frame, transform: 'Transform', absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+    def __init__(self, frame: Frame, transform: Transform, string: str, boolean: bool): ...
+    def updateTransform(self, frame: Frame, frame2: Frame, transform: Transform, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Update the transform from parent frame implicitly according to two other frames.
         
@@ -4825,185 +4891,6 @@ class VersionedITRF(Frame):
         """
         ...
 
-_FieldTransform__T = typing.TypeVar('_FieldTransform__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldTransform(org.orekit.time.FieldTimeShiftable['FieldTransform'[_FieldTransform__T], _FieldTransform__T], FieldKinematicTransform[_FieldTransform__T], typing.Generic[_FieldTransform__T]):
-    """
-    public class FieldTransform<T extends :class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.FieldTimeShiftable`<:class:`~org.orekit.frames.FieldTransform`<T>, T>, :class:`~org.orekit.frames.FieldKinematicTransform`<T>
-    
-        Transformation class in three-dimensional space.
-    
-        This class represents the transformation engine between :class:`~org.orekit.frames.Frame`. It is used both to define the
-        relationship between each frame and its parent frame and to gather all individual transforms into one operation when
-        converting between frames far away from each other.
-    
-        The convention used in OREKIT is vectorial transformation. It means that a transformation is defined as a transform to
-        apply to the coordinates of a vector expressed in the old frame to obtain the same vector expressed in the new frame.
-    
-        Instances of this class are guaranteed to be immutable.
-    
-        Examples
-    ----------
-    
-    
-        Example of translation from R :sub:`A` to R :sub:`B`
-    ------------------------------------------------------
-    
-    
-        We want to transform the :class:`~org.orekit.utils.FieldPVCoordinates` PV :sub:`A` to PV :sub:`B` with :
-    
-        PV :sub:`A` = ({1, 0, 0}, {2, 0, 0}, {3, 0, 0});
-    
-    
-        PV :sub:`B` = ({0, 0, 0}, {0, 0, 0}, {0, 0, 0});
-    
-        The transform to apply then is defined as follows :
-    
-        .. code-block: java
-        
-         Vector3D translation  = new Vector3D(-1, 0, 0);
-         Vector3D velocity     = new Vector3D(-2, 0, 0);
-         Vector3D acceleration = new Vector3D(-3, 0, 0);
-        
-         Transform R1toR2 = new Transform(date, translation, velocity, acceleration);
-        
-         PVB = R1toR2.transformPVCoordinate(PVA);
-         
-    
-        Example of rotation from R :sub:`A` to R :sub:`B`
-    ---------------------------------------------------
-    
-    
-        We want to transform the :class:`~org.orekit.utils.FieldPVCoordinates` PV :sub:`A` to PV :sub:`B` with
-    
-        PV :sub:`A` = ({1, 0, 0}, { 1, 0, 0});
-    
-    
-        PV :sub:`B` = ({0, 1, 0}, {-2, 1, 0});
-    
-        The transform to apply then is defined as follows :
-    
-        .. code-block: java
-        
-         Rotation rotation = new Rotation(Vector3D.PLUS_K, FastMath.PI / 2);
-         Vector3D rotationRate = new Vector3D(0, 0, -2);
-        
-         Transform R1toR2 = new Transform(rotation, rotationRate);
-        
-         PVB = R1toR2.transformPVCoordinates(PVA);
-         
-    
-        Since:
-            9.0
-    """
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldTransform__T], transform: 'Transform'): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldTransform__T]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T], fieldRotation: org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldTransform__T]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T], fieldVector3D3: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldTransform: 'FieldTransform'[_FieldTransform__T], fieldTransform2: 'FieldTransform'[_FieldTransform__T]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldAngularCoordinates: org.orekit.utils.FieldAngularCoordinates[_FieldTransform__T]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTransform__T], fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]): ...
-    def freeze(self) -> 'FieldTransform'[_FieldTransform__T]: ...
-    def getAcceleration(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
-    def getAngular(self) -> org.orekit.utils.FieldAngularCoordinates[_FieldTransform__T]: ...
-    def getCartesian(self) -> org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]: ...
-    def getDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Get the date.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
-        
-            Returns:
-                date attached to the object
-        
-        
-        """
-        ...
-    def getFieldDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTransform__T]: ...
-    _getIdentity__T = typing.TypeVar('_getIdentity__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def getIdentity(field: org.hipparchus.Field[_getIdentity__T]) -> 'FieldTransform'[_getIdentity__T]:
-        """
-            Get the identity transform.
-        
-            Parameters:
-                field (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field for the components
-        
-            Returns:
-                identity transform
-        
-        
-        """
-        ...
-    def getInverse(self) -> 'FieldTransform'[_FieldTransform__T]: ...
-    def getJacobian(self, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, tArray: typing.Union[typing.List[typing.MutableSequence[_FieldTransform__T]], jpype.JArray]) -> None:
-        """
-            Compute the Jacobian of the :meth:`~org.orekit.frames.FieldTransform.transformPVCoordinates` method of the transform.
-        
-            Element :code:`jacobian[i][j]` is the derivative of Cartesian coordinate i of the transformed
-            :class:`~org.orekit.utils.FieldPVCoordinates` with respect to Cartesian coordinate j of the input
-            :class:`~org.orekit.utils.FieldPVCoordinates` in method
-            :meth:`~org.orekit.frames.FieldTransform.transformPVCoordinates`.
-        
-            This definition implies that if we define position-velocity coordinates :code:`PV₁ =
-            transform.transformPVCoordinates(PV₀)` then their differentials dPV₁ and dPV₀ will obey the following relation
-            where J is the matrix computed by this method: :code:`dPV₁ = J × dPV₀`
-        
-            Parameters:
-                selector (:class:`~org.orekit.utils.CartesianDerivativesFilter`): selector specifying the size of the upper left corner that must be filled (either 3x3 for positions only, 6x6 for
-                    positions and velocities, 9x9 for positions, velocities and accelerations)
-                jacobian (:class:`~org.orekit.frames.FieldTransform`[][]):             placeholder matrix whose upper-left corner is to be filled with the Jacobian, the rest of the matrix remaining untouched
-        
-        
-        """
-        ...
-    def getRotation(self) -> org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldTransform__T]: ...
-    def getRotationAcceleration(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
-    def getRotationRate(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
-    def getTranslation(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
-    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldTransform__T]: ...
-    _interpolate_0__T = typing.TypeVar('_interpolate_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _interpolate_1__T = typing.TypeVar('_interpolate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _interpolate_2__T = typing.TypeVar('_interpolate_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    @staticmethod
-    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_0__T], collection: typing.Union[java.util.Collection['FieldTransform'[_interpolate_0__T]], typing.Sequence['FieldTransform'[_interpolate_0__T]], typing.Set['FieldTransform'[_interpolate_0__T]]]) -> 'FieldTransform'[_interpolate_0__T]: ...
-    @typing.overload
-    @staticmethod
-    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_1__T], cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, collection: typing.Union[java.util.Collection['FieldTransform'[_interpolate_1__T]], typing.Sequence['FieldTransform'[_interpolate_1__T]], typing.Set['FieldTransform'[_interpolate_1__T]]]) -> 'FieldTransform'[_interpolate_1__T]: ...
-    @typing.overload
-    @staticmethod
-    def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_2__T], cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, stream: java.util.stream.Stream['FieldTransform'[_interpolate_2__T]]) -> 'FieldTransform'[_interpolate_2__T]: ...
-    @typing.overload
-    def shiftedBy(self, double: float) -> 'FieldTransform'[_FieldTransform__T]: ...
-    @typing.overload
-    def shiftedBy(self, t: _FieldTransform__T) -> 'FieldTransform'[_FieldTransform__T]: ...
-    def staticShiftedBy(self, t: _FieldTransform__T) -> FieldStaticTransform[_FieldTransform__T]: ...
-    def toStaticTransform(self) -> FieldStaticTransform[_FieldTransform__T]: ...
-    @typing.overload
-    def transformPVCoordinates(self, fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]) -> org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]: ...
-    @typing.overload
-    def transformPVCoordinates(self, pVCoordinates: org.orekit.utils.PVCoordinates) -> org.orekit.utils.FieldPVCoordinates[_FieldTransform__T]: ...
-    @typing.overload
-    def transformPVCoordinates(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldTransform__T]) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldTransform__T]: ...
-    @typing.overload
-    def transformPVCoordinates(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldTransform__T]: ...
-
 class GTODProvider(EOPBasedTransformProvider):
     """
     public class GTODProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.EOPBasedTransformProvider`
@@ -5031,48 +4918,6 @@ class GTODProvider(EOPBasedTransformProvider):
             Returns:
                 EOP history
         
-        
-        """
-        ...
-    _getKinematicTransform_0__T = typing.TypeVar('_getKinematicTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getKinematicTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getKinematicTransform_0__T]) -> FieldKinematicTransform[_getKinematicTransform_0__T]:
-        """
-            Get a transform for position and velocity, not acceleration.
-        
-            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
-            override it for better performance.
-        
-            Specified by:
-                :meth:`~org.orekit.frames.TransformProvider.getKinematicTransform` in
-                interface :class:`~org.orekit.frames.TransformProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date.
-        
-            Returns:
-                the kinematic transform.
-        
-        
-        """
-        ...
-    @typing.overload
-    def getKinematicTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> KinematicTransform:
-        """
-            Get a transform for position and velocity, not acceleration.
-        
-            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
-            override it for better performance.
-        
-            Specified by:
-                :meth:`~org.orekit.frames.TransformProvider.getKinematicTransform` in
-                interface :class:`~org.orekit.frames.TransformProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date.
-        
-            Returns:
-                the kinematic transform.
         
         """
         ...
@@ -5126,7 +4971,7 @@ class GTODProvider(EOPBasedTransformProvider):
         """
             Get a transform for only rotations and translations on the specified date.
         
-            The default implementation calls :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
+            The default implementation returns :meth:`~org.orekit.frames.TransformProvider.getTransform` but implementations may
             override it for better performance.
         
             Specified by:
@@ -5160,7 +5005,7 @@ class GTODProvider(EOPBasedTransformProvider):
         """
         ...
     @typing.overload
-    def getTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'Transform':
+    def getTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> Transform:
         """
             Get the :class:`~org.orekit.frames.Transform` corresponding to specified date.
         
@@ -5311,435 +5156,6 @@ class LazyLoadedFrames(AbstractFrames):
         """
         ...
 
-class Transform(org.orekit.time.TimeShiftable['Transform'], java.io.Serializable, KinematicTransform):
-    """
-    public class Transform extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.frames.Transform`>, :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.frames.KinematicTransform`
-    
-        Transformation class in three dimensional space.
-    
-        This class represents the transformation engine between :class:`~org.orekit.frames.Frame`. It is used both to define the
-        relationship between each frame and its parent frame and to gather all individual transforms into one operation when
-        converting between frames far away from each other.
-    
-        The convention used in OREKIT is vectorial transformation. It means that a transformation is defined as a transform to
-        apply to the coordinates of a vector expressed in the old frame to obtain the same vector expressed in the new frame.
-    
-        Instances of this class are guaranteed to be immutable.
-    
-        Examples
-    ----------
-    
-    
-        Example of translation from R :sub:`A` to R :sub:`B`
-    ------------------------------------------------------
-    
-    
-        We want to transform the :class:`~org.orekit.utils.PVCoordinates` PV :sub:`A` to PV :sub:`B` with :
-    
-        PV :sub:`A` = ({1, 0, 0}, {2, 0, 0}, {3, 0, 0});
-    
-    
-        PV :sub:`B` = ({0, 0, 0}, {0, 0, 0}, {0, 0, 0});
-    
-        The transform to apply then is defined as follows :
-    
-        .. code-block: java
-        
-         Vector3D translation  = new Vector3D(-1, 0, 0);
-         Vector3D velocity     = new Vector3D(-2, 0, 0);
-         Vector3D acceleration = new Vector3D(-3, 0, 0);
-        
-         Transform R1toR2 = new Transform(date, translation, velocity, acceleration);
-        
-         PVB = R1toR2.transformPVCoordinates(PVA);
-         
-    
-        Example of rotation from R :sub:`A` to R :sub:`B`
-    ---------------------------------------------------
-    
-    
-        We want to transform the :class:`~org.orekit.utils.PVCoordinates` PV :sub:`A` to PV :sub:`B` with
-    
-        PV :sub:`A` = ({1, 0, 0}, { 1, 0, 0});
-    
-    
-        PV :sub:`B` = ({0, 1, 0}, {-2, 1, 0});
-    
-        The transform to apply then is defined as follows :
-    
-        .. code-block: java
-        
-         Rotation rotation = new Rotation(Vector3D.PLUS_K, FastMath.PI / 2);
-         Vector3D rotationRate = new Vector3D(0, 0, -2);
-        
-         Transform R1toR2 = new Transform(rotation, rotationRate);
-        
-         PVB = R1toR2.transformPVCoordinates(PVA);
-         
-    
-        Also see:
-            :meth:`~serialized`
-    """
-    IDENTITY: typing.ClassVar['Transform'] = ...
-    """
-    public static final :class:`~org.orekit.frames.Transform` IDENTITY
-    
-        Identity transform.
-    
-    """
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, rotation: org.hipparchus.geometry.euclidean.threed.Rotation): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, rotation: org.hipparchus.geometry.euclidean.threed.Rotation, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, rotation: org.hipparchus.geometry.euclidean.threed.Rotation): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D3: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, transform: 'Transform', transform2: 'Transform'): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, angularCoordinates: org.orekit.utils.AngularCoordinates): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinates: org.orekit.utils.PVCoordinates): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinates: org.orekit.utils.PVCoordinates, angularCoordinates: org.orekit.utils.AngularCoordinates): ...
-    def freeze(self) -> 'Transform':
-        """
-            Get a frozen transform.
-        
-            This method creates a copy of the instance but frozen in time, i.e. with velocity, acceleration and rotation rate forced
-            to zero.
-        
-            Returns:
-                a new transform, without any time-dependent parts
-        
-        
-        """
-        ...
-    def getAcceleration(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the second time derivative of the translation.
-        
-            Returns:
-                second time derivative of the translation
-        
-            Also see:
-                :meth:`~org.orekit.frames.Transform.getCartesian`, :meth:`~org.orekit.frames.Transform.getTranslation`,
-                :meth:`~org.orekit.frames.Transform.getVelocity`
-        
-        
-        """
-        ...
-    def getAngular(self) -> org.orekit.utils.AngularCoordinates:
-        """
-            Get the underlying elementary angular part.
-        
-            A transform can be uniquely represented as an elementary translation followed by an elementary rotation. This method
-            returns this unique elementary rotation with its derivative.
-        
-            Returns:
-                underlying elementary angular part
-        
-            Also see:
-                :meth:`~org.orekit.frames.Transform.getRotation`, :meth:`~org.orekit.frames.Transform.getRotationRate`,
-                :meth:`~org.orekit.frames.Transform.getRotationAcceleration`
-        
-        
-        """
-        ...
-    def getCartesian(self) -> org.orekit.utils.PVCoordinates:
-        """
-            Get the underlying elementary Cartesian part.
-        
-            A transform can be uniquely represented as an elementary translation followed by an elementary rotation. This method
-            returns this unique elementary translation with its derivative.
-        
-            Returns:
-                underlying elementary Cartesian part
-        
-            Also see:
-                :meth:`~org.orekit.frames.Transform.getTranslation`, :meth:`~org.orekit.frames.Transform.getVelocity`
-        
-        
-        """
-        ...
-    def getDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Get the date.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
-        
-            Returns:
-                date attached to the object
-        
-        
-        """
-        ...
-    def getInverse(self) -> 'Transform':
-        """
-            Get the inverse transform of the instance.
-        
-            Specified by:
-                :meth:`~org.orekit.frames.KinematicTransform.getInverse` in interface :class:`~org.orekit.frames.KinematicTransform`
-        
-            Specified by:
-                :meth:`~org.orekit.frames.StaticTransform.getInverse` in interface :class:`~org.orekit.frames.StaticTransform`
-        
-            Returns:
-                inverse transform of the instance
-        
-        
-        """
-        ...
-    def getJacobian(self, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> None:
-        """
-            Compute the Jacobian of the :meth:`~org.orekit.frames.Transform.transformPVCoordinates` method of the transform.
-        
-            Element :code:`jacobian[i][j]` is the derivative of Cartesian coordinate i of the transformed
-            :class:`~org.orekit.utils.PVCoordinates` with respect to Cartesian coordinate j of the input
-            :class:`~org.orekit.utils.PVCoordinates` in method :meth:`~org.orekit.frames.Transform.transformPVCoordinates`.
-        
-            This definition implies that if we define position-velocity coordinates
-        
-            .. code-block: java
-            
-             PV₁ = transform.transformPVCoordinates(PV₀), then
-             
-        
-            their differentials dPV₁ and dPV₀ will obey the following relation where J is the matrix computed by this method:
-        
-            .. code-block: java
-            
-             dPV₁ = J × dPV₀
-             
-        
-            Parameters:
-                selector (:class:`~org.orekit.utils.CartesianDerivativesFilter`): selector specifying the size of the upper left corner that must be filled (either 3x3 for positions only, 6x6 for
-                    positions and velocities, 9x9 for positions, velocities and accelerations)
-                jacobian (double[][]):             placeholder matrix whose upper-left corner is to be filled with the Jacobian, the rest of the matrix remaining untouched
-        
-        
-        """
-        ...
-    def getRotation(self) -> org.hipparchus.geometry.euclidean.threed.Rotation:
-        """
-            Get the underlying elementary rotation.
-        
-            A transform can be uniquely represented as an elementary translation followed by an elementary rotation. This method
-            returns this unique elementary rotation.
-        
-            Specified by:
-                :meth:`~org.orekit.frames.StaticTransform.getRotation` in interface :class:`~org.orekit.frames.StaticTransform`
-        
-            Returns:
-                underlying elementary rotation
-        
-            Also see:
-                :meth:`~org.orekit.frames.Transform.getAngular`, :meth:`~org.orekit.frames.Transform.getRotationRate`,
-                :meth:`~org.orekit.frames.Transform.getRotationAcceleration`
-        
-        
-        """
-        ...
-    def getRotationAcceleration(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the second time derivative of the rotation.
-        
-            Returns:
-                Second time derivative of the rotation
-        
-            Also see:
-                :meth:`~org.orekit.frames.Transform.getAngular`, :meth:`~org.orekit.frames.Transform.getRotation`,
-                :meth:`~org.orekit.frames.Transform.getRotationRate`
-        
-        
-        """
-        ...
-    def getRotationRate(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the first time derivative of the rotation.
-        
-            The norm represents the angular rate.
-        
-            Specified by:
-                :meth:`~org.orekit.frames.KinematicTransform.getRotationRate` in
-                interface :class:`~org.orekit.frames.KinematicTransform`
-        
-            Returns:
-                First time derivative of the rotation
-        
-            Also see:
-                :meth:`~org.orekit.frames.Transform.getAngular`, :meth:`~org.orekit.frames.Transform.getRotation`,
-                :meth:`~org.orekit.frames.Transform.getRotationAcceleration`
-        
-        
-        """
-        ...
-    def getTranslation(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the underlying elementary translation.
-        
-            A transform can be uniquely represented as an elementary translation followed by an elementary rotation. This method
-            returns this unique elementary translation.
-        
-            Specified by:
-                :meth:`~org.orekit.frames.StaticTransform.getTranslation` in interface :class:`~org.orekit.frames.StaticTransform`
-        
-            Returns:
-                underlying elementary translation
-        
-            Also see:
-                :meth:`~org.orekit.frames.Transform.getCartesian`, :meth:`~org.orekit.frames.Transform.getVelocity`,
-                :meth:`~org.orekit.frames.Transform.getAcceleration`
-        
-        
-        """
-        ...
-    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the first time derivative of the translation.
-        
-            Specified by:
-                :meth:`~org.orekit.frames.KinematicTransform.getVelocity` in interface :class:`~org.orekit.frames.KinematicTransform`
-        
-            Returns:
-                first time derivative of the translation
-        
-            Also see:
-                :meth:`~org.orekit.frames.Transform.getCartesian`, :meth:`~org.orekit.frames.Transform.getTranslation`,
-                :meth:`~org.orekit.frames.Transform.getAcceleration`
-        
-        
-        """
-        ...
-    @typing.overload
-    def interpolate(self, absoluteDate: org.orekit.time.AbsoluteDate, stream: java.util.stream.Stream['Transform']) -> 'Transform': ...
-    @typing.overload
-    @staticmethod
-    def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, collection: typing.Union[java.util.Collection['Transform'], typing.Sequence['Transform'], typing.Set['Transform']]) -> 'Transform': ...
-    def shiftedBy(self, double: float) -> 'Transform':
-        """
-            Get a time-shifted instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
-        
-            Parameters:
-                dt (double): time shift in seconds
-        
-            Returns:
-                a new instance, shifted with respect to instance (which is not changed)
-        
-        
-        """
-        ...
-    def staticShiftedBy(self, double: float) -> StaticTransform:
-        """
-            Shift the transform in time considering all rates, then return only the translation and rotation portion of the
-            transform.
-        
-            Parameters:
-                dt (double): time shift in seconds.
-        
-            Returns:
-                shifted transform as a static transform. It is static in the sense that it can only be used to transform directions and
-                positions, but not velocities or accelerations.
-        
-            Also see:
-                :meth:`~org.orekit.frames.Transform.shiftedBy`
-        
-        
-        """
-        ...
-    def toStaticTransform(self) -> StaticTransform:
-        """
-            Create a so-called static transform from the instance.
-        
-            Returns:
-                static part of the transform. It is static in the sense that it can only be used to transform directions and positions,
-                but not velocities or accelerations.
-        
-            Also see:
-                :class:`~org.orekit.frames.StaticTransform`
-        
-        
-        """
-        ...
-    _transformPVCoordinates_0__T = typing.TypeVar('_transformPVCoordinates_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _transformPVCoordinates_2__T = typing.TypeVar('_transformPVCoordinates_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def transformPVCoordinates(self, fieldPVCoordinates: org.orekit.utils.FieldPVCoordinates[_transformPVCoordinates_0__T]) -> org.orekit.utils.FieldPVCoordinates[_transformPVCoordinates_0__T]:
-        """
-            Transform :class:`~org.orekit.utils.FieldPVCoordinates` including kinematic effects.
-        
-            Parameters:
-                pv (:class:`~org.orekit.utils.FieldPVCoordinates`<T> pv): position-velocity to transform.
-        
-            Returns:
-                transformed position-velocity
-        
-            Transform :class:`~org.orekit.utils.TimeStampedFieldPVCoordinates` including kinematic effects.
-        
-            In order to allow the user more flexibility, this method does *not* check for consistency between the transform
-            :meth:`~org.orekit.frames.Transform.getDate` and the time-stamped position-velocity
-            :meth:`~org.orekit.utils.TimeStampedFieldPVCoordinates.getDate`. The returned value will always have the same
-            :meth:`~org.orekit.utils.TimeStampedFieldPVCoordinates.getDate` as the input argument, regardless of the instance
-            :meth:`~org.orekit.frames.Transform.getDate`.
-        
-            Parameters:
-                pv (:class:`~org.orekit.utils.TimeStampedFieldPVCoordinates`<T> pv): time-stamped position-velocity to transform.
-        
-            Returns:
-                transformed time-stamped position-velocity
-        
-            Since:
-                7.0
-        
-        
-        """
-        ...
-    @typing.overload
-    def transformPVCoordinates(self, pVCoordinates: org.orekit.utils.PVCoordinates) -> org.orekit.utils.PVCoordinates:
-        """
-            Transform :class:`~org.orekit.utils.PVCoordinates` including kinematic effects.
-        
-            Parameters:
-                pva (:class:`~org.orekit.utils.PVCoordinates`): the position-velocity-acceleration triplet to transform.
-        
-            Returns:
-                transformed position-velocity-acceleration
-        
-            Transform :class:`~org.orekit.utils.TimeStampedPVCoordinates` including kinematic effects.
-        
-            In order to allow the user more flexibility, this method does *not* check for consistency between the transform
-            :meth:`~org.orekit.frames.Transform.getDate` and the time-stamped position-velocity
-            :meth:`~org.orekit.utils.TimeStampedPVCoordinates.getDate`. The returned value will always have the same
-            :meth:`~org.orekit.utils.TimeStampedPVCoordinates.getDate` as the input argument, regardless of the instance
-            :meth:`~org.orekit.frames.Transform.getDate`.
-        
-            Parameters:
-                pv (:class:`~org.orekit.utils.TimeStampedPVCoordinates`): time-stamped position-velocity to transform.
-        
-            Returns:
-                transformed time-stamped position-velocity
-        
-            Since:
-                7.0
-        
-        """
-        ...
-    @typing.overload
-    def transformPVCoordinates(self, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_transformPVCoordinates_2__T]) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_transformPVCoordinates_2__T]: ...
-    @typing.overload
-    def transformPVCoordinates(self, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates) -> org.orekit.utils.TimeStampedPVCoordinates: ...
-
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.frames")``.
@@ -5755,7 +5171,6 @@ class __module_protocol__(Protocol):
     EclipticProvider: typing.Type[EclipticProvider]
     EopHistoryLoader: typing.Type[EopHistoryLoader]
     FactoryManagedFrame: typing.Type[FactoryManagedFrame]
-    FieldKinematicTransform: typing.Type[FieldKinematicTransform]
     FieldPoleCorrection: typing.Type[FieldPoleCorrection]
     FieldStaticTransform: typing.Type[FieldStaticTransform]
     FieldTransform: typing.Type[FieldTransform]
@@ -5770,7 +5185,6 @@ class __module_protocol__(Protocol):
     ITRFVersionLoader: typing.Type[ITRFVersionLoader]
     InterpolatingTransformProvider: typing.Type[InterpolatingTransformProvider]
     ItrfVersionProvider: typing.Type[ItrfVersionProvider]
-    KinematicTransform: typing.Type[KinematicTransform]
     L1Frame: typing.Type[L1Frame]
     L1TransformProvider: typing.Type[L1TransformProvider]
     L2Frame: typing.Type[L2Frame]

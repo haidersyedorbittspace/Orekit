@@ -122,457 +122,6 @@ class CR3BPDifferentialCorrection:
         """
         ...
 
-class CircularLatitudeArgumentUtility:
-    """
-    public class CircularLatitudeArgumentUtility extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Utility methods for converting between different latitude arguments used by :class:`~org.orekit.orbits.CircularOrbit`.
-    
-        Since:
-            12.1
-    
-        Also see:
-            :class:`~org.orekit.orbits.CircularOrbit`
-    """
-    @staticmethod
-    def eccentricToMean(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the mean latitude argument from the eccentric latitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of circular eccentricity vector
-                ey (double): e sin(ω), second component of circular eccentricity vector
-                alphaE (double): = E + ω mean latitude argument (rad)
-        
-            Returns:
-                the mean latitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def eccentricToTrue(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the true latitude argument from the eccentric latitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of circular eccentricity vector
-                ey (double): e sin(ω), second component of circular eccentricity vector
-                alphaE (double): = E + ω eccentric latitude argument (rad)
-        
-            Returns:
-                the true latitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def meanToEccentric(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the eccentric latitude argument from the mean latitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of circular eccentricity vector
-                ey (double): e sin(ω), second component of circular eccentricity vector
-                alphaM (double): = M + ω mean latitude argument (rad)
-        
-            Returns:
-                the eccentric latitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def meanToTrue(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the true latitude argument from the eccentric latitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of circular eccentricity vector
-                ey (double): e sin(ω), second component of circular eccentricity vector
-                alphaM (double): = M + ω mean latitude argument (rad)
-        
-            Returns:
-                the true latitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def trueToEccentric(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the eccentric latitude argument from the true latitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of circular eccentricity vector
-                ey (double): e sin(ω), second component of circular eccentricity vector
-                alphaV (double): = V + ω true latitude argument (rad)
-        
-            Returns:
-                the eccentric latitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def trueToMean(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the mean latitude argument from the eccentric latitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of circular eccentricity vector
-                ey (double): e sin(ω), second component of circular eccentricity vector
-                alphaV (double): = V + ω true latitude argument (rad)
-        
-            Returns:
-                the mean latitude argument.
-        
-        
-        """
-        ...
-
-class EquinoctialLongitudeArgumentUtility:
-    """
-    public class EquinoctialLongitudeArgumentUtility extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Utility methods for converting between different longitude arguments used by
-        :class:`~org.orekit.orbits.EquinoctialOrbit`.
-    
-        Since:
-            12.1
-    
-        Also see:
-            :class:`~org.orekit.orbits.EquinoctialOrbit`
-    """
-    @staticmethod
-    def eccentricToMean(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the mean longitude argument from the eccentric longitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of eccentricity vector
-                ey (double): e sin(ω), second component of eccentricity vector
-                lE (double): = E + ω + Ω mean longitude argument (rad)
-        
-            Returns:
-                the mean longitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def eccentricToTrue(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the true longitude argument from the eccentric longitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of eccentricity vector
-                ey (double): e sin(ω), second component of eccentricity vector
-                lE (double): = E + ω + Ω eccentric longitude argument (rad)
-        
-            Returns:
-                the true longitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def meanToEccentric(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the eccentric longitude argument from the mean longitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of eccentricity vector
-                ey (double): e sin(ω), second component of eccentricity vector
-                lM (double): = M + ω + Ω mean longitude argument (rad)
-        
-            Returns:
-                the eccentric longitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def meanToTrue(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the true longitude argument from the eccentric longitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of eccentricity vector
-                ey (double): e sin(ω), second component of eccentricity vector
-                lM (double): = M + ω + Ω mean longitude argument (rad)
-        
-            Returns:
-                the true longitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def trueToEccentric(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the eccentric longitude argument from the true longitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of eccentricity vector
-                ey (double): e sin(ω), second component of eccentricity vector
-                lV (double): = V + ω + Ω true longitude argument (rad)
-        
-            Returns:
-                the eccentric longitude argument.
-        
-        
-        """
-        ...
-    @staticmethod
-    def trueToMean(double: float, double2: float, double3: float) -> float:
-        """
-            Computes the mean longitude argument from the eccentric longitude argument.
-        
-            Parameters:
-                ex (double): e cos(ω), first component of eccentricity vector
-                ey (double): e sin(ω), second component of eccentricity vector
-                lV (double): = V + ω + Ω true longitude argument (rad)
-        
-            Returns:
-                the mean longitude argument.
-        
-        
-        """
-        ...
-
-class FieldCircularLatitudeArgumentUtility:
-    """
-    public class FieldCircularLatitudeArgumentUtility extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Utility methods for converting between different latitude arguments used by
-        :class:`~org.orekit.orbits.FieldCircularOrbit`.
-    
-        Since:
-            12.1
-    
-        Also see:
-            :class:`~org.orekit.orbits.FieldCircularOrbit`
-    """
-    _eccentricToMean__T = typing.TypeVar('_eccentricToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T:
-        """
-            Computes the mean latitude argument from the eccentric latitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of circular eccentricity vector
-                ey (T): e sin(ω), second component of circular eccentricity vector
-                alphaE (T): = E + ω eccentric latitude argument (rad)
-        
-            Returns:
-                the mean latitude argument.
-        
-        
-        """
-        ...
-    _eccentricToTrue__T = typing.TypeVar('_eccentricToTrue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def eccentricToTrue(t: _eccentricToTrue__T, t2: _eccentricToTrue__T, t3: _eccentricToTrue__T) -> _eccentricToTrue__T:
-        """
-            Computes the true latitude argument from the eccentric latitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of circular eccentricity vector
-                ey (T): e sin(ω), second component of circular eccentricity vector
-                alphaE (T): = E + ω eccentric latitude argument (rad)
-        
-            Returns:
-                the true latitude argument.
-        
-        
-        """
-        ...
-    _meanToEccentric__T = typing.TypeVar('_meanToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def meanToEccentric(t: _meanToEccentric__T, t2: _meanToEccentric__T, t3: _meanToEccentric__T) -> _meanToEccentric__T:
-        """
-            Computes the eccentric latitude argument from the mean latitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of circular eccentricity vector
-                ey (T): e sin(ω), second component of circular eccentricity vector
-                alphaM (T): = M + ω mean latitude argument (rad)
-        
-            Returns:
-                the eccentric latitude argument.
-        
-        
-        """
-        ...
-    _meanToTrue__T = typing.TypeVar('_meanToTrue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def meanToTrue(t: _meanToTrue__T, t2: _meanToTrue__T, t3: _meanToTrue__T) -> _meanToTrue__T:
-        """
-            Computes the true latitude argument from the eccentric latitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of circular eccentricity vector
-                ey (T): e sin(ω), second component of circular eccentricity vector
-                alphaM (T): = M + ω mean latitude argument (rad)
-        
-            Returns:
-                the true latitude argument.
-        
-        
-        """
-        ...
-    _trueToEccentric__T = typing.TypeVar('_trueToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def trueToEccentric(t: _trueToEccentric__T, t2: _trueToEccentric__T, t3: _trueToEccentric__T) -> _trueToEccentric__T:
-        """
-            Computes the eccentric latitude argument from the true latitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of circular eccentricity vector
-                ey (T): e sin(ω), second component of circular eccentricity vector
-                alphaV (T): = v + ω true latitude argument (rad)
-        
-            Returns:
-                the eccentric latitude argument.
-        
-        
-        """
-        ...
-    _trueToMean__T = typing.TypeVar('_trueToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def trueToMean(t: _trueToMean__T, t2: _trueToMean__T, t3: _trueToMean__T) -> _trueToMean__T:
-        """
-            Computes the mean latitude argument from the eccentric latitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of circular eccentricity vector
-                ey (T): e sin(ω), second component of circular eccentricity vector
-                alphaV (T): = V + ω true latitude argument (rad)
-        
-            Returns:
-                the mean latitude argument.
-        
-        
-        """
-        ...
-
-class FieldEquinoctialLongitudeArgumentUtility:
-    """
-    public class FieldEquinoctialLongitudeArgumentUtility extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Utility methods for converting between different longitude arguments used by
-        :class:`~org.orekit.orbits.FieldEquinoctialOrbit`.
-    
-        Since:
-            12.1
-    
-        Also see:
-            :class:`~org.orekit.orbits.FieldEquinoctialOrbit`
-    """
-    _eccentricToMean__T = typing.TypeVar('_eccentricToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T:
-        """
-            Computes the mean longitude argument from the eccentric longitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of eccentricity vector
-                ey (T): e sin(ω), second component of eccentricity vector
-                lE (T): = E + ω + Ω mean longitude argument (rad)
-        
-            Returns:
-                the mean longitude argument.
-        
-        
-        """
-        ...
-    _eccentricToTrue__T = typing.TypeVar('_eccentricToTrue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def eccentricToTrue(t: _eccentricToTrue__T, t2: _eccentricToTrue__T, t3: _eccentricToTrue__T) -> _eccentricToTrue__T:
-        """
-            Computes the true longitude argument from the eccentric longitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of eccentricity vector
-                ey (T): e sin(ω), second component of eccentricity vector
-                lE (T): = E + ω + Ω eccentric longitude argument (rad)
-        
-            Returns:
-                the true longitude argument.
-        
-        
-        """
-        ...
-    _meanToEccentric__T = typing.TypeVar('_meanToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def meanToEccentric(t: _meanToEccentric__T, t2: _meanToEccentric__T, t3: _meanToEccentric__T) -> _meanToEccentric__T:
-        """
-            Computes the eccentric longitude argument from the mean longitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of eccentricity vector
-                ey (T): e sin(ω), second component of eccentricity vector
-                lM (T): = M + ω + Ω mean longitude argument (rad)
-        
-            Returns:
-                the eccentric longitude argument.
-        
-        
-        """
-        ...
-    _meanToTrue__T = typing.TypeVar('_meanToTrue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def meanToTrue(t: _meanToTrue__T, t2: _meanToTrue__T, t3: _meanToTrue__T) -> _meanToTrue__T:
-        """
-            Computes the true longitude argument from the eccentric longitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of eccentricity vector
-                ey (T): e sin(ω), second component of eccentricity vector
-                lM (T): = M + ω + Ω mean longitude argument (rad)
-        
-            Returns:
-                the true longitude argument.
-        
-        
-        """
-        ...
-    _trueToEccentric__T = typing.TypeVar('_trueToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def trueToEccentric(t: _trueToEccentric__T, t2: _trueToEccentric__T, t3: _trueToEccentric__T) -> _trueToEccentric__T:
-        """
-            Computes the eccentric longitude argument from the true longitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of eccentricity vector
-                ey (T): e sin(ω), second component of eccentricity vector
-                lV (T): = V + ω + Ω true longitude argument (rad)
-        
-            Returns:
-                the eccentric longitude argument.
-        
-        
-        """
-        ...
-    _trueToMean__T = typing.TypeVar('_trueToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def trueToMean(t: _trueToMean__T, t2: _trueToMean__T, t3: _trueToMean__T) -> _trueToMean__T:
-        """
-            Computes the mean longitude argument from the eccentric longitude argument.
-        
-            Parameters:
-                ex (T): e cos(ω), first component of eccentricity vector
-                ey (T): e sin(ω), second component of eccentricity vector
-                lV (T): = V + ω + Ω true longitude argument (rad)
-        
-            Returns:
-                the mean longitude argument.
-        
-        
-        """
-        ...
-
 class FieldKeplerianAnomalyUtility:
     """
     public class FieldKeplerianAnomalyUtility extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
@@ -1129,11 +678,11 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
     @typing.overload
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldOrbit__T], frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_FieldOrbit__T]: ...
     @typing.overload
+    def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldOrbit__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldOrbit__T]: ...
+    @typing.overload
     def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldOrbit__T]: ...
     @typing.overload
     def getPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldOrbit__T]: ...
-    @typing.overload
-    def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldOrbit__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldOrbit__T]: ...
     def getType(self) -> 'OrbitType':
         """
             Get the orbit type.
@@ -1386,60 +935,6 @@ class KeplerianAnomalyUtility:
         """
         ...
 
-class KeplerianMotionCartesianUtility:
-    """
-    public class KeplerianMotionCartesianUtility extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Utility class to predict position and velocity under Keplerian motion, using lightweight routines based on Cartesian
-        coordinates. Computations do not require a reference frame or an epoch.
-    
-        Since:
-            12.1
-    
-        Also see:
-            :class:`~org.orekit.propagation.analytical.KeplerianPropagator`,
-            :class:`~org.orekit.propagation.analytical.FieldKeplerianPropagator`, :class:`~org.orekit.orbits.CartesianOrbit`,
-            :class:`~org.orekit.orbits.FieldCartesianOrbit`
-    """
-    _predictPositionVelocity_0__T = typing.TypeVar('_predictPositionVelocity_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    @staticmethod
-    def predictPositionVelocity(t: _predictPositionVelocity_0__T, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_predictPositionVelocity_0__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_predictPositionVelocity_0__T], t2: _predictPositionVelocity_0__T) -> org.orekit.utils.FieldPVCoordinates[_predictPositionVelocity_0__T]:
-        """
-            Method to propagate position and velocity according to Keplerian dynamics. For long time of flights, it is preferable to
-            use :class:`~org.orekit.propagation.analytical.KeplerianPropagator`.
-        
-            Parameters:
-                dt (T): time of flight
-                position (:class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): initial position vector
-                velocity (:class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> velocity): initial velocity vector
-                mu (T): central body gravitational parameter
-        
-            Returns:
-                predicted position-velocity
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def predictPositionVelocity(double: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, double2: float) -> org.orekit.utils.PVCoordinates:
-        """
-            Method to propagate position and velocity according to Keplerian dynamics. For long time of flights, it is preferable to
-            use :class:`~org.orekit.propagation.analytical.KeplerianPropagator`.
-        
-            Parameters:
-                dt (double): time of flight
-                position (:class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): initial position vector
-                velocity (:class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): initial velocity vector
-                mu (double): central body gravitational parameter
-        
-            Returns:
-                predicted position-velocity
-        
-        """
-        ...
-
 class LibrationOrbit:
     """
     public abstract class LibrationOrbit extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
@@ -1456,7 +951,8 @@ class LibrationOrbit:
         """
             Apply differential correction.
         
-            This will update :code:`initialPV` and :code:`orbitalPeriod` parameters.
+            This will update :meth:`~org.orekit.orbits.LibrationOrbit.initialPV` and
+            :meth:`~org.orekit.orbits.LibrationOrbit.orbitalPeriod` parameters.
         
         """
         ...
@@ -2080,6 +1576,8 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
     @typing.overload
     def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates: ...
     @typing.overload
+    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    @typing.overload
     def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the position in definition frame.
@@ -2099,19 +1597,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
     @typing.overload
     def getPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
-            Get the position of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                otherDate (:class:`~org.orekit.time.AbsoluteDate`): current date
-                otherFrame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                position of the body (m and)
-        
             Get the position in a specified frame.
         
             Parameters:
@@ -2128,8 +1613,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
         """
         ...
-    @typing.overload
-    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
     def getType(self) -> 'OrbitType':
         """
             Get the orbit type.
@@ -2878,147 +2361,6 @@ class RichardsonExpansion:
         """
         ...
 
-class WalkerConstellation:
-    """
-    public class WalkerConstellation extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Builder for orbits of satellites forming a Walker constellation.
-    
-        Since:
-            12.1
-    """
-    def __init__(self, int: int, int2: int, int3: int): ...
-    _buildReferenceSlot__O = typing.TypeVar('_buildReferenceSlot__O', bound=Orbit)  # <O>
-    def buildReferenceSlot(self, o: _buildReferenceSlot__O) -> 'WalkerConstellationSlot'[_buildReferenceSlot__O]:
-        """
-            Create the reference slot, which is satellite 0 in plane 0.
-        
-            Parameters:
-                referenceOrbit (O): orbit of the reference satellite, in :meth:`~org.orekit.orbits.WalkerConstellationSlot.getPlane` 0 and at
-                    :meth:`~org.orekit.orbits.WalkerConstellationSlot.getSatellite` satellite index} 0
-        
-            Returns:
-                build reference slot
-        
-            Also see:
-                :meth:`~org.orekit.orbits.WalkerConstellation.buildRegularSlots`,
-                :meth:`~org.orekit.orbits.WalkerConstellation.buildSlot`
-        
-        
-        """
-        ...
-    _buildRegularSlots__O = typing.TypeVar('_buildRegularSlots__O', bound=Orbit)  # <O>
-    def buildRegularSlots(self, o: _buildRegularSlots__O) -> java.util.List[java.util.List['WalkerConstellationSlot'[_buildRegularSlots__O]]]: ...
-    _buildSlot__O = typing.TypeVar('_buildSlot__O', bound=Orbit)  # <O>
-    def buildSlot(self, walkerConstellationSlot: 'WalkerConstellationSlot'[_buildSlot__O], int: int, double: float) -> 'WalkerConstellationSlot'[_buildSlot__O]:
-        """
-            Create one offset slot from an already existing slot.
-        
-            Parameters:
-                existingSlot (:class:`~org.orekit.orbits.WalkerConstellationSlot`<O> existingSlot): existing slot (may be the :meth:`~org.orekit.orbits.WalkerConstellation.buildReferenceSlot` or not)
-                plane (int): plane index of the new slot (may be non-integer for in-orbit spare satellites)
-                satellite (double): new slot satellite index in plane (may be non-integer if needed)
-        
-            Returns:
-                built slot
-        
-            Also see:
-                :meth:`~org.orekit.orbits.WalkerConstellation.buildRegularSlots`,
-                :meth:`~org.orekit.orbits.WalkerConstellation.buildReferenceSlot`
-        
-        
-        """
-        ...
-    def getF(self) -> int:
-        """
-            Get the phasing parameter.
-        
-            Returns:
-                phasing parameter
-        
-        
-        """
-        ...
-    def getP(self) -> int:
-        """
-            Get the number of orbital planes.
-        
-            Returns:
-                number of orbital planes
-        
-        
-        """
-        ...
-    def getT(self) -> int:
-        """
-            Get the total number of satellites.
-        
-            Returns:
-                total number of satellites
-        
-        
-        """
-        ...
-
-_WalkerConstellationSlot__O = typing.TypeVar('_WalkerConstellationSlot__O', bound=Orbit)  # <O>
-class WalkerConstellationSlot(typing.Generic[_WalkerConstellationSlot__O]):
-    """
-    public class WalkerConstellationSlot<O extends :class:`~org.orekit.orbits.Orbit`> extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Container for one satellite slot in a :class:`~org.orekit.orbits.WalkerConstellation`.
-    
-        The :meth:`~org.orekit.orbits.WalkerConstellationSlot.getSatellite` satellite index for regular satellites is an
-        integer, but it is allowed to have non-integer indices to create slots for in-orbit spare satellites between the regular
-        satellites. As an example, one can consider a 24/3/1 Walker constellation with 8 operational satellites in each of the 3
-        planes at satellites indices 0, 1, 2, 3, 4, 5, 6 and 7, and put for example 2 additional spares in each plane (hence
-        having a total of 30 satellites), by affecting them to intermediate slots 0.5 and 4.5.
-    
-        Since:
-            12.1
-    """
-    def getConstellation(self) -> WalkerConstellation:
-        """
-            Get the constellation.
-        
-            Returns:
-                constellation
-        
-        
-        """
-        ...
-    def getOrbit(self) -> _WalkerConstellationSlot__O:
-        """
-            Get the orbit.
-        
-            Returns:
-                orbit
-        
-        
-        """
-        ...
-    def getPlane(self) -> int:
-        """
-            Get the plane index.
-        
-            Returns:
-                plane index
-        
-        
-        """
-        ...
-    def getSatellite(self) -> float:
-        """
-            Get the satellite index in plane.
-        
-            Not that the index may be non-integer, for example to deal with in-orbit spare satellites
-        
-            Returns:
-                satellite index in plane
-        
-        
-        """
-        ...
-
 class CartesianOrbit(Orbit):
     """
     public class CartesianOrbit extends :class:`~org.orekit.orbits.Orbit`
@@ -3501,11 +2843,7 @@ class CircularOrbit(Orbit, PositionAngleBased):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double13: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double13: float): ...
-    @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double7: float): ...
-    @typing.overload
-    def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double7: float): ...
     @typing.overload
     def __init__(self, orbit: Orbit): ...
     @typing.overload
@@ -3532,9 +2870,37 @@ class CircularOrbit(Orbit, PositionAngleBased):
         """
         ...
     @staticmethod
-    def eccentricToMean(double: float, double2: float, double3: float) -> float: ...
+    def eccentricToMean(double: float, double2: float, double3: float) -> float:
+        """
+            Computes the mean latitude argument from the eccentric latitude argument.
+        
+            Parameters:
+                alphaE (double): = E + ω mean latitude argument (rad)
+                ex (double): e cos(ω), first component of circular eccentricity vector
+                ey (double): e sin(ω), second component of circular eccentricity vector
+        
+            Returns:
+                the mean latitude argument.
+        
+        
+        """
+        ...
     @staticmethod
-    def eccentricToTrue(double: float, double2: float, double3: float) -> float: ...
+    def eccentricToTrue(double: float, double2: float, double3: float) -> float:
+        """
+            Computes the true latitude argument from the eccentric latitude argument.
+        
+            Parameters:
+                alphaE (double): = E + ω eccentric latitude argument (rad)
+                ex (double): e cos(ω), first component of circular eccentricity vector
+                ey (double): e sin(ω), second component of circular eccentricity vector
+        
+            Returns:
+                the true latitude argument.
+        
+        
+        """
+        ...
     def getA(self) -> float:
         """
             Get the semi-major axis.
@@ -4079,7 +3445,21 @@ class CircularOrbit(Orbit, PositionAngleBased):
         """
         ...
     @staticmethod
-    def meanToEccentric(double: float, double2: float, double3: float) -> float: ...
+    def meanToEccentric(double: float, double2: float, double3: float) -> float:
+        """
+            Computes the eccentric latitude argument from the mean latitude argument.
+        
+            Parameters:
+                alphaM (double): = M + ω mean latitude argument (rad)
+                ex (double): e cos(ω), first component of circular eccentricity vector
+                ey (double): e sin(ω), second component of circular eccentricity vector
+        
+            Returns:
+                the eccentric latitude argument.
+        
+        
+        """
+        ...
     def removeRates(self) -> 'CircularOrbit':
         """
             Create a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` is false.
@@ -4132,7 +3512,21 @@ class CircularOrbit(Orbit, PositionAngleBased):
         """
         ...
     @staticmethod
-    def trueToEccentric(double: float, double2: float, double3: float) -> float: ...
+    def trueToEccentric(double: float, double2: float, double3: float) -> float:
+        """
+            Computes the eccentric latitude argument from the true latitude argument.
+        
+            Parameters:
+                alphaV (double): = V + ω true latitude argument (rad)
+                ex (double): e cos(ω), first component of circular eccentricity vector
+                ey (double): e sin(ω), second component of circular eccentricity vector
+        
+            Returns:
+                the eccentric latitude argument.
+        
+        
+        """
+        ...
 
 class EquinoctialOrbit(Orbit, PositionAngleBased):
     """
@@ -4156,7 +3550,7 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         The conversion equations from and to Keplerian elements given above hold only when both sides are unambiguously defined,
         i.e. when orbit is neither equatorial nor circular. When orbit is either equatorial or circular, the equinoctial
         parameters are still unambiguously defined whereas some Keplerian elements (more precisely ω and Ω) become ambiguous.
-        For this reason, equinoctial parameters are the recommended way to represent orbits. Note however than the present
+        For this reason, equinoctial parameters are the recommended way to represent orbits. Note however than * the present
         implementation does not handle non-elliptical cases.
     
         The instance :code:`EquinoctialOrbit` is guaranteed to be immutable.
@@ -4168,11 +3562,7 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double13: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double13: float): ...
-    @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double7: float): ...
-    @typing.overload
-    def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double7: float): ...
     @typing.overload
     def __init__(self, orbit: Orbit): ...
     @typing.overload
@@ -4199,9 +3589,37 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         """
         ...
     @staticmethod
-    def eccentricToMean(double: float, double2: float, double3: float) -> float: ...
+    def eccentricToMean(double: float, double2: float, double3: float) -> float:
+        """
+            Computes the mean longitude argument from the eccentric longitude argument.
+        
+            Parameters:
+                lE (double): = E + ω + Ω mean longitude argument (rad)
+                ex (double): first component of the eccentricity vector
+                ey (double): second component of the eccentricity vector
+        
+            Returns:
+                the mean longitude argument
+        
+        
+        """
+        ...
     @staticmethod
-    def eccentricToTrue(double: float, double2: float, double3: float) -> float: ...
+    def eccentricToTrue(double: float, double2: float, double3: float) -> float:
+        """
+            Computes the true longitude argument from the eccentric longitude argument.
+        
+            Parameters:
+                lE (double): = E + ω + Ω eccentric longitude argument (rad)
+                ex (double): first component of the eccentricity vector
+                ey (double): second component of the eccentricity vector
+        
+            Returns:
+                the true longitude argument
+        
+        
+        """
+        ...
     def getA(self) -> float:
         """
             Get the semi-major axis.
@@ -4593,7 +4011,21 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         """
         ...
     @staticmethod
-    def meanToEccentric(double: float, double2: float, double3: float) -> float: ...
+    def meanToEccentric(double: float, double2: float, double3: float) -> float:
+        """
+            Computes the eccentric longitude argument from the mean longitude argument.
+        
+            Parameters:
+                lM (double): = M + ω + Ω mean longitude argument (rad)
+                ex (double): first component of the eccentricity vector
+                ey (double): second component of the eccentricity vector
+        
+            Returns:
+                the eccentric longitude argument
+        
+        
+        """
+        ...
     def removeRates(self) -> 'EquinoctialOrbit':
         """
             Create a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` is false.
@@ -4646,7 +4078,21 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         """
         ...
     @staticmethod
-    def trueToEccentric(double: float, double2: float, double3: float) -> float: ...
+    def trueToEccentric(double: float, double2: float, double3: float) -> float:
+        """
+            Computes the eccentric longitude argument from the true longitude argument.
+        
+            Parameters:
+                lv (double): = v + ω + Ω true longitude argument (rad)
+                ex (double): first component of the eccentricity vector
+                ey (double): second component of the eccentricity vector
+        
+            Returns:
+                the eccentric longitude argument
+        
+        
+        """
+        ...
 
 _FieldCartesianOrbit__T = typing.TypeVar('_FieldCartesianOrbit__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_FieldCartesianOrbit__T]):
@@ -5094,11 +4540,7 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
     @typing.overload
     def __init__(self, t: _FieldCircularOrbit__T, t2: _FieldCircularOrbit__T, t3: _FieldCircularOrbit__T, t4: _FieldCircularOrbit__T, t5: _FieldCircularOrbit__T, t6: _FieldCircularOrbit__T, t7: _FieldCircularOrbit__T, t8: _FieldCircularOrbit__T, t9: _FieldCircularOrbit__T, t10: _FieldCircularOrbit__T, t11: _FieldCircularOrbit__T, t12: _FieldCircularOrbit__T, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCircularOrbit__T], t13: _FieldCircularOrbit__T): ...
     @typing.overload
-    def __init__(self, t: _FieldCircularOrbit__T, t2: _FieldCircularOrbit__T, t3: _FieldCircularOrbit__T, t4: _FieldCircularOrbit__T, t5: _FieldCircularOrbit__T, t6: _FieldCircularOrbit__T, t7: _FieldCircularOrbit__T, t8: _FieldCircularOrbit__T, t9: _FieldCircularOrbit__T, t10: _FieldCircularOrbit__T, t11: _FieldCircularOrbit__T, t12: _FieldCircularOrbit__T, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCircularOrbit__T], t13: _FieldCircularOrbit__T): ...
-    @typing.overload
     def __init__(self, t: _FieldCircularOrbit__T, t2: _FieldCircularOrbit__T, t3: _FieldCircularOrbit__T, t4: _FieldCircularOrbit__T, t5: _FieldCircularOrbit__T, t6: _FieldCircularOrbit__T, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCircularOrbit__T], t7: _FieldCircularOrbit__T): ...
-    @typing.overload
-    def __init__(self, t: _FieldCircularOrbit__T, t2: _FieldCircularOrbit__T, t3: _FieldCircularOrbit__T, t4: _FieldCircularOrbit__T, t5: _FieldCircularOrbit__T, t6: _FieldCircularOrbit__T, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCircularOrbit__T], t7: _FieldCircularOrbit__T): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldCircularOrbit__T], circularOrbit: CircularOrbit): ...
     @typing.overload
@@ -5130,10 +4572,38 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
         ...
     _eccentricToMean__T = typing.TypeVar('_eccentricToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T: ...
+    def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T:
+        """
+            Computes the mean latitude argument from the eccentric latitude argument.
+        
+            Parameters:
+                alphaE (T): = E + ω eccentric latitude argument (rad)
+                ex (T): e cos(ω), first component of circular eccentricity vector
+                ey (T): e sin(ω), second component of circular eccentricity vector
+        
+            Returns:
+                the mean latitude argument.
+        
+        
+        """
+        ...
     _eccentricToTrue__T = typing.TypeVar('_eccentricToTrue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def eccentricToTrue(t: _eccentricToTrue__T, t2: _eccentricToTrue__T, t3: _eccentricToTrue__T) -> _eccentricToTrue__T: ...
+    def eccentricToTrue(t: _eccentricToTrue__T, t2: _eccentricToTrue__T, t3: _eccentricToTrue__T) -> _eccentricToTrue__T:
+        """
+            Computes the true latitude argument from the eccentric latitude argument.
+        
+            Parameters:
+                alphaE (T): = E + ω eccentric latitude argument (rad)
+                ex (T): e cos(ω), first component of circular eccentricity vector
+                ey (T): e sin(ω), second component of circular eccentricity vector
+        
+            Returns:
+                the true latitude argument.
+        
+        
+        """
+        ...
     def getA(self) -> _FieldCircularOrbit__T:
         """
             Get the semi-major axis.
@@ -5624,7 +5094,21 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
         ...
     _meanToEccentric__T = typing.TypeVar('_meanToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def meanToEccentric(t: _meanToEccentric__T, t2: _meanToEccentric__T, t3: _meanToEccentric__T) -> _meanToEccentric__T: ...
+    def meanToEccentric(t: _meanToEccentric__T, t2: _meanToEccentric__T, t3: _meanToEccentric__T) -> _meanToEccentric__T:
+        """
+            Computes the eccentric latitude argument from the mean latitude argument.
+        
+            Parameters:
+                alphaM (T): = M + ω mean latitude argument (rad)
+                ex (T): e cos(ω), first component of circular eccentricity vector
+                ey (T): e sin(ω), second component of circular eccentricity vector
+        
+            Returns:
+                the eccentric latitude argument.
+        
+        
+        """
+        ...
     def removeRates(self) -> 'FieldCircularOrbit'[_FieldCircularOrbit__T]: ...
     @typing.overload
     def shiftedBy(self, double: float) -> 'FieldCircularOrbit'[_FieldCircularOrbit__T]: ...
@@ -5659,7 +5143,21 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
         ...
     _trueToEccentric__T = typing.TypeVar('_trueToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def trueToEccentric(t: _trueToEccentric__T, t2: _trueToEccentric__T, t3: _trueToEccentric__T) -> _trueToEccentric__T: ...
+    def trueToEccentric(t: _trueToEccentric__T, t2: _trueToEccentric__T, t3: _trueToEccentric__T) -> _trueToEccentric__T:
+        """
+            Computes the eccentric latitude argument from the true latitude argument.
+        
+            Parameters:
+                alphaV (T): = v + ω true latitude argument (rad)
+                ex (T): e cos(ω), first component of circular eccentricity vector
+                ey (T): e sin(ω), second component of circular eccentricity vector
+        
+            Returns:
+                the eccentric latitude argument.
+        
+        
+        """
+        ...
 
 _FieldEquinoctialOrbit__T = typing.TypeVar('_FieldEquinoctialOrbit__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngleBased, typing.Generic[_FieldEquinoctialOrbit__T]):
@@ -5699,11 +5197,7 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
     @typing.overload
     def __init__(self, t: _FieldEquinoctialOrbit__T, t2: _FieldEquinoctialOrbit__T, t3: _FieldEquinoctialOrbit__T, t4: _FieldEquinoctialOrbit__T, t5: _FieldEquinoctialOrbit__T, t6: _FieldEquinoctialOrbit__T, t7: _FieldEquinoctialOrbit__T, t8: _FieldEquinoctialOrbit__T, t9: _FieldEquinoctialOrbit__T, t10: _FieldEquinoctialOrbit__T, t11: _FieldEquinoctialOrbit__T, t12: _FieldEquinoctialOrbit__T, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEquinoctialOrbit__T], t13: _FieldEquinoctialOrbit__T): ...
     @typing.overload
-    def __init__(self, t: _FieldEquinoctialOrbit__T, t2: _FieldEquinoctialOrbit__T, t3: _FieldEquinoctialOrbit__T, t4: _FieldEquinoctialOrbit__T, t5: _FieldEquinoctialOrbit__T, t6: _FieldEquinoctialOrbit__T, t7: _FieldEquinoctialOrbit__T, t8: _FieldEquinoctialOrbit__T, t9: _FieldEquinoctialOrbit__T, t10: _FieldEquinoctialOrbit__T, t11: _FieldEquinoctialOrbit__T, t12: _FieldEquinoctialOrbit__T, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEquinoctialOrbit__T], t13: _FieldEquinoctialOrbit__T): ...
-    @typing.overload
     def __init__(self, t: _FieldEquinoctialOrbit__T, t2: _FieldEquinoctialOrbit__T, t3: _FieldEquinoctialOrbit__T, t4: _FieldEquinoctialOrbit__T, t5: _FieldEquinoctialOrbit__T, t6: _FieldEquinoctialOrbit__T, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEquinoctialOrbit__T], t7: _FieldEquinoctialOrbit__T): ...
-    @typing.overload
-    def __init__(self, t: _FieldEquinoctialOrbit__T, t2: _FieldEquinoctialOrbit__T, t3: _FieldEquinoctialOrbit__T, t4: _FieldEquinoctialOrbit__T, t5: _FieldEquinoctialOrbit__T, t6: _FieldEquinoctialOrbit__T, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEquinoctialOrbit__T], t7: _FieldEquinoctialOrbit__T): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldEquinoctialOrbit__T], equinoctialOrbit: EquinoctialOrbit): ...
     @typing.overload
@@ -5735,10 +5229,38 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
         ...
     _eccentricToMean__T = typing.TypeVar('_eccentricToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T: ...
+    def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T:
+        """
+            Computes the mean longitude argument from the eccentric longitude argument.
+        
+            Parameters:
+                lE (T): = E + ω + Ω mean longitude argument (rad)
+                ex (T): first component of the eccentricity vector
+                ey (T): second component of the eccentricity vector
+        
+            Returns:
+                the mean longitude argument
+        
+        
+        """
+        ...
     _eccentricToTrue__T = typing.TypeVar('_eccentricToTrue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def eccentricToTrue(t: _eccentricToTrue__T, t2: _eccentricToTrue__T, t3: _eccentricToTrue__T) -> _eccentricToTrue__T: ...
+    def eccentricToTrue(t: _eccentricToTrue__T, t2: _eccentricToTrue__T, t3: _eccentricToTrue__T) -> _eccentricToTrue__T:
+        """
+            Computes the true longitude argument from the eccentric longitude argument.
+        
+            Parameters:
+                lE (T): = E + ω + Ω eccentric longitude argument (rad)
+                ex (T): first component of the eccentricity vector
+                ey (T): second component of the eccentricity vector
+        
+            Returns:
+                the true longitude argument
+        
+        
+        """
+        ...
     def getA(self) -> _FieldEquinoctialOrbit__T:
         """
             Get the semi-major axis.
@@ -6109,7 +5631,21 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
         ...
     _meanToEccentric__T = typing.TypeVar('_meanToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def meanToEccentric(t: _meanToEccentric__T, t2: _meanToEccentric__T, t3: _meanToEccentric__T) -> _meanToEccentric__T: ...
+    def meanToEccentric(t: _meanToEccentric__T, t2: _meanToEccentric__T, t3: _meanToEccentric__T) -> _meanToEccentric__T:
+        """
+            Computes the eccentric longitude argument from the mean longitude argument.
+        
+            Parameters:
+                lM (T): = M + ω + Ω mean longitude argument (rad)
+                ex (T): first component of the eccentricity vector
+                ey (T): second component of the eccentricity vector
+        
+            Returns:
+                the eccentric longitude argument
+        
+        
+        """
+        ...
     def removeRates(self) -> 'FieldEquinoctialOrbit'[_FieldEquinoctialOrbit__T]: ...
     @typing.overload
     def shiftedBy(self, double: float) -> 'FieldEquinoctialOrbit'[_FieldEquinoctialOrbit__T]: ...
@@ -6144,7 +5680,21 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
         ...
     _trueToEccentric__T = typing.TypeVar('_trueToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
-    def trueToEccentric(t: _trueToEccentric__T, t2: _trueToEccentric__T, t3: _trueToEccentric__T) -> _trueToEccentric__T: ...
+    def trueToEccentric(t: _trueToEccentric__T, t2: _trueToEccentric__T, t3: _trueToEccentric__T) -> _trueToEccentric__T:
+        """
+            Computes the eccentric longitude argument from the true longitude argument.
+        
+            Parameters:
+                lv (T): = v + ω + Ω true longitude argument (rad)
+                ex (T): first component of the eccentricity vector
+                ey (T): second component of the eccentricity vector
+        
+            Returns:
+                the eccentric longitude argument
+        
+        
+        """
+        ...
 
 _FieldKeplerianOrbit__T = typing.TypeVar('_FieldKeplerianOrbit__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBased, typing.Generic[_FieldKeplerianOrbit__T]):
@@ -6186,11 +5736,7 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
     @typing.overload
     def __init__(self, t: _FieldKeplerianOrbit__T, t2: _FieldKeplerianOrbit__T, t3: _FieldKeplerianOrbit__T, t4: _FieldKeplerianOrbit__T, t5: _FieldKeplerianOrbit__T, t6: _FieldKeplerianOrbit__T, t7: _FieldKeplerianOrbit__T, t8: _FieldKeplerianOrbit__T, t9: _FieldKeplerianOrbit__T, t10: _FieldKeplerianOrbit__T, t11: _FieldKeplerianOrbit__T, t12: _FieldKeplerianOrbit__T, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldKeplerianOrbit__T], t13: _FieldKeplerianOrbit__T): ...
     @typing.overload
-    def __init__(self, t: _FieldKeplerianOrbit__T, t2: _FieldKeplerianOrbit__T, t3: _FieldKeplerianOrbit__T, t4: _FieldKeplerianOrbit__T, t5: _FieldKeplerianOrbit__T, t6: _FieldKeplerianOrbit__T, t7: _FieldKeplerianOrbit__T, t8: _FieldKeplerianOrbit__T, t9: _FieldKeplerianOrbit__T, t10: _FieldKeplerianOrbit__T, t11: _FieldKeplerianOrbit__T, t12: _FieldKeplerianOrbit__T, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldKeplerianOrbit__T], t13: _FieldKeplerianOrbit__T): ...
-    @typing.overload
     def __init__(self, t: _FieldKeplerianOrbit__T, t2: _FieldKeplerianOrbit__T, t3: _FieldKeplerianOrbit__T, t4: _FieldKeplerianOrbit__T, t5: _FieldKeplerianOrbit__T, t6: _FieldKeplerianOrbit__T, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldKeplerianOrbit__T], t7: _FieldKeplerianOrbit__T): ...
-    @typing.overload
-    def __init__(self, t: _FieldKeplerianOrbit__T, t2: _FieldKeplerianOrbit__T, t3: _FieldKeplerianOrbit__T, t4: _FieldKeplerianOrbit__T, t5: _FieldKeplerianOrbit__T, t6: _FieldKeplerianOrbit__T, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldKeplerianOrbit__T], t7: _FieldKeplerianOrbit__T): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldKeplerianOrbit__T], keplerianOrbit: 'KeplerianOrbit'): ...
     @typing.overload
@@ -6858,11 +6404,7 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double13: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double13: float): ...
-    @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double7: float): ...
-    @typing.overload
-    def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, positionAngleType: PositionAngleType, positionAngleType2: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double7: float): ...
     @typing.overload
     def __init__(self, orbit: Orbit): ...
     @typing.overload
@@ -7548,14 +7090,10 @@ class __module_protocol__(Protocol):
     AbstractOrbitInterpolator: typing.Type[AbstractOrbitInterpolator]
     CR3BPDifferentialCorrection: typing.Type[CR3BPDifferentialCorrection]
     CartesianOrbit: typing.Type[CartesianOrbit]
-    CircularLatitudeArgumentUtility: typing.Type[CircularLatitudeArgumentUtility]
     CircularOrbit: typing.Type[CircularOrbit]
-    EquinoctialLongitudeArgumentUtility: typing.Type[EquinoctialLongitudeArgumentUtility]
     EquinoctialOrbit: typing.Type[EquinoctialOrbit]
     FieldCartesianOrbit: typing.Type[FieldCartesianOrbit]
-    FieldCircularLatitudeArgumentUtility: typing.Type[FieldCircularLatitudeArgumentUtility]
     FieldCircularOrbit: typing.Type[FieldCircularOrbit]
-    FieldEquinoctialLongitudeArgumentUtility: typing.Type[FieldEquinoctialLongitudeArgumentUtility]
     FieldEquinoctialOrbit: typing.Type[FieldEquinoctialOrbit]
     FieldKeplerianAnomalyUtility: typing.Type[FieldKeplerianAnomalyUtility]
     FieldKeplerianOrbit: typing.Type[FieldKeplerianOrbit]
@@ -7564,7 +7102,6 @@ class __module_protocol__(Protocol):
     FieldOrbitHermiteInterpolator: typing.Type[FieldOrbitHermiteInterpolator]
     HaloOrbit: typing.Type[HaloOrbit]
     KeplerianAnomalyUtility: typing.Type[KeplerianAnomalyUtility]
-    KeplerianMotionCartesianUtility: typing.Type[KeplerianMotionCartesianUtility]
     KeplerianOrbit: typing.Type[KeplerianOrbit]
     LibrationOrbit: typing.Type[LibrationOrbit]
     LibrationOrbitFamily: typing.Type[LibrationOrbitFamily]
@@ -7577,5 +7114,3 @@ class __module_protocol__(Protocol):
     PositionAngleBased: typing.Type[PositionAngleBased]
     PositionAngleType: typing.Type[PositionAngleType]
     RichardsonExpansion: typing.Type[RichardsonExpansion]
-    WalkerConstellation: typing.Type[WalkerConstellation]
-    WalkerConstellationSlot: typing.Type[WalkerConstellationSlot]

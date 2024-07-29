@@ -19,8 +19,7 @@ import typing
 _EnumeratedDistribution__T = typing.TypeVar('_EnumeratedDistribution__T')  # <T>
 class EnumeratedDistribution(java.io.Serializable, typing.Generic[_EnumeratedDistribution__T]):
     """
-    public classEnumeratedDistribution<T> extends :class:`~org.hipparchus.distribution.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.distribution.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class EnumeratedDistribution<T> extends :class:`~org.hipparchus.distribution.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.distribution.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         A generic implementation of a ` discrete probability distribution (Wikipedia)
         <http://en.wikipedia.org/wiki/Probability_distribution#Discrete_probability_distribution>` over a finite sample space,
@@ -37,8 +36,7 @@ class EnumeratedDistribution(java.io.Serializable, typing.Generic[_EnumeratedDis
         constructor, the resulting pmf will assign mass of 0.5 to null, 0.3 to "dog" and 0.2 to null.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self, list: java.util.List[org.hipparchus.util.Pair[_EnumeratedDistribution__T, float]]): ...
     @staticmethod
@@ -80,7 +78,7 @@ class EnumeratedDistribution(java.io.Serializable, typing.Generic[_EnumeratedDis
 
 class IntegerDistribution:
     """
-    public interfaceIntegerDistribution
+    public interface IntegerDistribution
     
         Interface for discrete distributions.
     """
@@ -186,7 +184,7 @@ class IntegerDistribution:
             Returns:
                 the value of the probability mass function at :code:`x`
         
-        double probability(int x0, int x1) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double probability (int x0, int x1) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             For a random variable :code:`X` whose values are distributed according to this distribution, this method returns
             :code:`P(x0 < X <= x1)`.
@@ -210,7 +208,7 @@ class IntegerDistribution:
 
 class MultivariateRealDistribution:
     """
-    public interfaceMultivariateRealDistribution
+    public interface MultivariateRealDistribution
     
         Base interface for multivariate continuous distributions.
     
@@ -262,7 +260,7 @@ class MultivariateRealDistribution:
             Returns:
                 a random value vector.
         
-        double[][] sample(int sampleSize) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double[][] sample (int sampleSize) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Generates a list of a random value vectors from the distribution.
         
@@ -276,9 +274,7 @@ class MultivariateRealDistribution:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`sampleSize` is not positive.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.distribution.MultivariateRealDistribution.sample`
-        
+                :meth:`~org.hipparchus.distribution.MultivariateRealDistribution.sample`
         
         
         """
@@ -288,7 +284,7 @@ class MultivariateRealDistribution:
 
 class RealDistribution:
     """
-    public interfaceRealDistribution
+    public interface RealDistribution
     
         Base interface for continuous distributions.
     """

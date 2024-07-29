@@ -20,7 +20,7 @@ import typing
 
 class EmpiricalDistribution(org.hipparchus.distribution.continuous.AbstractRealDistribution):
     """
-    public classEmpiricalDistribution extends :class:`~org.hipparchus.stat.fitting.https:.www.hipparchus.org.hipparchus`
+    public class EmpiricalDistribution extends :class:`~org.hipparchus.stat.fitting.https:.www.hipparchus.org.hipparchus`
     
     
         Represents an ` empirical probability distribution
@@ -74,8 +74,7 @@ class EmpiricalDistribution(org.hipparchus.distribution.continuous.AbstractRealD
     
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     DEFAULT_BIN_COUNT: typing.ClassVar[int] = ...
     """
@@ -84,9 +83,7 @@ class EmpiricalDistribution(org.hipparchus.distribution.continuous.AbstractRealD
         Default bin count
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -153,7 +150,7 @@ class EmpiricalDistribution(org.hipparchus.distribution.continuous.AbstractRealD
                 array of upper bounds of subintervals used in data generation
         
             Raises:
-                :class:`~org.hipparchus.stat.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: unless a :code:`load` method has been called beforehand.
+                :class:`~org.hipparchus.stat.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: unless a :code:`load` method has been called beforehand.
         
         
         """
@@ -172,7 +169,7 @@ class EmpiricalDistribution(org.hipparchus.distribution.continuous.AbstractRealD
                 the sample statistics
         
             Raises:
-                :class:`~org.hipparchus.stat.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalStateException`: if the distribution has not been loaded
+                :class:`~org.hipparchus.stat.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalStateException?is`: if the distribution has not been loaded
         
         
         """
@@ -234,7 +231,7 @@ class EmpiricalDistribution(org.hipparchus.distribution.continuous.AbstractRealD
 
 class MultivariateNormalMixtureExpectationMaximization:
     """
-    public classMultivariateNormalMixtureExpectationMaximization extends :class:`~org.hipparchus.stat.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class MultivariateNormalMixtureExpectationMaximization extends :class:`~org.hipparchus.stat.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Expectation-Maximization algorithm for fitting the parameters of multivariate normal mixture model distributions. This
         implementation is pure original code based on

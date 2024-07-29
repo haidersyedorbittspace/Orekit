@@ -5,7 +5,6 @@ if sys.version_info >= (3, 8):
 else:
     from typing_extensions import Protocol
 
-import java.lang
 import java.util
 import jpype
 import org.hipparchus.geometry.euclidean.threed
@@ -232,133 +231,6 @@ class OceanLoadingCoefficientsBLQFactory(org.orekit.data.AbstractSelfFeedingLoad
         """
         ...
     def getSites(self) -> java.util.List[str]: ...
-
-class OceanLoadingCoefficientsBlqParser:
-    """
-    public class OceanLoadingCoefficientsBlqParser extends :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Parser for ocean loading coefficients, using Onsala Space Observatory files in BLQ format.
-    
-        Files in BLQ format can be generated using the form at the `Bos-Scherneck web site
-        <http://holt.oso.chalmers.se/loading/>`, selecting BLQ as the output format.
-    
-        The sites names are extracted from the file content, not the file name, because the file can contain more than one
-        station. As we expect existing files may have been stripped from headers and footers, we do not attempt to parse them.
-        We only parse the series of 7 lines blocks starting with the lines with the station names and their coordinates and the
-        6 data lines that follows. Several such blocks may appear in the file. Copy-pasting the entire mail received from OSO
-        after completing the web site form works, as intermediate lines between the 7 lines blocks are simply ignored.
-    
-        Since:
-            9.1
-    
-        Also see:
-            :class:`~org.orekit.models.earth.displacement.OceanLoadingCoefficients`,
-            :class:`~org.orekit.models.earth.displacement.OceanLoading`
-    """
-    def __init__(self): ...
-    def parse(self, dataSource: org.orekit.data.DataSource) -> java.util.List[OceanLoadingCoefficients]: ...
-
-class PsdCorrection:
-    """
-    public class PsdCorrection extends :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Model for post-seismic deformation corrections.
-    
-        Since:
-            12.1
-    """
-    def __init__(self, axis: 'PsdCorrection.Axis', timeEvolution: 'PsdCorrection.TimeEvolution', absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float): ...
-    def displacement(self, absoluteDate: org.orekit.time.AbsoluteDate, geodeticPoint: org.orekit.bodies.GeodeticPoint) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Compute displacement.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): date
-                base (:class:`~org.orekit.bodies.GeodeticPoint`): base point
-        
-            Returns:
-                displacement vector in Earth frame
-        
-        
-        """
-        ...
-    def getAmplitude(self) -> float:
-        """
-            Get amplitude.
-        
-            Returns:
-                amplitude
-        
-        
-        """
-        ...
-    def getAxis(self) -> 'PsdCorrection.Axis':
-        """
-            Get correction axis.
-        
-            Returns:
-                correction axis
-        
-        
-        """
-        ...
-    def getEarthquakeDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Get earthquake date.
-        
-            Returns:
-                earthquake date
-        
-        
-        """
-        ...
-    def getEvolution(self) -> 'PsdCorrection.TimeEvolution':
-        """
-            Get time evolution.
-        
-            Returns:
-                time evolution
-        
-        
-        """
-        ...
-    def getRelaxationTime(self) -> float:
-        """
-            Get relaxation time.
-        
-            Returns:
-                relaxation time
-        
-        
-        """
-        ...
-    class Axis(java.lang.Enum['PsdCorrection.Axis']):
-        EAST: typing.ClassVar['PsdCorrection.Axis'] = ...
-        NORTH: typing.ClassVar['PsdCorrection.Axis'] = ...
-        UP: typing.ClassVar['PsdCorrection.Axis'] = ...
-        _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
-        @typing.overload
-        @staticmethod
-        def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
-        @typing.overload
-        @staticmethod
-        def valueOf(string: str) -> 'PsdCorrection.Axis': ...
-        @staticmethod
-        def values() -> typing.MutableSequence['PsdCorrection.Axis']: ...
-        def vector(self, geodeticPoint: org.orekit.bodies.GeodeticPoint) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-    class TimeEvolution(java.lang.Enum['PsdCorrection.TimeEvolution']):
-        EXP: typing.ClassVar['PsdCorrection.TimeEvolution'] = ...
-        LOG: typing.ClassVar['PsdCorrection.TimeEvolution'] = ...
-        def timeFactor(self, double: float) -> float: ...
-        _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
-        @typing.overload
-        @staticmethod
-        def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
-        @typing.overload
-        @staticmethod
-        def valueOf(string: str) -> 'PsdCorrection.TimeEvolution': ...
-        @staticmethod
-        def values() -> typing.MutableSequence['PsdCorrection.TimeEvolution']: ...
 
 class StationDisplacement:
     """
@@ -696,39 +568,6 @@ class OceanLoading(StationDisplacement):
         """
         ...
 
-class PostSeismicDeformation(StationDisplacement):
-    """
-    public class PostSeismicDeformation extends :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.displacement.StationDisplacement`
-    
-        Modeling of displacement of one reference point due to post-seismic effects.
-    
-        Since:
-            12.1
-    
-        Also see:
-            :class:`~org.orekit.models.earth.displacement.https:.itrf.ign.fr.ftp.pub.itrf.itrf2020.ITRF2020`
-    """
-    def __init__(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, timeSpanMap: org.orekit.utils.TimeSpanMap[java.util.List[PsdCorrection]]): ...
-    def displacement(self, bodiesElements: org.orekit.data.BodiesElements, frame: org.orekit.frames.Frame, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Compute displacement of a ground reference point.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.displacement.StationDisplacement.displacement` in
-                interface :class:`~org.orekit.models.earth.displacement.StationDisplacement`
-        
-            Parameters:
-                elements (:class:`~org.orekit.data.BodiesElements`): elements affecting Earth orientation
-                earthFrame (:class:`~org.orekit.frames.Frame`): Earth frame in which reference point is defined
-                referencePoint (:class:`~org.orekit.models.earth.displacement.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): reference point position in :code:`earthFrame`
-        
-            Returns:
-                displacement vector to be *added* to :code:`referencePoint`
-        
-        
-        """
-        ...
-
 class TectonicsDisplacement(StationDisplacement):
     """
     public class TectonicsDisplacement extends :class:`~org.orekit.models.earth.displacement.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.displacement.StationDisplacement`
@@ -814,9 +653,6 @@ class __module_protocol__(Protocol):
     OceanLoading: typing.Type[OceanLoading]
     OceanLoadingCoefficients: typing.Type[OceanLoadingCoefficients]
     OceanLoadingCoefficientsBLQFactory: typing.Type[OceanLoadingCoefficientsBLQFactory]
-    OceanLoadingCoefficientsBlqParser: typing.Type[OceanLoadingCoefficientsBlqParser]
-    PostSeismicDeformation: typing.Type[PostSeismicDeformation]
-    PsdCorrection: typing.Type[PsdCorrection]
     StationDisplacement: typing.Type[StationDisplacement]
     TectonicsDisplacement: typing.Type[TectonicsDisplacement]
     TidalDisplacement: typing.Type[TidalDisplacement]

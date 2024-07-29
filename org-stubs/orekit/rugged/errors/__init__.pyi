@@ -382,11 +382,11 @@ class RuggedException(java.lang.RuntimeException, org.hipparchus.exception.Local
 
 class RuggedExceptionWrapper(java.lang.RuntimeException):
     """
+    Deprecated. 
+    as of 2.1, this class is not used anymore, as :class:`~org.orekit.rugged.errors.RuggedException` is now an unchecked
+    exception
     :class:`~org.orekit.rugged.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class RuggedExceptionWrapper extends :class:`~org.orekit.rugged.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.RuntimeException?is`
     
-        Deprecated.
-        as of 2.1, this class is not used anymore, as :class:`~org.orekit.rugged.errors.RuggedException` is now an unchecked
-        exception
         This class allows to wrap :class:`~org.orekit.rugged.errors.RuggedException` instances in :code:`RuntimeException`.
     
         Wrapping :class:`~org.orekit.rugged.errors.RuggedException` instances is useful when a low level method throws one such
@@ -401,7 +401,7 @@ class RuggedExceptionWrapper(java.lang.RuntimeException):
     def __init__(self, ruggedException: RuggedException): ...
     def getException(self) -> RuggedException:
         """
-            Deprecated.
+            Deprecated. 
             Get the wrapped exception.
         
             Returns:

@@ -18,13 +18,12 @@ import typing
 
 class Arc:
     """
-    public classArc extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class Arc extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This class represents an arc on a circle.
     
         Also see:
-    
-              - :class:`~org.hipparchus.geometry.spherical.oned.ArcsSet`
+            :class:`~org.hipparchus.geometry.spherical.oned.ArcsSet`
     """
     def __init__(self, double: float, double2: float, double3: float): ...
     def checkPoint(self, double: float) -> org.hipparchus.geometry.partitioning.Region.Location:
@@ -128,8 +127,7 @@ class Arc:
 
 class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'Sphere1D'], java.lang.Iterable[typing.MutableSequence[float]]):
     """
-    public classArcsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
-    implements :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<double[]>
+    public class ArcsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`, :class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`> implements :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<double[]>
     
         This class represents a region of a circle: a set of arcs.
     
@@ -154,8 +152,8 @@ class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'S
             The iterator does *not* support the optional :code:`remove` operation.
         
             Specified by:
-                :meth:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable.iterator` in
-                interface :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`
+                :meth:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable.html?is` in
+                interface :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`
         
         
         """
@@ -184,8 +182,7 @@ class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'S
 
 class LimitAngle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere1D']):
     """
-    public classLimitAngle extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
+    public class LimitAngle extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
     
         This class represents a 1D oriented hyperplane on the circle.
     
@@ -315,16 +312,14 @@ class LimitAngle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere1D']):
 
 class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
     """
-    public classS1Point extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
+    public class S1Point extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
     
         This class represents a point on the 1-sphere.
     
         Instances of this class are guaranteed to be immutable.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     NaN: typing.ClassVar['S1Point'] = ...
     """
@@ -364,11 +359,11 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
             :meth:`~org.hipparchus.geometry.spherical.oned.S1Point.NaN`.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                other (:class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
         
             Returns:
                 true if two points on the 1-sphere objects are equal, false if object is null, not an instance of S1Point, or not equal
@@ -390,7 +385,7 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
             returns :code:`false` despite the instance is checked against itself.
         
             Parameters:
-                other (:class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
         
             Returns:
                 true if two points objects are equal, false if object is null, not an instance of S1Point, or not equal to this S1Point
@@ -410,9 +405,7 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
                 azimuthal angle \( \alpha \)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.geometry.spherical.oned.S1Point.%3Cinit%3E`
-        
+                :meth:`~org.hipparchus.geometry.spherical.oned.S1Point.%3Cinit%3E`
         
         
         """
@@ -447,8 +440,8 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
             All NaN values have the same hash code.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a hash code value for this object
@@ -472,8 +465,7 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
 
 class Sphere1D(java.io.Serializable, org.hipparchus.geometry.Space):
     """
-    public classSphere1D extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`, :class:`~org.hipparchus.geometry.Space`
+    public class Sphere1D extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.hipparchus.geometry.Space`
     
         This class implements a one-dimensional sphere (i.e. a circle).
     
@@ -481,8 +473,7 @@ class Sphere1D(java.io.Serializable, org.hipparchus.geometry.Space):
         MathWorld), i.e. the 1-sphere is the one-dimensional closed curve defined in 2D as x :sup:`2` +y :sup:`2` =1.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     SMALLEST_TOLERANCE: typing.ClassVar[float] = ...
     """
@@ -529,7 +520,7 @@ class Sphere1D(java.io.Serializable, org.hipparchus.geometry.Space):
 
 class SubLimitAngle(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Sphere1D, Sphere1D]):
     """
-    public classSubLimitAngle extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
+    public class SubLimitAngle extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`, :class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
     
         This class represents sub-hyperplane for :class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`.
     

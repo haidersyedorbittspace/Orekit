@@ -230,23 +230,6 @@ class RinexObservation(org.orekit.files.rinex.RinexFile['RinexObservationHeader'
         
         """
         ...
-    def extractClockModel(self, int: int) -> org.orekit.time.SampledClockModel:
-        """
-            Extract the receiver clock model.
-        
-            Parameters:
-                nbInterpolationPoints (int): number of points to use in interpolation
-        
-            Returns:
-                extracted clock model or null if all :meth:`~org.orekit.files.rinex.observation.ObservationDataSet.getRcvrClkOffset` are
-                zero
-        
-            Since:
-                12.1
-        
-        
-        """
-        ...
     def getObservationDataSets(self) -> java.util.List[ObservationDataSet]: ...
 
 class RinexObservationHeader(org.orekit.files.rinex.section.RinexBaseHeader):
@@ -477,25 +460,10 @@ class RinexObservationHeader(org.orekit.files.rinex.section.RinexBaseHeader):
         ...
     def getClkOffset(self) -> int:
         """
-            Deprecated.
-            as of 12.1, replaced by #@link :meth:`~org.orekit.files.rinex.observation.RinexObservationHeader.getClockOffsetApplied`
             Get the realtime-derived receiver clock offset.
         
             Returns:
                 realtime-derived receiver clock offset
-        
-        
-        """
-        ...
-    def getClockOffsetApplied(self) -> bool:
-        """
-            Get the application flag for realtime-derived receiver clock offset.
-        
-            Returns:
-                application flag for realtime-derived receiver clock offset
-        
-            Since:
-                12.1
         
         
         """
@@ -867,25 +835,10 @@ class RinexObservationHeader(org.orekit.files.rinex.section.RinexBaseHeader):
         ...
     def setClkOffset(self, int: int) -> None:
         """
-            Deprecated.
-            as of 12.1, replaced by :meth:`~org.orekit.files.rinex.observation.RinexObservationHeader.setClockOffsetApplied`
             Set the realtime-derived receiver clock offset.
         
             Parameters:
                 clkOffset (int): realtime-derived receiver clock offset
-        
-        
-        """
-        ...
-    def setClockOffsetApplied(self, boolean: bool) -> None:
-        """
-            Set the application flag for realtime-derived receiver clock offset.
-        
-            Parameters:
-                clockOffsetApplied (boolean): application flag for realtime-derived receiver clock offset
-        
-            Since:
-                12.1
         
         
         """
@@ -1191,19 +1144,6 @@ class RinexObservationWriter(java.lang.AutoCloseable):
     def __init__(self, appendable: java.lang.Appendable, string: str): ...
     def close(self) -> None: ...
     def prepareComments(self, list: java.util.List[org.orekit.files.rinex.section.RinexComment]) -> None: ...
-    def setReceiverClockModel(self, clockModel: org.orekit.time.ClockModel) -> None:
-        """
-            Set receiver clock model.
-        
-            Parameters:
-                receiverClockModel (:class:`~org.orekit.time.ClockModel`): receiver clock model
-        
-            Since:
-                12.1
-        
-        
-        """
-        ...
     def writeCompleteFile(self, rinexObservation: RinexObservation) -> None: ...
     def writeHeader(self, rinexObservationHeader: RinexObservationHeader) -> None: ...
     def writeObservationDataSet(self, observationDataSet: ObservationDataSet) -> None: ...

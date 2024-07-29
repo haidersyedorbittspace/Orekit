@@ -15,8 +15,7 @@ import typing
 
 class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
     """
-    public classDfp extends :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.dfp.Dfp`>
+    public class Dfp extends :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.dfp.Dfp`>
     
         Decimal floating point library for Java
     
@@ -68,8 +67,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         and is really only a matter of definition. Any side effects of this can be rendered invisible by a subclass.
     
         Also see:
-    
-              - :class:`~org.hipparchus.dfp.DfpField`
+            :class:`~org.hipparchus.dfp.DfpField`
     """
     RADIX: typing.ClassVar[int] = ...
     """
@@ -78,9 +76,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         The radix, or base of this system. Set to 10000
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -91,9 +87,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         The minimum exponent before underflow is signaled. Flush to zero occurs at minExp-DIGITS
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -104,9 +98,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         The maximum exponent before overflow is signaled and results flushed to infinity
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -117,9 +109,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         The amount under/overflows are scaled by before going to trap handler
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -130,9 +120,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         Indicator value for normal finite numbers.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -143,9 +131,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         Indicator value for Infinity.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -156,9 +142,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         Indicator value for signaling NaN.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -169,9 +153,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         Indicator value for quiet NaN.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -179,6 +161,8 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
     def abs(self) -> 'Dfp':
         """
             absolute value.
+        
+            Just another name for :meth:`~org.hipparchus.CalculusFieldElement.norm`
         
             Specified by:
                 :meth:`~org.hipparchus.CalculusFieldElement.abs` in interface :class:`~org.hipparchus.CalculusFieldElement`
@@ -216,7 +200,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def add(self, double: float) -> org.hipparchus.FieldElement:
+    def add(self, double: float) -> 'Dfp':
         """
             Add x to this.
         
@@ -228,6 +212,17 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         
             Returns:
                 sum of this and x
+        
+            '+' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.add` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a (double): right hand side parameter of the operator
+        
+            Returns:
+                this+a
         
         
         """
@@ -290,6 +285,19 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         
             Returns:
                 atanh(this)
+        
+        
+        """
+        ...
+    def cbrt(self) -> 'Dfp':
+        """
+            Cubic root.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.cbrt` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                cubic root of the instance
         
         
         """
@@ -389,12 +397,9 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def divide(self, double: float) -> org.hipparchus.FieldElement:
+    def divide(self, double: float) -> 'Dfp':
         """
             Divide this by divisor.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
@@ -413,6 +418,17 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
             Returns:
                 quotient of this by divisor
         
+            '÷' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a (double): right hand side parameter of the operator
+        
+            Returns:
+                this÷a
+        
         
         """
         ...
@@ -426,7 +442,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         
             Parameters:
                 type (int): the trap type
-                what (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): - name of routine trap occurred in
+                what (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): - name of routine trap occurred in
                 oper (:class:`~org.hipparchus.dfp.Dfp`): - input operator to function
                 result (:class:`~org.hipparchus.dfp.Dfp`): - the result computed prior to the trap
         
@@ -441,11 +457,11 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
             Check if instance is equal to x.
         
             Overrides:
-                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                other (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): object to check instance against
+                other (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): object to check instance against
         
             Returns:
                 true if instance is equal to x and neither are NaN, false otherwise
@@ -608,8 +624,8 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
             Gets a hashCode for the instance.
         
             Overrides:
-                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a hash code value for this object
@@ -730,10 +746,8 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -751,10 +765,8 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -774,10 +786,8 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -797,10 +807,8 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -822,10 +830,8 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -847,10 +853,8 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
         
         """
@@ -920,7 +924,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def multiply(self, double: float) -> org.hipparchus.FieldElement:
+    def multiply(self, double: float) -> 'Dfp':
         """
             Multiply this by x.
         
@@ -936,9 +940,6 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
             Multiply this by a single digit x.
         
             Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Specified by:
                 :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
         
             Parameters:
@@ -946,6 +947,17 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         
             Returns:
                 product of this and x
+        
+            '×' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a (double): right hand side parameter of the operator
+        
+            Returns:
+                this×a
         
         
         """
@@ -1038,7 +1050,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
             subclasses.
         
             Parameters:
-                s (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): string representation of the instance
+                s (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string representation of the instance
         
             Returns:
                 a new instance parsed from specified string
@@ -1068,9 +1080,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
                 1.7
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.dfp.DfpField.getExtendedField`
-        
+                :meth:`~org.hipparchus.dfp.DfpField.getExtendedField`
         
         
         """
@@ -1186,6 +1196,9 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
             Returns the multiplicative inverse of :code:`this` element.
         
             Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.reciprocal` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
                 :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
         
             Returns:
@@ -1297,6 +1310,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         
         """
         ...
+    def sinCos(self) -> org.hipparchus.util.FieldSinCos['Dfp']: ...
     def sinh(self) -> 'Dfp':
         """
             Hyperbolic sine operation.
@@ -1324,19 +1338,6 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         
         """
         ...
-    def square(self) -> 'Dfp':
-        """
-            Compute this × this.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.square` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                a new element representing this × this
-        
-        
-        """
-        ...
     def strictlyNegative(self) -> bool:
         """
             Check if instance is strictly less than 0.
@@ -1358,12 +1359,9 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def subtract(self, double: float) -> org.hipparchus.FieldElement:
+    def subtract(self, double: float) -> 'Dfp':
         """
             Subtract x from this.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.subtract` in interface :class:`~org.hipparchus.FieldElement`
@@ -1373,6 +1371,17 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         
             Returns:
                 difference of this and a
+        
+            '-' operator.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Parameters:
+                a (double): right hand side parameter of the operator
+        
+            Returns:
+                this-a
         
         
         """
@@ -1426,9 +1435,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
                 a double approximating the instance
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.dfp.Dfp.toSplitDouble`
-        
+                :meth:`~org.hipparchus.dfp.Dfp.toSplitDouble`
         
         
         """
@@ -1454,9 +1461,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
                 an array of two doubles which sum represent the instance
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.dfp.Dfp.toDouble`
-        
+                :meth:`~org.hipparchus.dfp.Dfp.toDouble`
         
         
         """
@@ -1466,8 +1471,8 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
             Get a string representation of the instance.
         
             Overrides:
-                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 string representation of the instance
@@ -1504,8 +1509,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
 
 class DfpField(org.hipparchus.Field[Dfp]):
     """
-    public classDfpField extends :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.dfp.Dfp`>
+    public class DfpField extends :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.dfp.Dfp`>
     
         Field for Decimal floating point instances.
     """
@@ -1516,9 +1520,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         IEEE 854-1987 flag for invalid operation.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1529,9 +1531,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         IEEE 854-1987 flag for division by zero.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1542,9 +1542,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         IEEE 854-1987 flag for overflow.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1555,9 +1553,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         IEEE 854-1987 flag for underflow.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1568,9 +1564,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         IEEE 854-1987 flag for inexact result.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1580,16 +1574,10 @@ class DfpField(org.hipparchus.Field[Dfp]):
             Clears the IEEE 854 status flags.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.dfp.DfpField.getIEEEFlags`
-                  - :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlags`
-                  - :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlagsBits`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_INVALID`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_DIV_ZERO`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_OVERFLOW`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_UNDERFLOW`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_INEXACT`
-        
+                :meth:`~org.hipparchus.dfp.DfpField.getIEEEFlags`, :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlags`,
+                :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlagsBits`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_INVALID`,
+                :meth:`~org.hipparchus.dfp.DfpField.FLAG_DIV_ZERO`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_OVERFLOW`,
+                :meth:`~org.hipparchus.dfp.DfpField.FLAG_UNDERFLOW`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_INEXACT`
         
         
         """
@@ -1639,8 +1627,8 @@ class DfpField(org.hipparchus.Field[Dfp]):
             Two fields are considered equals if they have the same number of radix digits and the same rounding mode.
         
             Overrides:
-                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1701,16 +1689,10 @@ class DfpField(org.hipparchus.Field[Dfp]):
                 IEEE 854 status flags
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.dfp.DfpField.clearIEEEFlags`
-                  - :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlags`
-                  - :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlagsBits`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_INVALID`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_DIV_ZERO`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_OVERFLOW`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_UNDERFLOW`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_INEXACT`
-        
+                :meth:`~org.hipparchus.dfp.DfpField.clearIEEEFlags`, :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlags`,
+                :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlagsBits`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_INVALID`,
+                :meth:`~org.hipparchus.dfp.DfpField.FLAG_DIV_ZERO`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_OVERFLOW`,
+                :meth:`~org.hipparchus.dfp.DfpField.FLAG_UNDERFLOW`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_INEXACT`
         
         
         """
@@ -1906,8 +1888,8 @@ class DfpField(org.hipparchus.Field[Dfp]):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1968,7 +1950,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
             Create a :class:`~org.hipparchus.dfp.Dfp` given a String representation.
         
             Parameters:
-                s (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): string representation of the instance
+                s (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string representation of the instance
         
             Returns:
                 a new :class:`~org.hipparchus.dfp.Dfp` parsed from specified string
@@ -2006,16 +1988,10 @@ class DfpField(org.hipparchus.Field[Dfp]):
                 flags (int): desired value for the flags
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.dfp.DfpField.getIEEEFlags`
-                  - :meth:`~org.hipparchus.dfp.DfpField.clearIEEEFlags`
-                  - :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlagsBits`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_INVALID`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_DIV_ZERO`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_OVERFLOW`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_UNDERFLOW`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_INEXACT`
-        
+                :meth:`~org.hipparchus.dfp.DfpField.getIEEEFlags`, :meth:`~org.hipparchus.dfp.DfpField.clearIEEEFlags`,
+                :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlagsBits`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_INVALID`,
+                :meth:`~org.hipparchus.dfp.DfpField.FLAG_DIV_ZERO`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_OVERFLOW`,
+                :meth:`~org.hipparchus.dfp.DfpField.FLAG_UNDERFLOW`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_INEXACT`
         
         
         """
@@ -2030,16 +2006,10 @@ class DfpField(org.hipparchus.Field[Dfp]):
                 bits (int): bits to set
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.dfp.DfpField.getIEEEFlags`
-                  - :meth:`~org.hipparchus.dfp.DfpField.clearIEEEFlags`
-                  - :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlags`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_INVALID`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_DIV_ZERO`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_OVERFLOW`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_UNDERFLOW`
-                  - :meth:`~org.hipparchus.dfp.DfpField.FLAG_INEXACT`
-        
+                :meth:`~org.hipparchus.dfp.DfpField.getIEEEFlags`, :meth:`~org.hipparchus.dfp.DfpField.clearIEEEFlags`,
+                :meth:`~org.hipparchus.dfp.DfpField.setIEEEFlags`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_INVALID`,
+                :meth:`~org.hipparchus.dfp.DfpField.FLAG_DIV_ZERO`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_OVERFLOW`,
+                :meth:`~org.hipparchus.dfp.DfpField.FLAG_UNDERFLOW`, :meth:`~org.hipparchus.dfp.DfpField.FLAG_INEXACT`
         
         
         """
@@ -2077,7 +2047,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
 
 class DfpMath:
     """
-    public classDfpMath extends :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class DfpMath extends :class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Mathematical routines for use with :class:`~org.hipparchus.dfp.Dfp`. The constants are defined in
         :class:`~org.hipparchus.dfp.DfpField`
@@ -2263,7 +2233,7 @@ class DfpMath:
 
 class DfpDec(Dfp):
     """
-    public classDfpDec extends :class:`~org.hipparchus.dfp.Dfp`
+    public class DfpDec extends :class:`~org.hipparchus.dfp.Dfp`
     
         Subclass of :class:`~org.hipparchus.dfp.Dfp` which hides the radix-10000 artifacts of the superclass. This should give
         outward appearances of being a decimal number with DIGITS*4-3 decimal digits. This class can be subclassed to appear to
@@ -2371,7 +2341,7 @@ class DfpDec(Dfp):
                 :meth:`~org.hipparchus.dfp.Dfp.newInstance` in class :class:`~org.hipparchus.dfp.Dfp`
         
             Parameters:
-                s (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): string representation of the instance
+                s (:class:`~org.hipparchus.dfp.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): string representation of the instance
         
             Returns:
                 a new instance parsed from specified string

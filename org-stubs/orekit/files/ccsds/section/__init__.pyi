@@ -556,7 +556,6 @@ class CommentsContainer(Section):
         
         """
         ...
-    def setComments(self, list: java.util.List[str]) -> None: ...
     def validate(self, double: float) -> None:
         """
             Check is all mandatory entries have been initialized.

@@ -9,7 +9,6 @@ import java.io
 import java.lang
 import java.util
 import jpype
-import org.hipparchus.analysis.differentiation
 import org.hipparchus.geometry.euclidean.threed
 import org.hipparchus.linear
 import org.hipparchus.random
@@ -17,25 +16,12 @@ import org.orekit.estimation.measurements
 import org.orekit.estimation.measurements.generation
 import org.orekit.files.rinex.observation
 import org.orekit.gnss
-import org.orekit.propagation
 import org.orekit.propagation.sampling
 import org.orekit.time
 import org.orekit.utils
 import typing
 
 
-
-_AbstractOnBoardMeasurement__T = typing.TypeVar('_AbstractOnBoardMeasurement__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
-class AbstractOnBoardMeasurement(org.orekit.estimation.measurements.AbstractMeasurement[_AbstractOnBoardMeasurement__T], typing.Generic[_AbstractOnBoardMeasurement__T]):
-    """
-    public abstract class AbstractOnBoardMeasurement<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<T>
-    
-        Base class modeling a measurement where receiver is a satellite.
-    
-        Since:
-            12.1
-    """
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, list: java.util.List[org.orekit.estimation.measurements.ObservableSatellite]): ...
 
 _AbstractWindUp__T = typing.TypeVar('_AbstractWindUp__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
 class AbstractWindUp(org.orekit.estimation.measurements.EstimationModifier[_AbstractWindUp__T], typing.Generic[_AbstractWindUp__T]):
@@ -85,96 +71,6 @@ class AmbiguityAcceptance:
         
             Returns:
                 number of candidate solutions to search for
-        
-        
-        """
-        ...
-
-class AmbiguityCache:
-    """
-    public class AmbiguityCache extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Cache for :class:`~org.orekit.estimation.measurements.gnss.AmbiguityDriver`.
-    
-        Since:
-            12.1
-    """
-    DEFAULT_CACHE: typing.ClassVar['AmbiguityCache'] = ...
-    """
-    :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.estimation.measurements.gnss.AmbiguityCache` DEFAULT_CACHE
-    
-        Deprecated.
-        this default cache is only a temporary hack for compatibility purposes it will be removed in Orekit 13.0
-        Default cache.
-    
-    """
-    def __init__(self): ...
-    def getAmbiguity(self, string: str, string2: str, double: float) -> 'AmbiguityDriver':
-        """
-            Get a cached driver for ambiguity.
-        
-            A new parameter driver is created and cached the first time an emitter/receiver/wavelength triplet is used; after that,
-            the cached driver will be returned when the same triplet is passed again
-        
-            Parameters:
-                emitter (:class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): emitter id
-                receiver (:class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): receiver id
-                wavelength (double): signal wavelength
-        
-            Returns:
-                parameter driver for the emitter/receiver/wavelength triplet
-        
-        
-        """
-        ...
-
-class AmbiguityDriver(org.orekit.utils.ParameterDriver):
-    """
-    public class AmbiguityDriver extends :class:`~org.orekit.utils.ParameterDriver`
-    
-        Specialized :class:`~org.orekit.utils.ParameterDriver` for ambiguity.
-    
-        Since:
-            12.1
-    """
-    PREFIX: typing.ClassVar[str] = ...
-    """
-    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` PREFIX
-    
-        Prefix for parameter drivers names.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    def __init__(self, string: str, string2: str, double: float): ...
-    def getEmitter(self) -> str:
-        """
-            Get emitter id.
-        
-            Returns:
-                emitter id
-        
-        
-        """
-        ...
-    def getReceiver(self) -> str:
-        """
-            Get receiver id.
-        
-            Returns:
-                receiver id
-        
-        
-        """
-        ...
-    def getWavelength(self) -> float:
-        """
-            Get signal wavelength.
-        
-            Returns:
-                signal wavelength
         
         
         """
@@ -284,9 +180,6 @@ class CombinedObservationData:
         Since:
             10.1
     """
-    @typing.overload
-    def __init__(self, double: float, double2: float, combinationType: CombinationType, measurementType: org.orekit.gnss.MeasurementType, list: java.util.List[org.orekit.files.rinex.observation.ObservationData]): ...
-    @typing.overload
     def __init__(self, combinationType: CombinationType, measurementType: org.orekit.gnss.MeasurementType, double: float, double2: float, list: java.util.List[org.orekit.files.rinex.observation.ObservationData]): ...
     def getCombinationType(self) -> CombinationType:
         """
@@ -298,25 +191,8 @@ class CombinedObservationData:
         
         """
         ...
-    def getCombinedFrequency(self) -> float:
-        """
-            Get the value of the combined frequency in MHz.
-        
-            For the single frequency combinations, this method returns the common frequency of both measurements.
-        
-            Returns:
-                value of the combined frequency in Hz
-        
-            Since:
-                12.1
-        
-        
-        """
-        ...
     def getCombinedMHzFrequency(self) -> float:
         """
-            Deprecated.
-            as of 12.1, replaced by :meth:`~org.orekit.estimation.measurements.gnss.CombinedObservationData.getCombinedFrequency`
             Get the value of the combined frequency in MHz.
         
             For the single frequency combinations, this method returns the common frequency of both measurements.
@@ -491,7 +367,6 @@ class Dipole:
         :meth:`~org.orekit.estimation.measurements.gnss.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D.html?is`.
     
     """
-    def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
     def getPrimary(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the primary dipole vector.
@@ -594,6 +469,63 @@ class IntegerLeastSquareSolver:
         
             Returns:
                 at most :code:`nbSol` solutions a to the Integer Least Square problem, in increasing squared distance order
+        
+        
+        """
+        ...
+
+class InterSatellitesPhase(org.orekit.estimation.measurements.AbstractMeasurement['InterSatellitesPhase']):
+    """
+    public class InterSatellitesPhase extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<:class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase`>
+    
+        Phase measurement between two satellites.
+    
+        The measurement is considered to be a signal emitted from a remote satellite and received by a local satellite. Its
+        value is the number of cycles between emission and reception. The motion of both spacecrafts during the signal flight
+        time are taken into account. The date of the measurement corresponds to the reception on ground of the emitted signal.
+    
+        Since:
+            10.3
+    """
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    AMBIGUITY_NAME: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
+    
+        Name for ambiguity driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, observableSatellite2: org.orekit.estimation.measurements.ObservableSatellite, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float): ...
+    def getAmbiguityDriver(self) -> org.orekit.utils.ParameterDriver:
+        """
+            Get the driver for phase ambiguity.
+        
+            Returns:
+                the driver for phase ambiguity
+        
+        
+        """
+        ...
+    def getWavelength(self) -> float:
+        """
+            Get the wavelength.
+        
+            Returns:
+                wavelength (m)
         
         
         """
@@ -774,118 +706,100 @@ class MeasurementCombinationFactory:
         """
         ...
 
-class OnBoardCommonParametersWithDerivatives(org.orekit.estimation.measurements.CommonParametersWithDerivatives):
+class OneWayGNSSPhase(org.orekit.estimation.measurements.AbstractMeasurement['OneWayGNSSPhase']):
     """
-    public class OnBoardCommonParametersWithDerivatives extends :class:`~org.orekit.estimation.measurements.CommonParametersWithDerivatives`
+    public class OneWayGNSSPhase extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSPhase`>
     
-        Common intermediate parameters used to estimate measurements where receiver is a satellite.
+        One-way GNSS phase measurement.
+    
+        This class can be used in precise orbit determination applications for modeling a phase measurement between a GNSS
+        satellite (emitter) and a LEO satellite (receiver).
+    
+        The one-way GNSS phase measurement assumes knowledge of the orbit and the clock offset of the emitting GNSS satellite.
+        For instance, it is possible to use a SP3 file or a GNSS navigation message to recover the satellite's orbit and clock.
+    
+        This class is very similar to :class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase` measurement class.
+        However, using the one-way GNSS phase measurement, the orbit and clock of the emitting GNSS satellite are **NOT**
+        estimated simultaneously with LEO satellite coordinates.
     
         Since:
-            12.1
+            10.3
     """
-    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, map: typing.Union[java.util.Map[str, int], typing.Mapping[str, int]], gradient: org.hipparchus.analysis.differentiation.Gradient, gradient2: org.hipparchus.analysis.differentiation.Gradient, gradient3: org.hipparchus.analysis.differentiation.Gradient, gradient4: org.hipparchus.analysis.differentiation.Gradient, gradient5: org.hipparchus.analysis.differentiation.Gradient, timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.analysis.differentiation.Gradient], timeStampedFieldPVCoordinates2: org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.analysis.differentiation.Gradient]): ...
-    def getLocalOffset(self) -> org.hipparchus.analysis.differentiation.Gradient:
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    AMBIGUITY_NAME: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
+    
+        Name for ambiguity driver.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, double5: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
+    def getAmbiguityDriver(self) -> org.orekit.utils.ParameterDriver:
         """
-            Get local clock offset.
+            Get the driver for phase ambiguity.
         
             Returns:
-                local clock offset
+                the driver for phase ambiguity
         
         
         """
         ...
-    def getLocalRate(self) -> org.hipparchus.analysis.differentiation.Gradient:
+    def getWavelength(self) -> float:
         """
-            Get local clock rate.
+            Get the wavelength.
         
             Returns:
-                local clock rate
-        
-        
-        """
-        ...
-    def getRemoteOffset(self) -> org.hipparchus.analysis.differentiation.Gradient:
-        """
-            Get remote clock offset.
-        
-            Returns:
-                remote clock offset
-        
-        
-        """
-        ...
-    def getRemotePV(self) -> org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.analysis.differentiation.Gradient]: ...
-    def getRemoteRate(self) -> org.hipparchus.analysis.differentiation.Gradient:
-        """
-            Get remote clock rate.
-        
-            Returns:
-                remote clock rate
+                wavelength (m)
         
         
         """
         ...
 
-class OnBoardCommonParametersWithoutDerivatives(org.orekit.estimation.measurements.CommonParametersWithoutDerivatives):
+class OneWayGNSSRange(org.orekit.estimation.measurements.AbstractMeasurement['OneWayGNSSRange']):
     """
-    public class OnBoardCommonParametersWithoutDerivatives extends :class:`~org.orekit.estimation.measurements.CommonParametersWithoutDerivatives`
+    public class OneWayGNSSRange extends :class:`~org.orekit.estimation.measurements.AbstractMeasurement`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSRange`>
     
-        Common intermediate parameters used to estimate measurements where receiver is a satellite.
+        One-way GNSS range measurement.
+    
+        This class can be used in precise orbit determination applications for modeling a range measurement between a GNSS
+        satellite (emitter) and a LEO satellite (receiver).
+    
+        The one-way GNSS range measurement assumes knowledge of the orbit and the clock offset of the emitting GNSS satellite.
+        For instance, it is possible to use a SP3 file or a GNSS navigation message to recover the satellite's orbit and clock.
+    
+        This class is very similar to :class:`~org.orekit.estimation.measurements.InterSatellitesRange` measurement class.
+        However, using the one-way GNSS range measurement, the orbit and clock of the emitting GNSS satellite are **NOT**
+        estimated simultaneously with LEO satellite coordinates.
     
         Since:
-            12.1
+            10.3
     """
-    def __init__(self, spacecraftState: org.orekit.propagation.SpacecraftState, double: float, double2: float, double3: float, double4: float, double5: float, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, timeStampedPVCoordinates2: org.orekit.utils.TimeStampedPVCoordinates): ...
-    def getLocalOffset(self) -> float:
-        """
-            Get local clock offset.
-        
-            Returns:
-                local clock offset
-        
-        
-        """
-        ...
-    def getLocalRate(self) -> float:
-        """
-            Get local clock rate.
-        
-            Returns:
-                local clock rate
-        
-        
-        """
-        ...
-    def getRemoteOffset(self) -> float:
-        """
-            Get remote clock offset.
-        
-            Returns:
-                remote clock offset
-        
-        
-        """
-        ...
-    def getRemotePV(self) -> org.orekit.utils.TimeStampedPVCoordinates:
-        """
-            Get remote satellite position/velocity.
-        
-            Returns:
-                remote satellite position/velocity
-        
-        
-        """
-        ...
-    def getRemoteRate(self) -> float:
-        """
-            Get remote clock rate.
-        
-            Returns:
-                remote clock rate
-        
-        
-        """
-        ...
+    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
+    
+        Type of the measurement.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
 
 class Phase(org.orekit.estimation.measurements.GroundReceiverMeasurement['Phase']):
     """
@@ -914,10 +828,8 @@ class Phase(org.orekit.estimation.measurements.GroundReceiverMeasurement['Phase'
     """
     AMBIGUITY_NAME: typing.ClassVar[str] = ...
     """
-    :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
+    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
     
-        Deprecated.
-        as of 12.1 not used anymore
         Name for ambiguity driver.
     
         Also see:
@@ -925,11 +837,8 @@ class Phase(org.orekit.estimation.measurements.GroundReceiverMeasurement['Phase'
     
     
     """
-    @typing.overload
     def __init__(self, groundStation: org.orekit.estimation.measurements.GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-    @typing.overload
-    def __init__(self, groundStation: org.orekit.estimation.measurements.GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, ambiguityCache: AmbiguityCache): ...
-    def getAmbiguityDriver(self) -> AmbiguityDriver:
+    def getAmbiguityDriver(self) -> org.orekit.utils.ParameterDriver:
         """
             Get the driver for phase ambiguity.
         
@@ -962,13 +871,7 @@ class PhaseBuilder(org.orekit.estimation.measurements.generation.AbstractMeasure
         Since:
             10.1
     """
-    @typing.overload
     def __init__(self, correlatedRandomVectorGenerator: org.hipparchus.random.CorrelatedRandomVectorGenerator, groundStation: org.orekit.estimation.measurements.GroundStation, double: float, double2: float, double3: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-    @typing.overload
-    def __init__(self, correlatedRandomVectorGenerator: org.hipparchus.random.CorrelatedRandomVectorGenerator, groundStation: org.orekit.estimation.measurements.GroundStation, double: float, double2: float, double3: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, ambiguityCache: AmbiguityCache): ...
-    @typing.overload
-    def build(self, absoluteDate: org.orekit.time.AbsoluteDate, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> org.orekit.estimation.measurements.ObservedMeasurement: ...
-    @typing.overload
     def build(self, absoluteDate: org.orekit.time.AbsoluteDate, map: typing.Union[java.util.Map[org.orekit.estimation.measurements.ObservableSatellite, org.orekit.propagation.sampling.OrekitStepInterpolator], typing.Mapping[org.orekit.estimation.measurements.ObservableSatellite, org.orekit.propagation.sampling.OrekitStepInterpolator]]) -> Phase: ...
 
 class WindUpFactory:
@@ -1079,22 +982,6 @@ class AbstractDualFrequencyCombination(MeasurementCombination):
         """
         ...
 
-_AbstractInterSatellitesMeasurement__T = typing.TypeVar('_AbstractInterSatellitesMeasurement__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
-class AbstractInterSatellitesMeasurement(AbstractOnBoardMeasurement[_AbstractInterSatellitesMeasurement__T], typing.Generic[_AbstractInterSatellitesMeasurement__T]):
-    """
-    public abstract class AbstractInterSatellitesMeasurement<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.gnss.AbstractOnBoardMeasurement`<T>
-    
-        Base class for measurement between two satellites that are both estimated.
-    
-        The measurement is considered to be a signal emitted from a remote satellite and received by a local satellite. Its
-        value is the number of cycles between emission and reception. The motion of both spacecraft during the signal flight
-        time are taken into account. The date of the measurement corresponds to the reception on ground of the emitted signal.
-    
-        Since:
-            12.1
-    """
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, observableSatellite2: org.orekit.estimation.measurements.ObservableSatellite): ...
-
 class AbstractLambdaMethod(IntegerLeastSquareSolver):
     """
     public abstract class AbstractLambdaMethod extends :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.gnss.IntegerLeastSquareSolver`
@@ -1131,28 +1018,6 @@ class AbstractLambdaMethod(IntegerLeastSquareSolver):
         
         """
         ...
-
-_AbstractOneWayGNSSMeasurement__T = typing.TypeVar('_AbstractOneWayGNSSMeasurement__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
-class AbstractOneWayGNSSMeasurement(AbstractOnBoardMeasurement[_AbstractOneWayGNSSMeasurement__T], typing.Generic[_AbstractOneWayGNSSMeasurement__T]):
-    """
-    public abstract class AbstractOneWayGNSSMeasurement<T extends :class:`~org.orekit.estimation.measurements.ObservedMeasurement`<T>> extends :class:`~org.orekit.estimation.measurements.gnss.AbstractOnBoardMeasurement`<T>
-    
-        Base class for one-way GNSS measurement.
-    
-        This class can be used in precise orbit determination applications for modeling a range measurement between a GNSS
-        satellite (emitter) and a LEO satellite (receiver).
-    
-        The one-way GNSS range measurement assumes knowledge of the orbit and the clock offset of the emitting GNSS satellite.
-        For instance, it is possible to use a SP3 file or a GNSS navigation message to recover the satellite's orbit and clock.
-    
-        This class is very similar to :class:`~org.orekit.estimation.measurements.gnss.AbstractInterSatellitesMeasurement`
-        measurement class. However, using the one-way GNSS range measurement, the orbit and clock of the emitting GNSS satellite
-        are **NOT** estimated simultaneously with LEO satellite coordinates.
-    
-        Since:
-            12.1
-    """
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], quadraticClockModel: org.orekit.estimation.measurements.QuadraticClockModel, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
 
 class AbstractSingleFrequencyCombination(MeasurementCombination):
     """
@@ -1210,7 +1075,7 @@ class AbstractSingleFrequencyCombination(MeasurementCombination):
         """
         ...
 
-class InterSatellitesWindUp(AbstractWindUp['InterSatellitesPhase']):
+class InterSatellitesWindUp(AbstractWindUp[InterSatellitesPhase]):
     """
     public class InterSatellitesWindUp extends :class:`~org.orekit.estimation.measurements.gnss.AbstractWindUp`<:class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase`>
     
@@ -1427,90 +1292,6 @@ class GeometryFreeCycleSlipDetector(AbstractCycleSlipDetector):
     """
     def __init__(self, double: float, double2: float, int: int): ...
 
-class InterSatellitesOneWayRangeRate(AbstractInterSatellitesMeasurement['InterSatellitesOneWayRangeRate']):
-    """
-    public class InterSatellitesOneWayRangeRate extends :class:`~org.orekit.estimation.measurements.gnss.AbstractInterSatellitesMeasurement`<:class:`~org.orekit.estimation.measurements.gnss.InterSatellitesOneWayRangeRate`>
-    
-        One way range-rate measurement between two satellites.
-    
-        Since:
-            12.1
-    """
-    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
-    """
-    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
-    
-        Type of the measurement.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    def __init__(self, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, observableSatellite2: org.orekit.estimation.measurements.ObservableSatellite, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float): ...
-
-class InterSatellitesPhase(AbstractInterSatellitesMeasurement['InterSatellitesPhase']):
-    """
-    public class InterSatellitesPhase extends :class:`~org.orekit.estimation.measurements.gnss.AbstractInterSatellitesMeasurement`<:class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase`>
-    
-        Phase measurement between two satellites.
-    
-        The measurement is considered to be a signal emitted from a remote satellite and received by a local satellite. Its
-        value is the number of cycles between emission and reception. The motion of both spacecraft during the signal flight
-        time are taken into account. The date of the measurement corresponds to the reception on ground of the emitted signal.
-    
-        Since:
-            10.3
-    """
-    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
-    """
-    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
-    
-        Type of the measurement.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    AMBIGUITY_NAME: typing.ClassVar[str] = ...
-    """
-    :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
-    
-        Deprecated.
-        as of 12.1 not used anymore
-        Name for ambiguity driver.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    @typing.overload
-    def __init__(self, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, observableSatellite2: org.orekit.estimation.measurements.ObservableSatellite, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float): ...
-    @typing.overload
-    def __init__(self, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, observableSatellite2: org.orekit.estimation.measurements.ObservableSatellite, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, ambiguityCache: AmbiguityCache): ...
-    def getAmbiguityDriver(self) -> org.orekit.utils.ParameterDriver:
-        """
-            Get the driver for phase ambiguity.
-        
-            Returns:
-                the driver for phase ambiguity
-        
-        
-        """
-        ...
-    def getWavelength(self) -> float:
-        """
-            Get the wavelength.
-        
-            Returns:
-                wavelength (m)
-        
-        
-        """
-        ...
-
 class IonosphereFreeCombination(AbstractDualFrequencyCombination):
     """
     public class IonosphereFreeCombination extends :class:`~org.orekit.estimation.measurements.gnss.AbstractDualFrequencyCombination`
@@ -1620,145 +1401,6 @@ class NarrowLaneCombination(AbstractDualFrequencyCombination):
     """
     ...
 
-class OneWayGNSSPhase(AbstractOneWayGNSSMeasurement['OneWayGNSSPhase']):
-    """
-    public class OneWayGNSSPhase extends :class:`~org.orekit.estimation.measurements.gnss.AbstractOneWayGNSSMeasurement`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSPhase`>
-    
-        One-way GNSS phase measurement.
-    
-        This class can be used in precise orbit determination applications for modeling a phase measurement between a GNSS
-        satellite (emitter) and a LEO satellite (receiver).
-    
-        The one-way GNSS phase measurement assumes knowledge of the orbit and the clock offset of the emitting GNSS satellite.
-        For instance, it is possible to use a SP3 file or a GNSS navigation message to recover the satellite's orbit and clock.
-    
-        This class is very similar to :class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase` measurement class.
-        However, using the one-way GNSS phase measurement, the orbit and clock of the emitting GNSS satellite are **NOT**
-        estimated simultaneously with LEO satellite coordinates.
-    
-        Since:
-            10.3
-    """
-    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
-    """
-    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
-    
-        Type of the measurement.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    AMBIGUITY_NAME: typing.ClassVar[str] = ...
-    """
-    :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
-    
-        Deprecated.
-        as of 12.1 not used anymore
-        Name for ambiguity driver.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, double5: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-    @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], string: str, quadraticClockModel: org.orekit.estimation.measurements.QuadraticClockModel, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, ambiguityCache: AmbiguityCache): ...
-    def getAmbiguityDriver(self) -> AmbiguityDriver:
-        """
-            Get the driver for phase ambiguity.
-        
-            Returns:
-                the driver for phase ambiguity
-        
-        
-        """
-        ...
-    def getWavelength(self) -> float:
-        """
-            Get the wavelength.
-        
-            Returns:
-                wavelength (m)
-        
-        
-        """
-        ...
-
-class OneWayGNSSRange(AbstractOneWayGNSSMeasurement['OneWayGNSSRange']):
-    """
-    public class OneWayGNSSRange extends :class:`~org.orekit.estimation.measurements.gnss.AbstractOneWayGNSSMeasurement`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSRange`>
-    
-        One-way GNSS range measurement.
-    
-        This class can be used in precise orbit determination applications for modeling a range measurement between a GNSS
-        satellite (emitter) and a LEO satellite (receiver).
-    
-        The one-way GNSS range measurement assumes knowledge of the orbit and the clock offset of the emitting GNSS satellite.
-        For instance, it is possible to use a SP3 file or a GNSS navigation message to recover the satellite's orbit and clock.
-    
-        This class is very similar to :class:`~org.orekit.estimation.measurements.InterSatellitesRange` measurement class.
-        However, using the one-way GNSS range measurement, the orbit and clock of the emitting GNSS satellite are **NOT**
-        estimated simultaneously with LEO satellite coordinates.
-    
-        Since:
-            10.3
-    """
-    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
-    """
-    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
-    
-        Type of the measurement.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-    @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], quadraticClockModel: org.orekit.estimation.measurements.QuadraticClockModel, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-
-class OneWayGNSSRangeRate(AbstractOneWayGNSSMeasurement['OneWayGNSSRangeRate']):
-    """
-    public class OneWayGNSSRangeRate extends :class:`~org.orekit.estimation.measurements.gnss.AbstractOneWayGNSSMeasurement`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSRangeRate`>
-    
-        One-way GNSS range rate measurement.
-    
-        This class can be used in precise orbit determination applications for modeling a range rate measurement between a GNSS
-        satellite (emitter) and a LEO satellite (receiver).
-    
-        The one-way GNSS range rate measurement assumes knowledge of the orbit and the clock offset of the emitting GNSS
-        satellite. For instance, it is possible to use a SP3 file or a GNSS navigation message to recover the satellite's orbit
-        and clock.
-    
-        This class is very similar to :class:`~org.orekit.estimation.measurements.gnss.InterSatellitesOneWayRangeRate`
-        measurement class. However, using the one-way GNSS range measurement, the orbit and clock of the emitting GNSS satellite
-        are **NOT** estimated simultaneously with LEO satellite coordinates.
-    
-        Since:
-            12.1
-    """
-    MEASUREMENT_TYPE: typing.ClassVar[str] = ...
-    """
-    public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` MEASUREMENT_TYPE
-    
-        Type of the measurement.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-    @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], quadraticClockModel: org.orekit.estimation.measurements.QuadraticClockModel, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-
 class PhaseMinusCodeCombination(AbstractSingleFrequencyCombination):
     """
     public class PhaseMinusCodeCombination extends :class:`~org.orekit.estimation.measurements.gnss.AbstractSingleFrequencyCombination`
@@ -1866,15 +1508,10 @@ class __module_protocol__(Protocol):
 
     AbstractCycleSlipDetector: typing.Type[AbstractCycleSlipDetector]
     AbstractDualFrequencyCombination: typing.Type[AbstractDualFrequencyCombination]
-    AbstractInterSatellitesMeasurement: typing.Type[AbstractInterSatellitesMeasurement]
     AbstractLambdaMethod: typing.Type[AbstractLambdaMethod]
-    AbstractOnBoardMeasurement: typing.Type[AbstractOnBoardMeasurement]
-    AbstractOneWayGNSSMeasurement: typing.Type[AbstractOneWayGNSSMeasurement]
     AbstractSingleFrequencyCombination: typing.Type[AbstractSingleFrequencyCombination]
     AbstractWindUp: typing.Type[AbstractWindUp]
     AmbiguityAcceptance: typing.Type[AmbiguityAcceptance]
-    AmbiguityCache: typing.Type[AmbiguityCache]
-    AmbiguityDriver: typing.Type[AmbiguityDriver]
     AmbiguitySolver: typing.Type[AmbiguitySolver]
     CombinationType: typing.Type[CombinationType]
     CombinedObservationData: typing.Type[CombinedObservationData]
@@ -1889,7 +1526,6 @@ class __module_protocol__(Protocol):
     IntegerLeastSquareComparator: typing.Type[IntegerLeastSquareComparator]
     IntegerLeastSquareSolution: typing.Type[IntegerLeastSquareSolution]
     IntegerLeastSquareSolver: typing.Type[IntegerLeastSquareSolver]
-    InterSatellitesOneWayRangeRate: typing.Type[InterSatellitesOneWayRangeRate]
     InterSatellitesPhase: typing.Type[InterSatellitesPhase]
     InterSatellitesWindUp: typing.Type[InterSatellitesWindUp]
     InterSatellitesWindUpFactory: typing.Type[InterSatellitesWindUpFactory]
@@ -1900,11 +1536,8 @@ class __module_protocol__(Protocol):
     MelbourneWubbenaCombination: typing.Type[MelbourneWubbenaCombination]
     ModifiedLambdaMethod: typing.Type[ModifiedLambdaMethod]
     NarrowLaneCombination: typing.Type[NarrowLaneCombination]
-    OnBoardCommonParametersWithDerivatives: typing.Type[OnBoardCommonParametersWithDerivatives]
-    OnBoardCommonParametersWithoutDerivatives: typing.Type[OnBoardCommonParametersWithoutDerivatives]
     OneWayGNSSPhase: typing.Type[OneWayGNSSPhase]
     OneWayGNSSRange: typing.Type[OneWayGNSSRange]
-    OneWayGNSSRangeRate: typing.Type[OneWayGNSSRangeRate]
     Phase: typing.Type[Phase]
     PhaseBuilder: typing.Type[PhaseBuilder]
     PhaseMinusCodeCombination: typing.Type[PhaseMinusCodeCombination]

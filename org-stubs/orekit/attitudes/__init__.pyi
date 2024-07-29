@@ -588,24 +588,6 @@ class AttitudeProviderModifier(AttitudeProvider):
         Since:
             5.1
     """
-    @staticmethod
-    def getFrozenAttitudeProvider(attitudeProvider: AttitudeProvider) -> 'AttitudeProviderModifier':
-        """
-            Wrap the input provider with a new one always returning attitudes with zero rotation rate and acceleration. It is not
-            physically sound, but remains useful for performance when a full, physical attitude with time derivatives is not needed.
-        
-            Parameters:
-                attitudeProvider (:class:`~org.orekit.attitudes.AttitudeProvider`): provider to wrap
-        
-            Returns:
-                wrapping provider
-        
-            Since:
-                12.1
-        
-        
-        """
-        ...
     def getUnderlyingAttitudeProvider(self) -> AttitudeProvider:
         """
             Get the underlying attitude provider.
@@ -936,46 +918,6 @@ class CelestialBodyPointed(AttitudeProvider):
             Returns:
                 attitude on the specified date and position-velocity state
         
-        
-        """
-        ...
-    _getAttitudeRotation_0__T = typing.TypeVar('_getAttitudeRotation_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getAttitudeRotation(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getAttitudeRotation_0__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getAttitudeRotation_0__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldRotation[_getAttitudeRotation_0__T]:
-        """
-            Compute the attitude-related rotation corresponding to an orbital state.
-        
-            Specified by:
-                :meth:`~org.orekit.attitudes.AttitudeProvider.getAttitudeRotation` in
-                interface :class:`~org.orekit.attitudes.AttitudeProvider`
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): local position-velocity provider around current date
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
-        
-            Returns:
-                rotation on the specified date and position-velocity state
-        
-        
-        """
-        ...
-    @typing.overload
-    def getAttitudeRotation(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Rotation:
-        """
-            Compute the attitude-related rotation corresponding to an orbital state.
-        
-            Specified by:
-                :meth:`~org.orekit.attitudes.AttitudeProvider.getAttitudeRotation` in
-                interface :class:`~org.orekit.attitudes.AttitudeProvider`
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): local position-velocity provider around current date
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
-        
-            Returns:
-                attitude-related rotation on the specified date and position-velocity state
         
         """
         ...
@@ -1398,36 +1340,6 @@ class LofOffset(AttitudeProvider):
         
         """
         ...
-    def getInertialFrame(self) -> org.orekit.frames.Frame:
-        """
-            Get the inertial frame.
-        
-            Returns:
-                the inertial frame.
-        
-        
-        """
-        ...
-    def getLof(self) -> org.orekit.frames.LOF:
-        """
-            Get the local orbital frame.
-        
-            Returns:
-                the local orbital frame.
-        
-        
-        """
-        ...
-    def getOffset(self) -> org.hipparchus.geometry.euclidean.threed.Rotation:
-        """
-            Get the rotational offset.
-        
-            Returns:
-                the rotational offset.
-        
-        
-        """
-        ...
 
 class TorqueFree(AttitudeProvider):
     """
@@ -1689,103 +1601,6 @@ class BodyCenterPointing(GroundPointing):
         """
         ...
 
-class GroundPointingAttitudeModifier(GroundPointing, AttitudeProviderModifier):
-    """
-    public abstract class GroundPointingAttitudeModifier extends :class:`~org.orekit.attitudes.GroundPointing` implements :class:`~org.orekit.attitudes.AttitudeProviderModifier`
-    
-        Abstract class for attitude provider modifiers using an underlying ground pointing law.
-    
-        Since:
-            12.1
-    
-        Also see:
-            :class:`~org.orekit.attitudes.GroundPointing`, :class:`~org.orekit.attitudes.AttitudeProviderModifier`
-    """
-    _getBaseState_1__T = typing.TypeVar('_getBaseState_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getBaseState(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> Attitude:
-        """
-            Compute the base system state at given date, without modifications.
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): provider for PV coordinates
-                date (:class:`~org.orekit.time.AbsoluteDate`): date at which state is requested
-                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
-        
-            Returns:
-                satellite base attitude state.
-        
-        """
-        ...
-    @typing.overload
-    def getBaseState(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getBaseState_1__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getBaseState_1__T], frame: org.orekit.frames.Frame) -> FieldAttitude[_getBaseState_1__T]:
-        """
-            Compute the base system state at given date, without modifications.
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): provider for PV coordinates
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which state is requested
-                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
-        
-            Returns:
-                satellite base attitude state.
-        
-        
-        """
-        ...
-    _getTargetPV_0__T = typing.TypeVar('_getTargetPV_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getTargetPV(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getTargetPV_0__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTargetPV_0__T], frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_getTargetPV_0__T]:
-        """
-            Compute the target point position/velocity in specified frame.
-        
-            Specified by:
-                :meth:`~org.orekit.attitudes.GroundPointing.getTargetPV` in class :class:`~org.orekit.attitudes.GroundPointing`
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): provider for PV coordinates
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which target point is requested
-                frame (:class:`~org.orekit.frames.Frame`): frame in which observed ground point should be provided
-        
-            Returns:
-                observed ground point position (element 0) and velocity (at index 1) in specified frame
-        
-        
-        """
-        ...
-    @typing.overload
-    def getTargetPV(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates:
-        """
-            Compute the target point position/velocity in specified frame.
-        
-            Specified by:
-                :meth:`~org.orekit.attitudes.GroundPointing.getTargetPV` in class :class:`~org.orekit.attitudes.GroundPointing`
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): provider for PV coordinates
-                date (:class:`~org.orekit.time.AbsoluteDate`): date at which target point is requested
-                frame (:class:`~org.orekit.frames.Frame`): frame in which observed ground point should be provided
-        
-            Returns:
-                observed ground point position (element 0) and velocity (at index 1) in specified frame
-        
-        """
-        ...
-    def getUnderlyingAttitudeProvider(self) -> GroundPointing:
-        """
-            Getter for underlying ground pointing law.
-        
-            Specified by:
-                :meth:`~org.orekit.attitudes.AttitudeProviderModifier.getUnderlyingAttitudeProvider` in
-                interface :class:`~org.orekit.attitudes.AttitudeProviderModifier`
-        
-            Returns:
-                underlying attitude provider, which in this case is a :class:`~org.orekit.attitudes.GroundPointing` instance
-        
-        
-        """
-        ...
-
 class LofOffsetPointing(GroundPointing):
     """
     public class LofOffsetPointing extends :class:`~org.orekit.attitudes.GroundPointing`
@@ -1977,38 +1792,6 @@ class NadirPointing(GroundPointing):
         
         """
         ...
-    _getTargetPVViaInterpolation_0__T = typing.TypeVar('_getTargetPVViaInterpolation_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getTargetPVViaInterpolation(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getTargetPVViaInterpolation_0__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTargetPVViaInterpolation_0__T], frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_getTargetPVViaInterpolation_0__T]:
-        """
-            Compute target position-velocity-acceleration vector via interpolation (Field version).
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): PV provider
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date
-                frame (:class:`~org.orekit.frames.Frame`): frame
-        
-            Returns:
-                target position-velocity-acceleration
-        
-        
-        """
-        ...
-    @typing.overload
-    def getTargetPVViaInterpolation(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates:
-        """
-            Compute target position-velocity-acceleration vector via interpolation.
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): PV provider
-                date (:class:`~org.orekit.time.AbsoluteDate`): date
-                frame (:class:`~org.orekit.frames.Frame`): frame
-        
-            Returns:
-                target position-velocity-acceleration
-        
-        """
-        ...
 
 class SpinStabilized(AttitudeProviderModifier):
     """
@@ -2058,46 +1841,6 @@ class SpinStabilized(AttitudeProviderModifier):
             Returns:
                 attitude on the specified date and position-velocity state
         
-        
-        """
-        ...
-    _getAttitudeRotation_0__T = typing.TypeVar('_getAttitudeRotation_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getAttitudeRotation(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getAttitudeRotation_0__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getAttitudeRotation_0__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldRotation[_getAttitudeRotation_0__T]:
-        """
-            Compute the attitude-related rotation corresponding to an orbital state.
-        
-            Specified by:
-                :meth:`~org.orekit.attitudes.AttitudeProvider.getAttitudeRotation` in
-                interface :class:`~org.orekit.attitudes.AttitudeProvider`
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): local position-velocity provider around current date
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
-        
-            Returns:
-                rotation on the specified date and position-velocity state
-        
-        
-        """
-        ...
-    @typing.overload
-    def getAttitudeRotation(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Rotation:
-        """
-            Compute the attitude-related rotation corresponding to an orbital state.
-        
-            Specified by:
-                :meth:`~org.orekit.attitudes.AttitudeProvider.getAttitudeRotation` in
-                interface :class:`~org.orekit.attitudes.AttitudeProvider`
-        
-            Parameters:
-                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): local position-velocity provider around current date
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
-        
-            Returns:
-                attitude-related rotation on the specified date and position-velocity state
         
         """
         ...
@@ -2347,9 +2090,9 @@ class TargetPointing(GroundPointing):
         """
         ...
 
-class YawCompensation(GroundPointingAttitudeModifier, AttitudeProviderModifier):
+class YawCompensation(GroundPointing, AttitudeProviderModifier):
     """
-    public class YawCompensation extends :class:`~org.orekit.attitudes.GroundPointingAttitudeModifier` implements :class:`~org.orekit.attitudes.AttitudeProviderModifier`
+    public class YawCompensation extends :class:`~org.orekit.attitudes.GroundPointing` implements :class:`~org.orekit.attitudes.AttitudeProviderModifier`
     
         This class handles yaw compensation attitude provider.
     
@@ -2413,6 +2156,93 @@ class YawCompensation(GroundPointingAttitudeModifier, AttitudeProviderModifier):
         
         """
         ...
+    _getBaseState_1__T = typing.TypeVar('_getBaseState_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getBaseState(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> Attitude:
+        """
+            Compute the base system state at given date, without compensation.
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): provider for PV coordinates
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which state is requested
+                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
+        
+            Returns:
+                satellite base attitude state, i.e without compensation.
+        
+        """
+        ...
+    @typing.overload
+    def getBaseState(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getBaseState_1__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getBaseState_1__T], frame: org.orekit.frames.Frame) -> FieldAttitude[_getBaseState_1__T]:
+        """
+            Compute the base system state at given date, without compensation.
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): provider for PV coordinates
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which state is requested
+                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
+        
+            Returns:
+                satellite base attitude state, i.e without compensation.
+        
+            Since:
+                9.0
+        
+        
+        """
+        ...
+    _getTargetPV_0__T = typing.TypeVar('_getTargetPV_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getTargetPV(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getTargetPV_0__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTargetPV_0__T], frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_getTargetPV_0__T]:
+        """
+            Compute the target point position/velocity in specified frame.
+        
+            Specified by:
+                :meth:`~org.orekit.attitudes.GroundPointing.getTargetPV` in class :class:`~org.orekit.attitudes.GroundPointing`
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): provider for PV coordinates
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which target point is requested
+                frame (:class:`~org.orekit.frames.Frame`): frame in which observed ground point should be provided
+        
+            Returns:
+                observed ground point position (element 0) and velocity (at index 1) in specified frame
+        
+        
+        """
+        ...
+    @typing.overload
+    def getTargetPV(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates:
+        """
+            Compute the target point position/velocity in specified frame.
+        
+            Specified by:
+                :meth:`~org.orekit.attitudes.GroundPointing.getTargetPV` in class :class:`~org.orekit.attitudes.GroundPointing`
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): provider for PV coordinates
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which target point is requested
+                frame (:class:`~org.orekit.frames.Frame`): frame in which observed ground point should be provided
+        
+            Returns:
+                observed ground point position (element 0) and velocity (at index 1) in specified frame
+        
+        """
+        ...
+    def getUnderlyingAttitudeProvider(self) -> AttitudeProvider:
+        """
+            Get the underlying (ground pointing) attitude provider.
+        
+            Specified by:
+                :meth:`~org.orekit.attitudes.AttitudeProviderModifier.getUnderlyingAttitudeProvider` in
+                interface :class:`~org.orekit.attitudes.AttitudeProviderModifier`
+        
+            Returns:
+                underlying attitude provider, which in this case is a :class:`~org.orekit.attitudes.GroundPointing` instance
+        
+        
+        """
+        ...
     _getYawAngle_1__T = typing.TypeVar('_getYawAngle_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def getYawAngle(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> float:
@@ -2449,9 +2279,9 @@ class YawCompensation(GroundPointingAttitudeModifier, AttitudeProviderModifier):
         """
         ...
 
-class YawSteering(GroundPointingAttitudeModifier, AttitudeProviderModifier):
+class YawSteering(GroundPointing, AttitudeProviderModifier):
     """
-    public class YawSteering extends :class:`~org.orekit.attitudes.GroundPointingAttitudeModifier` implements :class:`~org.orekit.attitudes.AttitudeProviderModifier`
+    public class YawSteering extends :class:`~org.orekit.attitudes.GroundPointing` implements :class:`~org.orekit.attitudes.AttitudeProviderModifier`
     
         This class handles yaw steering law.
     
@@ -2460,7 +2290,7 @@ class YawSteering(GroundPointingAttitudeModifier, AttitudeProviderModifier):
     
         The motion in yaw is smooth when the Sun is far from the orbital plane, but gets more and more *square like* as the Sun
         gets closer to the orbital plane. The degenerate extreme case with the Sun in the orbital plane leads to a yaw angle
-        switching between two steady states, with instantaneous π radians rotations at each switch, two times per orbit. This
+        switching between two steady states, with instantaneaous π radians rotations at each switch, two times per orbit. This
         degenerate case is clearly not operationally sound so another pointing mode is chosen when Sun comes closer than some
         predefined threshold to the orbital plane.
     
@@ -2520,6 +2350,93 @@ class YawSteering(GroundPointingAttitudeModifier, AttitudeProviderModifier):
         
         """
         ...
+    _getBaseState_1__T = typing.TypeVar('_getBaseState_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getBaseState(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> Attitude:
+        """
+            Compute the base system state at given date, without compensation.
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): provider for PV coordinates
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which state is requested
+                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
+        
+            Returns:
+                satellite base attitude state, i.e without compensation.
+        
+        """
+        ...
+    @typing.overload
+    def getBaseState(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getBaseState_1__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getBaseState_1__T], frame: org.orekit.frames.Frame) -> FieldAttitude[_getBaseState_1__T]:
+        """
+            Compute the base system state at given date, without compensation.
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): provider for PV coordinates
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which state is requested
+                frame (:class:`~org.orekit.frames.Frame`): reference frame from which attitude is computed
+        
+            Returns:
+                satellite base attitude state, i.e without compensation.
+        
+            Since:
+                9.0
+        
+        
+        """
+        ...
+    _getTargetPV_0__T = typing.TypeVar('_getTargetPV_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getTargetPV(self, fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_getTargetPV_0__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getTargetPV_0__T], frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedFieldPVCoordinates[_getTargetPV_0__T]:
+        """
+            Compute the target point position/velocity in specified frame.
+        
+            Specified by:
+                :meth:`~org.orekit.attitudes.GroundPointing.getTargetPV` in class :class:`~org.orekit.attitudes.GroundPointing`
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> pvProv): provider for PV coordinates
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which target point is requested
+                frame (:class:`~org.orekit.frames.Frame`): frame in which observed ground point should be provided
+        
+            Returns:
+                observed ground point position (element 0) and velocity (at index 1) in specified frame
+        
+        
+        """
+        ...
+    @typing.overload
+    def getTargetPV(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates:
+        """
+            Compute the target point position/velocity in specified frame.
+        
+            Specified by:
+                :meth:`~org.orekit.attitudes.GroundPointing.getTargetPV` in class :class:`~org.orekit.attitudes.GroundPointing`
+        
+            Parameters:
+                pvProv (:class:`~org.orekit.utils.PVCoordinatesProvider`): provider for PV coordinates
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which target point is requested
+                frame (:class:`~org.orekit.frames.Frame`): frame in which observed ground point should be provided
+        
+            Returns:
+                observed ground point position (element 0) and velocity (at index 1) in specified frame
+        
+        """
+        ...
+    def getUnderlyingAttitudeProvider(self) -> AttitudeProvider:
+        """
+            Get the underlying (ground pointing) attitude provider.
+        
+            Specified by:
+                :meth:`~org.orekit.attitudes.AttitudeProviderModifier.getUnderlyingAttitudeProvider` in
+                interface :class:`~org.orekit.attitudes.AttitudeProviderModifier`
+        
+            Returns:
+                underlying attitude provider, which in this case is a :class:`~org.orekit.attitudes.GroundPointing` instance
+        
+        
+        """
+        ...
 
 
 class __module_protocol__(Protocol):
@@ -2543,7 +2460,6 @@ class __module_protocol__(Protocol):
     FixedRate: typing.Type[FixedRate]
     FrameAlignedProvider: typing.Type[FrameAlignedProvider]
     GroundPointing: typing.Type[GroundPointing]
-    GroundPointingAttitudeModifier: typing.Type[GroundPointingAttitudeModifier]
     Inertia: typing.Type[Inertia]
     InertiaAxis: typing.Type[InertiaAxis]
     LofOffset: typing.Type[LofOffset]

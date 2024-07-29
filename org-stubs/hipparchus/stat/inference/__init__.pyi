@@ -17,7 +17,7 @@ import typing
 
 class AlternativeHypothesis(java.lang.Enum['AlternativeHypothesis']):
     """
-    public enumAlternativeHypothesis extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.stat.inference.AlternativeHypothesis`>
+    public enum AlternativeHypothesis extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.stat.inference.AlternativeHypothesis`>
     
         Represents an alternative hypothesis for a hypothesis test.
     """
@@ -36,14 +36,14 @@ class AlternativeHypothesis(java.lang.Enum['AlternativeHypothesis']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
+                :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -51,7 +51,15 @@ class AlternativeHypothesis(java.lang.Enum['AlternativeHypothesis']):
     @staticmethod
     def values() -> typing.MutableSequence['AlternativeHypothesis']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared.
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            
+            for (AlternativeHypothesis c : AlternativeHypothesis.values())
+                System.out.println(c);
+            
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -62,7 +70,7 @@ class AlternativeHypothesis(java.lang.Enum['AlternativeHypothesis']):
 
 class BinomialTest:
     """
-    public classBinomialTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class BinomialTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Implements binomial test statistics.
     
@@ -70,8 +78,7 @@ class BinomialTest:
         into two categories.
     
         Also see:
-    
-              - `Binomial test (Wikipedia) <http://en.wikipedia.org/wiki/Binomial_test>`
+            `Binomial test (Wikipedia) <http://en.wikipedia.org/wiki/Binomial_test>`
     """
     def __init__(self): ...
     @typing.overload
@@ -103,9 +110,7 @@ class BinomialTest:
                 :class:`~org.hipparchus.stat.inference.https:.www.hipparchus.org.hipparchus`: if :code:`numberOfTrials` < :code:`numberOfSuccesses` or if :code:`alternateHypothesis` is null.
         
             Also see:
-        
-                  - :class:`~org.hipparchus.stat.inference.AlternativeHypothesis`
-        
+                :class:`~org.hipparchus.stat.inference.AlternativeHypothesis`
         
         """
         ...
@@ -148,9 +153,7 @@ class BinomialTest:
                 :class:`~org.hipparchus.stat.inference.https:.www.hipparchus.org.hipparchus`: if :code:`numberOfTrials` < :code:`numberOfSuccesses` or if :code:`alternateHypothesis` is null.
         
             Also see:
-        
-                  - :class:`~org.hipparchus.stat.inference.AlternativeHypothesis`
-        
+                :class:`~org.hipparchus.stat.inference.AlternativeHypothesis`
         
         
         """
@@ -158,7 +161,7 @@ class BinomialTest:
 
 class ChiSquareTest:
     """
-    public classChiSquareTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class ChiSquareTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Implements Chi-Square test statistics.
     
@@ -188,7 +191,7 @@ class ChiSquareTest:
 
 class GTest:
     """
-    public classGTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class GTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Implements `G Test <http://en.wikipedia.org/wiki/G-test>` statistics.
     
@@ -244,7 +247,7 @@ class GTest:
 
 class InferenceTestUtils:
     """
-    public classInferenceTestUtils extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class InferenceTestUtils extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         A collection of static methods to create inference test instances or to perform inference tests.
     """
@@ -432,7 +435,7 @@ class InferenceTestUtils:
 
 class KolmogorovSmirnovTest:
     """
-    public classKolmogorovSmirnovTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class KolmogorovSmirnovTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Implementation of the ` Kolmogorov-Smirnov (K-S) test <http://en.wikipedia.org/wiki/Kolmogorov-Smirnov_test>` for
         equality of continuous distributions.
@@ -535,6 +538,7 @@ class KolmogorovSmirnovTest:
             is true, this is equivalent to the algorithm implemented in the R function :code:`ks.boot`, described in
         
             .. code-block: java
+            
             
              Jasjeet S. Sekhon. 2011. 'Multivariate and Propensity Score Matching
              Software with Automated Balance Optimization: The Matching package for R.'
@@ -691,9 +695,7 @@ class KolmogorovSmirnovTest:
                 :class:`~org.hipparchus.stat.inference.https:.www.hipparchus.org.hipparchus`: if either :code:`x` or :code:`y` is null
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.stat.inference.KolmogorovSmirnovTest.bootstrap`
-        
+                :meth:`~org.hipparchus.stat.inference.KolmogorovSmirnovTest.bootstrap`
         
             Performs a ` Kolmogorov-Smirnov test <http://en.wikipedia.org/wiki/Kolmogorov-Smirnov_test>` evaluating the null
             hypothesis that :code:`data` conforms to :code:`distribution`.
@@ -794,7 +796,7 @@ class KolmogorovSmirnovTest:
 
 class MannWhitneyUTest:
     """
-    public classMannWhitneyUTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class MannWhitneyUTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         An implementation of the Mann-Whitney U test.
     
@@ -819,7 +821,7 @@ class MannWhitneyUTest:
 
 class OneWayAnova:
     """
-    public classOneWayAnova extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class OneWayAnova extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Implements one-way ANOVA (analysis of variance) statistics.
     
@@ -829,10 +831,10 @@ class OneWayAnova:
     
         Uses the :class:`~org.hipparchus.stat.inference.https:.www.hipparchus.org.hipparchus` to estimate exact p-values.
     
-        This implementation is based on a description at `One way Anova (dead link)
-        <http://faculty.vassar.edu/lowry/ch13pt1.html>`
+        This implementation is based on a description at http://faculty.vassar.edu/lowry/ch13pt1.html
     
         .. code-block: java
+        
         
          Abbreviations: bg = between groups,
                         wg = within groups,
@@ -848,7 +850,7 @@ class OneWayAnova:
 
 class TTest:
     """
-    public classTTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class TTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         An implementation for Student's t-tests.
     
@@ -962,7 +964,7 @@ class TTest:
 
 class WilcoxonSignedRankTest:
     """
-    public classWilcoxonSignedRankTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class WilcoxonSignedRankTest extends :class:`~org.hipparchus.stat.inference.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         An implementation of the Wilcoxon signed-rank test. This implementation currently handles only paired (equal length)
         samples and discards tied pairs from the analysis. The latter behavior differs from the R implementation of wilcox.test

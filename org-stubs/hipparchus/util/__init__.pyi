@@ -13,7 +13,6 @@ import java.text
 import java.util
 import java.util.stream
 import jpype
-import org
 import org.hipparchus
 import org.hipparchus.exception
 import org.hipparchus.linear
@@ -22,67 +21,12 @@ import typing
 
 
 
-class AbstractOpenIntHashMap:
-    """
-    public abstract classAbstractOpenIntHashMap extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    
-        Base class for open addressed map from int.
-    
-        Since:
-            3.1
-    """
-    @typing.overload
-    def containsKey(self, int: int) -> bool:
-        """
-            Check if a value is associated with a key.
-        
-            Parameters:
-                key (int): key to check
-        
-            Returns:
-                true if a value is associated with key
-        
-            Check if the tables contain an element associated with specified key at specified index.
-        
-            Parameters:
-                key (int): key to check
-                index (int): index to check
-        
-            Returns:
-                true if an element is associated with key at index
-        
-        
-        """
-        ...
-    @typing.overload
-    def containsKey(self, int: int, int2: int) -> bool: ...
-    def getSize(self) -> int:
-        """
-            Get the number of elements stored in the map.
-        
-            Returns:
-                number of elements stored in the map
-        
-        
-        """
-        ...
-    def size(self) -> int:
-        """
-            Get the number of elements stored in the map.
-        
-            Returns:
-                number of elements stored in the map
-        
-        
-        """
-        ...
-
 class ArithmeticUtils:
     """
-    public final classArithmeticUtils extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public final class ArithmeticUtils extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Some useful, arithmetics related, additions to the built-in functions in
-        :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Math`.
+        :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Math?is`.
     """
     @typing.overload
     @staticmethod
@@ -222,8 +166,7 @@ class ArithmeticUtils:
 
 class BigReal(org.hipparchus.FieldElement['BigReal'], java.lang.Comparable['BigReal'], java.io.Serializable):
     """
-    public classBigReal extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.FieldElement`<:class:`~org.hipparchus.util.BigReal`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`<:class:`~org.hipparchus.util.BigReal`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class BigReal extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.FieldElement`<:class:`~org.hipparchus.util.BigReal`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.hipparchus.util.BigReal`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Arbitrary precision decimal number.
     
@@ -231,8 +174,7 @@ class BigReal(org.hipparchus.FieldElement['BigReal'], java.lang.Comparable['BigR
         :class:`~org.hipparchus.FieldElement` interface.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     ZERO: typing.ClassVar['BigReal'] = ...
     """
@@ -312,8 +254,8 @@ class BigReal(org.hipparchus.FieldElement['BigReal'], java.lang.Comparable['BigR
         """
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.compareTo` in
-                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
+                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
         
         
         """
@@ -333,8 +275,8 @@ class BigReal(org.hipparchus.FieldElement['BigReal'], java.lang.Comparable['BigR
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -377,8 +319,8 @@ class BigReal(org.hipparchus.FieldElement['BigReal'], java.lang.Comparable['BigR
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -433,7 +375,7 @@ class BigReal(org.hipparchus.FieldElement['BigReal'], java.lang.Comparable['BigR
             Sets the rounding mode for decimal divisions.
         
             Parameters:
-                roundingMode (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode`): rounding mode for decimal divisions
+                roundingMode (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode?is`): rounding mode for decimal divisions
         
         
         """
@@ -467,24 +409,21 @@ class BigReal(org.hipparchus.FieldElement['BigReal'], java.lang.Comparable['BigR
 
 class BigRealField(org.hipparchus.Field[BigReal], java.io.Serializable):
     """
-    public classBigRealField extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.util.BigReal`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class BigRealField extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.util.BigReal`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Representation of real numbers with arbitrary precision field.
     
         This class is a singleton.
     
         Also see:
-    
-              - :class:`~org.hipparchus.util.BigReal`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.util.BigReal`, :meth:`~serialized`
     """
     def equals(self, object: typing.Any) -> bool:
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -537,8 +476,8 @@ class BigRealField(org.hipparchus.Field[BigReal], java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -546,16 +485,14 @@ class BigRealField(org.hipparchus.Field[BigReal], java.io.Serializable):
 
 class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64'], java.lang.Comparable['Binary64']):
     """
-    public classBinary64 extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
-    implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.util.Binary64`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`<:class:`~org.hipparchus.util.Binary64`>
+    public class Binary64 extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is` implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.util.Binary64`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.hipparchus.util.Binary64`>
     
         This class wraps a :code:`double` value in an object. It is similar to the standard class
-        :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double`, while also implementing the
+        :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double?is`, while also implementing the
         :class:`~org.hipparchus.CalculusFieldElement` interface.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     ZERO: typing.ClassVar['Binary64'] = ...
     """
@@ -582,32 +519,32 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
     """
     public static final :class:`~org.hipparchus.util.Binary64` NEGATIVE_INFINITY
     
-        The constant value of
-        :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.NEGATIVE_INFINITY` as a
-        :code:`Binary64`.
+        The constant value of :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is` as
+        a :code:`Binary64`.
     
     """
     POSITIVE_INFINITY: typing.ClassVar['Binary64'] = ...
     """
     public static final :class:`~org.hipparchus.util.Binary64` POSITIVE_INFINITY
     
-        The constant value of
-        :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.POSITIVE_INFINITY` as a
-        :code:`Binary64`.
+        The constant value of :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is` as
+        a :code:`Binary64`.
     
     """
     NAN: typing.ClassVar['Binary64'] = ...
     """
     public static final :class:`~org.hipparchus.util.Binary64` NAN
     
-        The constant value of :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.NaN` as a
-        :code:`Binary64`.
+        The constant value of :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is` as
+        a :code:`Binary64`.
     
     """
     def __init__(self, double: float): ...
     def abs(self) -> 'Binary64':
         """
             absolute value.
+        
+            Just another name for :meth:`~org.hipparchus.CalculusFieldElement.norm`
         
             Specified by:
                 :meth:`~org.hipparchus.CalculusFieldElement.abs` in interface :class:`~org.hipparchus.CalculusFieldElement`
@@ -753,8 +690,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             The current implementation performs casting to a :code:`byte`.
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.byteValue` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
         
         
         """
@@ -791,13 +728,11 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             Double(o.doubleValue()))`
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.compareTo` in
-                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
+                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.compareTo`
-        
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`
         
         
         """
@@ -865,9 +800,6 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             Binary64(this.doubleValue() / a.doubleValue()))`.
         
             Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Specified by:
                 :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
         
             Parameters:
@@ -896,8 +828,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
         """
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.doubleValue` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
         
         
         """
@@ -906,8 +838,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -943,8 +875,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             The current implementation performs casting to a :code:`float`.
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.floatValue` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
         
         
         """
@@ -996,13 +928,11 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             The current implementation returns the same value as :code:`new Double(this.doubleValue()).hashCode()`
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.hashCode`
-        
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`
         
         
         """
@@ -1033,8 +963,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             The current implementation performs casting to a :code:`int`.
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.intValue` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
         
         
         """
@@ -1042,8 +972,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
     def isInfinite(self) -> bool:
         """
             Returns :code:`true` if :code:`this` double precision number is infinite
-            (:meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.POSITIVE_INFINITY` or
-            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.NEGATIVE_INFINITY`).
+            (:meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is` or
+            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`).
         
             Specified by:
                 :meth:`~org.hipparchus.CalculusFieldElement.isInfinite` in interface :class:`~org.hipparchus.CalculusFieldElement`
@@ -1109,10 +1039,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -1130,10 +1058,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -1153,10 +1079,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -1176,10 +1100,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -1201,10 +1123,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -1226,10 +1146,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
         
         """
@@ -1292,8 +1210,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             The current implementation performs casting to a :code:`long`.
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.longValue` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
         
         
         """
@@ -1316,9 +1234,6 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             Compute n × this. Multiplication by an integer number is defined as the following sum \[ n \times \mathrm{this} =
             \sum_{i=1}^n \mathrm{this} \] The current implementation strictly enforces :code:`this.multiply(n).equals(new Binary64(n
             * this.doubleValue()))`.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
@@ -1426,6 +1341,9 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             :code:`this.reciprocal().equals(new Binary64(1.0 / this.doubleValue()))`.
         
             Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.reciprocal` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Specified by:
                 :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
         
             Returns:
@@ -1514,8 +1432,8 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             The current implementation performs casting to a :code:`short`.
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.shortValue` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
         
         
         """
@@ -1575,28 +1493,11 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
         
         """
         ...
-    def square(self) -> 'Binary64':
-        """
-            Description copied from interface: :meth:`~org.hipparchus.CalculusFieldElement.square`
-            Compute this × this.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.square` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                a new element representing this × this
-        
-        
-        """
-        ...
     @typing.overload
     def subtract(self, double: float) -> 'Binary64':
         """
             Compute this - a. The current implementation strictly enforces :code:`this.subtract(a).equals(new
             Binary64(this.doubleValue() - a.doubleValue()))`.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.subtract` in interface :class:`~org.hipparchus.FieldElement`
@@ -1680,13 +1581,11 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
             The returned :code:`String` is equal to :code:`Double.toString(this.doubleValue())`
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.toString`
-        
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`
         
         
         """
@@ -1707,22 +1606,19 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
 
 class Binary64Field(org.hipparchus.Field[Binary64], java.io.Serializable):
     """
-    public classBinary64Field extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.util.Binary64`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class Binary64Field extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.util.Binary64`>, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         The field of :class:`~org.hipparchus.util.Binary64`.
     
         Also see:
-    
-              - :class:`~org.hipparchus.util.Binary64`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.util.Binary64`, :meth:`~serialized`
     """
     def equals(self, object: typing.Any) -> bool:
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1775,8 +1671,8 @@ class Binary64Field(org.hipparchus.Field[Binary64], java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -1785,7 +1681,7 @@ class Binary64Field(org.hipparchus.Field[Binary64], java.io.Serializable):
 _Blendable__B = typing.TypeVar('_Blendable__B')  # <B>
 class Blendable(typing.Generic[_Blendable__B]):
     """
-    public interfaceBlendable<B>
+    public interface Blendable<B>
     
         Interface representing classes that can blend with other instances of themselves using a given blending value.
     
@@ -1796,14 +1692,12 @@ class Blendable(typing.Generic[_Blendable__B]):
 
 class Combinations(java.lang.Iterable[typing.MutableSequence[int]]):
     """
-    public classCombinations extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<int[]>
+    public class Combinations extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<int[]>
     
         Utility to create combinations :code:`(n, k)` of :code:`k` elements in a set of :code:`n` elements.
     
         Also see:
-    
-              - ` Combination @ Wikipedia <http://en.wikipedia.org/wiki/Combination>`
+            ` Combination @ Wikipedia <http://en.wikipedia.org/wiki/Combination>`
     """
     def __init__(self, int: int, int2: int): ...
     def comparator(self) -> java.util.Comparator[typing.MutableSequence[int]]:
@@ -1846,8 +1740,8 @@ class Combinations(java.lang.Iterable[typing.MutableSequence[int]]):
         """
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable.iterator` in
-                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable.html?is` in
+                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`
         
         
         """
@@ -1855,7 +1749,7 @@ class Combinations(java.lang.Iterable[typing.MutableSequence[int]]):
 
 class CombinatoricsUtils:
     """
-    public final classCombinatoricsUtils extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public final class CombinatoricsUtils extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Combinatorial utilities.
     """
@@ -1869,9 +1763,7 @@ class CombinatoricsUtils:
             2.2
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1919,7 +1811,7 @@ class CombinatoricsUtils:
                 k (int): Size of the subsets to be enumerated.
         
             Returns:
-                an :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator` over the k-sets in n.
+                an :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator?is` over the k-sets in n.
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`n < 0`.
@@ -1950,7 +1842,7 @@ class CombinatoricsUtils:
 
 class CompositeFormat:
     """
-    public classCompositeFormat extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class CompositeFormat extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Base class for formatters of composite objects (complex numbers, vectors ...).
     """
@@ -1967,9 +1859,9 @@ class CompositeFormat:
         
             Parameters:
                 value (double): the double to format.
-                format (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`): the format used.
-                toAppendTo (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
-                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                format (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`): the format used.
+                toAppendTo (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
+                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
@@ -1982,7 +1874,7 @@ class CompositeFormat:
     def getDefaultNumberFormat() -> java.text.NumberFormat:
         """
             Create a default number format. The default number format is based on
-            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.getInstance` with the only
+            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` with the only
             customizing that the maximum number of fraction digits is set to 10.
         
             Returns:
@@ -1995,11 +1887,11 @@ class CompositeFormat:
     def getDefaultNumberFormat(locale: java.util.Locale) -> java.text.NumberFormat:
         """
             Create a default number format. The default number format is based on
-            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.getInstance` with the only
+            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` with the only
             customizing that the maximum number of fraction digits is set to 10.
         
             Parameters:
-                locale (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
         
             Returns:
                 the default number format specific to the given locale.
@@ -2013,8 +1905,8 @@ class CompositeFormat:
             Parses :code:`source` until a non-whitespace character is found.
         
             Parameters:
-                source (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
-                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/output parsing parameter. On output, :code:`pos` holds the index of the next non-whitespace character.
+                source (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
+                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/output parsing parameter. On output, :code:`pos` holds the index of the next non-whitespace character.
         
         
         """
@@ -2025,9 +1917,9 @@ class CompositeFormat:
             Parse :code:`source` for an expected fixed string.
         
             Parameters:
-                source (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
-                expected (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): expected string
-                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/output parsing parameter.
+                source (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
+                expected (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): expected string
+                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/output parsing parameter.
         
             Returns:
                 true if the expected string was there
@@ -2041,8 +1933,8 @@ class CompositeFormat:
             Parses :code:`source` until a non-whitespace character is found.
         
             Parameters:
-                source (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
-                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/output parsing parameter.
+                source (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
+                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/output parsing parameter.
         
             Returns:
                 the first non-whitespace character.
@@ -2057,9 +1949,9 @@ class CompositeFormat:
             special values include Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY.
         
             Parameters:
-                source (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
-                format (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`): the number format used to parse normal, numeric values.
-                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/output parsing parameter.
+                source (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
+                format (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`): the number format used to parse normal, numeric values.
+                pos (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/output parsing parameter.
         
             Returns:
                 the parsed number.
@@ -2070,7 +1962,7 @@ class CompositeFormat:
 
 class ContinuedFraction:
     """
-    public abstract classContinuedFraction extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public abstract class ContinuedFraction extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Provides a generic means to evaluate continued fractions. Subclasses simply provided the a and b coefficients to
         evaluate the continued fraction.
@@ -2090,11 +1982,12 @@ class ContinuedFraction:
 
 class FastMath:
     """
-    public classFastMath extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FastMath extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Faster, more accurate, portable alternative to
-        :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Math` and
-        :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.StrictMath` for large scale computation.
+        :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Math?is` and
+        :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.StrictMath?is` for large scale
+        computation.
     
         FastMath is a drop-in replacement for both Math and StrictMath. This means that for any method in Math (say
         :code:`Math.sin(x)` or :code:`Math.cbrt(y)`), user can directly change the class and use the methods as is (using
@@ -2141,9 +2034,7 @@ class FastMath:
         Archimede's constant PI, ratio of circle circumference to diameter.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2154,9 +2045,7 @@ class FastMath:
         Napier's constant e, base of the natural logarithm.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -3082,9 +2971,7 @@ class FastMath:
                 1.3
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.FastMath.floorDiv`
-        
+                :meth:`~org.hipparchus.util.FastMath.floorDiv`
         
             Finds r such that :code:`a = q b + r` with :code:`0 <= r < b` if :code:`b > 0` and :code:`b < r <= 0` if :code:`b < 0`.
         
@@ -3102,9 +2989,7 @@ class FastMath:
                 :class:`~org.hipparchus.exception.MathRuntimeException`: if b == 0
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.FastMath.floorDiv`
-        
+                :meth:`~org.hipparchus.util.FastMath.floorDiv`
         
         
         """
@@ -3138,12 +3023,8 @@ class FastMath:
                 1.3
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-        
+                :meth:`~org.hipparchus.util.MathArrays.linearCombination`, :meth:`~org.hipparchus.util.MathArrays.linearCombination`,
+                :meth:`~org.hipparchus.util.MathArrays.linearCombination`, :meth:`~org.hipparchus.util.MathArrays.linearCombination`
         
             Compute Fused-multiply-add operation a * b + c.
         
@@ -3161,12 +3042,8 @@ class FastMath:
                 a * b + c, using extended precision in the multiplication
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-        
+                :meth:`~org.hipparchus.util.MathArrays.linearCombination`, :meth:`~org.hipparchus.util.MathArrays.linearCombination`,
+                :meth:`~org.hipparchus.util.MathArrays.linearCombination`, :meth:`~org.hipparchus.util.MathArrays.linearCombination`
         
         
         """
@@ -3905,7 +3782,7 @@ class FastMath:
             Returns a pseudo-random number between 0.0 and 1.0.
         
             **Note:** this implementation currently delegates to
-            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Math.random`
+            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Math.html?is`
         
             Returns:
                 a random number between 0.0 and 1.0
@@ -4219,7 +4096,7 @@ class FastMath:
             Compute the square root of a number.
         
             **Note:** this implementation currently delegates to
-            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Math.sqrt`
+            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Math.html?is`
         
             Parameters:
                 a (double): number on which evaluation is done
@@ -4482,7 +4359,7 @@ _FieldBlendable__B = typing.TypeVar('_FieldBlendable__B')  # <B>
 _FieldBlendable__T = typing.TypeVar('_FieldBlendable__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldBlendable(typing.Generic[_FieldBlendable__B, _FieldBlendable__T]):
     """
-    public interfaceFieldBlendable<B,T extends :class:`~org.hipparchus.FieldElement`<T>>
+    public interface FieldBlendable<B, T extends :class:`~org.hipparchus.FieldElement`<T>>
     
         Interface representing classes that can blend with other instances of themselves using a given blending value.
     
@@ -4493,7 +4370,7 @@ class FieldBlendable(typing.Generic[_FieldBlendable__B, _FieldBlendable__T]):
 
 class FieldContinuedFraction:
     """
-    public abstract classFieldContinuedFraction extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public abstract class FieldContinuedFraction extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Provides a generic means to evaluate continued fractions. Subclasses simply provided the a and b coefficients to
         evaluate the continued fraction.
@@ -4522,7 +4399,7 @@ class FieldContinuedFraction:
 _FieldSinCos__T = typing.TypeVar('_FieldSinCos__T')  # <T>
 class FieldSinCos(typing.Generic[_FieldSinCos__T]):
     """
-    public classFieldSinCos<T> extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FieldSinCos<T> extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Holder for both sine and cosine values.
     
@@ -4532,8 +4409,7 @@ class FieldSinCos(typing.Generic[_FieldSinCos__T]):
             1.4
     
         Also see:
-    
-              - :meth:`~org.hipparchus.util.FastMath.sinCos`
+            :meth:`~org.hipparchus.util.FastMath.sinCos`
     """
     def __init__(self, t: _FieldSinCos__T, t2: _FieldSinCos__T): ...
     def cos(self) -> _FieldSinCos__T:
@@ -4598,7 +4474,7 @@ class FieldSinCos(typing.Generic[_FieldSinCos__T]):
 _FieldSinhCosh__T = typing.TypeVar('_FieldSinhCosh__T')  # <T>
 class FieldSinhCosh(typing.Generic[_FieldSinhCosh__T]):
     """
-    public classFieldSinhCosh<T> extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FieldSinhCosh<T> extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Holder for both hyperbolic sine and hyperbolic cosine values.
     
@@ -4608,8 +4484,7 @@ class FieldSinhCosh(typing.Generic[_FieldSinhCosh__T]):
             2.0
     
         Also see:
-    
-              - :meth:`~org.hipparchus.util.FastMath.sinhCosh`
+            :meth:`~org.hipparchus.util.FastMath.sinhCosh`
     """
     def __init__(self, t: _FieldSinhCosh__T, t2: _FieldSinhCosh__T): ...
     def cosh(self) -> _FieldSinhCosh__T:
@@ -4668,8 +4543,7 @@ class FieldSinhCosh(typing.Generic[_FieldSinhCosh__T]):
 _FieldTuple__T = typing.TypeVar('_FieldTuple__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldTuple(org.hipparchus.CalculusFieldElement['FieldTuple'[_FieldTuple__T]], typing.Generic[_FieldTuple__T]):
     """
-    public classFieldTuple<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.util.FieldTuple`<T>>
+    public class FieldTuple<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.util.FieldTuple`<T>>
     
         This class allows to perform the same computation of all components of a Tuple at once.
     
@@ -4705,8 +4579,8 @@ class FieldTuple(org.hipparchus.CalculusFieldElement['FieldTuple'[_FieldTuple__T
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -4766,8 +4640,8 @@ class FieldTuple(org.hipparchus.CalculusFieldElement['FieldTuple'[_FieldTuple__T
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -4820,7 +4694,6 @@ class FieldTuple(org.hipparchus.CalculusFieldElement['FieldTuple'[_FieldTuple__T
     def sinh(self) -> 'FieldTuple'[_FieldTuple__T]: ...
     def sinhCosh(self) -> FieldSinhCosh['FieldTuple'[_FieldTuple__T]]: ...
     def sqrt(self) -> 'FieldTuple'[_FieldTuple__T]: ...
-    def square(self) -> 'FieldTuple'[_FieldTuple__T]: ...
     @typing.overload
     def subtract(self, double: float) -> 'FieldTuple'[_FieldTuple__T]: ...
     @typing.overload
@@ -4833,7 +4706,7 @@ class FieldTuple(org.hipparchus.CalculusFieldElement['FieldTuple'[_FieldTuple__T
 
 class Incrementor:
     """
-    public classIncrementor extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class Incrementor extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Utility that increments a counter until a maximum is reached, at which point, the instance will by default throw a
         :class:`~org.hipparchus.exception.MathIllegalStateException`. However, the user is able to override this behaviour by
@@ -4903,9 +4776,7 @@ class Incrementor:
             :meth:`~org.hipparchus.util.Incrementor.withCallback` method.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.Incrementor.increment`
-        
+                :meth:`~org.hipparchus.util.Incrementor.increment`
         
         
         """
@@ -4922,9 +4793,7 @@ class Incrementor:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`nTimes` is negative.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.Incrementor.increment`
-        
+                :meth:`~org.hipparchus.util.Incrementor.increment`
         
         """
         ...
@@ -4981,14 +4850,13 @@ class Incrementor:
 
 class IterationEvent(java.util.EventObject):
     """
-    public classIterationEvent extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.EventObject`
+    public class IterationEvent extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.EventObject?is`
     
         The root class from which all events occurring while running an :class:`~org.hipparchus.util.IterationManager` should be
         derived.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self, object: typing.Any, int: int): ...
     def getIterations(self) -> int:
@@ -5004,7 +4872,7 @@ class IterationEvent(java.util.EventObject):
 
 class IterationListener(java.util.EventListener):
     """
-    public interfaceIterationListenerextends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.EventListener`
+    public interface IterationListener extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.EventListener?is`
     
         The listener interface for receiving events occurring in an iterative algorithm.
     """
@@ -5051,7 +4919,7 @@ class IterationListener(java.util.EventListener):
 
 class IterationManager:
     """
-    public classIterationManager extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class IterationManager extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This abstract class provides a general framework for managing iterative algorithms. The maximum number of iterations can
         be set, and methods are provided to monitor the current iteration count. A lightweight event framework is also provided.
@@ -5151,15 +5019,13 @@ class IterationManager:
 
 class KthSelector(java.io.Serializable):
     """
-    public classKthSelector extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class KthSelector extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         A Simple K :sup:`th` selector implementation to pick up the K :sup:`th` ordered element from a work array containing the
         input numbers.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -5193,7 +5059,7 @@ class KthSelector(java.io.Serializable):
 
 class MathArrays:
     """
-    public classMathArrays extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class MathArrays extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Arrays utilities.
     """
@@ -5601,10 +5467,7 @@ class MathArrays:
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-        
+                :meth:`~org.hipparchus.util.MathArrays.linearCombination`, :meth:`~org.hipparchus.util.MathArrays.linearCombination`
         
             Compute a linear combination accurately.
         
@@ -5626,10 +5489,7 @@ class MathArrays:
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-        
+                :meth:`~org.hipparchus.util.MathArrays.linearCombination`, :meth:`~org.hipparchus.util.MathArrays.linearCombination`
         
             Compute a linear combination accurately.
         
@@ -5653,10 +5513,7 @@ class MathArrays:
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-                  - :meth:`~org.hipparchus.util.MathArrays.linearCombination`
-        
+                :meth:`~org.hipparchus.util.MathArrays.linearCombination`, :meth:`~org.hipparchus.util.MathArrays.linearCombination`
         
         
         """
@@ -5785,9 +5642,7 @@ class MathArrays:
                 list (int[]): Array whose entries will be shuffled (in-place).
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.MathArrays.shuffle`
-        
+                :meth:`~org.hipparchus.util.MathArrays.shuffle`
         
         
         """
@@ -5807,9 +5662,7 @@ class MathArrays:
                     :meth:`~org.hipparchus.util.MathArrays.Position.HEAD`) of the array.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.MathArrays.shuffle`
-        
+                :meth:`~org.hipparchus.util.MathArrays.shuffle`
         
             Shuffle the entries of the given array, using the :meth:`~org.hipparchus.util.https:.en.wikipedia.org.wiki.Fisher`
             algorithm. The :code:`start` and :code:`pos` parameters select which portion of the array is randomized and which is
@@ -5839,9 +5692,7 @@ class MathArrays:
                 rng (:class:`~org.hipparchus.random.RandomGenerator`): Random number generator.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.MathArrays.shuffle`
-        
+                :meth:`~org.hipparchus.util.MathArrays.shuffle`
         
         """
         ...
@@ -5866,7 +5717,7 @@ class MathArrays:
                 descending list of values included in the input array
         
             Raises:
-                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if data is null
+                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if data is null
         
         
         """
@@ -5916,15 +5767,13 @@ class MathArrays:
 _MathUtils__FieldSumAndResidual__T = typing.TypeVar('_MathUtils__FieldSumAndResidual__T', bound=org.hipparchus.FieldElement)  # <T>
 class MathUtils:
     """
-    public final classMathUtils extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public final class MathUtils extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Miscellaneous utility functions.
     
         Also see:
-    
-              - :class:`~org.hipparchus.util.ArithmeticUtils`
-              - :class:`~org.hipparchus.util.Precision`
-              - :class:`~org.hipparchus.util.MathArrays`
+            :class:`~org.hipparchus.util.ArithmeticUtils`, :class:`~org.hipparchus.util.Precision`,
+            :class:`~org.hipparchus.util.MathArrays`
     """
     TWO_PI: typing.ClassVar[float] = ...
     """
@@ -5933,9 +5782,7 @@ class MathUtils:
         \(2\pi\)
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -5946,9 +5793,7 @@ class MathUtils:
         \(\pi^2\)
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -5959,9 +5804,7 @@ class MathUtils:
         \(\pi/2\).
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -6038,7 +5881,7 @@ class MathUtils:
     def equals(self, object: typing.Any) -> bool:
         """
             Returns :code:`true` if the values are equal according to semantics of
-            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.equals`.
+            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`.
         
             Parameters:
                 x (double): Value
@@ -6262,8 +6105,7 @@ class MathUtils:
 
 class MultidimensionalCounter(java.lang.Iterable[int]):
     """
-    public classMultidimensionalCounter extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer`>
+    public class MultidimensionalCounter extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`>
     
         Converter between unidimensional storage structure and multidimensional conceptual structure. This utility will convert
         from indices in a multidimensional structure to the corresponding index in a one-dimensional array. For example,
@@ -6317,8 +6159,8 @@ class MultidimensionalCounter(java.lang.Iterable[int]):
             Create an iterator over this counter.
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable.iterator` in
-                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable.html?is` in
+                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`
         
             Returns:
                 the iterator.
@@ -6330,8 +6172,8 @@ class MultidimensionalCounter(java.lang.Iterable[int]):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -6346,11 +6188,228 @@ class MultidimensionalCounter(java.lang.Iterable[int]):
         def next(self) -> int: ...
         def remove(self) -> None: ...
 
+class OpenIntToDoubleHashMap(java.io.Serializable):
+    """
+    public class OpenIntToDoubleHashMap extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    
+        Open addressed map from int to double.
+    
+        This class provides a dedicated map from integers to doubles with a much smaller memory overhead than standard
+        :code:`java.util.Map`.
+    
+        This class is not synchronized. The specialized iterators returned by
+        :meth:`~org.hipparchus.util.OpenIntToDoubleHashMap.iterator` are fail-fast: they throw a
+        :code:`ConcurrentModificationException` when they detect the map has been modified during iteration.
+    
+        Also see:
+            :meth:`~serialized`
+    """
+    @typing.overload
+    def __init__(self): ...
+    @typing.overload
+    def __init__(self, double: float): ...
+    @typing.overload
+    def __init__(self, int: int): ...
+    @typing.overload
+    def __init__(self, int: int, double: float): ...
+    @typing.overload
+    def __init__(self, openIntToDoubleHashMap: 'OpenIntToDoubleHashMap'): ...
+    def containsKey(self, int: int) -> bool:
+        """
+            Check if a value is associated with a key.
+        
+            Parameters:
+                key (int): key to check
+        
+            Returns:
+                true if a value is associated with key
+        
+        
+        """
+        ...
+    def get(self, int: int) -> float:
+        """
+            Get the stored value associated with the given key
+        
+            Parameters:
+                key (int): key associated with the data
+        
+            Returns:
+                data associated with the key
+        
+        
+        """
+        ...
+    def iterator(self) -> 'OpenIntToDoubleHashMap.Iterator':
+        """
+            Get an iterator over map elements.
+        
+            The specialized iterators returned are fail-fast: they throw a :code:`ConcurrentModificationException` when they detect
+            the map has been modified during iteration.
+        
+            Returns:
+                iterator over the map elements
+        
+        
+        """
+        ...
+    def put(self, int: int, double: float) -> float:
+        """
+            Put a value associated with a key in the map.
+        
+            Parameters:
+                key (int): key to which value is associated
+                value (double): value to put in the map
+        
+            Returns:
+                previous value associated with the key
+        
+        
+        """
+        ...
+    def remove(self, int: int) -> float:
+        """
+            Remove the value associated with a key.
+        
+            Parameters:
+                key (int): key to which the value is associated
+        
+            Returns:
+                removed value
+        
+        
+        """
+        ...
+    def size(self) -> int:
+        """
+            Get the number of elements stored in the map.
+        
+            Returns:
+                number of elements stored in the map
+        
+        
+        """
+        ...
+    class Iterator:
+        def advance(self) -> None: ...
+        def hasNext(self) -> bool: ...
+        def key(self) -> int: ...
+        def value(self) -> float: ...
+
+_OpenIntToFieldHashMap__T = typing.TypeVar('_OpenIntToFieldHashMap__T', bound=org.hipparchus.FieldElement)  # <T>
+class OpenIntToFieldHashMap(java.io.Serializable, typing.Generic[_OpenIntToFieldHashMap__T]):
+    """
+    public class OpenIntToFieldHashMap<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    
+        Open addressed map from int to FieldElement.
+    
+        This class provides a dedicated map from integers to FieldElements with a much smaller memory overhead than standard
+        :code:`java.util.Map`.
+    
+        This class is not synchronized. The specialized iterators returned by
+        :meth:`~org.hipparchus.util.OpenIntToFieldHashMap.iterator` are fail-fast: they throw a
+        :code:`ConcurrentModificationException` when they detect the map has been modified during iteration.
+    
+        Also see:
+            :meth:`~serialized`
+    """
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_OpenIntToFieldHashMap__T]): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_OpenIntToFieldHashMap__T], int: int): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_OpenIntToFieldHashMap__T], int: int, t: _OpenIntToFieldHashMap__T): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_OpenIntToFieldHashMap__T], t: _OpenIntToFieldHashMap__T): ...
+    @typing.overload
+    def __init__(self, openIntToFieldHashMap: 'OpenIntToFieldHashMap'[_OpenIntToFieldHashMap__T]): ...
+    def containsKey(self, int: int) -> bool:
+        """
+            Check if a value is associated with a key.
+        
+            Parameters:
+                key (int): key to check
+        
+            Returns:
+                true if a value is associated with key
+        
+        
+        """
+        ...
+    def get(self, int: int) -> _OpenIntToFieldHashMap__T:
+        """
+            Get the stored value associated with the given key
+        
+            Parameters:
+                key (int): key associated with the data
+        
+            Returns:
+                data associated with the key
+        
+        
+        """
+        ...
+    def iterator(self) -> 'OpenIntToFieldHashMap.Iterator':
+        """
+            Get an iterator over map elements.
+        
+            The specialized iterators returned are fail-fast: they throw a :code:`ConcurrentModificationException` when they detect
+            the map has been modified during iteration.
+        
+            Returns:
+                iterator over the map elements
+        
+        
+        """
+        ...
+    def put(self, int: int, t: _OpenIntToFieldHashMap__T) -> _OpenIntToFieldHashMap__T:
+        """
+            Put a value associated with a key in the map.
+        
+            Parameters:
+                key (int): key to which value is associated
+                value (:class:`~org.hipparchus.util.OpenIntToFieldHashMap`): value to put in the map
+        
+            Returns:
+                previous value associated with the key
+        
+        
+        """
+        ...
+    def remove(self, int: int) -> _OpenIntToFieldHashMap__T:
+        """
+            Remove the value associated with a key.
+        
+            Parameters:
+                key (int): key to which the value is associated
+        
+            Returns:
+                removed value
+        
+        
+        """
+        ...
+    def size(self) -> int:
+        """
+            Get the number of elements stored in the map.
+        
+            Returns:
+                number of elements stored in the map
+        
+        
+        """
+        ...
+    class Iterator:
+        def advance(self) -> None: ...
+        def hasNext(self) -> bool: ...
+        def key(self) -> int: ...
+        def value(self) -> _OpenIntToFieldHashMap__T: ...
+
 _Pair__K = typing.TypeVar('_Pair__K')  # <K>
 _Pair__V = typing.TypeVar('_Pair__V')  # <V>
 class Pair(typing.Generic[_Pair__K, _Pair__V]):
     """
-    public classPair<K,V> extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class Pair<K, V> extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Generic pair.
     
@@ -6383,11 +6442,11 @@ class Pair(typing.Generic[_Pair__K, _Pair__V]):
             Compare the specified object with this entry for equality.
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                o (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object.
+                o (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object.
         
             Returns:
                 :code:`true` if the given object is also a map entry and the two entries represent the same mapping.
@@ -6440,8 +6499,8 @@ class Pair(typing.Generic[_Pair__K, _Pair__V]):
             Compute a hash code.
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 the hash code value.
@@ -6453,8 +6512,8 @@ class Pair(typing.Generic[_Pair__K, _Pair__V]):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -6462,7 +6521,7 @@ class Pair(typing.Generic[_Pair__K, _Pair__V]):
 
 class PivotingStrategy(java.lang.Enum['PivotingStrategy']):
     """
-    public enumPivotingStrategy extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.util.PivotingStrategy`>
+    public enum PivotingStrategy extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.util.PivotingStrategy`>
     
         A strategy to pick a pivoting index of an array for doing partitioning.
     """
@@ -6481,14 +6540,14 @@ class PivotingStrategy(java.lang.Enum['PivotingStrategy']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
+                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -6496,7 +6555,15 @@ class PivotingStrategy(java.lang.Enum['PivotingStrategy']):
     @staticmethod
     def values() -> typing.MutableSequence['PivotingStrategy']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared.
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            
+            for (PivotingStrategy c : PivotingStrategy.values())
+                System.out.println(c);
+            
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -6507,7 +6574,7 @@ class PivotingStrategy(java.lang.Enum['PivotingStrategy']):
 
 class Precision:
     """
-    public classPrecision extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class Precision extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Utilities for comparing numbers.
     """
@@ -6521,9 +6588,7 @@ class Precision:
         In IEEE 754 arithmetic, this is 2 :sup:`-53` .
     
         Also see:
-    
-              - `Machine epsilon <http://en.wikipedia.org/wiki/Machine_epsilon>`
-    
+            `Machine epsilon <http://en.wikipedia.org/wiki/Machine_epsilon>`
     
     
     """
@@ -6814,6 +6879,7 @@ class Precision:
         
             .. code-block: java
             
+            
                x + delta - x
              
             is exactly machine-representable. This is useful when computing numerical derivatives, in order to reduce roundoff
@@ -6834,7 +6900,7 @@ class Precision:
     def round(double: float, int: int) -> float:
         """
             Rounds the given value to the specified number of decimal places. The value is rounded using the
-            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal.ROUND_HALF_UP` method.
+            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal.html?is` method.
         
             Parameters:
                 x (double): Value to round.
@@ -6844,25 +6910,25 @@ class Precision:
                 the rounded value.
         
             Rounds the given value to the specified number of decimal places. The value is rounded using the given method which is
-            any method defined in :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal`. If
+            any method defined in :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is`. If
             :code:`x` is infinite or :code:`NaN`, then the value of :code:`x` is returned unchanged, regardless of the other
             parameters.
         
             Parameters:
                 x (double): Value to round.
                 scale (int): Number of digits to the right of the decimal point.
-                roundingMethod (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode`): Rounding method as defined in
-                    :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal`.
+                roundingMethod (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode?is`): Rounding method as defined in
+                    :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is`.
         
             Returns:
                 the rounded value.
         
             Raises:
-                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArithmeticException`: if :code:`roundingMethod == ROUND_UNNECESSARY` and the specified scaling operation would require rounding.
-                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if :code:`roundingMethod` does not represent a valid rounding mode.
+                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArithmeticException?is`: if :code:`roundingMethod == ROUND_UNNECESSARY` and the specified scaling operation would require rounding.
+                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if :code:`roundingMethod` does not represent a valid rounding mode.
         
             Rounds the given value to the specified number of decimal places. The value is rounded using the
-            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal.ROUND_HALF_UP` method.
+            :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal.html?is` method.
         
             Parameters:
                 x (float): Value to round.
@@ -6871,16 +6937,16 @@ class Precision:
             Returns:
                 the rounded value.
         
-        public static float round(float x, int scale, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode` roundingMethod) throws :class:`~org.hipparchus.exception.MathRuntimeException`, :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public static float round (float x, int scale, :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode?is` roundingMethod) throws :class:`~org.hipparchus.exception.MathRuntimeException`, :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Rounds the given value to the specified number of decimal places. The value is rounded using the given method which is
-            any method defined in :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal`.
+            any method defined in :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is`.
         
             Parameters:
                 x (float): Value to round.
                 scale (int): Number of digits to the right of the decimal point.
-                roundingMethod (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode`): Rounding method as defined in
-                    :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal`.
+                roundingMethod (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode?is`): Rounding method as defined in
+                    :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is`.
         
             Returns:
                 the rounded value.
@@ -6904,8 +6970,7 @@ class Precision:
 
 class ResizableDoubleArray(java.io.Serializable):
     """
-    public classResizableDoubleArray extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class ResizableDoubleArray extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         A variable length primitive double array implementation that automatically handles expanding and contracting its
         internal storage array as elements are added and removed.
@@ -6939,8 +7004,7 @@ class ResizableDoubleArray(java.io.Serializable):
         **Note:** this class is **NOT** thread-safe.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -7039,11 +7103,11 @@ class ResizableDoubleArray(java.io.Serializable):
             array.
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                object (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): object to be compared for equality with this
+                object (:class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): object to be compared for equality with this
         
             Returns:
                 true iff object is a ResizableDoubleArray with the same data and properties as this
@@ -7088,7 +7152,7 @@ class ResizableDoubleArray(java.io.Serializable):
                 value stored at the specified index
         
             Raises:
-                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArrayIndexOutOfBoundsException`: if :code:`index` is less than zero or is greater than :code:`getNumElements() - 1`.
+                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArrayIndexOutOfBoundsException?is`: if :code:`index` is less than zero or is greater than :code:`getNumElements() - 1`.
         
         
         """
@@ -7147,8 +7211,8 @@ class ResizableDoubleArray(java.io.Serializable):
             Returns a hash code consistent with equals.
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 the hash code representing this :code:`ResizableDoubleArray`.
@@ -7169,7 +7233,7 @@ class ResizableDoubleArray(java.io.Serializable):
                 value (double): value to store at the specified index
         
             Raises:
-                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArrayIndexOutOfBoundsException`: if :code:`index < 0`.
+                :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArrayIndexOutOfBoundsException?is`: if :code:`index < 0`.
         
         
         """
@@ -7191,8 +7255,7 @@ class ResizableDoubleArray(java.io.Serializable):
 
 class RosenNumberPartitionIterator(java.util.Iterator[typing.MutableSequence[int]]):
     """
-    public classRosenNumberPartitionIterator extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator`<int[]>
+    public class RosenNumberPartitionIterator extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator?is`<int[]>
     
         An iterator that generates all partitions of :code:`n` elements, into :code:`k` parts containing the number of elements
         in each part, based on Rosen's algorithm.
@@ -7209,13 +7272,11 @@ class RosenNumberPartitionIterator(java.util.Iterator[typing.MutableSequence[int
         """
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator.hasNext` in
-                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator.html?is` in
+                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator?is`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator.hasNext`
-        
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator.html?is`
         
         
         """
@@ -7224,13 +7285,11 @@ class RosenNumberPartitionIterator(java.util.Iterator[typing.MutableSequence[int
         """
         
             Specified by:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator.next` in
-                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator.html?is` in
+                interface :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator?is`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator.next`
-        
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.util.Iterator.html?is`
         
         
         """
@@ -7244,7 +7303,7 @@ class RosenNumberPartitionIterator(java.util.Iterator[typing.MutableSequence[int
 
 class RyuDouble:
     """
-    public final classRyuDouble extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public final class RyuDouble extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         An implementation of Ryū for double.
     
@@ -7253,8 +7312,7 @@ class RyuDouble:
         :code:`Double.toString()`).
     
         Also see:
-    
-              - :class:`~org.hipparchus.util.https:.dl.acm.org.citation.cfm?doid=3296979.3192369`
+            :class:`~org.hipparchus.util.https:.dl.acm.org.citation.cfm?doid=3296979.3192369`
     """
     DEFAULT_LOW_EXP: typing.ClassVar[int] = ...
     """
@@ -7263,9 +7321,7 @@ class RyuDouble:
         Default low switch level to scientific notation.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -7276,9 +7332,7 @@ class RyuDouble:
         Default high switch level to scientific notation.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -7299,11 +7353,8 @@ class RyuDouble:
                 shortest string representation
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.RyuDouble.doubleToString`
-                  - :meth:`~org.hipparchus.util.RyuDouble.DEFAULT_LOW_EXP`
-                  - :meth:`~org.hipparchus.util.RyuDouble.DEFAULT_HIGH_EXP`
-        
+                :meth:`~org.hipparchus.util.RyuDouble.doubleToString`, :meth:`~org.hipparchus.util.RyuDouble.DEFAULT_LOW_EXP`,
+                :meth:`~org.hipparchus.util.RyuDouble.DEFAULT_HIGH_EXP`
         
             Convert a double to shortest string representation, preserving full accuracy.
         
@@ -7319,11 +7370,8 @@ class RyuDouble:
                 shortest string representation
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.util.RyuDouble.doubleToString`
-                  - :meth:`~org.hipparchus.util.RyuDouble.DEFAULT_LOW_EXP`
-                  - :meth:`~org.hipparchus.util.RyuDouble.DEFAULT_HIGH_EXP`
-        
+                :meth:`~org.hipparchus.util.RyuDouble.doubleToString`, :meth:`~org.hipparchus.util.RyuDouble.DEFAULT_LOW_EXP`,
+                :meth:`~org.hipparchus.util.RyuDouble.DEFAULT_HIGH_EXP`
         
         
         """
@@ -7334,7 +7382,7 @@ class RyuDouble:
 
 class SinCos:
     """
-    public classSinCos extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class SinCos extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Holder for both sine and cosine values.
     
@@ -7344,8 +7392,7 @@ class SinCos:
             1.3
     
         Also see:
-    
-              - :meth:`~org.hipparchus.util.FastMath.sinCos`
+            :meth:`~org.hipparchus.util.FastMath.sinCos`
     """
     def cos(self) -> float:
         """
@@ -7406,7 +7453,7 @@ class SinCos:
 
 class SinhCosh:
     """
-    public classSinhCosh extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class SinhCosh extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Holder for both hyperbolic sine and hyperbolic cosine values.
     
@@ -7416,8 +7463,7 @@ class SinhCosh:
             2.0
     
         Also see:
-    
-              - :meth:`~org.hipparchus.util.FastMath.sinhCosh`
+            :meth:`~org.hipparchus.util.FastMath.sinhCosh`
     """
     def cosh(self) -> float:
         """
@@ -7472,8 +7518,7 @@ class SinhCosh:
 
 class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
     """
-    public classTuple extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.util.Tuple`>
+    public class Tuple extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.util.Tuple`>
     
         This class allows to perform the same computation of all components of a Tuple at once.
     
@@ -7484,6 +7529,8 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
     def abs(self) -> 'Tuple':
         """
             absolute value.
+        
+            Just another name for :meth:`~org.hipparchus.CalculusFieldElement.norm`
         
             Specified by:
                 :meth:`~org.hipparchus.CalculusFieldElement.abs` in interface :class:`~org.hipparchus.CalculusFieldElement`
@@ -7711,9 +7758,6 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
             Compute this ÷ a.
         
             Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.divide` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Specified by:
                 :meth:`~org.hipparchus.FieldElement.divide` in interface :class:`~org.hipparchus.FieldElement`
         
             Parameters:
@@ -7742,8 +7786,8 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -7853,8 +7897,8 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -7899,10 +7943,8 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -7920,10 +7962,8 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -7943,10 +7983,8 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -7966,10 +8004,8 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -7991,10 +8027,8 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -8016,10 +8050,8 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
         
         """
@@ -8093,9 +8125,6 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
         
             Compute n × this. Multiplication by an integer number is defined as the following sum \[ n \times \mathrm{this} =
             \sum_{i=1}^n \mathrm{this} \]
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.multiply` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.multiply` in interface :class:`~org.hipparchus.FieldElement`
@@ -8199,6 +8228,9 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
     def reciprocal(self) -> 'Tuple':
         """
             Returns the multiplicative inverse of :code:`this` element.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.reciprocal` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.reciprocal` in interface :class:`~org.hipparchus.FieldElement`
@@ -8339,26 +8371,10 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
         
         """
         ...
-    def square(self) -> 'Tuple':
-        """
-            Compute this × this.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.square` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                a new element representing this × this
-        
-        
-        """
-        ...
     @typing.overload
     def subtract(self, double: float) -> 'Tuple':
         """
             Compute this - a.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.subtract` in interface :class:`~org.hipparchus.CalculusFieldElement`
         
             Specified by:
                 :meth:`~org.hipparchus.FieldElement.subtract` in interface :class:`~org.hipparchus.FieldElement`
@@ -8453,49 +8469,13 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
 
 class UnscentedTransformProvider:
     """
-    public interfaceUnscentedTransformProvider
+    public interface UnscentedTransformProvider
     
         Provider for unscented transform.
     
         Since:
             2.2
     """
-    def getUnscentedCovariance(self, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], realVector2: org.hipparchus.linear.RealVector) -> org.hipparchus.linear.RealMatrix:
-        """
-            Computes the unscented covariance matrix from a weighted mean state and a set of sigma points.
-        
-            This method can be used for computing both the predicted state covariance matrix and the innovation covariance matrix in
-            an Unscented Kalman filter.
-        
-            It corresponds to Equation 18 of "Wan, E. A., & Van Der Merwe, R. The unscented Kalman filter for nonlinear estimation"
-        
-            Parameters:
-                sigmaPoints (:class:`~org.hipparchus.linear.RealVector`[]): input sigma points
-                meanState (:class:`~org.hipparchus.linear.RealVector`): weighted mean state
-        
-            Returns:
-                the unscented covariance matrix
-        
-        
-        """
-        ...
-    def getUnscentedMeanState(self, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray]) -> org.hipparchus.linear.RealVector:
-        """
-            Computes a weighted mean state from a given set of sigma points.
-        
-            This method can be used for computing both the mean state and the mean measurement in an Unscented Kalman filter.
-        
-            It corresponds to Equation 17 of "Wan, E. A., & Van Der Merwe, R. The unscented Kalman filter for nonlinear estimation"
-        
-            Parameters:
-                sigmaPoints (:class:`~org.hipparchus.linear.RealVector`[]): input samples
-        
-            Returns:
-                weighted mean state
-        
-        
-        """
-        ...
     def getWc(self) -> org.hipparchus.linear.RealVector:
         """
             Get the covariance weights.
@@ -8516,7 +8496,6 @@ class UnscentedTransformProvider:
         
         """
         ...
-    def inverseUnscentedTransform(self, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray]) -> Pair[org.hipparchus.linear.RealVector, org.hipparchus.linear.RealMatrix]: ...
     def unscentedTransform(self, realVector: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
         """
             Perform the unscented transform from a state and its covariance.
@@ -8534,8 +8513,7 @@ class UnscentedTransformProvider:
 
 class AbstractUnscentedTransform(UnscentedTransformProvider):
     """
-    public abstract classAbstractUnscentedTransform extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.util.UnscentedTransformProvider`
+    public abstract class AbstractUnscentedTransform extends :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.util.UnscentedTransformProvider`
     
         Base class for unscented transform providers.
     
@@ -8568,7 +8546,7 @@ class AbstractUnscentedTransform(UnscentedTransformProvider):
 
 class JulierUnscentedTransform(AbstractUnscentedTransform):
     """
-    public classJulierUnscentedTransform extends :class:`~org.hipparchus.util.AbstractUnscentedTransform`
+    public class JulierUnscentedTransform extends :class:`~org.hipparchus.util.AbstractUnscentedTransform`
     
         Unscented transform as defined by Julier and Uhlmann.
     
@@ -8583,9 +8561,8 @@ class JulierUnscentedTransform(AbstractUnscentedTransform):
             2.2
     
         Also see:
-    
-              - "S. J. Julier and J. K. Uhlmann. A New Extension of the Kalman Filter to Nonlinear Systems. Proc. SPIE 3068, Signal
-                Processing, Sensor Fusion, and Target Recognition VI, 182 (July 28, 1997)"
+            "S. J. Julier and J. K. Uhlmann. A New Extension of the Kalman Filter to Nonlinear Systems. Proc. SPIE 3068, Signal
+            Processing, Sensor Fusion, and Target Recognition VI, 182 (July 28, 1997)"
     """
     DEFAULT_KAPPA: typing.ClassVar[float] = ...
     """
@@ -8594,9 +8571,7 @@ class JulierUnscentedTransform(AbstractUnscentedTransform):
         Default value for kappa, (0.0, see reference).
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -8627,7 +8602,7 @@ class JulierUnscentedTransform(AbstractUnscentedTransform):
 
 class MerweUnscentedTransform(AbstractUnscentedTransform):
     """
-    public classMerweUnscentedTransform extends :class:`~org.hipparchus.util.AbstractUnscentedTransform`
+    public class MerweUnscentedTransform extends :class:`~org.hipparchus.util.AbstractUnscentedTransform`
     
         Unscented transform as defined by Merwe and Wan.
     
@@ -8639,9 +8614,8 @@ class MerweUnscentedTransform(AbstractUnscentedTransform):
             2.2
     
         Also see:
-    
-              - "E. A. Wan and R. Van der Merwe, The unscented Kalman filter for nonlinear estimation, in Proc. Symp. Adaptive Syst.
-                Signal Process., Commun. Contr., Lake Louise, AB, Canada, Oct. 2000."
+            "E. A. Wan and R. Van der Merwe, The unscented Kalman filter for nonlinear estimation, in Proc. Symp. Adaptive Syst.
+            Signal Process., Commun. Contr., Lake Louise, AB, Canada, Oct. 2000."
     """
     DEFAULT_ALPHA: typing.ClassVar[float] = ...
     """
@@ -8650,9 +8624,7 @@ class MerweUnscentedTransform(AbstractUnscentedTransform):
         Default value for alpha (0.5, see reference).
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -8663,9 +8635,7 @@ class MerweUnscentedTransform(AbstractUnscentedTransform):
         Default value for beta (2.0, see reference).
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -8676,9 +8646,7 @@ class MerweUnscentedTransform(AbstractUnscentedTransform):
         Default value for kappa, (0.0, see reference).
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -8707,210 +8675,10 @@ class MerweUnscentedTransform(AbstractUnscentedTransform):
         """
         ...
 
-class OpenIntToDoubleHashMap(AbstractOpenIntHashMap, java.io.Serializable):
-    """
-    public classOpenIntToDoubleHashMap extends :class:`~org.hipparchus.util.AbstractOpenIntHashMap`
-    implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
-    
-        Open addressed map from int to double.
-    
-        This class provides a dedicated map from integers to doubles with a much smaller memory overhead than standard
-        :code:`java.util.Map`.
-    
-        This class is not synchronized. The specialized iterators returned by
-        :meth:`~org.hipparchus.util.OpenIntToDoubleHashMap.iterator` are fail-fast: they throw a
-        :code:`ConcurrentModificationException` when they detect the map has been modified during iteration.
-    
-        Also see:
-    
-              - :meth:`~serialized`
-    """
-    @typing.overload
-    def __init__(self): ...
-    @typing.overload
-    def __init__(self, double: float): ...
-    @typing.overload
-    def __init__(self, int: int): ...
-    @typing.overload
-    def __init__(self, int: int, double: float): ...
-    @typing.overload
-    def __init__(self, openIntToDoubleHashMap: 'OpenIntToDoubleHashMap'): ...
-    def equals(self, object: typing.Any) -> bool:
-        """
-        
-            Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-        
-        
-        """
-        ...
-    def get(self, int: int) -> float:
-        """
-            Get the stored value associated with the given key
-        
-            Parameters:
-                key (int): key associated with the data
-        
-            Returns:
-                data associated with the key
-        
-        
-        """
-        ...
-    def hashCode(self) -> int:
-        """
-        
-            Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-        
-        
-        """
-        ...
-    def iterator(self) -> 'OpenIntToDoubleHashMap.Iterator':
-        """
-            Get an iterator over map elements.
-        
-            The specialized iterators returned are fail-fast: they throw a :code:`ConcurrentModificationException` when they detect
-            the map has been modified during iteration.
-        
-            Returns:
-                iterator over the map elements
-        
-        
-        """
-        ...
-    def put(self, int: int, double: float) -> float:
-        """
-            Put a value associated with a key in the map.
-        
-            Parameters:
-                key (int): key to which value is associated
-                value (double): value to put in the map
-        
-            Returns:
-                previous value associated with the key
-        
-        
-        """
-        ...
-    def remove(self, int: int) -> float:
-        """
-            Remove the value associated with a key.
-        
-            Parameters:
-                key (int): key to which the value is associated
-        
-            Returns:
-                removed value
-        
-        
-        """
-        ...
-    class Iterator(org.hipparchus.util.AbstractOpenIntHashMap.BaseIterator):
-        def __init__(self, openIntToDoubleHashMap: 'OpenIntToDoubleHashMap'): ...
-        def value(self) -> float: ...
-
-_OpenIntToFieldHashMap__T = typing.TypeVar('_OpenIntToFieldHashMap__T', bound=org.hipparchus.FieldElement)  # <T>
-class OpenIntToFieldHashMap(AbstractOpenIntHashMap, java.io.Serializable, typing.Generic[_OpenIntToFieldHashMap__T]):
-    """
-    public classOpenIntToFieldHashMap<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.util.AbstractOpenIntHashMap`
-    implements :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
-    
-        Open addressed map from int to FieldElement.
-    
-        This class provides a dedicated map from integers to FieldElements with a much smaller memory overhead than standard
-        :code:`java.util.Map`.
-    
-        This class is not synchronized. The specialized iterators returned by
-        :meth:`~org.hipparchus.util.OpenIntToFieldHashMap.iterator` are fail-fast: they throw a
-        :code:`ConcurrentModificationException` when they detect the map has been modified during iteration.
-    
-        Also see:
-    
-              - :meth:`~serialized`
-    """
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_OpenIntToFieldHashMap__T]): ...
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_OpenIntToFieldHashMap__T], int: int): ...
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_OpenIntToFieldHashMap__T], int: int, t: _OpenIntToFieldHashMap__T): ...
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_OpenIntToFieldHashMap__T], t: _OpenIntToFieldHashMap__T): ...
-    @typing.overload
-    def __init__(self, openIntToFieldHashMap: 'OpenIntToFieldHashMap'[_OpenIntToFieldHashMap__T]): ...
-    def equals(self, object: typing.Any) -> bool:
-        """
-        
-            Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-        
-        
-        """
-        ...
-    def get(self, int: int) -> _OpenIntToFieldHashMap__T:
-        """
-            Get the stored value associated with the given key
-        
-            Parameters:
-                key (int): key associated with the data
-        
-            Returns:
-                data associated with the key
-        
-        
-        """
-        ...
-    def hashCode(self) -> int:
-        """
-        
-            Overrides:
-                :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-        
-        
-        """
-        ...
-    def iterator(self) -> 'OpenIntToFieldHashMap.Iterator': ...
-    def put(self, int: int, t: _OpenIntToFieldHashMap__T) -> _OpenIntToFieldHashMap__T:
-        """
-            Put a value associated with a key in the map.
-        
-            Parameters:
-                key (int): key to which value is associated
-                value (:class:`~org.hipparchus.util.OpenIntToFieldHashMap`): value to put in the map
-        
-            Returns:
-                previous value associated with the key
-        
-        
-        """
-        ...
-    def remove(self, int: int) -> _OpenIntToFieldHashMap__T:
-        """
-            Remove the value associated with a key.
-        
-            Parameters:
-                key (int): key to which the value is associated
-        
-            Returns:
-                removed value
-        
-        
-        """
-        ...
-    class Iterator(org.hipparchus.util.AbstractOpenIntHashMap.BaseIterator):
-        def __init__(self, openIntToFieldHashMap: 'OpenIntToFieldHashMap'): ...
-        def value(self) -> _OpenIntToFieldHashMap__T: ...
-
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.util")``.
 
-    AbstractOpenIntHashMap: typing.Type[AbstractOpenIntHashMap]
     AbstractUnscentedTransform: typing.Type[AbstractUnscentedTransform]
     ArithmeticUtils: typing.Type[ArithmeticUtils]
     BigReal: typing.Type[BigReal]
