@@ -15,7 +15,7 @@ import typing
 
 class AbstractCurveFitter:
     """
-    public abstract class AbstractCurveFitter extends :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract classAbstractCurveFitter extends :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Base class that contains common code for fitting parametric univariate real functions :code:`y = f(p :sub:`i` ;x)`,
         where :code:`x` is the independent variable and the :code:`p :sub:`i`` are the *parameters*.
@@ -29,7 +29,6 @@ class AbstractCurveFitter:
     
         .. code-block: java
         
-        
           ∑y :sub:`k`  - f(x :sub:`k` ) :sup:`2` ,
          
         which is actually a least-squares problem. This class contains boilerplate code for calling the
@@ -41,14 +40,16 @@ class AbstractCurveFitter:
 
 class WeightedObservedPoint(java.io.Serializable):
     """
-    public class WeightedObservedPoint extends :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classWeightedObservedPoint extends :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class is a simple container for weighted observed point in :class:`~org.hipparchus.fitting.AbstractCurveFitter`.
     
         Instances of this class are guaranteed to be immutable.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float, double3: float): ...
     def getWeight(self) -> float:
@@ -84,12 +85,14 @@ class WeightedObservedPoint(java.io.Serializable):
 
 class WeightedObservedPoints(java.io.Serializable):
     """
-    public class WeightedObservedPoints extends :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classWeightedObservedPoints extends :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Simple container for weighted observed points used in :class:`~org.hipparchus.fitting.AbstractCurveFitter` algorithms.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def __init__(self): ...
     @typing.overload
@@ -102,8 +105,11 @@ class WeightedObservedPoints(java.io.Serializable):
                 y (double): Observed value at :code:`x`. After fitting we should have :code:`f(x)` as close as possible to this value.
         
             Also see:
-                :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`, :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`,
-                :meth:`~org.hipparchus.fitting.WeightedObservedPoints.toList`
+        
+                  - :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`
+                  - :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`
+                  - :meth:`~org.hipparchus.fitting.WeightedObservedPoints.toList`
+        
         
             Adds a point to the sample.
         
@@ -113,8 +119,11 @@ class WeightedObservedPoints(java.io.Serializable):
                 y (double): Observed value at :code:`x`. After fitting we should have :code:`f(x)` as close as possible to this value.
         
             Also see:
-                :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`, :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`,
-                :meth:`~org.hipparchus.fitting.WeightedObservedPoints.toList`
+        
+                  - :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`
+                  - :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`
+                  - :meth:`~org.hipparchus.fitting.WeightedObservedPoints.toList`
+        
         
         """
         ...
@@ -129,8 +138,11 @@ class WeightedObservedPoints(java.io.Serializable):
                 observed (:class:`~org.hipparchus.fitting.WeightedObservedPoint`): Observed point to add.
         
             Also see:
-                :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`, :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`,
-                :meth:`~org.hipparchus.fitting.WeightedObservedPoints.toList`
+        
+                  - :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`
+                  - :meth:`~org.hipparchus.fitting.WeightedObservedPoints.add`
+                  - :meth:`~org.hipparchus.fitting.WeightedObservedPoints.toList`
+        
         
         
         """
@@ -145,7 +157,7 @@ class WeightedObservedPoints(java.io.Serializable):
 
 class GaussianCurveFitter(AbstractCurveFitter):
     """
-    public class GaussianCurveFitter extends :class:`~org.hipparchus.fitting.AbstractCurveFitter`
+    public classGaussianCurveFitter extends :class:`~org.hipparchus.fitting.AbstractCurveFitter`
     
         Fits points to a :class:`~org.hipparchus.fitting.https:.www.hipparchus.org.hipparchus` function.
     
@@ -161,7 +173,6 @@ class GaussianCurveFitter(AbstractCurveFitter):
         Usage example:
     
         .. code-block: java
-        
         
            WeightedObservedPoints obs = new WeightedObservedPoints();
            obs.add(4.0254623,  531026.0);
@@ -184,14 +195,16 @@ class GaussianCurveFitter(AbstractCurveFitter):
             Creates a default curve fitter. The initial guess for the parameters will be
             :class:`~org.hipparchus.fitting.GaussianCurveFitter.ParameterGuesser` computed automatically, and the maximum number of
             iterations of the optimization algorithm is set to
-            :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.html?is`.
+            :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.MAX_VALUE`.
         
             Returns:
                 a curve fitter.
         
             Also see:
-                :meth:`~org.hipparchus.fitting.GaussianCurveFitter.withStartPoint`,
-                :meth:`~org.hipparchus.fitting.GaussianCurveFitter.withMaxIterations`
+        
+                  - :meth:`~org.hipparchus.fitting.GaussianCurveFitter.withStartPoint`
+                  - :meth:`~org.hipparchus.fitting.GaussianCurveFitter.withMaxIterations`
+        
         
         
         """
@@ -228,7 +241,7 @@ class GaussianCurveFitter(AbstractCurveFitter):
 
 class HarmonicCurveFitter(AbstractCurveFitter):
     """
-    public class HarmonicCurveFitter extends :class:`~org.hipparchus.fitting.AbstractCurveFitter`
+    public classHarmonicCurveFitter extends :class:`~org.hipparchus.fitting.AbstractCurveFitter`
     
         Fits points to a :class:`~org.hipparchus.fitting.https:.www.hipparchus.org.hipparchus` function.
     
@@ -247,14 +260,16 @@ class HarmonicCurveFitter(AbstractCurveFitter):
             Creates a default curve fitter. The initial guess for the parameters will be
             :class:`~org.hipparchus.fitting.HarmonicCurveFitter.ParameterGuesser` computed automatically, and the maximum number of
             iterations of the optimization algorithm is set to
-            :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.html?is`.
+            :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.MAX_VALUE`.
         
             Returns:
                 a curve fitter.
         
             Also see:
-                :meth:`~org.hipparchus.fitting.HarmonicCurveFitter.withStartPoint`,
-                :meth:`~org.hipparchus.fitting.HarmonicCurveFitter.withMaxIterations`
+        
+                  - :meth:`~org.hipparchus.fitting.HarmonicCurveFitter.withStartPoint`
+                  - :meth:`~org.hipparchus.fitting.HarmonicCurveFitter.withMaxIterations`
+        
         
         
         """
@@ -291,7 +306,7 @@ class HarmonicCurveFitter(AbstractCurveFitter):
 
 class PolynomialCurveFitter(AbstractCurveFitter):
     """
-    public class PolynomialCurveFitter extends :class:`~org.hipparchus.fitting.AbstractCurveFitter`
+    public classPolynomialCurveFitter extends :class:`~org.hipparchus.fitting.AbstractCurveFitter`
     
         Fits points to a :class:`~org.hipparchus.fitting.https:.www.hipparchus.org.hipparchus` function.
     
@@ -305,7 +320,7 @@ class PolynomialCurveFitter(AbstractCurveFitter):
         """
             Creates a default curve fitter. Zero will be used as initial guess for the coefficients, and the maximum number of
             iterations of the optimization algorithm is set to
-            :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.html?is`.
+            :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.MAX_VALUE`.
         
             Parameters:
                 degree (int): Degree of the polynomial to be fitted.
@@ -314,8 +329,10 @@ class PolynomialCurveFitter(AbstractCurveFitter):
                 a curve fitter.
         
             Also see:
-                :meth:`~org.hipparchus.fitting.PolynomialCurveFitter.withStartPoint`,
-                :meth:`~org.hipparchus.fitting.PolynomialCurveFitter.withMaxIterations`
+        
+                  - :meth:`~org.hipparchus.fitting.PolynomialCurveFitter.withStartPoint`
+                  - :meth:`~org.hipparchus.fitting.PolynomialCurveFitter.withMaxIterations`
+        
         
         
         """
@@ -349,7 +366,7 @@ class PolynomialCurveFitter(AbstractCurveFitter):
 
 class SimpleCurveFitter(AbstractCurveFitter):
     """
-    public class SimpleCurveFitter extends :class:`~org.hipparchus.fitting.AbstractCurveFitter`
+    public classSimpleCurveFitter extends :class:`~org.hipparchus.fitting.AbstractCurveFitter`
     
         Fits points to a user-defined :class:`~org.hipparchus.fitting.https:.www.hipparchus.org.hipparchus`.
     """
@@ -357,7 +374,7 @@ class SimpleCurveFitter(AbstractCurveFitter):
     def create(parametricUnivariateFunction: org.hipparchus.analysis.ParametricUnivariateFunction, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> 'SimpleCurveFitter':
         """
             Creates a curve fitter. The maximum number of iterations of the optimization algorithm is set to
-            :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.html?is`.
+            :meth:`~org.hipparchus.fitting.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.MAX_VALUE`.
         
             Parameters:
                 f (:class:`~org.hipparchus.fitting.https:.www.hipparchus.org.hipparchus`): Function to fit.
@@ -368,8 +385,10 @@ class SimpleCurveFitter(AbstractCurveFitter):
                 a curve fitter.
         
             Also see:
-                :meth:`~org.hipparchus.fitting.SimpleCurveFitter.withStartPoint`,
-                :meth:`~org.hipparchus.fitting.SimpleCurveFitter.withMaxIterations`
+        
+                  - :meth:`~org.hipparchus.fitting.SimpleCurveFitter.withStartPoint`
+                  - :meth:`~org.hipparchus.fitting.SimpleCurveFitter.withMaxIterations`
+        
         
         
         """

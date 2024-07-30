@@ -1163,7 +1163,10 @@ class FieldGeodeticPoint(typing.Generic[_FieldGeodeticPoint__T]):
         Also see:
             :class:`~org.orekit.bodies.BodyShape`
     """
+    @typing.overload
     def __init__(self, t: _FieldGeodeticPoint__T, t2: _FieldGeodeticPoint__T, t3: _FieldGeodeticPoint__T): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldGeodeticPoint__T], geodeticPoint: 'GeodeticPoint'): ...
     def equals(self, object: typing.Any) -> bool:
         """
         

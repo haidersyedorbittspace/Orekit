@@ -16,14 +16,16 @@ import typing
 
 class AbstractIntegerDistribution(org.hipparchus.distribution.IntegerDistribution, java.io.Serializable):
     """
-    public abstract class AbstractIntegerDistribution extends :class:`~org.hipparchus.distribution.discrete.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.distribution.IntegerDistribution`, :class:`~org.hipparchus.distribution.discrete.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public abstract classAbstractIntegerDistribution extends :class:`~org.hipparchus.distribution.discrete.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.distribution.IntegerDistribution`, :class:`~org.hipparchus.distribution.discrete.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Base class for integer-valued discrete distributions.
     
         Default implementations are provided for some of the methods that do not vary from distribution to distribution.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def __init__(self): ...
     def inverseCumulativeProbability(self, double: float) -> int: ...
@@ -57,13 +59,15 @@ class AbstractIntegerDistribution(org.hipparchus.distribution.IntegerDistributio
 
 class BinomialDistribution(AbstractIntegerDistribution):
     """
-    public class BinomialDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+    public classBinomialDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
     
         Implementation of the binomial distribution.
     
         Also see:
-            `Binomial distribution (Wikipedia) <http://en.wikipedia.org/wiki/Binomial_distribution>`, `Binomial Distribution
-            (MathWorld) <http://mathworld.wolfram.com/BinomialDistribution.html>`, :meth:`~serialized`
+    
+              - `Binomial distribution (Wikipedia) <http://en.wikipedia.org/wiki/Binomial_distribution>`
+              - `Binomial Distribution (MathWorld) <http://mathworld.wolfram.com/BinomialDistribution.html>`
+              - :meth:`~serialized`
     """
     def __init__(self, int: int, double: float): ...
     def cumulativeProbability(self, int: int) -> float:
@@ -209,7 +213,7 @@ class BinomialDistribution(AbstractIntegerDistribution):
 
 class EnumeratedIntegerDistribution(AbstractIntegerDistribution):
     """
-    public class EnumeratedIntegerDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+    public classEnumeratedIntegerDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
     
         Implementation of an integer-valued :class:`~org.hipparchus.distribution.EnumeratedDistribution`.
     
@@ -219,7 +223,8 @@ class EnumeratedIntegerDistribution(AbstractIntegerDistribution):
         statistics.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, intArray: typing.Union[typing.List[int], jpype.JArray]): ...
@@ -320,13 +325,15 @@ class EnumeratedIntegerDistribution(AbstractIntegerDistribution):
 
 class GeometricDistribution(AbstractIntegerDistribution):
     """
-    public class GeometricDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+    public classGeometricDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
     
         Implementation of the geometric distribution.
     
         Also see:
-            `Geometric distribution (Wikipedia) <http://en.wikipedia.org/wiki/Geometric_distribution>`, `Geometric Distribution
-            (MathWorld) <http://mathworld.wolfram.com/GeometricDistribution.html>`, :meth:`~serialized`
+    
+              - `Geometric distribution (Wikipedia) <http://en.wikipedia.org/wiki/Geometric_distribution>`
+              - `Geometric Distribution (MathWorld) <http://mathworld.wolfram.com/GeometricDistribution.html>`
+              - :meth:`~serialized`
     """
     def __init__(self, double: float): ...
     def cumulativeProbability(self, int: int) -> float:
@@ -463,13 +470,15 @@ class GeometricDistribution(AbstractIntegerDistribution):
 
 class HypergeometricDistribution(AbstractIntegerDistribution):
     """
-    public class HypergeometricDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+    public classHypergeometricDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
     
         Implementation of the hypergeometric distribution.
     
         Also see:
-            `Hypergeometric distribution (Wikipedia) <http://en.wikipedia.org/wiki/Hypergeometric_distribution>`, `Hypergeometric
-            distribution (MathWorld) <http://mathworld.wolfram.com/HypergeometricDistribution.html>`, :meth:`~serialized`
+    
+              - `Hypergeometric distribution (Wikipedia) <http://en.wikipedia.org/wiki/Hypergeometric_distribution>`
+              - `Hypergeometric distribution (MathWorld) <http://mathworld.wolfram.com/HypergeometricDistribution.html>`
+              - :meth:`~serialized`
     """
     def __init__(self, int: int, int2: int, int3: int): ...
     def cumulativeProbability(self, int: int) -> float:
@@ -640,7 +649,7 @@ class HypergeometricDistribution(AbstractIntegerDistribution):
 
 class PascalDistribution(AbstractIntegerDistribution):
     """
-    public class PascalDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+    public classPascalDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
     
         Implementation of the Pascal distribution.
     
@@ -673,8 +682,10 @@ class PascalDistribution(AbstractIntegerDistribution):
         :code:`P(X <= k) = I(p, r, k + 1)`, where I is the regularized incomplete Beta function.
     
         Also see:
-            ` Negative binomial distribution (Wikipedia) <http://en.wikipedia.org/wiki/Negative_binomial_distribution>`, ` Negative
-            binomial distribution (MathWorld) <http://mathworld.wolfram.com/NegativeBinomialDistribution.html>`, :meth:`~serialized`
+    
+              - ` Negative binomial distribution (Wikipedia) <http://en.wikipedia.org/wiki/Negative_binomial_distribution>`
+              - ` Negative binomial distribution (MathWorld) <http://mathworld.wolfram.com/NegativeBinomialDistribution.html>`
+              - :meth:`~serialized`
     """
     def __init__(self, int: int, double: float): ...
     def cumulativeProbability(self, int: int) -> float:
@@ -821,13 +832,15 @@ class PascalDistribution(AbstractIntegerDistribution):
 
 class PoissonDistribution(AbstractIntegerDistribution):
     """
-    public class PoissonDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+    public classPoissonDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
     
         Implementation of the Poisson distribution.
     
         Also see:
-            `Poisson distribution (Wikipedia) <http://en.wikipedia.org/wiki/Poisson_distribution>`, `Poisson distribution
-            (MathWorld) <http://mathworld.wolfram.com/PoissonDistribution.html>`, :meth:`~serialized`
+    
+              - `Poisson distribution (Wikipedia) <http://en.wikipedia.org/wiki/Poisson_distribution>`
+              - `Poisson distribution (MathWorld) <http://mathworld.wolfram.com/PoissonDistribution.html>`
+              - :meth:`~serialized`
     """
     DEFAULT_MAX_ITERATIONS: typing.ClassVar[int] = ...
     """
@@ -836,7 +849,9 @@ class PoissonDistribution(AbstractIntegerDistribution):
         Default maximum number of iterations for cumulative probability calculations.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -847,7 +862,9 @@ class PoissonDistribution(AbstractIntegerDistribution):
         Default convergence criterion.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -1008,13 +1025,14 @@ class PoissonDistribution(AbstractIntegerDistribution):
 
 class UniformIntegerDistribution(AbstractIntegerDistribution):
     """
-    public class UniformIntegerDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+    public classUniformIntegerDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
     
         Implementation of the uniform integer distribution.
     
         Also see:
-            ` Uniform distribution (discrete), at Wikipedia <http://en.wikipedia.org/wiki/Uniform_distribution_(discrete)>`,
-            :meth:`~serialized`
+    
+              - ` Uniform distribution (discrete), at Wikipedia <http://en.wikipedia.org/wiki/Uniform_distribution_(discrete)>`
+              - :meth:`~serialized`
     """
     def __init__(self, int: int, int2: int): ...
     def cumulativeProbability(self, int: int) -> float:
@@ -1113,7 +1131,7 @@ class UniformIntegerDistribution(AbstractIntegerDistribution):
 
 class ZipfDistribution(AbstractIntegerDistribution):
     """
-    public class ZipfDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
+    public classZipfDistribution extends :class:`~org.hipparchus.distribution.discrete.AbstractIntegerDistribution`
     
         Implementation of the Zipf distribution.
     
@@ -1121,7 +1139,6 @@ class ZipfDistribution(AbstractIntegerDistribution):
         probability mass function is given by
     
         .. code-block: java
-        
         
            P(X = k) = H(N,s) * 1 / k^s    for k = 1,2,...,N.
          
@@ -1133,9 +1150,10 @@ class ZipfDistribution(AbstractIntegerDistribution):
     
     
         Also see:
-            :class:`~org.hipparchus.distribution.discrete.https:.en.wikipedia.org.wiki.Zipf's_law`,
-            :meth:`~org.hipparchus.distribution.discrete.https:.en.wikipedia.org.wiki.Harmonic_number#Generalized_harmonic_numbers`,
-            :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.distribution.discrete.https:.en.wikipedia.org.wiki.Zipf's_law`
+              - :meth:`~org.hipparchus.distribution.discrete.https:.en.wikipedia.org.wiki.Harmonic_number#Generalized_harmonic_numbers`
+              - :meth:`~serialized`
     """
     def __init__(self, int: int, double: float): ...
     def cumulativeProbability(self, int: int) -> float:

@@ -19,7 +19,8 @@ import typing
 
 class Max(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, org.hipparchus.stat.descriptive.AggregatableStatistic['Max'], java.io.Serializable):
     """
-    public class Max extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.rank.Max`>, :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classMax extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
+    implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.rank.Max`>, :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Returns the maximum of the available values.
     
@@ -33,7 +34,8 @@ class Max(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, 
         synchronized externally.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -155,7 +157,8 @@ class Max(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, 
 
 class Median(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, java.io.Serializable):
     """
-    public class Median extends :class:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classMedian extends :class:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic`
+    implements :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Returns the median of the available values. This is the same as the 50th percentile. See
         :class:`~org.hipparchus.stat.descriptive.rank.Percentile` for a description of the algorithm used.
@@ -165,7 +168,8 @@ class Median(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, java.i
         synchronized externally.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def __init__(self): ...
     def copy(self) -> 'Median':
@@ -276,7 +280,8 @@ class Median(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, java.i
 
 class Min(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, org.hipparchus.stat.descriptive.AggregatableStatistic['Min'], java.io.Serializable):
     """
-    public class Min extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.rank.Min`>, :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classMin extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
+    implements :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.rank.Min`>, :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Returns the minimum of the available values.
     
@@ -290,7 +295,8 @@ class Min(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, 
         synchronized externally.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -431,7 +437,8 @@ class PSquarePercentile(org.hipparchus.stat.descriptive.AbstractStorelessUnivari
 
 class Percentile(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, java.io.Serializable):
     """
-    public class Percentile extends :class:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classPercentile extends :class:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic`
+    implements :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Provides percentile computation.
     
@@ -451,7 +458,7 @@ class Percentile(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, ja
     
         To compute percentiles, the data must be at least partially ordered. Input arrays are copied and recursively partitioned
         using an ordering definition. The ordering used by :code:`Arrays.sort(double[])` is the one determined by
-        :meth:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`. This
+        :meth:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.compareTo`. This
         ordering makes :code:`Double.NaN` larger than any other value (including :code:`Double.POSITIVE_INFINITY`). Therefore,
         for example, the median (50th percentile) of :code:`{0, 1, 2, 3, 4, Double.NaN}` evaluates to :code:`2.5.`
     
@@ -474,7 +481,8 @@ class Percentile(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, ja
         synchronized externally.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -579,9 +587,11 @@ class Percentile(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, ja
                 values (double[]): data array to store (may be null to remove stored data)
         
             Also see:
-                :meth:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic.evaluate`
         
-        public void setData (double[] values, int begin, int length) throws :class:`~org.hipparchus.stat.descriptive.rank.https:.www.hipparchus.org.hipparchus`
+                  - :meth:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic.evaluate`
+        
+        
+        public void setData(double[] values, int begin, int length) throws :class:`~org.hipparchus.stat.descriptive.rank.https:.www.hipparchus.org.hipparchus`
         
             Set the data array. The input array is copied, not referenced.
         
@@ -598,7 +608,9 @@ class Percentile(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, ja
                 :class:`~org.hipparchus.stat.descriptive.rank.https:.www.hipparchus.org.hipparchus`: if values is null or the indices are not valid
         
             Also see:
-                :meth:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic.evaluate`
+        
+                  - :meth:`~org.hipparchus.stat.descriptive.AbstractUnivariateStatistic.evaluate`
+        
         
         
         """
@@ -615,7 +627,6 @@ class Percentile(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, ja
             done as follows:
         
             .. code-block: java
-            
             
                Percentile customized = new Percentile(quantile).
                                        withEstimationType(estimationType).
@@ -648,7 +659,6 @@ class Percentile(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, ja
         
             .. code-block: java
             
-            
                Percentile customized = new Percentile(quantile).
                                        withEstimationType(estimationType).
                                        withNaNStrategy(nanStrategy).
@@ -679,7 +689,6 @@ class Percentile(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, ja
             done as follows:
         
             .. code-block: java
-            
             
                Percentile customized = new Percentile(quantile).
                                        withEstimationType(estimationType).
@@ -726,7 +735,8 @@ class Percentile(org.hipparchus.stat.descriptive.AbstractUnivariateStatistic, ja
 
 class RandomPercentile(org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic, org.hipparchus.stat.descriptive.StorelessUnivariateStatistic, org.hipparchus.stat.descriptive.AggregatableStatistic['RandomPercentile'], java.io.Serializable):
     """
-    public class RandomPercentile extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic` implements :class:`~org.hipparchus.stat.descriptive.StorelessUnivariateStatistic`, :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.rank.RandomPercentile`>, :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classRandomPercentile extends :class:`~org.hipparchus.stat.descriptive.AbstractStorelessUnivariateStatistic`
+    implements :class:`~org.hipparchus.stat.descriptive.StorelessUnivariateStatistic`, :class:`~org.hipparchus.stat.descriptive.AggregatableStatistic`<:class:`~org.hipparchus.stat.descriptive.rank.RandomPercentile`>, :class:`~org.hipparchus.stat.descriptive.rank.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         A :class:`~org.hipparchus.stat.descriptive.StorelessUnivariateStatistic` estimating percentiles using the `RANDOM
         <http:/dimacs.rutgers.edu/~graham/pubs/papers/nquantiles.pdf>` Algorithm.
@@ -769,7 +779,8 @@ class RandomPercentile(org.hipparchus.stat.descriptive.AbstractStorelessUnivaria
         Note: This implementation is not thread-safe.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     DEFAULT_EPSILON: typing.ClassVar[float] = ...
     """
@@ -778,7 +789,9 @@ class RandomPercentile(org.hipparchus.stat.descriptive.AbstractStorelessUnivaria
         Default quantile estimation error setting
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -884,7 +897,9 @@ class RandomPercentile(org.hipparchus.stat.descriptive.AbstractStorelessUnivaria
                 :class:`~org.hipparchus.stat.descriptive.rank.https:.www.hipparchus.org.hipparchus`: if percentile is out of the range [0, 100]
         
             Also see:
-                :meth:`~org.hipparchus.stat.descriptive.UnivariateStatistic.evaluate`
+        
+                  - :meth:`~org.hipparchus.stat.descriptive.UnivariateStatistic.evaluate`
+        
         
         """
         ...

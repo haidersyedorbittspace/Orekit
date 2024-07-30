@@ -18,7 +18,8 @@ import typing
 _FieldPolynomialFunction__T = typing.TypeVar('_FieldPolynomialFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFunction[_FieldPolynomialFunction__T], typing.Generic[_FieldPolynomialFunction__T]):
     """
-    public class FieldPolynomialFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`<T>
+    public classFieldPolynomialFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`<T>
     
         Immutable representation of a real polynomial function with real coefficients.
     
@@ -109,7 +110,9 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
                 the value of the polynomial at the given point.
         
             Also see:
-                :meth:`~org.hipparchus.analysis.UnivariateFunction.value`
+        
+                  - :meth:`~org.hipparchus.analysis.UnivariateFunction.value`
+        
         
             Compute the value of the function for the given argument.
         
@@ -128,7 +131,9 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
                 the value of the polynomial at the given point.
         
             Also see:
-                :meth:`~org.hipparchus.analysis.UnivariateFunction.value`
+        
+                  - :meth:`~org.hipparchus.analysis.UnivariateFunction.value`
+        
         
         
         """
@@ -139,7 +144,8 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
 _FieldPolynomialSplineFunction__T = typing.TypeVar('_FieldPolynomialSplineFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivariateFunction[_FieldPolynomialSplineFunction__T], typing.Generic[_FieldPolynomialSplineFunction__T]):
     """
-    public class FieldPolynomialSplineFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`<T>
+    public classFieldPolynomialSplineFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.CalculusFieldUnivariateFunction`<T>
     
         Represents a polynomial spline function.
     
@@ -243,18 +249,62 @@ class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivari
     @typing.overload
     def value(self, t: _FieldPolynomialSplineFunction__T) -> _FieldPolynomialSplineFunction__T: ...
 
+class JacobiKey:
+    """
+    public classJacobiKey extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    
+        Class for handling Jacobi polynomials keys.
+    
+        Since:
+            3.1
+    """
+    def __init__(self, int: int, int2: int): ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+            Check if the instance represent the same key as another instance.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Parameters:
+                key (:class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): other key
+        
+            Returns:
+                true if the instance and the other key refer to the same polynomial
+        
+        
+        """
+        ...
+    def hashCode(self) -> int:
+        """
+            Get hash code.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Returns:
+                hash code
+        
+        
+        """
+        ...
+
 class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction, org.hipparchus.analysis.FieldUnivariateFunction, java.io.Serializable):
     """
-    public class PolynomialFunction extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`, :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classPolynomialFunction extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`, :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Immutable representation of a real polynomial function with real coefficients.
     
         `Horner's Method <http://mathworld.wolfram.com/HornersMethod.html>` is used to evaluate the function.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
-    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
+    def __init__(self, *double: float): ...
     def add(self, polynomialFunction: 'PolynomialFunction') -> 'PolynomialFunction':
         """
             Add a polynomial to the instance.
@@ -292,8 +342,8 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -314,8 +364,8 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
         """
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -396,8 +446,8 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
             x^2` if the negative coefficient is not the first one displayed).
         
             Overrides:
-                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a string representation of the polynomial.
@@ -427,9 +477,11 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
                 the value of the polynomial at the given point.
         
             Also see:
-                :meth:`~org.hipparchus.analysis.UnivariateFunction.value`
         
-        public <T extends :class:`~org.hipparchus.analysis.differentiation.Derivative`<T>> T value (T t) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
+                  - :meth:`~org.hipparchus.analysis.UnivariateFunction.value`
+        
+        
+        public <T extends :class:`~org.hipparchus.analysis.differentiation.Derivative`<T>> T value(T t) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
         
             Compute the value for the function.
         
@@ -447,7 +499,7 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`coefficients` is empty.
                 :class:`~org.hipparchus.exception.NullArgumentException`: if :code:`coefficients` is :code:`null`.
         
-        public <T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> T value (T t) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
+        public <T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> T value(T t) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
         
             Compute the value of the function.
         
@@ -482,7 +534,8 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
 
 class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction):
     """
-    public class PolynomialFunctionLagrangeForm extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.UnivariateFunction`
+    public classPolynomialFunctionLagrangeForm extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.UnivariateFunction`
     
         Implements the representation of a real polynomial function in ` Lagrange Form
         <http://mathworld.wolfram.com/LagrangeInterpolatingPolynomial.html>`. For reference, see **Introduction to Numerical
@@ -569,7 +622,8 @@ class PolynomialFunctionLagrangeForm(org.hipparchus.analysis.UnivariateFunction)
 
 class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction, org.hipparchus.analysis.FieldUnivariateFunction):
     """
-    public class PolynomialFunctionNewtonForm extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
+    public classPolynomialFunctionNewtonForm extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
     
         Implements the representation of a real polynomial function in Newton Form. For reference, see **Elementary Numerical
         Analysis**, ISBN 0070124477, chapter 2.
@@ -680,7 +734,8 @@ class PolynomialFunctionNewtonForm(org.hipparchus.analysis.differentiation.Univa
 
 class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction, org.hipparchus.analysis.FieldUnivariateFunction):
     """
-    public class PolynomialSplineFunction extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
+    public classPolynomialSplineFunction extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`, :class:`~org.hipparchus.analysis.FieldUnivariateFunction`
     
         Represents a polynomial spline function.
     
@@ -818,7 +873,7 @@ class PolynomialSplineFunction(org.hipparchus.analysis.differentiation.Univariat
 
 class PolynomialsUtils:
     """
-    public class PolynomialsUtils extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classPolynomialsUtils extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         A collection of static methods that operate on or return polynomials.
     """
@@ -944,7 +999,7 @@ class PolynomialsUtils:
 _SmoothStepFactory__FieldSmoothStepFunction__T = typing.TypeVar('_SmoothStepFactory__FieldSmoothStepFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class SmoothStepFactory:
     """
-    public class SmoothStepFactory extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classSmoothStepFactory extends :class:`~org.hipparchus.analysis.polynomials.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Smoothstep function factory.
     
@@ -1135,6 +1190,7 @@ class __module_protocol__(Protocol):
 
     FieldPolynomialFunction: typing.Type[FieldPolynomialFunction]
     FieldPolynomialSplineFunction: typing.Type[FieldPolynomialSplineFunction]
+    JacobiKey: typing.Type[JacobiKey]
     PolynomialFunction: typing.Type[PolynomialFunction]
     PolynomialFunctionLagrangeForm: typing.Type[PolynomialFunctionLagrangeForm]
     PolynomialFunctionNewtonForm: typing.Type[PolynomialFunctionNewtonForm]

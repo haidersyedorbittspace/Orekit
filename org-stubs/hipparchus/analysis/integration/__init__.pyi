@@ -15,7 +15,7 @@ import typing
 _FieldUnivariateIntegrator__T = typing.TypeVar('_FieldUnivariateIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldUnivariateIntegrator(typing.Generic[_FieldUnivariateIntegrator__T]):
     """
-    public interface FieldUnivariateIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>
+    public interfaceFieldUnivariateIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>
     
         Interface for univariate real integration algorithms.
     
@@ -86,7 +86,7 @@ class FieldUnivariateIntegrator(typing.Generic[_FieldUnivariateIntegrator__T]):
 
 class UnivariateIntegrator:
     """
-    public interface UnivariateIntegrator
+    public interfaceUnivariateIntegrator
     
         Interface for univariate real integration algorithms.
     """
@@ -155,7 +155,8 @@ class UnivariateIntegrator:
 _BaseAbstractFieldUnivariateIntegrator__T = typing.TypeVar('_BaseAbstractFieldUnivariateIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class BaseAbstractFieldUnivariateIntegrator(FieldUnivariateIntegrator[_BaseAbstractFieldUnivariateIntegrator__T], typing.Generic[_BaseAbstractFieldUnivariateIntegrator__T]):
     """
-    public abstract class BaseAbstractFieldUnivariateIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.integration.FieldUnivariateIntegrator`<T>
+    public abstract classBaseAbstractFieldUnivariateIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.integration.FieldUnivariateIntegrator`<T>
     
         Provide a default implementation for several generic functions.
     
@@ -169,7 +170,9 @@ class BaseAbstractFieldUnivariateIntegrator(FieldUnivariateIntegrator[_BaseAbstr
         Default absolute accuracy.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -180,7 +183,9 @@ class BaseAbstractFieldUnivariateIntegrator(FieldUnivariateIntegrator[_BaseAbstr
         Default relative accuracy.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -191,7 +196,9 @@ class BaseAbstractFieldUnivariateIntegrator(FieldUnivariateIntegrator[_BaseAbstr
         Default minimal iteration count.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -202,7 +209,9 @@ class BaseAbstractFieldUnivariateIntegrator(FieldUnivariateIntegrator[_BaseAbstr
         Default maximal iteration count.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -295,7 +304,8 @@ class BaseAbstractFieldUnivariateIntegrator(FieldUnivariateIntegrator[_BaseAbstr
 
 class BaseAbstractUnivariateIntegrator(UnivariateIntegrator):
     """
-    public abstract class BaseAbstractUnivariateIntegrator extends :class:`~org.hipparchus.analysis.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.integration.UnivariateIntegrator`
+    public abstract classBaseAbstractUnivariateIntegrator extends :class:`~org.hipparchus.analysis.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.integration.UnivariateIntegrator`
     
         Provide a default implementation for several generic functions.
     """
@@ -306,7 +316,9 @@ class BaseAbstractUnivariateIntegrator(UnivariateIntegrator):
         Default absolute accuracy.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -317,7 +329,9 @@ class BaseAbstractUnivariateIntegrator(UnivariateIntegrator):
         Default relative accuracy.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -328,7 +342,9 @@ class BaseAbstractUnivariateIntegrator(UnivariateIntegrator):
         Default minimal iteration count.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -339,7 +355,9 @@ class BaseAbstractUnivariateIntegrator(UnivariateIntegrator):
         Default maximal iteration count.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -432,7 +450,7 @@ class BaseAbstractUnivariateIntegrator(UnivariateIntegrator):
 _FieldMidPointIntegrator__T = typing.TypeVar('_FieldMidPointIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldMidPointIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldMidPointIntegrator__T], typing.Generic[_FieldMidPointIntegrator__T]):
     """
-    public class FieldMidPointIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
+    public classFieldMidPointIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
     
         Implements the ` Midpoint Rule <http://en.wikipedia.org/wiki/Midpoint_method>` for integration of real univariate
         functions. For reference, see **Numerical Mathematics**, ISBN 0387989595, chapter 9.2.
@@ -449,7 +467,9 @@ class FieldMidPointIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldMidPoi
         Maximum number of iterations for midpoint.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -463,7 +483,7 @@ class FieldMidPointIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldMidPoi
 _FieldRombergIntegrator__T = typing.TypeVar('_FieldRombergIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldRombergIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldRombergIntegrator__T], typing.Generic[_FieldRombergIntegrator__T]):
     """
-    public class FieldRombergIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
+    public classFieldRombergIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
     
         Implements the ` Romberg Algorithm <http://mathworld.wolfram.com/RombergIntegration.html>` for integration of real
         univariate functions. For reference, see **Introduction to Numerical Analysis**, ISBN 038795452X, chapter 3.
@@ -481,7 +501,9 @@ class FieldRombergIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldRomberg
         Maximal number of iterations for Romberg.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -495,7 +517,7 @@ class FieldRombergIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldRomberg
 _FieldSimpsonIntegrator__T = typing.TypeVar('_FieldSimpsonIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldSimpsonIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldSimpsonIntegrator__T], typing.Generic[_FieldSimpsonIntegrator__T]):
     """
-    public class FieldSimpsonIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
+    public classFieldSimpsonIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
     
         Implements ` Simpson's Rule <http://mathworld.wolfram.com/SimpsonsRule.html>` for integration of real univariate
         functions. For reference, see **Introduction to Numerical Analysis**, ISBN 038795452X, chapter 3.
@@ -512,7 +534,9 @@ class FieldSimpsonIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldSimpson
         Maximal number of iterations for Simpson.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -526,7 +550,7 @@ class FieldSimpsonIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldSimpson
 _FieldTrapezoidIntegrator__T = typing.TypeVar('_FieldTrapezoidIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldTrapezoidIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldTrapezoidIntegrator__T], typing.Generic[_FieldTrapezoidIntegrator__T]):
     """
-    public class FieldTrapezoidIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
+    public classFieldTrapezoidIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
     
         Implements the ` Trapezoid Rule <http://mathworld.wolfram.com/TrapezoidalRule.html>` for integration of real univariate
         functions. For reference, see **Introduction to Numerical Analysis**, ISBN 038795452X, chapter 3.
@@ -543,7 +567,9 @@ class FieldTrapezoidIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldTrape
         Maximum number of iterations for trapezoid.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -557,7 +583,7 @@ class FieldTrapezoidIntegrator(BaseAbstractFieldUnivariateIntegrator[_FieldTrape
 _IterativeLegendreFieldGaussIntegrator__T = typing.TypeVar('_IterativeLegendreFieldGaussIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class IterativeLegendreFieldGaussIntegrator(BaseAbstractFieldUnivariateIntegrator[_IterativeLegendreFieldGaussIntegrator__T], typing.Generic[_IterativeLegendreFieldGaussIntegrator__T]):
     """
-    public class IterativeLegendreFieldGaussIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
+    public classIterativeLegendreFieldGaussIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.BaseAbstractFieldUnivariateIntegrator`<T>
     
         This algorithm divides the integration interval into equally-sized sub-interval and on each of them performs a `
         Legendre-Gauss <http://mathworld.wolfram.com/Legendre-GaussQuadrature.html>` quadrature. Because of its *non-adaptive*
@@ -579,7 +605,7 @@ class IterativeLegendreFieldGaussIntegrator(BaseAbstractFieldUnivariateIntegrato
 
 class IterativeLegendreGaussIntegrator(BaseAbstractUnivariateIntegrator):
     """
-    public class IterativeLegendreGaussIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
+    public classIterativeLegendreGaussIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
     
         This algorithm divides the integration interval into equally-sized sub-interval and on each of them performs a `
         Legendre-Gauss <http://mathworld.wolfram.com/Legendre-GaussQuadrature.html>` quadrature. Because of its *non-adaptive*
@@ -598,7 +624,7 @@ class IterativeLegendreGaussIntegrator(BaseAbstractUnivariateIntegrator):
 
 class MidPointIntegrator(BaseAbstractUnivariateIntegrator):
     """
-    public class MidPointIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
+    public classMidPointIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
     
         Implements the ` Midpoint Rule <http://en.wikipedia.org/wiki/Midpoint_method>` for integration of real univariate
         functions. For reference, see **Numerical Mathematics**, ISBN 0387989595, chapter 9.2.
@@ -612,7 +638,9 @@ class MidPointIntegrator(BaseAbstractUnivariateIntegrator):
         Maximum number of iterations for midpoint.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -625,7 +653,7 @@ class MidPointIntegrator(BaseAbstractUnivariateIntegrator):
 
 class RombergIntegrator(BaseAbstractUnivariateIntegrator):
     """
-    public class RombergIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
+    public classRombergIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
     
         Implements the ` Romberg Algorithm <http://mathworld.wolfram.com/RombergIntegration.html>` for integration of real
         univariate functions. For reference, see **Introduction to Numerical Analysis**, ISBN 038795452X, chapter 3.
@@ -640,7 +668,9 @@ class RombergIntegrator(BaseAbstractUnivariateIntegrator):
         Maximal number of iterations for Romberg.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -653,7 +683,7 @@ class RombergIntegrator(BaseAbstractUnivariateIntegrator):
 
 class SimpsonIntegrator(BaseAbstractUnivariateIntegrator):
     """
-    public class SimpsonIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
+    public classSimpsonIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
     
         Implements ` Simpson's Rule <http://mathworld.wolfram.com/SimpsonsRule.html>` for integration of real univariate
         functions. For reference, see **Introduction to Numerical Analysis**, ISBN 038795452X, chapter 3.
@@ -667,7 +697,9 @@ class SimpsonIntegrator(BaseAbstractUnivariateIntegrator):
         Maximal number of iterations for Simpson.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -680,7 +712,7 @@ class SimpsonIntegrator(BaseAbstractUnivariateIntegrator):
 
 class TrapezoidIntegrator(BaseAbstractUnivariateIntegrator):
     """
-    public class TrapezoidIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
+    public classTrapezoidIntegrator extends :class:`~org.hipparchus.analysis.integration.BaseAbstractUnivariateIntegrator`
     
         Implements the ` Trapezoid Rule <http://mathworld.wolfram.com/TrapezoidalRule.html>` for integration of real univariate
         functions. For reference, see **Introduction to Numerical Analysis**, ISBN 038795452X, chapter 3.
@@ -694,7 +726,9 @@ class TrapezoidIntegrator(BaseAbstractUnivariateIntegrator):
         Maximum number of iterations for trapezoid.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """

@@ -12,6 +12,7 @@ import org.hipparchus.util
 import org.orekit.data
 import org.orekit.frames
 import org.orekit.gnss
+import org.orekit.models.earth.displacement
 import org.orekit.time
 import org.orekit.utils
 import typing
@@ -785,6 +786,23 @@ class Station:
         
         """
         ...
+    def addPsdCorrectionValidAfter(self, psdCorrection: org.orekit.models.earth.displacement.PsdCorrection, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Add a Post-Seismic Deformation entry valid after a limit date.
+        
+        
+            Using :code:`addPsdCorrectionValidAfter(entry, t)` will make :code:`entry` valid in [t, +∞[ (note the closed bracket).
+        
+            Parameters:
+                entry (:class:`~org.orekit.models.earth.displacement.PsdCorrection`): Post-Seismic Deformation entry
+                earliestValidityDate (:class:`~org.orekit.time.AbsoluteDate`): date after which the entry is valid (must be different from **all** dates already used for transitions)
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
     def addStationEccentricitiesValidAfter(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Add a station eccentricity vector entry valid after a limit date.
@@ -899,6 +917,7 @@ class Station:
         
         """
         ...
+    def getPsdTimeSpanMap(self) -> org.orekit.utils.TimeSpanMap[java.util.List[org.orekit.models.earth.displacement.PsdCorrection]]: ...
     def getSiteCode(self) -> str:
         """
             Get the site code (station identifier).

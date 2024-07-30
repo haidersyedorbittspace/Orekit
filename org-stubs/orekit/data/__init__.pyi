@@ -8,6 +8,7 @@ else:
 import java.io
 import java.lang
 import java.net
+import java.nio
 import java.util
 import java.util.regex
 import jpype
@@ -872,6 +873,28 @@ class FundamentalNutationArguments(java.io.Serializable):
         
         """
         ...
+
+class LineOrientedFilteringReader(java.io.Reader):
+    """
+    public abstract class LineOrientedFilteringReader extends :class:`~org.orekit.data.https:.docs.oracle.com.javase.8.docs.api.java.io.Reader?is`
+    
+        Base class for implementing line-oriented data filtering readers.
+    
+        This reader is intended to be used in :class:`~org.orekit.data.DataFilter`.
+    
+        Since:
+            12.1
+    """
+    def __init__(self, string: str, reader: java.io.Reader): ...
+    def close(self) -> None: ...
+    @typing.overload
+    def read(self) -> int: ...
+    @typing.overload
+    def read(self, charArray: typing.Union[typing.List[str], jpype.JArray]) -> int: ...
+    @typing.overload
+    def read(self, charBuffer: java.nio.CharBuffer) -> int: ...
+    @typing.overload
+    def read(self, charArray: typing.Union[typing.List[str], jpype.JArray], int: int, int2: int) -> int: ...
 
 class PoissonSeries:
     """
@@ -2286,6 +2309,7 @@ class __module_protocol__(Protocol):
     FundamentalNutationArguments: typing.Type[FundamentalNutationArguments]
     GzipFilter: typing.Type[GzipFilter]
     LazyLoadedDataContext: typing.Type[LazyLoadedDataContext]
+    LineOrientedFilteringReader: typing.Type[LineOrientedFilteringReader]
     NetworkCrawler: typing.Type[NetworkCrawler]
     PoissonSeries: typing.Type[PoissonSeries]
     PoissonSeriesParser: typing.Type[PoissonSeriesParser]
