@@ -5479,7 +5479,7 @@ class PositionAngleDetector(AbstractDetector['PositionAngleDetector']):
         :meth:`~org.orekit.orbits.OrbitType.CIRCULAR` orbits, or longitude argument for
         :meth:`~org.orekit.orbits.OrbitType.EQUINOCTIAL` orbits. It does not support
         :meth:`~org.orekit.orbits.OrbitType.CARTESIAN` orbits. The angles can be either
-        :meth:`~org.orekit.orbits.PositionAngleType.TRUE`, {link :meth:`~org.orekit.orbits.PositionAngleType.MEAN` or
+        :meth:`~org.orekit.orbits.PositionAngleType.TRUE`, :meth:`~org.orekit.orbits.PositionAngleType.MEAN` or
         :meth:`~org.orekit.orbits.PositionAngleType.ECCENTRIC` angles.
     
         Since:

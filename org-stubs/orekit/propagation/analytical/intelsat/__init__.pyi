@@ -187,6 +187,7 @@ class FieldIntelsatElevenElementsPropagator(org.orekit.propagation.analytical.Fi
         """
         ...
     def getGeocentricLatitudeDegrees(self) -> org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2[_FieldIntelsatElevenElementsPropagator__T]: ...
+    def getIntelsatElevenElements(self) -> FieldIntelsatElevenElements[_FieldIntelsatElevenElementsPropagator__T]: ...
     def getOrbitRadius(self) -> org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2[_FieldIntelsatElevenElementsPropagator__T]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def propagateInEcef(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntelsatElevenElementsPropagator__T]) -> org.orekit.utils.FieldPVCoordinates[_FieldIntelsatElevenElementsPropagator__T]: ...
@@ -415,6 +416,16 @@ class IntelsatElevenElementsPropagator(org.orekit.propagation.analytical.Abstrac
         
             Returns:
                 the satellite's geocentric latitude in degrees
+        
+        
+        """
+        ...
+    def getIntelsatElevenElements(self) -> IntelsatElevenElements:
+        """
+            Get the Intelsat's 11 elements used by the propagator.
+        
+            Returns:
+                the Intelsat's 11 elements used by the propagator
         
         
         """
