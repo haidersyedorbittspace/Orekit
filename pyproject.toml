@@ -39,6 +39,8 @@ forum = "https://forum.orekit.org/c/orekit-python-wrapper-usage/17"
 [project.optional-dependencies]
 tests = [
     "pytest",
+    "coverage",
+    "pytest-cov"
 ]
 
 [pytest]
