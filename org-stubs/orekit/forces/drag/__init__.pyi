@@ -30,11 +30,11 @@ class AbstractDragForceModel(org.orekit.forces.ForceModel):
             10.2
     
         Also see:
-            :class:`~org.orekit.forces.drag.DragForce`, :class:`~org.orekit.forces.drag.TimeSpanDragForce`
+            :class:`~org.orekit.forces.drag.DragForce`
     """
     def dependsOnPositionOnly(self) -> bool:
         """
-            Check if force models depends on position only.
+            Check if force model depends on position only at a given, fixed date.
         
             Specified by:
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
@@ -42,6 +42,19 @@ class AbstractDragForceModel(org.orekit.forces.ForceModel):
             Returns:
                 true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
                 attitude
+        
+        
+        """
+        ...
+    def getAtmosphere(self) -> org.orekit.models.earth.atmosphere.Atmosphere:
+        """
+            Get the atmospheric model.
+        
+            Returns:
+                atmosphere model
+        
+            Since:
+                12.1
         
         
         """
@@ -99,6 +112,21 @@ class DragSensitive:
     
     
     """
+    def dependsOnAttitudeRate(self) -> bool:
+        """
+            Check if model depends on attitude's rotation rate or acceleration at a given, fixed date. If false, it essentially
+            means that at most the attitude's rotation is used when computing the acceleration vector. The default implementation
+            returns false as common models for orbital mechanics do not.
+        
+            Returns:
+                true if force model depends on attitude derivatives
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
     _dragAcceleration_0__T = typing.TypeVar('_dragAcceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def dragAcceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_dragAcceleration_0__T], t: _dragAcceleration_0__T, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_dragAcceleration_0__T], tArray: typing.Union[typing.List[_dragAcceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_dragAcceleration_0__T]:
@@ -153,7 +181,10 @@ class DragForce(AbstractDragForceModel):
         DragCoefVector With DragCoefVector = {C :sub:`x` , C :sub:`y` , C :sub:`z` } and S given by the user through the
         interface :class:`~org.orekit.forces.drag.DragSensitive`
     """
+    @typing.overload
     def __init__(self, atmosphere: org.orekit.models.earth.atmosphere.Atmosphere, dragSensitive: DragSensitive): ...
+    @typing.overload
+    def __init__(self, atmosphere: org.orekit.models.earth.atmosphere.Atmosphere, dragSensitive: DragSensitive, boolean: bool): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
@@ -184,12 +215,14 @@ class DragForce(AbstractDragForceModel):
         
         """
         ...
-    def getAtmosphere(self) -> org.orekit.models.earth.atmosphere.Atmosphere:
+    def dependsOnAttitudeRate(self) -> bool:
         """
-            Get the atmospheric model.
+            Check if force model depends on attitude's rotation rate or acceleration at a given, fixed date. If false, it
+            essentially means that at most the attitude's rotation is used when computing the acceleration vector. The default
+            implementation returns false as common forces do not.
         
             Returns:
-                atmosphere model
+                true if force model depends on attitude derivatives
         
         
         """

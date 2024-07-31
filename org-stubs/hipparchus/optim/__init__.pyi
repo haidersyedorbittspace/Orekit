@@ -22,7 +22,7 @@ import typing
 _BaseOptimizer__P = typing.TypeVar('_BaseOptimizer__P')  # <P>
 class BaseOptimizer(typing.Generic[_BaseOptimizer__P]):
     """
-    public abstract class BaseOptimizer<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract classBaseOptimizer<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Base class for implementing optimizers. It contains the boiler-plate code for counting the number of evaluations of the
         objective function and the number of iterations of the algorithm, and storing the convergence checker. *It is not a
@@ -79,7 +79,7 @@ class BaseOptimizer(typing.Generic[_BaseOptimizer__P]):
 _ConvergenceChecker__P = typing.TypeVar('_ConvergenceChecker__P')  # <P>
 class ConvergenceChecker(typing.Generic[_ConvergenceChecker__P]):
     """
-    public interface ConvergenceChecker<P>
+    public interfaceConvergenceChecker<P>
     
         This interface specifies how to check if an optimization algorithm has converged.
     
@@ -96,8 +96,10 @@ class ConvergenceChecker(typing.Generic[_ConvergenceChecker__P]):
         at all.
     
         Also see:
-            :class:`~org.hipparchus.optim.SimplePointChecker`, :class:`~org.hipparchus.optim.SimpleValueChecker`,
-            :class:`~org.hipparchus.optim.SimpleVectorValueChecker`
+    
+              - :class:`~org.hipparchus.optim.SimplePointChecker`
+              - :class:`~org.hipparchus.optim.SimpleValueChecker`
+              - :class:`~org.hipparchus.optim.SimpleVectorValueChecker`
     """
     def converged(self, int: int, p: _ConvergenceChecker__P, p2: _ConvergenceChecker__P) -> bool:
         """
@@ -117,7 +119,8 @@ class ConvergenceChecker(typing.Generic[_ConvergenceChecker__P]):
 
 class LocalizedOptimFormats(java.lang.Enum['LocalizedOptimFormats'], org.hipparchus.exception.Localizable):
     """
-    public enum LocalizedOptimFormats extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.optim.LocalizedOptimFormats`> implements :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`
+    public enumLocalizedOptimFormats extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.optim.LocalizedOptimFormats`>
+    implements :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`
     
         Enumeration for localized messages formats used in exceptions messages.
     
@@ -138,6 +141,7 @@ class LocalizedOptimFormats(java.lang.Enum['LocalizedOptimFormats'], org.hipparc
     UNABLE_TO_PERFORM_QR_DECOMPOSITION_ON_JACOBIAN: typing.ClassVar['LocalizedOptimFormats'] = ...
     UNABLE_TO_SOLVE_SINGULAR_PROBLEM: typing.ClassVar['LocalizedOptimFormats'] = ...
     UNBOUNDED_SOLUTION: typing.ClassVar['LocalizedOptimFormats'] = ...
+    CONSTRAINTS_RANK: typing.ClassVar['LocalizedOptimFormats'] = ...
     def getLocalizedString(self, locale: java.util.Locale) -> str:
         """
         
@@ -170,14 +174,14 @@ class LocalizedOptimFormats(java.lang.Enum['LocalizedOptimFormats'], org.hipparc
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
         
         
         """
@@ -185,15 +189,7 @@ class LocalizedOptimFormats(java.lang.Enum['LocalizedOptimFormats'], org.hipparc
     @staticmethod
     def values() -> typing.MutableSequence['LocalizedOptimFormats']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            
-            for (LocalizedOptimFormats c : LocalizedOptimFormats.values())
-                System.out.println(c);
-            
+            Returns an array containing the constants of this enum type, in the order they are declared.
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -204,7 +200,7 @@ class LocalizedOptimFormats(java.lang.Enum['LocalizedOptimFormats'], org.hipparc
 
 class OptimizationData:
     """
-    public interface OptimizationData
+    public interfaceOptimizationData
     
         Marker interface. Implementations will provide functionality (optional or required) needed by the optimizers, and those
         will need to check the actual type of the arguments and perform the appropriate cast in order to access the data they
@@ -215,7 +211,7 @@ class OptimizationData:
 _OptimizationProblem__P = typing.TypeVar('_OptimizationProblem__P')  # <P>
 class OptimizationProblem(typing.Generic[_OptimizationProblem__P]):
     """
-    public interface OptimizationProblem<P>
+    public interfaceOptimizationProblem<P>
     
         Common settings for all optimization problems. Includes divergence and convergence criteria.
     """
@@ -243,13 +239,16 @@ class OptimizationProblem(typing.Generic[_OptimizationProblem__P]):
 
 class PointValuePair(org.hipparchus.util.Pair[typing.MutableSequence[float], float], java.io.Serializable):
     """
-    public class PointValuePair extends :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`<double[], :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double?is`> implements :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classPointValuePair extends :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`<double[],:class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double`>
+    implements :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class holds a point and the value of an objective function at that point.
     
         Also see:
-            :class:`~org.hipparchus.optim.PointVectorValuePair`,
-            :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.optim.PointVectorValuePair`
+              - :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], double2: float): ...
@@ -278,13 +277,16 @@ class PointValuePair(org.hipparchus.util.Pair[typing.MutableSequence[float], flo
 
 class PointVectorValuePair(org.hipparchus.util.Pair[typing.MutableSequence[float], typing.MutableSequence[float]], java.io.Serializable):
     """
-    public class PointVectorValuePair extends :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`<double[], double[]> implements :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classPointVectorValuePair extends :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`<double[],double[]>
+    implements :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class holds a point and the vectorial value of an objective function at that point.
     
         Also see:
-            :class:`~org.hipparchus.optim.PointValuePair`, :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`,
-            :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.optim.PointValuePair`
+              - :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
@@ -338,7 +340,8 @@ class PointVectorValuePair(org.hipparchus.util.Pair[typing.MutableSequence[float
 _AbstractConvergenceChecker__P = typing.TypeVar('_AbstractConvergenceChecker__P')  # <P>
 class AbstractConvergenceChecker(ConvergenceChecker[_AbstractConvergenceChecker__P], typing.Generic[_AbstractConvergenceChecker__P]):
     """
-    public abstract class AbstractConvergenceChecker<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.ConvergenceChecker`<P>
+    public abstract classAbstractConvergenceChecker<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.ConvergenceChecker`<P>
     
         Base class for all convergence checker implementations.
     """
@@ -386,7 +389,8 @@ class AbstractConvergenceChecker(ConvergenceChecker[_AbstractConvergenceChecker_
 _AbstractOptimizationProblem__P = typing.TypeVar('_AbstractOptimizationProblem__P')  # <P>
 class AbstractOptimizationProblem(OptimizationProblem[_AbstractOptimizationProblem__P], typing.Generic[_AbstractOptimizationProblem__P]):
     """
-    public abstract class AbstractOptimizationProblem<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationProblem`<P>
+    public abstract classAbstractOptimizationProblem<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.OptimizationProblem`<P>
     
         Base class for implementing optimization problems. It contains the boiler-plate code for counting the number of
         evaluations of the objective function and the number of iterations of the algorithm, and storing the convergence
@@ -425,7 +429,7 @@ class AbstractOptimizationProblem(OptimizationProblem[_AbstractOptimizationProbl
 _BaseMultivariateOptimizer__P = typing.TypeVar('_BaseMultivariateOptimizer__P')  # <P>
 class BaseMultivariateOptimizer(BaseOptimizer[_BaseMultivariateOptimizer__P], typing.Generic[_BaseMultivariateOptimizer__P]):
     """
-    public abstract class BaseMultivariateOptimizer<P> extends :class:`~org.hipparchus.optim.BaseOptimizer`<P>
+    public abstract classBaseMultivariateOptimizer<P> extends :class:`~org.hipparchus.optim.BaseOptimizer`<P>
     
         Base class for implementing optimizers for multivariate functions. It contains the boiler-plate code for initial guess
         and bounds specifications. *It is not a "user" class.*
@@ -498,7 +502,8 @@ class BaseMultivariateOptimizer(BaseOptimizer[_BaseMultivariateOptimizer__P], ty
 _ConvergenceCheckerAndMultiplexer__P = typing.TypeVar('_ConvergenceCheckerAndMultiplexer__P')  # <P>
 class ConvergenceCheckerAndMultiplexer(ConvergenceChecker[_ConvergenceCheckerAndMultiplexer__P], typing.Generic[_ConvergenceCheckerAndMultiplexer__P]):
     """
-    public class ConvergenceCheckerAndMultiplexer<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.ConvergenceChecker`<P>
+    public classConvergenceCheckerAndMultiplexer<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.ConvergenceChecker`<P>
     
         Multiplexer for :class:`~org.hipparchus.optim.ConvergenceChecker`, checking *all* the checkers converged.
     
@@ -532,7 +537,8 @@ class ConvergenceCheckerAndMultiplexer(ConvergenceChecker[_ConvergenceCheckerAnd
 _ConvergenceCheckerOrMultiplexer__P = typing.TypeVar('_ConvergenceCheckerOrMultiplexer__P')  # <P>
 class ConvergenceCheckerOrMultiplexer(ConvergenceChecker[_ConvergenceCheckerOrMultiplexer__P], typing.Generic[_ConvergenceCheckerOrMultiplexer__P]):
     """
-    public class ConvergenceCheckerOrMultiplexer<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.ConvergenceChecker`<P>
+    public classConvergenceCheckerOrMultiplexer<P> extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.ConvergenceChecker`<P>
     
         Multiplexer for :class:`~org.hipparchus.optim.ConvergenceChecker`, checking *one* of the checkers converged.
     
@@ -565,7 +571,8 @@ class ConvergenceCheckerOrMultiplexer(ConvergenceChecker[_ConvergenceCheckerOrMu
 
 class InitialGuess(OptimizationData):
     """
-    public class InitialGuess extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
+    public classInitialGuess extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Starting point (first guess) of the optimization procedure.
     
@@ -586,7 +593,8 @@ class InitialGuess(OptimizationData):
 
 class MaxEval(OptimizationData):
     """
-    public class MaxEval extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
+    public classMaxEval extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Maximum number of evaluations of the function to be optimized.
     """
@@ -608,7 +616,7 @@ class MaxEval(OptimizationData):
         
             Returns:
                 a new instance suitable for allowing
-                :meth:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.html?is` evaluations.
+                :meth:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.MAX_VALUE` evaluations.
         
         
         """
@@ -616,7 +624,8 @@ class MaxEval(OptimizationData):
 
 class MaxIter(OptimizationData):
     """
-    public class MaxIter extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
+    public classMaxIter extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Maximum number of iterations performed by an (iterative) algorithm.
     """
@@ -638,7 +647,7 @@ class MaxIter(OptimizationData):
         
             Returns:
                 a new instance suitable for allowing
-                :meth:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.html?is` evaluations.
+                :meth:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer.MAX_VALUE` evaluations.
         
         
         """
@@ -646,7 +655,8 @@ class MaxIter(OptimizationData):
 
 class SimpleBounds(OptimizationData):
     """
-    public class SimpleBounds extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
+    public classSimpleBounds extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Simple optimization constraints: lower and upper bounds. The valid range of the parameters is an interval that can be
         infinite (in one or both directions).
@@ -693,7 +703,7 @@ class SimpleBounds(OptimizationData):
 _BaseMultiStartMultivariateOptimizer__P = typing.TypeVar('_BaseMultiStartMultivariateOptimizer__P')  # <P>
 class BaseMultiStartMultivariateOptimizer(BaseMultivariateOptimizer[_BaseMultiStartMultivariateOptimizer__P], typing.Generic[_BaseMultiStartMultivariateOptimizer__P]):
     """
-    public abstract class BaseMultiStartMultivariateOptimizer<P> extends :class:`~org.hipparchus.optim.BaseMultivariateOptimizer`<P>
+    public abstract classBaseMultiStartMultivariateOptimizer<P> extends :class:`~org.hipparchus.optim.BaseMultivariateOptimizer`<P>
     
         Base class multi-start optimizer for a multivariate function.
     
@@ -782,7 +792,7 @@ class BaseMultiStartMultivariateOptimizer(BaseMultivariateOptimizer[_BaseMultiSt
 _SimplePointChecker__P = typing.TypeVar('_SimplePointChecker__P', bound=org.hipparchus.util.Pair)  # <P>
 class SimplePointChecker(AbstractConvergenceChecker[_SimplePointChecker__P], typing.Generic[_SimplePointChecker__P]):
     """
-    public class SimplePointChecker<P extends :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`<double[], ? extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`>> extends :class:`~org.hipparchus.optim.AbstractConvergenceChecker`<P>
+    public classSimplePointChecker<P extends :class:`~org.hipparchus.optim.https:.www.hipparchus.org.hipparchus`<double[],? extends :class:`~org.hipparchus.optim.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`>> extends :class:`~org.hipparchus.optim.AbstractConvergenceChecker`<P>
     
         Simple implementation of the :class:`~org.hipparchus.optim.ConvergenceChecker` interface using only point coordinates.
         Convergence is considered to have been reached if either the relative difference between each point coordinate are
@@ -827,7 +837,7 @@ class SimplePointChecker(AbstractConvergenceChecker[_SimplePointChecker__P], typ
 
 class SimpleValueChecker(AbstractConvergenceChecker[PointValuePair]):
     """
-    public class SimpleValueChecker extends :class:`~org.hipparchus.optim.AbstractConvergenceChecker`<:class:`~org.hipparchus.optim.PointValuePair`>
+    public classSimpleValueChecker extends :class:`~org.hipparchus.optim.AbstractConvergenceChecker`<:class:`~org.hipparchus.optim.PointValuePair`>
     
         Simple implementation of the :class:`~org.hipparchus.optim.ConvergenceChecker` interface using only objective function
         values. Convergence is considered to have been reached if either the relative difference between the objective function
@@ -872,7 +882,7 @@ class SimpleValueChecker(AbstractConvergenceChecker[PointValuePair]):
 
 class SimpleVectorValueChecker(AbstractConvergenceChecker[PointVectorValuePair]):
     """
-    public class SimpleVectorValueChecker extends :class:`~org.hipparchus.optim.AbstractConvergenceChecker`<:class:`~org.hipparchus.optim.PointVectorValuePair`>
+    public classSimpleVectorValueChecker extends :class:`~org.hipparchus.optim.AbstractConvergenceChecker`<:class:`~org.hipparchus.optim.PointVectorValuePair`>
     
         Simple implementation of the :class:`~org.hipparchus.optim.ConvergenceChecker` interface using only objective function
         values. Convergence is considered to have been reached if either the relative difference between the objective function

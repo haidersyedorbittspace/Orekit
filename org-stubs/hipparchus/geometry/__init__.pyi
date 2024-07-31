@@ -22,7 +22,8 @@ import typing
 
 class LocalizedGeometryFormats(java.lang.Enum['LocalizedGeometryFormats'], org.hipparchus.exception.Localizable):
     """
-    public enum LocalizedGeometryFormats extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.geometry.LocalizedGeometryFormats`> implements :class:`~org.hipparchus.geometry.https:.www.hipparchus.org.hipparchus`
+    public enumLocalizedGeometryFormats extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.geometry.LocalizedGeometryFormats`>
+    implements :class:`~org.hipparchus.geometry.https:.www.hipparchus.org.hipparchus`
     
         Enumeration for localized messages formats used in exceptions messages.
     
@@ -84,14 +85,14 @@ class LocalizedGeometryFormats(java.lang.Enum['LocalizedGeometryFormats'], org.h
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
         
         
         """
@@ -99,15 +100,7 @@ class LocalizedGeometryFormats(java.lang.Enum['LocalizedGeometryFormats'], org.h
     @staticmethod
     def values() -> typing.MutableSequence['LocalizedGeometryFormats']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            
-            for (LocalizedGeometryFormats c : LocalizedGeometryFormats.values())
-                System.out.println(c);
-            
+            Returns an array containing the constants of this enum type, in the order they are declared.
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -119,12 +112,14 @@ class LocalizedGeometryFormats(java.lang.Enum['LocalizedGeometryFormats'], org.h
 _Point__S = typing.TypeVar('_Point__S', bound='Space')  # <S>
 class Point(java.io.Serializable, typing.Generic[_Point__S]):
     """
-    public interface Point<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interfacePoint<S extends :class:`~org.hipparchus.geometry.Space`>extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This interface represents a generic geometrical point.
     
         Also see:
-            :class:`~org.hipparchus.geometry.Space`, :class:`~org.hipparchus.geometry.Vector`
+    
+              - :class:`~org.hipparchus.geometry.Space`
+              - :class:`~org.hipparchus.geometry.Vector`
     """
     def distance(self, point: 'Point'[_Point__S]) -> float: ...
     def getSpace(self) -> 'Space':
@@ -150,12 +145,13 @@ class Point(java.io.Serializable, typing.Generic[_Point__S]):
 
 class Space(java.io.Serializable):
     """
-    public interface Space extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interfaceSpaceextends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This interface represents a generic space, with affine and vectorial counterparts.
     
         Also see:
-            :class:`~org.hipparchus.geometry.Vector`
+    
+              - :class:`~org.hipparchus.geometry.Vector`
     """
     def getDimension(self) -> int:
         """
@@ -173,7 +169,7 @@ _VectorFormat__S = typing.TypeVar('_VectorFormat__S', bound=Space)  # <S>
 _VectorFormat__V = typing.TypeVar('_VectorFormat__V', bound='Vector')  # <V>
 class VectorFormat(typing.Generic[_VectorFormat__S, _VectorFormat__V]):
     """
-    public abstract class VectorFormat<S extends :class:`~org.hipparchus.geometry.Space`, V extends :class:`~org.hipparchus.geometry.Vector`<S, V>> extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract classVectorFormat<S extends :class:`~org.hipparchus.geometry.Space`,V extends :class:`~org.hipparchus.geometry.Vector`<S,V>> extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Formats a vector in components list format "{x; y; ...}".
     
@@ -186,41 +182,47 @@ class VectorFormat(typing.Generic[_VectorFormat__S, _VectorFormat__V]):
         position after parsing will be just after the closing curly brace, i.e. just before the trailing space.
     
         **Note:** using "," as a separator may interfere with the grouping separator of the default
-        :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` for the current
+        :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` for the current
         locale. Thus it is advised to use a
-        :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` instance with
-        disabled grouping in such a case.
+        :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` instance with disabled
+        grouping in such a case.
     """
     DEFAULT_PREFIX: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_PREFIX
+    public static final :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` DEFAULT_PREFIX
     
         The default prefix: "{".
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
     DEFAULT_SUFFIX: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_SUFFIX
+    public static final :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` DEFAULT_SUFFIX
     
         The default suffix: "}".
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
     DEFAULT_SEPARATOR: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DEFAULT_SEPARATOR
+    public static final :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` DEFAULT_SEPARATOR
     
         The default separator: ", ".
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -230,8 +232,8 @@ class VectorFormat(typing.Generic[_VectorFormat__S, _VectorFormat__V]):
             Formats the coordinates of a :class:`~org.hipparchus.geometry.Vector` to produce a string.
         
             Parameters:
-                toAppendTo (:class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
-                pos (:class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                toAppendTo (:class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
+                pos (:class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
                 coordinates (double...): coordinates of the object to format.
         
             Returns:
@@ -248,7 +250,7 @@ class VectorFormat(typing.Generic[_VectorFormat__S, _VectorFormat__V]):
             Get the set of locales for which point/vector formats are available.
         
             This is the same set as the
-            :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` set.
+            :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` set.
         
             Returns:
                 available point/vector format locales.
@@ -305,12 +307,14 @@ _Vector__S = typing.TypeVar('_Vector__S', bound=Space)  # <S>
 _Vector__V = typing.TypeVar('_Vector__V', bound='Vector')  # <V>
 class Vector(Point[_Vector__S], org.hipparchus.util.Blendable['Vector'[_Vector__S, _Vector__V]], typing.Generic[_Vector__S, _Vector__V]):
     """
-    public interface Vector<S extends :class:`~org.hipparchus.geometry.Space`, V extends Vector<S, V>> extends :class:`~org.hipparchus.geometry.Point`<S>, :class:`~org.hipparchus.geometry.https:.www.hipparchus.org.hipparchus`<:class:`~org.hipparchus.geometry.Vector`<S, V>>
+    public interfaceVector<S extends :class:`~org.hipparchus.geometry.Space`,V extends Vector<S,V>>extends :class:`~org.hipparchus.geometry.Point`<S>, :class:`~org.hipparchus.geometry.https:.www.hipparchus.org.hipparchus`<:class:`~org.hipparchus.geometry.Vector`<S,V>>
     
         This interface represents a generic vector in a vectorial space or a point in an affine space.
     
         Also see:
-            :class:`~org.hipparchus.geometry.Space`, :class:`~org.hipparchus.geometry.Point`
+    
+              - :class:`~org.hipparchus.geometry.Space`
+              - :class:`~org.hipparchus.geometry.Point`
     """
     @typing.overload
     def add(self, double: float, vector: 'Vector'[_Vector__S, _Vector__V]) -> _Vector__V: ...
@@ -414,7 +418,7 @@ class Vector(Point[_Vector__S], org.hipparchus.util.Blendable['Vector'[_Vector__
             Get a string representation of this vector.
         
             Parameters:
-                format (:class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`): the custom format for components
+                format (:class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`): the custom format for components
         
             Returns:
                 a string representation of this vector

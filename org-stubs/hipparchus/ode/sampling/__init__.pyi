@@ -16,7 +16,7 @@ import typing
 _FieldODEFixedStepHandler__T = typing.TypeVar('_FieldODEFixedStepHandler__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEFixedStepHandler(typing.Generic[_FieldODEFixedStepHandler__T]):
     """
-    public interface FieldODEFixedStepHandler<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>>
+    public interfaceFieldODEFixedStepHandler<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents a handler that should be called after each successful fixed step.
     
@@ -28,8 +28,10 @@ class FieldODEFixedStepHandler(typing.Generic[_FieldODEFixedStepHandler__T]):
         algorithms and it calls objects implementing this interface as necessary at fixed time steps.
     
         Also see:
-            :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`, :class:`~org.hipparchus.ode.sampling.FieldStepNormalizer`,
-            :class:`~org.hipparchus.ode.sampling.FieldODEStateInterpolator`
+    
+              - :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`
+              - :class:`~org.hipparchus.ode.sampling.FieldStepNormalizer`
+              - :class:`~org.hipparchus.ode.sampling.FieldODEStateInterpolator`
     """
     def handleStep(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEFixedStepHandler__T], boolean: bool) -> None: ...
     def init(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEFixedStepHandler__T], t: _FieldODEFixedStepHandler__T) -> None: ...
@@ -37,7 +39,7 @@ class FieldODEFixedStepHandler(typing.Generic[_FieldODEFixedStepHandler__T]):
 _FieldODEStateInterpolator__T = typing.TypeVar('_FieldODEStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEStateInterpolator(typing.Generic[_FieldODEStateInterpolator__T]):
     """
-    public interface FieldODEStateInterpolator<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>>
+    public interfaceFieldODEStateInterpolator<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents an interpolator over the last step during an ODE integration.
     
@@ -47,7 +49,9 @@ class FieldODEStateInterpolator(typing.Generic[_FieldODEStateInterpolator__T]):
         output).
     
         Also see:
-            :class:`~org.hipparchus.ode.FieldODEIntegrator`, :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`
+    
+              - :class:`~org.hipparchus.ode.FieldODEIntegrator`
+              - :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`
     """
     def getCurrentState(self) -> org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEStateInterpolator__T]: ...
     def getInterpolatedState(self, t: _FieldODEStateInterpolator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEStateInterpolator__T]: ...
@@ -102,7 +106,7 @@ class FieldODEStateInterpolator(typing.Generic[_FieldODEStateInterpolator__T]):
 _FieldODEStepHandler__T = typing.TypeVar('_FieldODEStepHandler__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEStepHandler(typing.Generic[_FieldODEStepHandler__T]):
     """
-    public interface FieldODEStepHandler<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>>
+    public interfaceFieldODEStepHandler<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents a handler that should be called after each successful step.
     
@@ -113,7 +117,9 @@ class FieldODEStepHandler(typing.Generic[_FieldODEStepHandler__T]):
         processing or output methods.
     
         Also see:
-            :class:`~org.hipparchus.ode.FieldODEIntegrator`, :class:`~org.hipparchus.ode.sampling.FieldODEStateInterpolator`
+    
+              - :class:`~org.hipparchus.ode.FieldODEIntegrator`
+              - :class:`~org.hipparchus.ode.sampling.FieldODEStateInterpolator`
     """
     def finish(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEStepHandler__T]) -> None: ...
     def handleStep(self, fieldODEStateInterpolator: FieldODEStateInterpolator[_FieldODEStepHandler__T]) -> None: ...
@@ -121,7 +127,7 @@ class FieldODEStepHandler(typing.Generic[_FieldODEStepHandler__T]):
 
 class ODEFixedStepHandler:
     """
-    public interface ODEFixedStepHandler
+    public interfaceODEFixedStepHandler
     
         This interface represents a handler that should be called after each successful fixed step.
     
@@ -133,7 +139,9 @@ class ODEFixedStepHandler:
         and it calls objects implementing this interface as necessary at fixed time steps.
     
         Also see:
-            :class:`~org.hipparchus.ode.sampling.ODEStepHandler`, :class:`~org.hipparchus.ode.sampling.StepNormalizer`
+    
+              - :class:`~org.hipparchus.ode.sampling.ODEStepHandler`
+              - :class:`~org.hipparchus.ode.sampling.StepNormalizer`
     """
     def handleStep(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, boolean: bool) -> None:
         """
@@ -165,7 +173,7 @@ class ODEFixedStepHandler:
 
 class ODEStateInterpolator(java.io.Serializable):
     """
-    public interface ODEStateInterpolator extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interfaceODEStateInterpolatorextends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This interface represents an interpolator over the last step during an ODE integration.
     
@@ -175,7 +183,9 @@ class ODEStateInterpolator(java.io.Serializable):
         output).
     
         Also see:
-            :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.sampling.ODEStepHandler`
+    
+              - :class:`~org.hipparchus.ode.ODEIntegrator`
+              - :class:`~org.hipparchus.ode.sampling.ODEStepHandler`
     """
     def getCurrentState(self) -> org.hipparchus.ode.ODEStateAndDerivative:
         """
@@ -261,7 +271,7 @@ class ODEStateInterpolator(java.io.Serializable):
 
 class ODEStepHandler:
     """
-    public interface ODEStepHandler
+    public interfaceODEStepHandler
     
         This interface represents a handler that should be called after each successful step.
     
@@ -272,7 +282,9 @@ class ODEStepHandler:
         processing or output methods.
     
         Also see:
-            :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.sampling.ODEStateInterpolator`
+    
+              - :class:`~org.hipparchus.ode.ODEIntegrator`
+              - :class:`~org.hipparchus.ode.sampling.ODEStateInterpolator`
     """
     def finish(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative) -> None:
         """
@@ -316,15 +328,17 @@ class ODEStepHandler:
 
 class StepNormalizerBounds(java.lang.Enum['StepNormalizerBounds']):
     """
-    public enum StepNormalizerBounds extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.ode.sampling.StepNormalizerBounds`>
+    public enumStepNormalizerBounds extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.ode.sampling.StepNormalizerBounds`>
     
         :class:`~org.hipparchus.ode.sampling.StepNormalizer` bounds settings. They influence whether the underlying fixed step
         size step handler is called for the first and last points. Note that if the last point coincides with a normalized
         point, then the underlying fixed step size step handler is always called, regardless of these settings.
     
         Also see:
-            :class:`~org.hipparchus.ode.sampling.FieldStepNormalizer`, :class:`~org.hipparchus.ode.sampling.StepNormalizer`,
-            :class:`~org.hipparchus.ode.sampling.StepNormalizerMode`
+    
+              - :class:`~org.hipparchus.ode.sampling.FieldStepNormalizer`
+              - :class:`~org.hipparchus.ode.sampling.StepNormalizer`
+              - :class:`~org.hipparchus.ode.sampling.StepNormalizerMode`
     """
     NEITHER: typing.ClassVar['StepNormalizerBounds'] = ...
     FIRST: typing.ClassVar['StepNormalizerBounds'] = ...
@@ -362,14 +376,14 @@ class StepNormalizerBounds(java.lang.Enum['StepNormalizerBounds']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
         
         
         """
@@ -377,15 +391,7 @@ class StepNormalizerBounds(java.lang.Enum['StepNormalizerBounds']):
     @staticmethod
     def values() -> typing.MutableSequence['StepNormalizerBounds']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            
-            for (StepNormalizerBounds c : StepNormalizerBounds.values())
-                System.out.println(c);
-            
+            Returns an array containing the constants of this enum type, in the order they are declared.
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -396,13 +402,15 @@ class StepNormalizerBounds(java.lang.Enum['StepNormalizerBounds']):
 
 class StepNormalizerMode(java.lang.Enum['StepNormalizerMode']):
     """
-    public enum StepNormalizerMode extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.ode.sampling.StepNormalizerMode`>
+    public enumStepNormalizerMode extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.ode.sampling.StepNormalizerMode`>
     
         :class:`~org.hipparchus.ode.sampling.StepNormalizer` modes. Determines how the step size is interpreted.
     
         Also see:
-            :class:`~org.hipparchus.ode.sampling.FieldStepNormalizer`, :class:`~org.hipparchus.ode.sampling.StepNormalizer`,
-            :class:`~org.hipparchus.ode.sampling.StepNormalizerBounds`
+    
+              - :class:`~org.hipparchus.ode.sampling.FieldStepNormalizer`
+              - :class:`~org.hipparchus.ode.sampling.StepNormalizer`
+              - :class:`~org.hipparchus.ode.sampling.StepNormalizerBounds`
     """
     INCREMENT: typing.ClassVar['StepNormalizerMode'] = ...
     MULTIPLES: typing.ClassVar['StepNormalizerMode'] = ...
@@ -418,14 +426,14 @@ class StepNormalizerMode(java.lang.Enum['StepNormalizerMode']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
         
         
         """
@@ -433,15 +441,7 @@ class StepNormalizerMode(java.lang.Enum['StepNormalizerMode']):
     @staticmethod
     def values() -> typing.MutableSequence['StepNormalizerMode']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            
-            for (StepNormalizerMode c : StepNormalizerMode.values())
-                System.out.println(c);
-            
+            Returns an array containing the constants of this enum type, in the order they are declared.
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -453,7 +453,8 @@ class StepNormalizerMode(java.lang.Enum['StepNormalizerMode']):
 _AbstractFieldODEStateInterpolator__T = typing.TypeVar('_AbstractFieldODEStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class AbstractFieldODEStateInterpolator(FieldODEStateInterpolator[_AbstractFieldODEStateInterpolator__T], typing.Generic[_AbstractFieldODEStateInterpolator__T]):
     """
-    public abstract class AbstractFieldODEStateInterpolator<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.sampling.FieldODEStateInterpolator`<T>
+    public abstract classAbstractFieldODEStateInterpolator<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.ode.sampling.FieldODEStateInterpolator`<T>
     
         This abstract class represents an interpolator over the last step during an ODE integration.
     
@@ -462,7 +463,9 @@ class AbstractFieldODEStateInterpolator(FieldODEStateInterpolator[_AbstractField
         output).
     
         Also see:
-            :class:`~org.hipparchus.ode.FieldODEIntegrator`, :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`
+    
+              - :class:`~org.hipparchus.ode.FieldODEIntegrator`
+              - :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`
     """
     def getCurrentState(self) -> org.hipparchus.ode.FieldODEStateAndDerivative[_AbstractFieldODEStateInterpolator__T]: ...
     def getGlobalCurrentState(self) -> org.hipparchus.ode.FieldODEStateAndDerivative[_AbstractFieldODEStateInterpolator__T]: ...
@@ -531,7 +534,8 @@ class AbstractFieldODEStateInterpolator(FieldODEStateInterpolator[_AbstractField
 
 class AbstractODEStateInterpolator(ODEStateInterpolator):
     """
-    public abstract class AbstractODEStateInterpolator extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.sampling.ODEStateInterpolator`
+    public abstract classAbstractODEStateInterpolator extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.ode.sampling.ODEStateInterpolator`
     
         This abstract class represents an interpolator over the last step during an ODE integration.
     
@@ -540,7 +544,10 @@ class AbstractODEStateInterpolator(ODEStateInterpolator):
         output).
     
         Also see:
-            :class:`~org.hipparchus.ode.ODEIntegrator`, :class:`~org.hipparchus.ode.sampling.ODEStepHandler`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.ode.ODEIntegrator`
+              - :class:`~org.hipparchus.ode.sampling.ODEStepHandler`
+              - :meth:`~serialized`
     """
     def getCurrentState(self) -> org.hipparchus.ode.ODEStateAndDerivative:
         """
@@ -681,8 +688,10 @@ class AbstractODEStateInterpolator(ODEStateInterpolator):
                 restricted version of the instance
         
             Also see:
-                :meth:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator.getPreviousState`,
-                :meth:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator.getCurrentState`
+        
+                  - :meth:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator.getPreviousState`
+                  - :meth:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator.getCurrentState`
+        
         
         
         """
@@ -691,7 +700,8 @@ class AbstractODEStateInterpolator(ODEStateInterpolator):
 _FieldStepNormalizer__T = typing.TypeVar('_FieldStepNormalizer__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldStepNormalizer(FieldODEStepHandler[_FieldStepNormalizer__T], typing.Generic[_FieldStepNormalizer__T]):
     """
-    public class FieldStepNormalizer<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`<T>
+    public classFieldStepNormalizer<T extends :class:`~org.hipparchus.ode.sampling.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`<T>
     
         This class wraps an object implementing :class:`~org.hipparchus.ode.sampling.FieldODEFixedStepHandler` into a
         :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`.
@@ -709,9 +719,11 @@ class FieldStepNormalizer(FieldODEStepHandler[_FieldStepNormalizer__T], typing.G
         time step and non-integer ratios are all allowed).
     
         Also see:
-            :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`,
-            :class:`~org.hipparchus.ode.sampling.FieldODEFixedStepHandler`,
-            :class:`~org.hipparchus.ode.sampling.StepNormalizerMode`, :class:`~org.hipparchus.ode.sampling.StepNormalizerBounds`
+    
+              - :class:`~org.hipparchus.ode.sampling.FieldODEStepHandler`
+              - :class:`~org.hipparchus.ode.sampling.FieldODEFixedStepHandler`
+              - :class:`~org.hipparchus.ode.sampling.StepNormalizerMode`
+              - :class:`~org.hipparchus.ode.sampling.StepNormalizerBounds`
     """
     @typing.overload
     def __init__(self, double: float, fieldODEFixedStepHandler: typing.Union[FieldODEFixedStepHandler[_FieldStepNormalizer__T], typing.Callable[[org.hipparchus.ode.FieldODEStateAndDerivative[org.hipparchus.CalculusFieldElement], bool], None]]): ...
@@ -727,7 +739,8 @@ class FieldStepNormalizer(FieldODEStepHandler[_FieldStepNormalizer__T], typing.G
 
 class StepNormalizer(ODEStepHandler):
     """
-    public class StepNormalizer extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.ode.sampling.ODEStepHandler`
+    public classStepNormalizer extends :class:`~org.hipparchus.ode.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.ode.sampling.ODEStepHandler`
     
         This class wraps an object implementing :class:`~org.hipparchus.ode.sampling.ODEFixedStepHandler` into a
         :class:`~org.hipparchus.ode.sampling.ODEStepHandler`.
@@ -745,8 +758,11 @@ class StepNormalizer(ODEStepHandler):
         time step and non-integer ratios are all allowed).
     
         Also see:
-            :class:`~org.hipparchus.ode.sampling.ODEStepHandler`, :class:`~org.hipparchus.ode.sampling.ODEFixedStepHandler`,
-            :class:`~org.hipparchus.ode.sampling.StepNormalizerMode`, :class:`~org.hipparchus.ode.sampling.StepNormalizerBounds`
+    
+              - :class:`~org.hipparchus.ode.sampling.ODEStepHandler`
+              - :class:`~org.hipparchus.ode.sampling.ODEFixedStepHandler`
+              - :class:`~org.hipparchus.ode.sampling.StepNormalizerMode`
+              - :class:`~org.hipparchus.ode.sampling.StepNormalizerBounds`
     """
     @typing.overload
     def __init__(self, double: float, oDEFixedStepHandler: typing.Union[ODEFixedStepHandler, typing.Callable]): ...

@@ -16,7 +16,7 @@ import typing
 
 class BracketFinder:
     """
-    public class BracketFinder extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classBracketFinder extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Provide an interval that brackets a local optimum of a function. This code is based on a Python implementation (from
         *SciPy*, module :code:`optimize.py` v0.5).
@@ -73,7 +73,9 @@ class BracketFinder:
                 the higher bound of the bracket
         
             Also see:
-                :meth:`~org.hipparchus.optim.univariate.BracketFinder.getFHi`
+        
+                  - :meth:`~org.hipparchus.optim.univariate.BracketFinder.getFHi`
+        
         
         
         """
@@ -86,7 +88,9 @@ class BracketFinder:
                 the lower bound of the bracket
         
             Also see:
-                :meth:`~org.hipparchus.optim.univariate.BracketFinder.getFLo`
+        
+                  - :meth:`~org.hipparchus.optim.univariate.BracketFinder.getFLo`
+        
         
         
         """
@@ -109,7 +113,9 @@ class BracketFinder:
                 a point in the middle of the bracket
         
             Also see:
-                :meth:`~org.hipparchus.optim.univariate.BracketFinder.getFMid`
+        
+                  - :meth:`~org.hipparchus.optim.univariate.BracketFinder.getFMid`
+        
         
         
         """
@@ -133,7 +139,8 @@ class BracketFinder:
 
 class SearchInterval(org.hipparchus.optim.OptimizationData):
     """
-    public class SearchInterval extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
+    public classSearchInterval extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Search interval and (optional) start value.
     
@@ -177,7 +184,7 @@ class SearchInterval(org.hipparchus.optim.OptimizationData):
 
 class SimpleUnivariateValueChecker(org.hipparchus.optim.AbstractConvergenceChecker['UnivariatePointValuePair']):
     """
-    public class SimpleUnivariateValueChecker extends :class:`~org.hipparchus.optim.AbstractConvergenceChecker`<:class:`~org.hipparchus.optim.univariate.UnivariatePointValuePair`>
+    public classSimpleUnivariateValueChecker extends :class:`~org.hipparchus.optim.AbstractConvergenceChecker`<:class:`~org.hipparchus.optim.univariate.UnivariatePointValuePair`>
     
         Simple implementation of the :class:`~org.hipparchus.optim.ConvergenceChecker` interface that uses only objective
         function values. Convergence is considered to have been reached if either the relative difference between the objective
@@ -223,7 +230,8 @@ class SimpleUnivariateValueChecker(org.hipparchus.optim.AbstractConvergenceCheck
 
 class UnivariateObjectiveFunction(org.hipparchus.optim.OptimizationData):
     """
-    public class UnivariateObjectiveFunction extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
+    public classUnivariateObjectiveFunction extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Scalar function to be optimized.
     """
@@ -241,7 +249,7 @@ class UnivariateObjectiveFunction(org.hipparchus.optim.OptimizationData):
 
 class UnivariateOptimizer(org.hipparchus.optim.BaseOptimizer['UnivariatePointValuePair']):
     """
-    public abstract class UnivariateOptimizer extends :class:`~org.hipparchus.optim.BaseOptimizer`<:class:`~org.hipparchus.optim.univariate.UnivariatePointValuePair`>
+    public abstract classUnivariateOptimizer extends :class:`~org.hipparchus.optim.BaseOptimizer`<:class:`~org.hipparchus.optim.univariate.UnivariatePointValuePair`>
     
         Base class for a univariate scalar function optimizer.
     """
@@ -292,12 +300,14 @@ class UnivariateOptimizer(org.hipparchus.optim.BaseOptimizer['UnivariatePointVal
 
 class UnivariatePointValuePair(java.io.Serializable):
     """
-    public class UnivariatePointValuePair extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classUnivariatePointValuePair extends :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.univariate.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class holds a point and the value of an objective function at this point. This is a simple immutable container.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float): ...
     def getPoint(self) -> float:
@@ -323,7 +333,7 @@ class UnivariatePointValuePair(java.io.Serializable):
 
 class BrentOptimizer(UnivariateOptimizer):
     """
-    public class BrentOptimizer extends :class:`~org.hipparchus.optim.univariate.UnivariateOptimizer`
+    public classBrentOptimizer extends :class:`~org.hipparchus.optim.univariate.UnivariateOptimizer`
     
         For a function defined on some interval :code:`(lo, hi)`, this class finds an approximation :code:`x` to the point at
         which the function attains its minimum. It implements Richard Brent's algorithm (from his book "Algorithms for
@@ -343,7 +353,7 @@ class BrentOptimizer(UnivariateOptimizer):
 
 class MultiStartUnivariateOptimizer(UnivariateOptimizer):
     """
-    public class MultiStartUnivariateOptimizer extends :class:`~org.hipparchus.optim.univariate.UnivariateOptimizer`
+    public classMultiStartUnivariateOptimizer extends :class:`~org.hipparchus.optim.univariate.UnivariateOptimizer`
     
         Special implementation of the :class:`~org.hipparchus.optim.univariate.UnivariateOptimizer` interface adding multi-start
         features to an existing optimizer.

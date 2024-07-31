@@ -16,7 +16,8 @@ import typing
 
 class EvaluationRmsChecker(org.hipparchus.optim.ConvergenceChecker['LeastSquaresProblem.Evaluation']):
     """
-    public class EvaluationRmsChecker extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.ConvergenceChecker`<:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation`>
+    public classEvaluationRmsChecker extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.ConvergenceChecker`<:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation`>
     
         Check if an optimization has converged based on the change in computed RMS.
     """
@@ -46,12 +47,13 @@ class EvaluationRmsChecker(org.hipparchus.optim.ConvergenceChecker['LeastSquares
 
 class LeastSquaresBuilder:
     """
-    public class LeastSquaresBuilder extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classLeastSquaresBuilder extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         A mutable builder for :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`s.
     
         Also see:
-            :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresFactory`
+    
+              - :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresFactory`
     """
     def __init__(self): ...
     def build(self) -> 'LeastSquaresProblem':
@@ -211,7 +213,7 @@ class LeastSquaresBuilder:
 
 class LeastSquaresFactory:
     """
-    public class LeastSquaresFactory extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classLeastSquaresFactory extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         A Factory for creating :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`s.
     """
@@ -298,7 +300,7 @@ class LeastSquaresFactory:
 
 class LeastSquaresProblem(org.hipparchus.optim.OptimizationProblem['LeastSquaresProblem.Evaluation']):
     """
-    public interface LeastSquaresProblem extends :class:`~org.hipparchus.optim.OptimizationProblem`<:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation`>
+    public interfaceLeastSquaresProblemextends :class:`~org.hipparchus.optim.OptimizationProblem`<:class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation`>
     
         The data necessary to define a non-linear least squares problem.
     
@@ -311,9 +313,10 @@ class LeastSquaresProblem(org.hipparchus.optim.OptimizationProblem['LeastSquares
         :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresFactory`.
     
         Also see:
-            :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresBuilder`,
-            :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresFactory`,
-            :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresAdapter`
+    
+              - :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresBuilder`
+              - :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresFactory`
+              - :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresAdapter`
     """
     def evaluate(self, realVector: org.hipparchus.linear.RealVector) -> 'LeastSquaresProblem.Evaluation':
         """
@@ -374,7 +377,7 @@ class LeastSquaresProblem(org.hipparchus.optim.OptimizationProblem['LeastSquares
 
 class MultivariateJacobianFunction:
     """
-    public interface MultivariateJacobianFunction
+    public interfaceMultivariateJacobianFunction
     
         A interface for functions that compute a vector of values and can compute their derivatives (Jacobian).
     """
@@ -382,7 +385,7 @@ class MultivariateJacobianFunction:
 
 class ParameterValidator:
     """
-    public interface ParameterValidator
+    public interfaceParameterValidator
     
         Interface for validating a set of model parameters.
     """
@@ -402,7 +405,8 @@ class ParameterValidator:
 
 class AbstractEvaluation(LeastSquaresProblem.Evaluation):
     """
-    public abstract class AbstractEvaluation extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation`
+    public abstract classAbstractEvaluation extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation`
     
         An implementation of :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation` that is
         designed for extension. All of the methods implemented here use the methods that are left unimplemented.
@@ -420,8 +424,10 @@ class AbstractEvaluation(LeastSquaresProblem.Evaluation):
                 the cost.
         
             Also see:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation.getResiduals`,
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation.getCost`
+        
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation.getResiduals`
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation.getCost`
+        
         
         
         """
@@ -439,8 +445,10 @@ class AbstractEvaluation(LeastSquaresProblem.Evaluation):
                 the cost.
         
             Also see:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation.getResiduals`,
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation.getChiSquare`
+        
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation.getResiduals`
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation.getChiSquare`
+        
         
         
         """
@@ -522,7 +530,8 @@ class AbstractEvaluation(LeastSquaresProblem.Evaluation):
 
 class LeastSquaresAdapter(LeastSquaresProblem):
     """
-    public class LeastSquaresAdapter extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
+    public classLeastSquaresAdapter extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`
     
         An adapter that delegates to another implementation of
         :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem`.
@@ -619,7 +628,7 @@ class LeastSquaresAdapter(LeastSquaresProblem):
 
 class LeastSquaresOptimizer:
     """
-    public interface LeastSquaresOptimizer
+    public interfaceLeastSquaresOptimizer
     
         An algorithm that can be applied to a non-linear least squares problem.
     """
@@ -644,7 +653,7 @@ class LeastSquaresOptimizer:
 
 class ValueAndJacobianFunction(MultivariateJacobianFunction):
     """
-    public interface ValueAndJacobianFunction extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.MultivariateJacobianFunction`
+    public interfaceValueAndJacobianFunctionextends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.MultivariateJacobianFunction`
     
         A interface for functions that compute a vector of values and can compute their derivatives (Jacobian).
     """
@@ -677,7 +686,8 @@ class ValueAndJacobianFunction(MultivariateJacobianFunction):
 
 class GaussNewtonOptimizer(LeastSquaresOptimizer):
     """
-    public class GaussNewtonOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
+    public classGaussNewtonOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
     
         Gauss-Newton least-squares solver.
     
@@ -733,8 +743,8 @@ class GaussNewtonOptimizer(LeastSquaresOptimizer):
         
             Overrides:
                 
-                meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -770,7 +780,8 @@ class GaussNewtonOptimizer(LeastSquaresOptimizer):
 
 class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
     """
-    public class LevenbergMarquardtOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
+    public classLevenbergMarquardtOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
     
         This class solves a least-squares problem using the Levenberg-Marquardt algorithm.
     
@@ -831,7 +842,9 @@ class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
                 the parameter's value.
         
             Also see:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withCostRelativeTolerance`
+        
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withCostRelativeTolerance`
+        
         
         
         """
@@ -844,7 +857,9 @@ class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
                 the parameter's value.
         
             Also see:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withInitialStepBoundFactor`
+        
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withInitialStepBoundFactor`
+        
         
         
         """
@@ -857,7 +872,9 @@ class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
                 the parameter's value.
         
             Also see:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withOrthoTolerance`
+        
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withOrthoTolerance`
+        
         
         
         """
@@ -870,7 +887,9 @@ class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
                 the parameter's value.
         
             Also see:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withParameterRelativeTolerance`
+        
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withParameterRelativeTolerance`
+        
         
         
         """
@@ -883,7 +902,9 @@ class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
                 the parameter's value.
         
             Also see:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withRankingThreshold`
+        
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LevenbergMarquardtOptimizer.withRankingThreshold`
+        
         
         
         """
@@ -977,7 +998,8 @@ class LevenbergMarquardtOptimizer(LeastSquaresOptimizer):
 
 class SequentialGaussNewtonOptimizer(LeastSquaresOptimizer):
     """
-    public class SequentialGaussNewtonOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
+    public classSequentialGaussNewtonOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresOptimizer`
     
         Sequential Gauss-Newton least-squares solver.
     
@@ -1040,8 +1062,8 @@ class SequentialGaussNewtonOptimizer(LeastSquaresOptimizer):
         
             Overrides:
                 
-                meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1068,7 +1090,9 @@ class SequentialGaussNewtonOptimizer(LeastSquaresOptimizer):
                 a new instance.
         
             Also see:
-                :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer.withAPrioriData`
+        
+                  - :meth:`~org.hipparchus.optim.nonlinear.vector.leastsquares.SequentialGaussNewtonOptimizer.withAPrioriData`
+        
         
             Configure from a priori state and covariance.
         
