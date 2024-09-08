@@ -376,6 +376,7 @@ class DSSTPropagator(org.orekit.propagation.integration.AbstractIntegratedPropag
         
         """
         ...
+    @typing.overload
     def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Reset the initial state.
@@ -390,9 +391,30 @@ class DSSTPropagator(org.orekit.propagation.integration.AbstractIntegratedPropag
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state
         
+            Reset initial state with a given propagation type.
+        
+            By default this method returns the same as :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`
+        
+            Its purpose is mostly to be derived in DSSTPropagator.
+        
+            Change parameter :meth:`~org.orekit.propagation.semianalytical.dsst.DSSTPropagator.initialIsOsculating` accordingly
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.resetInitialState` in
+                class :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
+                stateType (:class:`~org.orekit.propagation.PropagationType`): type of the new state (mean or osculating)
+        
+            Since:
+                12.1.3
+        
         
         """
         ...
+    @typing.overload
+    def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState, propagationType: org.orekit.propagation.PropagationType) -> None: ...
     def setAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Set attitude provider.
@@ -751,7 +773,10 @@ class FieldDSSTPropagator(org.orekit.propagation.integration.FieldAbstractIntegr
         
         """
         ...
+    @typing.overload
     def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldDSSTPropagator__T]) -> None: ...
+    @typing.overload
+    def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldDSSTPropagator__T], propagationType: org.orekit.propagation.PropagationType) -> None: ...
     def setAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Set attitude provider.
