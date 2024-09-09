@@ -1225,6 +1225,19 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
         
         """
         ...
+    def getOneLetterCode(self) -> str:
+        """
+            Get the one letter code.
+        
+            Returns:
+                one letter code (may be null for non-GNSS time systems)
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
     def getTimeScale(self, timeScales: org.orekit.time.TimeScales) -> org.orekit.time.TimeScale:
         """
             Get the time scale corresponding to time system.
@@ -1234,6 +1247,19 @@ class TimeSystem(java.lang.Enum['TimeSystem']):
         
             Returns:
                 the time scale corresponding to time system in the set of time scales
+        
+        
+        """
+        ...
+    def getTwoLettersCode(self) -> str:
+        """
+            Get the two letters code.
+        
+            Returns:
+                two letters code (may be null for non-GNSS time systems)
+        
+            Since:
+                12.2
         
         
         """
