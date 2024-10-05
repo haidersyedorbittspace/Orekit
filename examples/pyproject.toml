@@ -12,6 +12,8 @@ dependencies = [
     "numpy>=2.1.0",
     "matplotlib>=3.9.2",
     "cartopy>=0.23.0",
+    "czml3>=1.0.2",
+    "pip>=24.2",
     "orekit_jpype"
 ]
 
