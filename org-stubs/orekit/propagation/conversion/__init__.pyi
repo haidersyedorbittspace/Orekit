@@ -5,6 +5,7 @@ if sys.version_info >= (3, 8):
 else:
     from typing_extensions import Protocol
 
+import java.lang
 import java.util
 import jpype
 import org.hipparchus
@@ -15,6 +16,7 @@ import org.orekit.estimation.leastsquares
 import org.orekit.estimation.measurements
 import org.orekit.forces
 import org.orekit.forces.gravity.potential
+import org.orekit.forces.maneuvers
 import org.orekit.frames
 import org.orekit.orbits
 import org.orekit.propagation
@@ -46,6 +48,8 @@ class FieldODEIntegratorBuilder(typing.Generic[_FieldODEIntegratorBuilder__T]):
     def buildIntegrator(self, field: org.hipparchus.Field[_FieldODEIntegratorBuilder__T], orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_FieldODEIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldODEIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_FieldODEIntegratorBuilder__T]: ...
+    @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_FieldODEIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_FieldODEIntegratorBuilder__T]: ...
 
 class ODEIntegratorBuilder:
     """
@@ -56,6 +60,7 @@ class ODEIntegratorBuilder:
         Since:
             6.0
     """
+    @typing.overload
     def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
         """
             Build a first order integrator.
@@ -63,6 +68,19 @@ class ODEIntegratorBuilder:
             Parameters:
                 orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
                 orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
+        
+            Returns:
+                a first order integrator ready to use
+        
+        """
+        ...
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
+        """
+            Build a first order integrator. Non-orbit version.
+        
+            Parameters:
+                absolutePVCoordinates (:class:`~org.orekit.utils.AbsolutePVCoordinates`): absolute position-velocity vector
         
             Returns:
                 a first order integrator ready to use
@@ -97,9 +115,9 @@ class OsculatingToMeanElementsConverter:
         """
         ...
 
-class PropagatorBuilder:
+class PropagatorBuilder(java.lang.Cloneable):
     """
-    public interface PropagatorBuilder
+    public interface PropagatorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Cloneable?is`
     
         This interface is the top-level abstraction to build propagators for conversion.
     
@@ -133,6 +151,9 @@ class PropagatorBuilder:
         ...
     def copy(self) -> 'PropagatorBuilder':
         """
+            Deprecated.
+            as of 12.2, replaced by
+            :meth:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is`
             Create a new instance identical to this one.
         
             Returns:
@@ -335,6 +356,8 @@ class AbstractFieldIntegratorBuilder(FieldODEIntegratorBuilder[_AbstractFieldInt
     @typing.overload
     def buildIntegrator(self, field: org.hipparchus.Field[_AbstractFieldIntegratorBuilder__T], orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_AbstractFieldIntegratorBuilder__T]: ...
     @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_AbstractFieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_AbstractFieldIntegratorBuilder__T]: ...
+    @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_AbstractFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_AbstractFieldIntegratorBuilder__T]: ...
 
 class AbstractPropagatorBuilder(PropagatorBuilder):
@@ -355,6 +378,16 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
         
             Since:
                 11.1
+        
+        
+        """
+        ...
+    def clone(self) -> 'AbstractPropagatorBuilder':
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -402,6 +435,19 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
         
             Returns:
                 date of the initial orbit
+        
+        
+        """
+        ...
+    def getMass(self) -> float:
+        """
+            Get the mass.
+        
+            Returns:
+                the mass
+        
+            Since:
+                9.2
         
         
         """
@@ -539,6 +585,16 @@ class AbstractPropagatorBuilder(PropagatorBuilder):
         
         """
         ...
+    def setMass(self, double: float) -> None:
+        """
+            Set the initial mass.
+        
+            Parameters:
+                mass (double): the mass (kg)
+        
+        
+        """
+        ...
 
 class AbstractPropagatorConverter(PropagatorConverter):
     """
@@ -595,63 +651,16 @@ class AbstractPropagatorConverter(PropagatorConverter):
         """
         ...
 
-class AdamsBashforthIntegratorBuilder(ODEIntegratorBuilder):
+class AbstractVariableStepIntegratorBuilder(ODEIntegratorBuilder):
     """
-    public class AdamsBashforthIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
+    public abstract class AbstractVariableStepIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
     
-        Builder for AdamsBashforthIntegrator.
-    
-        Since:
-            6.0
-    """
-    def __init__(self, int: int, double: float, double2: float, double3: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
-        """
-            Build a first order integrator.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-        
-            Parameters:
-                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
-                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
-        
-            Returns:
-                a first order integrator ready to use
-        
-        
-        """
-        ...
-
-class AdamsMoultonIntegratorBuilder(ODEIntegratorBuilder):
-    """
-    public class AdamsMoultonIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-    
-        Builder for AdamsMoultonIntegrator.
+        Abstract class for integrator builder using variable step size.
     
         Since:
-            6.0
+            12.2
     """
-    def __init__(self, int: int, double: float, double2: float, double3: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
-        """
-            Build a first order integrator.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-        
-            Parameters:
-                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
-                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
-        
-            Returns:
-                a first order integrator ready to use
-        
-        
-        """
-        ...
+    ...
 
 class ClassicalRungeKuttaIntegratorBuilder(ODEIntegratorBuilder):
     """
@@ -663,7 +672,8 @@ class ClassicalRungeKuttaIntegratorBuilder(ODEIntegratorBuilder):
             6.0
     """
     def __init__(self, double: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
             Build a first order integrator.
         
@@ -681,64 +691,8 @@ class ClassicalRungeKuttaIntegratorBuilder(ODEIntegratorBuilder):
         
         """
         ...
-
-class DormandPrince54IntegratorBuilder(ODEIntegratorBuilder):
-    """
-    public class DormandPrince54IntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-    
-        Builder for DormandPrince54Integrator.
-    
-        Since:
-            6.0
-    """
-    def __init__(self, double: float, double2: float, double3: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
-        """
-            Build a first order integrator.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-        
-            Parameters:
-                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
-                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
-        
-            Returns:
-                a first order integrator ready to use
-        
-        
-        """
-        ...
-
-class DormandPrince853IntegratorBuilder(ODEIntegratorBuilder):
-    """
-    public class DormandPrince853IntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-    
-        Builder for DormandPrince853Integrator.
-    
-        Since:
-            6.0
-    """
-    def __init__(self, double: float, double2: float, double3: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
-        """
-            Build a first order integrator.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-        
-            Parameters:
-                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
-                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
-        
-            Returns:
-                a first order integrator ready to use
-        
-        
-        """
-        ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
 
 class EulerIntegratorBuilder(ODEIntegratorBuilder):
     """
@@ -750,7 +704,8 @@ class EulerIntegratorBuilder(ODEIntegratorBuilder):
             6.0
     """
     def __init__(self, double: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
             Build a first order integrator.
         
@@ -768,6 +723,8 @@ class EulerIntegratorBuilder(ODEIntegratorBuilder):
         
         """
         ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
 
 class GillIntegratorBuilder(ODEIntegratorBuilder):
     """
@@ -779,7 +736,8 @@ class GillIntegratorBuilder(ODEIntegratorBuilder):
             6.0
     """
     def __init__(self, double: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
             Build a first order integrator.
         
@@ -797,64 +755,8 @@ class GillIntegratorBuilder(ODEIntegratorBuilder):
         
         """
         ...
-
-class GraggBulirschStoerIntegratorBuilder(ODEIntegratorBuilder):
-    """
-    public class GraggBulirschStoerIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-    
-        Builder for GraggBulirschStoerIntegrator.
-    
-        Since:
-            6.0
-    """
-    def __init__(self, double: float, double2: float, double3: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
-        """
-            Build a first order integrator.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-        
-            Parameters:
-                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
-                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
-        
-            Returns:
-                a first order integrator ready to use
-        
-        
-        """
-        ...
-
-class HighamHall54IntegratorBuilder(ODEIntegratorBuilder):
-    """
-    public class HighamHall54IntegratorBuilder extends :class:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-    
-        Builder for HighamHall54Integrator.
-    
-        Since:
-            6.0
-    """
-    def __init__(self, double: float, double2: float, double3: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
-        """
-            Build a first order integrator.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.conversion.ODEIntegratorBuilder.buildIntegrator` in
-                interface :class:`~org.orekit.propagation.conversion.ODEIntegratorBuilder`
-        
-            Parameters:
-                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
-                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
-        
-            Returns:
-                a first order integrator ready to use
-        
-        
-        """
-        ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
 
 class LutherIntegratorBuilder(ODEIntegratorBuilder):
     """
@@ -866,7 +768,8 @@ class LutherIntegratorBuilder(ODEIntegratorBuilder):
             7.1
     """
     def __init__(self, double: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
             Build a first order integrator.
         
@@ -884,6 +787,8 @@ class LutherIntegratorBuilder(ODEIntegratorBuilder):
         
         """
         ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
 
 class MidpointIntegratorBuilder(ODEIntegratorBuilder):
     """
@@ -895,7 +800,8 @@ class MidpointIntegratorBuilder(ODEIntegratorBuilder):
             6.0
     """
     def __init__(self, double: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
             Build a first order integrator.
         
@@ -913,6 +819,8 @@ class MidpointIntegratorBuilder(ODEIntegratorBuilder):
         
         """
         ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
 
 class ThreeEighthesIntegratorBuilder(ODEIntegratorBuilder):
     """
@@ -924,7 +832,8 @@ class ThreeEighthesIntegratorBuilder(ODEIntegratorBuilder):
             6.0
     """
     def __init__(self, double: float): ...
-    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator:
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
             Build a first order integrator.
         
@@ -939,6 +848,35 @@ class ThreeEighthesIntegratorBuilder(ODEIntegratorBuilder):
             Returns:
                 a first order integrator ready to use
         
+        
+        """
+        ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
+
+class AbstractAnalyticalPropagatorBuilder(AbstractPropagatorBuilder):
+    """
+    public abstract class AbstractAnalyticalPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+    
+        Abstract class for propagator builders of analytical models (except for ephemeris i.e. interpolated ones).
+    
+        Since:
+            12.2
+    """
+    def addImpulseManeuver(self, impulseManeuver: org.orekit.forces.maneuvers.ImpulseManeuver) -> None:
+        """
+            Add impulse maneuver.
+        
+            Parameters:
+                impulseManeuver (:class:`~org.orekit.forces.maneuvers.ImpulseManeuver`): impulse maneuver
+        
+        
+        """
+        ...
+    def buildLeastSquaresModel(self, propagatorBuilderArray: typing.Union[typing.List[PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: typing.Union[org.orekit.estimation.leastsquares.ModelObserver, typing.Callable]) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
+    def clearImpulseManeuvers(self) -> None:
+        """
+            Remove all impulse maneuvers.
         
         """
         ...
@@ -959,75 +897,69 @@ class AbstractVariableStepFieldIntegratorBuilder(AbstractFieldIntegratorBuilder[
     
         Abstract class for integrator builder using variable step size.
     """
-    @typing.overload
-    def buildIntegrator(self, field: org.hipparchus.Field[_AbstractVariableStepFieldIntegratorBuilder__T], orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_AbstractVariableStepFieldIntegratorBuilder__T]: ...
-    @typing.overload
-    def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_AbstractVariableStepFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_AbstractVariableStepFieldIntegratorBuilder__T]: ...
+    ...
 
-class BrouwerLyddanePropagatorBuilder(AbstractPropagatorBuilder):
+class AdamsBashforthIntegratorBuilder(AbstractVariableStepIntegratorBuilder):
     """
-    public class BrouwerLyddanePropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+    public class AdamsBashforthIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractVariableStepIntegratorBuilder`
     
-        Builder for Brouwer-Lyddane propagator.
-    
-        By default, Brouwer-Lyddane model considers only the perturbations due to zonal harmonics. However, for low Earth
-        orbits, the magnitude of the perturbative acceleration due to atmospheric drag can be significant. Warren Phipps' 1992
-        thesis considered the atmospheric drag by time derivatives of the *mean* mean anomaly using the catch-all coefficient
-        M2. Usually, M2 is adjusted during an orbit determination process and it represents the combination of all unmodeled
-        secular along-track effects (i.e. not just the atmospheric drag). The behavior of M2 is closed to the
-        :meth:`~org.orekit.propagation.analytical.tle.TLE.getBStar` parameter for the TLE. If the value of M2 is equal to
-        :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
-        considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit type. However, the value
-        of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/s².
-    
-        To estimate the M2 parameter, it is necessary to call the
-        :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.getPropagationParametersDrivers` method as follow:
-    
-        .. code-block: java
-        
-          for (ParameterDriver driver : builder.getPropagationParametersDrivers().getDrivers()) {
-             if (BrouwerLyddanePropagator.M2_NAME.equals(driver.getName())) {
-                driver.setSelected(true);
-             }
-          }
-         
+        Builder for AdamsBashforthIntegrator.
     
         Since:
-            11.1
+            6.0
     """
     @typing.overload
-    def __init__(self, orbit: org.orekit.orbits.Orbit, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, double3: float, double4: float, double5: float, double6: float, orbitType: org.orekit.orbits.OrbitType, positionAngleType: org.orekit.orbits.PositionAngleType, double7: float, double8: float): ...
+    def __init__(self, int: int, double: float, double2: float, double3: float): ...
     @typing.overload
-    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, double2: float): ...
+    def __init__(self, int: int, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider, double2: float): ...
-    def buildLeastSquaresModel(self, propagatorBuilderArray: typing.Union[typing.List[PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: typing.Union[org.orekit.estimation.leastsquares.ModelObserver, typing.Callable]) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
-    @typing.overload
-    def buildPropagator(self) -> org.orekit.propagation.Propagator: ...
-    @typing.overload
-    def buildPropagator(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.orekit.propagation.analytical.BrouwerLyddanePropagator:
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
-            Build a propagator.
+            Build a first order integrator.
         
             Parameters:
-                normalizedParameters (double[]): normalized values for the selected parameters
+                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
+                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
         
             Returns:
-                an initialized propagator
+                a first order integrator ready to use
         
         
         """
         ...
-    def copy(self) -> 'BrouwerLyddanePropagatorBuilder':
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
+
+class AdamsMoultonIntegratorBuilder(AbstractVariableStepIntegratorBuilder):
+    """
+    public class AdamsMoultonIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractVariableStepIntegratorBuilder`
+    
+        Builder for AdamsMoultonIntegrator.
+    
+        Since:
+            6.0
+    """
+    @typing.overload
+    def __init__(self, int: int, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, int: int, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
-            Create a new instance identical to this one.
+            Build a first order integrator.
+        
+            Parameters:
+                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
+                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
         
             Returns:
-                new instance identical to this one
+                a first order integrator ready to use
         
         
         """
         ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
 
 class DSSTPropagatorBuilder(AbstractPropagatorBuilder):
     """
@@ -1073,6 +1005,7 @@ class DSSTPropagatorBuilder(AbstractPropagatorBuilder):
         ...
     def copy(self) -> 'DSSTPropagatorBuilder':
         """
+            Deprecated.
             Create a copy of a DSSTPropagatorBuilder object.
         
             Returns:
@@ -1088,16 +1021,6 @@ class DSSTPropagatorBuilder(AbstractPropagatorBuilder):
         
             Returns:
                 the integrator builder
-        
-        
-        """
-        ...
-    def getMass(self) -> float:
-        """
-            Get the mass.
-        
-            Returns:
-                the mass
         
         
         """
@@ -1136,59 +1059,68 @@ class DSSTPropagatorBuilder(AbstractPropagatorBuilder):
         ...
     @typing.overload
     def resetOrbit(self, orbit: org.orekit.orbits.Orbit, propagationType: org.orekit.propagation.PropagationType) -> None: ...
-    def setMass(self, double: float) -> None:
-        """
-            Set the initial mass.
-        
-            Parameters:
-                mass (double): the mass (kg)
-        
-        
-        """
-        ...
 
-class EcksteinHechlerPropagatorBuilder(AbstractPropagatorBuilder):
+class DormandPrince54IntegratorBuilder(AbstractVariableStepIntegratorBuilder):
     """
-    public class EcksteinHechlerPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+    public class DormandPrince54IntegratorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractVariableStepIntegratorBuilder`
     
-        Builder for Eckstein-Hechler propagator.
+        Builder for DormandPrince54Integrator.
     
         Since:
             6.0
     """
     @typing.overload
-    def __init__(self, orbit: org.orekit.orbits.Orbit, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, double3: float, double4: float, double5: float, double6: float, double7: float, orbitType: org.orekit.orbits.OrbitType, positionAngleType: org.orekit.orbits.PositionAngleType, double8: float): ...
+    def __init__(self, double: float, double2: float, double3: float): ...
     @typing.overload
-    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngleType: org.orekit.orbits.PositionAngleType, double: float): ...
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
     @typing.overload
-    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
-    def buildLeastSquaresModel(self, propagatorBuilderArray: typing.Union[typing.List[PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: typing.Union[org.orekit.estimation.leastsquares.ModelObserver, typing.Callable]) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
-    @typing.overload
-    def buildPropagator(self) -> org.orekit.propagation.Propagator: ...
-    @typing.overload
-    def buildPropagator(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.orekit.propagation.Propagator:
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
-            Build a propagator.
+            Build a first order integrator.
         
             Parameters:
-                normalizedParameters (double[]): normalized values for the selected parameters
+                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
+                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
         
             Returns:
-                an initialized propagator
+                a first order integrator ready to use
         
         
         """
         ...
-    def copy(self) -> 'EcksteinHechlerPropagatorBuilder':
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
+
+class DormandPrince853IntegratorBuilder(AbstractVariableStepIntegratorBuilder):
+    """
+    public class DormandPrince853IntegratorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractVariableStepIntegratorBuilder`
+    
+        Builder for DormandPrince853Integrator.
+    
+        Since:
+            6.0
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
         """
-            Create a new instance identical to this one.
+            Build a first order integrator.
+        
+            Parameters:
+                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
+                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
         
             Returns:
-                new instance identical to this one
+                a first order integrator ready to use
         
         
         """
         ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
 
 class EphemerisPropagatorBuilder(AbstractPropagatorBuilder):
     """
@@ -1228,6 +1160,7 @@ class EphemerisPropagatorBuilder(AbstractPropagatorBuilder):
         ...
     def copy(self) -> 'EphemerisPropagatorBuilder':
         """
+            Deprecated.
             Create a new instance identical to this one.
         
             Returns:
@@ -1248,6 +1181,68 @@ class FiniteDifferencePropagatorConverter(AbstractPropagatorConverter):
     """
     def __init__(self, propagatorBuilder: PropagatorBuilder, double: float, int: int): ...
 
+class GraggBulirschStoerIntegratorBuilder(AbstractVariableStepIntegratorBuilder):
+    """
+    public class GraggBulirschStoerIntegratorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractVariableStepIntegratorBuilder`
+    
+        Builder for GraggBulirschStoerIntegrator.
+    
+        Since:
+            6.0
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
+        """
+            Build a first order integrator.
+        
+            Parameters:
+                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
+                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
+        
+            Returns:
+                a first order integrator ready to use
+        
+        
+        """
+        ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
+
+class HighamHall54IntegratorBuilder(AbstractVariableStepIntegratorBuilder):
+    """
+    public class HighamHall54IntegratorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractVariableStepIntegratorBuilder`
+    
+        Builder for HighamHall54Integrator.
+    
+        Since:
+            6.0
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def buildIntegrator(self, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> org.hipparchus.ode.AbstractIntegrator:
+        """
+            Build a first order integrator.
+        
+            Parameters:
+                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
+                orbitType (:class:`~org.orekit.orbits.OrbitType`): orbit type to use
+        
+            Returns:
+                a first order integrator ready to use
+        
+        
+        """
+        ...
+    @typing.overload
+    def buildIntegrator(self, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractIntegrator: ...
+
 class JacobianPropagatorConverter(AbstractPropagatorConverter):
     """
     public class JacobianPropagatorConverter extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorConverter`
@@ -1258,47 +1253,6 @@ class JacobianPropagatorConverter(AbstractPropagatorConverter):
             6.0
     """
     def __init__(self, numericalPropagatorBuilder: 'NumericalPropagatorBuilder', double: float, int: int): ...
-
-class KeplerianPropagatorBuilder(AbstractPropagatorBuilder):
-    """
-    public class KeplerianPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
-    
-        Builder for Keplerian propagator.
-    
-        Since:
-            6.0
-    """
-    @typing.overload
-    def __init__(self, orbit: org.orekit.orbits.Orbit, positionAngleType: org.orekit.orbits.PositionAngleType, double: float): ...
-    @typing.overload
-    def __init__(self, orbit: org.orekit.orbits.Orbit, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
-    def buildLeastSquaresModel(self, propagatorBuilderArray: typing.Union[typing.List[PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: typing.Union[org.orekit.estimation.leastsquares.ModelObserver, typing.Callable]) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
-    @typing.overload
-    def buildPropagator(self) -> org.orekit.propagation.Propagator: ...
-    @typing.overload
-    def buildPropagator(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.orekit.propagation.Propagator:
-        """
-            Build a propagator.
-        
-            Parameters:
-                normalizedParameters (double[]): normalized values for the selected parameters
-        
-            Returns:
-                an initialized propagator
-        
-        
-        """
-        ...
-    def copy(self) -> 'KeplerianPropagatorBuilder':
-        """
-            Create a new instance identical to this one.
-        
-            Returns:
-                new instance identical to this one
-        
-        
-        """
-        ...
 
 class NumericalPropagatorBuilder(AbstractPropagatorBuilder):
     """
@@ -1325,6 +1279,19 @@ class NumericalPropagatorBuilder(AbstractPropagatorBuilder):
         
         """
         ...
+    def addImpulseManeuver(self, impulseManeuver: org.orekit.forces.maneuvers.ImpulseManeuver) -> None:
+        """
+            Add impulse maneuver.
+        
+            Parameters:
+                impulseManeuver (:class:`~org.orekit.forces.maneuvers.ImpulseManeuver`): impulse maneuver
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
     def buildLeastSquaresModel(self, propagatorBuilderArray: typing.Union[typing.List[PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: typing.Union[org.orekit.estimation.leastsquares.ModelObserver, typing.Callable]) -> org.orekit.estimation.leastsquares.BatchLSModel: ...
     @typing.overload
     def buildPropagator(self) -> org.orekit.propagation.Propagator: ...
@@ -1342,8 +1309,19 @@ class NumericalPropagatorBuilder(AbstractPropagatorBuilder):
         
         """
         ...
+    def clearImpulseManeuvers(self) -> None:
+        """
+            Remove all impulse maneuvers.
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
     def copy(self) -> 'NumericalPropagatorBuilder':
         """
+            Deprecated.
             Create a copy of a NumericalPropagatorBuilder object.
         
             Returns:
@@ -1366,48 +1344,57 @@ class NumericalPropagatorBuilder(AbstractPropagatorBuilder):
         
         """
         ...
-    def getMass(self) -> float:
-        """
-            Get the mass.
-        
-            Returns:
-                the mass
-        
-            Since:
-                9.2
-        
-        
-        """
-        ...
-    def setMass(self, double: float) -> None:
-        """
-            Set the initial mass.
-        
-            Parameters:
-                mass (double): the mass (kg)
-        
-        
-        """
-        ...
 
-class TLEPropagatorBuilder(AbstractPropagatorBuilder):
+_AbstractLimitedVariableStepFieldIntegratorBuilder__T = typing.TypeVar('_AbstractLimitedVariableStepFieldIntegratorBuilder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class AbstractLimitedVariableStepFieldIntegratorBuilder(AbstractVariableStepFieldIntegratorBuilder[_AbstractLimitedVariableStepFieldIntegratorBuilder__T], typing.Generic[_AbstractLimitedVariableStepFieldIntegratorBuilder__T]):
     """
-    public class TLEPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+    public abstract class AbstractLimitedVariableStepFieldIntegratorBuilder<T extends :class:`~org.orekit.propagation.conversion.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.conversion.AbstractVariableStepFieldIntegratorBuilder`<T>
     
-        Builder for TLEPropagator.
+        Abstract class for integrator using a limited number of variable steps.
+    """
+    ...
+
+class BrouwerLyddanePropagatorBuilder(AbstractAnalyticalPropagatorBuilder):
+    """
+    public class BrouwerLyddanePropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractAnalyticalPropagatorBuilder`
+    
+        Builder for Brouwer-Lyddane propagator.
+    
+        By default, Brouwer-Lyddane model considers only the perturbations due to zonal harmonics. However, for low Earth
+        orbits, the magnitude of the perturbative acceleration due to atmospheric drag can be significant. Warren Phipps' 1992
+        thesis considered the atmospheric drag by time derivatives of the *mean* mean anomaly using the catch-all coefficient
+        M2. Usually, M2 is adjusted during an orbit determination process and it represents the combination of all unmodeled
+        secular along-track effects (i.e. not just the atmospheric drag). The behavior of M2 is closed to the
+        :meth:`~org.orekit.propagation.analytical.tle.TLE.getBStar` parameter for the TLE. If the value of M2 is equal to
+        :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
+        considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit type. However, the value
+        of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/s².
+    
+        To estimate the M2 parameter, it is necessary to call the
+        :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.getPropagationParametersDrivers` method as follow:
+    
+        .. code-block: java
+        
+          for (ParameterDriver driver : builder.getPropagationParametersDrivers().getDrivers()) {
+             if (BrouwerLyddanePropagator.M2_NAME.equals(driver.getName())) {
+                driver.setSelected(true);
+             }
+          }
+         
     
         Since:
-            6.0
+            11.1
     """
     @typing.overload
-    def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, dataContext: org.orekit.data.DataContext, tleGenerationAlgorithm: org.orekit.propagation.analytical.tle.generation.TleGenerationAlgorithm): ...
+    def __init__(self, orbit: org.orekit.orbits.Orbit, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, double3: float, double4: float, double5: float, double6: float, orbitType: org.orekit.orbits.OrbitType, positionAngleType: org.orekit.orbits.PositionAngleType, double7: float, double8: float): ...
     @typing.overload
-    def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, tleGenerationAlgorithm: org.orekit.propagation.analytical.tle.generation.TleGenerationAlgorithm): ...
-    def buildLeastSquaresModel(self, propagatorBuilderArray: typing.Union[typing.List[PropagatorBuilder], jpype.JArray], list: java.util.List[org.orekit.estimation.measurements.ObservedMeasurement[typing.Any]], parameterDriversList: org.orekit.utils.ParameterDriversList, modelObserver: typing.Union[org.orekit.estimation.leastsquares.ModelObserver, typing.Callable]) -> org.orekit.estimation.leastsquares.AbstractBatchLSModel: ...
+    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, double2: float): ...
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider, double2: float): ...
     @typing.overload
     def buildPropagator(self) -> org.orekit.propagation.Propagator: ...
     @typing.overload
-    def buildPropagator(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.orekit.propagation.analytical.tle.TLEPropagator:
+    def buildPropagator(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.orekit.propagation.analytical.BrouwerLyddanePropagator:
         """
             Build a propagator.
         
@@ -1420,8 +1407,9 @@ class TLEPropagatorBuilder(AbstractPropagatorBuilder):
         
         """
         ...
-    def copy(self) -> 'TLEPropagatorBuilder':
+    def copy(self) -> 'BrouwerLyddanePropagatorBuilder':
         """
+            Deprecated.
             Create a new instance identical to this one.
         
             Returns:
@@ -1430,25 +1418,22 @@ class TLEPropagatorBuilder(AbstractPropagatorBuilder):
         
         """
         ...
-    def getTemplateTLE(self) -> org.orekit.propagation.analytical.tle.TLE:
+    def getM2Value(self) -> float:
         """
-            Getter for the template TLE.
+            Get the value of the M2 parameter.
+        
+            M2 represents the combination of all unmodeled secular along-track effects (e.g. drag). It is usually fitted during an
+            orbit determination.
         
             Returns:
-                the template TLE
+                the value of the M2 parameter
+        
+            Since:
+                12.2
         
         
         """
         ...
-
-_AbstractLimitedVariableStepFieldIntegratorBuilder__T = typing.TypeVar('_AbstractLimitedVariableStepFieldIntegratorBuilder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class AbstractLimitedVariableStepFieldIntegratorBuilder(AbstractVariableStepFieldIntegratorBuilder[_AbstractLimitedVariableStepFieldIntegratorBuilder__T], typing.Generic[_AbstractLimitedVariableStepFieldIntegratorBuilder__T]):
-    """
-    public abstract class AbstractLimitedVariableStepFieldIntegratorBuilder<T extends :class:`~org.orekit.propagation.conversion.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.conversion.AbstractVariableStepFieldIntegratorBuilder`<T>
-    
-        Abstract class for integrator using a limited number of variable steps.
-    """
-    ...
 
 _ClassicalRungeKuttaFieldIntegratorBuilder__T = typing.TypeVar('_ClassicalRungeKuttaFieldIntegratorBuilder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class ClassicalRungeKuttaFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilder[_ClassicalRungeKuttaFieldIntegratorBuilder__T], typing.Generic[_ClassicalRungeKuttaFieldIntegratorBuilder__T]):
@@ -1465,6 +1450,8 @@ class ClassicalRungeKuttaFieldIntegratorBuilder(AbstractFixedStepFieldIntegrator
     @typing.overload
     def __init__(self, t: _ClassicalRungeKuttaFieldIntegratorBuilder__T): ...
     @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_ClassicalRungeKuttaFieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_ClassicalRungeKuttaFieldIntegratorBuilder__T]: ...
+    @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_ClassicalRungeKuttaFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_ClassicalRungeKuttaFieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, field: org.hipparchus.Field[_ClassicalRungeKuttaFieldIntegratorBuilder__T], orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_ClassicalRungeKuttaFieldIntegratorBuilder__T]: ...
@@ -1479,7 +1466,12 @@ class DormandPrince54FieldIntegratorBuilder(AbstractVariableStepFieldIntegratorB
         Since:
             12.0
     """
+    @typing.overload
     def __init__(self, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_DormandPrince54FieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_DormandPrince54FieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_DormandPrince54FieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_DormandPrince54FieldIntegratorBuilder__T]: ...
     @typing.overload
@@ -1495,11 +1487,59 @@ class DormandPrince853FieldIntegratorBuilder(AbstractVariableStepFieldIntegrator
         Since:
             12.0
     """
+    @typing.overload
     def __init__(self, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_DormandPrince853FieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_DormandPrince853FieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_DormandPrince853FieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_DormandPrince853FieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, field: org.hipparchus.Field[_DormandPrince853FieldIntegratorBuilder__T], orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_DormandPrince853FieldIntegratorBuilder__T]: ...
+
+class EcksteinHechlerPropagatorBuilder(AbstractAnalyticalPropagatorBuilder):
+    """
+    public class EcksteinHechlerPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractAnalyticalPropagatorBuilder`
+    
+        Builder for Eckstein-Hechler propagator.
+    
+        Since:
+            6.0
+    """
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, double3: float, double4: float, double5: float, double6: float, double7: float, orbitType: org.orekit.orbits.OrbitType, positionAngleType: org.orekit.orbits.PositionAngleType, double8: float): ...
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngleType: org.orekit.orbits.PositionAngleType, double: float): ...
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
+    @typing.overload
+    def buildPropagator(self) -> org.orekit.propagation.Propagator: ...
+    @typing.overload
+    def buildPropagator(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.orekit.propagation.Propagator:
+        """
+            Build a propagator.
+        
+            Parameters:
+                normalizedParameters (double[]): normalized values for the selected parameters
+        
+            Returns:
+                an initialized propagator
+        
+        
+        """
+        ...
+    def copy(self) -> 'EcksteinHechlerPropagatorBuilder':
+        """
+            Deprecated.
+            Create a new instance identical to this one.
+        
+            Returns:
+                new instance identical to this one
+        
+        
+        """
+        ...
 
 _EulerFieldIntegratorBuilder__T = typing.TypeVar('_EulerFieldIntegratorBuilder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class EulerFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilder[_EulerFieldIntegratorBuilder__T], typing.Generic[_EulerFieldIntegratorBuilder__T]):
@@ -1515,6 +1555,8 @@ class EulerFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilder[_Euler
     def __init__(self, double: float): ...
     @typing.overload
     def __init__(self, t: _EulerFieldIntegratorBuilder__T): ...
+    @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_EulerFieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_EulerFieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_EulerFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_EulerFieldIntegratorBuilder__T]: ...
     @typing.overload
@@ -1535,6 +1577,8 @@ class GillFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilder[_GillFi
     @typing.overload
     def __init__(self, t: _GillFieldIntegratorBuilder__T): ...
     @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_GillFieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_GillFieldIntegratorBuilder__T]: ...
+    @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_GillFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_GillFieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, field: org.hipparchus.Field[_GillFieldIntegratorBuilder__T], orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_GillFieldIntegratorBuilder__T]: ...
@@ -1549,11 +1593,57 @@ class HighamHall54FieldIntegratorBuilder(AbstractVariableStepFieldIntegratorBuil
         Since:
             12.0
     """
+    @typing.overload
     def __init__(self, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_HighamHall54FieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_HighamHall54FieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_HighamHall54FieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_HighamHall54FieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, field: org.hipparchus.Field[_HighamHall54FieldIntegratorBuilder__T], orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_HighamHall54FieldIntegratorBuilder__T]: ...
+
+class KeplerianPropagatorBuilder(AbstractAnalyticalPropagatorBuilder):
+    """
+    public class KeplerianPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractAnalyticalPropagatorBuilder`
+    
+        Builder for Keplerian propagator.
+    
+        Since:
+            6.0
+    """
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, positionAngleType: org.orekit.orbits.PositionAngleType, double: float): ...
+    @typing.overload
+    def __init__(self, orbit: org.orekit.orbits.Orbit, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
+    @typing.overload
+    def buildPropagator(self) -> org.orekit.propagation.Propagator: ...
+    @typing.overload
+    def buildPropagator(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.orekit.propagation.Propagator:
+        """
+            Build a propagator.
+        
+            Parameters:
+                normalizedParameters (double[]): normalized values for the selected parameters
+        
+            Returns:
+                an initialized propagator
+        
+        
+        """
+        ...
+    def copy(self) -> 'KeplerianPropagatorBuilder':
+        """
+            Deprecated.
+            Create a new instance identical to this one.
+        
+            Returns:
+                new instance identical to this one
+        
+        
+        """
+        ...
 
 _LutherFieldIntegratorBuilder__T = typing.TypeVar('_LutherFieldIntegratorBuilder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class LutherFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilder[_LutherFieldIntegratorBuilder__T], typing.Generic[_LutherFieldIntegratorBuilder__T]):
@@ -1569,6 +1659,8 @@ class LutherFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilder[_Luth
     def __init__(self, double: float): ...
     @typing.overload
     def __init__(self, t: _LutherFieldIntegratorBuilder__T): ...
+    @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_LutherFieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_LutherFieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_LutherFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_LutherFieldIntegratorBuilder__T]: ...
     @typing.overload
@@ -1589,9 +1681,64 @@ class MidpointFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilder[_Mi
     @typing.overload
     def __init__(self, t: _MidpointFieldIntegratorBuilder__T): ...
     @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_MidpointFieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_MidpointFieldIntegratorBuilder__T]: ...
+    @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_MidpointFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_MidpointFieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, field: org.hipparchus.Field[_MidpointFieldIntegratorBuilder__T], orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_MidpointFieldIntegratorBuilder__T]: ...
+
+class TLEPropagatorBuilder(AbstractAnalyticalPropagatorBuilder):
+    """
+    public class TLEPropagatorBuilder extends :class:`~org.orekit.propagation.conversion.AbstractAnalyticalPropagatorBuilder`
+    
+        Builder for TLEPropagator.
+    
+        Since:
+            6.0
+    """
+    @typing.overload
+    def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, dataContext: org.orekit.data.DataContext, tleGenerationAlgorithm: org.orekit.propagation.analytical.tle.generation.TleGenerationAlgorithm): ...
+    @typing.overload
+    def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, dataContext: org.orekit.data.DataContext, tleGenerationAlgorithm: org.orekit.propagation.analytical.tle.generation.TleGenerationAlgorithm, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
+    @typing.overload
+    def __init__(self, tLE: org.orekit.propagation.analytical.tle.TLE, positionAngleType: org.orekit.orbits.PositionAngleType, double: float, tleGenerationAlgorithm: org.orekit.propagation.analytical.tle.generation.TleGenerationAlgorithm): ...
+    @typing.overload
+    def buildPropagator(self) -> org.orekit.propagation.Propagator: ...
+    @typing.overload
+    def buildPropagator(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.orekit.propagation.analytical.tle.TLEPropagator:
+        """
+            Build a propagator.
+        
+            Parameters:
+                normalizedParameters (double[]): normalized values for the selected parameters
+        
+            Returns:
+                an initialized propagator
+        
+        
+        """
+        ...
+    def copy(self) -> 'TLEPropagatorBuilder':
+        """
+            Deprecated.
+            Create a new instance identical to this one.
+        
+            Returns:
+                new instance identical to this one
+        
+        
+        """
+        ...
+    def getTemplateTLE(self) -> org.orekit.propagation.analytical.tle.TLE:
+        """
+            Getter for the template TLE.
+        
+            Returns:
+                the template TLE
+        
+        
+        """
+        ...
 
 _ThreeEighthesFieldIntegratorBuilder__T = typing.TypeVar('_ThreeEighthesFieldIntegratorBuilder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class ThreeEighthesFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilder[_ThreeEighthesFieldIntegratorBuilder__T], typing.Generic[_ThreeEighthesFieldIntegratorBuilder__T]):
@@ -1608,6 +1755,8 @@ class ThreeEighthesFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilde
     @typing.overload
     def __init__(self, t: _ThreeEighthesFieldIntegratorBuilder__T): ...
     @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_ThreeEighthesFieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_ThreeEighthesFieldIntegratorBuilder__T]: ...
+    @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_ThreeEighthesFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_ThreeEighthesFieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, field: org.hipparchus.Field[_ThreeEighthesFieldIntegratorBuilder__T], orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_ThreeEighthesFieldIntegratorBuilder__T]: ...
@@ -1622,7 +1771,12 @@ class AdamsBashforthFieldIntegratorBuilder(AbstractLimitedVariableStepFieldInteg
         Since:
             12.0
     """
+    @typing.overload
     def __init__(self, int: int, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, int: int, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_AdamsBashforthFieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_AdamsBashforthFieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_AdamsBashforthFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_AdamsBashforthFieldIntegratorBuilder__T]: ...
     @typing.overload
@@ -1638,7 +1792,12 @@ class AdamsMoultonFieldIntegratorBuilder(AbstractLimitedVariableStepFieldIntegra
         Since:
             12.0
     """
+    @typing.overload
     def __init__(self, int: int, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, int: int, double: float, double2: float, double3: float, double4: float): ...
+    @typing.overload
+    def buildIntegrator(self, fieldAbsolutePVCoordinates: org.orekit.utils.FieldAbsolutePVCoordinates[_AdamsMoultonFieldIntegratorBuilder__T]) -> org.hipparchus.ode.AbstractFieldIntegrator[_AdamsMoultonFieldIntegratorBuilder__T]: ...
     @typing.overload
     def buildIntegrator(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_AdamsMoultonFieldIntegratorBuilder__T], orbitType: org.orekit.orbits.OrbitType) -> org.hipparchus.ode.AbstractFieldIntegrator[_AdamsMoultonFieldIntegratorBuilder__T]: ...
     @typing.overload
@@ -1648,12 +1807,14 @@ class AdamsMoultonFieldIntegratorBuilder(AbstractLimitedVariableStepFieldIntegra
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.conversion")``.
 
+    AbstractAnalyticalPropagatorBuilder: typing.Type[AbstractAnalyticalPropagatorBuilder]
     AbstractFieldIntegratorBuilder: typing.Type[AbstractFieldIntegratorBuilder]
     AbstractFixedStepFieldIntegratorBuilder: typing.Type[AbstractFixedStepFieldIntegratorBuilder]
     AbstractLimitedVariableStepFieldIntegratorBuilder: typing.Type[AbstractLimitedVariableStepFieldIntegratorBuilder]
     AbstractPropagatorBuilder: typing.Type[AbstractPropagatorBuilder]
     AbstractPropagatorConverter: typing.Type[AbstractPropagatorConverter]
     AbstractVariableStepFieldIntegratorBuilder: typing.Type[AbstractVariableStepFieldIntegratorBuilder]
+    AbstractVariableStepIntegratorBuilder: typing.Type[AbstractVariableStepIntegratorBuilder]
     AdamsBashforthFieldIntegratorBuilder: typing.Type[AdamsBashforthFieldIntegratorBuilder]
     AdamsBashforthIntegratorBuilder: typing.Type[AdamsBashforthIntegratorBuilder]
     AdamsMoultonFieldIntegratorBuilder: typing.Type[AdamsMoultonFieldIntegratorBuilder]

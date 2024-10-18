@@ -106,6 +106,17 @@ class GravityFieldFactory:
     
     
     """
+    SHA_FILENAME: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.forces.gravity.potential.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SHA_FILENAME
+    
+        Default regular expression for SHA files.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     FES_CNM_SNM_FILENAME: typing.ClassVar[str] = ...
     """
     public static final :class:`~org.orekit.forces.gravity.potential.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` FES_CNM_SNM_FILENAME
@@ -1065,11 +1076,12 @@ class LazyLoadedGravityFields(GravityFields):
         """
             Add the default readers for gravity fields.
         
-            The default readers support ICGEM, SHM, EGM and GRGS formats with the default names
+            The default readers support ICGEM, SHM, EGM, GRGS and SHA formats with the default names
             :meth:`~org.orekit.forces.gravity.potential.GravityFieldFactory.ICGEM_FILENAME`,
             :meth:`~org.orekit.forces.gravity.potential.GravityFieldFactory.SHM_FILENAME`,
             :meth:`~org.orekit.forces.gravity.potential.GravityFieldFactory.EGM_FILENAME`,
-            :meth:`~org.orekit.forces.gravity.potential.GravityFieldFactory.GRGS_FILENAME` and don't allow missing coefficients.
+            :meth:`~org.orekit.forces.gravity.potential.GravityFieldFactory.GRGS_FILENAME`,
+            :meth:`~org.orekit.forces.gravity.potential.GravityFieldFactory.SHA_FILENAME` and don't allow missing coefficients.
         
             Also see:
                 :meth:`~org.orekit.forces.gravity.potential.LazyLoadedGravityFields.addPotentialCoefficientsReader`,
@@ -1297,6 +1309,50 @@ class LazyLoadedGravityFields(GravityFields):
         
         """
         ...
+
+class SHAFormatReader(PotentialCoefficientsReader):
+    """
+    public class SHAFormatReader extends :class:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader`
+    
+        Reader for the SHA gravity field format.
+    
+        This format is used by some lunar gravity models distributed by NASA's Planetary Geology, Geophysics and Geochemistry
+        Laboratory such as GRGM1200B and GRGM1200L. It is a simple ASCII format, described in
+        :class:`~org.orekit.forces.gravity.potential.https:.pgda.gsfc.nasa.gov.products.75`. The first line contains 4
+        constants: model GM, mean radius, maximum degree and maximum order. All other lines contain 6 entries: degree, order,
+        Clm, Slm, sigma Clm and sigma Slm (formal errors of Clm and Slm).
+    
+        The proper way to use this class is to call the :class:`~org.orekit.forces.gravity.potential.GravityFieldFactory` which
+        will determine which reader to use with the selected gravity field file.
+    
+        Also see:
+            :class:`~org.orekit.forces.gravity.potential.GravityFields`
+    """
+    def __init__(self, string: str, boolean: bool): ...
+    def getProvider(self, boolean: bool, int: int, int2: int) -> 'RawSphericalHarmonicsProvider':
+        """
+            Provider for read spherical harmonics coefficients. Like EGM fields, SHA fields don't include time-dependent parts, so
+            this method returns directly a constant provider.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader.getProvider` in
+                class :class:`~org.orekit.forces.gravity.potential.PotentialCoefficientsReader`
+        
+            Parameters:
+                wantNormalized (boolean): if true, the provider will provide normalized coefficients, otherwise it will provide un-normalized coefficients
+                degree (int): maximal degree
+                order (int): maximal order
+        
+            Returns:
+                a new provider
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
+    def loadData(self, inputStream: java.io.InputStream, string: str) -> None: ...
 
 class SHMFormatReader(PotentialCoefficientsReader):
     """
@@ -1700,6 +1756,7 @@ class __module_protocol__(Protocol):
     OceanTidesWave: typing.Type[OceanTidesWave]
     PotentialCoefficientsReader: typing.Type[PotentialCoefficientsReader]
     RawSphericalHarmonicsProvider: typing.Type[RawSphericalHarmonicsProvider]
+    SHAFormatReader: typing.Type[SHAFormatReader]
     SHMFormatReader: typing.Type[SHMFormatReader]
     SphericalHarmonicsProvider: typing.Type[SphericalHarmonicsProvider]
     TideSystem: typing.Type[TideSystem]
