@@ -94,6 +94,10 @@ class GrazingHandler:
     def resetState(self, detector, oldState):
         pass
 
+    @JOverride
+    def finish(self, finalState, detector):
+        pass
+
 
 class InterSatDirectViewDetectorTest(unittest.TestCase):
 
