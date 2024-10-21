@@ -267,6 +267,36 @@ class LightFluxModel:
         
         """
         ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Perform initialization steps before starting propagation.
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): initial state
+                targetDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> targetDate): target date for propagation
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
+    @typing.overload
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Perform initialization steps before starting propagation.
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state
+                targetDate (:class:`~org.orekit.time.AbsoluteDate`): target date for propagation
+        
+            Since:
+                12.2
+        
+        """
+        ...
 
 class RadiationForceModel(org.orekit.forces.ForceModel):
     """
@@ -423,6 +453,54 @@ class AbstractLightFluxModel(LightFluxModel):
         
             Returns:
                 light flux
+        
+        """
+        ...
+    _getLightingRatio_1__T = typing.TypeVar('_getLightingRatio_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getLightingRatio(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Get the lighting ratio ([0-1]).
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): state
+        
+            Returns:
+                lighting ratio
+        
+            Get the lighting ratio ([0-1]).
+        
+            Parameters:
+                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): object's position
+                occultedBodyPosition (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): occulted body position in same frame
+        
+            Returns:
+                lighting ratio
+        
+        """
+        ...
+    @typing.overload
+    def getLightingRatio(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getLightingRatio_1__T]) -> _getLightingRatio_1__T:
+        """
+            Get the lighting ratio ([0-1]).
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): state
+        
+            Returns:
+                lighting ratio
+        
+        protected abstract <T extends :class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T getLightingRatio (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position, :class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> occultedBodyPosition)
+        
+            Get the lighting ratio ([0-1]). Field version.
+        
+            Parameters:
+                position (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): object's position
+                occultedBodyPosition (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> occultedBodyPosition): occulted body position in same frame
+        
+            Returns:
+                lighting ratio
+        
         
         """
         ...
@@ -792,28 +870,67 @@ class RadiationPressureModel(RadiationForceModel):
         
         """
         ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Initialize the force model at the start of propagation. This method will be called before any calls to
+            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`,
+            :meth:`~org.orekit.forces.ForceModel.acceleration` or :meth:`~org.orekit.forces.ForceModel.acceleration`
+        
+            The default implementation of this method does nothing.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.init` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): spacecraft state at the start of propagation.
+                target (:class:`~org.orekit.time.FieldAbsoluteDate`<T> target): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+        
+        """
+        ...
+    @typing.overload
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Initialize the force model at the start of propagation. This method will be called before any calls to
+            :meth:`~org.orekit.forces.ForceModel.addContribution`, :meth:`~org.orekit.forces.ForceModel.addContribution`,
+            :meth:`~org.orekit.forces.ForceModel.acceleration` or :meth:`~org.orekit.forces.ForceModel.acceleration`
+        
+            The default implementation of this method does nothing.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.init` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state at the start of propagation.
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
+        
+        """
+        ...
 
-class CylindricallyShadowedLightFluxModel(AbstractLightFluxModel):
+class AbstractSolarLightFluxModel(AbstractLightFluxModel):
     """
-    public class CylindricallyShadowedLightFluxModel extends :class:`~org.orekit.forces.radiation.AbstractLightFluxModel`
+    public abstract class AbstractSolarLightFluxModel extends :class:`~org.orekit.forces.radiation.AbstractLightFluxModel`
     
-        Class defining a flux model with a single occulting body, casting a shadow whose shape is a circular cylinder
-        (equivalent to the light source being infinitely distant). It is less accurate but faster to evaluate than a conical
-        model.
+        Abstract class for the definition of the solar flux model with a single occulting body of spherical shape.
     
         Since:
-            12.1
+            12.2
     
         Also see:
-            :class:`~org.orekit.forces.radiation.AbstractLightFluxModel`, :class:`~org.orekit.forces.radiation.LightFluxModel`
+            :class:`~org.orekit.forces.radiation.LightFluxModel`
     """
-    @typing.overload
-    def __init__(self, double: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double2: float): ...
-    @typing.overload
-    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double: float): ...
-    def getEclipseConditionsDetector(self) -> java.util.List[org.orekit.propagation.events.EventDetector]: ...
-    _getFieldEclipseConditionsDetector__T = typing.TypeVar('_getFieldEclipseConditionsDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldEclipseConditionsDetector(self, field: org.hipparchus.Field[_getFieldEclipseConditionsDetector__T]) -> java.util.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEclipseConditionsDetector__T]]: ...
+    def getEventDetectionSettings(self) -> org.orekit.propagation.events.EventDetectionSettings:
+        """
+            Getter for eclipse event detection settings used for eclipses.
+        
+            Returns:
+                event detection settings
+        
+        
+        """
+        ...
     def getOccultingBodyRadius(self) -> float:
         """
             Getter for occulting body radius.
@@ -1020,12 +1137,113 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
         """
         ...
 
+class ConicallyShadowedLightFluxModel(AbstractSolarLightFluxModel):
+    """
+    public class ConicallyShadowedLightFluxModel extends :class:`~org.orekit.forces.radiation.AbstractSolarLightFluxModel`
+    
+        Class defining a flux model from a single occulted body, casting a shadow on a spherical occulting body. It cannot model
+        oblate bodies or multiple occulting objects (for this, see
+        :class:`~org.orekit.forces.radiation.SolarRadiationPressure`).
+    
+        Since:
+            12.2
+    
+        Also see:
+            :class:`~org.orekit.forces.radiation.AbstractSolarLightFluxModel`, :class:`~org.orekit.forces.radiation.LightFluxModel`,
+            "Montenbruck, Oliver, and Gill, Eberhard. Satellite orbits : models, methods, and * applications. Berlin New York:
+            Springer, 2000."
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double3: float): ...
+    @typing.overload
+    def __init__(self, double: float, double2: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double3: float, eventDetectionSettings: org.orekit.propagation.events.EventDetectionSettings): ...
+    @typing.overload
+    def __init__(self, double: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double2: float): ...
+    @staticmethod
+    def getDefaultEclipseDetectionSettings() -> org.orekit.propagation.events.EventDetectionSettings:
+        """
+            Define default detection settings for eclipses.
+        
+            Returns:
+                default settings
+        
+        
+        """
+        ...
+    def getEclipseConditionsDetector(self) -> java.util.List[org.orekit.propagation.events.EventDetector]: ...
+    _getFieldEclipseConditionsDetector__T = typing.TypeVar('_getFieldEclipseConditionsDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def getFieldEclipseConditionsDetector(self, field: org.hipparchus.Field[_getFieldEclipseConditionsDetector__T]) -> java.util.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEclipseConditionsDetector__T]]: ...
+    _init_0__T = typing.TypeVar('_init_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_init_0__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_init_0__T]) -> None:
+        """
+            Perform initialization steps before starting propagation.
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> initialState): initial state
+                targetDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> targetDate): target date for propagation
+        
+        
+        """
+        ...
+    @typing.overload
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Perform initialization steps before starting propagation.
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state
+                targetDate (:class:`~org.orekit.time.AbsoluteDate`): target date for propagation
+        
+        """
+        ...
+
+class CylindricallyShadowedLightFluxModel(AbstractSolarLightFluxModel):
+    """
+    public class CylindricallyShadowedLightFluxModel extends :class:`~org.orekit.forces.radiation.AbstractSolarLightFluxModel`
+    
+        Class defining a flux model with a single occulting body, casting a shadow whose shape is a circular cylinder
+        (equivalent to the light source being infinitely distant). It is less accurate but faster to evaluate than a conical
+        model.
+    
+        Since:
+            12.1
+    
+        Also see:
+            :class:`~org.orekit.forces.radiation.AbstractSolarLightFluxModel`, :class:`~org.orekit.forces.radiation.LightFluxModel`
+    """
+    @typing.overload
+    def __init__(self, double: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double2: float): ...
+    @typing.overload
+    def __init__(self, double: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double2: float, eventDetectionSettings: org.orekit.propagation.events.EventDetectionSettings): ...
+    @typing.overload
+    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double: float): ...
+    @staticmethod
+    def getDefaultEclipseDetectionSettings() -> org.orekit.propagation.events.EventDetectionSettings:
+        """
+            Define default detection settings for eclipses.
+        
+            Returns:
+                default settings
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
+    def getEclipseConditionsDetector(self) -> java.util.List[org.orekit.propagation.events.EventDetector]: ...
+    _getFieldEclipseConditionsDetector__T = typing.TypeVar('_getFieldEclipseConditionsDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    def getFieldEclipseConditionsDetector(self, field: org.hipparchus.Field[_getFieldEclipseConditionsDetector__T]) -> java.util.List[org.orekit.propagation.events.FieldEventDetector[_getFieldEclipseConditionsDetector__T]]: ...
+
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.radiation")``.
 
     AbstractLightFluxModel: typing.Type[AbstractLightFluxModel]
     AbstractRadiationForceModel: typing.Type[AbstractRadiationForceModel]
+    AbstractSolarLightFluxModel: typing.Type[AbstractSolarLightFluxModel]
+    ConicallyShadowedLightFluxModel: typing.Type[ConicallyShadowedLightFluxModel]
     CylindricallyShadowedLightFluxModel: typing.Type[CylindricallyShadowedLightFluxModel]
     ECOM2: typing.Type[ECOM2]
     IsotropicRadiationCNES95Convention: typing.Type[IsotropicRadiationCNES95Convention]

@@ -390,6 +390,10 @@ class SP3CoordinateHermiteInterpolator(org.orekit.time.AbstractTimeInterpolator[
         (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
         numerical problems (including NaN appearing).
     
+        If some clock or clock rate are present in the SP3 files as default values (999999.999999), then they are replaced by
+        :code:`Double.NaN` during parsing, so the interpolation will exhibit NaNs, but the positions will be properly
+        interpolated.
+    
         Since:
             12.0
     
@@ -1165,6 +1169,9 @@ class SP3Segment(org.orekit.files.general.EphemerisFile.EphemerisSegment[SP3Coor
     def extractClockModel(self) -> org.orekit.time.ClockModel:
         """
             Extract the clock model.
+        
+            If some clock or clock rate are present in the SP3 files as default values (999999.999999), then they filtered out here
+            when building the clock model, so interpolation will work if at least there are some remaining regular values.
         
             Returns:
                 extracted clock model

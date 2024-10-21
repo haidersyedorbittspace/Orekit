@@ -19,6 +19,62 @@ import typing
 
 
 
+class AnalyticalSolarPositionProvider(org.orekit.utils.ExtendedPositionProvider):
+    """
+    public class AnalyticalSolarPositionProvider extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.ExtendedPositionProvider`
+    
+        Class computing low-fidelity positions for the Sun. They should only be used in the decades around the year 2000.
+    
+    
+        Reference: Montenbruck, Oliver, and Gill, Eberhard. Satellite orbits : models, methods, and applications. Berlin New
+        York: Springer, 2000.
+    
+        Since:
+            12.2
+    """
+    @typing.overload
+    def __init__(self): ...
+    @typing.overload
+    def __init__(self, dataContext: org.orekit.data.DataContext): ...
+    _getPosition_0__T = typing.TypeVar('_getPosition_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getPosition_0__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getPosition_0__T]:
+        """
+            Get the position in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.ExtendedPositionProvider.getPosition` in
+                interface :class:`~org.orekit.utils.ExtendedPositionProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
+        
+            Returns:
+                position
+        
+        
+        """
+        ...
+    @typing.overload
+    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the position of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
+        
+            Returns:
+                position of the body (m and)
+        
+        """
+        ...
+
 class BodyShape(java.io.Serializable):
     """
     public interface BodyShape extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
@@ -1219,6 +1275,19 @@ class FieldGeodeticPoint(typing.Generic[_FieldGeodeticPoint__T]):
             Overrides:
                 :meth:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
                 class :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+        
+        
+        """
+        ...
+    def toGeodeticPoint(self) -> 'GeodeticPoint':
+        """
+            Get non-Field equivalent.
+        
+            Returns:
+                geodetic point
+        
+            Since:
+                12.2
         
         
         """
@@ -2613,6 +2682,7 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.bodies")``.
 
+    AnalyticalSolarPositionProvider: typing.Type[AnalyticalSolarPositionProvider]
     BodyShape: typing.Type[BodyShape]
     CR3BPFactory: typing.Type[CR3BPFactory]
     CR3BPSystem: typing.Type[CR3BPSystem]

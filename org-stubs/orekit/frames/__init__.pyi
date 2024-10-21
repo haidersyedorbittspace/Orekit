@@ -720,7 +720,7 @@ class FieldStaticTransform(org.orekit.time.TimeStamped, typing.Generic[_FieldSta
     @staticmethod
     def getIdentity(field: org.hipparchus.Field[_getIdentity__T]) -> 'FieldStaticTransform'[_getIdentity__T]:
         """
-            Get the identity static transform.
+            Get the identity static transform. Override methods for speed.
         
             Parameters:
                 field (:class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field used by default
@@ -2197,7 +2197,7 @@ class StaticTransform(org.orekit.time.TimeStamped):
     @staticmethod
     def getIdentity() -> 'StaticTransform':
         """
-            Get the identity static transform.
+            Get the identity static transform. It overrides most methods for speed.
         
             Returns:
                 identity transform.
@@ -2814,6 +2814,36 @@ class FieldKinematicTransform(FieldStaticTransform[_FieldKinematicTransform__T],
         """
         ...
     def getInverse(self) -> 'FieldKinematicTransform'[_FieldKinematicTransform__T]: ...
+    def getPVJacobian(self) -> typing.MutableSequence[typing.MutableSequence[_FieldKinematicTransform__T]]:
+        """
+            Compute the Jacobian of the :meth:`~org.orekit.frames.FieldKinematicTransform.transformOnlyPV` (FieldPVCoordinates)}
+            method of the transform.
+        
+            Element :code:`jacobian[i][j]` is the derivative of Cartesian coordinate i of the transformed
+            :class:`~org.orekit.utils.FieldPVCoordinates` with respect to Cartesian coordinate j of the input
+            :class:`~org.orekit.utils.FieldPVCoordinates` in method
+            :meth:`~org.orekit.frames.FieldKinematicTransform.transformOnlyPV`.
+        
+            This definition implies that if we define position-velocity coordinates
+        
+            .. code-block: java
+            
+             PV₁ = transform.transformPVCoordinates(PV₀), then
+             
+        
+            their differentials dPV₁ and dPV₀ will obey the following relation where J is the matrix computed by this method:
+        
+            .. code-block: java
+            
+             dPV₁ = J × dPV₀
+             
+        
+            Returns:
+                Jacobian matrix
+        
+        
+        """
+        ...
     def getRotationRate(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldKinematicTransform__T]: ...
     def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldKinematicTransform__T]: ...
     _of_0__T = typing.TypeVar('_of_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -3515,6 +3545,35 @@ class KinematicTransform(StaticTransform):
         
             Returns:
                 inverse transform of the instance
+        
+        
+        """
+        ...
+    def getPVJacobian(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
+        """
+            Compute the Jacobian of the :meth:`~org.orekit.frames.KinematicTransform.transformOnlyPV` (PVCoordinates)} method of the
+            transform.
+        
+            Element :code:`jacobian[i][j]` is the derivative of Cartesian coordinate i of the transformed
+            :class:`~org.orekit.utils.PVCoordinates` with respect to Cartesian coordinate j of the input
+            :class:`~org.orekit.utils.PVCoordinates` in method :meth:`~org.orekit.frames.KinematicTransform.transformOnlyPV`.
+        
+            This definition implies that if we define position-velocity coordinates
+        
+            .. code-block: java
+            
+             PV₁ = transform.transformPVCoordinates(PV₀), then
+             
+        
+            their differentials dPV₁ and dPV₀ will obey the following relation where J is the matrix computed by this method:
+        
+            .. code-block: java
+            
+             dPV₁ = J × dPV₀
+             
+        
+            Returns:
+                Jacobian matrix
         
         
         """

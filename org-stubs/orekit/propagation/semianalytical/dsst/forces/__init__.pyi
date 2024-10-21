@@ -328,6 +328,48 @@ class J2SquaredModel:
         
         """
         ...
+    _initializeShortPeriodTerms_1__T = typing.TypeVar('_initializeShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def initializeShortPeriodTerms(self, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, propagationType: org.orekit.propagation.PropagationType, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> java.util.List['ShortPeriodTerms']: ...
+    @typing.overload
+    def initializeShortPeriodTerms(self, fieldAuxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.FieldAuxiliaryElements[_initializeShortPeriodTerms_1__T], propagationType: org.orekit.propagation.PropagationType, tArray: typing.Union[typing.List[_initializeShortPeriodTerms_1__T], jpype.JArray]) -> java.util.List[FieldShortPeriodTerms[_initializeShortPeriodTerms_1__T]]: ...
+    _updateShortPeriodTerms_1__T = typing.TypeVar('_updateShortPeriodTerms_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def updateShortPeriodTerms(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], *spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+        """
+            Update the J2-squared short period terms.
+        
+            The :class:`~org.orekit.propagation.semianalytical.dsst.forces.ShortPeriodTerms` that will be updated are the ones that
+            were returned during the call to
+            :meth:`~org.orekit.propagation.semianalytical.dsst.forces.J2SquaredModel.initializeShortPeriodTerms`.
+        
+            Parameters:
+                parameters (double[]): force model parameters
+                meanStates (:class:`~org.orekit.propagation.SpacecraftState`...): mean states information: date, kinematics, attitude
+        
+            Since:
+                12.2
+        
+        default <T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> void updateShortPeriodTerms (T[] parameters, :class:`~org.orekit.propagation.FieldSpacecraftState`<T>... meanStates)
+        
+            Update the J2-squared short period terms.
+        
+            The :class:`~org.orekit.propagation.semianalytical.dsst.forces.ShortPeriodTerms` that will be updated are the ones that
+            were returned during the call to
+            :meth:`~org.orekit.propagation.semianalytical.dsst.forces.J2SquaredModel.initializeShortPeriodTerms`.
+        
+            Parameters:
+                parameters (T[]): force model parameters
+                meanStates (:class:`~org.orekit.propagation.FieldSpacecraftState`<T>...): mean states information: date, kinematics, attitude
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
+    @typing.overload
+    def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
 class ShortPeriodTerms:
     """
@@ -671,6 +713,173 @@ class AbstractGaussianContributionContext(ForceModelContext):
         
             Returns:
                 ton2a
+        
+        
+        """
+        ...
+
+class DSSTGravityContext(ForceModelContext):
+    """
+    public class DSSTGravityContext extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.ForceModelContext`
+    
+        This class is a container for the common parameters used in
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTTesseral` and
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTZonal`.
+    
+        It performs parameters initialization at each integration step for the Tesseral and Zonal contribution to the central
+        body gravitational perturbation.
+    
+        Since:
+            12.2
+    """
+    def getA(self) -> float:
+        """
+            Getter for the a.
+        
+            Returns:
+                the a
+        
+        
+        """
+        ...
+    def getAlpha(self) -> float:
+        """
+            Get direction cosine α for central body.
+        
+            Returns:
+                α
+        
+        
+        """
+        ...
+    def getAx2oA(self) -> float:
+        """
+            Getter for the ax2oA.
+        
+            Returns:
+                the ax2oA
+        
+        
+        """
+        ...
+    def getBeta(self) -> float:
+        """
+            Get direction cosine β for central body.
+        
+            Returns:
+                β
+        
+        
+        """
+        ...
+    def getBoA(self) -> float:
+        """
+            Get B / A.
+        
+            Returns:
+                the boA
+        
+        
+        """
+        ...
+    def getBoABpo(self) -> float:
+        """
+            Get BoABpo = B / A(1 + B).
+        
+            Returns:
+                the boABpo
+        
+        
+        """
+        ...
+    def getBodyFixedToInertialTransform(self) -> org.orekit.frames.StaticTransform:
+        """
+            Getter for the bodyFixedToInertialTransform.
+        
+            Returns:
+                the bodyFixedToInertialTransform
+        
+        
+        """
+        ...
+    def getChi(self) -> float:
+        """
+            Getter for the chi.
+        
+            Returns:
+                the chi
+        
+        
+        """
+        ...
+    def getChi2(self) -> float:
+        """
+            Getter for the chi2.
+        
+            Returns:
+                the chi2
+        
+        
+        """
+        ...
+    def getCo2AB(self) -> float:
+        """
+            Get Co2AB = C / 2AB.
+        
+            Returns:
+                the co2AB
+        
+        
+        """
+        ...
+    def getGamma(self) -> float:
+        """
+            Get direction cosine γ for central body.
+        
+            Returns:
+                γ
+        
+        
+        """
+        ...
+    def getMeanMotion(self) -> float:
+        """
+            Get the Keplerian mean motion.
+        
+            The Keplerian mean motion is computed directly from semi major axis and central acceleration constant.
+        
+            Returns:
+                Keplerian mean motion in radians per second
+        
+        
+        """
+        ...
+    def getMuoa(self) -> float:
+        """
+            Get μ / a.
+        
+            Returns:
+                the muoa
+        
+        
+        """
+        ...
+    def getOoAB(self) -> float:
+        """
+            ooAB = 1 / (A * B).
+        
+            Returns:
+                the ooAB
+        
+        
+        """
+        ...
+    def getRoa(self) -> float:
+        """
+            Get roa = R / a.
+        
+            Returns:
+                the roa
         
         
         """
@@ -1198,164 +1407,6 @@ class DSSTTesseral(DSSTForceModel):
     @typing.overload
     def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
-class DSSTTesseralContext(ForceModelContext):
-    """
-    public class DSSTTesseralContext extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.ForceModelContext`
-    
-        This class is a container for the common parameters used in
-        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTTesseral`.
-    
-        It performs parameters initialization at each integration step for the Tesseral contribution to the central body
-        gravitational perturbation.
-    
-        Since:
-            10.0
-    """
-    def getAx2oA(self) -> float:
-        """
-            Get ax2oA = 2 * a / A .
-        
-            Returns:
-                ax2oA
-        
-        
-        """
-        ...
-    def getBoA(self) -> float:
-        """
-            Get B / A.
-        
-            Returns:
-                BoA
-        
-        
-        """
-        ...
-    def getBoABpo(self) -> float:
-        """
-            Get BoABpo = B / A(1 + B).
-        
-            Returns:
-                BoABpo
-        
-        
-        """
-        ...
-    def getChi(self) -> float:
-        """
-            Get Χ = 1 / sqrt(1 - e²) = 1 / B.
-        
-            Returns:
-                chi
-        
-        
-        """
-        ...
-    def getChi2(self) -> float:
-        """
-            Get Χ².
-        
-            Returns:
-                chi2
-        
-        
-        """
-        ...
-    def getCo2AB(self) -> float:
-        """
-            Get Co2AB = C / 2AB.
-        
-            Returns:
-                Co2AB
-        
-        
-        """
-        ...
-    def getE2(self) -> float:
-        """
-            Get ecc².
-        
-            Returns:
-                e2
-        
-        
-        """
-        ...
-    def getMeanMotion(self) -> float:
-        """
-            Get the Keplerian mean motion.
-        
-            The Keplerian mean motion is computed directly from semi major axis and central acceleration constant.
-        
-            Returns:
-                Keplerian mean motion in radians per second
-        
-        
-        """
-        ...
-    def getMoa(self) -> float:
-        """
-            Get μ / a .
-        
-            Returns:
-                moa
-        
-        
-        """
-        ...
-    def getOoAB(self) -> float:
-        """
-            Get ooAB = 1 / (A * B).
-        
-            Returns:
-                ooAB
-        
-        
-        """
-        ...
-    def getOrbitPeriod(self) -> float:
-        """
-            Get the Keplerian period.
-        
-            The Keplerian period is computed directly from semi major axis and central acceleration constant.
-        
-            Returns:
-                Keplerian period in seconds, or positive infinity for hyperbolic orbits
-        
-        
-        """
-        ...
-    def getRatio(self) -> float:
-        """
-            Get the ratio of satellite period to central body rotation period.
-        
-            Returns:
-                ratio
-        
-        
-        """
-        ...
-    def getRoa(self) -> float:
-        """
-            Get roa = R / a.
-        
-            Returns:
-                roa
-        
-        
-        """
-        ...
-    def getTheta(self) -> float:
-        """
-            Get Central body rotation angle θ.
-        
-            Returns:
-                theta
-        
-        
-        """
-        ...
-
 class DSSTThirdBody(DSSTForceModel):
     """
     public class DSSTThirdBody extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTForceModel`
@@ -1814,6 +1865,10 @@ class DSSTZonal(DSSTForceModel):
     def __init__(self, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
     @typing.overload
     def __init__(self, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, int: int, int2: int, int3: int): ...
+    @typing.overload
+    def __init__(self, frame: org.orekit.frames.Frame, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider): ...
+    @typing.overload
+    def __init__(self, frame: org.orekit.frames.Frame, unnormalizedSphericalHarmonicsProvider: org.orekit.forces.gravity.potential.UnnormalizedSphericalHarmonicsProvider, int: int, int2: int, int3: int): ...
     _getMeanElementRate_1__T = typing.TypeVar('_getMeanElementRate_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def getMeanElementRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, auxiliaryElements: org.orekit.propagation.semianalytical.dsst.utilities.AuxiliaryElements, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
@@ -1936,222 +1991,6 @@ class DSSTZonal(DSSTForceModel):
     @typing.overload
     def updateShortPeriodTerms(self, tArray: typing.Union[typing.List[_updateShortPeriodTerms_1__T], jpype.JArray], *fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_updateShortPeriodTerms_1__T]) -> None: ...
 
-class DSSTZonalContext(ForceModelContext):
-    """
-    public class DSSTZonalContext extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.ForceModelContext`
-    
-        This class is a container for the common parameters used in
-        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTZonal`.
-    
-        It performs parameters initialization at each integration step for the Zonal contribution to the central body
-        gravitational perturbation.
-    
-        Since:
-            10.0
-    """
-    def getBB(self) -> float:
-        """
-            Get B * B.
-        
-            Returns:
-                BB
-        
-        
-        """
-        ...
-    def getBoA(self) -> float:
-        """
-            Get B / A.
-        
-            Returns:
-                BoA
-        
-        
-        """
-        ...
-    def getBoABpo(self) -> float:
-        """
-            Get BoABpo = B / A(1 + B).
-        
-            Returns:
-                BoABpo
-        
-        
-        """
-        ...
-    def getCXO2N2A2(self) -> float:
-        """
-            Get (C * χ) / ( 2 * n² * a² ).
-        
-            Returns:
-                cxo2n2a2
-        
-        
-        """
-        ...
-    def getHK(self) -> float:
-        """
-            Get h * k.
-        
-            Returns:
-                hk
-        
-        
-        """
-        ...
-    def getK2MH2(self) -> float:
-        """
-            Get k² - h².
-        
-            Returns:
-                k2mh2
-        
-        
-        """
-        ...
-    def getK2MH2O2(self) -> float:
-        """
-            Get (k² - h²) / 2.
-        
-            Returns:
-                k2mh2o2
-        
-        
-        """
-        ...
-    def getM2aoA(self) -> float:
-        """
-            Get m2aoA = -2 * a / A.
-        
-            Returns:
-                m2aoA
-        
-        
-        """
-        ...
-    def getMCo2AB(self) -> float:
-        """
-            Get mCo2AB = -C / 2AB.
-        
-            Returns:
-                mCo2AB
-        
-        
-        """
-        ...
-    def getMeanMotion(self) -> float:
-        """
-            Get the Keplerian mean motion.
-        
-            The Keplerian mean motion is computed directly from semi major axis and central acceleration constant.
-        
-            Returns:
-                Keplerian mean motion in radians per second
-        
-        
-        """
-        ...
-    def getMuoa(self) -> float:
-        """
-            Get μ / a .
-        
-            Returns:
-                muoa
-        
-        
-        """
-        ...
-    def getOON2A2(self) -> float:
-        """
-            Get 1 / (n² * a²).
-        
-            Returns:
-                oon2a2
-        
-        
-        """
-        ...
-    def getOoAB(self) -> float:
-        """
-            Get ooAB = 1 / (A * B).
-        
-            Returns:
-                ooAB
-        
-        
-        """
-        ...
-    def getRoa(self) -> float:
-        """
-            Get roa = R / a.
-        
-            Returns:
-                roa
-        
-        
-        """
-        ...
-    def getX(self) -> float:
-        """
-            Get Χ = 1 / sqrt(1 - e²) = 1 / B.
-        
-            Returns:
-                Χ
-        
-        
-        """
-        ...
-    def getX2ON2A2XP1(self) -> float:
-        """
-            Get (χ²) / (n² * a² * (χ + 1 ) ).
-        
-            Returns:
-                x2on2a2xp1
-        
-        
-        """
-        ...
-    def getX3ON2A(self) -> float:
-        """
-            Get χ³ / (n² * a).
-        
-            Returns:
-                x3on2a
-        
-        
-        """
-        ...
-    def getXON2A2(self) -> float:
-        """
-            Get χ / (n² * a²).
-        
-            Returns:
-                xon2a2
-        
-        
-        """
-        ...
-    def getXX(self) -> float:
-        """
-            Get Χ².
-        
-            Returns:
-                Χ².
-        
-        
-        """
-        ...
-    def getXXX(self) -> float:
-        """
-            Get Χ³.
-        
-            Returns:
-                Χ³
-        
-        
-        """
-        ...
-
 _FieldAbstractGaussianContributionContext__T = typing.TypeVar('_FieldAbstractGaussianContributionContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAbstractGaussianContributionContext(FieldForceModelContext[_FieldAbstractGaussianContributionContext__T], typing.Generic[_FieldAbstractGaussianContributionContext__T]):
     """
@@ -2258,6 +2097,165 @@ class FieldAbstractGaussianContributionContext(FieldForceModelContext[_FieldAbst
         """
         ...
 
+_FieldDSSTGravityContext__T = typing.TypeVar('_FieldDSSTGravityContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldDSSTGravityContext(FieldForceModelContext[_FieldDSSTGravityContext__T], typing.Generic[_FieldDSSTGravityContext__T]):
+    """
+    public class FieldDSSTGravityContext<T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldForceModelContext`<T>
+    
+        This class is a container for the common parameters used in
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTTesseral` and
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTZonal`.
+    
+        It performs parameters initialization at each integration step for the Tesseral and Zonal contribution to the central
+        body gravitational perturbation.
+    
+        Since:
+            12.2
+    """
+    def getA(self) -> _FieldDSSTGravityContext__T:
+        """
+            A = sqrt(μ * a).
+        
+            Returns:
+                A
+        
+        
+        """
+        ...
+    def getAlpha(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get direction cosine α for central body.
+        
+            Returns:
+                α
+        
+        
+        """
+        ...
+    def getAx2oA(self) -> _FieldDSSTGravityContext__T:
+        """
+            Getter for the ax2oA.
+        
+            Returns:
+                the ax2oA
+        
+        
+        """
+        ...
+    def getBeta(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get direction cosine β for central body.
+        
+            Returns:
+                β
+        
+        
+        """
+        ...
+    def getBoA(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get B / A.
+        
+            Returns:
+                BoA
+        
+        
+        """
+        ...
+    def getBoABpo(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get BoABpo = B / A(1 + B).
+        
+            Returns:
+                BoABpo
+        
+        
+        """
+        ...
+    def getBodyFixedToInertialTransform(self) -> org.orekit.frames.FieldStaticTransform[_FieldDSSTGravityContext__T]: ...
+    def getChi(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get Χ = 1 / sqrt(1 - e²) = 1 / B.
+        
+            Returns:
+                chi
+        
+        
+        """
+        ...
+    def getChi2(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get Χ².
+        
+            Returns:
+                chi2
+        
+        
+        """
+        ...
+    def getCo2AB(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get Co2AB = C / 2AB.
+        
+            Returns:
+                Co2AB
+        
+        
+        """
+        ...
+    def getGamma(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get direction cosine γ for central body.
+        
+            Returns:
+                the γ
+        
+        
+        """
+        ...
+    def getMeanMotion(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get the Keplerian mean motion.
+        
+            The Keplerian mean motion is computed directly from semi major axis and central acceleration constant.
+        
+            Returns:
+                Keplerian mean motion in radians per second
+        
+        
+        """
+        ...
+    def getMuoa(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get muoa = μ / a.
+        
+            Returns:
+                the muoa
+        
+        
+        """
+        ...
+    def getOoAB(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get ooAB = 1 / (A * B).
+        
+            Returns:
+                ooAB
+        
+        
+        """
+        ...
+    def getRoa(self) -> _FieldDSSTGravityContext__T:
+        """
+            Get roa = R / a.
+        
+            Returns:
+                roa
+        
+        
+        """
+        ...
+
 _FieldDSSTJ2SquaredClosedFormContext__T = typing.TypeVar('_FieldDSSTJ2SquaredClosedFormContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldDSSTJ2SquaredClosedFormContext(FieldForceModelContext[_FieldDSSTJ2SquaredClosedFormContext__T], typing.Generic[_FieldDSSTJ2SquaredClosedFormContext__T]):
     """
@@ -2343,165 +2341,6 @@ class FieldDSSTNewtonianAttractionContext(FieldForceModelContext[_FieldDSSTNewto
         
             Returns:
                 gm
-        
-        
-        """
-        ...
-
-_FieldDSSTTesseralContext__T = typing.TypeVar('_FieldDSSTTesseralContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldDSSTTesseralContext(FieldForceModelContext[_FieldDSSTTesseralContext__T], typing.Generic[_FieldDSSTTesseralContext__T]):
-    """
-    public class FieldDSSTTesseralContext<T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldForceModelContext`<T>
-    
-        This class is a container for the common "field" parameters used in
-        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTTesseral`.
-    
-        It performs parameters initialization at each integration step for the Tesseral contribution to the central body
-        gravitational perturbation.
-    
-        Since:
-            10.0
-    """
-    def getAx2oA(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get ax2oA = 2 * a / A .
-        
-            Returns:
-                ax2oA
-        
-        
-        """
-        ...
-    def getBoA(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get B / A.
-        
-            Returns:
-                BoA
-        
-        
-        """
-        ...
-    def getBoABpo(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get BoABpo = B / A(1 + B).
-        
-            Returns:
-                BoABpo
-        
-        
-        """
-        ...
-    def getChi(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get Χ = 1 / sqrt(1 - e²) = 1 / B.
-        
-            Returns:
-                chi
-        
-        
-        """
-        ...
-    def getChi2(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get Χ².
-        
-            Returns:
-                chi2
-        
-        
-        """
-        ...
-    def getCo2AB(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get Co2AB = C / 2AB.
-        
-            Returns:
-                Co2AB
-        
-        
-        """
-        ...
-    def getE2(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get ecc².
-        
-            Returns:
-                e2
-        
-        
-        """
-        ...
-    def getMeanMotion(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get the Keplerian mean motion.
-        
-            The Keplerian mean motion is computed directly from semi major axis and central acceleration constant.
-        
-            Returns:
-                Keplerian mean motion in radians per second
-        
-        
-        """
-        ...
-    def getMoa(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get μ / a .
-        
-            Returns:
-                moa
-        
-        
-        """
-        ...
-    def getOoAB(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get ooAB = 1 / (A * B).
-        
-            Returns:
-                ooAB
-        
-        
-        """
-        ...
-    def getOrbitPeriod(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get the Keplerian period.
-        
-            The Keplerian period is computed directly from semi major axis and central acceleration constant.
-        
-            Returns:
-                Keplerian period in seconds, or positive infinity for hyperbolic orbits
-        
-        
-        """
-        ...
-    def getRatio(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get the ratio of satellite period to central body rotation period.
-        
-            Returns:
-                ratio
-        
-        
-        """
-        ...
-    def getRoa(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get roa = R / a.
-        
-            Returns:
-                roa
-        
-        
-        """
-        ...
-    def getTheta(self) -> _FieldDSSTTesseralContext__T:
-        """
-            Get Central body rotation angle θ.
-        
-            Returns:
-                theta
         
         
         """
@@ -2715,223 +2554,6 @@ class FieldDSSTThirdBodyDynamicContext(FieldForceModelContext[_FieldDSSTThirdBod
         """
         ...
 
-_FieldDSSTZonalContext__T = typing.TypeVar('_FieldDSSTZonalContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldDSSTZonalContext(FieldForceModelContext[_FieldDSSTZonalContext__T], typing.Generic[_FieldDSSTZonalContext__T]):
-    """
-    public class FieldDSSTZonalContext<T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldForceModelContext`<T>
-    
-        This class is a container for the common "field" parameters used in
-        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTZonal`.
-    
-        It performs parameters initialization at each integration step for the Zonal contribution to the central body
-        gravitational perturbation.
-    
-        Since:
-            10.0
-    """
-    def getBB(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get B * B.
-        
-            Returns:
-                BB
-        
-        
-        """
-        ...
-    def getBoA(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get B / A.
-        
-            Returns:
-                BoA
-        
-        
-        """
-        ...
-    def getBoABpo(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get BoABpo = B / A(1 + B).
-        
-            Returns:
-                BoABpo
-        
-        
-        """
-        ...
-    def getCXO2N2A2(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get (C * χ) / ( 2 * n² * a² ).
-        
-            Returns:
-                cxo2n2a2
-        
-        
-        """
-        ...
-    def getHK(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get h * k.
-        
-            Returns:
-                hk
-        
-        
-        """
-        ...
-    def getK2MH2(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get k² - h².
-        
-            Returns:
-                k2mh2
-        
-        
-        """
-        ...
-    def getK2MH2O2(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get (k² - h²) / 2.
-        
-            Returns:
-                k2mh2o2
-        
-        
-        """
-        ...
-    def getM2aoA(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get m2aoA = -2 * a / A.
-        
-            Returns:
-                m2aoA
-        
-        
-        """
-        ...
-    def getMCo2AB(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get mCo2AB = -C / 2AB.
-        
-            Returns:
-                mCo2AB
-        
-        
-        """
-        ...
-    def getMeanMotion(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get the Keplerian mean motion.
-        
-            The Keplerian mean motion is computed directly from semi major axis and central acceleration constant.
-        
-            Returns:
-                Keplerian mean motion in radians per second
-        
-        
-        """
-        ...
-    def getMuoa(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get μ / a .
-        
-            Returns:
-                muoa
-        
-        
-        """
-        ...
-    def getOON2A2(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get 1 / (n² * a²).
-        
-            Returns:
-                oon2a2
-        
-        
-        """
-        ...
-    def getOoAB(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get ooAB = 1 / (A * B).
-        
-            Returns:
-                ooAB
-        
-        
-        """
-        ...
-    def getRoa(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get roa = R / a.
-        
-            Returns:
-                roa
-        
-        
-        """
-        ...
-    def getX(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get Χ = 1 / sqrt(1 - e²) = 1 / B.
-        
-            Returns:
-                Χ
-        
-        
-        """
-        ...
-    def getX2ON2A2XP1(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get (χ²) / (n² * a² * (χ + 1 ) ).
-        
-            Returns:
-                x2on2a2xp1
-        
-        
-        """
-        ...
-    def getX3ON2A(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get χ³ / (n² * a).
-        
-            Returns:
-                x3on2a
-        
-        
-        """
-        ...
-    def getXON2A2(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get χ / (n² * a²).
-        
-            Returns:
-                xon2a2
-        
-        
-        """
-        ...
-    def getXX(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get Χ².
-        
-            Returns:
-                Χ².
-        
-        
-        """
-        ...
-    def getXXX(self) -> _FieldDSSTZonalContext__T:
-        """
-            Get Χ³.
-        
-            Returns:
-                Χ³
-        
-        
-        """
-        ...
-
 class ZeisModel(J2SquaredModel):
     """
     public class ZeisModel extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.semianalytical.dsst.forces.J2SquaredModel`
@@ -3129,6 +2751,493 @@ class DSSTSolarRadiationPressure(AbstractGaussianContribution):
         """
         ...
 
+class DSSTTesseralContext(DSSTGravityContext):
+    """
+    public class DSSTTesseralContext extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTGravityContext`
+    
+        This class is a container for the common parameters used in
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTTesseral`.
+    
+        It performs parameters initialization at each integration step for the Tesseral contribution to the central body
+        gravitational perturbation.
+    
+        Since:
+            10.0
+    """
+    def getE2(self) -> float:
+        """
+            Get ecc².
+        
+            Returns:
+                e2
+        
+        
+        """
+        ...
+    def getMoa(self) -> float:
+        """
+            Deprecated.
+            since 12.2 Use getMuoa() instead
+            Get μ / a .
+        
+            Returns:
+                moa
+        
+        
+        """
+        ...
+    def getOrbitPeriod(self) -> float:
+        """
+            Get the Keplerian period.
+        
+            The Keplerian period is computed directly from semi major axis and central acceleration constant.
+        
+            Returns:
+                Keplerian period in seconds, or positive infinity for hyperbolic orbits
+        
+        
+        """
+        ...
+    def getRatio(self) -> float:
+        """
+            Get the ratio of satellite period to central body rotation period.
+        
+            Returns:
+                ratio
+        
+        
+        """
+        ...
+    def getTheta(self) -> float:
+        """
+            Get Central body rotation angle θ.
+        
+            Returns:
+                theta
+        
+        
+        """
+        ...
+
+class DSSTZonalContext(DSSTGravityContext):
+    """
+    public class DSSTZonalContext extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTGravityContext`
+    
+        This class is a container for the common parameters used in
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTZonal`.
+    
+        It performs parameters initialization at each integration step for the Zonal contribution to the central body
+        gravitational perturbation.
+    
+        Since:
+            10.0
+    """
+    def getBB(self) -> float:
+        """
+            Get B * B.
+        
+            Returns:
+                BB
+        
+        
+        """
+        ...
+    def getCXO2N2A2(self) -> float:
+        """
+            Get (C * χ) / ( 2 * n² * a² ).
+        
+            Returns:
+                cxo2n2a2
+        
+        
+        """
+        ...
+    def getChi3(self) -> float:
+        """
+            Getter for the Χ³.
+        
+            Returns:
+                the Χ³
+        
+        
+        """
+        ...
+    def getHK(self) -> float:
+        """
+            Get h * k.
+        
+            Returns:
+                hk
+        
+        
+        """
+        ...
+    def getK2MH2(self) -> float:
+        """
+            Get k² - h².
+        
+            Returns:
+                k2mh2
+        
+        
+        """
+        ...
+    def getK2MH2O2(self) -> float:
+        """
+            Get (k² - h²) / 2.
+        
+            Returns:
+                k2mh2o2
+        
+        
+        """
+        ...
+    def getM2aoA(self) -> float:
+        """
+            Deprecated.
+            since 12.2 Use -getAx2oA()() instead
+            Get m2aoA = -2 * a / A.
+        
+            Returns:
+                m2aoA
+        
+        
+        """
+        ...
+    def getMCo2AB(self) -> float:
+        """
+            Deprecated.
+            since 12.2 Use -getCo2AB()() instead
+            Get mCo2AB = -C / 2AB.
+        
+            Returns:
+                mCo2AB
+        
+        
+        """
+        ...
+    def getOON2A2(self) -> float:
+        """
+            Get 1 / (n² * a²).
+        
+            Returns:
+                oon2a2
+        
+        
+        """
+        ...
+    def getX(self) -> float:
+        """
+            Deprecated.
+            since 12.2 Use getChi() instead
+            Get Χ = 1 / sqrt(1 - e²) = 1 / B.
+        
+            Returns:
+                Χ
+        
+        
+        """
+        ...
+    def getX2ON2A2XP1(self) -> float:
+        """
+            Get (χ²) / (n² * a² * (χ + 1 ) ).
+        
+            Returns:
+                x2on2a2xp1
+        
+        
+        """
+        ...
+    def getX3ON2A(self) -> float:
+        """
+            Get χ³ / (n² * a).
+        
+            Returns:
+                x3on2a
+        
+        
+        """
+        ...
+    def getXON2A2(self) -> float:
+        """
+            Get χ / (n² * a²).
+        
+            Returns:
+                xon2a2
+        
+        
+        """
+        ...
+    def getXX(self) -> float:
+        """
+            Deprecated.
+            since 12.2 Use getChi2() instead
+            Get Χ².
+        
+            Returns:
+                Χ².
+        
+        
+        """
+        ...
+    def getXXX(self) -> float:
+        """
+            Deprecated.
+            since 12.2 Use getChi3() instead
+            Get Χ³.
+        
+            Returns:
+                Χ³
+        
+        
+        """
+        ...
+
+_FieldDSSTTesseralContext__T = typing.TypeVar('_FieldDSSTTesseralContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldDSSTTesseralContext(FieldDSSTGravityContext[_FieldDSSTTesseralContext__T], typing.Generic[_FieldDSSTTesseralContext__T]):
+    """
+    public class FieldDSSTTesseralContext<T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldDSSTGravityContext`<T>
+    
+        This class is a container for the common "field" parameters used in
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTTesseral`.
+    
+        It performs parameters initialization at each integration step for the Tesseral contribution to the central body
+        gravitational perturbation.
+    
+        Since:
+            10.0
+    """
+    def getE2(self) -> _FieldDSSTTesseralContext__T:
+        """
+            Get ecc².
+        
+            Returns:
+                e2
+        
+        
+        """
+        ...
+    def getMoa(self) -> _FieldDSSTTesseralContext__T:
+        """
+            Deprecated.
+            since 12.2 Use getMuoa() instead
+            Get μ / a .
+        
+            Returns:
+                moa
+        
+        
+        """
+        ...
+    def getOrbitPeriod(self) -> _FieldDSSTTesseralContext__T:
+        """
+            Get the Keplerian period.
+        
+            The Keplerian period is computed directly from semi major axis and central acceleration constant.
+        
+            Returns:
+                Keplerian period in seconds, or positive infinity for hyperbolic orbits
+        
+        
+        """
+        ...
+    def getRatio(self) -> _FieldDSSTTesseralContext__T:
+        """
+            Get the ratio of satellite period to central body rotation period.
+        
+            Returns:
+                ratio
+        
+        
+        """
+        ...
+    def getTheta(self) -> _FieldDSSTTesseralContext__T:
+        """
+            Get Central body rotation angle θ.
+        
+            Returns:
+                theta
+        
+        
+        """
+        ...
+
+_FieldDSSTZonalContext__T = typing.TypeVar('_FieldDSSTZonalContext__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldDSSTZonalContext(FieldDSSTGravityContext[_FieldDSSTZonalContext__T], typing.Generic[_FieldDSSTZonalContext__T]):
+    """
+    public class FieldDSSTZonalContext<T extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.semianalytical.dsst.forces.FieldDSSTGravityContext`<T>
+    
+        This class is a container for the common "field" parameters used in
+        :class:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTZonal`.
+    
+        It performs parameters initialization at each integration step for the Zonal contribution to the central body
+        gravitational perturbation.
+    
+        Since:
+            10.0
+    """
+    def getBB(self) -> _FieldDSSTZonalContext__T:
+        """
+            Get B * B.
+        
+            Returns:
+                BB
+        
+        
+        """
+        ...
+    def getCXO2N2A2(self) -> _FieldDSSTZonalContext__T:
+        """
+            Get (C * χ) / ( 2 * n² * a² ).
+        
+            Returns:
+                cxo2n2a2
+        
+        
+        """
+        ...
+    def getChi3(self) -> _FieldDSSTZonalContext__T:
+        """
+            Deprecated.
+            Getter for the Χ³.
+        
+            Returns:
+                the Χ³
+        
+        
+        """
+        ...
+    def getHK(self) -> _FieldDSSTZonalContext__T:
+        """
+            Get h * k.
+        
+            Returns:
+                hk
+        
+        
+        """
+        ...
+    def getK2MH2(self) -> _FieldDSSTZonalContext__T:
+        """
+            Get k² - h².
+        
+            Returns:
+                k2mh2
+        
+        
+        """
+        ...
+    def getK2MH2O2(self) -> _FieldDSSTZonalContext__T:
+        """
+            Get (k² - h²) / 2.
+        
+            Returns:
+                k2mh2o2
+        
+        
+        """
+        ...
+    def getM2aoA(self) -> _FieldDSSTZonalContext__T:
+        """
+            Deprecated.
+            since 12.2 Use -getAx2oA()() instead
+            Get m2aoA = -2 * a / A.
+        
+            Returns:
+                m2aoA
+        
+        
+        """
+        ...
+    def getMCo2AB(self) -> _FieldDSSTZonalContext__T:
+        """
+            Deprecated.
+            since 12.2 Use -getCo2AB()() instead
+            Get mCo2AB = -C / 2AB.
+        
+            Returns:
+                mCo2AB
+        
+        
+        """
+        ...
+    def getOON2A2(self) -> _FieldDSSTZonalContext__T:
+        """
+            Get 1 / (n² * a²).
+        
+            Returns:
+                oon2a2
+        
+        
+        """
+        ...
+    def getX(self) -> _FieldDSSTZonalContext__T:
+        """
+            Deprecated.
+            since 12.2 Use getChi() instead
+            Get Χ = 1 / sqrt(1 - e²) = 1 / B.
+        
+            Returns:
+                Χ
+        
+        
+        """
+        ...
+    def getX2ON2A2XP1(self) -> _FieldDSSTZonalContext__T:
+        """
+            Get (χ²) / (n² * a² * (χ + 1 ) ).
+        
+            Returns:
+                x2on2a2xp1
+        
+        
+        """
+        ...
+    def getX3ON2A(self) -> _FieldDSSTZonalContext__T:
+        """
+            Get χ³ / (n² * a).
+        
+            Returns:
+                x3on2a
+        
+        
+        """
+        ...
+    def getXON2A2(self) -> _FieldDSSTZonalContext__T:
+        """
+            Get χ / (n² * a²).
+        
+            Returns:
+                xon2a2
+        
+        
+        """
+        ...
+    def getXX(self) -> _FieldDSSTZonalContext__T:
+        """
+            Deprecated.
+            since 12.2 Use getChi2() instead
+            Get Χ².
+        
+            Returns:
+                Χ².
+        
+        
+        """
+        ...
+    def getXXX(self) -> _FieldDSSTZonalContext__T:
+        """
+            Deprecated.
+            since 12.2 Use getChi3() instead
+            Get Χ³.
+        
+            Returns:
+                Χ³
+        
+        
+        """
+        ...
+
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.semianalytical.dsst.forces")``.
@@ -3137,6 +3246,7 @@ class __module_protocol__(Protocol):
     AbstractGaussianContributionContext: typing.Type[AbstractGaussianContributionContext]
     DSSTAtmosphericDrag: typing.Type[DSSTAtmosphericDrag]
     DSSTForceModel: typing.Type[DSSTForceModel]
+    DSSTGravityContext: typing.Type[DSSTGravityContext]
     DSSTJ2SquaredClosedForm: typing.Type[DSSTJ2SquaredClosedForm]
     DSSTJ2SquaredClosedFormContext: typing.Type[DSSTJ2SquaredClosedFormContext]
     DSSTNewtonianAttraction: typing.Type[DSSTNewtonianAttraction]
@@ -3150,6 +3260,7 @@ class __module_protocol__(Protocol):
     DSSTZonal: typing.Type[DSSTZonal]
     DSSTZonalContext: typing.Type[DSSTZonalContext]
     FieldAbstractGaussianContributionContext: typing.Type[FieldAbstractGaussianContributionContext]
+    FieldDSSTGravityContext: typing.Type[FieldDSSTGravityContext]
     FieldDSSTJ2SquaredClosedFormContext: typing.Type[FieldDSSTJ2SquaredClosedFormContext]
     FieldDSSTNewtonianAttractionContext: typing.Type[FieldDSSTNewtonianAttractionContext]
     FieldDSSTTesseralContext: typing.Type[FieldDSSTTesseralContext]

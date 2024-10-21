@@ -1541,9 +1541,8 @@ class EstimatedModel(TroposphericModel):
         :class:`~org.orekit.models.earth.troposphere.NiellMappingFunctionModel`
     
         The tropospheric zenith delay δ :sub:`h` is computed empirically with a
-        :class:`~org.orekit.models.earth.troposphere.DiscreteTroposphericModel` while the tropospheric total zenith delay δ
-        :sub:`t` is estimated as a :class:`~org.orekit.utils.ParameterDriver`, hence the wet part is the difference between the
-        two.
+        :class:`~org.orekit.models.earth.troposphere.TroposphericModel` while the tropospheric total zenith delay δ :sub:`t` is
+        estimated as a :class:`~org.orekit.utils.ParameterDriver`, hence the wet part is the difference between the two.
     
         Since:
             12.1
