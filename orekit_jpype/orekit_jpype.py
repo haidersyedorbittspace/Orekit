@@ -1,6 +1,7 @@
 import jpype
 import jpype.imports  # This enables direct import of java classes
 from typing import List, Union, Optional
+import logging
 # import jpype.beans  # This creates pythonic versions of getters / setters (as in JCC version)
 
 import os
@@ -45,7 +46,7 @@ def initVM(vmargs: Union[str, None] = None,
         else:
             jpype.startJVM(convertStrings=True, jvmpath=jvmpath)
     else:
-        print("JVM already started, resuming on started JVM")
+        logging.debug("JVM already started, resuming on started JVM")
 
     # Perform modifications for orekit
     import orekit_jpype.orekit_converters  # noqa: F401
