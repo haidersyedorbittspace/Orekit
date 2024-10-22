@@ -1,7 +1,7 @@
+import logging
 import jpype
 import jpype.imports  # This enables direct import of java classes
 from typing import List, Union, Optional
-import logging
 # import jpype.beans  # This creates pythonic versions of getters / setters (as in JCC version)
 
 import os
@@ -45,6 +45,7 @@ def initVM(vmargs: Union[str, None] = None,
             jpype.startJVM(*vmargs.split(","), convertStrings=True, jvmpath=jvmpath)
         else:
             jpype.startJVM(convertStrings=True, jvmpath=jvmpath)
+        logging.debug(f"JVM started, using: {jpype.getDefaultJVMPath()}")
     else:
         logging.debug("JVM already started, resuming on started JVM")
 
