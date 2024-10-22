@@ -57,8 +57,9 @@ def download_orekit_data_curdir(filename='orekit-data.zip'):
     # Download the orekit-data file and store it locally
 
     with urlrequest.urlopen(url) as response, open(filename, 'wb') as out_file:
-        print('Downloading file from:', url)
+        logging.info(f"Downloading orekit data file from: {url}")
         shutil.copyfileobj(response, out_file)
+
 
 
 def clear_factory_maps(factory_class):
