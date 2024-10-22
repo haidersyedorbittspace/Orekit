@@ -47,7 +47,7 @@ def initVM(vmargs: Union[str, None] = None,
             jpype.startJVM(convertStrings=True, jvmpath=jvmpath)
         logging.debug(f"JVM started, using: {jpype.getDefaultJVMPath()}")
     else:
-        logging.debug("JVM already started, resuming on started JVM")
+        logging.debug("JVM already running, resuming on existing JVM")
 
     # Perform modifications for orekit
     import orekit_jpype.orekit_converters  # noqa: F401
