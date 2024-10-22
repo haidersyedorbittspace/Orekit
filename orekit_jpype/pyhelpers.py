@@ -124,7 +124,7 @@ s
 
         datafile = File(filename)
         if not datafile.exists():
-            logging.warning('File or folder:', datafile.getAbsolutePath(), ' not found')
+            logging.warning(f"File or folder: {datafile.getAbsolutePath()} not found")
             logging.warning("""
 
             The Orekit library relies on some external data for physical models.
@@ -140,7 +140,8 @@ s
             orekit.pyhelpers.download_orekit_data_curdir()
 
             """)
-            raise FileNotFoundError('File or folder:', datafile.getAbsolutePath(), ' not found')
+            
+            raise FileNotFoundError(datafile.getAbsolutePath())
 
 
     logging.debug('Loading Orekit data from:', datafile.getAbsolutePath())
@@ -150,7 +151,7 @@ s
         crawler = ZipJarCrawler(datafile)
     else:
         logging.warning('Could not load orekit data from filename: ', filename)
-        raise FileNotFoundError('Could not load orekit data from filename: ', filename)   
+        raise FileNotFoundError(filename)   
     
     DM.clearProviders()
     DM.clearLoadedDataNames()
