@@ -61,6 +61,7 @@ def download_orekit_data_curdir(filename='orekit-data.zip'):
         shutil.copyfileobj(response, out_file)
 
 
+
 def clear_factory_maps(factory_class):
     for field in factory_class.getDeclaredFields():
         if Modifier.isStatic(field.getModifiers()) and Map.class_.isAssignableFrom(field.getType()):
