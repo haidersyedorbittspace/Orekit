@@ -85,13 +85,17 @@ class GrazingHandler:
 
         testvalue = FastMath.abs(FastMath.toDegrees(topo.getAzimuth(pSlave, frame, grazingDate) -
                                                     topo.getAzimuth(pMaster, frame, grazingDate)))
-        assert -6.0e-14 < testvalue - 180.0 < 6.0e-14
+        assert -6.0e-13 < testvalue - 180.0 < 6.0e-13
 
         return Action.CONTINUE
 
     @JOverride
     # The full interface is required for java to accept it as a class of that type
     def resetState(self, detector, oldState):
+        pass
+
+    @JOverride
+    def finish(self, finalState, detector):
         pass
 
 

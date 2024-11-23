@@ -30,6 +30,8 @@ class AuxiliaryElements:
     def __init__(self, orbit: org.orekit.orbits.Orbit, int: int): ...
     def getAlpha(self) -> float:
         """
+            Deprecated.
+            since 12.2, use :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTGravityContext.getAlpha` instead
             Get direction cosine α for central body.
         
             Returns:
@@ -50,6 +52,8 @@ class AuxiliaryElements:
         ...
     def getBeta(self) -> float:
         """
+            Deprecated.
+            since 12.2, use :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTGravityContext.getBeta` instead
             Get direction cosine β for central body.
         
             Returns:
@@ -100,6 +104,8 @@ class AuxiliaryElements:
         ...
     def getGamma(self) -> float:
         """
+            Deprecated.
+            since 12.2, use :meth:`~org.orekit.propagation.semianalytical.dsst.forces.DSSTGravityContext.getGamma` instead
             Get direction cosine γ for central body.
         
             Returns:
@@ -495,6 +501,8 @@ class FieldAuxiliaryElements(typing.Generic[_FieldAuxiliaryElements__T]):
     def __init__(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldAuxiliaryElements__T], int: int): ...
     def getAlpha(self) -> _FieldAuxiliaryElements__T:
         """
+            Deprecated.
+            since 12.2, use :meth:`~org.orekit.propagation.semianalytical.dsst.forces.FieldDSSTGravityContext.getAlpha` instead
             Get direction cosine α for central body.
         
             Returns:
@@ -515,6 +523,8 @@ class FieldAuxiliaryElements(typing.Generic[_FieldAuxiliaryElements__T]):
         ...
     def getBeta(self) -> _FieldAuxiliaryElements__T:
         """
+            Deprecated.
+            since 12.2, use :meth:`~org.orekit.propagation.semianalytical.dsst.forces.FieldDSSTGravityContext.getBeta` instead
             Get direction cosine β for central body.
         
             Returns:
@@ -556,6 +566,8 @@ class FieldAuxiliaryElements(typing.Generic[_FieldAuxiliaryElements__T]):
         ...
     def getGamma(self) -> _FieldAuxiliaryElements__T:
         """
+            Deprecated.
+            since 12.2, use :meth:`~org.orekit.propagation.semianalytical.dsst.forces.FieldDSSTGravityContext.getGamma` instead
             Get direction cosine γ for central body.
         
             Returns:

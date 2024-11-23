@@ -1236,7 +1236,7 @@ class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedM
             later). Intermediate participants relfect the signal (it is the spacecraft for two-way range measurement).
         
             Returns:
-                coordinates of the measurements participants in signal travel order in inertial frame
+                coordinates of the measurements participants in signal travel order in inertial frame of first state
         
         
         """
@@ -1730,6 +1730,9 @@ class EstimatedMeasurement(EstimatedMeasurementBase[_EstimatedMeasurement__T], t
         Since:
             8.0
     """
+    @typing.overload
+    def __init__(self, estimatedMeasurementBase: EstimatedMeasurementBase[_EstimatedMeasurement__T]): ...
+    @typing.overload
     def __init__(self, t: _EstimatedMeasurement__T, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray], timeStampedPVCoordinatesArray: typing.Union[typing.List[org.orekit.utils.TimeStampedPVCoordinates], jpype.JArray]): ...
     def getDerivativesDrivers(self) -> java.util.stream.Stream[org.orekit.utils.ParameterDriver]: ...
     @typing.overload

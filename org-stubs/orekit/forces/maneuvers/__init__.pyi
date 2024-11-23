@@ -259,14 +259,6 @@ class ImpulseManeuver(org.orekit.propagation.events.AbstractDetector['ImpulseMan
             Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
             the integrator will need to find its roots to locate the events.
         
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.g` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.AbstractDetector.g` in
-                class :class:`~org.orekit.propagation.events.AbstractDetector`
-        
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
         
