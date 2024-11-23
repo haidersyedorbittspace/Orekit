@@ -17,6 +17,8 @@ dependencies = [
     "orekit-jpype",
     "ipywidgets>=8.1.5",
     "cesiumpy",
+    "ipykernel",
+    "pip"
 ]
 
 [tool.uv.sources]
