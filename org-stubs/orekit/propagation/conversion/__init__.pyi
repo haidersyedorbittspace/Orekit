@@ -151,13 +151,11 @@ class PropagatorBuilder(java.lang.Cloneable):
         ...
     def copy(self) -> 'PropagatorBuilder':
         """
-            Deprecated.
-            as of 12.2, replaced by
-            :meth:`~org.orekit.propagation.conversion.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is`
             Create a new instance identical to this one.
         
             Returns:
-                new instance identical to this one
+                new instance identical to this one WARNING: this method will be removed in 13.0. It doesn't have the deprecated
+                annotation because the method is abstract and shall be implemented.
         
         
         """
@@ -1164,7 +1162,8 @@ class EphemerisPropagatorBuilder(AbstractPropagatorBuilder):
             Create a new instance identical to this one.
         
             Returns:
-                new instance identical to this one
+                new instance identical to this one WARNING: this method will be removed in 13.0. It doesn't have the deprecated
+                annotation because the method is abstract and shall be implemented.
         
         
         """
@@ -1413,7 +1412,8 @@ class BrouwerLyddanePropagatorBuilder(AbstractAnalyticalPropagatorBuilder):
             Create a new instance identical to this one.
         
             Returns:
-                new instance identical to this one
+                new instance identical to this one WARNING: this method will be removed in 13.0. It doesn't have the deprecated
+                annotation because the method is abstract and shall be implemented.
         
         
         """
@@ -1535,7 +1535,8 @@ class EcksteinHechlerPropagatorBuilder(AbstractAnalyticalPropagatorBuilder):
             Create a new instance identical to this one.
         
             Returns:
-                new instance identical to this one
+                new instance identical to this one WARNING: this method will be removed in 13.0. It doesn't have the deprecated
+                annotation because the method is abstract and shall be implemented.
         
         
         """
@@ -1639,7 +1640,8 @@ class KeplerianPropagatorBuilder(AbstractAnalyticalPropagatorBuilder):
             Create a new instance identical to this one.
         
             Returns:
-                new instance identical to this one
+                new instance identical to this one WARNING: this method will be removed in 13.0. It doesn't have the deprecated
+                annotation because the method is abstract and shall be implemented.
         
         
         """
@@ -1724,7 +1726,8 @@ class TLEPropagatorBuilder(AbstractAnalyticalPropagatorBuilder):
             Create a new instance identical to this one.
         
             Returns:
-                new instance identical to this one
+                new instance identical to this one WARNING: this method will be removed in 13.0. It doesn't have the deprecated
+                annotation because the method is abstract and shall be implemented.
         
         
         """
