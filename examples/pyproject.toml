@@ -12,7 +12,9 @@ dependencies = [
     "numpy>=2.1.0",
     "matplotlib>=3.9.2",
     "cartopy>=0.23.0",
+    "orekit_jpype"
 ]
 
 [tool.uv.sources]
 orekitdata = { git = "https://gitlab.orekit.org/orekit/orekit-data.git" }
+orekit_jpype = { workspace = true }
