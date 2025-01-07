@@ -7,6 +7,7 @@ else:
 
 import java.io
 import java.lang
+import java.lang.foreign
 import java.net
 import java.nio
 import java.nio.channels.spi
@@ -508,7 +509,10 @@ class FileChannel(java.nio.channels.spi.AbstractInterruptibleChannel, SeekableBy
     def lock(self, long: int, long2: int, boolean: bool) -> FileLock: ...
     @typing.overload
     def lock(self) -> FileLock: ...
+    @typing.overload
     def map(self, mapMode: 'FileChannel.MapMode', long: int, long2: int) -> java.nio.MappedByteBuffer: ...
+    @typing.overload
+    def map(self, mapMode: 'FileChannel.MapMode', long: int, long2: int, arena: java.lang.foreign.Arena) -> java.lang.foreign.MemorySegment: ...
     @typing.overload
     @staticmethod
     def open(path: typing.Union[java.nio.file.Path, jpype.protocol.SupportsPath], *openOption: java.nio.file.OpenOption) -> 'FileChannel': ...

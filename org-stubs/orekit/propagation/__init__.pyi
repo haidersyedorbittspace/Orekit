@@ -2069,7 +2069,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
                 outputFrame (:class:`~org.orekit.frames.Frame`): frame in which coordinates should be defined
         
             Returns:
-                pvCoordinates in orbit definition frame
+                pvCoordinates in given output frame
         
         
         """
