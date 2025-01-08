@@ -2069,7 +2069,7 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
                 outputFrame (:class:`~org.orekit.frames.Frame`): frame in which coordinates should be defined
         
             Returns:
-                pvCoordinates in orbit definition frame
+                pvCoordinates in given output frame
         
         
         """
@@ -2480,6 +2480,38 @@ class StateCovariance(org.orekit.time.TimeStamped):
         
             Returns:
                 the state transition matrix used to shift the covariance matrix
+        
+        
+        """
+        ...
+    @staticmethod
+    def inputAndOutputAreIdentical(orbitType: org.orekit.orbits.OrbitType, positionAngleType: org.orekit.orbits.PositionAngleType, orbitType2: org.orekit.orbits.OrbitType, positionAngleType2: org.orekit.orbits.PositionAngleType) -> bool:
+        """
+            Checks if input/output orbit and angle types are identical.
+        
+            Parameters:
+                inOrbitType (:class:`~org.orekit.orbits.OrbitType`): input orbit type
+                inAngleType (:class:`~org.orekit.orbits.PositionAngleType`): input angle type
+                outOrbitType (:class:`~org.orekit.orbits.OrbitType`): output orbit type
+                outAngleType (:class:`~org.orekit.orbits.PositionAngleType`): output angle type
+        
+            Returns:
+                flag defining if input/output orbit and angle types are identical
+        
+        
+        """
+        ...
+    @staticmethod
+    def inputAndOutputOrbitTypesAreCartesian(orbitType: org.orekit.orbits.OrbitType, orbitType2: org.orekit.orbits.OrbitType) -> bool:
+        """
+            Checks if input and output orbit types are both :code:`OrbitType.CARTESIAN`.
+        
+            Parameters:
+                inOrbitType (:class:`~org.orekit.orbits.OrbitType`): input orbit type
+                outOrbitType (:class:`~org.orekit.orbits.OrbitType`): output orbit type
+        
+            Returns:
+                flag defining if input and output orbit types are both :code:`OrbitType.CARTESIAN`
         
         
         """

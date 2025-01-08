@@ -1,4 +1,4 @@
-""" 
+"""
 original copyright:
 
 /* Copyright 2002-2024 CS GROUP
@@ -23,7 +23,7 @@ original copyright:
 """
 import unittest
 import jpype
-from jpype import JImplements, JOverride    
+from jpype import JImplements, JOverride
 
 from orekit_jpype import initVM
 initVM()
@@ -70,6 +70,10 @@ class myContinueOnEvent(object):
         def resetState(self, detector, oldState):
             return oldState
 
+        @JOverride
+        def finish(self, finalState, detector):
+            pass
+
 class EphemerisEventsTest(unittest.TestCase):
 
     inEclipsecounter = 0
@@ -115,14 +119,14 @@ class EphemerisEventsTest(unittest.TestCase):
         tab = []
         for j in range(nbIntervals + 1):
             state = propagator.propagate(self.initDate.shiftedBy((j * deltaT) / nbIntervals))
-            tab.append(SpacecraftState(orb_type.convertType(state.getOrbit()), 
-                                       state.getAttitude(), 
+            tab.append(SpacecraftState(orb_type.convertType(state.getOrbit()),
+                                       state.getAttitude(),
                                        state.getMass()))
 
         interpolator = SpacecraftStateInterpolator(2, frame, frame)
 
         return Ephemeris(ArrayList(tab), interpolator)
-    
+
 
     def buildEclipseDetector(self, org_type: OrbitType) -> EclipseDetector:
         sunRadius = 696000000.

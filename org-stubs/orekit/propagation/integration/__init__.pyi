@@ -291,6 +291,27 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         ...
     @typing.overload
     def propagate(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> org.orekit.propagation.SpacecraftState: ...
+    @typing.overload
+    def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+        """
+            Reset initial state with a given propagation type.
+        
+            By default this method returns the same as :meth:`~org.orekit.propagation.AbstractPropagator.resetInitialState`
+        
+            Its purpose is mostly to be derived in DSSTPropagator
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): new initial state to consider
+                stateType (:class:`~org.orekit.propagation.PropagationType`): type of the new state (mean or osculating)
+        
+            Since:
+                12.1.3
+        
+        
+        """
+        ...
+    @typing.overload
+    def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState, propagationType: org.orekit.propagation.PropagationType) -> None: ...
     def setAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Set attitude provider.
@@ -640,6 +661,10 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
     def propagate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T]: ...
     @typing.overload
     def propagate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T]: ...
+    @typing.overload
+    def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T]) -> None: ...
+    @typing.overload
+    def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T], propagationType: org.orekit.propagation.PropagationType) -> None: ...
     def setAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
             Set attitude provider.

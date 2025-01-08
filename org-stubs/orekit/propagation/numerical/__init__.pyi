@@ -321,6 +321,9 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
         
         """
         ...
+    @typing.overload
+    def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldNumericalPropagator__T], propagationType: org.orekit.propagation.PropagationType) -> None: ...
+    @typing.overload
     def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldNumericalPropagator__T]) -> None: ...
     def setIgnoreCentralAttraction(self, boolean: bool) -> None:
         """
@@ -780,6 +783,9 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
         
         """
         ...
+    @typing.overload
+    def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState, propagationType: org.orekit.propagation.PropagationType) -> None: ...
+    @typing.overload
     def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             Reset the propagator initial state.

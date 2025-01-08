@@ -72,6 +72,10 @@ class MyEventCounter():
     def resetState(self, detector, oldState):
         return oldState
 
+    @JOverride
+    def finish(self, finalState, detector):
+        pass
+
 mycounter = MyEventCounter()
 
 @JImplements(AdaptableInterval)
@@ -123,6 +127,10 @@ class MyElevationDetector():
     @JOverride
     def getHandler(self):
         return mycounter
+
+    @JOverride
+    def finish(self, state):
+        pass
 
 
 class EventDetectorTest(unittest.TestCase):
