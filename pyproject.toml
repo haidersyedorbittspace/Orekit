@@ -7,7 +7,7 @@ allow-direct-references = true
 
 [project]
 name = "orekit_jpype"
-version = "12.1.2.0"
+version = "12.2.1.1"
 description = "A space dynamics library. This package is a jpype wrapping of the original orekit java code."
 readme = "README.md"
 authors = [{name = "Petrus Hyvönen", email = "petrus.hyvonen@gmail.com"}]
@@ -27,7 +27,7 @@ classifiers = [
 ]
 
 dependencies = [
-    'Jpype1',
+    'Jpype1==1.5.0',
     'numpy'
 ]
 

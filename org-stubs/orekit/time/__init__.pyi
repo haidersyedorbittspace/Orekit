@@ -15,6 +15,7 @@ import java.util.function
 import java.util.stream
 import jpype
 import org.hipparchus
+import org.hipparchus.analysis.differentiation
 import org.orekit.data
 import org.orekit.frames
 import org.orekit.gnss
@@ -243,6 +244,17 @@ class DateComponents(java.io.Serializable, java.lang.Comparable['DateComponents'
     
         Since:
             9.0
+    
+    
+    """
+    JD_TO_MJD: typing.ClassVar[float] = ...
+    """
+    public static final double JD_TO_MJD
+    
+        Offset between julian day epoch and modified julian day epoch.
+    
+        Also see:
+            :meth:`~constant`
     
     
     """
@@ -2709,6 +2721,66 @@ class AbsoluteDate(TimeStamped, TimeShiftable['AbsoluteDate'], java.lang.Compara
         
             Returns:
                 date attached to the object
+        
+        
+        """
+        ...
+    @typing.overload
+    def getJD(self) -> float:
+        """
+            Return the given date as a Julian Date **expressed in UTC**.
+        
+            Returns:
+                double representation of the given date as Julian Date.
+        
+            Since:
+                12.2
+        
+        """
+        ...
+    @typing.overload
+    def getJD(self, timeScale: TimeScale) -> float:
+        """
+            Return the given date as a Julian Date expressed in given timescale.
+        
+            Parameters:
+                ts (:class:`~org.orekit.time.TimeScale`): time scale
+        
+            Returns:
+                double representation of the given date as Julian Date.
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
+    @typing.overload
+    def getMJD(self) -> float:
+        """
+            Return the given date as a Modified Julian Date **expressed in UTC**.
+        
+            Returns:
+                double representation of the given date as Modified Julian Date.
+        
+            Since:
+                12.2
+        
+        """
+        ...
+    @typing.overload
+    def getMJD(self, timeScale: TimeScale) -> float:
+        """
+            Return the given date as a Modified Julian Date expressed in given timescale.
+        
+            Parameters:
+                ts (:class:`~org.orekit.time.TimeScale`): time scale
+        
+            Returns:
+                double representation of the given date as Modified Julian Date.
+        
+            Since:
+                12.2
         
         
         """
@@ -6499,12 +6571,72 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
     _getJ2000Epoch__T = typing.TypeVar('_getJ2000Epoch__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
     def getJ2000Epoch(field: org.hipparchus.Field[_getJ2000Epoch__T]) -> 'FieldAbsoluteDate'[_getJ2000Epoch__T]: ...
+    @typing.overload
+    def getJD(self) -> _FieldAbsoluteDate__T:
+        """
+            Return the given date as a Julian Date **expressed in UTC**.
+        
+            Returns:
+                double representation of the given date as Julian Date.
+        
+            Since:
+                12.2
+        
+        """
+        ...
+    @typing.overload
+    def getJD(self, timeScale: TimeScale) -> _FieldAbsoluteDate__T:
+        """
+            Return the given date as a Julian Date expressed in given timescale.
+        
+            Parameters:
+                ts (:class:`~org.orekit.time.TimeScale`): time scale
+        
+            Returns:
+                double representation of the given date as Julian Date.
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
     _getJavaEpoch__T = typing.TypeVar('_getJavaEpoch__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
     def getJavaEpoch(field: org.hipparchus.Field[_getJavaEpoch__T]) -> 'FieldAbsoluteDate'[_getJavaEpoch__T]: ...
     _getJulianEpoch__T = typing.TypeVar('_getJulianEpoch__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
     def getJulianEpoch(field: org.hipparchus.Field[_getJulianEpoch__T]) -> 'FieldAbsoluteDate'[_getJulianEpoch__T]: ...
+    @typing.overload
+    def getMJD(self) -> _FieldAbsoluteDate__T:
+        """
+            Return the given date as a Modified Julian Date **expressed in UTC**.
+        
+            Returns:
+                double representation of the given date as Modified Julian Date.
+        
+            Since:
+                12.2
+        
+        """
+        ...
+    @typing.overload
+    def getMJD(self, timeScale: TimeScale) -> _FieldAbsoluteDate__T:
+        """
+            Return the given date as a Modified Julian Date expressed in given timescale.
+        
+            Parameters:
+                ts (:class:`~org.orekit.time.TimeScale`): time scale
+        
+            Returns:
+                double representation of the given date as Modified Julian Date.
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
     _getModifiedJulianEpoch__T = typing.TypeVar('_getModifiedJulianEpoch__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
     def getModifiedJulianEpoch(field: org.hipparchus.Field[_getModifiedJulianEpoch__T]) -> 'FieldAbsoluteDate'[_getModifiedJulianEpoch__T]: ...
@@ -6688,6 +6820,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
         
         """
         ...
+    def toFUD2Field(self) -> 'FieldAbsoluteDate'[org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2[_FieldAbsoluteDate__T]]: ...
     @typing.overload
     def toInstant(self) -> java.time.Instant:
         """

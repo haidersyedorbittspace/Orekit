@@ -591,7 +591,8 @@ class BrouwerLyddanePropagator(AbstractAnalyticalPropagator, org.orekit.utils.Pa
             "Brouwer, Dirk. Solution of the problem of artificial satellite theory without drag. YALE UNIV NEW HAVEN CT NEW HAVEN
             United States, 1959.", "Lyddane, R. H. Small eccentricities or inclinations in the Brouwer theory of the artificial
             satellite. The Astronomical Journal 68 (1963): 555.", "Phipps Jr, Warren E. Parallelization of the Navy Space
-            Surveillance Center (NAVSPASUR) Satellite Model. NAVAL POSTGRADUATE SCHOOL MONTEREY CA, 1992."
+            Surveillance Center (NAVSPASUR) Satellite Model. NAVAL POSTGRADUATE SCHOOL MONTEREY CA, 1992.", "Solomon, Daniel, THE
+            NAVSPASUR Satellite Motion Model, Naval Research Laboratory, August 8, 1991."
     """
     M2_NAME: typing.ClassVar[str] = ...
     """
@@ -609,6 +610,39 @@ class BrouwerLyddanePropagator(AbstractAnalyticalPropagator, org.orekit.utils.Pa
     public static final double M2
     
         Default value for M2 coefficient.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    EPSILON_DEFAULT: typing.ClassVar[float] = ...
+    """
+    public static final double EPSILON_DEFAULT
+    
+        Default convergence threshold for mean parameters conversion.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    MAX_ITERATIONS_DEFAULT: typing.ClassVar[int] = ...
+    """
+    public static final int MAX_ITERATIONS_DEFAULT
+    
+        Default value for maxIterations.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    DAMPING_DEFAULT: typing.ClassVar[float] = ...
+    """
+    public static final double DAMPING_DEFAULT
+    
+        Default value for damping.
     
         Also see:
             :meth:`~constant`
@@ -1300,7 +1334,8 @@ class FieldBrouwerLyddanePropagator(FieldAbstractAnalyticalPropagator[_FieldBrou
             "Brouwer, Dirk. Solution of the problem of artificial satellite theory without drag. YALE UNIV NEW HAVEN CT NEW HAVEN
             United States, 1959.", "Lyddane, R. H. Small eccentricities or inclinations in the Brouwer theory of the artificial
             satellite. The Astronomical Journal 68 (1963): 555.", "Phipps Jr, Warren E. Parallelization of the Navy Space
-            Surveillance Center (NAVSPASUR) Satellite Model. NAVAL POSTGRADUATE SCHOOL MONTEREY CA, 1992."
+            Surveillance Center (NAVSPASUR) Satellite Model. NAVAL POSTGRADUATE SCHOOL MONTEREY CA, 1992.", "Solomon, Daniel, THE
+            NAVSPASUR Satellite Motion Model, Naval Research Laboratory, August 8, 1991."
     """
     @typing.overload
     def __init__(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldBrouwerLyddanePropagator__T], double: float, t: _FieldBrouwerLyddanePropagator__T, double2: float, double3: float, double4: float, double5: float, double6: float): ...

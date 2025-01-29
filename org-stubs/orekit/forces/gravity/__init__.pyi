@@ -27,7 +27,7 @@ class AbstractBodyAttraction(org.orekit.forces.ForceModel):
     """
     public abstract class AbstractBodyAttraction extends :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.ForceModel`
     
-        Abstract class for body attraction force model.
+        Abstract class for non-central body attraction force model.
     """
     ATTRACTION_COEFFICIENT_SUFFIX: typing.ClassVar[str] = ...
     """
@@ -395,6 +395,42 @@ class J2OnlyPerturbation(org.orekit.forces.ForceModel):
         
             Returns:
                 acceleration in same frame as state
+        
+        """
+        ...
+    _computeAccelerationInJ2Frame_0__T = typing.TypeVar('_computeAccelerationInJ2Frame_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    @staticmethod
+    def computeAccelerationInJ2Frame(fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_computeAccelerationInJ2Frame_0__T], double: float, double2: float, t: _computeAccelerationInJ2Frame_0__T) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_computeAccelerationInJ2Frame_0__T]:
+        """
+            Compute acceleration in J2 frame. Field version.
+        
+            Parameters:
+                positionInJ2Frame (:class:`~org.orekit.forces.gravity.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> positionInJ2Frame): position in J2 frame@
+                mu (double): gravitational parameter
+                rEq (double): equatorial radius
+                j2 (T): J2 coefficient
+        
+            Returns:
+                acceleration in J2 frame
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def computeAccelerationInJ2Frame(vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, double2: float, double3: float) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Compute acceleration in J2 frame.
+        
+            Parameters:
+                positionInJ2Frame (:class:`~org.orekit.forces.gravity.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position in J2 frame@
+                mu (double): gravitational parameter
+                rEq (double): equatorial radius
+                j2 (double): J2 coefficient
+        
+            Returns:
+                acceleration in J2 frame
         
         """
         ...

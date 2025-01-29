@@ -96,6 +96,10 @@ class EventHandlerTest(unittest.TestCase):
             def resetState(self, detector, oldState):
                 return oldState
 
+            @JOverride
+            def finish(self, finalState, detector):
+                pass
+
         #%% detectors
         detector = ElevationDetector(sta1Frame).withConstantElevation(elevation)
         detector = detector.withHandler(myContinueOnEvent())  #.of_(ElevationDetector))

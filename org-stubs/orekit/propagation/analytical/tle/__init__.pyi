@@ -1638,6 +1638,22 @@ class TLEPropagator(org.orekit.propagation.analytical.AbstractAnalyticalPropagat
             Since:
                 10.1
         
+            Also see:
+                :meth:`~org.orekit.propagation.analytical.tle.TLEPropagator.selectExtrapolator`
+        
+            Selects the extrapolator to use with the selected TLE.
+        
+            Parameters:
+                tle (:class:`~org.orekit.propagation.analytical.tle.TLE`): the TLE to propagate.
+                teme (:class:`~org.orekit.frames.Frame`): TEME frame.
+                attitudeProvider (:class:`~org.orekit.attitudes.AttitudeProvider`): provider for attitude computation
+        
+            Returns:
+                the correct propagator.
+        
+            Since:
+                12.2
+        
         :class:`~org.orekit.annotation.DefaultDataContext` public static :class:`~org.orekit.propagation.analytical.tle.TLEPropagator` selectExtrapolator (:class:`~org.orekit.propagation.analytical.tle.TLE` tle, :class:`~org.orekit.attitudes.AttitudeProvider` attitudeProvider, double mass)
         
             Selects the extrapolator to use with the selected TLE.
@@ -1681,6 +1697,9 @@ class TLEPropagator(org.orekit.propagation.analytical.AbstractAnalyticalPropagat
     @typing.overload
     @staticmethod
     def selectExtrapolator(tLE: TLE, frame: org.orekit.frames.Frame) -> 'TLEPropagator': ...
+    @typing.overload
+    @staticmethod
+    def selectExtrapolator(tLE: TLE, frame: org.orekit.frames.Frame, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> 'TLEPropagator': ...
 
 _FieldSGP4__T = typing.TypeVar('_FieldSGP4__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldSGP4(FieldTLEPropagator[_FieldSGP4__T], typing.Generic[_FieldSGP4__T]):

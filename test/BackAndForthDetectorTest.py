@@ -51,7 +51,7 @@ from jpype import JImplements, JOverride, shutdownJVM
 
 @JImplements(EventHandler)
 class Visibility(object): # implements EventHandler<ElevationDetector> {
-       
+
         def __init__(self):
             self._visiNb = 0
 
@@ -59,7 +59,7 @@ class Visibility(object): # implements EventHandler<ElevationDetector> {
         def init(self, initialstate, target, detector):
             pass
 
-        def getVisiNb(self): 
+        def getVisiNb(self):
             return self._visiNb
 
         @JOverride
@@ -70,7 +70,11 @@ class Visibility(object): # implements EventHandler<ElevationDetector> {
         @JOverride
         def resetState(self, detector,  oldState):
             return oldState
-        
+
+        @JOverride
+        def finish(self, finalState, detector):
+            pass
+
 class BackAndForthDetectorTest(unittest.TestCase):
 
     def testBackAndForth(self):
@@ -104,7 +108,7 @@ class BackAndForthDetectorTest(unittest.TestCase):
 
         # Detector
         visi = Visibility() #.of_(ElevationDetector);
-        det = ElevationDetector(stationFrame).withConstantElevation(math.radians(10.0)).withHandler(visi)   
+        det = ElevationDetector(stationFrame).withConstantElevation(math.radians(10.0)).withHandler(visi)
         propagator.addEventDetector(det)
 
         # Forward propagation (AOS + LOS)

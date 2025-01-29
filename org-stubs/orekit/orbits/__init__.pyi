@@ -135,6 +135,27 @@ class CircularLatitudeArgumentUtility:
             :class:`~org.orekit.orbits.CircularOrbit`
     """
     @staticmethod
+    def convertAlpha(positionAngleType: 'PositionAngleType', double: float, double2: float, double3: float, positionAngleType2: 'PositionAngleType') -> float:
+        """
+            Convert argument of latitude.
+        
+            Parameters:
+                oldType (:class:`~org.orekit.orbits.PositionAngleType`): old position angle type
+                alpha (double): old value for argument of latitude
+                ex (double): ex
+                ey (double): ey
+                newType (:class:`~org.orekit.orbits.PositionAngleType`): new position angle type
+        
+            Returns:
+                convert argument of latitude
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
+    @staticmethod
     def eccentricToMean(double: float, double2: float, double3: float) -> float:
         """
             Computes the mean latitude argument from the eccentric latitude argument.
@@ -245,6 +266,27 @@ class EquinoctialLongitudeArgumentUtility:
             :class:`~org.orekit.orbits.EquinoctialOrbit`
     """
     @staticmethod
+    def convertL(positionAngleType: 'PositionAngleType', double: float, double2: float, double3: float, positionAngleType2: 'PositionAngleType') -> float:
+        """
+            Convert argument of longitude.
+        
+            Parameters:
+                oldType (:class:`~org.orekit.orbits.PositionAngleType`): old position angle type
+                l (double): old value for argument of longitude
+                ex (double): ex
+                ey (double): ey
+                newType (:class:`~org.orekit.orbits.PositionAngleType`): new position angle type
+        
+            Returns:
+                converted argument of longitude
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
+    @staticmethod
     def eccentricToMean(double: float, double2: float, double3: float) -> float:
         """
             Computes the mean longitude argument from the eccentric longitude argument.
@@ -354,6 +396,28 @@ class FieldCircularLatitudeArgumentUtility:
         Also see:
             :class:`~org.orekit.orbits.FieldCircularOrbit`
     """
+    _convertAlpha__T = typing.TypeVar('_convertAlpha__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @staticmethod
+    def convertAlpha(positionAngleType: 'PositionAngleType', t: _convertAlpha__T, t2: _convertAlpha__T, t3: _convertAlpha__T, positionAngleType2: 'PositionAngleType') -> _convertAlpha__T:
+        """
+            Convert argument of latitude.
+        
+            Parameters:
+                oldType (:class:`~org.orekit.orbits.PositionAngleType`): old position angle type
+                alpha (T): old value for argument of latitude
+                ex (T): ex
+                ey (T): ey
+                newType (:class:`~org.orekit.orbits.PositionAngleType`): new position angle type
+        
+            Returns:
+                convert argument of latitude
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
     _eccentricToMean__T = typing.TypeVar('_eccentricToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
     def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T:
@@ -470,6 +534,28 @@ class FieldEquinoctialLongitudeArgumentUtility:
         Also see:
             :class:`~org.orekit.orbits.FieldEquinoctialOrbit`
     """
+    _convertL__T = typing.TypeVar('_convertL__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @staticmethod
+    def convertL(positionAngleType: 'PositionAngleType', t: _convertL__T, t2: _convertL__T, t3: _convertL__T, positionAngleType2: 'PositionAngleType') -> _convertL__T:
+        """
+            Convert argument of longitude.
+        
+            Parameters:
+                oldType (:class:`~org.orekit.orbits.PositionAngleType`): old position angle type
+                l (T): old value for argument of longitude
+                ex (T): ex
+                ey (T): ey
+                newType (:class:`~org.orekit.orbits.PositionAngleType`): new position angle type
+        
+            Returns:
+                converted argument of longitude
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
     _eccentricToMean__T = typing.TypeVar('_eccentricToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
     def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T:
@@ -579,6 +665,27 @@ class FieldKeplerianAnomalyUtility:
     
         Utility methods for converting between different Keplerian anomalies.
     """
+    _convertAnomaly__T = typing.TypeVar('_convertAnomaly__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @staticmethod
+    def convertAnomaly(positionAngleType: 'PositionAngleType', t: _convertAnomaly__T, t2: _convertAnomaly__T, positionAngleType2: 'PositionAngleType') -> _convertAnomaly__T:
+        """
+            Convert anomaly.
+        
+            Parameters:
+                oldType (:class:`~org.orekit.orbits.PositionAngleType`): old position angle type
+                anomaly (T): old value for anomaly
+                e (T): eccentricity
+                newType (:class:`~org.orekit.orbits.PositionAngleType`): new position angle type
+        
+            Returns:
+                converted anomaly
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
     _ellipticEccentricToMean__T = typing.TypeVar('_ellipticEccentricToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @staticmethod
     def ellipticEccentricToMean(t: _ellipticEccentricToMean__T, t2: _ellipticEccentricToMean__T) -> _ellipticEccentricToMean__T:
@@ -1201,6 +1308,26 @@ class KeplerianAnomalyUtility:
     
         Utility methods for converting between different Keplerian anomalies.
     """
+    @staticmethod
+    def convertAnomaly(positionAngleType: 'PositionAngleType', double: float, double2: float, positionAngleType2: 'PositionAngleType') -> float:
+        """
+            Convert anomaly.
+        
+            Parameters:
+                oldType (:class:`~org.orekit.orbits.PositionAngleType`): old position angle type
+                anomaly (double): old value for anomaly
+                e (double): eccentricity
+                newType (:class:`~org.orekit.orbits.PositionAngleType`): new position angle type
+        
+            Returns:
+                converted anomaly
+        
+            Since:
+                12.2
+        
+        
+        """
+        ...
     @staticmethod
     def ellipticEccentricToMean(double: float, double2: float) -> float:
         """
