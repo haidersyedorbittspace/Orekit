@@ -411,7 +411,6 @@ class AbstractEvaluation(LeastSquaresProblem.Evaluation):
         An implementation of :class:`~org.hipparchus.optim.nonlinear.vector.leastsquares.LeastSquaresProblem.Evaluation` that is
         designed for extension. All of the methods implemented here use the methods that are left unimplemented.
     """
-    def __init__(self, int: int): ...
     def getChiSquare(self) -> float:
         """
             Get the sum of the squares of the residuals.

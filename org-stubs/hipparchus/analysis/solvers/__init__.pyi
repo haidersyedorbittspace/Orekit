@@ -144,9 +144,9 @@ class BaseUnivariateSolver(typing.Generic[_BaseUnivariateSolver__F]):
             Solve for a zero in the vicinity of :code:`startValue`.
         
             Parameters:
-                f (int): Function to solve.
-                startValue (:class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`): Start value to use.
-                maxEval (double): Maximum number of evaluations.
+                maxEval (int): Maximum number of evaluations.
+                f (:class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`): Function to solve.
+                startValue (double): Start value to use.
         
             Returns:
                 a value where the function is zero.

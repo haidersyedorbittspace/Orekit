@@ -962,6 +962,27 @@ class Binary64(java.lang.Number, org.hipparchus.CalculusFieldElement['Binary64']
         
         """
         ...
+    def getAddendum(self) -> 'Binary64':
+        """
+            Get the addendum to the real value of the number.
+        
+            The addendum is considered to be the part that when added back to the :meth:`~org.hipparchus.FieldElement.getReal`
+            recovers the instance. This means that when :code:`e.getReal()` is finite (i.e. neither infinite nor NaN), then
+            :code:`e.getAddendum().add(e.getReal())` is :code:`e` and :code:`e.subtract(e.getReal())` is :code:`e.getAddendum()`.
+            Beware that for non-finite numbers, these two equalities may not hold. The first equality (with the addition), always
+            holds even for infinity and NaNs if the real part is independent of the addendum (this is the case for all derivatives
+            types, as well as for complex and Dfp, but it is not the case for Tuple and FieldTuple). The second equality (with the
+            subtraction), generally doesn't hold for non-finite numbers, because the subtraction generates NaNs.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getAddendum` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                real value
+        
+        
+        """
+        ...
     def getField(self) -> org.hipparchus.Field['Binary64']: ...
     def getPi(self) -> 'Binary64':
         """
@@ -4714,6 +4735,7 @@ class FieldTuple(org.hipparchus.CalculusFieldElement['FieldTuple'[_FieldTuple__T
     def exp(self) -> 'FieldTuple'[_FieldTuple__T]: ...
     def expm1(self) -> 'FieldTuple'[_FieldTuple__T]: ...
     def floor(self) -> 'FieldTuple'[_FieldTuple__T]: ...
+    def getAddendum(self) -> 'FieldTuple'[_FieldTuple__T]: ...
     def getComponent(self, int: int) -> _FieldTuple__T:
         """
             Get one component of the tuple.
@@ -5436,6 +5458,7 @@ class MathArrays:
     def ebeMultiply(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
     @staticmethod
     def ebeSubtract(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]: ...
+    _equals_6__T = typing.TypeVar('_equals_6__T', bound=org.hipparchus.FieldElement)  # <T>
     @typing.overload
     def equals(self, object: typing.Any) -> bool: ...
     @typing.overload
@@ -5513,6 +5536,25 @@ class MathArrays:
     @typing.overload
     @staticmethod
     def equals(longArray: typing.Union[typing.List[int], jpype.JArray], longArray2: typing.Union[typing.List[int], jpype.JArray]) -> bool: ...
+    @typing.overload
+    @staticmethod
+    def equals(tArray: typing.Union[typing.List[_equals_6__T], jpype.JArray], tArray2: typing.Union[typing.List[_equals_6__T], jpype.JArray]) -> bool:
+        """
+            Returns :code:`true` iff both arguments are :code:`null` or have same dimensions and all their elements are equal as
+            defined by :meth:`~org.hipparchus.util.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals`.
+        
+            Parameters:
+                x (T[]): First array.
+                y (T[]): Second array.
+        
+            Returns:
+                :code:`true` if the values are both :code:`null` or have same dimension and equal elements.
+        
+            Since:
+                4.0
+        
+        """
+        ...
     @typing.overload
     @staticmethod
     def equals(shortArray: typing.Union[typing.List[int], jpype.JArray], shortArray2: typing.Union[typing.List[int], jpype.JArray]) -> bool: ...
@@ -5735,8 +5777,8 @@ class MathArrays:
             Create a copy of an array scaled by a value.
         
             Parameters:
-                arr (double): Array to scale.
-                val (double[]): Scalar.
+                val (double): Scalar.
+                arr (double[]): Array to scale.
         
             Returns:
                 scaled copy of array with each entry multiplied by val.
@@ -5752,8 +5794,8 @@ class MathArrays:
             The array is modified in place (no copy is created).
         
             Parameters:
-                arr (double): Array to scale
-                val (double[]): Scalar
+                val (double): Scalar
+                arr (double[]): Array to scale
         
         
         """
@@ -6053,6 +6095,23 @@ class MathUtils:
     @typing.overload
     @staticmethod
     def equals(double: float, double2: float) -> bool: ...
+    @staticmethod
+    def getHipparchusVersion() -> str:
+        """
+            Get Hipparchus version.
+        
+            The version is automatically retrieved from a properties file generated at maven compilation time. When using an IDE not
+            configured to use maven, then a default value :code:`"unknown"` will be returned.
+        
+            Returns:
+                hipparchus version
+        
+            Since:
+                4.0
+        
+        
+        """
+        ...
     @typing.overload
     @staticmethod
     def hash(double: float) -> int:
@@ -7787,6 +7846,27 @@ class Tuple(org.hipparchus.CalculusFieldElement['Tuple']):
         
         """
         ...
+    def getAddendum(self) -> 'Tuple':
+        """
+            Get the addendum to the real value of the number.
+        
+            The addendum is considered to be the part that when added back to the :meth:`~org.hipparchus.FieldElement.getReal`
+            recovers the instance. This means that when :code:`e.getReal()` is finite (i.e. neither infinite nor NaN), then
+            :code:`e.getAddendum().add(e.getReal())` is :code:`e` and :code:`e.subtract(e.getReal())` is :code:`e.getAddendum()`.
+            Beware that for non-finite numbers, these two equalities may not hold. The first equality (with the addition), always
+            holds even for infinity and NaNs if the real part is independent of the addendum (this is the case for all derivatives
+            types, as well as for complex and Dfp, but it is not the case for Tuple and FieldTuple). The second equality (with the
+            subtraction), generally doesn't hold for non-finite numbers, because the subtraction generates NaNs.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getAddendum` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                real value
+        
+        
+        """
+        ...
     def getComponent(self, int: int) -> float:
         """
             Get one component of the tuple.
@@ -8542,7 +8622,6 @@ class AbstractUnscentedTransform(UnscentedTransformProvider):
         Since:
             2.2
     """
-    def __init__(self, int: int): ...
     def unscentedTransform(self, realVector: org.hipparchus.linear.RealVector, realMatrix: org.hipparchus.linear.RealMatrix) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
         """
             Perform the unscented transform from a state and its covariance.

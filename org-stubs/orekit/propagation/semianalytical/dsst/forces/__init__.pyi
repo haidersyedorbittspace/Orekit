@@ -2723,13 +2723,13 @@ class DSSTSolarRadiationPressure(AbstractGaussianContribution):
         :class:`~org.orekit.forces.radiation.SolarRadiationPressure`.
     """
     @typing.overload
-    def __init__(self, double: float, double2: float, double3: float, double4: float, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double5: float): ...
+    def __init__(self, double: float, double2: float, double3: float, double4: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double5: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double3: float): ...
+    def __init__(self, double: float, double2: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double3: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: org.orekit.forces.radiation.RadiationSensitive, double3: float): ...
+    def __init__(self, double: float, double2: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: org.orekit.forces.radiation.RadiationSensitive, double3: float): ...
     @typing.overload
-    def __init__(self, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: org.orekit.forces.radiation.RadiationSensitive, double: float): ...
+    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: org.orekit.forces.radiation.RadiationSensitive, double: float): ...
     def getEquatorialRadius(self) -> float:
         """
             Get the central body equatorial radius.
@@ -2770,18 +2770,6 @@ class DSSTTesseralContext(DSSTGravityContext):
         
             Returns:
                 e2
-        
-        
-        """
-        ...
-    def getMoa(self) -> float:
-        """
-            Deprecated.
-            since 12.2 Use getMuoa() instead
-            Get μ / a .
-        
-            Returns:
-                moa
         
         
         """
@@ -2892,48 +2880,12 @@ class DSSTZonalContext(DSSTGravityContext):
         
         """
         ...
-    def getM2aoA(self) -> float:
-        """
-            Deprecated.
-            since 12.2 Use -getAx2oA()() instead
-            Get m2aoA = -2 * a / A.
-        
-            Returns:
-                m2aoA
-        
-        
-        """
-        ...
-    def getMCo2AB(self) -> float:
-        """
-            Deprecated.
-            since 12.2 Use -getCo2AB()() instead
-            Get mCo2AB = -C / 2AB.
-        
-            Returns:
-                mCo2AB
-        
-        
-        """
-        ...
     def getOON2A2(self) -> float:
         """
             Get 1 / (n² * a²).
         
             Returns:
                 oon2a2
-        
-        
-        """
-        ...
-    def getX(self) -> float:
-        """
-            Deprecated.
-            since 12.2 Use getChi() instead
-            Get Χ = 1 / sqrt(1 - e²) = 1 / B.
-        
-            Returns:
-                Χ
         
         
         """
@@ -2964,30 +2916,6 @@ class DSSTZonalContext(DSSTGravityContext):
         
             Returns:
                 xon2a2
-        
-        
-        """
-        ...
-    def getXX(self) -> float:
-        """
-            Deprecated.
-            since 12.2 Use getChi2() instead
-            Get Χ².
-        
-            Returns:
-                Χ².
-        
-        
-        """
-        ...
-    def getXXX(self) -> float:
-        """
-            Deprecated.
-            since 12.2 Use getChi3() instead
-            Get Χ³.
-        
-            Returns:
-                Χ³
         
         
         """
@@ -3098,7 +3026,6 @@ class FieldDSSTZonalContext(FieldDSSTGravityContext[_FieldDSSTZonalContext__T], 
         ...
     def getChi3(self) -> _FieldDSSTZonalContext__T:
         """
-            Deprecated.
             Getter for the Χ³.
         
             Returns:
@@ -3137,48 +3064,12 @@ class FieldDSSTZonalContext(FieldDSSTGravityContext[_FieldDSSTZonalContext__T], 
         
         """
         ...
-    def getM2aoA(self) -> _FieldDSSTZonalContext__T:
-        """
-            Deprecated.
-            since 12.2 Use -getAx2oA()() instead
-            Get m2aoA = -2 * a / A.
-        
-            Returns:
-                m2aoA
-        
-        
-        """
-        ...
-    def getMCo2AB(self) -> _FieldDSSTZonalContext__T:
-        """
-            Deprecated.
-            since 12.2 Use -getCo2AB()() instead
-            Get mCo2AB = -C / 2AB.
-        
-            Returns:
-                mCo2AB
-        
-        
-        """
-        ...
     def getOON2A2(self) -> _FieldDSSTZonalContext__T:
         """
             Get 1 / (n² * a²).
         
             Returns:
                 oon2a2
-        
-        
-        """
-        ...
-    def getX(self) -> _FieldDSSTZonalContext__T:
-        """
-            Deprecated.
-            since 12.2 Use getChi() instead
-            Get Χ = 1 / sqrt(1 - e²) = 1 / B.
-        
-            Returns:
-                Χ
         
         
         """
@@ -3209,30 +3100,6 @@ class FieldDSSTZonalContext(FieldDSSTGravityContext[_FieldDSSTZonalContext__T], 
         
             Returns:
                 xon2a2
-        
-        
-        """
-        ...
-    def getXX(self) -> _FieldDSSTZonalContext__T:
-        """
-            Deprecated.
-            since 12.2 Use getChi2() instead
-            Get Χ².
-        
-            Returns:
-                Χ².
-        
-        
-        """
-        ...
-    def getXXX(self) -> _FieldDSSTZonalContext__T:
-        """
-            Deprecated.
-            since 12.2 Use getChi3() instead
-            Get Χ³.
-        
-            Returns:
-                Χ³
         
         
         """

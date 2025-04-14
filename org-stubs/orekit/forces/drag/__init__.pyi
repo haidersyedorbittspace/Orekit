@@ -246,7 +246,7 @@ class IsotropicDrag(DragSensitive):
         This class models isotropic drag effects.
     
         The model of this spacecraft is a simple spherical model, this means that all coefficients are constant and do not
-        depend of the direction.
+        depend on the direction.
     
         Since:
             7.1

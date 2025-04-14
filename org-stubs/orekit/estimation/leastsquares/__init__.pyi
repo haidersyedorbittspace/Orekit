@@ -396,7 +396,7 @@ class BatchLSEstimator:
 
 class BatchLSObserver:
     """
-    public interface BatchLSObserver
+    :class:`~org.orekit.estimation.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface BatchLSObserver
     
         Observer for :class:`~org.orekit.estimation.leastsquares.BatchLSEstimator` iterations.
     
@@ -427,7 +427,7 @@ class BatchLSObserver:
 
 class ModelObserver:
     """
-    public interface ModelObserver
+    :class:`~org.orekit.estimation.leastsquares.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface ModelObserver
     
         Observer for :class:`~org.orekit.estimation.leastsquares.BatchLSModel` calls.
     

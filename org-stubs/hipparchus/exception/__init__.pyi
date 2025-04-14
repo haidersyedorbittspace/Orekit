@@ -18,6 +18,7 @@ class Localizable(java.io.Serializable):
     
         Interface for localizable strings.
     """
+    @typing.overload
     def getLocalizedString(self, locale: java.util.Locale) -> str:
         """
             Gets the localized string.
@@ -28,9 +29,21 @@ class Localizable(java.io.Serializable):
             Returns:
                 the localized string or the source string if no localized version is available.
         
+            Gets the localized string.
+        
+            Parameters:
+                baseName (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): base name of the resource bundle
+                key (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): key of the item in the bundle
+                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): locale into which to get the string.
+        
+            Returns:
+                the localized string or the source string if no localized version is available.
+        
         
         """
         ...
+    @typing.overload
+    def getLocalizedString(self, string: str, string2: str, locale: java.util.Locale) -> str: ...
     def getSourceString(self) -> str:
         """
             Gets the source (non-localized) string.
@@ -109,6 +122,9 @@ class DummyLocalizable(Localizable):
               - :meth:`~serialized`
     """
     def __init__(self, string: str): ...
+    @typing.overload
+    def getLocalizedString(self, string: str, string2: str, locale: java.util.Locale) -> str: ...
+    @typing.overload
     def getLocalizedString(self, locale: java.util.Locale) -> str:
         """
             Gets the localized string.
@@ -348,6 +364,9 @@ class LocalizedCoreFormats(java.lang.Enum['LocalizedCoreFormats'], Localizable):
     ZERO_STATE_SIZE: typing.ClassVar['LocalizedCoreFormats'] = ...
     RIGHT_EDGE_GREATER_THAN_LEFT_EDGE: typing.ClassVar['LocalizedCoreFormats'] = ...
     INPUT_EXPECTED_BETWEEN_ZERO_AND_ONE_INCLUDED: typing.ClassVar['LocalizedCoreFormats'] = ...
+    @typing.overload
+    def getLocalizedString(self, string: str, string2: str, locale: java.util.Locale) -> str: ...
+    @typing.overload
     def getLocalizedString(self, locale: java.util.Locale) -> str:
         """
             Gets the localized string.

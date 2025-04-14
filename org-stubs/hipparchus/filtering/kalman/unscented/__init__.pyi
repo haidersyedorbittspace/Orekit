@@ -26,7 +26,7 @@ class UnscentedEvolution:
     
               - :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess`
     """
-    def __init__(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], realMatrix: org.hipparchus.linear.RealMatrix): ...
+    def __init__(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray]): ...
     def getCurrentStates(self) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
         """
             Get current states.
@@ -43,16 +43,6 @@ class UnscentedEvolution:
         
             Returns:
                 current time
-        
-        
-        """
-        ...
-    def getProcessNoiseMatrix(self) -> org.hipparchus.linear.RealMatrix:
-        """
-            Get process noise.
-        
-            Returns:
-                process noise
         
         
         """
@@ -82,8 +72,8 @@ class UnscentedKalmanFilter(org.hipparchus.filtering.kalman.KalmanFilter[_Unscen
             Get the corrected state.
         
             Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.getCorrected` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
+                :meth:`~org.hipparchus.filtering.kalman.KalmanEstimate.getCorrected` in
+                interface :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
         
             Returns:
                 corrected state
@@ -96,11 +86,26 @@ class UnscentedKalmanFilter(org.hipparchus.filtering.kalman.KalmanFilter[_Unscen
             Get the predicted state.
         
             Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.getPredicted` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
+                :meth:`~org.hipparchus.filtering.kalman.KalmanEstimate.getPredicted` in
+                interface :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
         
             Returns:
                 predicted state
+        
+        
+        """
+        ...
+    def getStateCrossCovariance(self) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the cross-covariance between the previous state and the prediction. Not required for forward filtering, but required
+            for the smoother.
+        
+            Specified by:
+                :meth:`~org.hipparchus.filtering.kalman.KalmanEstimate.getStateCrossCovariance` in
+                interface :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
+        
+            Returns:
+                cross-covariance
         
         
         """
@@ -115,7 +120,20 @@ class UnscentedKalmanFilter(org.hipparchus.filtering.kalman.KalmanFilter[_Unscen
         
         """
         ...
-    def predictionAndCorrectionSteps(self, t: _UnscentedKalmanFilter__T, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray]) -> org.hipparchus.filtering.kalman.ProcessEstimate: ...
+    def setObserver(self, kalmanObserver: typing.Union[org.hipparchus.filtering.kalman.KalmanObserver, typing.Callable]) -> None:
+        """
+            Set the filter observer callback.
+        
+            Specified by:
+                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.setObserver` in
+                interface :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
+        
+            Parameters:
+                kalmanObserver (:class:`~org.hipparchus.filtering.kalman.KalmanObserver`): the observer
+        
+        
+        """
+        ...
 
 _UnscentedProcess__T = typing.TypeVar('_UnscentedProcess__T', bound=org.hipparchus.filtering.kalman.Measurement)  # <T>
 class UnscentedProcess(typing.Generic[_UnscentedProcess__T]):
@@ -175,6 +193,21 @@ class UnscentedProcess(typing.Generic[_UnscentedProcess__T]):
         
             Returns:
                 predicted measurement sigma points
+        
+        
+        """
+        ...
+    def getProcessNoiseMatrix(self, double: float, realVector: org.hipparchus.linear.RealVector, t: _UnscentedProcess__T) -> org.hipparchus.linear.RealMatrix:
+        """
+            Get the process noise covariance corresponding to the state evolution between two times.
+        
+            Parameters:
+                previousTime (double): time of the previous state
+                predictedState (:class:`~org.hipparchus.filtering.kalman.unscented.https:.www.hipparchus.org.hipparchus`): predicted state
+                measurement (:class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess`): measurement to process
+        
+            Returns:
+                states evolution
         
         
         """

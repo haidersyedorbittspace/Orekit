@@ -761,7 +761,7 @@ class SobolSequenceGenerator(RandomVectorGenerator):
         A Sobol sequence is a low-discrepancy sequence with the property that for all values of N, its subsequence (x1, ... xN)
         has a low discrepancy. It can be used to generate pseudo-random points in a space S, which are equi-distributed.
     
-        The implementation already comes with support for up to 1000 dimensions with direction numbers calculated from `Stephen
+        The implementation already comes with support for up to 21201 dimensions with direction numbers calculated from `Stephen
         Joe and Frances Kuo <http://web.maths.unsw.edu.au/~fkuo/sobol/>`.
     
         The generator supports two modes:

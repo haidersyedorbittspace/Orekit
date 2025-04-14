@@ -75,9 +75,9 @@ class AnalyticalSolarPositionProvider(org.orekit.utils.ExtendedPositionProvider)
         """
         ...
 
-class BodyShape(java.io.Serializable):
+class BodyShape:
     """
-    public interface BodyShape extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interface BodyShape
     
         Interface representing the rigid surface shape of a natural body.
     
@@ -586,9 +586,9 @@ class CelestialBodies:
         """
         ...
 
-class CelestialBody(java.io.Serializable, org.orekit.utils.ExtendedPVCoordinatesProvider):
+class CelestialBody(org.orekit.utils.ExtendedPositionProvider):
     """
-    public interface CelestialBody extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`
+    public interface CelestialBody extends :class:`~org.orekit.utils.ExtendedPositionProvider`
     
         Interface for celestial bodies like Sun, Moon or solar system planets.
     
@@ -882,9 +882,9 @@ class CelestialBodyLoader:
         """
         ...
 
-class Ellipse(java.io.Serializable):
+class Ellipse:
     """
-    public class Ellipse extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class Ellipse extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Model of a 2D ellipse in 3D space.
     
@@ -896,7 +896,7 @@ class Ellipse(java.io.Serializable):
             7.0
     
         Also see:
-            :meth:`~org.orekit.bodies.Ellipsoid.getPlaneSection`, :meth:`~serialized`
+            :meth:`~org.orekit.bodies.Ellipsoid.getPlaneSection`
     """
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D3: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, double2: float, frame: org.orekit.frames.Frame): ...
     def getA(self) -> float:
@@ -1045,17 +1045,14 @@ class Ellipse(java.io.Serializable):
         """
         ...
 
-class Ellipsoid(java.io.Serializable):
+class Ellipsoid:
     """
-    public class Ellipsoid extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class Ellipsoid extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Modeling of a general three-axes ellipsoid.
     
         Since:
             7.0
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, double3: float): ...
     def getA(self) -> float:
@@ -1665,7 +1662,7 @@ class Loxodrome:
     def pointAtDistance(self, double: float) -> GeodeticPoint:
         """
             Calculate the point at the specified distance from the origin point along the loxodrome. A positive distance follows the
-            line in the azumuth direction (i.e. northward for arcs with azimuth angles :code:`[3pi/2, 2pi]` or :code:`[0, pi/2]`).
+            line in the azimuth direction (i.e. northward for arcs with azimuth angles :code:`[3π/2, 2π]` or :code:`[0, π/2]`).
             Negative distances travel in the opposite direction along the rhumb line. Distance is computed at the altitude of the
             origin point.
         
@@ -1674,6 +1671,75 @@ class Loxodrome:
         
             Returns:
                 the point at the specified distance from the origin
+        
+        
+        """
+        ...
+
+class SexagesimalAngle:
+    """
+    public class SexagesimalAngle extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Container for sexagesimal angle.
+    
+        Instance of this class are guaranteed to be immutable.
+    
+        Since:
+            13.0
+    
+        Also see:
+            :class:`~org.orekit.bodies.GeodeticPoint`
+    """
+    @typing.overload
+    def __init__(self, double: float): ...
+    @typing.overload
+    def __init__(self, int: int, int2: int, int3: int, double: float): ...
+    def getAngle(self) -> float:
+        """
+            Get the corresponding angle in radians.
+        
+            Returns:
+                angle in radians
+        
+        
+        """
+        ...
+    def getArcMinute(self) -> int:
+        """
+            Get arc-minute part of the angle.
+        
+            Returns:
+                arc-minute part of the angle
+        
+        
+        """
+        ...
+    def getArcSecond(self) -> float:
+        """
+            Get arc-second part of the angle.
+        
+            Returns:
+                arc-second part of the angle
+        
+        
+        """
+        ...
+    def getDegree(self) -> int:
+        """
+            Get degree part of the angle.
+        
+            Returns:
+                degree part of the angle
+        
+        
+        """
+        ...
+    def getSign(self) -> int:
+        """
+            Get sign.
+        
+            Returns:
+                sign
         
         
         """
@@ -2238,9 +2304,6 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         One-axis ellipsoids is a good approximate model for most planet-size and larger natural bodies. It is the equilibrium
         shape reached by a fluid body under its own gravity field when it rotates. The symmetry axis is the rotation or polar
         axis.
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float, frame: org.orekit.frames.Frame): ...
     _azimuthBetweenPoints_1__T = typing.TypeVar('_azimuthBetweenPoints_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -2320,6 +2383,8 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
     def getBodyFrame(self) -> org.orekit.frames.Frame:
         """
             Get body frame related to body shape.
+        
+            Be mindful that the OneAxisEllipsoid.getBodyFrame() and the OneAxisEllipsoid.getFrame() methods return the same object.
         
             Specified by:
                 :meth:`~org.orekit.bodies.BodyShape.getBodyFrame` in interface :class:`~org.orekit.bodies.BodyShape`
@@ -2658,7 +2723,7 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
             Returns:
                 point at the same location but as a surface-relative point
         
-        public :class:`~org.orekit.bodies.FieldGeodeticPoint`<:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.DerivativeStructure?is`> transform (:class:`~org.orekit.utils.PVCoordinates` point, :class:`~org.orekit.frames.Frame` frame, :class:`~org.orekit.time.AbsoluteDate` date)
+        public :class:`~org.orekit.bodies.FieldGeodeticPoint`<:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.UnivariateDerivative2?is`> transform (:class:`~org.orekit.utils.PVCoordinates` point, :class:`~org.orekit.frames.Frame` frame, :class:`~org.orekit.time.AbsoluteDate` date)
         
             Transform a Cartesian point to a surface-relative point.
         
@@ -2674,7 +2739,7 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         """
         ...
     @typing.overload
-    def transform(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> FieldGeodeticPoint[org.hipparchus.analysis.differentiation.DerivativeStructure]: ...
+    def transform(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> FieldGeodeticPoint[org.hipparchus.analysis.differentiation.UnivariateDerivative2]: ...
     @typing.overload
     def transform(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> GeodeticPoint: ...
 
@@ -2701,3 +2766,4 @@ class __module_protocol__(Protocol):
     Loxodrome: typing.Type[Loxodrome]
     LoxodromeArc: typing.Type[LoxodromeArc]
     OneAxisEllipsoid: typing.Type[OneAxisEllipsoid]
+    SexagesimalAngle: typing.Type[SexagesimalAngle]

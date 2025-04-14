@@ -370,6 +370,21 @@ class FieldOrekitStepNormalizer(FieldOrekitStepHandler[_FieldOrekitStepNormalize
         """
         ...
 
+_FieldPropagationStepRecorder__T = typing.TypeVar('_FieldPropagationStepRecorder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldPropagationStepRecorder(FieldOrekitStepHandler[_FieldPropagationStepRecorder__T], typing.Generic[_FieldPropagationStepRecorder__T]):
+    """
+    public class FieldPropagationStepRecorder<T extends :class:`~org.orekit.propagation.sampling.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.FieldOrekitStepHandler`<T>
+    
+        Step handler recording states. Automatically clears them at start of propagation.
+    
+        Since:
+            13.0
+    """
+    def __init__(self): ...
+    def copyStates(self) -> java.util.List[org.orekit.propagation.FieldSpacecraftState[_FieldPropagationStepRecorder__T]]: ...
+    def handleStep(self, fieldOrekitStepInterpolator: FieldOrekitStepInterpolator[_FieldPropagationStepRecorder__T]) -> None: ...
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldPropagationStepRecorder__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldPropagationStepRecorder__T]) -> None: ...
+
 _FieldStepHandlerMultiplexer__T = typing.TypeVar('_FieldStepHandlerMultiplexer__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldStepHandlerMultiplexer(FieldOrekitStepHandler[_FieldStepHandlerMultiplexer__T], typing.Generic[_FieldStepHandlerMultiplexer__T]):
     """
@@ -509,6 +524,52 @@ class OrekitStepNormalizer(OrekitStepHandler):
                     call, so if the instance wants to keep it across all calls (for example to provide at the end of the propagation a
                     continuous model valid throughout the propagation range), it should build a local copy using the clone method and store
                     this copy.
+        
+        
+        """
+        ...
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Initialize step handler at the start of a propagation.
+        
+            This method is called once at the start of the propagation. It may be used by the step handler to initialize some
+            internal data if needed.
+        
+            The default method does nothing
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.init` in
+                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+        
+            Parameters:
+                s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
+                t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
+        
+        
+        """
+        ...
+
+class PropagationStepRecorder(OrekitStepHandler):
+    """
+    public class PropagationStepRecorder extends :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+    
+        Step handler recording states. Automatically clears them at start of propagation.
+    
+        Since:
+            13.0
+    """
+    def __init__(self): ...
+    def copyStates(self) -> java.util.List[org.orekit.propagation.SpacecraftState]: ...
+    def handleStep(self, orekitStepInterpolator: OrekitStepInterpolator) -> None:
+        """
+            Handle the current step.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.handleStep` in
+                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
+        
+            Parameters:
+                interpolator (:class:`~org.orekit.propagation.sampling.OrekitStepInterpolator`): interpolator set up for the current step
         
         
         """
@@ -684,6 +745,7 @@ class __module_protocol__(Protocol):
     FieldOrekitStepHandler: typing.Type[FieldOrekitStepHandler]
     FieldOrekitStepInterpolator: typing.Type[FieldOrekitStepInterpolator]
     FieldOrekitStepNormalizer: typing.Type[FieldOrekitStepNormalizer]
+    FieldPropagationStepRecorder: typing.Type[FieldPropagationStepRecorder]
     FieldStepHandlerMultiplexer: typing.Type[FieldStepHandlerMultiplexer]
     MultiSatFixedStepHandler: typing.Type[MultiSatFixedStepHandler]
     MultiSatStepHandler: typing.Type[MultiSatStepHandler]
@@ -692,4 +754,5 @@ class __module_protocol__(Protocol):
     OrekitStepHandler: typing.Type[OrekitStepHandler]
     OrekitStepInterpolator: typing.Type[OrekitStepInterpolator]
     OrekitStepNormalizer: typing.Type[OrekitStepNormalizer]
+    PropagationStepRecorder: typing.Type[PropagationStepRecorder]
     StepHandlerMultiplexer: typing.Type[StepHandlerMultiplexer]

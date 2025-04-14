@@ -440,13 +440,11 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
               - for Euler angles, the chosen set is the one for which the second angle is between 0 and π (i.e its sine is positive).
         
         
-            Cardan and Euler angle have a very disappointing drawback: all of them have singularities. This means that if the
-            instance is too close to the singularities corresponding to the given rotation order, it will be impossible to retrieve
-            the angles. For Cardan angles, this is often called gimbal lock. There is *nothing* to do to prevent this, it is an
-            intrinsic problem with Cardan and Euler representation (but not a problem with the rotation itself, which is perfectly
-            well defined). For Cardan angles, singularities occur when the second angle is close to -π/2 or +π/2, for Euler angle
-            singularities occur when the second angle is close to 0 or π, this implies that the identity rotation is always
-            singular for Euler angles!
+            The algorithm used here works even when the rotation is exactly at the the singularity of the rotation order and
+            convention. In this case, one of the angles in the singular pair is arbitrarily set to exactly 0 and the second angle is
+            computed. The angle set to 0 in the singular case is the angle of the first rotation in the case of Cardan orders, and
+            it is the angle of the last rotation in the case of Euler orders. This implies that extracting the angles of a rotation
+            never fails (it used to trigger an exception in singular cases up to Hipparchus 3.0).
         
             Parameters:
                 order (:class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`): rotation order to use
@@ -1400,10 +1398,10 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
         """
         ...
 
-class Line(org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, org.hipparchus.geometry.euclidean.oned.Euclidean1D]):
+class Line(org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, 'Vector3D', org.hipparchus.geometry.euclidean.oned.Euclidean1D, org.hipparchus.geometry.euclidean.oned.Vector1D]):
     """
     public classLine extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
+    implements :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`,:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`,:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`>
     
         The class represent lines in a three dimensional space.
     
@@ -1592,14 +1590,50 @@ class Line(org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, org.hippa
         
         """
         ...
-    @typing.overload
-    def toSpace(self, point: org.hipparchus.geometry.Point[org.hipparchus.geometry.euclidean.oned.Euclidean1D]) -> 'Vector3D': ...
-    @typing.overload
-    def toSpace(self, vector: org.hipparchus.geometry.Vector[org.hipparchus.geometry.euclidean.oned.Euclidean1D, org.hipparchus.geometry.euclidean.oned.Vector1D]) -> 'Vector3D': ...
-    @typing.overload
-    def toSubSpace(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> org.hipparchus.geometry.euclidean.oned.Vector1D: ...
-    @typing.overload
-    def toSubSpace(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> org.hipparchus.geometry.euclidean.oned.Vector1D: ...
+    def toSpace(self, vector1D: org.hipparchus.geometry.euclidean.oned.Vector1D) -> 'Vector3D':
+        """
+            Transform a sub-space point into a space point.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSpace` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): (n-1)-dimension point of the sub-space
+        
+            Returns:
+                n-dimension point of the space corresponding to the specified sub-space point
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Line.pointAt`
+        
+        
+        
+        """
+        ...
+    def toSubSpace(self, vector3D: 'Vector3D') -> org.hipparchus.geometry.euclidean.oned.Vector1D:
+        """
+            Transform a space point into a sub-space point.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSubSpace` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): n-dimension point of the space
+        
+            Returns:
+                (n-1)-dimension point of the sub-space corresponding to the specified space point
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Line.getAbscissa`
+        
+        
+        
+        """
+        ...
     def wholeLine(self) -> 'SubLine':
         """
             Build a sub-line covering the whole line.
@@ -1635,10 +1669,10 @@ class OutlineExtractor:
         """
         ...
 
-class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, org.hipparchus.geometry.euclidean.twod.Euclidean2D]):
+class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector3D', 'Plane', 'SubPlane'], org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, 'Vector3D', org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D]):
     """
     public classPlane extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`>, :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>
+    implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Plane`,:class:`~org.hipparchus.geometry.euclidean.threed.SubPlane`>, :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`,:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`,:class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`>
     
         The class represent planes in a three dimensional space.
     """
@@ -1650,6 +1684,20 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
     def __init__(self, vector3D: 'Vector3D', vector3D2: 'Vector3D', double: float): ...
     @typing.overload
     def __init__(self, vector3D: 'Vector3D', vector3D2: 'Vector3D', vector3D3: 'Vector3D', double: float): ...
+    def arbitraryPoint(self) -> 'Vector3D':
+        """
+            Get an arbitrary point in the hyperplane.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.arbitraryPoint` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+        
+            Returns:
+                arbirary point in the hyperplane
+        
+        
+        """
+        ...
     def contains(self, vector3D: 'Vector3D') -> bool:
         """
             Check if the instance contains a point.
@@ -1699,8 +1747,8 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
             Get the normalized normal vector.
         
             The frame defined by (:meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a rigth-handed orthonormalized frame).
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`, :code:`getNormal()`) is a right-handed orthonormalized
+            frame).
         
             Returns:
                 normalized normal vector
@@ -1715,7 +1763,7 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
         """
         ...
     @typing.overload
-    def getOffset(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> float:
+    def getOffset(self, plane: 'Plane') -> float:
         """
             Get the offset (oriented distance) of a parallel plane.
         
@@ -1730,18 +1778,6 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
             Returns:
                 offset of the plane
         
-        public double getOffset(:class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`> vector)
-        
-            Get the offset (oriented distance) of a vector.
-        
-            Parameters:
-                vector (:class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`> vector): vector to check
-        
-            Returns:
-                offset of the vector
-        
-        public double getOffset(:class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`> point)
-        
             Get the offset (oriented distance) of a point.
         
             The offset is 0 if the point is on the underlying hyperplane, it is positive if the point is on one particular side of
@@ -1752,7 +1788,7 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
                 interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
         
             Parameters:
-                point (:class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`> point): point to check
+                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): point to check
         
             Returns:
                 offset of the point
@@ -1761,9 +1797,7 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
         """
         ...
     @typing.overload
-    def getOffset(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float: ...
-    @typing.overload
-    def getOffset(self, plane: 'Plane') -> float: ...
+    def getOffset(self, vector3D: 'Vector3D') -> float: ...
     def getOrigin(self) -> 'Vector3D':
         """
             Get the origin point of the plane frame.
@@ -1808,9 +1842,8 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
         """
             Get the plane first canonical vector.
         
-            The frame defined by (:meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a rigth-handed orthonormalized frame).
+            The frame defined by (:code:`getU()`, :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`,
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a right-handed orthonormalized frame).
         
             Returns:
                 normalized first canonical vector
@@ -1828,9 +1861,8 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
         """
             Get the plane second canonical vector.
         
-            The frame defined by (:meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a rigth-handed orthonormalized frame).
+            The frame defined by (:meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`, :code:`getV()`,
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a right-handed orthonormalized frame).
         
             Returns:
                 normalized second canonical vector
@@ -1898,7 +1930,43 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
         
         """
         ...
-    def project(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> org.hipparchus.geometry.Point[Euclidean3D]: ...
+    def moveToOffset(self, vector3D: 'Vector3D', double: float) -> 'Vector3D':
+        """
+            Move point up to specified offset.
+        
+            Motion is *orthogonal* to the hyperplane
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.moveToOffset` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): point to move
+                offset (double): desired offset
+        
+            Returns:
+                moved point at desired offset
+        
+        
+        """
+        ...
+    def project(self, vector3D: 'Vector3D') -> 'Vector3D':
+        """
+            Project a point to the hyperplane.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.project` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): point to project
+        
+            Returns:
+                projected point
+        
+        
+        """
+        ...
     @typing.overload
     def reset(self, plane: 'Plane') -> None:
         """
@@ -1946,15 +2014,67 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
         
         """
         ...
-    def sameOrientationAs(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D]) -> bool: ...
-    @typing.overload
-    def toSpace(self, point: org.hipparchus.geometry.Point[org.hipparchus.geometry.euclidean.twod.Euclidean2D]) -> 'Vector3D': ...
-    @typing.overload
-    def toSpace(self, vector: org.hipparchus.geometry.Vector[org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D]) -> 'Vector3D': ...
-    @typing.overload
-    def toSubSpace(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> org.hipparchus.geometry.euclidean.twod.Vector2D: ...
-    @typing.overload
-    def toSubSpace(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> org.hipparchus.geometry.euclidean.twod.Vector2D: ...
+    def sameOrientationAs(self, plane: 'Plane') -> bool:
+        """
+            Check if the instance has the same orientation as another hyperplane.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.sameOrientationAs` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.geometry.euclidean.threed.Plane`): other hyperplane to check against the instance
+        
+            Returns:
+                true if the instance and the other hyperplane have the same orientation
+        
+        
+        """
+        ...
+    def toSpace(self, vector2D: org.hipparchus.geometry.euclidean.twod.Vector2D) -> 'Vector3D':
+        """
+            Transform an in-plane point into a 3D space point.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSpace` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`): in-plane point (must be a :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D` instance)
+        
+            Returns:
+                3D space point (really a :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D` instance)
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.toSubSpace`
+        
+        
+        
+        """
+        ...
+    def toSubSpace(self, vector3D: 'Vector3D') -> org.hipparchus.geometry.euclidean.twod.Vector2D:
+        """
+            Transform a 3D space point into an in-plane point.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSubSpace` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): point of the space (must be a :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D` instance)
+        
+            Returns:
+                in-plane point (really a :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D` instance)
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.toSpace`
+        
+        
+        
+        """
+        ...
     def translate(self, vector3D: 'Vector3D') -> 'Plane':
         """
             Translate the plane by the specified amount.
@@ -1999,9 +2119,9 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hi
         """
         ...
 
-class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean3D, org.hipparchus.geometry.euclidean.twod.Euclidean2D]):
+class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean3D, 'Vector3D', Plane, 'SubPlane', org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D, org.hipparchus.geometry.euclidean.twod.Line, org.hipparchus.geometry.euclidean.twod.SubLine]):
     """
-    public classPolyhedronsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>
+    public classPolyhedronsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Plane`,:class:`~org.hipparchus.geometry.euclidean.threed.SubPlane`,:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`,:class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`,:class:`~org.hipparchus.geometry.euclidean.twod.Line`,:class:`~org.hipparchus.geometry.euclidean.twod.SubLine`>
     
         This class represents a 3D region: a set of polyhedrons.
     """
@@ -2010,16 +2130,26 @@ class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclide
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float): ...
     @typing.overload
-    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]]], double: float): ...
+    def __init__(self, collection: typing.Union[java.util.Collection['SubPlane'], typing.Sequence['SubPlane'], typing.Set['SubPlane']], double: float): ...
     @typing.overload
     def __init__(self, list: java.util.List['Vector3D'], list2: java.util.List[typing.Union[typing.List[int], jpype.JArray]], double: float): ...
     @typing.overload
     def __init__(self, bRep: 'PolyhedronsSet.BRep', double: float): ...
     @typing.overload
-    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean3D], double: float): ...
-    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean3D]) -> 'PolyhedronsSet': ...
-    def firstIntersection(self, vector3D: 'Vector3D', line: Line) -> org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]: ...
+    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean3D, 'Vector3D', Plane, 'SubPlane'], double: float): ...
+    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean3D, 'Vector3D', Plane, 'SubPlane']) -> 'PolyhedronsSet': ...
+    def firstIntersection(self, vector3D: 'Vector3D', line: Line) -> org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D, 'Vector3D', Plane, 'SubPlane']: ...
     def getBRep(self) -> 'PolyhedronsSet.BRep': ...
+    def getInteriorPoint(self) -> 'Vector3D':
+        """
+            Get an interior point.
+        
+            Returns:
+                an arbitrary interior point, or null if region is empty
+        
+        
+        """
+        ...
     def rotate(self, vector3D: 'Vector3D', rotation: 'Rotation') -> 'PolyhedronsSet':
         """
             Rotate the region around the specified point.
@@ -2324,13 +2454,11 @@ class Rotation(java.io.Serializable):
               - for Euler angles, the chosen set is the one for which the second angle is between 0 and π (i.e its sine is positive).
         
         
-            Cardan and Euler angle have a very disappointing drawback: all of them have singularities. This means that if the
-            instance is too close to the singularities corresponding to the given rotation order, it will be impossible to retrieve
-            the angles. For Cardan angles, this is often called gimbal lock. There is *nothing* to do to prevent this, it is an
-            intrinsic problem with Cardan and Euler representation (but not a problem with the rotation itself, which is perfectly
-            well defined). For Cardan angles, singularities occur when the second angle is close to -π/2 or +π/2, for Euler angle
-            singularities occur when the second angle is close to 0 or π, this implies that the identity rotation is always
-            singular for Euler angles!
+            The algorithm used here works even when the rotation is exactly at the the singularity of the rotation order and
+            convention. In this case, one of the angles in the singular pair is arbitrarily set to exactly 0 and the second angle is
+            computed. The angle set to 0 in the singular case is the angle of the first rotation in the case of Cardan orders, and
+            it is the angle of the last rotation in the case of Euler orders. This implies that extracting the angles of a rotation
+            never fails (it used to trigger an exception in singular cases up to Hipparchus 3.0).
         
             Parameters:
                 order (:class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`): rotation order to use
@@ -2529,6 +2657,12 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
         """
             Get the Cardan or Euler angles corresponding to the instance.
         
+            The algorithm used here works even when the rotation is exactly at the the singularity of the rotation order and
+            convention. In this case, one of the angles in the singular pair is arbitrarily set to exactly 0 and the second angle is
+            computed. The angle set to 0 in the singular case is the angle of the first rotation in the case of Cardan orders, and
+            it is the angle of the last rotation in the case of Euler orders. This implies that extracting the angles of a rotation
+            never fails (it used to trigger an exception in singular cases up to Hipparchus 3.0).
+        
             Parameters:
                 rotation (:class:`~org.hipparchus.geometry.euclidean.threed.Rotation`): rotation from which angles should be extracted
                 convention (:class:`~org.hipparchus.geometry.euclidean.threed.RotationConvention`): convention to use for the semantics of the angle
@@ -2545,6 +2679,12 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
     def getAngles(self, fieldRotation: FieldRotation[_getAngles_1__T], rotationConvention: RotationConvention) -> typing.MutableSequence[_getAngles_1__T]:
         """
             Get the Cardan or Euler angles corresponding to the instance.
+        
+            The algorithm used here works even when the rotation is exactly at the the singularity of the rotation order and
+            convention. In this case, one of the angles in the singular pair is arbitrarily set to exactly 0 and the second angle is
+            computed. The angle set to 0 in the singular case is the angle of the first rotation in the case of Cardan orders, and
+            it is the angle of the last rotation in the case of Euler orders. This implies that extracting the angles of a rotation
+            never fails (it used to trigger an exception in singular cases up to Hipparchus 3.0).
         
             Parameters:
                 rotation (:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<T> rotation): rotation from which angles should be extracted
@@ -2837,14 +2977,24 @@ class SubLine:
         """
         ...
 
-class SubPlane(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Euclidean3D, org.hipparchus.geometry.euclidean.twod.Euclidean2D]):
+class SubPlane(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Euclidean3D, 'Vector3D', Plane, 'SubPlane', org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D, org.hipparchus.geometry.euclidean.twod.Line, org.hipparchus.geometry.euclidean.twod.SubLine]):
     """
-    public classSubPlane extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>
+    public classSubPlane extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Plane`,:class:`~org.hipparchus.geometry.euclidean.threed.SubPlane`,:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`,:class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`,:class:`~org.hipparchus.geometry.euclidean.twod.Line`,:class:`~org.hipparchus.geometry.euclidean.twod.SubLine`>
     
         This class represents a sub-hyperplane for :class:`~org.hipparchus.geometry.euclidean.threed.Plane`.
     """
-    def __init__(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], region: org.hipparchus.geometry.partitioning.Region[org.hipparchus.geometry.euclidean.twod.Euclidean2D]): ...
-    def split(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D]) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Euclidean3D]: ...
+    def __init__(self, plane: Plane, region: org.hipparchus.geometry.partitioning.Region[org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D, org.hipparchus.geometry.euclidean.twod.Line, org.hipparchus.geometry.euclidean.twod.SubLine]): ...
+    def getInteriorPoint(self) -> 'Vector3D':
+        """
+            Get an interior point.
+        
+            Returns:
+                an arbitrary interior point, or null if sub-hyperplane is empty
+        
+        
+        """
+        ...
+    def split(self, plane: Plane) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Euclidean3D, 'Vector3D', Plane, 'SubPlane']: ...
 
 class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']):
     """
@@ -2944,14 +3094,52 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @typing.overload
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def add(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
+    def add(self, double: float, vector3D: 'Vector3D') -> 'Vector3D':
+        """
+            Add a scaled vector to the instance.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Vector.add` in interface :class:`~org.hipparchus.geometry.Vector`
+        
+            Parameters:
+                factor (double): scale factor to apply to v before adding it
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): vector to add
+        
+            Returns:
+                a new vector
+        
+        
+        """
+        ...
     @typing.overload
-    def add(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
+    def add(self, vector3D: 'Vector3D') -> 'Vector3D':
+        """
+            Add a vector to the instance.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Vector.add` in interface :class:`~org.hipparchus.geometry.Vector`
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): vector to add
+        
+            Returns:
+                a new vector
+        
+        """
+        ...
     @staticmethod
     def angle(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def crossProduct(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D':
+    def crossProduct(self, vector3D: 'Vector3D') -> 'Vector3D':
         """
+            Compute the cross-product of the instance with another vector.
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): other vector
+        
+            Returns:
+                the cross product this ^ v as a new Vector3D
+        
             Compute the cross-product of two vectors.
         
             Parameters:
@@ -2968,8 +3156,19 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def crossProduct(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> 'Vector3D': ...
     @typing.overload
-    def distance(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> float:
+    def distance(self, vector3D: 'Vector3D') -> float:
         """
+            Compute the distance between the instance and another point.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Point.distance` in interface :class:`~org.hipparchus.geometry.Point`
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second point
+        
+            Returns:
+                the distance between the instance and p
+        
             Compute the distance between two vectors according to the L :sub:`2` norm.
         
             Calling this method is equivalent to calling: :code:`v1.subtract(v2).getNorm()` except that no intermediate vector is
@@ -2989,8 +3188,22 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def distance(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def distance1(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float:
+    def distance1(self, vector3D: 'Vector3D') -> float:
         """
+            Compute the distance between the instance and another vector according to the L :sub:`1` norm.
+        
+            Calling this method is equivalent to calling: :code:`q.subtract(p).getNorm1()` except that no intermediate vector is
+            built
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Vector.distance1` in interface :class:`~org.hipparchus.geometry.Vector`
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second vector
+        
+            Returns:
+                the distance between the instance and p according to the L :sub:`1` norm
+        
             Compute the distance between two vectors according to the L :sub:`1` norm.
         
             Calling this method is equivalent to calling: :code:`v1.subtract(v2).getNorm1()` except that no intermediate vector is
@@ -3010,8 +3223,22 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def distance1(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def distanceInf(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float:
+    def distanceInf(self, vector3D: 'Vector3D') -> float:
         """
+            Compute the distance between the instance and another vector according to the L :sub:`∞` norm.
+        
+            Calling this method is equivalent to calling: :code:`q.subtract(p).getNormInf()` except that no intermediate vector is
+            built
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Vector.distanceInf` in interface :class:`~org.hipparchus.geometry.Vector`
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second vector
+        
+            Returns:
+                the distance between the instance and p according to the L :sub:`∞` norm
+        
             Compute the distance between two vectors according to the L :sub:`∞` norm.
         
             Calling this method is equivalent to calling: :code:`v1.subtract(v2).getNormInf()` except that no intermediate vector is
@@ -3031,8 +3258,22 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def distanceInf(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def distanceSq(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float:
+    def distanceSq(self, vector3D: 'Vector3D') -> float:
         """
+            Compute the square of the distance between the instance and another vector.
+        
+            Calling this method is equivalent to calling: :code:`q.subtract(p).getNormSq()` except that no intermediate vector is
+            built
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Vector.distanceSq` in interface :class:`~org.hipparchus.geometry.Vector`
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second vector
+        
+            Returns:
+                the square of the distance between the instance and p
+        
             Compute the square of the distance between two vectors.
         
             Calling this method is equivalent to calling: :code:`v1.subtract(v2).getNormSq()` except that no intermediate vector is
@@ -3052,8 +3293,27 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def distanceSq(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def dotProduct(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float:
+    def dotProduct(self, vector3D: 'Vector3D') -> float:
         """
+            Compute the dot-product of the instance and another vector.
+        
+            The implementation uses specific multiplication and addition algorithms to preserve accuracy and reduce cancellation
+            effects. It should be very accurate even for nearly orthogonal vectors.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Vector.dotProduct` in interface :class:`~org.hipparchus.geometry.Vector`
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second vector
+        
+            Returns:
+                the dot product this.v
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`
+        
+        
             Compute the dot-product of two vectors.
         
             Parameters:
@@ -3314,6 +3574,26 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
         
         """
         ...
+    def moveTowards(self, vector3D: 'Vector3D', double: float) -> 'Vector3D':
+        """
+            Move towards another point.
+        
+            Motion is linear (along space curvature) and based on a ratio where 0.0 stands for not moving at all, 0.5 stands for
+            moving halfway towards other point, and 1.0 stands for moving fully to the other point.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Point.moveTowards` in interface :class:`~org.hipparchus.geometry.Point`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): other point
+                ratio (double): motion ratio,
+        
+            Returns:
+                moved point
+        
+        
+        """
+        ...
     def negate(self) -> 'Vector3D':
         """
             Get the opposite of the instance.
@@ -3345,9 +3625,39 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
         """
         ...
     @typing.overload
-    def subtract(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
+    def subtract(self, double: float, vector3D: 'Vector3D') -> 'Vector3D':
+        """
+            Subtract a scaled vector from the instance.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Vector.subtract` in interface :class:`~org.hipparchus.geometry.Vector`
+        
+            Parameters:
+                factor (double): scale factor to apply to v before subtracting it
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): vector to subtract
+        
+            Returns:
+                a new vector
+        
+        
+        """
+        ...
     @typing.overload
-    def subtract(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
+    def subtract(self, vector3D: 'Vector3D') -> 'Vector3D':
+        """
+            Subtract a vector from the instance.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Vector.subtract` in interface :class:`~org.hipparchus.geometry.Vector`
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): vector to subtract
+        
+            Returns:
+                a new vector
+        
+        """
+        ...
     def toArray(self) -> typing.MutableSequence[float]:
         """
             Get the vector coordinates as a dimension 3 array.

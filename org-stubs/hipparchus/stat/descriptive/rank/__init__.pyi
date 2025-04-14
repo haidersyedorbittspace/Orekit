@@ -856,8 +856,8 @@ class RandomPercentile(org.hipparchus.stat.descriptive.AbstractStorelessUnivaria
             Returns an estimate of percentile over the given array.
         
             Parameters:
-                values (double): source of input data
-                percentile (double[]): desired percentile (scaled 0 - 100)
+                percentile (double): desired percentile (scaled 0 - 100)
+                values (double[]): source of input data
         
             Returns:
                 estimated percentile

@@ -177,6 +177,17 @@ class CPFParser(org.orekit.files.general.EphemerisFileParser[CPF]):
             :class:`~org.orekit.files.ilrs.https:.ilrs.gsfc.nasa.gov.docs.2006.cpf_1.01.pdf`,
             :class:`~org.orekit.files.ilrs.https:.ilrs.gsfc.nasa.gov.docs.2018.cpf_2.00h`
     """
+    DEFAULT_INTERPOLATION_SAMPLE: typing.ClassVar[int] = ...
+    """
+    public static final int DEFAULT_INTERPOLATION_SAMPLE
+    
+        Default number of sample for interpolating data (See: reference documents).
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     @typing.overload
     def __init__(self): ...
     @typing.overload

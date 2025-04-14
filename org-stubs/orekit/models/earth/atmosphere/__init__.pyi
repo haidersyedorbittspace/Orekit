@@ -18,9 +18,9 @@ import typing
 
 
 
-class Atmosphere(java.io.Serializable):
+class Atmosphere:
     """
-    public interface Atmosphere extends :class:`~org.orekit.models.earth.atmosphere.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interface Atmosphere
     
         Interface for atmospheric models.
     """
@@ -430,9 +430,85 @@ class NRLMSISE00InputParameters(java.io.Serializable):
         """
         ...
 
-class DTM2000(Atmosphere):
+class AbstractSunInfluencedAtmosphere(Atmosphere):
     """
-    public class DTM2000 extends :class:`~org.orekit.models.earth.atmosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
+    public abstract class AbstractSunInfluencedAtmosphere extends :class:`~org.orekit.models.earth.atmosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
+    
+        Abstract class for atmospheric models using the Sun's position.
+    
+        Since:
+            13.0
+    """
+    ...
+
+class SimpleExponentialAtmosphere(Atmosphere):
+    """
+    public class SimpleExponentialAtmosphere extends :class:`~org.orekit.models.earth.atmosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
+    
+        Simple exponential atmospheric model.
+    
+        This model represents a simple atmosphere with an exponential density and rigidly bound to the underlying rotating body.
+    """
+    def __init__(self, bodyShape: org.orekit.bodies.BodyShape, double: float, double2: float, double3: float): ...
+    _getDensity_1__T = typing.TypeVar('_getDensity_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getDensity(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame) -> float:
+        """
+            Get the local density.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
+                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                position (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): current position in frame
+                frame (:class:`~org.orekit.frames.Frame`): the frame in which is defined the position
+        
+            Returns:
+                local density (kg/m³)
+        
+        """
+        ...
+    @typing.overload
+    def getDensity(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getDensity_1__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getDensity_1__T], frame: org.orekit.frames.Frame) -> _getDensity_1__T:
+        """
+            Description copied from interface: :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity`
+            Get the local density.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
+                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+                position (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): current position in frame
+                frame (:class:`~org.orekit.frames.Frame`): the frame in which is defined the position
+        
+            Returns:
+                local density (kg/m³)
+        
+        
+        """
+        ...
+    def getFrame(self) -> org.orekit.frames.Frame:
+        """
+            Get the frame of the central body.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getFrame` in
+                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
+        
+            Returns:
+                frame of the central body.
+        
+        
+        """
+        ...
+
+class DTM2000(AbstractSunInfluencedAtmosphere):
+    """
+    public class DTM2000 extends :class:`~org.orekit.models.earth.atmosphere.AbstractSunInfluencedAtmosphere`
     
         This atmosphere model is the realization of the DTM-2000 model.
     
@@ -456,18 +532,15 @@ class DTM2000(Atmosphere):
         and instantaneous solar flux and geomagnetic indices.
     
         Mean solar flux is (for the moment) represented by the F10.7 indices. Instantaneous flux can be set to the mean value if
-        the data is not available. Geomagnetic activity is represented by the Kp indice, which goes from 1 (very low activity)
-        to 9 (high activity).
+        the data is not available. Geomagnetic activity is represented by the Kp index, which goes from 1 (very low activity) to
+        9 (high activity).
     
         All these data can be found on the :class:`~org.orekit.models.earth.atmosphere.https:.www.noaa.gov`
-    
-        Also see:
-            :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, dTM2000InputParameters: DTM2000InputParameters, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape): ...
+    def __init__(self, dTM2000InputParameters: DTM2000InputParameters, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape): ...
     @typing.overload
-    def __init__(self, dTM2000InputParameters: DTM2000InputParameters, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape, timeScale: org.orekit.time.TimeScale): ...
+    def __init__(self, dTM2000InputParameters: DTM2000InputParameters, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape, timeScale: org.orekit.time.TimeScale): ...
     _getDensity_2__T = typing.TypeVar('_getDensity_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getDensity_3__T = typing.TypeVar('_getDensity_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -495,10 +568,6 @@ class DTM2000(Atmosphere):
     def getDensity(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame) -> float:
         """
             Get the local density.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -539,10 +608,6 @@ class DTM2000(Atmosphere):
         """
             Get the local density.
         
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-        
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 position (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): current position in frame
@@ -558,10 +623,6 @@ class DTM2000(Atmosphere):
         """
             Get the frame of the central body.
         
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getFrame` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-        
             Returns:
                 frame of the central body.
         
@@ -569,9 +630,9 @@ class DTM2000(Atmosphere):
         """
         ...
 
-class HarrisPriester(Atmosphere):
+class HarrisPriester(AbstractSunInfluencedAtmosphere):
     """
-    public class HarrisPriester extends :class:`~org.orekit.models.earth.atmosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
+    public class HarrisPriester extends :class:`~org.orekit.models.earth.atmosphere.AbstractSunInfluencedAtmosphere`
     
         This atmosphere model is the realization of the Modified Harris-Priester model.
     
@@ -588,18 +649,15 @@ class HarrisPriester(Atmosphere):
     
     
         Springer 2005
-    
-        Also see:
-            :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
+    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
     @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float): ...
+    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float): ...
     @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
+    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double2: float): ...
+    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double2: float): ...
     _getDensity_2__T = typing.TypeVar('_getDensity_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getDensity_3__T = typing.TypeVar('_getDensity_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -616,10 +674,6 @@ class HarrisPriester(Atmosphere):
         
             Get the local density at some position.
         
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-        
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 position (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): current position
@@ -633,12 +687,12 @@ class HarrisPriester(Atmosphere):
     @typing.overload
     def getDensity(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame) -> float: ...
     @typing.overload
-    def getDensity(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getDensity_2__T]) -> _getDensity_2__T:
+    def getDensity(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getDensity_2__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getDensity_2__T]) -> _getDensity_2__T:
         """
             Get the local density.
         
             Parameters:
-                sunInEarth (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position of the Sun in Earth frame (m)
+                sunInEarth (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> sunInEarth): position of the Sun in Earth frame (m)
                 posInEarth (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> posInEarth): target position in Earth frame (m)
         
             Returns:
@@ -650,10 +704,6 @@ class HarrisPriester(Atmosphere):
     def getDensity(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getDensity_3__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getDensity_3__T], frame: org.orekit.frames.Frame) -> _getDensity_3__T:
         """
             Get the local density at some position.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
@@ -669,10 +719,6 @@ class HarrisPriester(Atmosphere):
     def getFrame(self) -> org.orekit.frames.Frame:
         """
             Get the frame of the central body.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getFrame` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
         
             Returns:
                 frame of the central body.
@@ -726,9 +772,9 @@ class HarrisPriester(Atmosphere):
         """
         ...
 
-class JB2008(Atmosphere):
+class JB2008(AbstractSunInfluencedAtmosphere):
     """
-    public class JB2008 extends :class:`~org.orekit.models.earth.atmosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
+    public class JB2008 extends :class:`~org.orekit.models.earth.atmosphere.AbstractSunInfluencedAtmosphere`
     
         This is the realization of the Jacchia-Bowman 2008 atmospheric model.
     
@@ -766,14 +812,11 @@ class JB2008(Atmosphere):
     
         More information on these indices can be found on the ` official JB2008 website.
         <http://sol.spacenvironment.net/~JB2008/indices.html>`
-    
-        Also see:
-            :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, jB2008InputParameters: JB2008InputParameters, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape): ...
+    def __init__(self, jB2008InputParameters: JB2008InputParameters, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape): ...
     @typing.overload
-    def __init__(self, jB2008InputParameters: JB2008InputParameters, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape, timeScale: org.orekit.time.TimeScale): ...
+    def __init__(self, jB2008InputParameters: JB2008InputParameters, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape, timeScale: org.orekit.time.TimeScale): ...
     _getDensity_2__T = typing.TypeVar('_getDensity_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getDensity_3__T = typing.TypeVar('_getDensity_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -828,10 +871,6 @@ class JB2008(Atmosphere):
     def getDensity(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame) -> float:
         """
             Get the local density.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -896,10 +935,6 @@ class JB2008(Atmosphere):
         """
             Get the local density.
         
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-        
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 position (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): current position in frame
@@ -915,10 +950,6 @@ class JB2008(Atmosphere):
         """
             Get the frame of the central body.
         
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getFrame` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-        
             Returns:
                 frame of the central body.
         
@@ -927,9 +958,9 @@ class JB2008(Atmosphere):
         ...
 
 _NRLMSISE00__FieldOutput__T = typing.TypeVar('_NRLMSISE00__FieldOutput__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class NRLMSISE00(Atmosphere):
+class NRLMSISE00(AbstractSunInfluencedAtmosphere):
     """
-    public class NRLMSISE00 extends :class:`~org.orekit.models.earth.atmosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
+    public class NRLMSISE00 extends :class:`~org.orekit.models.earth.atmosphere.AbstractSunInfluencedAtmosphere`
     
         This class implements the mathematical representation of the 2001 Naval Research Laboratory Mass Spectrometer and
         Incoherent Scatter Radar Exosphere (NRLMSISE-00) of the MSIS® class model.
@@ -1020,23 +1051,16 @@ class NRLMSISE00(Atmosphere):
     
         Since:
             8.1
-    
-        Also see:
-            :meth:`~serialized`
     """
     @typing.overload
-    def __init__(self, nRLMSISE00InputParameters: NRLMSISE00InputParameters, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape): ...
+    def __init__(self, nRLMSISE00InputParameters: NRLMSISE00InputParameters, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape): ...
     @typing.overload
-    def __init__(self, nRLMSISE00InputParameters: NRLMSISE00InputParameters, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape, timeScale: org.orekit.time.TimeScale): ...
+    def __init__(self, nRLMSISE00InputParameters: NRLMSISE00InputParameters, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], bodyShape: org.orekit.bodies.BodyShape, timeScale: org.orekit.time.TimeScale): ...
     _getDensity_1__T = typing.TypeVar('_getDensity_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def getDensity(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame) -> float:
         """
             Get the local density.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
@@ -1053,10 +1077,6 @@ class NRLMSISE00(Atmosphere):
         """
             Get the local density.
         
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-        
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 position (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): current position in frame
@@ -1071,10 +1091,6 @@ class NRLMSISE00(Atmosphere):
     def getFrame(self) -> org.orekit.frames.Frame:
         """
             Get the frame of the central body.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getFrame` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
         
             Returns:
                 frame of the central body.
@@ -1101,78 +1117,11 @@ class NRLMSISE00(Atmosphere):
     class FieldOutput(typing.Generic[_NRLMSISE00__FieldOutput__T]):
         def getDensity(self, int: int) -> _NRLMSISE00__FieldOutput__T: ...
 
-class SimpleExponentialAtmosphere(Atmosphere):
-    """
-    public class SimpleExponentialAtmosphere extends :class:`~org.orekit.models.earth.atmosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-    
-        Simple exponential atmospheric model.
-    
-        This model represents a simple atmosphere with an exponential density and rigidly bound to the underlying rotating body.
-    
-        Also see:
-            :meth:`~serialized`
-    """
-    def __init__(self, bodyShape: org.orekit.bodies.BodyShape, double: float, double2: float, double3: float): ...
-    _getDensity_1__T = typing.TypeVar('_getDensity_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getDensity(self, absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame) -> float:
-        """
-            Get the local density.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                position (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): current position in frame
-                frame (:class:`~org.orekit.frames.Frame`): the frame in which is defined the position
-        
-            Returns:
-                local density (kg/m³)
-        
-        """
-        ...
-    @typing.overload
-    def getDensity(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getDensity_1__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getDensity_1__T], frame: org.orekit.frames.Frame) -> _getDensity_1__T:
-        """
-            Description copied from interface: :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity`
-            Get the local density.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getDensity` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-                position (:class:`~org.orekit.models.earth.atmosphere.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> position): current position in frame
-                frame (:class:`~org.orekit.frames.Frame`): the frame in which is defined the position
-        
-            Returns:
-                local density (kg/m³)
-        
-        
-        """
-        ...
-    def getFrame(self) -> org.orekit.frames.Frame:
-        """
-            Get the frame of the central body.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.atmosphere.Atmosphere.getFrame` in
-                interface :class:`~org.orekit.models.earth.atmosphere.Atmosphere`
-        
-            Returns:
-                frame of the central body.
-        
-        
-        """
-        ...
-
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.models.earth.atmosphere")``.
 
+    AbstractSunInfluencedAtmosphere: typing.Type[AbstractSunInfluencedAtmosphere]
     Atmosphere: typing.Type[Atmosphere]
     DTM2000: typing.Type[DTM2000]
     DTM2000InputParameters: typing.Type[DTM2000InputParameters]

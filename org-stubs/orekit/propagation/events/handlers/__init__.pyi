@@ -6,6 +6,7 @@ else:
     from typing_extensions import Protocol
 
 import java.util
+import org
 import org.hipparchus
 import org.hipparchus.ode.events
 import org.orekit.propagation
@@ -732,14 +733,97 @@ class StopOnIncreasing(EventHandler):
         """
         ...
 
+class CountAndContinue(org.orekit.propagation.events.handlers.CountingHandler):
+    """
+    public class CountAndContinue extends :class:`~org.orekit.propagation.events.handlers.CountingHandler`
+    
+        Event handler counting event occurrences and always returning
+        :meth:`~org.orekit.propagation.events.handlers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`.
+    
+        Since:
+            13.0
+    
+        Also see:
+            :class:`~org.orekit.propagation.events.handlers.CountingHandler`
+    """
+    @typing.overload
+    def __init__(self): ...
+    @typing.overload
+    def __init__(self, int: int): ...
+
+class CountingHandler(org.orekit.propagation.events.handlers.AbstractGenericCountingHandler, EventHandler):
+    """
+    public abstract class CountingHandler extends :class:`~org.orekit.propagation.events.handlers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.handlers.EventHandler`
+    
+        Abstract class for handlers counting event occurrences. The
+        :class:`~org.orekit.propagation.events.handlers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action?is`
+        can be modified according to the count.
+    
+        Since:
+            13.0
+    """
+    def eventOccurred(self, spacecraftState: org.orekit.propagation.SpacecraftState, eventDetector: org.orekit.propagation.events.EventDetector, boolean: bool) -> org.hipparchus.ode.events.Action:
+        """
+            Handle an event.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.handlers.EventHandler.eventOccurred` in
+                interface :class:`~org.orekit.propagation.events.handlers.EventHandler`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): SpaceCraft state to be used in the evaluation
+                detector (:class:`~org.orekit.propagation.events.EventDetector`): object with appropriate type that can be used in determining correct return state
+                increasing (boolean): with the event occurred in an "increasing" or "decreasing" slope direction
+        
+            Returns:
+                the Action that the calling detector should pass back to the evaluation system
+        
+        
+        """
+        ...
+
+_FieldCountAndContinue__T = typing.TypeVar('_FieldCountAndContinue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldCountAndContinue(org.orekit.propagation.events.handlers.FieldCountingHandler[_FieldCountAndContinue__T], typing.Generic[_FieldCountAndContinue__T]):
+    """
+    public class FieldCountAndContinue<T extends :class:`~org.orekit.propagation.events.handlers.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.handlers.FieldCountingHandler`<T>
+    
+        Event handler counting event occurrences and always returning
+        :meth:`~org.orekit.propagation.events.handlers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`.
+    
+        Since:
+            13.0
+    """
+    def __init__(self, int: int): ...
+
+_FieldCountingHandler__T = typing.TypeVar('_FieldCountingHandler__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldCountingHandler(org.orekit.propagation.events.handlers.AbstractGenericCountingHandler, FieldEventHandler[_FieldCountingHandler__T], typing.Generic[_FieldCountingHandler__T]):
+    """
+    public abstract class FieldCountingHandler<T extends :class:`~org.orekit.propagation.events.handlers.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.handlers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.handlers.FieldEventHandler`<T>
+    
+        Abstract class for handlers counting event occurrences. The
+        :class:`~org.orekit.propagation.events.handlers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action?is`
+        can be modified according to the count.
+    
+        Since:
+            13.0
+    """
+    def eventOccurred(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldCountingHandler__T], fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldCountingHandler__T], boolean: bool) -> org.hipparchus.ode.events.Action: ...
+
+class AbstractGenericCountingHandler: ...
+
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.events.handlers")``.
 
+    AbstractGenericCountingHandler: typing.Type[AbstractGenericCountingHandler]
     ContinueOnEvent: typing.Type[ContinueOnEvent]
+    CountAndContinue: typing.Type[CountAndContinue]
+    CountingHandler: typing.Type[CountingHandler]
     EventHandler: typing.Type[EventHandler]
     EventMultipleHandler: typing.Type[EventMultipleHandler]
     FieldContinueOnEvent: typing.Type[FieldContinueOnEvent]
+    FieldCountAndContinue: typing.Type[FieldCountAndContinue]
+    FieldCountingHandler: typing.Type[FieldCountingHandler]
     FieldEventHandler: typing.Type[FieldEventHandler]
     FieldRecallLastOccurrence: typing.Type[FieldRecallLastOccurrence]
     FieldRecordAndContinue: typing.Type[FieldRecordAndContinue]

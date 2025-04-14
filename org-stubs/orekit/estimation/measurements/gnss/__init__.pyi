@@ -18,7 +18,6 @@ import org.orekit.estimation.measurements.generation
 import org.orekit.files.rinex.observation
 import org.orekit.gnss
 import org.orekit.propagation
-import org.orekit.propagation.sampling
 import org.orekit.time
 import org.orekit.utils
 import typing
@@ -50,6 +49,48 @@ class AbstractWindUp(org.orekit.estimation.measurements.EstimationModifier[_Abst
         Also see:
             :class:`~org.orekit.estimation.measurements.gnss.https:.gssc.esa.int.navipedia.index.php.Carrier_Phase_Wind`
     """
+    def cacheAngularWindUp(self, timeStampedPVCoordinatesArray: typing.Union[typing.List[org.orekit.utils.TimeStampedPVCoordinates], jpype.JArray], rotation: org.hipparchus.geometry.euclidean.threed.Rotation, rotation2: org.hipparchus.geometry.euclidean.threed.Rotation) -> None:
+        """
+            Cache angular wind-up.
+        
+            Parameters:
+                participants (:class:`~org.orekit.utils.TimeStampedPVCoordinates`[]): particpants to the carrier-phase measurement
+                receiverToInert (:class:`~org.orekit.estimation.measurements.gnss.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): rotation for receiver to inertial frame
+                emitterToInert (:class:`~org.orekit.estimation.measurements.gnss.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Rotation?is`): rotation from emitter to inertial frame
+        
+            Since:
+                13.0
+        
+        
+        """
+        ...
+    def getAngularWindUp(self) -> float:
+        """
+            Get cached value of angular wind-up.
+        
+            Returns:
+                cached value of angular wind-up
+        
+            Since:
+                13.0
+        
+        
+        """
+        ...
+    def getEffectName(self) -> str:
+        """
+            Get the name of the effect modifying the measurement.
+        
+            Specified by:
+                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
+                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
+        
+            Returns:
+                name of the effect modifying the measurement
+        
+        
+        """
+        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_AbstractWindUp__T]) -> None: ...
 
@@ -98,15 +139,6 @@ class AmbiguityCache:
     
         Since:
             12.1
-    """
-    DEFAULT_CACHE: typing.ClassVar['AmbiguityCache'] = ...
-    """
-    :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.estimation.measurements.gnss.AmbiguityCache` DEFAULT_CACHE
-    
-        Deprecated.
-        this default cache is only a temporary hack for compatibility purposes it will be removed in Orekit 13.0
-        Default cache.
-    
     """
     def __init__(self): ...
     def getAmbiguity(self, string: str, string2: str, double: float) -> 'AmbiguityDriver':
@@ -284,10 +316,7 @@ class CombinedObservationData:
         Since:
             10.1
     """
-    @typing.overload
     def __init__(self, double: float, double2: float, combinationType: CombinationType, measurementType: org.orekit.gnss.MeasurementType, list: java.util.List[org.orekit.files.rinex.observation.ObservationData]): ...
-    @typing.overload
-    def __init__(self, combinationType: CombinationType, measurementType: org.orekit.gnss.MeasurementType, double: float, double2: float, list: java.util.List[org.orekit.files.rinex.observation.ObservationData]): ...
     def getCombinationType(self) -> CombinationType:
         """
             Get the type of the combination of measurements used to build the instance.
@@ -309,20 +338,6 @@ class CombinedObservationData:
         
             Since:
                 12.1
-        
-        
-        """
-        ...
-    def getCombinedMHzFrequency(self) -> float:
-        """
-            Deprecated.
-            as of 12.1, replaced by :meth:`~org.orekit.estimation.measurements.gnss.CombinedObservationData.getCombinedFrequency`
-            Get the value of the combined frequency in MHz.
-        
-            For the single frequency combinations, this method returns the common frequency of both measurements.
-        
-            Returns:
-                value of the combined frequency in MHz
         
         
         """
@@ -414,12 +429,12 @@ class CycleSlipDetectorResults:
         Since:
             10.2
     """
-    def getBeginDate(self, frequency: org.orekit.gnss.Frequency) -> org.orekit.time.AbsoluteDate:
+    def getBeginDate(self, gnssSignal: org.orekit.gnss.GnssSignal) -> org.orekit.time.AbsoluteDate:
         """
             Return the date of validity beginning of the detector.
         
             Parameters:
-                f (:class:`~org.orekit.gnss.Frequency`): frequency
+                signal (:class:`~org.orekit.gnss.GnssSignal`): frequency
         
             Returns:
                 AbsoluteDate
@@ -427,16 +442,16 @@ class CycleSlipDetectorResults:
         
         """
         ...
-    def getCycleSlipMap(self) -> java.util.Map[org.orekit.gnss.Frequency, java.util.List[org.orekit.time.AbsoluteDate]]: ...
-    def getEndDate(self, frequency: org.orekit.gnss.Frequency) -> org.orekit.time.AbsoluteDate:
+    def getCycleSlipMap(self) -> java.util.Map[org.orekit.gnss.GnssSignal, java.util.List[org.orekit.time.AbsoluteDate]]: ...
+    def getEndDate(self, gnssSignal: org.orekit.gnss.GnssSignal) -> org.orekit.time.AbsoluteDate:
         """
             Return the end date at the given frequency.
         
-            For dual-Frequency cycle-slip detector, the :class:`~org.orekit.gnss.Frequency` contained in the map is the higher
-            frequency (e.g. for L1-L2 the frequency in the map will be L1)
+            For dual-Frequency cycle-slip detector, the :class:`~org.orekit.gnss.GnssSignal` contained in the map is the higher
+            frequency (e.g. for L1-L2 the signal in the map will be L1)
         
             Parameters:
-                f (:class:`~org.orekit.gnss.Frequency`): frequency
+                signal (:class:`~org.orekit.gnss.GnssSignal`): frequency
         
             Returns:
                 date of end of validity of the detectors
@@ -912,22 +927,6 @@ class Phase(org.orekit.estimation.measurements.GroundReceiverMeasurement['Phase'
     
     
     """
-    AMBIGUITY_NAME: typing.ClassVar[str] = ...
-    """
-    :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
-    
-        Deprecated.
-        as of 12.1 not used anymore
-        Name for ambiguity driver.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    @typing.overload
-    def __init__(self, groundStation: org.orekit.estimation.measurements.GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-    @typing.overload
     def __init__(self, groundStation: org.orekit.estimation.measurements.GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, ambiguityCache: AmbiguityCache): ...
     def getAmbiguityDriver(self) -> AmbiguityDriver:
         """
@@ -962,14 +961,7 @@ class PhaseBuilder(org.orekit.estimation.measurements.generation.AbstractMeasure
         Since:
             10.1
     """
-    @typing.overload
-    def __init__(self, correlatedRandomVectorGenerator: org.hipparchus.random.CorrelatedRandomVectorGenerator, groundStation: org.orekit.estimation.measurements.GroundStation, double: float, double2: float, double3: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-    @typing.overload
     def __init__(self, correlatedRandomVectorGenerator: org.hipparchus.random.CorrelatedRandomVectorGenerator, groundStation: org.orekit.estimation.measurements.GroundStation, double: float, double2: float, double3: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, ambiguityCache: AmbiguityCache): ...
-    @typing.overload
-    def build(self, absoluteDate: org.orekit.time.AbsoluteDate, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray]) -> org.orekit.estimation.measurements.ObservedMeasurement: ...
-    @typing.overload
-    def build(self, absoluteDate: org.orekit.time.AbsoluteDate, map: typing.Union[java.util.Map[org.orekit.estimation.measurements.ObservableSatellite, org.orekit.propagation.sampling.OrekitStepInterpolator], typing.Mapping[org.orekit.estimation.measurements.ObservableSatellite, org.orekit.propagation.sampling.OrekitStepInterpolator]]) -> Phase: ...
 
 class WindUpFactory:
     """
@@ -1020,17 +1012,6 @@ class AbstractDualFrequencyCombination(MeasurementCombination):
     
         Since:
             10.1
-    """
-    MHZ_TO_HZ: typing.ClassVar[float] = ...
-    """
-    public static final double MHZ_TO_HZ
-    
-        Mega Hertz to Hertz converter.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
     """
     @typing.overload
     def combine(self, observationData: org.orekit.files.rinex.observation.ObservationData, observationData2: org.orekit.files.rinex.observation.ObservationData) -> CombinedObservationData:
@@ -1473,22 +1454,6 @@ class InterSatellitesPhase(AbstractInterSatellitesMeasurement['InterSatellitesPh
     
     
     """
-    AMBIGUITY_NAME: typing.ClassVar[str] = ...
-    """
-    :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
-    
-        Deprecated.
-        as of 12.1 not used anymore
-        Name for ambiguity driver.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    @typing.overload
-    def __init__(self, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, observableSatellite2: org.orekit.estimation.measurements.ObservableSatellite, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float): ...
-    @typing.overload
     def __init__(self, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, observableSatellite2: org.orekit.estimation.measurements.ObservableSatellite, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, ambiguityCache: AmbiguityCache): ...
     def getAmbiguityDriver(self) -> org.orekit.utils.ParameterDriver:
         """
@@ -1650,22 +1615,6 @@ class OneWayGNSSPhase(AbstractOneWayGNSSMeasurement['OneWayGNSSPhase']):
     
     
     """
-    AMBIGUITY_NAME: typing.ClassVar[str] = ...
-    """
-    :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.estimation.measurements.gnss.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` AMBIGUITY_NAME
-    
-        Deprecated.
-        as of 12.1 not used anymore
-        Name for ambiguity driver.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
-    @typing.overload
-    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, absoluteDate: org.orekit.time.AbsoluteDate, double2: float, double3: float, double4: float, double5: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite): ...
-    @typing.overload
     def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], string: str, quadraticClockModel: org.orekit.estimation.measurements.QuadraticClockModel, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, observableSatellite: org.orekit.estimation.measurements.ObservableSatellite, ambiguityCache: AmbiguityCache): ...
     def getAmbiguityDriver(self) -> AmbiguityDriver:
         """
