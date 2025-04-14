@@ -42,6 +42,9 @@ if __name__ == '__main__':
     classpath = jar_list + javadoc_jar_list
     jpype.startJVM(classpath=classpath, convertStrings=True)
 
+    print(f"Using jvm at path: {jpype.getDefaultJVMPath()}")
+    print(f"JVM Version: {jpype.getJVMVersion()}")
+
     import jpype.imports  # noqa
     import org.orekit  # noqa
     import org.hipparchus  # noqa
