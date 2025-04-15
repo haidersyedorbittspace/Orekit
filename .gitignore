@@ -128,3 +128,7 @@ dmypy.json
 # Pyre type checker
 .pyre/
 orekit_jpype/javadoc-jars/
+
+# IDEs
+.vscode/
+.idea/
