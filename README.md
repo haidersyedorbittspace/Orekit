@@ -302,3 +302,9 @@ To run the examples in jupyter lab, first install uv and then run
 
       cd examples
       uv run jupyter lab
+
+To run the tests:
+
+      cd test
+      uv run pytest .
+      
