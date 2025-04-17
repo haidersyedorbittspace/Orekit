@@ -36,9 +36,11 @@ from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.utils import PVCoordinates, IERSConventions
 from org.orekit.propagation.events.handlers import EventHandler, ContinueOnEvent
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.orekit.propagation.events import EventDetector, AdaptableInterval
+from org.orekit.propagation.events import EventDetector
+from org.orekit.propagation.events.intervals import AdaptableInterval
 from org.hipparchus.ode.events import Action
 from org.orekit.propagation.events import AbstractDetector
+from org.orekit.propagation import SpacecraftState
 
 from math import radians
 import math
@@ -81,8 +83,8 @@ mycounter = MyEventCounter()
 @JImplements(AdaptableInterval)
 class MyAdaptableInterval():
     @JOverride
-    def currentInterval(self, s):
-        return float(AbstractDetector.DEFAULT_MAXCHECK)
+    def currentInterval(self, s: SpacecraftState, isForward: bool):
+        return float(AbstractDetector.DEFAULT_MAX_CHECK)
 
 
 @JImplements(EventDetector)
