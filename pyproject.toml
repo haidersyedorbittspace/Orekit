@@ -56,7 +56,7 @@ dev = [
     "coverage",
     "pytest-cov",
     "numpy",
-    "Jpype1>=1.5.2",
+    "Jpype1>=1.5.0",
     "stubgenj",
     "build",
     "flake8",
