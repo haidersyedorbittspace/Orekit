@@ -1,3 +1,4 @@
+import logging
 import jpype
 import jpype.imports  # This enables direct import of java classes
 from typing import List, Union, Optional
@@ -44,8 +45,9 @@ def initVM(vmargs: Union[str, None] = None,
             jpype.startJVM(*vmargs.split(","), convertStrings=True, jvmpath=jvmpath)
         else:
             jpype.startJVM(convertStrings=True, jvmpath=jvmpath)
+        logging.debug(f"JVM started, using: {jpype.getDefaultJVMPath()}")
     else:
-        print("JVM already started, resuming on started JVM")
+        logging.debug("JVM already running, resuming on existing JVM")
 
     # Perform modifications for orekit
     import orekit_jpype.orekit_converters  # noqa: F401
