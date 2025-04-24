@@ -75,15 +75,33 @@ class AdaptableInterval:
     
               - :class:`~org.hipparchus.ode.events.ODEEventDetector`
     """
-    def currentInterval(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative) -> float:
+    def currentInterval(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, boolean: bool) -> float:
         """
             Get the current value of maximal time interval between events handler checks.
         
             Parameters:
                 state (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): current state
+                isForward (boolean): true if propagation is forward in independent variable, false otherwise
         
             Returns:
                 current value of maximal time interval between events handler checks
+        
+        
+        """
+        ...
+    @staticmethod
+    def of(double: float) -> 'AdaptableInterval':
+        """
+            Create a constant interval from the input.
+        
+            Parameters:
+                maxCheck (double): maximum check value
+        
+            Returns:
+                constant interval
+        
+            Since:
+                4.0
         
         
         """
@@ -198,7 +216,25 @@ class FieldAdaptableInterval(typing.Generic[_FieldAdaptableInterval__T]):
     
               - :class:`~org.hipparchus.ode.events.ODEEventDetector`
     """
-    def currentInterval(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldAdaptableInterval__T]) -> float: ...
+    def currentInterval(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldAdaptableInterval__T], boolean: bool) -> float: ...
+    _of__W = typing.TypeVar('_of__W', bound=org.hipparchus.CalculusFieldElement)  # <W>
+    @staticmethod
+    def of(double: float) -> 'FieldAdaptableInterval'[_of__W]:
+        """
+            Create a constant interval from the input.
+        
+            Parameters:
+                maxCheck (double): maximum check value
+        
+            Returns:
+                constant interval
+        
+            Since:
+                4.0
+        
+        
+        """
+        ...
 
 _FieldEventOccurrence__T = typing.TypeVar('_FieldEventOccurrence__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEventOccurrence(typing.Generic[_FieldEventOccurrence__T]):
@@ -303,6 +339,7 @@ class FieldODEEventDetector(typing.Generic[_FieldODEEventDetector__T]):
         ...
     def getSolver(self) -> org.hipparchus.analysis.solvers.BracketedRealFieldUnivariateSolver[_FieldODEEventDetector__T]: ...
     def init(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEEventDetector__T], t: _FieldODEEventDetector__T) -> None: ...
+    def reset(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEEventDetector__T], t: _FieldODEEventDetector__T) -> None: ...
 
 _FieldODEEventHandler__T = typing.TypeVar('_FieldODEEventHandler__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEEventHandler(typing.Generic[_FieldODEEventHandler__T]):
@@ -509,16 +546,34 @@ class ODEEventDetector:
     def getSolver(self) -> org.hipparchus.analysis.solvers.BracketedUnivariateSolver[org.hipparchus.analysis.UnivariateFunction]: ...
     def init(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, double: float) -> None:
         """
-            Initialize event handler at the start of an ODE integration.
+            Initialize event detector at the start of an ODE integration.
         
-            This method is called once at the start of the integration. It may be used by the event handler to initialize some
+            This method is called once at the start of the integration. It may be used by the event detector to initialize some
             internal data if needed.
         
-            The default implementation does nothing
+            The default implementation initializes the handler
         
             Parameters:
                 initialState (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): initial time, state vector and derivative
                 finalTime (double): target time for the integration
+        
+        
+        """
+        ...
+    def reset(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, double: float) -> None:
+        """
+            Reset event detector during integration.
+        
+            This method is called during integration if the derivatives or the state variables themselves are reset.
+        
+            The default implementation does nothing.
+        
+            Parameters:
+                intermediateState (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): intermediate time, state vector and derivative
+                finalTime (double): target time for the integration
+        
+            Since:
+                4.0
         
         
         """
@@ -739,9 +794,9 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
         Since:
             3.0
     """
-    DEFAULT_MAXCHECK: typing.ClassVar[float] = ...
+    DEFAULT_MAX_CHECK: typing.ClassVar[float] = ...
     """
-    public static final double DEFAULT_MAXCHECK
+    public static final double DEFAULT_MAX_CHECK
     
         Default maximum checking interval (s).
     
@@ -778,7 +833,6 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
     
     
     """
-    def g(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_AbstractFieldODEDetector__E]) -> _AbstractFieldODEDetector__E: ...
     def getHandler(self) -> FieldODEEventHandler[_AbstractFieldODEDetector__E]: ...
     def getMaxCheckInterval(self) -> FieldAdaptableInterval[_AbstractFieldODEDetector__E]: ...
     def getMaxIterationCount(self) -> int:
@@ -840,7 +894,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
         """
         ...
     @typing.overload
-    def withMaxCheck(self, fieldAdaptableInterval: typing.Union[FieldAdaptableInterval[_AbstractFieldODEDetector__E], typing.Callable[[org.hipparchus.ode.FieldODEStateAndDerivative[org.hipparchus.CalculusFieldElement]], float]]) -> _AbstractFieldODEDetector__T: ...
+    def withMaxCheck(self, fieldAdaptableInterval: typing.Union[FieldAdaptableInterval[_AbstractFieldODEDetector__E], typing.Callable[[org.hipparchus.ode.FieldODEStateAndDerivative[org.hipparchus.CalculusFieldElement], bool], float]]) -> _AbstractFieldODEDetector__T: ...
     def withMaxIter(self, int: int) -> _AbstractFieldODEDetector__T:
         """
             Setup the maximum number of iterations in the event time search.
@@ -890,9 +944,9 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
         Since:
             3.0
     """
-    DEFAULT_MAXCHECK: typing.ClassVar[float] = ...
+    DEFAULT_MAX_CHECK: typing.ClassVar[float] = ...
     """
-    public static final double DEFAULT_MAXCHECK
+    public static final double DEFAULT_MAX_CHECK
     
         Default maximum checking interval (s).
     
@@ -929,54 +983,6 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
     
     
     """
-    def g(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative) -> float:
-        """
-            Compute the value of the switching function.
-        
-            The discrete events are generated when the sign of this switching function changes. The integrator will take care to
-            change the stepsize in such a way these events occur exactly at step boundaries. The switching function must be
-            continuous in its roots neighborhood (but not necessarily smooth), as the integrator will need to find its roots to
-            locate precisely the events.
-        
-            Also note that for the integrator to detect an event the sign of the switching function must have opposite signs just
-            before and after the event. If this consistency is not preserved the integrator may not detect any events.
-        
-            This need for consistency is sometimes tricky to achieve. A typical example is using an event to model a ball bouncing
-            on the floor. The first idea to represent this would be to have :code:`g(state) = h(state)` where h is the height above
-            the floor at time :code:`state.getTime()`. When :code:`g(state)` reaches 0, the ball is on the floor, so it should
-            bounce and the typical way to do this is to reverse its vertical velocity. However, this would mean that before the
-            event :code:`g(state)` was decreasing from positive values to 0, and after the event :code:`g(state)` would be
-            increasing from 0 to positive values again. Consistency is broken here! The solution here is to have :code:`g(state) =
-            sign * h(state)`, where sign is a variable with initial value set to :code:`+1`. Each time
-            :meth:`~org.hipparchus.ode.events.ODEEventHandler.eventOccurred` is called, :code:`sign` is reset to :code:`-sign`. This
-            allows the :code:`g(state)` function to remain continuous (and even smooth) even across events, despite :code:`h(state)`
-            is not. Basically, the event is used to *fold* :code:`h(state)` at bounce points, and :code:`sign` is used to *unfold*
-            it back, so the solvers sees a :code:`g(state)` function which behaves smoothly even across events.
-        
-            This method is idempotent, that is calling this multiple times with the same state will result in the same value, with
-            two exceptions. First, the definition of the g function may change when an
-            :meth:`~org.hipparchus.ode.events.ODEEventHandler.eventOccurred` on the handler, as in the above example. Second, the
-            definition of the g function may change when the :meth:`~org.hipparchus.ode.events.ODEEventHandler.eventOccurred` method
-            of any other event handler in the same integrator returns :meth:`~org.hipparchus.ode.events.Action.RESET_EVENTS`,
-            :meth:`~org.hipparchus.ode.events.Action.RESET_DERIVATIVES`, or :meth:`~org.hipparchus.ode.events.Action.RESET_STATE`.
-        
-            Specified by:
-                :meth:`~org.hipparchus.ode.events.ODEEventDetector.g` in interface :class:`~org.hipparchus.ode.events.ODEEventDetector`
-        
-            Parameters:
-                s (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): current value of the independent *time* variable, state vector and derivative
-        
-            Returns:
-                value of the g switching function
-        
-            Also see:
-        
-                  - :class:`~org.hipparchus.ode.events.package`
-        
-        
-        
-        """
-        ...
     def getHandler(self) -> ODEEventHandler:
         """
             Get the underlying event handler.
@@ -1022,12 +1028,12 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
     def getSolver(self) -> org.hipparchus.analysis.solvers.BracketedUnivariateSolver[org.hipparchus.analysis.UnivariateFunction]: ...
     def init(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, double: float) -> None:
         """
-            Initialize event handler at the start of an ODE integration.
+            Initialize event detector at the start of an ODE integration.
         
-            This method is called once at the start of the integration. It may be used by the event handler to initialize some
+            This method is called once at the start of the integration. It may be used by the event detector to initialize some
             internal data if needed.
         
-            The default implementation does nothing
+            The default implementation initializes the handler
         
             This implementation sets the direction of integration and initializes the event handler. If a subclass overrides this
             method it should call :code:`super.init(s0, t)`.
@@ -1469,13 +1475,6 @@ class EventSlopeFilter(AbstractODEDetector['EventSlopeFilter'[_EventSlopeFilter_
             of any other event handler in the same integrator returns :meth:`~org.hipparchus.ode.events.Action.RESET_EVENTS`,
             :meth:`~org.hipparchus.ode.events.Action.RESET_DERIVATIVES`, or :meth:`~org.hipparchus.ode.events.Action.RESET_STATE`.
         
-            Specified by:
-                :meth:`~org.hipparchus.ode.events.ODEEventDetector.g` in interface :class:`~org.hipparchus.ode.events.ODEEventDetector`
-        
-            Specified by:
-                :meth:`~org.hipparchus.ode.events.AbstractODEDetector.g` in
-                class :class:`~org.hipparchus.ode.events.AbstractODEDetector`
-        
             Parameters:
                 state (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): current value of the independent *time* variable, state vector and derivative
         
@@ -1502,12 +1501,12 @@ class EventSlopeFilter(AbstractODEDetector['EventSlopeFilter'[_EventSlopeFilter_
         ...
     def init(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, double: float) -> None:
         """
-            Initialize event handler at the start of an ODE integration.
+            Initialize event detector at the start of an ODE integration.
         
-            This method is called once at the start of the integration. It may be used by the event handler to initialize some
+            This method is called once at the start of the integration. It may be used by the event detector to initialize some
             internal data if needed.
         
-            The default implementation does nothing
+            The default implementation initializes the handler
         
             This implementation sets the direction of integration and initializes the event handler. If a subclass overrides this
             method it should call :code:`super.init(s0, t)`.
@@ -1522,6 +1521,35 @@ class EventSlopeFilter(AbstractODEDetector['EventSlopeFilter'[_EventSlopeFilter_
         
             Parameters:
                 initialState (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): initial time, state vector and derivative
+                finalTime (double): target time for the integration
+        
+        
+        """
+        ...
+    def isForward(self) -> bool:
+        """
+            Check if the current propagation is forward or backward.
+        
+            Overrides:
+                :meth:`~org.hipparchus.ode.events.AbstractODEDetector.isForward` in
+                class :class:`~org.hipparchus.ode.events.AbstractODEDetector`
+        
+            Returns:
+                true if the current propagation is forward
+        
+        
+        """
+        ...
+    def reset(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, double: float) -> None:
+        """
+            Reset event detector during integration.
+        
+            This method is called during integration if the derivatives or the state variables themselves are reset.
+        
+            The default implementation does nothing.
+        
+            Parameters:
+                intermediateState (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): intermediate time, state vector and derivative
                 finalTime (double): target time for the integration
         
         
@@ -1571,6 +1599,21 @@ class FieldEventSlopeFilter(AbstractFieldODEDetector['FieldEventSlopeFilter'[_Fi
         """
         ...
     def init(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldEventSlopeFilter__E], e: _FieldEventSlopeFilter__E) -> None: ...
+    def isForward(self) -> bool:
+        """
+            Check if the current propagation is forward or backward.
+        
+            Overrides:
+                :meth:`~org.hipparchus.ode.events.AbstractFieldODEDetector.isForward` in
+                class :class:`~org.hipparchus.ode.events.AbstractFieldODEDetector`
+        
+            Returns:
+                true if the current propagation is forward
+        
+        
+        """
+        ...
+    def reset(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldEventSlopeFilter__E], e: _FieldEventSlopeFilter__E) -> None: ...
 
 
 class __module_protocol__(Protocol):

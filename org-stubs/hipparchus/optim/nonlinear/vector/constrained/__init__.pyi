@@ -1679,7 +1679,6 @@ class BoundedConstraint(Constraint):
         Since:
             3.1
     """
-    def __init__(self, realVector: org.hipparchus.linear.RealVector, realVector2: org.hipparchus.linear.RealVector): ...
     def dimY(self) -> int:
         """
             Returns the dimensionality of the function eval.

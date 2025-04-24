@@ -55,7 +55,10 @@ class EphemerisOcmWriter(org.orekit.files.general.EphemerisFileWriter):
         Also see:
             :class:`~org.orekit.files.ccsds.ndm.odm.ocm.OcmWriter`, :class:`~org.orekit.files.ccsds.ndm.odm.ocm.StreamingOcmWriter`
     """
+    @typing.overload
     def __init__(self, ocmWriter: 'OcmWriter', odmHeader: org.orekit.files.ccsds.ndm.odm.OdmHeader, ocmMetadata: 'OcmMetadata', trajectoryStateHistoryMetadata: 'TrajectoryStateHistoryMetadata', fileFormat: org.orekit.files.ccsds.utils.FileFormat, string: str, double: float, int: int): ...
+    @typing.overload
+    def __init__(self, ocmWriter: 'OcmWriter', odmHeader: org.orekit.files.ccsds.ndm.odm.OdmHeader, ocmMetadata: 'OcmMetadata', trajectoryStateHistoryMetadata: 'TrajectoryStateHistoryMetadata', fileFormat: org.orekit.files.ccsds.utils.FileFormat, string: str, double: float, int: int, formatter: org.orekit.utils.Formatter): ...
     _write_0__C = typing.TypeVar('_write_0__C', bound=org.orekit.utils.TimeStampedPVCoordinates)  # <C>
     _write_0__S = typing.TypeVar('_write_0__S', bound=org.orekit.files.general.EphemerisFile.EphemerisSegment)  # <S>
     _write_1__C = typing.TypeVar('_write_1__C', bound=org.orekit.utils.TimeStampedPVCoordinates)  # <C>
@@ -195,8 +198,22 @@ class ManeuverFieldType(java.lang.Enum['ManeuverFieldType']):
         
         """
         ...
+    @typing.overload
     def outputField(self, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, orbitManeuver: 'OrbitManeuver') -> str:
         """
+            Output one maneuver field.
+        
+            Parameters:
+                converter (:class:`~org.orekit.files.ccsds.definitions.TimeConverter`): converter for dates
+                maneuver (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.OrbitManeuver`): maneuver containing the field to output
+                formatter (:class:`~org.orekit.utils.Formatter`): used format doubles and dates to strings
+        
+            Returns:
+                output field
+        
+            Deprecated.
+            since 13.0, because formatter should be specified. Use
+            :meth:`~org.orekit.files.ccsds.ndm.odm.ocm.ManeuverFieldType.outputField` instead.
             Output one maneuver field.
         
             Parameters:
@@ -209,6 +226,8 @@ class ManeuverFieldType(java.lang.Enum['ManeuverFieldType']):
         
         """
         ...
+    @typing.overload
+    def outputField(self, timeConverter: org.orekit.files.ccsds.definitions.TimeConverter, orbitManeuver: 'OrbitManeuver', formatter: org.orekit.utils.Formatter) -> str: ...
     def process(self, string: str, contextBinding: org.orekit.files.ccsds.utils.ContextBinding, orbitManeuver: 'OrbitManeuver', int: int, string2: str) -> None:
         """
             Process one field.
@@ -2266,6 +2285,15 @@ class OrbitCovarianceHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
     
         Metadata for covariance history.
     
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
+    
         Since:
             11.0
     """
@@ -2619,6 +2647,15 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
     
         Orbit determination data.
     
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
+    
         Since:
             11.0
     """
@@ -2900,12 +2937,12 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def setConsiderN(self, int: int) -> None:
+    def setConsiderN(self, integer: int) -> None:
         """
             Set number of consider parameters.
         
             Parameters:
-                considerN (int): number of consider parameters
+                considerN (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`): number of consider parameters
         
         
         """
@@ -3012,22 +3049,22 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def setObsAvailable(self, int: int) -> None:
+    def setObsAvailable(self, integer: int) -> None:
         """
             Set number of observations available within the actual OD span.
         
             Parameters:
-                obsAvailable (int): number of observations available within the actual OD span
+                obsAvailable (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`): number of observations available within the actual OD span
         
         
         """
         ...
-    def setObsUsed(self, int: int) -> None:
+    def setObsUsed(self, integer: int) -> None:
         """
             Set number of observations accepted within the actual OD span.
         
             Parameters:
-                obsUsed (int): number of observations accepted within the actual OD span
+                obsUsed (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`): number of observations accepted within the actual OD span
         
         
         """
@@ -3066,22 +3103,22 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         """
         ...
     def setSensors(self, list: java.util.List[str]) -> None: ...
-    def setSensorsN(self, int: int) -> None:
+    def setSensorsN(self, integer: int) -> None:
         """
             Set number of sensors used.
         
             Parameters:
-                sensorsN (int): number of sensors used
+                sensorsN (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`): number of sensors used
         
         
         """
         ...
-    def setSolveN(self, int: int) -> None:
+    def setSolveN(self, integer: int) -> None:
         """
             Set number of solved-for states.
         
             Parameters:
-                solveN (int): number of solved-for states
+                solveN (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`): number of solved-for states
         
         
         """
@@ -3107,22 +3144,22 @@ class OrbitDetermination(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def setTracksAvailable(self, int: int) -> None:
+    def setTracksAvailable(self, integer: int) -> None:
         """
             Set number of sensors tracks available for the OD within the actual OD span.
         
             Parameters:
-                tracksAvailable (int): number of sensors tracks available for the OD within the actual OD span
+                tracksAvailable (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`): number of sensors tracks available for the OD within the actual OD span
         
         
         """
         ...
-    def setTracksUsed(self, int: int) -> None:
+    def setTracksUsed(self, integer: int) -> None:
         """
             Set number of sensors tracks accepted for the OD within the actual OD span.
         
             Parameters:
-                tracksUsed (int): number of sensors tracks accepted for the OD within the actual OD span
+                tracksUsed (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`): number of sensors tracks accepted for the OD within the actual OD span
         
         
         """
@@ -3875,6 +3912,15 @@ class OrbitManeuverHistoryMetadata(org.orekit.files.ccsds.section.CommentsContai
     public class OrbitManeuverHistoryMetadata extends :class:`~org.orekit.files.ccsds.section.CommentsContainer`
     
         Metadata for maneuver history.
+    
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
     
         Since:
             11.0
@@ -5251,6 +5297,15 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
     
         Perturbation parameters.
     
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
+    
         Since:
             11.0
     """
@@ -5547,12 +5602,12 @@ class Perturbations(org.orekit.files.ccsds.section.CommentsContainer):
         
         """
         ...
-    def setAlbedoGridSize(self, int: int) -> None:
+    def setAlbedoGridSize(self, integer: int) -> None:
         """
             Set albedo grid size.
         
             Parameters:
-                albedoGridSize (int): albedo grid size
+                albedoGridSize (:class:`~org.orekit.files.ccsds.ndm.odm.ocm.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`): albedo grid size
         
         
         """
@@ -6254,6 +6309,15 @@ class TrajectoryStateHistoryMetadata(org.orekit.files.ccsds.section.CommentsCont
     public class TrajectoryStateHistoryMetadata extends :class:`~org.orekit.files.ccsds.section.CommentsContainer`
     
         Metadata for trajectory state history.
+    
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
     
         Since:
             11.0

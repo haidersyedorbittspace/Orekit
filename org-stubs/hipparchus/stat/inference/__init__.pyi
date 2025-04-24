@@ -312,8 +312,8 @@ class InferenceTestUtils:
         
             Parameters:
                 d (double): D-statistic value
-                n (int): first sample size
                 m (int): second sample size
+                n (int): first sample size
                 strict (boolean): whether or not the probability to compute is expressed as a strict inequality
         
             Returns:

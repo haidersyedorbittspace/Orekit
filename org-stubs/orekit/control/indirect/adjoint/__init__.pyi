@@ -18,11 +18,17 @@ import typing
 
 
 
-class AbstractCartesianAdjointDerivativesProvider:
+class CartesianAdjointDerivativesProvider(org.orekit.propagation.integration.AdditionalDerivativesProvider):
     """
-    public class AbstractCartesianAdjointDerivativesProvider extends :class:`~org.orekit.control.indirect.adjoint.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class CartesianAdjointDerivativesProvider extends :class:`~org.orekit.control.indirect.adjoint.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
     
-        Abstract class defining common things for Cartesian adjoint dynamics between standard and Field versions.
+        Class defining the adjoint dynamics, as defined in the Pontryagin Maximum Principle, in the case where Cartesian
+        coordinates in an inertial frame are the dependent variable. The time derivatives of the adjoint variables are obtained
+        by differentiating the so-called Hamiltonian. They depend on the force model and the cost being minimized. For the
+        former, it is the user's responsibility to make sure the provided
+        :class:`~org.orekit.control.indirect.adjoint.CartesianAdjointEquationTerm` are consistent with the
+        :class:`~org.orekit.forces.ForceModel`. For the latter, the cost function is represented through the interface
+        :class:`~org.orekit.control.indirect.adjoint.cost.CartesianCost`.
     
         Since:
             12.2
@@ -31,7 +37,38 @@ class AbstractCartesianAdjointDerivativesProvider:
             :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`,
             :class:`~org.orekit.propagation.numerical.NumericalPropagator`
     """
-    def __init__(self, cartesianCost: org.orekit.control.indirect.adjoint.cost.CartesianCost): ...
+    def __init__(self, cartesianCost: org.orekit.control.indirect.adjoint.cost.CartesianCost, *cartesianAdjointEquationTerm: 'CartesianAdjointEquationTerm'): ...
+    def combinedDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.propagation.integration.CombinedDerivatives:
+        """
+            Compute the derivatives related to the additional state (and optionally main state increments).
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.combinedDerivatives` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
+                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yields` method)
+        
+            Returns:
+                computed combined derivatives, which may include some incremental coupling effect to add to main state derivatives
+        
+        
+        """
+        ...
+    def evaluateHamiltonian(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Evaluate the Hamiltonian from Pontryagin's Maximum Principle.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): state assumed to hold the adjoint variables
+        
+            Returns:
+                Hamiltonian
+        
+        
+        """
+        ...
     def getCost(self) -> org.orekit.control.indirect.adjoint.cost.CartesianCost:
         """
             Getter for the cost.
@@ -46,6 +83,10 @@ class AbstractCartesianAdjointDerivativesProvider:
         """
             Getter for the dimension.
         
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getDimension` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
             Returns:
                 dimension
         
@@ -56,8 +97,27 @@ class AbstractCartesianAdjointDerivativesProvider:
         """
             Getter for the name.
         
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.getName` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
             Returns:
                 name
+        
+        
+        """
+        ...
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Initialize the generator at the start of propagation.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init` in
+                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
+        
+            Parameters:
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation
         
         
         """
@@ -142,6 +202,56 @@ class CartesianAdjointEquationTerm:
         
         """
         ...
+
+_FieldCartesianAdjointDerivativesProvider__T = typing.TypeVar('_FieldCartesianAdjointDerivativesProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldCartesianAdjointDerivativesProvider(org.orekit.propagation.integration.FieldAdditionalDerivativesProvider[_FieldCartesianAdjointDerivativesProvider__T], typing.Generic[_FieldCartesianAdjointDerivativesProvider__T]):
+    """
+    public class FieldCartesianAdjointDerivativesProvider<T extends :class:`~org.orekit.control.indirect.adjoint.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.control.indirect.adjoint.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`<T>
+    
+        Class defining the Field version of the adjoint dynamics for Cartesian coordinates, as defined in the Pontryagin Maximum
+        Principle.
+    
+        Since:
+            12.2
+    
+        Also see:
+            :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`,
+            :class:`~org.orekit.propagation.numerical.FieldNumericalPropagator`,
+            :class:`~org.orekit.control.indirect.adjoint.CartesianAdjointDerivativesProvider`
+    """
+    def __init__(self, fieldCartesianCost: org.orekit.control.indirect.adjoint.cost.FieldCartesianCost[_FieldCartesianAdjointDerivativesProvider__T], *cartesianAdjointEquationTerm: CartesianAdjointEquationTerm): ...
+    def combinedDerivatives(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldCartesianAdjointDerivativesProvider__T]) -> org.orekit.propagation.integration.FieldCombinedDerivatives[_FieldCartesianAdjointDerivativesProvider__T]: ...
+    def evaluateHamiltonian(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldCartesianAdjointDerivativesProvider__T]) -> _FieldCartesianAdjointDerivativesProvider__T: ...
+    def getCost(self) -> org.orekit.control.indirect.adjoint.cost.FieldCartesianCost[_FieldCartesianAdjointDerivativesProvider__T]: ...
+    def getDimension(self) -> int:
+        """
+            Getter for the dimension.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider.getDimension` in
+                interface :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`
+        
+            Returns:
+                dimension
+        
+        
+        """
+        ...
+    def getName(self) -> str:
+        """
+            Getter for the name.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider.getName` in
+                interface :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`
+        
+            Returns:
+                name
+        
+        
+        """
+        ...
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldCartesianAdjointDerivativesProvider__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCartesianAdjointDerivativesProvider__T]) -> None: ...
 
 class AbstractCartesianAdjointEquationTerm(CartesianAdjointEquationTerm):
     """
@@ -239,94 +349,6 @@ class AbstractCartesianAdjointEquationTerm(CartesianAdjointEquationTerm):
         
         """
         ...
-
-class CartesianAdjointDerivativesProvider(AbstractCartesianAdjointDerivativesProvider, org.orekit.propagation.integration.AdditionalDerivativesProvider):
-    """
-    public class CartesianAdjointDerivativesProvider extends :class:`~org.orekit.control.indirect.adjoint.AbstractCartesianAdjointDerivativesProvider` implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
-    
-        Class defining the adjoint dynamics, as defined in the Pontryagin Maximum Principle, in the case where Cartesian
-        coordinates in an inertial frame are the dependent variable. The time derivatives of the adjoint variables are obtained
-        by differentiating the so-called Hamiltonian. They depend on the force model and the cost being minimized. For the
-        former, it is the user's responsibility to make sure the provided
-        :class:`~org.orekit.control.indirect.adjoint.CartesianAdjointEquationTerm` are consistent with the
-        :class:`~org.orekit.forces.ForceModel`. For the latter, the cost function is represented through the interface
-        :class:`~org.orekit.control.indirect.adjoint.cost.CartesianCost`.
-    
-        Since:
-            12.2
-    
-        Also see:
-            :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`,
-            :class:`~org.orekit.propagation.numerical.NumericalPropagator`
-    """
-    def __init__(self, cartesianCost: org.orekit.control.indirect.adjoint.cost.CartesianCost, *cartesianAdjointEquationTerm: CartesianAdjointEquationTerm): ...
-    def combinedDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.propagation.integration.CombinedDerivatives:
-        """
-            Compute the derivatives related to the additional state (and optionally main state increments).
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.combinedDerivatives` in
-                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude, and additional states this equations depend on (according to the
-                    :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.yields` method)
-        
-            Returns:
-                computed combined derivatives, which may include some incremental coupling effect to add to main state derivatives
-        
-        
-        """
-        ...
-    def evaluateHamiltonian(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
-        """
-            Evaluate the Hamiltonian from Pontryagin's Maximum Principle.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): state assumed to hold the adjoint variables
-        
-            Returns:
-                Hamiltonian
-        
-        
-        """
-        ...
-    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Initialize the generator at the start of propagation.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.integration.AdditionalDerivativesProvider.init` in
-                interface :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
-        
-            Parameters:
-                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
-                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation
-        
-        
-        """
-        ...
-
-_FieldCartesianAdjointDerivativesProvider__T = typing.TypeVar('_FieldCartesianAdjointDerivativesProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldCartesianAdjointDerivativesProvider(AbstractCartesianAdjointDerivativesProvider, org.orekit.propagation.integration.FieldAdditionalDerivativesProvider[_FieldCartesianAdjointDerivativesProvider__T], typing.Generic[_FieldCartesianAdjointDerivativesProvider__T]):
-    """
-    public class FieldCartesianAdjointDerivativesProvider<T extends :class:`~org.orekit.control.indirect.adjoint.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.control.indirect.adjoint.AbstractCartesianAdjointDerivativesProvider` implements :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`<T>
-    
-        Class defining the Field version of the adjoint dynamics for Cartesian coordinates, as defined in the Pontryagin Maximum
-        Principle.
-    
-        Since:
-            12.2
-    
-        Also see:
-            :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider`,
-            :class:`~org.orekit.propagation.numerical.FieldNumericalPropagator`,
-            :class:`~org.orekit.control.indirect.adjoint.CartesianAdjointDerivativesProvider`
-    """
-    def __init__(self, cartesianCost: org.orekit.control.indirect.adjoint.cost.CartesianCost, *cartesianAdjointEquationTerm: CartesianAdjointEquationTerm): ...
-    def combinedDerivatives(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldCartesianAdjointDerivativesProvider__T]) -> org.orekit.propagation.integration.FieldCombinedDerivatives[_FieldCartesianAdjointDerivativesProvider__T]: ...
-    def evaluateHamiltonian(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldCartesianAdjointDerivativesProvider__T]) -> _FieldCartesianAdjointDerivativesProvider__T: ...
-    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldCartesianAdjointDerivativesProvider__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCartesianAdjointDerivativesProvider__T]) -> None: ...
 
 class AbstractCartesianAdjointGravitationalTerm(AbstractCartesianAdjointEquationTerm):
     """
@@ -867,7 +889,6 @@ class CartesianAdjointThirdBodyTerm(AbstractCartesianAdjointNonCentralBodyTerm):
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.control.indirect.adjoint")``.
 
-    AbstractCartesianAdjointDerivativesProvider: typing.Type[AbstractCartesianAdjointDerivativesProvider]
     AbstractCartesianAdjointEquationTerm: typing.Type[AbstractCartesianAdjointEquationTerm]
     AbstractCartesianAdjointGravitationalTerm: typing.Type[AbstractCartesianAdjointGravitationalTerm]
     AbstractCartesianAdjointNewtonianTerm: typing.Type[AbstractCartesianAdjointNewtonianTerm]

@@ -2652,17 +2652,6 @@ class FieldTaylorMap(DifferentialAlgebra, typing.Generic[_FieldTaylorMap__T]):
         
         """
         ...
-    def getNbParameters(self) -> int:
-        """
-            Deprecated.
-            Get the number of parameters of the map.
-        
-            Returns:
-                number of parameters of the map
-        
-        
-        """
-        ...
     def getOrder(self) -> int:
         """
             Get the maximum derivation order.
@@ -2899,17 +2888,6 @@ class TaylorMap(DifferentialAlgebra):
         
             Returns:
                 number of functions of the map
-        
-        
-        """
-        ...
-    def getNbParameters(self) -> int:
-        """
-            Deprecated.
-            Get the number of parameters of the map.
-        
-            Returns:
-                number of parameters of the map
         
         
         """
@@ -3354,8 +3332,11 @@ class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializabl
         :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure` instances can be used directly thanks to the
         arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
     
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+        Implementing complex expressions by hand using :class:`~org.hipparchus.analysis.differentiation.Derivative`-based
+        classes (or in fact any :class:`~org.hipparchus.CalculusFieldElement` class) is a tedious and error-prone task but has
+        the advantage of not requiring users to compute the derivatives by themselves and allowing to switch for one derivative
+        implementation to another as they all share the same filed API.
+    
         Implementing complex expression can also be done by developing computation code using standard primitive double values
         and to use :class:`~org.hipparchus.analysis.differentiation.UnivariateFunctionDifferentiator` to create the
         :class:`~org.hipparchus.analysis.differentiation.DerivativeStructure`-based instances. This method is simpler but may be
@@ -3655,6 +3636,27 @@ class DerivativeStructure(Derivative['DerivativeStructure'], java.io.Serializabl
         
             Returns:
                 exponential minus one of the instance
+        
+        
+        """
+        ...
+    def getAddendum(self) -> 'DerivativeStructure':
+        """
+            Get the addendum to the real value of the number.
+        
+            The addendum is considered to be the part that when added back to the :meth:`~org.hipparchus.FieldElement.getReal`
+            recovers the instance. This means that when :code:`e.getReal()` is finite (i.e. neither infinite nor NaN), then
+            :code:`e.getAddendum().add(e.getReal())` is :code:`e` and :code:`e.subtract(e.getReal())` is :code:`e.getAddendum()`.
+            Beware that for non-finite numbers, these two equalities may not hold. The first equality (with the addition), always
+            holds even for infinity and NaNs if the real part is independent of the addendum (this is the case for all derivatives
+            types, as well as for complex and Dfp, but it is not the case for Tuple and FieldTuple). The second equality (with the
+            subtraction), generally doesn't hold for non-finite numbers, because the subtraction generates NaNs.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getAddendum` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                real value
         
         
         """
@@ -4609,8 +4611,29 @@ class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'Fi
     def divide(self, t: _FieldDerivativeStructure__T) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     @typing.overload
     def divide(self, fieldDerivativeStructure: 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+            Test for the equality of two derivative structures.
+        
+            Derivative structures are considered equal if they have the same number of free parameters, the same derivation order,
+            and the same derivatives.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
+        
+            Returns:
+                true if two derivative structures are equal
+        
+        
+        """
+        ...
     def exp(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     def expm1(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
+    def getAddendum(self) -> 'FieldDerivativeStructure'[_FieldDerivativeStructure__T]: ...
     def getAllDerivatives(self) -> typing.MutableSequence[_FieldDerivativeStructure__T]:
         """
             Get all partial derivatives.
@@ -4626,8 +4649,6 @@ class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'Fi
     def getField(self) -> org.hipparchus.Field['FieldDerivativeStructure'[_FieldDerivativeStructure__T]]: ...
     def getFreeParameters(self) -> int:
         """
-            Description copied from
-            interface: :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getFreeParameters`
             Get the number of free parameters.
         
             Specified by:
@@ -4642,7 +4663,6 @@ class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'Fi
         ...
     def getOrder(self) -> int:
         """
-            Description copied from interface: :meth:`~org.hipparchus.analysis.differentiation.DifferentialAlgebra.getOrder`
             Get the maximum derivation order.
         
             Specified by:
@@ -4672,6 +4692,20 @@ class FieldDerivativeStructure(FieldDerivative[_FieldDerivativeStructure__T, 'Fi
         
                   - :meth:`~org.hipparchus.analysis.differentiation.FieldDerivativeStructure.getPartialDerivative`
         
+        
+        
+        """
+        ...
+    def hashCode(self) -> int:
+        """
+            Get a hashCode for the derivative structure.
+        
+            Overrides:
+                :meth:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.analysis.differentiation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+        
+            Returns:
+                a hash code value for this object
         
         
         """
@@ -4837,7 +4871,6 @@ class FieldUnivariateDerivative(FieldDerivative[_FieldUnivariateDerivative__S, _
         Since:
             1.7
     """
-    def __init__(self): ...
     def getDerivative(self, int: int) -> _FieldUnivariateDerivative__S: ...
     def getFreeParameters(self) -> int:
         """
@@ -4871,7 +4904,6 @@ class UnivariateDerivative(Derivative[_UnivariateDerivative__T], java.io.Seriali
     
               - :meth:`~serialized`
     """
-    def __init__(self): ...
     def getDerivative(self, int: int) -> float: ...
     def getFreeParameters(self) -> int:
         """
@@ -4917,8 +4949,10 @@ class FieldGradient(FieldDerivative1[_FieldGradient__T, 'FieldGradient'[_FieldGr
         :class:`~org.hipparchus.analysis.differentiation.FieldGradient` instances can be used directly thanks to the arithmetic
         operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
     
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+        Implementing complex expressions by hand using :class:`~org.hipparchus.analysis.differentiation.Derivative`-based
+        classes (or in fact any :class:`~org.hipparchus.CalculusFieldElement` class) is a tedious and error-prone task but has
+        the advantage of not requiring users to compute the derivatives by themselves and allowing to switch for one derivative
+        implementation to another as they all share the same filed API.
     
         Instances of this class are guaranteed to be immutable.
     
@@ -4995,6 +5029,7 @@ class FieldGradient(FieldDerivative1[_FieldGradient__T, 'FieldGradient'[_FieldGr
         
         """
         ...
+    def getAddendum(self) -> 'FieldGradient'[_FieldGradient__T]: ...
     def getField(self) -> FieldGradientField[_FieldGradient__T]: ...
     def getFreeParameters(self) -> int:
         """
@@ -5147,6 +5182,7 @@ class FieldGradient(FieldDerivative1[_FieldGradient__T, 'FieldGradient'[_FieldGr
     def scalb(self, int: int) -> 'FieldGradient'[_FieldGradient__T]: ...
     def sinCos(self) -> org.hipparchus.util.FieldSinCos['FieldGradient'[_FieldGradient__T]]: ...
     def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['FieldGradient'[_FieldGradient__T]]: ...
+    def stackVariable(self) -> 'FieldGradient'[_FieldGradient__T]: ...
     @typing.overload
     def subtract(self, s2: org.hipparchus.CalculusFieldElement) -> _FieldGradient__T: ...
     @typing.overload
@@ -5222,8 +5258,10 @@ class FieldUnivariateDerivative1(FieldUnivariateDerivative[_FieldUnivariateDeriv
         :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1` instances can be used directly thanks to
         the arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
     
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+        Implementing complex expressions by hand using :class:`~org.hipparchus.analysis.differentiation.Derivative`-based
+        classes (or in fact any :class:`~org.hipparchus.CalculusFieldElement` class) is a tedious and error-prone task but has
+        the advantage of not requiring users to compute the derivatives by themselves and allowing to switch for one derivative
+        implementation to another as they all share the same filed API.
     
         Instances of this class are guaranteed to be immutable.
     
@@ -5284,6 +5322,7 @@ class FieldUnivariateDerivative1(FieldUnivariateDerivative[_FieldUnivariateDeriv
         
         """
         ...
+    def getAddendum(self) -> 'FieldUnivariateDerivative1'[_FieldUnivariateDerivative1__T]: ...
     def getDerivative(self, int: int) -> _FieldUnivariateDerivative1__T:
         """
             Get a derivative from the univariate derivative.
@@ -5494,8 +5533,10 @@ class FieldUnivariateDerivative2(FieldUnivariateDerivative[_FieldUnivariateDeriv
         :class:`~org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2` instances can be used directly thanks to
         the arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
     
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+        Implementing complex expressions by hand using :class:`~org.hipparchus.analysis.differentiation.Derivative`-based
+        classes (or in fact any :class:`~org.hipparchus.CalculusFieldElement` class) is a tedious and error-prone task but has
+        the advantage of not requiring users to compute the derivatives by themselves and allowing to switch for one derivative
+        implementation to another as they all share the same filed API.
     
         Instances of this class are guaranteed to be immutable.
     
@@ -5567,6 +5608,7 @@ class FieldUnivariateDerivative2(FieldUnivariateDerivative[_FieldUnivariateDeriv
         ...
     def exp(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     def expm1(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
+    def getAddendum(self) -> 'FieldUnivariateDerivative2'[_FieldUnivariateDerivative2__T]: ...
     def getDerivative(self, int: int) -> _FieldUnivariateDerivative2__T:
         """
             Get a derivative from the univariate derivative.
@@ -5804,8 +5846,10 @@ class Gradient(Derivative1['Gradient'], java.io.Serializable):
         :class:`~org.hipparchus.analysis.differentiation.Gradient` instances can be used directly thanks to the arithmetic
         operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
     
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+        Implementing complex expressions by hand using :class:`~org.hipparchus.analysis.differentiation.Derivative`-based
+        classes (or in fact any :class:`~org.hipparchus.CalculusFieldElement` class) is a tedious and error-prone task but has
+        the advantage of not requiring users to compute the derivatives by themselves and allowing to switch for one derivative
+        implementation to another as they all share the same filed API.
     
         Instances of this class are guaranteed to be immutable.
     
@@ -6012,6 +6056,27 @@ class Gradient(Derivative1['Gradient'], java.io.Serializable):
         
             Returns:
                 true if two univariate derivatives are equal
+        
+        
+        """
+        ...
+    def getAddendum(self) -> 'Gradient':
+        """
+            Get the addendum to the real value of the number.
+        
+            The addendum is considered to be the part that when added back to the :meth:`~org.hipparchus.FieldElement.getReal`
+            recovers the instance. This means that when :code:`e.getReal()` is finite (i.e. neither infinite nor NaN), then
+            :code:`e.getAddendum().add(e.getReal())` is :code:`e` and :code:`e.subtract(e.getReal())` is :code:`e.getAddendum()`.
+            Beware that for non-finite numbers, these two equalities may not hold. The first equality (with the addition), always
+            holds even for infinity and NaNs if the real part is independent of the addendum (this is the case for all derivatives
+            types, as well as for complex and Dfp, but it is not the case for Tuple and FieldTuple). The second equality (with the
+            subtraction), generally doesn't hold for non-finite numbers, because the subtraction generates NaNs.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getAddendum` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                real value
         
         
         """
@@ -6455,6 +6520,19 @@ class Gradient(Derivative1['Gradient'], java.io.Serializable):
         ...
     def sinCos(self) -> org.hipparchus.util.FieldSinCos['Gradient']: ...
     def sinhCosh(self) -> org.hipparchus.util.FieldSinhCosh['Gradient']: ...
+    def stackVariable(self) -> 'Gradient':
+        """
+            Add an independent variable to the Taylor expansion.
+        
+            Returns:
+                object with one more variable
+        
+            Since:
+                4.0
+        
+        
+        """
+        ...
     @typing.overload
     def subtract(self, double: float) -> org.hipparchus.CalculusFieldElement:
         """
@@ -6814,6 +6892,27 @@ class SparseGradient(Derivative1['SparseGradient'], java.io.Serializable):
         
             Returns:
                 true if two sparse gradients are equal
+        
+        
+        """
+        ...
+    def getAddendum(self) -> 'SparseGradient':
+        """
+            Get the addendum to the real value of the number.
+        
+            The addendum is considered to be the part that when added back to the :meth:`~org.hipparchus.FieldElement.getReal`
+            recovers the instance. This means that when :code:`e.getReal()` is finite (i.e. neither infinite nor NaN), then
+            :code:`e.getAddendum().add(e.getReal())` is :code:`e` and :code:`e.subtract(e.getReal())` is :code:`e.getAddendum()`.
+            Beware that for non-finite numbers, these two equalities may not hold. The first equality (with the addition), always
+            holds even for infinity and NaNs if the real part is independent of the addendum (this is the case for all derivatives
+            types, as well as for complex and Dfp, but it is not the case for Tuple and FieldTuple). The second equality (with the
+            subtraction), generally doesn't hold for non-finite numbers, because the subtraction generates NaNs.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getAddendum` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                real value
         
         
         """
@@ -7194,17 +7293,6 @@ class SparseGradient(Derivative1['SparseGradient'], java.io.Serializable):
         
         """
         ...
-    def numVars(self) -> int:
-        """
-            Deprecated.
-            Find the number of variables.
-        
-            Returns:
-                number of variables
-        
-        
-        """
-        ...
     @typing.overload
     def pow(self, t: org.hipparchus.CalculusFieldElement) -> org.hipparchus.CalculusFieldElement:
         """
@@ -7417,8 +7505,10 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1'], Deriv
         :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative1` instances can be used directly thanks to the
         arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
     
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+        Implementing complex expressions by hand using :class:`~org.hipparchus.analysis.differentiation.Derivative`-based
+        classes (or in fact any :class:`~org.hipparchus.CalculusFieldElement` class) is a tedious and error-prone task but has
+        the advantage of not requiring users to compute the derivatives by themselves and allowing to switch for one derivative
+        implementation to another as they all share the same filed API.
     
         Instances of this class are guaranteed to be immutable.
     
@@ -7638,6 +7728,27 @@ class UnivariateDerivative1(UnivariateDerivative['UnivariateDerivative1'], Deriv
         
             Returns:
                 true if two univariate derivatives are equal
+        
+        
+        """
+        ...
+    def getAddendum(self) -> 'UnivariateDerivative1':
+        """
+            Get the addendum to the real value of the number.
+        
+            The addendum is considered to be the part that when added back to the :meth:`~org.hipparchus.FieldElement.getReal`
+            recovers the instance. This means that when :code:`e.getReal()` is finite (i.e. neither infinite nor NaN), then
+            :code:`e.getAddendum().add(e.getReal())` is :code:`e` and :code:`e.subtract(e.getReal())` is :code:`e.getAddendum()`.
+            Beware that for non-finite numbers, these two equalities may not hold. The first equality (with the addition), always
+            holds even for infinity and NaNs if the real part is independent of the addendum (this is the case for all derivatives
+            types, as well as for complex and Dfp, but it is not the case for Tuple and FieldTuple). The second equality (with the
+            subtraction), generally doesn't hold for non-finite numbers, because the subtraction generates NaNs.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getAddendum` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                real value
         
         
         """
@@ -8208,8 +8319,10 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         :class:`~org.hipparchus.analysis.differentiation.UnivariateDerivative2` instances can be used directly thanks to the
         arithmetic operators to the mathematical functions provided as methods by this class (+, -, *, /, %, sin, cos ...).
     
-        Implementing complex expressions by hand using these classes is a tedious and error-prone task but has the advantage of
-        having no limitation on the derivation order despite not requiring users to compute the derivatives by themselves.
+        Implementing complex expressions by hand using :class:`~org.hipparchus.analysis.differentiation.Derivative`-based
+        classes (or in fact any :class:`~org.hipparchus.CalculusFieldElement` class) is a tedious and error-prone task but has
+        the advantage of not requiring users to compute the derivatives by themselves and allowing to switch for one derivative
+        implementation to another as they all share the same filed API.
     
         Instances of this class are guaranteed to be immutable.
     
@@ -8487,6 +8600,24 @@ class UnivariateDerivative2(UnivariateDerivative['UnivariateDerivative2']):
         
             Returns:
                 exponential minus one of the instance
+        
+        
+        """
+        ...
+    def getAddendum(self) -> 'UnivariateDerivative2':
+        """
+            Get the addendum to the real value of the number.
+        
+            The addendum is considered to be the part that when added back to the :meth:`~org.hipparchus.FieldElement.getReal`
+            recovers the instance. This means that when :code:`e.getReal()` is finite (i.e. neither infinite nor NaN), then
+            :code:`e.getAddendum().add(e.getReal())` is :code:`e` and :code:`e.subtract(e.getReal())` is :code:`e.getAddendum()`.
+            Beware that for non-finite numbers, these two equalities may not hold. The first equality (with the addition), always
+            holds even for infinity and NaNs if the real part is independent of the addendum (this is the case for all derivatives
+            types, as well as for complex and Dfp, but it is not the case for Tuple and FieldTuple). The second equality (with the
+            subtraction), generally doesn't hold for non-finite numbers, because the subtraction generates NaNs.
+        
+            Returns:
+                real value
         
         
         """

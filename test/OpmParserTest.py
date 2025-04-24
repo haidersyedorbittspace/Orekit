@@ -47,7 +47,7 @@ from org.orekit.files.ccsds.ndm.odm import CartesianCovariance, KeplerianElement
 from org.orekit.files.ccsds.utils.generation import Generator, KvnGenerator
 from org.orekit.frames import Frame, FramesFactory, LOFType
 from org.orekit.orbits import PositionAngleType
-from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.time import AbsoluteDate, TimeScalesFactory, TimeOffset
 from org.orekit.utils import Constants, IERSConventions, PVCoordinates, TimeStampedPVCoordinates
 from java.nio.charset import StandardCharsets
 from org.orekit.files.ccsds.ndm.odm.opm import OpmWriter
@@ -136,7 +136,9 @@ class OpmParserTest(unittest.TestCase):
         assert file.getData().getCovarianceBlock() is None
 
         # Check State Vector data Block;
-        assert AbsoluteDate(1998, 12, 18, 14, 28, 15.1172, TimeScalesFactory.getUTC()) == file.getDate()
+        assert AbsoluteDate(1998, 12, 18, 14, 28,
+                 TimeOffset(15, TimeOffset.SECOND, 117200, TimeOffset.MICROSECOND),
+                 TimeScalesFactory.getUTC()) == file.getDate()
         self.checkPVEntry(PVCoordinates(Vector3D(6503514.000, 1239647.000, -717490.000), Vector3D(-873.160, 8740.420, -4191.076)), file.getPVCoordinates())
 
         try:
@@ -228,7 +230,7 @@ class OpmParserTest(unittest.TestCase):
         assert 2 == file.getNbManeuvers()
         stateManeuverComment0 = ["2 planned maneuvers", "First maneuver: AMF-3", "Non-impulsive, thrust direction fixed in inertial frame"]
         assert stateManeuverComment0 == list(file.getManeuver(0).getComments())
-        assert AbsoluteDate(2000, 6, 3, 9, 00, 34.1, TimeScalesFactory.getUTC()) == file.getManeuvers().get(0).getEpochIgnition()
+        assert AbsoluteDate(2000, 6, 3, 9, 0, TimeOffset(34, TimeOffset.SECOND, 100, TimeOffset.MILLISECOND), TimeScalesFactory.getUTC()) == file.getManeuvers().get(0).getEpochIgnition()
         assert 132.6 == file.getManeuver(0).getDuration()
         assert -18.418 == file.getManeuver(0).getDeltaMass()
         assert file.getManeuver(0).getReferenceFrame().asOrbitRelativeFrame() is None
@@ -270,7 +272,9 @@ class OpmParserTest(unittest.TestCase):
         file = parser.parseMessage(source)
         assert "OPM 201113719185" == file.getHeader().getMessageId()
         assert CelestialBodyFrame.TOD == file.getMetadata().getReferenceFrame().asCelestialBodyFrame()
-        assert AbsoluteDate(1998, 12, 18, 14, 28, 15.1172, TimeScalesFactory.getUTC()) == file.getMetadata().getFrameEpoch()
+        assert AbsoluteDate(1998, 12, 18, 14, 28,
+                 TimeOffset(15, TimeOffset.SECOND, 117200, TimeOffset.MICROSECOND),
+                 TimeScalesFactory.getUTC()) == file.getMetadata().getFrameEpoch()
         assert 1 == len(file.getMetadata().getComments())
         assert "GEOCENTRIC, CARTESIAN, EARTH FIXED" == file.getMetadata().getComments()[0]       
         self.assertAlmostEqual(15951238.3495, file.generateKeplerianOrbit().getA(),places= 0)  # TODO HOW CAN THIS DIFFER SO MUCH?
@@ -318,7 +322,9 @@ class OpmParserTest(unittest.TestCase):
     def validateOPM3XML(self, file):
         self.assertEqual("OPM 201113719185", file.getHeader().getMessageId())
         self.assertEqual(CelestialBodyFrame.TOD, file.getMetadata().getReferenceFrame().asCelestialBodyFrame())
-        self.assertEqual(AbsoluteDate(1998, 12, 18, 14, 28, 15.1172, TimeScalesFactory.getUTC()), file.getMetadata().getFrameEpoch())
+        self.assertEqual(AbsoluteDate(1998, 12, 18, 14, 28,
+                 TimeOffset(15, TimeOffset.SECOND, 117200, TimeOffset.MICROSECOND),
+                 TimeScalesFactory.getUTC()), file.getMetadata().getFrameEpoch())
         self.assertEqual(1, len(file.getMetadata().getComments()))
         self.assertEqual("GEOCENTRIC, CARTESIAN, EARTH FIXED", file.getMetadata().getComments()[0])
         self.assertAlmostEqual(15951238.3495, file.generateKeplerianOrbit().getA(), places=0)  # TODO HOW CAN THIS DIFFER SO MUCH?

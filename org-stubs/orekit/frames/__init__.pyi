@@ -281,14 +281,11 @@ class EOPFitter(java.io.Serializable):
         """
         ...
 
-class EOPHistory(java.io.Serializable):
+class EOPHistory:
     """
-    public class EOPHistory extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class EOPHistory extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This class loads any kind of Earth Orientation Parameter data throughout a large time range.
-    
-        Also see:
-            :meth:`~serialized`
     """
     DEFAULT_INTERPOLATION_DEGREE: typing.ClassVar[int] = ...
     """
@@ -840,9 +837,9 @@ class FieldTransformGenerator(org.orekit.utils.TimeStampedGenerator['FieldTransf
     def __init__(self, field: org.hipparchus.Field[_FieldTransformGenerator__T], int: int, transformProvider: 'TransformProvider', double: float): ...
     def generate(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> java.util.List['FieldTransform'[_FieldTransformGenerator__T]]: ...
 
-class Frame(java.io.Serializable):
+class Frame:
     """
-    public class Frame extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class Frame extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Tridimensional references frames class.
     
@@ -864,9 +861,6 @@ class Frame(java.io.Serializable):
         :class:`~org.orekit.frames.FixedTransformProvider` is sufficient. For varying transforms (time-dependent or
         telemetry-based for example), it may be useful to define specific implementations of
         :class:`~org.orekit.frames.TransformProvider`.
-    
-        Also see:
-            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, frame: 'Frame', transform: 'Transform', string: str): ...
@@ -1669,9 +1663,9 @@ class LazyLoadedEop:
         """
         ...
 
-class OrphanFrame(java.io.Serializable):
+class OrphanFrame:
     """
-    public class OrphanFrame extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class OrphanFrame extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Prototype frame that can be built from leaf to roots and later attached to a tree.
     
@@ -1686,9 +1680,6 @@ class OrphanFrame(java.io.Serializable):
     
         Since:
             6.0
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, string: str): ...
     @typing.overload
@@ -1946,9 +1937,6 @@ class SingleParameterFitter(java.io.Serializable):
     
     
     """
-    @typing.overload
-    def __init__(self, double: float, double2: float, double3: float, int: int, *double4: float): ...
-    @typing.overload
     def __init__(self, double: float, double2: float, int: int, *double3: float): ...
     @staticmethod
     def createDefaultDut1FitterLongTermPrediction() -> 'SingleParameterFitter':
@@ -2394,9 +2382,9 @@ class TransformGenerator(org.orekit.utils.TimeStampedGenerator['Transform']):
     def __init__(self, int: int, transformProvider: 'TransformProvider', double: float): ...
     def generate(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> java.util.List['Transform']: ...
 
-class TransformProvider(java.io.Serializable):
+class TransformProvider:
     """
-    public interface TransformProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public interface TransformProvider
     
         Interface for Transform providers.
     
@@ -2602,9 +2590,6 @@ class CR3BPRotatingFrame(Frame):
     
         Since:
             10.2
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, double: float, celestialBody: org.orekit.bodies.CelestialBody, celestialBody2: org.orekit.bodies.CelestialBody): ...
 
@@ -2661,9 +2646,6 @@ class EclipticProvider(TransformProvider):
     
         Since:
             7.0
-    
-        Also see:
-            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, iERSConventions: org.orekit.utils.IERSConventions): ...
@@ -2711,9 +2693,6 @@ class FactoryManagedFrame(Frame):
     public class FactoryManagedFrame extends :class:`~org.orekit.frames.Frame`
     
         Base class for the predefined frames that are managed by :class:`~org.orekit.frames.Frames`.
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, frame: Frame, transformProvider: TransformProvider, boolean: bool, predefined: Predefined): ...
     def getFactoryKey(self) -> Predefined:
@@ -2938,9 +2917,6 @@ class FixedTransformProvider(TransformProvider):
     public class FixedTransformProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.TransformProvider`
     
         Transform provider using fixed transform.
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, transform: 'Transform'): ...
     _getTransform_0__T = typing.TypeVar('_getTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -2995,9 +2971,6 @@ class HelmertTransformation(TransformProvider):
     
         Since:
             5.1
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float): ...
     def getEpoch(self) -> org.orekit.time.AbsoluteDate:
@@ -3390,8 +3363,7 @@ class InterpolatingTransformProvider(TransformProvider):
         added appropriately by the interpolation process.
     
         Also see:
-            :class:`~org.orekit.utils.GenericTimeStampedCache`, :class:`~org.orekit.frames.ShiftingTransformProvider`,
-            :meth:`~serialized`
+            :class:`~org.orekit.utils.GenericTimeStampedCache`, :class:`~org.orekit.frames.ShiftingTransformProvider`
     """
     def __init__(self, transformProvider: TransformProvider, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, int: int, double: float, int2: int, double2: float, double3: float): ...
     def getGridPoints(self) -> int:
@@ -3703,9 +3675,6 @@ class L1Frame(Frame):
     
         Class to create a L1 centered frame with :class:`~org.orekit.frames.L1TransformProvider`. Parent frame is always set as
         primaryBody.getInertiallyOrientedFrame()
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, celestialBody: org.orekit.bodies.CelestialBody, celestialBody2: org.orekit.bodies.CelestialBody): ...
 
@@ -3714,9 +3683,6 @@ class L1TransformProvider(TransformProvider):
     public class L1TransformProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.frames.TransformProvider`
     
         L1 Transform provider for a frame on the L1 Lagrange point of two celestial bodies.
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, celestialBody: org.orekit.bodies.CelestialBody, celestialBody2: org.orekit.bodies.CelestialBody): ...
     _getStaticTransform_0__T = typing.TypeVar('_getStaticTransform_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -3802,9 +3768,6 @@ class L2Frame(Frame):
     
         Class to create a L2 centered frame with :code:`L2TransformProvider`. Parent frame is always set as
         primaryBody.getInertiallyOrientedFrame()
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, celestialBody: org.orekit.bodies.CelestialBody, celestialBody2: org.orekit.bodies.CelestialBody): ...
 
@@ -3829,6 +3792,8 @@ class LOFType(java.lang.Enum['LOFType'], LOF):
     EQW: typing.ClassVar['LOFType'] = ...
     NTW: typing.ClassVar['LOFType'] = ...
     NTW_INERTIAL: typing.ClassVar['LOFType'] = ...
+    ENU: typing.ClassVar['LOFType'] = ...
+    NED: typing.ClassVar['LOFType'] = ...
     def getName(self) -> str:
         """
             Get name of the local orbital frame.
@@ -4152,13 +4117,13 @@ class LocalOrbitalFrame(Frame):
         Do not use the :meth:`~org.orekit.frames.Frame.getTransformTo` method as it is not implemented.
     
         Also see:
-            :meth:`~org.orekit.propagation.SpacecraftState.toTransform`, :meth:`~serialized`
+            :meth:`~org.orekit.propagation.SpacecraftState.toTransform`
     """
     def __init__(self, frame: Frame, lOF: LOF, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], string: str): ...
 
-class PredictedEOPHistory(EOPHistory, java.io.Serializable):
+class PredictedEOPHistory(EOPHistory):
     """
-    public class PredictedEOPHistory extends :class:`~org.orekit.frames.EOPHistory` implements :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class PredictedEOPHistory extends :class:`~org.orekit.frames.EOPHistory`
     
         This class extends an :class:`~org.orekit.frames.EOPHistory` for some weeks using fitting.
     
@@ -4175,7 +4140,7 @@ class PredictedEOPHistory(EOPHistory, java.io.Serializable):
             12.0
     
         Also see:
-            :class:`~org.orekit.frames.EOPFitter`, :class:`~org.orekit.utils.SecularAndHarmonic`, :meth:`~serialized`
+            :class:`~org.orekit.frames.EOPFitter`, :class:`~org.orekit.utils.SecularAndHarmonic`
     """
     def __init__(self, eOPHistory: EOPHistory, double: float, eOPFitter: EOPFitter): ...
 
@@ -4191,8 +4156,7 @@ class ShiftingTransformProvider(TransformProvider):
             7.1
     
         Also see:
-            :class:`~org.orekit.utils.GenericTimeStampedCache`, :class:`~org.orekit.frames.InterpolatingTransformProvider`,
-            :meth:`~serialized`
+            :class:`~org.orekit.utils.GenericTimeStampedCache`, :class:`~org.orekit.frames.InterpolatingTransformProvider`
     """
     def __init__(self, transformProvider: TransformProvider, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, int: int, double: float, int2: int, double2: float, double3: float): ...
     def getGridPoints(self) -> int:
@@ -4316,10 +4280,6 @@ class TopocentricFrame(Frame, org.orekit.utils.PVCoordinatesProvider):
           - X axis in the local horizontal plane (normal to zenith direction) and following the local parallel towards East
           - Y axis in the horizontal plane (normal to zenith direction) and following the local meridian towards North
           - Z axis towards Zenith direction
-    
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, bodyShape: org.orekit.bodies.BodyShape, geodeticPoint: org.orekit.bodies.GeodeticPoint, string: str): ...
     def computeLimitVisibilityPoint(self, double: float, double2: float, double3: float) -> org.orekit.bodies.GeodeticPoint:
@@ -4765,9 +4725,6 @@ class TwoBodiesBaryFrame(Frame):
     
         Since:
             10.2
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, celestialBody: org.orekit.bodies.CelestialBody, celestialBody2: org.orekit.bodies.CelestialBody): ...
 
@@ -4801,9 +4758,6 @@ class UpdatableFrame(Frame):
         In order to implement the above case, the satellite frame is defined as an instance of this class and its
         :meth:`~org.orekit.frames.UpdatableFrame.updateTransform` would be called each time we want to adjust the frame, i.e.
         each time we get a new measurement between the two antennas.
-    
-        Also see:
-            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, frame: Frame, transform: 'Transform', string: str): ...
@@ -4869,9 +4823,6 @@ class VersionedITRF(Frame):
     
         Since:
             9.2
-    
-        Also see:
-            :meth:`~serialized`
     """
     def getITRFVersion(self) -> ITRFVersion:
         """
@@ -5049,6 +5000,8 @@ class FieldTransform(org.orekit.time.FieldTimeShiftable['FieldTransform'[_FieldT
     @staticmethod
     def interpolate(fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_interpolate_2__T], cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, stream: java.util.stream.Stream['FieldTransform'[_interpolate_2__T]]) -> 'FieldTransform'[_interpolate_2__T]: ...
     @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _FieldTransform__T: ...
+    @typing.overload
     def shiftedBy(self, double: float) -> 'FieldTransform'[_FieldTransform__T]: ...
     @typing.overload
     def shiftedBy(self, t: _FieldTransform__T) -> 'FieldTransform'[_FieldTransform__T]: ...
@@ -5075,9 +5028,6 @@ class GTODProvider(EOPBasedTransformProvider):
         Its parent frame is the :code:`TODProvider`.
     
         The pole motion is not applied here.
-    
-        Also see:
-            :meth:`~serialized`
     """
     def getEOPHistory(self) -> EOPHistory:
         """
@@ -5370,9 +5320,9 @@ class LazyLoadedFrames(AbstractFrames):
         """
         ...
 
-class Transform(org.orekit.time.TimeShiftable['Transform'], java.io.Serializable, KinematicTransform):
+class Transform(org.orekit.time.TimeShiftable['Transform'], KinematicTransform):
     """
-    public class Transform extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.frames.Transform`>, :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.frames.KinematicTransform`
+    public class Transform extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.frames.Transform`>, :class:`~org.orekit.frames.KinematicTransform`
     
         Transformation class in three dimensional space.
     
@@ -5434,10 +5384,6 @@ class Transform(org.orekit.time.TimeShiftable['Transform'], java.io.Serializable
          Transform R1toR2 = new Transform(rotation, rotationRate);
         
          PVB = R1toR2.transformPVCoordinates(PVA);
-         
-    
-        Also see:
-            :meth:`~serialized`
     """
     IDENTITY: typing.ClassVar['Transform'] = ...
     """
@@ -5683,6 +5629,7 @@ class Transform(org.orekit.time.TimeShiftable['Transform'], java.io.Serializable
     @typing.overload
     @staticmethod
     def interpolate(absoluteDate: org.orekit.time.AbsoluteDate, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter, collection: typing.Union[java.util.Collection['Transform'], typing.Sequence['Transform'], typing.Set['Transform']]) -> 'Transform': ...
+    @typing.overload
     def shiftedBy(self, double: float) -> 'Transform':
         """
             Get a time-shifted instance.
@@ -5696,9 +5643,22 @@ class Transform(org.orekit.time.TimeShiftable['Transform'], java.io.Serializable
             Returns:
                 a new instance, shifted with respect to instance (which is not changed)
         
+            Get a time-shifted instance.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
+        
+            Parameters:
+                dt (:class:`~org.orekit.time.TimeOffset`): time shift
+        
+            Returns:
+                a new instance, shifted with respect to instance (which is not changed)
+        
         
         """
         ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> 'Transform': ...
     def staticShiftedBy(self, double: float) -> StaticTransform:
         """
             Shift the transform in time considering all rates, then return only the translation and rotation portion of the

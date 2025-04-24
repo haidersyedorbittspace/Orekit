@@ -195,8 +195,20 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
         
         """
         ...
-    @typing.overload
-    def addGPSLegacyNavigationMessage(self, gPSCivilianNavigationMessage: org.orekit.propagation.analytical.gnss.data.GPSCivilianNavigationMessage) -> None:
+    def addGPSCivilianNavigationMessage(self, gPSCivilianNavigationMessage: org.orekit.propagation.analytical.gnss.data.GPSCivilianNavigationMessage) -> None:
+        """
+            Add a GPS civilian navigation message to the list.
+        
+            Parameters:
+                message (:class:`~org.orekit.propagation.analytical.gnss.data.GPSCivilianNavigationMessage`): message to add
+        
+            Since:
+                13.0
+        
+        
+        """
+        ...
+    def addGPSLegacyNavigationMessage(self, gPSLegacyNavigationMessage: org.orekit.propagation.analytical.gnss.data.GPSLegacyNavigationMessage) -> None:
         """
             Add a GPS legacy navigation message to the list.
         
@@ -206,19 +218,9 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
             Since:
                 12.0
         
-            Add a GPS civilian navigation message to the list.
-        
-            Parameters:
-                message (:class:`~org.orekit.propagation.analytical.gnss.data.GPSCivilianNavigationMessage`): message to add
-        
-            Since:
-                12.0
-        
         
         """
         ...
-    @typing.overload
-    def addGPSLegacyNavigationMessage(self, gPSLegacyNavigationMessage: org.orekit.propagation.analytical.gnss.data.GPSLegacyNavigationMessage) -> None: ...
     def addGalileoNavigationMessage(self, galileoNavigationMessage: org.orekit.propagation.analytical.gnss.data.GalileoNavigationMessage) -> None:
         """
             Add a Galileo navigation message to the list.
@@ -239,16 +241,6 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
         
         """
         ...
-    def addIRNSSNavigationMessage(self, iRNSSNavigationMessage: org.orekit.propagation.analytical.gnss.data.IRNSSNavigationMessage) -> None:
-        """
-            Add a IRNSS navigation message to the list.
-        
-            Parameters:
-                message (:class:`~org.orekit.propagation.analytical.gnss.data.IRNSSNavigationMessage`): message to add
-        
-        
-        """
-        ...
     def addKlobucharMessage(self, ionosphereKlobucharMessage: 'IonosphereKlobucharMessage') -> None:
         """
             Add an ionosphere Klobuchar message.
@@ -258,6 +250,26 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
         
             Since:
                 12.0
+        
+        
+        """
+        ...
+    def addNavICL1NVNavigationMessage(self, navICL1NVNavigationMessage: org.orekit.propagation.analytical.gnss.data.NavICL1NVNavigationMessage) -> None:
+        """
+            Add a NavIC navigation message to the list.
+        
+            Parameters:
+                message (:class:`~org.orekit.propagation.analytical.gnss.data.NavICL1NVNavigationMessage`): message to add
+        
+        
+        """
+        ...
+    def addNavICLegacyNavigationMessage(self, navICLegacyNavigationMessage: org.orekit.propagation.analytical.gnss.data.NavICLegacyNavigationMessage) -> None:
+        """
+            Add a NavIC navigation message to the list.
+        
+            Parameters:
+                message (:class:`~org.orekit.propagation.analytical.gnss.data.NavICLegacyNavigationMessage`): message to add
         
         
         """
@@ -350,10 +362,6 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
     def getGlonassNavigationMessages(self, string: str) -> java.util.List[org.orekit.propagation.analytical.gnss.data.GLONASSNavigationMessage]: ...
     @typing.overload
     def getGlonassNavigationMessages(self) -> java.util.Map[str, java.util.List[org.orekit.propagation.analytical.gnss.data.GLONASSNavigationMessage]]: ...
-    @typing.overload
-    def getIRNSSNavigationMessages(self, string: str) -> java.util.List[org.orekit.propagation.analytical.gnss.data.IRNSSNavigationMessage]: ...
-    @typing.overload
-    def getIRNSSNavigationMessages(self) -> java.util.Map[str, java.util.List[org.orekit.propagation.analytical.gnss.data.IRNSSNavigationMessage]]: ...
     def getKlobucharAlpha(self) -> typing.MutableSequence[float]:
         """
             Get the "alpha" ionospheric parameters.
@@ -379,11 +387,19 @@ class RinexNavigation(org.orekit.files.rinex.RinexFile['RinexNavigationHeader'])
         """
         ...
     def getKlobucharMessages(self) -> java.util.List['IonosphereKlobucharMessage']: ...
+    @typing.overload
+    def getNavICL1NVNavigationMessages(self, string: str) -> java.util.List[org.orekit.propagation.analytical.gnss.data.NavICL1NVNavigationMessage]: ...
+    @typing.overload
+    def getNavICL1NVNavigationMessages(self) -> java.util.Map[str, java.util.List[org.orekit.propagation.analytical.gnss.data.NavICL1NVNavigationMessage]]: ...
+    @typing.overload
+    def getNavICLegacyNavigationMessages(self, string: str) -> java.util.List[org.orekit.propagation.analytical.gnss.data.NavICLegacyNavigationMessage]: ...
+    @typing.overload
+    def getNavICLegacyNavigationMessages(self) -> java.util.Map[str, java.util.List[org.orekit.propagation.analytical.gnss.data.NavICLegacyNavigationMessage]]: ...
     def getNeQuickAlpha(self) -> typing.MutableSequence[float]:
         """
             Get the "alpha" ionospheric parameters.
         
-            They are used to initialize the :class:`~org.orekit.models.earth.ionosphere.NeQuickModel`.
+            They are used to initialize the :class:`~org.orekit.models.earth.ionosphere.nequick.NeQuickModel`.
         
             Returns:
                 the "alpha" ionospheric parameters
@@ -524,7 +540,7 @@ class RinexNavigationParser:
     
         Parser for RINEX navigation messages files.
     
-        This parser handles RINEX version from 2 to 4.00.
+        This parser handles RINEX version from 2 to 4.02.
     
         Since:
             11.0
@@ -538,7 +554,9 @@ class RinexNavigationParser:
             :class:`~org.orekit.files.rinex.navigation.https:.files.igs.org.pub.data.format.rinex303.pdf`,
             :class:`~org.orekit.files.rinex.navigation.https:.files.igs.org.pub.data.format.rinex304.pdf`,
             :class:`~org.orekit.files.rinex.navigation.https:.files.igs.org.pub.data.format.rinex305.pdf`,
-            :class:`~org.orekit.files.rinex.navigation.https:.files.igs.org.pub.data.format.rinex_4.00.pdf`
+            :class:`~org.orekit.files.rinex.navigation.https:.files.igs.org.pub.data.format.rinex_4.00.pdf`,
+            :class:`~org.orekit.files.rinex.navigation.https:.files.igs.org.pub.data.format.rinex_4.01.pdf`,
+            :class:`~org.orekit.files.rinex.navigation.https:.files.igs.org.pub.data.format.rinex_4.02.pdf`
     """
     @typing.overload
     def __init__(self): ...
@@ -711,6 +729,12 @@ class UtcId(java.lang.Enum['UtcId']):
     
         Enumerate for the UTC ids.
     
+        In addition to the ids listed here, Rinex 4.01 table 23 allowed UTC(BIPM) as a possible UTC id for SBAS. This was added
+        in June 2023 and Rinex 4.01 was officially published in July 2023. However, this was quickly removed, in July 2023, i.e.
+        just after publication of Rinex 4.01, as directed by BIPM. It does not appear anymore in Rinex 4.02 which was officially
+        published in October 2024. Due to its transient appearance in the standard, we decided to not include UTC(BIPM) in this
+        enumerate.
+    
         Since:
             12.0
     """
@@ -719,9 +743,10 @@ class UtcId(java.lang.Enum['UtcId']):
     GAL: typing.ClassVar['UtcId'] = ...
     NTSC: typing.ClassVar['UtcId'] = ...
     NICT: typing.ClassVar['UtcId'] = ...
+    CRL: typing.ClassVar['UtcId'] = ...
+    NIST: typing.ClassVar['UtcId'] = ...
     IRN: typing.ClassVar['UtcId'] = ...
     OP: typing.ClassVar['UtcId'] = ...
-    NIST: typing.ClassVar['UtcId'] = ...
     @staticmethod
     def parseUtcId(string: str) -> 'UtcId': ...
     _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>

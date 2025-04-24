@@ -33,6 +33,15 @@ class AdditionalCovarianceMetadata(org.orekit.files.ccsds.section.CommentsContai
     public class AdditionalCovarianceMetadata extends :class:`~org.orekit.files.ccsds.section.CommentsContainer`
     
         Container for the additional covariance metadata (optional).
+    
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
     """
     def __init__(self): ...
     def getDcpSensitivityVectorPosition(self) -> typing.MutableSequence[float]:
@@ -3206,6 +3215,15 @@ class ODParameters(org.orekit.files.ccsds.section.CommentsContainer):
     
         Container for OD parameters data block.
     
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
+    
         Since:
             11.2
     """
@@ -3544,12 +3562,23 @@ class RTNCovariance(org.orekit.files.ccsds.section.CommentsContainer):
     """
     public class RTNCovariance extends :class:`~org.orekit.files.ccsds.section.CommentsContainer`
     
-        Container for RTN covariance matrix data. This class as a RealMatrix as attribute which can be acces with
-        getRTNCovariaxMatrix method. Beware that there are thus 2 ways to modify the RTN covariance : setC... ( setCrr, setCtr
-        ...) which should be prioritized and getRTNCovariaxMatrix.setEntry(row, col, value).
+        Container for RTN covariance matrix data.
+    
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
+    
+        This class has a RealMatrix as attribute which can be access with :code:`getRTNCovariaxMatrix` method. Beware that there
+        are thus two ways to modify the RTN covariance : :code:`setC…` (:code:`setCrr`, :code:`setCtr`…) which should be
+        prioritized and :code:`getRTNCovariaxMatrix.setEntry(row, col, value)`.
     
         The RTN Covariance Matrix is provided in the 9×9 Lower Triangular Form. All parameters of the 6×6 position/velocity
-        submatrix are mandatory. The remaining elements will return NaN if not provided.
+        submatrix are mandatory. The remaining elements will return {code NaN} if not provided.
     
         Since:
             11.2
@@ -4791,9 +4820,20 @@ class SigmaEigenvectorsCovariance(org.orekit.files.ccsds.section.CommentsContain
     """
     public class SigmaEigenvectorsCovariance extends :class:`~org.orekit.files.ccsds.section.CommentsContainer`
     
-        Container for Sigma/Eigenvectors Covariance data. The positional covariance one-sigma dispersions corresponding to the
-        major, intermediate and minor eigenvalues, followed by the associated eigenvectors. The data is presented on a single
-        line (12 values separated by spaces). (Condition: Mandatory if ALT_COV_TYPE = CSIG3EIGVEC3)
+        Container for Sigma/Eigenvectors Covariance data.
+    
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
+    
+        The positional covariance one-sigma dispersions corresponding to the major, intermediate and minor eigenvalues, followed
+        by the associated eigenvectors. The data is presented on a single line (12 values separated by spaces). (Condition:
+        Mandatory if :code:`ALT_COV_TYPE = CSIG3EIGVEC3`)
     """
     def __init__(self, boolean: bool): ...
     def getCsig3eigvec3(self) -> typing.MutableSequence[float]:
@@ -4922,6 +4962,15 @@ class StateVector(org.orekit.files.ccsds.section.CommentsContainer):
     public class StateVector extends :class:`~org.orekit.files.ccsds.section.CommentsContainer`
     
         Container for state vector data.
+    
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
     
         Since:
             11.2
@@ -5116,15 +5165,26 @@ class XYZCovariance(org.orekit.files.ccsds.section.CommentsContainer):
     """
     public class XYZCovariance extends :class:`~org.orekit.files.ccsds.section.CommentsContainer`
     
-        Container for XYZ covariance matrix data. This class as a RealMatrix as attribute which can be acces with
-        getXYZCovariaxMatrix method. Beware that there are thus 2 ways to modify the XYZ covariance : setC... ( setCxx, setCyx
-        ...) which should be prioritized and getXYZCovariaxMatrix.setEntry(row, col, value).
+        Container for XYZ covariance matrix data.
+    
+        Beware that the Orekit getters and setters all rely on SI units. The parsers and writers take care of converting these
+        SI units into CCSDS mandatory units. The :class:`~org.orekit.utils.units.Unit` class provides useful
+        :meth:`~org.orekit.utils.units.Unit.fromSI` and :meth:`~org.orekit.utils.units.Unit.toSI` methods in case the callers
+        already use CCSDS units instead of the API SI units. The general-purpose :class:`~org.orekit.utils.units.Unit` class
+        (without an 's') and the CCSDS-specific :class:`~org.orekit.files.ccsds.definitions.Units` class (with an 's') also
+        provide some predefined units. These predefined units and the :meth:`~org.orekit.utils.units.Unit.fromSI` and
+        :meth:`~org.orekit.utils.units.Unit.toSI` conversion methods are indeed what the parsers and writers use for the
+        conversions.
+    
+        This class as a RealMatrix as attribute which can be access with :code:`getXYZCovariaxMatrix` method. Beware that there
+        are thus two ways to modify the XYZ covariance : :code:`setC…` (:code:`setCxx`, :code:`setCyx`…) which should be
+        prioritized and :code:`getXYZCovariaxMatrix.setEntry(row, col, value)`.
     
         The XYZ Covariance Matrix is only provided if :meth:`~org.orekit.files.ccsds.ndm.cdm.CdmMetadataKey.ALT_COV_TYPE` is
-        :meth:`~org.orekit.files.ccsds.ndm.cdm.AltCovarianceType.XYZ`, otherwise its terms will return NaN.
+        :meth:`~org.orekit.files.ccsds.ndm.cdm.AltCovarianceType.XYZ`, otherwise its terms will return :code:`NaN`.
     
         When available, the matrix is given in the 9×9 Lower Triangular Form. All parameters of the 6×6 position/velocity
-        submatrix are mandatory. The remaining elements will return NaN if not provided.
+        submatrix are mandatory. The remaining elements will return :code:`NaN` if not provided.
     """
     def __init__(self, boolean: bool): ...
     def getCdrgdrg(self) -> float:

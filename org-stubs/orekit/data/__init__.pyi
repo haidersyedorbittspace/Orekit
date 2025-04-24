@@ -473,9 +473,9 @@ class DataSource:
     class StreamOpener:
         def openOnce(self) -> java.io.InputStream: ...
 
-class DelaunayArguments(org.orekit.time.TimeStamped, java.io.Serializable):
+class DelaunayArguments(org.orekit.time.TimeStamped):
     """
-    public class DelaunayArguments extends :class:`~org.orekit.data.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.data.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class DelaunayArguments extends :class:`~org.orekit.data.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`
     
         Delaunay arguments used for nutation or tides.
     
@@ -483,9 +483,6 @@ class DelaunayArguments(org.orekit.time.TimeStamped, java.io.Serializable):
     
         Since:
             6.1
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, double13: float): ...
     def getD(self) -> float:
@@ -821,9 +818,9 @@ class FiltersManager:
         """
         ...
 
-class FundamentalNutationArguments(java.io.Serializable):
+class FundamentalNutationArguments:
     """
-    public class FundamentalNutationArguments extends :class:`~org.orekit.data.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.data.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public class FundamentalNutationArguments extends :class:`~org.orekit.data.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class computing the fundamental arguments for nutation and tides.
     
@@ -834,8 +831,7 @@ class FundamentalNutationArguments(java.io.Serializable):
     
     
         Also see:
-            :code:`SeriesTerm`, :class:`~org.orekit.data.PoissonSeries`, :class:`~org.orekit.data.BodiesElements`,
-            :meth:`~serialized`
+            :code:`SeriesTerm`, :class:`~org.orekit.data.PoissonSeries`, :class:`~org.orekit.data.BodiesElements`
     """
     @typing.overload
     def __init__(self, iERSConventions: org.orekit.utils.IERSConventions, timeScale: org.orekit.time.TimeScale, inputStream: java.io.InputStream, string: str): ...
@@ -1455,16 +1451,13 @@ class AbstractListCrawler(DataProvider, typing.Generic[_AbstractListCrawler__T])
         ...
     def getInputs(self) -> java.util.List[_AbstractListCrawler__T]: ...
 
-class BodiesElements(DelaunayArguments, java.io.Serializable):
+class BodiesElements(DelaunayArguments):
     """
-    public final class BodiesElements extends :class:`~org.orekit.data.DelaunayArguments` implements :class:`~org.orekit.data.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public final class BodiesElements extends :class:`~org.orekit.data.DelaunayArguments`
     
         Elements of the bodies having an effect on nutation.
     
         This class is a simple placeholder, it does not provide any processing method.
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, double13: float, double14: float, double15: float, double16: float, double17: float, double18: float, double19: float, double20: float, double21: float, double22: float, double23: float, double24: float, double25: float, double26: float, double27: float, double28: float, double29: float, double30: float, double31: float): ...
     def getLE(self) -> float:

@@ -12,6 +12,7 @@ import org.orekit.attitudes
 import org.orekit.bodies
 import org.orekit.data
 import org.orekit.frames
+import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.analytical
 import org.orekit.time
@@ -302,6 +303,24 @@ class EphemerisSegmentPropagator(org.orekit.propagation.analytical.AbstractAnaly
         
             Returns:
                 position of the body (m and)
+        
+        
+        """
+        ...
+    def propagateOrbit(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.orbits.Orbit:
+        """
+            Description copied from class: :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit`
+            Extrapolate an orbit up to a specific target date.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit` in
+                class :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): target date for the orbit
+        
+            Returns:
+                extrapolated parameters
         
         
         """

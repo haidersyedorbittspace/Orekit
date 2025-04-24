@@ -27,7 +27,6 @@ class AbstractIntegerDistribution(org.hipparchus.distribution.IntegerDistributio
     
               - :meth:`~serialized`
     """
-    def __init__(self): ...
     def inverseCumulativeProbability(self, double: float) -> int: ...
     def logProbability(self, int: int) -> float:
         """

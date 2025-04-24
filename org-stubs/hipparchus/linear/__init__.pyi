@@ -1223,10 +1223,6 @@ class IterativeLinearSolver:
         defined as r = b - A · x, where A is the linear operator of the linear system, b is the right-hand side vector, and x
         the current estimate of the solution.
     """
-    @typing.overload
-    def __init__(self, int: int): ...
-    @typing.overload
-    def __init__(self, iterationManager: org.hipparchus.util.IterationManager): ...
     def getIterationManager(self) -> org.hipparchus.util.IterationManager:
         """
             Returns the iteration manager attached to this solver.
@@ -1254,7 +1250,6 @@ class IterativeLinearSolverEvent(org.hipparchus.util.IterationEvent):
     
               - :meth:`~serialized`
     """
-    def __init__(self, object: typing.Any, int: int): ...
     def getNormOfResidual(self) -> float:
         """
             Returns the norm of the residual. The returned value is not required to be *exact*. Instead, the norm of the so-called
@@ -2296,7 +2291,6 @@ class RealVector:
         
            RealVector result = v.mapAddToSelf(3.4).mapToSelf(new Tan()).mapToSelf(new Power(2.3));
     """
-    def __init__(self): ...
     def add(self, realVector: 'RealVector') -> 'RealVector': ...
     def addToEntry(self, int: int, double: float) -> None: ...
     @typing.overload
@@ -4202,6 +4196,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`end < start`.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
         
             Visits (and possibly alters) all entries of this vector in default order (increasing index).
         
@@ -4231,6 +4226,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`end < start`.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
         
         
         """
@@ -4276,6 +4272,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`end < start`.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
         
             Visits (and possibly alters) all entries of this vector in optimized order. The order in which the entries are visited
             is selected so as to lead to the most efficient implementation; it might depend on the concrete implementation of this
@@ -4309,6 +4306,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`end < start`.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
         
         
         """
@@ -4974,9 +4972,6 @@ class PreconditionedIterativeLinearSolver(IterativeLinearSolver):
         Concrete implementations of this abstract class must be provided with the preconditioner M, as a
         :class:`~org.hipparchus.linear.RealLinearOperator`.
     """
-    @typing.overload
-    def __init__(self, int: int): ...
-    @typing.overload
     def __init__(self, iterationManager: org.hipparchus.util.IterationManager): ...
     @typing.overload
     def solve(self, realLinearOperator: RealLinearOperator, realLinearOperator2: RealLinearOperator, realVector: RealVector) -> RealVector: ...
@@ -5933,7 +5928,7 @@ class SparseRealVector(RealVector):
         is not true for :code:`NaN`. Moreover, zero entries will lose their sign. Some operations (that involve :code:`NaN`
         and/or infinities) may thus give incorrect results, like multiplications, divisions or functions mapping.
     """
-    def __init__(self): ...
+    ...
 
 _AbstractFieldMatrix__T = typing.TypeVar('_AbstractFieldMatrix__T', bound=org.hipparchus.FieldElement)  # <T>
 class AbstractFieldMatrix(FieldMatrix[_AbstractFieldMatrix__T], typing.Generic[_AbstractFieldMatrix__T]):
@@ -6426,6 +6421,7 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -6464,6 +6460,7 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -6569,6 +6566,7 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -6606,6 +6604,7 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -6714,6 +6713,7 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -6752,6 +6752,7 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -7743,6 +7744,7 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -7785,6 +7787,7 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -7905,6 +7908,7 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -7947,6 +7951,7 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -8583,6 +8588,7 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -8624,6 +8630,7 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -8744,6 +8751,7 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         
@@ -8786,6 +8794,7 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
+                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
         

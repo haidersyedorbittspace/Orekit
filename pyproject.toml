@@ -7,7 +7,7 @@ allow-direct-references = true
 
 [project]
 name = "orekit_jpype"
-version = "12.2.1.2"
+version = "13.0.1.0"
 description = "A space dynamics library. This package is a jpype wrapping of the original orekit java code."
 readme = "README.md"
 authors = [{name = "Petrus Hyvönen", email = "petrus.hyvonen@gmail.com"}]
@@ -22,6 +22,7 @@ classifiers = [
     'Programming Language :: Python :: 3.10',
     'Programming Language :: Python :: 3.11',
     'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
     'Topic :: Scientific/Engineering',
     "Operating System :: OS Independent",
 ]
@@ -49,6 +50,20 @@ testpaths = [
     "orekit_jpype/_pyinstaller"
 ]
 
+[dependency-groups]
+dev = [
+    "pytest",
+    "coverage",
+    "pytest-cov",
+    "numpy",
+    "Jpype1>=1.5.0",
+    "stubgenj",
+    "build",
+    "flake8",
+    "flake8-gl-codeclimate",
+    "jdk4py==17.0.9.2"
+]
+
 [project.entry-points.pyinstaller40]
 "hook-dirs" = "orekit_jpype._pyinstaller.entry_points:get_hook_dirs"
 "tests" = "orekit_jpype._pyinstaller.entry_points:get_PyInstaller_tests"
@@ -61,3 +76,11 @@ packages = [
     "jpype-stubs", # stub-only package for the corresponding Java package https://peps.python.org/pep-0561/#stub-only-packages
     "org-stubs" # stub-only package for the corresponding Java package https://peps.python.org/pep-0561/#stub-only-packages
 ]
+
+[tool.uv.workspace]
+members = ["examples"]
+
+# Use local orekit-jpype for this workspace
+[tool.uv.sources]
+orekit-jpype = { workspace = true }
+

@@ -1653,7 +1653,6 @@ class AbstractStorelessUnivariateStatistic(StorelessUnivariateStatistic):
     
         Provides default :code:`hashCode()` and :code:`equals(Object)` implementations.
     """
-    def __init__(self): ...
     def clear(self) -> None:
         """
             Clears the internal state of the Statistic

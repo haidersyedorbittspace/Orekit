@@ -126,9 +126,9 @@ class Arc:
         """
         ...
 
-class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'Sphere1D'], java.lang.Iterable[typing.MutableSequence[float]]):
+class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'S1Point', 'LimitAngle', 'SubLimitAngle', 'Sphere1D', 'S1Point', 'LimitAngle', 'SubLimitAngle'], java.lang.Iterable[typing.MutableSequence[float]]):
     """
-    public classArcsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
+    public classArcsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.S1Point`,:class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`,:class:`~org.hipparchus.geometry.spherical.oned.SubLimitAngle`,:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.S1Point`,:class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`,:class:`~org.hipparchus.geometry.spherical.oned.SubLimitAngle`>
     implements :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<double[]>
     
         This class represents a region of a circle: a set of arcs.
@@ -141,11 +141,25 @@ class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'S
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float): ...
     @typing.overload
-    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane['Sphere1D']], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane['Sphere1D']], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane['Sphere1D']]], double: float): ...
+    def __init__(self, collection: typing.Union[java.util.Collection['SubLimitAngle'], typing.Sequence['SubLimitAngle'], typing.Set['SubLimitAngle']], double: float): ...
     @typing.overload
-    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree['Sphere1D'], double: float): ...
+    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree['Sphere1D', 'S1Point', 'LimitAngle', 'SubLimitAngle'], double: float): ...
     def asList(self) -> java.util.List[Arc]: ...
-    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree['Sphere1D']) -> 'ArcsSet': ...
+    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree['Sphere1D', 'S1Point', 'LimitAngle', 'SubLimitAngle']) -> 'ArcsSet': ...
+    def getInteriorPoint(self) -> 'S1Point':
+        """
+            Get an interior point.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Region.getInteriorPoint` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Region`
+        
+            Returns:
+                an arbitrary interior point, or null if region is empty
+        
+        
+        """
+        ...
     def iterator(self) -> java.util.Iterator[typing.MutableSequence[float]]:
         """
         
@@ -160,7 +174,7 @@ class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'S
         
         """
         ...
-    def projectToBoundary(self, point: org.hipparchus.geometry.Point['Sphere1D']) -> org.hipparchus.geometry.partitioning.BoundaryProjection['Sphere1D']: ...
+    def projectToBoundary(self, s1Point: 'S1Point') -> org.hipparchus.geometry.partitioning.BoundaryProjection['Sphere1D', 'S1Point']: ...
     def split(self, arc: Arc) -> 'ArcsSet.Split':
         """
             Split the instance in two parts by an arc.
@@ -175,17 +189,17 @@ class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'S
         
         """
         ...
-    class InconsistentStateAt2PiWrapping(org.hipparchus.exception.MathIllegalArgumentException):
+    class InconsistentStateAt2PiWrapping(org.hipparchus.exception.MathIllegalStateException):
         def __init__(self): ...
     class Split:
         def getMinus(self) -> 'ArcsSet': ...
         def getPlus(self) -> 'ArcsSet': ...
         def getSide(self) -> org.hipparchus.geometry.partitioning.Side: ...
 
-class LimitAngle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere1D']):
+class LimitAngle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere1D', 'S1Point', 'LimitAngle', 'SubLimitAngle']):
     """
     public classLimitAngle extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
+    implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.S1Point`,:class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`,:class:`~org.hipparchus.geometry.spherical.oned.SubLimitAngle`>
     
         This class represents a 1D oriented hyperplane on the circle.
     
@@ -194,6 +208,20 @@ class LimitAngle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere1D']):
         Instances of this class are guaranteed to be immutable.
     """
     def __init__(self, s1Point: 'S1Point', boolean: bool, double: float): ...
+    def arbitraryPoint(self) -> 'S1Point':
+        """
+            Get an arbitrary point in the hyperplane.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.arbitraryPoint` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+        
+            Returns:
+                arbirary point in the hyperplane
+        
+        
+        """
+        ...
     def copySelf(self) -> 'LimitAngle':
         """
             Copy the instance.
@@ -239,7 +267,26 @@ class LimitAngle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere1D']):
         
         """
         ...
-    def getOffset(self, point: org.hipparchus.geometry.Point['Sphere1D']) -> float: ...
+    def getOffset(self, s1Point: 'S1Point') -> float:
+        """
+            Get the offset (oriented distance) of a point.
+        
+            The offset is 0 if the point is on the underlying hyperplane, it is positive if the point is on one particular side of
+            the hyperplane, and it is negative if the point is on the other side, according to the hyperplane natural orientation.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.getOffset` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.spherical.oned.S1Point`): point to check
+        
+            Returns:
+                offset of the point
+        
+        
+        """
+        ...
     def getReverse(self) -> 'LimitAngle':
         """
             Get the reverse of the instance.
@@ -277,8 +324,63 @@ class LimitAngle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere1D']):
         
         """
         ...
-    def project(self, point: org.hipparchus.geometry.Point['Sphere1D']) -> org.hipparchus.geometry.Point['Sphere1D']: ...
-    def sameOrientationAs(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane['Sphere1D']) -> bool: ...
+    def moveToOffset(self, s1Point: 'S1Point', double: float) -> 'S1Point':
+        """
+            Move point up to specified offset.
+        
+            Motion is *orthogonal* to the hyperplane
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.moveToOffset` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.spherical.oned.S1Point`): point to move
+                offset (double): desired offset
+        
+            Returns:
+                moved point at desired offset
+        
+        
+        """
+        ...
+    def project(self, s1Point: 'S1Point') -> 'S1Point':
+        """
+            Project a point to the hyperplane.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.project` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.spherical.oned.S1Point`): point to project
+        
+            Returns:
+                projected point
+        
+        
+        """
+        ...
+    def sameOrientationAs(self, limitAngle: 'LimitAngle') -> bool:
+        """
+            Check if the instance has the same orientation as another hyperplane.
+        
+            This method is expected to be called on parallel hyperplanes. The method should *not* re-check for parallelism, only for
+            orientation, typically by testing something like the sign of the dot-products of normals.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.sameOrientationAs` in
+                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`): other hyperplane to check against the instance
+        
+            Returns:
+                true if the instance and the other hyperplane have the same orientation
+        
+        
+        """
+        ...
     def wholeHyperplane(self) -> 'SubLimitAngle':
         """
             Build a region covering the whole hyperplane.
@@ -313,10 +415,10 @@ class LimitAngle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere1D']):
         """
         ...
 
-class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
+class S1Point(org.hipparchus.geometry.Point['Sphere1D', 'S1Point']):
     """
     public classS1Point extends :class:`~org.hipparchus.geometry.spherical.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
+    implements :class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.S1Point`>
     
         This class represents a point on the 1-sphere.
     
@@ -335,8 +437,19 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
     """
     def __init__(self, double: float): ...
     @typing.overload
-    def distance(self, point: org.hipparchus.geometry.Point['Sphere1D']) -> float:
+    def distance(self, s1Point: 'S1Point') -> float:
         """
+            Compute the distance between the instance and another point.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Point.distance` in interface :class:`~org.hipparchus.geometry.Point`
+        
+            Parameters:
+                point (:class:`~org.hipparchus.geometry.spherical.oned.S1Point`): second point
+        
+            Returns:
+                the distance between the instance and p
+        
             Compute the distance (angular separation) between two points.
         
             Parameters:
@@ -469,6 +582,26 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D']):
         
         """
         ...
+    def moveTowards(self, s1Point: 'S1Point', double: float) -> 'S1Point':
+        """
+            Move towards another point.
+        
+            Motion is linear (along space curvature) and based on a ratio where 0.0 stands for not moving at all, 0.5 stands for
+            moving halfway towards other point, and 1.0 stands for moving fully to the other point.
+        
+            Specified by:
+                :meth:`~org.hipparchus.geometry.Point.moveTowards` in interface :class:`~org.hipparchus.geometry.Point`
+        
+            Parameters:
+                other (:class:`~org.hipparchus.geometry.spherical.oned.S1Point`): other point
+                ratio (double): motion ratio,
+        
+            Returns:
+                moved point
+        
+        
+        """
+        ...
 
 class Sphere1D(java.io.Serializable, org.hipparchus.geometry.Space):
     """
@@ -527,15 +660,23 @@ class Sphere1D(java.io.Serializable, org.hipparchus.geometry.Space):
     class NoSubSpaceException(org.hipparchus.exception.MathRuntimeException):
         def __init__(self): ...
 
-class SubLimitAngle(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Sphere1D, Sphere1D]):
+class SubLimitAngle(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Sphere1D, S1Point, LimitAngle, 'SubLimitAngle', Sphere1D, S1Point, LimitAngle, 'SubLimitAngle']):
     """
-    public classSubLimitAngle extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
+    public classSubLimitAngle extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.S1Point`,:class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`,:class:`~org.hipparchus.geometry.spherical.oned.SubLimitAngle`,:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`,:class:`~org.hipparchus.geometry.spherical.oned.S1Point`,:class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`,:class:`~org.hipparchus.geometry.spherical.oned.SubLimitAngle`>
     
         This class represents sub-hyperplane for :class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`.
-    
-        Instances of this class are guaranteed to be immutable.
     """
-    def __init__(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Sphere1D], region: org.hipparchus.geometry.partitioning.Region[Sphere1D]): ...
+    def __init__(self, limitAngle: LimitAngle, region: org.hipparchus.geometry.partitioning.Region[Sphere1D, S1Point, LimitAngle, 'SubLimitAngle']): ...
+    def getInteriorPoint(self) -> S1Point:
+        """
+            Get an interior point.
+        
+            Returns:
+                an arbitrary interior point, or null if sub-hyperplane is empty
+        
+        
+        """
+        ...
     def getSize(self) -> float:
         """
             Get the size of the instance.
@@ -572,7 +713,7 @@ class SubLimitAngle(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[S
         
         """
         ...
-    def split(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Sphere1D]) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Sphere1D]: ...
+    def split(self, limitAngle: LimitAngle) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Sphere1D, S1Point, LimitAngle, 'SubLimitAngle']: ...
 
 
 class __module_protocol__(Protocol):

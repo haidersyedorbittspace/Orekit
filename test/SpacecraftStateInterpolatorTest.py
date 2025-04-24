@@ -170,7 +170,7 @@ class SpacecraftStateInterpolatorTest(unittest.TestCase):
         for i in range(n):
             dt = i * 900.0 / (n - 1)
             state = self.absPVPropagator.propagate(centerDate.shiftedBy(dt))
-            state = state.addAdditionalState("quadratic", dt * dt).addAdditionalStateDerivative("quadratic-dot", dt * dt)
+            state = state.addAdditionalData("quadratic", dt * dt).addAdditionalStateDerivative("quadratic-dot", dt * dt)
             sample.append(state)
 
         maxErrorP = 0
@@ -201,7 +201,7 @@ class SpacecraftStateInterpolatorTest(unittest.TestCase):
         for i in range(n):
             dt = i * 900.0 / (n - 1)
             state = self.orbitPropagator.propagate(centerDate.shiftedBy(dt))
-            state = state.addAdditionalState("quadratic", dt * dt).addAdditionalStateDerivative("quadratic-dot", dt * dt)
+            state = state.addAdditionalData("quadratic", dt * dt).addAdditionalStateDerivative("quadratic-dot", dt * dt)
             sample.append(state)
 
         maxErrorP = 0
