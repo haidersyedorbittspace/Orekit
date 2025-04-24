@@ -1,3 +1,10 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#     "stubgenj",
+# ]
+# ///
+
 from pathlib import Path
 import jpype
 import stubgenj

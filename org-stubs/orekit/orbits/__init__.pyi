@@ -5,7 +5,6 @@ if sys.version_info >= (3, 8):
 else:
     from typing_extensions import Protocol
 
-import java.io
 import java.lang
 import java.util
 import java.util.stream
@@ -1254,15 +1253,15 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
         
         """
         ...
-    def hasDerivatives(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Check if orbit includes derivatives.
+            Check if orbit includes non-Keplerian rates.
         
             Returns:
-                true if orbit includes derivatives
+                true if orbit includes non-Keplerian derivatives
         
             Since:
-                9.0
+                13.0
         
             Also see:
                 :meth:`~org.orekit.orbits.FieldOrbit.getADot`, :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialExDot`,
@@ -1274,6 +1273,7 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
         
         """
         ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'FieldOrbit'[_FieldOrbit__T]: ...
     def isElliptical(self) -> bool:
         """
             Returns true if and only if the orbit is elliptical i.e. has a non-negative semi-major axis.
@@ -1291,6 +1291,8 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
     def shiftedBy(self, t: _FieldOrbit__T) -> 'FieldOrbit'[_FieldOrbit__T]: ...
     @typing.overload
     def shiftedBy(self, double: float) -> _FieldOrbit__T: ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _FieldOrbit__T: ...
     def toOrbit(self) -> 'Orbit':
         """
             Transforms the FieldOrbit instance into an Orbit instance.
@@ -1738,9 +1740,9 @@ class LibrationOrbitType(java.lang.Enum['LibrationOrbitType']):
         """
         ...
 
-class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'], java.io.Serializable, org.orekit.utils.PVCoordinatesProvider):
+class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'], org.orekit.utils.PVCoordinatesProvider):
     """
-    public abstract class Orbit extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.orbits.Orbit`>, :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.utils.PVCoordinatesProvider`
+    public abstract class Orbit extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.orbits.Orbit`>, :class:`~org.orekit.utils.PVCoordinatesProvider`
     
         This class handles orbital parameters.
     
@@ -1751,9 +1753,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         probably is inertial and centered on the central body. This information is used for example by some force models.
     
         Instance of this class are guaranteed to be immutable.
-    
-        Also see:
-            :meth:`~serialized`
     """
     def addKeplerContribution(self, positionAngleType: 'PositionAngleType', double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
@@ -1798,9 +1797,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
             Since:
                 9.0
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -1840,9 +1836,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
             Since:
                 9.0
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -1869,9 +1862,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
             Since:
                 9.0
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -1897,9 +1887,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
             Since:
                 9.0
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -1937,9 +1924,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
             Since:
                 9.0
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -1966,9 +1950,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
             Since:
                 9.0
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -1994,9 +1975,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
             Since:
                 9.0
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -2080,9 +2058,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
             Since:
                 9.0
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -2109,9 +2084,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
             Since:
                 9.0
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -2137,9 +2109,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
             Since:
                 9.0
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -2270,15 +2239,15 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
         """
         ...
-    def hasDerivatives(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Check if orbit includes derivatives.
+            Check if orbit includes non-Keplerian rates.
         
             Returns:
-                true if orbit includes derivatives
+                true if orbit includes non-Keplerian derivatives
         
             Since:
-                9.0
+                13.0
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.getADot`, :meth:`~org.orekit.orbits.Orbit.getEquinoctialExDot`,
@@ -2286,6 +2255,23 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
                 :meth:`~org.orekit.orbits.Orbit.getHyDot`, :meth:`~org.orekit.orbits.Orbit.getLEDot`,
                 :meth:`~org.orekit.orbits.Orbit.getLvDot`, :meth:`~org.orekit.orbits.Orbit.getLMDot`,
                 :meth:`~org.orekit.orbits.Orbit.getEDot`, :meth:`~org.orekit.orbits.Orbit.getIDot`
+        
+        
+        """
+        ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'Orbit':
+        """
+            Create a new object representing the same physical orbital state, but attached to a different reference frame. If the
+            new frame is not inertial, an exception will be thrown.
+        
+            Parameters:
+                inertialFrame (:class:`~org.orekit.frames.Frame`): reference frame of output orbit
+        
+            Returns:
+                orbit with different frame
+        
+            Since:
+                13.0
         
         
         """
@@ -2303,6 +2289,7 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
         """
         ...
+    @typing.overload
     def shiftedBy(self, double: float) -> 'Orbit':
         """
             Get a time-shifted orbit.
@@ -2321,9 +2308,27 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
             Returns:
                 a new orbit, shifted with respect to the instance (which is immutable)
         
+            Get a time-shifted orbit.
+        
+            The orbit can be slightly shifted to close dates. The shifting model is a Keplerian one if no derivatives are available
+            in the orbit, or Keplerian plus quadratic effect of the non-Keplerian acceleration if derivatives are available.
+            Shifting is *not* intended as a replacement for proper orbit propagation but should be sufficient for small time shifts
+            or coarse accuracy.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
+        
+            Parameters:
+                dt (:class:`~org.orekit.time.TimeOffset`): time shift
+        
+            Returns:
+                a new orbit, shifted with respect to the instance (which is immutable)
+        
         
         """
         ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> 'Orbit': ...
 
 class OrbitType(java.lang.Enum['OrbitType']):
     """
@@ -2814,9 +2819,10 @@ class OrbitType(java.lang.Enum['OrbitType']):
         """
         ...
 
-class PositionAngleBased:
+_PositionAngleBased__T = typing.TypeVar('_PositionAngleBased__T')  # <T>
+class PositionAngleBased(typing.Generic[_PositionAngleBased__T]):
     """
-    public interface PositionAngleBased
+    public interface PositionAngleBased<T>
     
         This interface represent orbit-like trajectory whose definition is based on a so-called position angle.
     
@@ -2839,22 +2845,45 @@ class PositionAngleBased:
         
         """
         ...
-    def hasRates(self) -> bool:
+    def hasNonKeplerianRates(self) -> bool:
         """
-            Tells whether the instance holds rates (first-order time derivatives) for dependent variables.
+            Tells whether the instance holds rates (first-order time derivatives) for dependent variables that are incompatible with
+            Keplerian motion.
         
             Returns:
-                true if and only if holding rates
+                true if and only if holding non-Keplerian rates
+        
+            Since:
+                13.0
         
         
         """
         ...
-    def removeRates(self) -> 'PositionAngleBased':
+    def withCachedPositionAngleType(self, positionAngleType: 'PositionAngleType') -> _PositionAngleBased__T:
         """
-            Create a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` is false.
+            Creates a new instance with the provided type used for caching.
+        
+            Parameters:
+                positionAngleType (:class:`~org.orekit.orbits.PositionAngleType`): position angle type to use for caching value
+        
+            Returns:
+                new object
+        
+            Since:
+                13.0
+        
+        
+        """
+        ...
+    def withKeplerianRates(self) -> _PositionAngleBased__T:
+        """
+            Creates a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` is false.
         
             Returns:
                 new object without rates
+        
+            Since:
+                13.0
         
         
         """
@@ -3014,10 +3043,19 @@ class WalkerConstellation:
     
         Builder for orbits of satellites forming a Walker constellation.
     
+        It manages the 2 patterns:
+    
+          - Delta, with ascending nodes distributed over 360°
+          - Star, with ascending nodes distributed over 180°
+    
+    
         Since:
             12.1
     """
+    @typing.overload
     def __init__(self, int: int, int2: int, int3: int): ...
+    @typing.overload
+    def __init__(self, int: int, int2: int, int3: int, pattern: 'WalkerConstellation.Pattern'): ...
     _buildReferenceSlot__O = typing.TypeVar('_buildReferenceSlot__O', bound=Orbit)  # <O>
     def buildReferenceSlot(self, o: _buildReferenceSlot__O) -> 'WalkerConstellationSlot'[_buildReferenceSlot__O]:
         """
@@ -3079,6 +3117,16 @@ class WalkerConstellation:
         
         """
         ...
+    def getPattern(self) -> 'WalkerConstellation.Pattern':
+        """
+            Get the constellation pattern.
+        
+            Returns:
+                constellation pattern
+        
+        
+        """
+        ...
     def getT(self) -> int:
         """
             Get the total number of satellites.
@@ -3089,6 +3137,19 @@ class WalkerConstellation:
         
         """
         ...
+    class Pattern(java.lang.Enum['WalkerConstellation.Pattern']):
+        DELTA: typing.ClassVar['WalkerConstellation.Pattern'] = ...
+        STAR: typing.ClassVar['WalkerConstellation.Pattern'] = ...
+        def getRaanDistribution(self) -> float: ...
+        _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
+        @typing.overload
+        @staticmethod
+        def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+        @typing.overload
+        @staticmethod
+        def valueOf(string: str) -> 'WalkerConstellation.Pattern': ...
+        @staticmethod
+        def values() -> typing.MutableSequence['WalkerConstellation.Pattern']: ...
 
 _WalkerConstellationSlot__O = typing.TypeVar('_WalkerConstellationSlot__O', bound=Orbit)  # <O>
 class WalkerConstellationSlot(typing.Generic[_WalkerConstellationSlot__O]):
@@ -3176,7 +3237,7 @@ class CartesianOrbit(Orbit):
     
         Also see:
             :class:`~org.orekit.orbits.Orbit`, :class:`~org.orekit.orbits.KeplerianOrbit`,
-            :class:`~org.orekit.orbits.CircularOrbit`, :class:`~org.orekit.orbits.EquinoctialOrbit`, :meth:`~serialized`
+            :class:`~org.orekit.orbits.CircularOrbit`, :class:`~org.orekit.orbits.EquinoctialOrbit`
     """
     @typing.overload
     def __init__(self, orbit: Orbit): ...
@@ -3233,9 +3294,6 @@ class CartesianOrbit(Orbit):
             Returns:
                 semi-major axis derivative (m/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -3264,9 +3322,6 @@ class CartesianOrbit(Orbit):
         
             Returns:
                 eccentricity derivative
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -3297,9 +3352,6 @@ class CartesianOrbit(Orbit):
             Returns:
                 first component of the equinoctial eccentricity vector derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -3328,9 +3380,6 @@ class CartesianOrbit(Orbit):
         
             Returns:
                 second component of the equinoctial eccentricity vector derivative
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -3361,9 +3410,6 @@ class CartesianOrbit(Orbit):
             Returns:
                 first component of the inclination vector derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -3392,9 +3438,6 @@ class CartesianOrbit(Orbit):
         
             Returns:
                 second component of the inclination vector derivative
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -3425,9 +3468,6 @@ class CartesianOrbit(Orbit):
             Returns:
                 inclination derivative (rad/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -3456,9 +3496,6 @@ class CartesianOrbit(Orbit):
         
             Returns:
                 d(E + ω + Ω)/dt eccentric longitude argument derivative (rad/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -3489,9 +3526,6 @@ class CartesianOrbit(Orbit):
             Returns:
                 d(M + ω + Ω)/dt mean longitude argument derivative (rad/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -3521,9 +3555,6 @@ class CartesianOrbit(Orbit):
             Returns:
                 d(v + ω + Ω)/dt true longitude argument derivative (rad/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -3540,15 +3571,15 @@ class CartesianOrbit(Orbit):
         
         """
         ...
-    def hasDerivatives(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Check if orbit includes derivatives.
+            Check if orbit includes non-Keplerian rates.
         
             Overrides:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives` in class :class:`~org.orekit.orbits.Orbit`
+                :meth:`~org.orekit.orbits.Orbit.hasNonKeplerianAcceleration` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                true if orbit includes derivatives
+                true if orbit includes non-Keplerian derivatives
         
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.getADot`, :meth:`~org.orekit.orbits.Orbit.getEquinoctialExDot`,
@@ -3560,6 +3591,24 @@ class CartesianOrbit(Orbit):
         
         """
         ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'CartesianOrbit':
+        """
+            Create a new object representing the same physical orbital state, but attached to a different reference frame. If the
+            new frame is not inertial, an exception will be thrown.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.Orbit.inFrame` in class :class:`~org.orekit.orbits.Orbit`
+        
+            Parameters:
+                inertialFrame (:class:`~org.orekit.frames.Frame`): reference frame of output orbit
+        
+            Returns:
+                orbit with different frame
+        
+        
+        """
+        ...
+    @typing.overload
     def shiftedBy(self, double: float) -> 'CartesianOrbit':
         """
             Get a time-shifted orbit.
@@ -3581,9 +3630,30 @@ class CartesianOrbit(Orbit):
             Returns:
                 a new orbit, shifted with respect to the instance (which is immutable)
         
+            Get a time-shifted orbit.
+        
+            The orbit can be slightly shifted to close dates. The shifting model is a Keplerian one if no derivatives are available
+            in the orbit, or Keplerian plus quadratic effect of the non-Keplerian acceleration if derivatives are available.
+            Shifting is *not* intended as a replacement for proper orbit propagation but should be sufficient for small time shifts
+            or coarse accuracy.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.Orbit.shiftedBy` in class :class:`~org.orekit.orbits.Orbit`
+        
+            Parameters:
+                dt (:class:`~org.orekit.time.TimeOffset`): time shift
+        
+            Returns:
+                a new orbit, shifted with respect to the instance (which is immutable)
+        
         
         """
         ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> 'CartesianOrbit': ...
     def toString(self) -> str:
         """
             Returns a string representation of this Orbit object.
@@ -3599,9 +3669,9 @@ class CartesianOrbit(Orbit):
         """
         ...
 
-class CircularOrbit(Orbit, PositionAngleBased):
+class CircularOrbit(Orbit, PositionAngleBased['CircularOrbit']):
     """
-    public class CircularOrbit extends :class:`~org.orekit.orbits.Orbit` implements :class:`~org.orekit.orbits.PositionAngleBased`
+    public class CircularOrbit extends :class:`~org.orekit.orbits.Orbit` implements :class:`~org.orekit.orbits.PositionAngleBased`<:class:`~org.orekit.orbits.CircularOrbit`>
     
         This class handles circular orbital parameters.
     
@@ -3626,7 +3696,7 @@ class CircularOrbit(Orbit, PositionAngleBased):
     
         Also see:
             :class:`~org.orekit.orbits.Orbit`, :class:`~org.orekit.orbits.KeplerianOrbit`,
-            :class:`~org.orekit.orbits.CartesianOrbit`, :class:`~org.orekit.orbits.EquinoctialOrbit`, :meth:`~serialized`
+            :class:`~org.orekit.orbits.CartesianOrbit`, :class:`~org.orekit.orbits.EquinoctialOrbit`
     """
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double13: float): ...
@@ -3661,10 +3731,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
         
         """
         ...
-    @staticmethod
-    def eccentricToMean(double: float, double2: float, double3: float) -> float: ...
-    @staticmethod
-    def eccentricToTrue(double: float, double2: float, double3: float) -> float: ...
     def getA(self) -> float:
         """
             Get the semi-major axis.
@@ -3694,9 +3760,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 semi-major axis derivative (m/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -3894,9 +3957,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
             Returns:
                 eccentricity derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -3925,9 +3985,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 first component of the equinoctial eccentricity vector derivative
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -3958,9 +4015,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
             Returns:
                 second component of the equinoctial eccentricity vector derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -3989,9 +4043,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 first component of the inclination vector derivative
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -4022,9 +4073,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
             Returns:
                 second component of the inclination vector derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -4053,9 +4101,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 inclination derivative (rad/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -4086,9 +4131,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
             Returns:
                 d(E + ω + Ω)/dt eccentric longitude argument derivative (rad/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -4118,9 +4160,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
             Returns:
                 d(M + ω + Ω)/dt mean longitude argument derivative (rad/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -4149,9 +4188,6 @@ class CircularOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 d(v + ω + Ω)/dt true longitude argument derivative (rad/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -4195,34 +4231,59 @@ class CircularOrbit(Orbit, PositionAngleBased):
         
         """
         ...
-    def hasRates(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Tells whether the instance holds rates (first-order time derivatives) for dependent variables.
+            Check if orbit includes non-Keplerian rates.
         
-            Specified by:
-                :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` in interface :class:`~org.orekit.orbits.PositionAngleBased`
+            Overrides:
+                :meth:`~org.orekit.orbits.Orbit.hasNonKeplerianAcceleration` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                true if and only if holding rates
+                true if orbit includes non-Keplerian derivatives
+        
+            Also see:
+                :meth:`~org.orekit.orbits.Orbit.getADot`, :meth:`~org.orekit.orbits.Orbit.getEquinoctialExDot`,
+                :meth:`~org.orekit.orbits.Orbit.getEquinoctialEyDot`, :meth:`~org.orekit.orbits.Orbit.getHxDot`,
+                :meth:`~org.orekit.orbits.Orbit.getHyDot`, :meth:`~org.orekit.orbits.Orbit.getLEDot`,
+                :meth:`~org.orekit.orbits.Orbit.getLvDot`, :meth:`~org.orekit.orbits.Orbit.getLMDot`,
+                :meth:`~org.orekit.orbits.Orbit.getEDot`, :meth:`~org.orekit.orbits.Orbit.getIDot`
         
         
         """
         ...
-    @staticmethod
-    def meanToEccentric(double: float, double2: float, double3: float) -> float: ...
-    def removeRates(self) -> 'CircularOrbit':
+    def hasNonKeplerianRates(self) -> bool:
         """
-            Create a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` is false.
+            Tells whether the instance holds rates (first-order time derivatives) for dependent variables that are incompatible with
+            Keplerian motion.
         
             Specified by:
-                :meth:`~org.orekit.orbits.PositionAngleBased.removeRates` in interface :class:`~org.orekit.orbits.PositionAngleBased`
+                :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
         
             Returns:
-                new object without rates
+                true if and only if holding non-Keplerian rates
         
         
         """
         ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'CircularOrbit':
+        """
+            Create a new object representing the same physical orbital state, but attached to a different reference frame. If the
+            new frame is not inertial, an exception will be thrown.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.Orbit.inFrame` in class :class:`~org.orekit.orbits.Orbit`
+        
+            Parameters:
+                inertialFrame (:class:`~org.orekit.frames.Frame`): reference frame of output orbit
+        
+            Returns:
+                orbit with different frame
+        
+        
+        """
+        ...
+    @typing.overload
     def shiftedBy(self, double: float) -> 'CircularOrbit':
         """
             Get a time-shifted orbit.
@@ -4244,9 +4305,30 @@ class CircularOrbit(Orbit, PositionAngleBased):
             Returns:
                 a new orbit, shifted with respect to the instance (which is immutable)
         
+            Get a time-shifted orbit.
+        
+            The orbit can be slightly shifted to close dates. The shifting model is a Keplerian one if no derivatives are available
+            in the orbit, or Keplerian plus quadratic effect of the non-Keplerian acceleration if derivatives are available.
+            Shifting is *not* intended as a replacement for proper orbit propagation but should be sufficient for small time shifts
+            or coarse accuracy.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.Orbit.shiftedBy` in class :class:`~org.orekit.orbits.Orbit`
+        
+            Parameters:
+                dt (:class:`~org.orekit.time.TimeOffset`): time shift
+        
+            Returns:
+                a new orbit, shifted with respect to the instance (which is immutable)
+        
         
         """
         ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> 'CircularOrbit': ...
     def toString(self) -> str:
         """
             Returns a string representation of this Orbit object.
@@ -4261,12 +4343,41 @@ class CircularOrbit(Orbit, PositionAngleBased):
         
         """
         ...
-    @staticmethod
-    def trueToEccentric(double: float, double2: float, double3: float) -> float: ...
+    def withCachedPositionAngleType(self, positionAngleType: PositionAngleType) -> 'CircularOrbit':
+        """
+            Creates a new instance with the provided type used for caching.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.PositionAngleBased.withCachedPositionAngleType` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
+        
+            Parameters:
+                positionAngleType (:class:`~org.orekit.orbits.PositionAngleType`): position angle type to use for caching value
+        
+            Returns:
+                new object
+        
+        
+        """
+        ...
+    def withKeplerianRates(self) -> 'CircularOrbit':
+        """
+            Creates a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` is false.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.PositionAngleBased.withKeplerianRates` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
+        
+            Returns:
+                new object without rates
+        
+        
+        """
+        ...
 
-class EquinoctialOrbit(Orbit, PositionAngleBased):
+class EquinoctialOrbit(Orbit, PositionAngleBased['EquinoctialOrbit']):
     """
-    public class EquinoctialOrbit extends :class:`~org.orekit.orbits.Orbit` implements :class:`~org.orekit.orbits.PositionAngleBased`
+    public class EquinoctialOrbit extends :class:`~org.orekit.orbits.Orbit` implements :class:`~org.orekit.orbits.PositionAngleBased`<:class:`~org.orekit.orbits.EquinoctialOrbit`>
     
         This class handles equinoctial orbital parameters, which can support both circular and equatorial orbits.
     
@@ -4293,7 +4404,7 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
     
         Also see:
             :class:`~org.orekit.orbits.Orbit`, :class:`~org.orekit.orbits.KeplerianOrbit`,
-            :class:`~org.orekit.orbits.CircularOrbit`, :class:`~org.orekit.orbits.CartesianOrbit`, :meth:`~serialized`
+            :class:`~org.orekit.orbits.CircularOrbit`, :class:`~org.orekit.orbits.CartesianOrbit`
     """
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double13: float): ...
@@ -4328,10 +4439,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         
         """
         ...
-    @staticmethod
-    def eccentricToMean(double: float, double2: float, double3: float) -> float: ...
-    @staticmethod
-    def eccentricToTrue(double: float, double2: float, double3: float) -> float: ...
     def getA(self) -> float:
         """
             Get the semi-major axis.
@@ -4361,9 +4468,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 semi-major axis derivative (m/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -4408,9 +4512,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
             Returns:
                 eccentricity derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -4439,9 +4540,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 first component of the equinoctial eccentricity vector derivative
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -4472,9 +4570,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
             Returns:
                 second component of the equinoctial eccentricity vector derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -4503,9 +4598,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 first component of the inclination vector derivative
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -4536,9 +4628,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
             Returns:
                 second component of the inclination vector derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -4567,9 +4656,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 inclination derivative (rad/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -4626,9 +4712,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
             Returns:
                 d(E + ω + Ω)/dt eccentric longitude argument derivative (rad/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -4657,9 +4740,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 d(M + ω + Ω)/dt mean longitude argument derivative (rad/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -4690,9 +4770,6 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
             Returns:
                 d(v + ω + Ω)/dt true longitude argument derivative (rad/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -4709,34 +4786,59 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         
         """
         ...
-    def hasRates(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Tells whether the instance holds rates (first-order time derivatives) for dependent variables.
+            Check if orbit includes non-Keplerian rates.
         
-            Specified by:
-                :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` in interface :class:`~org.orekit.orbits.PositionAngleBased`
+            Overrides:
+                :meth:`~org.orekit.orbits.Orbit.hasNonKeplerianAcceleration` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                true if and only if holding rates
+                true if orbit includes non-Keplerian derivatives
+        
+            Also see:
+                :meth:`~org.orekit.orbits.Orbit.getADot`, :meth:`~org.orekit.orbits.Orbit.getEquinoctialExDot`,
+                :meth:`~org.orekit.orbits.Orbit.getEquinoctialEyDot`, :meth:`~org.orekit.orbits.Orbit.getHxDot`,
+                :meth:`~org.orekit.orbits.Orbit.getHyDot`, :meth:`~org.orekit.orbits.Orbit.getLEDot`,
+                :meth:`~org.orekit.orbits.Orbit.getLvDot`, :meth:`~org.orekit.orbits.Orbit.getLMDot`,
+                :meth:`~org.orekit.orbits.Orbit.getEDot`, :meth:`~org.orekit.orbits.Orbit.getIDot`
         
         
         """
         ...
-    @staticmethod
-    def meanToEccentric(double: float, double2: float, double3: float) -> float: ...
-    def removeRates(self) -> 'EquinoctialOrbit':
+    def hasNonKeplerianRates(self) -> bool:
         """
-            Create a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` is false.
+            Tells whether the instance holds rates (first-order time derivatives) for dependent variables that are incompatible with
+            Keplerian motion.
         
             Specified by:
-                :meth:`~org.orekit.orbits.PositionAngleBased.removeRates` in interface :class:`~org.orekit.orbits.PositionAngleBased`
+                :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
         
             Returns:
-                new object without rates
+                true if and only if holding non-Keplerian rates
         
         
         """
         ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'EquinoctialOrbit':
+        """
+            Create a new object representing the same physical orbital state, but attached to a different reference frame. If the
+            new frame is not inertial, an exception will be thrown.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.Orbit.inFrame` in class :class:`~org.orekit.orbits.Orbit`
+        
+            Parameters:
+                inertialFrame (:class:`~org.orekit.frames.Frame`): reference frame of output orbit
+        
+            Returns:
+                orbit with different frame
+        
+        
+        """
+        ...
+    @typing.overload
     def shiftedBy(self, double: float) -> 'EquinoctialOrbit':
         """
             Get a time-shifted orbit.
@@ -4758,9 +4860,30 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
             Returns:
                 a new orbit, shifted with respect to the instance (which is immutable)
         
+            Get a time-shifted orbit.
+        
+            The orbit can be slightly shifted to close dates. The shifting model is a Keplerian one if no derivatives are available
+            in the orbit, or Keplerian plus quadratic effect of the non-Keplerian acceleration if derivatives are available.
+            Shifting is *not* intended as a replacement for proper orbit propagation but should be sufficient for small time shifts
+            or coarse accuracy.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.Orbit.shiftedBy` in class :class:`~org.orekit.orbits.Orbit`
+        
+            Parameters:
+                dt (:class:`~org.orekit.time.TimeOffset`): time shift
+        
+            Returns:
+                a new orbit, shifted with respect to the instance (which is immutable)
+        
         
         """
         ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> 'EquinoctialOrbit': ...
     def toString(self) -> str:
         """
             Returns a string representation of this equinoctial parameters object.
@@ -4775,8 +4898,37 @@ class EquinoctialOrbit(Orbit, PositionAngleBased):
         
         """
         ...
-    @staticmethod
-    def trueToEccentric(double: float, double2: float, double3: float) -> float: ...
+    def withCachedPositionAngleType(self, positionAngleType: PositionAngleType) -> 'EquinoctialOrbit':
+        """
+            Creates a new instance with the provided type used for caching.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.PositionAngleBased.withCachedPositionAngleType` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
+        
+            Parameters:
+                positionAngleType (:class:`~org.orekit.orbits.PositionAngleType`): position angle type to use for caching value
+        
+            Returns:
+                new object
+        
+        
+        """
+        ...
+    def withKeplerianRates(self) -> 'EquinoctialOrbit':
+        """
+            Creates a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` is false.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.PositionAngleBased.withKeplerianRates` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
+        
+            Returns:
+                new object without rates
+        
+        
+        """
+        ...
 
 _FieldCartesianOrbit__T = typing.TypeVar('_FieldCartesianOrbit__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_FieldCartesianOrbit__T]):
@@ -5135,15 +5287,15 @@ class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_F
         
         """
         ...
-    def hasDerivatives(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Check if orbit includes derivatives.
+            Check if orbit includes non-Keplerian rates.
         
-            Specified by:
-                :meth:`~org.orekit.orbits.FieldOrbit.hasDerivatives` in class :class:`~org.orekit.orbits.FieldOrbit`
+            Overrides:
+                :meth:`~org.orekit.orbits.FieldOrbit.hasNonKeplerianAcceleration` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                true if orbit includes derivatives
+                true if orbit includes non-Keplerian derivatives
         
             Also see:
                 :meth:`~org.orekit.orbits.FieldOrbit.getADot`, :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialExDot`,
@@ -5155,6 +5307,9 @@ class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_F
         
         """
         ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'FieldCartesianOrbit'[_FieldCartesianOrbit__T]: ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _FieldCartesianOrbit__T: ...
     @typing.overload
     def shiftedBy(self, double: float) -> 'FieldCartesianOrbit'[_FieldCartesianOrbit__T]: ...
     @typing.overload
@@ -5189,9 +5344,9 @@ class FieldCartesianOrbit(FieldOrbit[_FieldCartesianOrbit__T], typing.Generic[_F
         ...
 
 _FieldCircularOrbit__T = typing.TypeVar('_FieldCircularOrbit__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased, typing.Generic[_FieldCircularOrbit__T]):
+class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased['FieldCircularOrbit'[_FieldCircularOrbit__T]], typing.Generic[_FieldCircularOrbit__T]):
     """
-    public class FieldCircularOrbit<T extends :class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.orbits.FieldOrbit`<T> implements :class:`~org.orekit.orbits.PositionAngleBased`
+    public class FieldCircularOrbit<T extends :class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.orbits.FieldOrbit`<T> implements :class:`~org.orekit.orbits.PositionAngleBased`<:class:`~org.orekit.orbits.FieldCircularOrbit`<T>>
     
         This class handles circular orbital parameters.
     
@@ -5258,12 +5413,6 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
         
         """
         ...
-    _eccentricToMean__T = typing.TypeVar('_eccentricToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T: ...
-    _eccentricToTrue__T = typing.TypeVar('_eccentricToTrue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def eccentricToTrue(t: _eccentricToTrue__T, t2: _eccentricToTrue__T, t3: _eccentricToTrue__T) -> _eccentricToTrue__T: ...
     def getA(self) -> _FieldCircularOrbit__T:
         """
             Get the semi-major axis.
@@ -5719,15 +5868,15 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
         
         """
         ...
-    def hasDerivatives(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Check if orbit includes derivatives.
+            Check if orbit includes non-Keplerian rates.
         
-            Specified by:
-                :meth:`~org.orekit.orbits.FieldOrbit.hasDerivatives` in class :class:`~org.orekit.orbits.FieldOrbit`
+            Overrides:
+                :meth:`~org.orekit.orbits.FieldOrbit.hasNonKeplerianAcceleration` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                true if orbit includes derivatives
+                true if orbit includes non-Keplerian derivatives
         
             Also see:
                 :meth:`~org.orekit.orbits.FieldOrbit.getADot`, :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialExDot`,
@@ -5739,23 +5888,24 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
         
         """
         ...
-    def hasRates(self) -> bool:
+    def hasNonKeplerianRates(self) -> bool:
         """
-            Tells whether the instance holds rates (first-order time derivatives) for dependent variables.
+            Tells whether the instance holds rates (first-order time derivatives) for dependent variables that are incompatible with
+            Keplerian motion.
         
             Specified by:
-                :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` in interface :class:`~org.orekit.orbits.PositionAngleBased`
+                :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
         
             Returns:
-                true if and only if holding rates
+                true if and only if holding non-Keplerian rates
         
         
         """
         ...
-    _meanToEccentric__T = typing.TypeVar('_meanToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def meanToEccentric(t: _meanToEccentric__T, t2: _meanToEccentric__T, t3: _meanToEccentric__T) -> _meanToEccentric__T: ...
-    def removeRates(self) -> 'FieldCircularOrbit'[_FieldCircularOrbit__T]: ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'FieldCircularOrbit'[_FieldCircularOrbit__T]: ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _FieldCircularOrbit__T: ...
     @typing.overload
     def shiftedBy(self, double: float) -> 'FieldCircularOrbit'[_FieldCircularOrbit__T]: ...
     @typing.overload
@@ -5787,14 +5937,13 @@ class FieldCircularOrbit(FieldOrbit[_FieldCircularOrbit__T], PositionAngleBased,
         
         """
         ...
-    _trueToEccentric__T = typing.TypeVar('_trueToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def trueToEccentric(t: _trueToEccentric__T, t2: _trueToEccentric__T, t3: _trueToEccentric__T) -> _trueToEccentric__T: ...
+    def withCachedPositionAngleType(self, positionAngleType: PositionAngleType) -> 'FieldCircularOrbit'[_FieldCircularOrbit__T]: ...
+    def withKeplerianRates(self) -> 'FieldCircularOrbit'[_FieldCircularOrbit__T]: ...
 
 _FieldEquinoctialOrbit__T = typing.TypeVar('_FieldEquinoctialOrbit__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngleBased, typing.Generic[_FieldEquinoctialOrbit__T]):
+class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngleBased['FieldEquinoctialOrbit'[_FieldEquinoctialOrbit__T]], typing.Generic[_FieldEquinoctialOrbit__T]):
     """
-    public class FieldEquinoctialOrbit<T extends :class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.orbits.FieldOrbit`<T> implements :class:`~org.orekit.orbits.PositionAngleBased`
+    public class FieldEquinoctialOrbit<T extends :class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.orbits.FieldOrbit`<T> implements :class:`~org.orekit.orbits.PositionAngleBased`<:class:`~org.orekit.orbits.FieldEquinoctialOrbit`<T>>
     
         This class handles equinoctial orbital parameters, which can support both circular and equatorial orbits.
     
@@ -5863,12 +6012,6 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
         
         """
         ...
-    _eccentricToMean__T = typing.TypeVar('_eccentricToMean__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def eccentricToMean(t: _eccentricToMean__T, t2: _eccentricToMean__T, t3: _eccentricToMean__T) -> _eccentricToMean__T: ...
-    _eccentricToTrue__T = typing.TypeVar('_eccentricToTrue__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def eccentricToTrue(t: _eccentricToTrue__T, t2: _eccentricToTrue__T, t3: _eccentricToTrue__T) -> _eccentricToTrue__T: ...
     def getA(self) -> _FieldEquinoctialOrbit__T:
         """
             Get the semi-major axis.
@@ -6204,15 +6347,15 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
         
         """
         ...
-    def hasDerivatives(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Check if orbit includes derivatives.
+            Check if orbit includes non-Keplerian rates.
         
-            Specified by:
-                :meth:`~org.orekit.orbits.FieldOrbit.hasDerivatives` in class :class:`~org.orekit.orbits.FieldOrbit`
+            Overrides:
+                :meth:`~org.orekit.orbits.FieldOrbit.hasNonKeplerianAcceleration` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                true if orbit includes derivatives
+                true if orbit includes non-Keplerian derivatives
         
             Also see:
                 :meth:`~org.orekit.orbits.FieldOrbit.getADot`, :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialExDot`,
@@ -6224,23 +6367,24 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
         
         """
         ...
-    def hasRates(self) -> bool:
+    def hasNonKeplerianRates(self) -> bool:
         """
-            Tells whether the instance holds rates (first-order time derivatives) for dependent variables.
+            Tells whether the instance holds rates (first-order time derivatives) for dependent variables that are incompatible with
+            Keplerian motion.
         
             Specified by:
-                :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` in interface :class:`~org.orekit.orbits.PositionAngleBased`
+                :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
         
             Returns:
-                true if and only if holding rates
+                true if and only if holding non-Keplerian rates
         
         
         """
         ...
-    _meanToEccentric__T = typing.TypeVar('_meanToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def meanToEccentric(t: _meanToEccentric__T, t2: _meanToEccentric__T, t3: _meanToEccentric__T) -> _meanToEccentric__T: ...
-    def removeRates(self) -> 'FieldEquinoctialOrbit'[_FieldEquinoctialOrbit__T]: ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'FieldEquinoctialOrbit'[_FieldEquinoctialOrbit__T]: ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _FieldEquinoctialOrbit__T: ...
     @typing.overload
     def shiftedBy(self, double: float) -> 'FieldEquinoctialOrbit'[_FieldEquinoctialOrbit__T]: ...
     @typing.overload
@@ -6272,14 +6416,13 @@ class FieldEquinoctialOrbit(FieldOrbit[_FieldEquinoctialOrbit__T], PositionAngle
         
         """
         ...
-    _trueToEccentric__T = typing.TypeVar('_trueToEccentric__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def trueToEccentric(t: _trueToEccentric__T, t2: _trueToEccentric__T, t3: _trueToEccentric__T) -> _trueToEccentric__T: ...
+    def withCachedPositionAngleType(self, positionAngleType: PositionAngleType) -> 'FieldEquinoctialOrbit'[_FieldEquinoctialOrbit__T]: ...
+    def withKeplerianRates(self) -> 'FieldEquinoctialOrbit'[_FieldEquinoctialOrbit__T]: ...
 
 _FieldKeplerianOrbit__T = typing.TypeVar('_FieldKeplerianOrbit__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBased, typing.Generic[_FieldKeplerianOrbit__T]):
+class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBased['FieldKeplerianOrbit'[_FieldKeplerianOrbit__T]], typing.Generic[_FieldKeplerianOrbit__T]):
     """
-    public class FieldKeplerianOrbit<T extends :class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.orbits.FieldOrbit`<T> implements :class:`~org.orekit.orbits.PositionAngleBased`
+    public class FieldKeplerianOrbit<T extends :class:`~org.orekit.orbits.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.orbits.FieldOrbit`<T> implements :class:`~org.orekit.orbits.PositionAngleBased`<:class:`~org.orekit.orbits.FieldKeplerianOrbit`<T>>
     
         This class handles traditional Keplerian orbital parameters.
     
@@ -6399,8 +6542,6 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
         """
             Get the anomaly derivative.
         
-            If the orbit was created without derivatives, the value returned is null.
-        
             Parameters:
                 type (:class:`~org.orekit.orbits.PositionAngleType`): type of the angle
         
@@ -6465,8 +6606,6 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
     def getEccentricAnomalyDot(self) -> _FieldKeplerianOrbit__T:
         """
             Get the eccentric anomaly derivative.
-        
-            If the orbit was created without derivatives, the value returned is null.
         
             Returns:
                 eccentric anomaly derivative (rad/s)
@@ -6710,8 +6849,6 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
         """
             Get the mean anomaly derivative.
         
-            If the orbit was created without derivatives, the value returned is null.
-        
             Returns:
                 mean anomaly derivative (rad/s)
         
@@ -6731,8 +6868,6 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
     def getPerigeeArgumentDot(self) -> _FieldKeplerianOrbit__T:
         """
             Get the perigee argument derivative.
-        
-            If the orbit was created without derivatives, the value returned is null.
         
             Returns:
                 perigee argument derivative (rad/s)
@@ -6754,8 +6889,6 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
         """
             Get the right ascension of the ascending node derivative.
         
-            If the orbit was created without derivatives, the value returned is null.
-        
             Returns:
                 right ascension of the ascending node derivative (rad/s)
         
@@ -6776,8 +6909,6 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
         """
             Get the true anomaly derivative.
         
-            If the orbit was created without derivatives, the value returned is null.
-        
             Returns:
                 true anomaly derivative (rad/s)
         
@@ -6797,15 +6928,15 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
         
         """
         ...
-    def hasDerivatives(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Check if orbit includes derivatives.
+            Check if orbit includes non-Keplerian rates.
         
-            Specified by:
-                :meth:`~org.orekit.orbits.FieldOrbit.hasDerivatives` in class :class:`~org.orekit.orbits.FieldOrbit`
+            Overrides:
+                :meth:`~org.orekit.orbits.FieldOrbit.hasNonKeplerianAcceleration` in class :class:`~org.orekit.orbits.FieldOrbit`
         
             Returns:
-                true if orbit includes derivatives
+                true if orbit includes non-Keplerian derivatives
         
             Also see:
                 :meth:`~org.orekit.orbits.FieldOrbit.getADot`, :meth:`~org.orekit.orbits.FieldOrbit.getEquinoctialExDot`,
@@ -6817,20 +6948,24 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
         
         """
         ...
-    def hasRates(self) -> bool:
+    def hasNonKeplerianRates(self) -> bool:
         """
-            Tells whether the instance holds rates (first-order time derivatives) for dependent variables.
+            Tells whether the instance holds rates (first-order time derivatives) for dependent variables that are incompatible with
+            Keplerian motion.
         
             Specified by:
-                :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` in interface :class:`~org.orekit.orbits.PositionAngleBased`
+                :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
         
             Returns:
-                true if and only if holding rates
+                true if and only if holding non-Keplerian rates
         
         
         """
         ...
-    def removeRates(self) -> 'FieldKeplerianOrbit'[_FieldKeplerianOrbit__T]: ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'FieldKeplerianOrbit'[_FieldKeplerianOrbit__T]: ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _FieldKeplerianOrbit__T: ...
     @typing.overload
     def shiftedBy(self, double: float) -> 'FieldKeplerianOrbit'[_FieldKeplerianOrbit__T]: ...
     @typing.overload
@@ -6862,6 +6997,8 @@ class FieldKeplerianOrbit(FieldOrbit[_FieldKeplerianOrbit__T], PositionAngleBase
         
         """
         ...
+    def withCachedPositionAngleType(self, positionAngleType: PositionAngleType) -> 'FieldKeplerianOrbit'[_FieldKeplerianOrbit__T]: ...
+    def withKeplerianRates(self) -> 'FieldKeplerianOrbit'[_FieldKeplerianOrbit__T]: ...
 
 _FieldOrbitBlender__KK = typing.TypeVar('_FieldOrbitBlender__KK', bound=org.hipparchus.CalculusFieldElement)  # <KK>
 class FieldOrbitBlender(AbstractFieldOrbitInterpolator[_FieldOrbitBlender__KK], typing.Generic[_FieldOrbitBlender__KK]):
@@ -6952,9 +7089,9 @@ class HaloOrbit(LibrationOrbit):
     @typing.overload
     def __init__(self, richardsonExpansion: RichardsonExpansion, double: float, librationOrbitFamily: LibrationOrbitFamily): ...
 
-class KeplerianOrbit(Orbit, PositionAngleBased):
+class KeplerianOrbit(Orbit, PositionAngleBased['KeplerianOrbit']):
     """
-    public class KeplerianOrbit extends :class:`~org.orekit.orbits.Orbit` implements :class:`~org.orekit.orbits.PositionAngleBased`
+    public class KeplerianOrbit extends :class:`~org.orekit.orbits.Orbit` implements :class:`~org.orekit.orbits.PositionAngleBased`<:class:`~org.orekit.orbits.KeplerianOrbit`>
     
         This class handles traditional Keplerian orbital parameters.
     
@@ -6983,7 +7120,7 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
     
         Also see:
             :class:`~org.orekit.orbits.Orbit`, :class:`~org.orekit.orbits.CircularOrbit`,
-            :class:`~org.orekit.orbits.CartesianOrbit`, :class:`~org.orekit.orbits.EquinoctialOrbit`, :meth:`~serialized`
+            :class:`~org.orekit.orbits.CartesianOrbit`, :class:`~org.orekit.orbits.EquinoctialOrbit`
     """
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, double11: float, double12: float, positionAngleType: PositionAngleType, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, double13: float): ...
@@ -7047,9 +7184,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 semi-major axis derivative (m/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -7123,9 +7257,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
             Returns:
                 eccentricity derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -7178,9 +7309,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
             Returns:
                 first component of the equinoctial eccentricity vector derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -7209,9 +7337,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 second component of the equinoctial eccentricity vector derivative
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -7242,9 +7367,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
             Returns:
                 first component of the inclination vector derivative
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -7273,9 +7395,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 second component of the inclination vector derivative
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -7306,9 +7425,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
             Returns:
                 inclination derivative (rad/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -7337,9 +7453,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 d(E + ω + Ω)/dt eccentric longitude argument derivative (rad/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -7370,9 +7483,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
             Returns:
                 d(M + ω + Ω)/dt mean longitude argument derivative (rad/s)
         
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
-        
         
         """
         ...
@@ -7401,9 +7511,6 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 d(v + ω + Ω)/dt true longitude argument derivative (rad/s)
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.hasDerivatives`
         
         
         """
@@ -7516,32 +7623,59 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
         
         """
         ...
-    def hasRates(self) -> bool:
+    def hasNonKeplerianAcceleration(self) -> bool:
         """
-            Tells whether the instance holds rates (first-order time derivatives) for dependent variables.
+            Check if orbit includes non-Keplerian rates.
         
-            Specified by:
-                :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` in interface :class:`~org.orekit.orbits.PositionAngleBased`
+            Overrides:
+                :meth:`~org.orekit.orbits.Orbit.hasNonKeplerianAcceleration` in class :class:`~org.orekit.orbits.Orbit`
         
             Returns:
-                true if and only if holding rates
+                true if orbit includes non-Keplerian derivatives
+        
+            Also see:
+                :meth:`~org.orekit.orbits.Orbit.getADot`, :meth:`~org.orekit.orbits.Orbit.getEquinoctialExDot`,
+                :meth:`~org.orekit.orbits.Orbit.getEquinoctialEyDot`, :meth:`~org.orekit.orbits.Orbit.getHxDot`,
+                :meth:`~org.orekit.orbits.Orbit.getHyDot`, :meth:`~org.orekit.orbits.Orbit.getLEDot`,
+                :meth:`~org.orekit.orbits.Orbit.getLvDot`, :meth:`~org.orekit.orbits.Orbit.getLMDot`,
+                :meth:`~org.orekit.orbits.Orbit.getEDot`, :meth:`~org.orekit.orbits.Orbit.getIDot`
         
         
         """
         ...
-    def removeRates(self) -> 'KeplerianOrbit':
+    def hasNonKeplerianRates(self) -> bool:
         """
-            Create a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasRates` is false.
+            Tells whether the instance holds rates (first-order time derivatives) for dependent variables that are incompatible with
+            Keplerian motion.
         
             Specified by:
-                :meth:`~org.orekit.orbits.PositionAngleBased.removeRates` in interface :class:`~org.orekit.orbits.PositionAngleBased`
+                :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
         
             Returns:
-                new object without rates
+                true if and only if holding non-Keplerian rates
         
         
         """
         ...
+    def inFrame(self, frame: org.orekit.frames.Frame) -> 'KeplerianOrbit':
+        """
+            Create a new object representing the same physical orbital state, but attached to a different reference frame. If the
+            new frame is not inertial, an exception will be thrown.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.Orbit.inFrame` in class :class:`~org.orekit.orbits.Orbit`
+        
+            Parameters:
+                inertialFrame (:class:`~org.orekit.frames.Frame`): reference frame of output orbit
+        
+            Returns:
+                orbit with different frame
+        
+        
+        """
+        ...
+    @typing.overload
     def shiftedBy(self, double: float) -> 'KeplerianOrbit':
         """
             Get a time-shifted orbit.
@@ -7563,9 +7697,30 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
             Returns:
                 a new orbit, shifted with respect to the instance (which is immutable)
         
+            Get a time-shifted orbit.
+        
+            The orbit can be slightly shifted to close dates. The shifting model is a Keplerian one if no derivatives are available
+            in the orbit, or Keplerian plus quadratic effect of the non-Keplerian acceleration if derivatives are available.
+            Shifting is *not* intended as a replacement for proper orbit propagation but should be sufficient for small time shifts
+            or coarse accuracy.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.Orbit.shiftedBy` in class :class:`~org.orekit.orbits.Orbit`
+        
+            Parameters:
+                dt (:class:`~org.orekit.time.TimeOffset`): time shift
+        
+            Returns:
+                a new orbit, shifted with respect to the instance (which is immutable)
+        
         
         """
         ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> 'KeplerianOrbit': ...
     def toString(self) -> str:
         """
             Returns a string representation of this Keplerian parameters object.
@@ -7576,6 +7731,37 @@ class KeplerianOrbit(Orbit, PositionAngleBased):
         
             Returns:
                 a string representation of this object
+        
+        
+        """
+        ...
+    def withCachedPositionAngleType(self, positionAngleType: PositionAngleType) -> 'KeplerianOrbit':
+        """
+            Creates a new instance with the provided type used for caching.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.PositionAngleBased.withCachedPositionAngleType` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
+        
+            Parameters:
+                positionAngleType (:class:`~org.orekit.orbits.PositionAngleType`): position angle type to use for caching value
+        
+            Returns:
+                new object
+        
+        
+        """
+        ...
+    def withKeplerianRates(self) -> 'KeplerianOrbit':
+        """
+            Creates a new instance such that :meth:`~org.orekit.orbits.PositionAngleBased.hasNonKeplerianRates` is false.
+        
+            Specified by:
+                :meth:`~org.orekit.orbits.PositionAngleBased.withKeplerianRates` in
+                interface :class:`~org.orekit.orbits.PositionAngleBased`
+        
+            Returns:
+                new object without rates
         
         
         """

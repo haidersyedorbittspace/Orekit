@@ -312,7 +312,6 @@ class AbstractMultipleLinearRegression(MultipleLinearRegression):
     
         Abstract base class for implementations of MultipleLinearRegression.
     """
-    def __init__(self): ...
     def estimateErrorVariance(self) -> float:
         """
             Estimates the variance of the error.

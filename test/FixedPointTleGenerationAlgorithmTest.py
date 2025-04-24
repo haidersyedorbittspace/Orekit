@@ -90,7 +90,7 @@ class FixedPointTleGenerationAlgorithmTest(unittest.TestCase):
         state = propagator.propagate(tleISS.getDate())
         eme2000 = FramesFactory.getEME2000()
         pv = state.getPVCoordinates(eme2000)
-        orbit = CartesianOrbit(pv, eme2000, state.getMu())
+        orbit = CartesianOrbit(pv, eme2000, state.getOrbit().getMu())
         rebuilt = FixedPointTleGenerationAlgorithm().generate(SpacecraftState(orbit), tleISS)
         self.assertEqual(tleISS.getLine1(), rebuilt.getLine1())
         self.assertEqual(tleISS.getLine2(), rebuilt.getLine2())

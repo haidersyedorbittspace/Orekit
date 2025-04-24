@@ -208,7 +208,7 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
     
     
         From these configuration parameters, only the initial state is mandatory. The default propagation settings are in
-        :meth:`~org.orekit.orbits.OrbitType.EQUINOCTIAL` parameters with :meth:`~org.orekit.orbits.PositionAngleType.TRUE`
+        :meth:`~org.orekit.orbits.OrbitType.EQUINOCTIAL` parameters with :meth:`~org.orekit.orbits.PositionAngleType.ECCENTRIC`
         longitude argument. If the central attraction coefficient is not explicitly specified, the one used to define the
         initial orbit will be used. However, specifying only the initial state and perhaps the central attraction coefficient
         would mean the propagator would use only Keplerian forces. In this case, the simpler
@@ -240,7 +240,7 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
          final T          minStep   = zero.add(0.001);
          final T          maxStep   = zero.add(500);
          final T          initStep  = zero.add(60);
-         final double[][] tolerance = FieldNumericalPropagator.tolerances(dP, orbit, OrbitType.EQUINOCTIAL);
+         final double[][] tolerance = ToleranceProvider.getDefaultToleranceProvider(dP).getTolerances(orbit, OrbitType.EQUINOCTIAL);
          AdaptiveStepsizeFieldIntegrator<T> integrator = new DormandPrince853FieldIntegrator<>(field, minStep, maxStep, tolerance[0], tolerance[1]);
          integrator.setInitialStepSize(initStep);
          propagator = new FieldNumericalPropagator<>(field, integrator);
@@ -394,63 +394,10 @@ class FieldNumericalPropagator(org.orekit.propagation.integration.FieldAbstractI
     _tolerances_1__T = typing.TypeVar('_tolerances_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def tolerances(t: _tolerances_0__T, t2: _tolerances_0__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_tolerances_0__T], orbitType: org.orekit.orbits.OrbitType) -> typing.MutableSequence[typing.MutableSequence[float]]:
-        """
-            Estimate tolerance vectors for integrators when propagating in orbits.
-        
-            The errors are estimated from partial derivatives properties of orbits, starting from scalar position and velocity
-            errors specified by the user.
-        
-            The tolerances are only *orders of magnitude*, and integrator tolerances are only local estimates, not global ones. So
-            some care must be taken when using these tolerances. Setting 1mm as a position error does NOT mean the tolerances will
-            guarantee a 1mm error position after several orbits integration.
-        
-            Parameters:
-                dP (T): user specified position error
-                dV (T): user specified velocity error
-                orbit (:class:`~org.orekit.orbits.FieldOrbit`<T> orbit): reference orbit
-                type (:class:`~org.orekit.orbits.OrbitType`): propagation type for the meaning of the tolerance vectors elements (it may be different from :code:`orbit.getType()`)
-        
-            Returns:
-                a two rows array, row 0 being the absolute tolerance error and row 1 being the relative tolerance error
-        
-            Since:
-                10.3
-        
-        
-        """
-        ...
+    def tolerances(t: _tolerances_0__T, t2: _tolerances_0__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_tolerances_0__T], orbitType: org.orekit.orbits.OrbitType) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
     @typing.overload
     @staticmethod
-    def tolerances(t: _tolerances_1__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_tolerances_1__T], orbitType: org.orekit.orbits.OrbitType) -> typing.MutableSequence[typing.MutableSequence[float]]:
-        """
-            Estimate tolerance vectors for integrators.
-        
-            The errors are estimated from partial derivatives properties of orbits, starting from a scalar position error specified
-            by the user. Considering the energy conservation equation V = sqrt(mu (2/r - 1/a)), we get at constant energy (i.e. on a
-            Keplerian trajectory):
-        
-            .. code-block: java
-            
-             V r² |dV| = mu |dr|
-             
-            So we deduce a scalar velocity error consistent with the position error. From here, we apply orbits Jacobians matrices
-            to get consistent errors on orbital parameters.
-        
-            The tolerances are only *orders of magnitude*, and integrator tolerances are only local estimates, not global ones. So
-            some care must be taken when using these tolerances. Setting 1mm as a position error does NOT mean the tolerances will
-            guarantee a 1mm error position after several orbits integration.
-        
-            Parameters:
-                dP (T): user specified position error
-                orbit (:class:`~org.orekit.orbits.FieldOrbit`<T> orbit): reference orbit
-                type (:class:`~org.orekit.orbits.OrbitType`): propagation type for the meaning of the tolerance vectors elements (it may be different from :code:`orbit.getType()`)
-        
-            Returns:
-                a two rows array, row 0 being the absolute tolerance error and row 1 being the relative tolerance error
-        
-        """
-        ...
+    def tolerances(t: _tolerances_1__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_tolerances_1__T], orbitType: org.orekit.orbits.OrbitType) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
 
 _FieldTimeDerivativesEquations__T = typing.TypeVar('_FieldTimeDerivativesEquations__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldTimeDerivativesEquations(typing.Generic[_FieldTimeDerivativesEquations__T]):
@@ -668,7 +615,7 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
     
     
         From these configuration parameters, only the initial state is mandatory. The default propagation settings are in
-        :meth:`~org.orekit.orbits.OrbitType.EQUINOCTIAL` parameters with :meth:`~org.orekit.orbits.PositionAngleType.TRUE`
+        :meth:`~org.orekit.orbits.OrbitType.EQUINOCTIAL` parameters with :meth:`~org.orekit.orbits.PositionAngleType.ECCENTRIC`
         longitude argument. If the central attraction coefficient is not explicitly specified, the one used to define the
         initial orbit will be used. However, specifying only the initial state and perhaps the central attraction coefficient
         would mean the propagator would use only Keplerian forces. In this case, the simpler
@@ -700,7 +647,7 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
          final double minStep  = 0.001;
          final double maxStep  = 500;
          final double initStep = 60;
-         final double[][] tolerance = NumericalPropagator.tolerances(dP, orbit, OrbitType.EQUINOCTIAL);
+         final double[][] tolerance = ToleranceProvider.getDefaultToleranceProvider(dP).getTolerances(orbit, OrbitType.EQUINOCTIAL);
          AdaptiveStepsizeIntegrator integrator = new DormandPrince853Integrator(minStep, maxStep, tolerance[0], tolerance[1]);
          integrator.setInitialStepSize(initStep);
          propagator = new NumericalPropagator(integrator);
@@ -718,6 +665,20 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             :class:`~org.orekit.propagation.sampling.OrekitFixedStepHandler`,
             :class:`~org.orekit.propagation.integration.IntegratedEphemeris`,
             :class:`~org.orekit.propagation.numerical.TimeDerivativesEquations`
+    """
+    DEFAULT_ORBIT_TYPE: typing.ClassVar[org.orekit.orbits.OrbitType] = ...
+    """
+    public static final :class:`~org.orekit.orbits.OrbitType` DEFAULT_ORBIT_TYPE
+    
+        Default orbit type.
+    
+    """
+    DEFAULT_POSITION_ANGLE_TYPE: typing.ClassVar[org.orekit.orbits.PositionAngleType] = ...
+    """
+    public static final :class:`~org.orekit.orbits.PositionAngleType` DEFAULT_POSITION_ANGLE_TYPE
+    
+        Default position angle type.
+    
     """
     @typing.overload
     def __init__(self, oDEIntegrator: org.hipparchus.ode.ODEIntegrator): ...
@@ -880,82 +841,13 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
         ...
     @typing.overload
     @staticmethod
-    def tolerances(double: float, double2: float, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> typing.MutableSequence[typing.MutableSequence[float]]:
-        """
-            Estimate tolerance vectors for integrators when propagating in orbits.
-        
-            The errors are estimated from partial derivatives properties of orbits, starting from scalar position and velocity
-            errors specified by the user.
-        
-            The tolerances are only *orders of magnitude*, and integrator tolerances are only local estimates, not global ones. So
-            some care must be taken when using these tolerances. Setting 1mm as a position error does NOT mean the tolerances will
-            guarantee a 1mm error position after several orbits integration.
-        
-            Parameters:
-                dP (double): user specified position error
-                dV (double): user specified velocity error
-                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
-                type (:class:`~org.orekit.orbits.OrbitType`): propagation type for the meaning of the tolerance vectors elements (it may be different from :code:`orbit.getType()`)
-        
-            Returns:
-                a two rows array, row 0 being the absolute tolerance error and row 1 being the relative tolerance error
-        
-            Since:
-                10.3
-        
-        
-        """
-        ...
+    def tolerances(double: float, double2: float, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
     @typing.overload
     @staticmethod
-    def tolerances(double: float, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> typing.MutableSequence[typing.MutableSequence[float]]:
-        """
-            Estimate tolerance vectors for integrators when propagating in orbits.
-        
-            The errors are estimated from partial derivatives properties of orbits, starting from a scalar position error specified
-            by the user. Considering the energy conservation equation V = sqrt(mu (2/r - 1/a)), we get at constant energy (i.e. on a
-            Keplerian trajectory):
-        
-            .. code-block: java
-            
-             V r² |dV| = mu |dr|
-             
-        
-            So we deduce a scalar velocity error consistent with the position error. From here, we apply orbits Jacobians matrices
-            to get consistent errors on orbital parameters.
-        
-            The tolerances are only *orders of magnitude*, and integrator tolerances are only local estimates, not global ones. So
-            some care must be taken when using these tolerances. Setting 1mm as a position error does NOT mean the tolerances will
-            guarantee a 1mm error position after several orbits integration.
-        
-            Parameters:
-                dP (double): user specified position error
-                orbit (:class:`~org.orekit.orbits.Orbit`): reference orbit
-                type (:class:`~org.orekit.orbits.OrbitType`): propagation type for the meaning of the tolerance vectors elements (it may be different from :code:`orbit.getType()`)
-        
-            Returns:
-                a two rows array, row 0 being the absolute tolerance error and row 1 being the relative tolerance error
-        
-        """
-        ...
+    def tolerances(double: float, orbit: org.orekit.orbits.Orbit, orbitType: org.orekit.orbits.OrbitType) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
     @typing.overload
     @staticmethod
-    def tolerances(double: float, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> typing.MutableSequence[typing.MutableSequence[float]]:
-        """
-            Estimate tolerance vectors for integrators when propagating in absolute position-velocity-acceleration.
-        
-            Parameters:
-                dP (double): user specified position error
-                absPva (:class:`~org.orekit.utils.AbsolutePVCoordinates`): reference absolute position-velocity-acceleration
-        
-            Returns:
-                a two rows array, row 0 being the absolute tolerance error and row 1 being the relative tolerance error
-        
-            Also see:
-                :meth:`~org.orekit.propagation.numerical.NumericalPropagator.tolerances`
-        
-        """
-        ...
+    def tolerances(double: float, absolutePVCoordinates: org.orekit.utils.AbsolutePVCoordinates) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
 
 class TimeDerivativesEquations:
     """

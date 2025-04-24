@@ -620,9 +620,6 @@ class ModifiedFrame(org.orekit.frames.Frame):
     public class ModifiedFrame extends :class:`~org.orekit.frames.Frame`
     
         A reference frame created from the :code:`REF_FRAME` and :code:`CENTER_NAME` is a CCSDS OPM, OMM, or OEM file.
-    
-        Also see:
-            :meth:`~serialized`
     """
     def __init__(self, frame: org.orekit.frames.Frame, celestialBodyFrame: CelestialBodyFrame, celestialBody2: org.orekit.bodies.CelestialBody, string: str): ...
     def getCenterName(self) -> str:

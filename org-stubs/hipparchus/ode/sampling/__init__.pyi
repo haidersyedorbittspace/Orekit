@@ -102,6 +102,7 @@ class FieldODEStateInterpolator(typing.Generic[_FieldODEStateInterpolator__T]):
         
         """
         ...
+    def restrictStep(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEStateInterpolator__T]) -> 'FieldODEStateInterpolator'[_FieldODEStateInterpolator__T]: ...
 
 _FieldODEStepHandler__T = typing.TypeVar('_FieldODEStepHandler__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldODEStepHandler(typing.Generic[_FieldODEStepHandler__T]):
@@ -264,6 +265,28 @@ class ODEStateInterpolator(java.io.Serializable):
             Returns:
                 :code:`true` if the previous state was calculated by the interpolator and false if it was computed directly by the
                 integrator.
+        
+        
+        """
+        ...
+    def restrictStep(self, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative) -> 'ODEStateInterpolator':
+        """
+            Create a new restricted version of the instance.
+        
+            The instance is not changed at all.
+        
+            Parameters:
+                previousState (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): start of the restricted step
+                currentState (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): end of the restricted step
+        
+            Returns:
+                restricted version of the instance
+        
+            Also see:
+        
+                  - :meth:`~org.hipparchus.ode.sampling.ODEStateInterpolator.getPreviousState`
+                  - :meth:`~org.hipparchus.ode.sampling.ODEStateInterpolator.getCurrentState`
+        
         
         
         """
@@ -680,6 +703,10 @@ class AbstractODEStateInterpolator(ODEStateInterpolator):
         
             The instance is not changed at all.
         
+            Specified by:
+                :meth:`~org.hipparchus.ode.sampling.ODEStateInterpolator.restrictStep` in
+                interface :class:`~org.hipparchus.ode.sampling.ODEStateInterpolator`
+        
             Parameters:
                 previousState (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): start of the restricted step
                 currentState (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): end of the restricted step
@@ -689,8 +716,8 @@ class AbstractODEStateInterpolator(ODEStateInterpolator):
         
             Also see:
         
-                  - :meth:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator.getPreviousState`
-                  - :meth:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator.getCurrentState`
+                  - :meth:`~org.hipparchus.ode.sampling.ODEStateInterpolator.getPreviousState`
+                  - :meth:`~org.hipparchus.ode.sampling.ODEStateInterpolator.getCurrentState`
         
         
         

@@ -120,6 +120,17 @@ class Unit(java.io.Serializable):
         Dimensionless unit.
     
     """
+    CYCLE: typing.ClassVar['Unit'] = ...
+    """
+    public static final :class:`~org.orekit.utils.units.Unit` CYCLE
+    
+        Cycle unit.
+    
+        Since:
+            13.0
+    
+    
+    """
     PERCENT: typing.ClassVar['Unit'] = ...
     """
     public static final :class:`~org.orekit.utils.units.Unit` PERCENT

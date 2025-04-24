@@ -13,7 +13,6 @@ import org.hipparchus.exception
 import org.hipparchus.optim.linear
 import org.hipparchus.optim.nonlinear
 import org.hipparchus.optim.univariate
-import org.hipparchus.random
 import org.hipparchus.util
 import typing
 
@@ -142,6 +141,9 @@ class LocalizedOptimFormats(java.lang.Enum['LocalizedOptimFormats'], org.hipparc
     UNABLE_TO_SOLVE_SINGULAR_PROBLEM: typing.ClassVar['LocalizedOptimFormats'] = ...
     UNBOUNDED_SOLUTION: typing.ClassVar['LocalizedOptimFormats'] = ...
     CONSTRAINTS_RANK: typing.ClassVar['LocalizedOptimFormats'] = ...
+    @typing.overload
+    def getLocalizedString(self, string: str, string2: str, locale: java.util.Locale) -> str: ...
+    @typing.overload
     def getLocalizedString(self, locale: java.util.Locale) -> str:
         """
         
@@ -345,7 +347,6 @@ class AbstractConvergenceChecker(ConvergenceChecker[_AbstractConvergenceChecker_
     
         Base class for all convergence checker implementations.
     """
-    def __init__(self, double: float, double2: float): ...
     def converged(self, int: int, p: _AbstractConvergenceChecker__P, p2: _AbstractConvergenceChecker__P) -> bool:
         """
             Check if the optimization algorithm has converged.
@@ -711,7 +712,6 @@ class BaseMultiStartMultivariateOptimizer(BaseMultivariateOptimizer[_BaseMultiSt
         This class wraps an optimizer in order to use it several times in turn with different starting points (trying to avoid
         being trapped in a local extremum when looking for a global one). *It is not a "user" class.*
     """
-    def __init__(self, baseMultivariateOptimizer: BaseMultivariateOptimizer[_BaseMultiStartMultivariateOptimizer__P], int: int, randomVectorGenerator: typing.Union[org.hipparchus.random.RandomVectorGenerator, typing.Callable]): ...
     def getEvaluations(self) -> int:
         """
             Gets the number of evaluations of the objective function. The number of evaluations corresponds to the last call to the

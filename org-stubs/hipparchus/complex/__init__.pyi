@@ -662,6 +662,27 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
         
         """
         ...
+    def getAddendum(self) -> 'Complex':
+        """
+            Get the addendum to the real value of the number.
+        
+            The addendum is considered to be the part that when added back to the :meth:`~org.hipparchus.FieldElement.getReal`
+            recovers the instance. This means that when :code:`e.getReal()` is finite (i.e. neither infinite nor NaN), then
+            :code:`e.getAddendum().add(e.getReal())` is :code:`e` and :code:`e.subtract(e.getReal())` is :code:`e.getAddendum()`.
+            Beware that for non-finite numbers, these two equalities may not hold. The first equality (with the addition), always
+            holds even for infinity and NaNs if the real part is independent of the addendum (this is the case for all derivatives
+            types, as well as for complex and Dfp, but it is not the case for Tuple and FieldTuple). The second equality (with the
+            subtraction), generally doesn't hold for non-finite numbers, because the subtraction generates NaNs.
+        
+            Specified by:
+                :meth:`~org.hipparchus.CalculusFieldElement.getAddendum` in interface :class:`~org.hipparchus.CalculusFieldElement`
+        
+            Returns:
+                real value
+        
+        
+        """
+        ...
     def getArgument(self) -> float:
         """
             Compute the argument of this complex number. The argument is the angle phi between the positive real axis and the point
@@ -1983,8 +2004,8 @@ class ComplexFormat:
             Returns the default complex format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the specific locale used by the format.
-                imaginaryCharacter (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): Imaginary character.
+                imaginaryCharacter (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): Imaginary character.
+                locale (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
         
             Returns:
                 the complex format specific to the given locale.
@@ -2264,6 +2285,7 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
     def exp(self) -> 'FieldComplex'[_FieldComplex__T]: ...
     def expm1(self) -> 'FieldComplex'[_FieldComplex__T]: ...
     def floor(self) -> 'FieldComplex'[_FieldComplex__T]: ...
+    def getAddendum(self) -> 'FieldComplex'[_FieldComplex__T]: ...
     def getArgument(self) -> _FieldComplex__T:
         """
             Compute the argument of this complex number. The argument is the angle phi between the positive real axis and the point

@@ -35,7 +35,6 @@ class AbstractCurveFitter:
         :meth:`~org.hipparchus.fitting.AbstractCurveFitter.fit` method for obtaining the parameters. The problem setup, such as
         the choice of optimization algorithm for fitting a specific function is delegated to subclasses.
     """
-    def __init__(self): ...
     def fit(self, collection: typing.Union[java.util.Collection['WeightedObservedPoint'], typing.Sequence['WeightedObservedPoint'], typing.Set['WeightedObservedPoint']]) -> typing.MutableSequence[float]: ...
 
 class WeightedObservedPoint(java.io.Serializable):

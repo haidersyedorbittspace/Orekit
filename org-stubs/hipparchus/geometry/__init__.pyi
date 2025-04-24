@@ -20,6 +20,32 @@ import typing
 
 
 
+class Geometry:
+    """
+    public classGeometry extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    
+        Utilities for geometry.
+    
+        Since:
+            4.0
+    """
+    _barycenter__S = typing.TypeVar('_barycenter__S', bound='Space')  # <S>
+    _barycenter__P = typing.TypeVar('_barycenter__P', bound='Point')  # <P>
+    @staticmethod
+    def barycenter(list: java.util.List[_barycenter__P]) -> _barycenter__P:
+        """
+            Compute the barycenter of n points.
+        
+            Parameters:
+                points (:class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.util.List`<P> points): points generating the barycenter
+        
+            Returns:
+                barycenter of the points
+        
+        
+        """
+        ...
+
 class LocalizedGeometryFormats(java.lang.Enum['LocalizedGeometryFormats'], org.hipparchus.exception.Localizable):
     """
     public enumLocalizedGeometryFormats extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.geometry.LocalizedGeometryFormats`>
@@ -53,6 +79,10 @@ class LocalizedGeometryFormats(java.lang.Enum['LocalizedGeometryFormats'], org.h
     ZERO_NORM_FOR_ROTATION_DEFINING_VECTOR: typing.ClassVar['LocalizedGeometryFormats'] = ...
     TOO_SMALL_TOLERANCE: typing.ClassVar['LocalizedGeometryFormats'] = ...
     INVALID_ROTATION_ORDER_NAME: typing.ClassVar['LocalizedGeometryFormats'] = ...
+    CANNOT_FIND_INSIDE_POINT: typing.ClassVar['LocalizedGeometryFormats'] = ...
+    @typing.overload
+    def getLocalizedString(self, string: str, string2: str, locale: java.util.Locale) -> str: ...
+    @typing.overload
     def getLocalizedString(self, locale: java.util.Locale) -> str:
         """
         
@@ -110,9 +140,10 @@ class LocalizedGeometryFormats(java.lang.Enum['LocalizedGeometryFormats'], org.h
         ...
 
 _Point__S = typing.TypeVar('_Point__S', bound='Space')  # <S>
-class Point(java.io.Serializable, typing.Generic[_Point__S]):
+_Point__P = typing.TypeVar('_Point__P', bound='Point')  # <P>
+class Point(java.io.Serializable, typing.Generic[_Point__S, _Point__P]):
     """
-    public interfacePoint<S extends :class:`~org.hipparchus.geometry.Space`>extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public interfacePoint<S extends :class:`~org.hipparchus.geometry.Space`,P extends Point<S,P>>extends :class:`~org.hipparchus.geometry.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This interface represents a generic geometrical point.
     
@@ -121,7 +152,19 @@ class Point(java.io.Serializable, typing.Generic[_Point__S]):
               - :class:`~org.hipparchus.geometry.Space`
               - :class:`~org.hipparchus.geometry.Vector`
     """
-    def distance(self, point: 'Point'[_Point__S]) -> float: ...
+    def distance(self, p: _Point__P) -> float:
+        """
+            Compute the distance between the instance and another point.
+        
+            Parameters:
+                p (:class:`~org.hipparchus.geometry.Point`): second point
+        
+            Returns:
+                the distance between the instance and p
+        
+        
+        """
+        ...
     def getSpace(self) -> 'Space':
         """
             Get the space to which the point belongs.
@@ -138,6 +181,26 @@ class Point(java.io.Serializable, typing.Generic[_Point__S]):
         
             Returns:
                 true if any coordinate of this point is NaN; false otherwise
+        
+        
+        """
+        ...
+    def moveTowards(self, p: _Point__P, double: float) -> _Point__P:
+        """
+            Move towards another point.
+        
+            Motion is linear (along space curvature) and based on a ratio where 0.0 stands for not moving at all, 0.5 stands for
+            moving halfway towards other point, and 1.0 stands for moving fully to the other point.
+        
+            Parameters:
+                other (:class:`~org.hipparchus.geometry.Point`): other point
+                ratio (double): motion ratio,
+        
+            Returns:
+                moved point
+        
+            Since:
+                4.0
         
         
         """
@@ -305,9 +368,9 @@ class VectorFormat(typing.Generic[_VectorFormat__S, _VectorFormat__V]):
 
 _Vector__S = typing.TypeVar('_Vector__S', bound=Space)  # <S>
 _Vector__V = typing.TypeVar('_Vector__V', bound='Vector')  # <V>
-class Vector(Point[_Vector__S], org.hipparchus.util.Blendable['Vector'[_Vector__S, _Vector__V]], typing.Generic[_Vector__S, _Vector__V]):
+class Vector(Point[_Vector__S, _Vector__V], org.hipparchus.util.Blendable[_Vector__V], typing.Generic[_Vector__S, _Vector__V]):
     """
-    public interfaceVector<S extends :class:`~org.hipparchus.geometry.Space`,V extends Vector<S,V>>extends :class:`~org.hipparchus.geometry.Point`<S>, :class:`~org.hipparchus.geometry.https:.www.hipparchus.org.hipparchus`<:class:`~org.hipparchus.geometry.Vector`<S,V>>
+    public interfaceVector<S extends :class:`~org.hipparchus.geometry.Space`,V extends Vector<S,V>>extends :class:`~org.hipparchus.geometry.Point`<S,V>, :class:`~org.hipparchus.geometry.https:.www.hipparchus.org.hipparchus`<V>
     
         This interface represents a generic vector in a vectorial space or a point in an affine space.
     
@@ -317,14 +380,95 @@ class Vector(Point[_Vector__S], org.hipparchus.util.Blendable['Vector'[_Vector__
               - :class:`~org.hipparchus.geometry.Point`
     """
     @typing.overload
-    def add(self, double: float, vector: 'Vector'[_Vector__S, _Vector__V]) -> _Vector__V: ...
+    def add(self, double: float, v: _Vector__V) -> _Vector__V:
+        """
+            Add a scaled vector to the instance.
+        
+            Parameters:
+                factor (double): scale factor to apply to v before adding it
+                v (:class:`~org.hipparchus.geometry.Vector`): vector to add
+        
+            Returns:
+                a new vector
+        
+        
+        """
+        ...
     @typing.overload
-    def add(self, vector: 'Vector'[_Vector__S, _Vector__V]) -> _Vector__V: ...
-    def blendArithmeticallyWith(self, vector: 'Vector'[_Vector__S, _Vector__V], double: float) -> _Vector__V: ...
-    def distance1(self, vector: 'Vector'[_Vector__S, _Vector__V]) -> float: ...
-    def distanceInf(self, vector: 'Vector'[_Vector__S, _Vector__V]) -> float: ...
-    def distanceSq(self, vector: 'Vector'[_Vector__S, _Vector__V]) -> float: ...
-    def dotProduct(self, vector: 'Vector'[_Vector__S, _Vector__V]) -> float: ...
+    def add(self, v: _Vector__V) -> _Vector__V:
+        """
+            Add a vector to the instance.
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.Vector`): vector to add
+        
+            Returns:
+                a new vector
+        
+        """
+        ...
+    def blendArithmeticallyWith(self, v: _Vector__V, double: float) -> _Vector__V: ...
+    def distance1(self, v: _Vector__V) -> float:
+        """
+            Compute the distance between the instance and another vector according to the L :sub:`1` norm.
+        
+            Calling this method is equivalent to calling: :code:`q.subtract(p).getNorm1()` except that no intermediate vector is
+            built
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.Vector`): second vector
+        
+            Returns:
+                the distance between the instance and p according to the L :sub:`1` norm
+        
+        
+        """
+        ...
+    def distanceInf(self, v: _Vector__V) -> float:
+        """
+            Compute the distance between the instance and another vector according to the L :sub:`∞` norm.
+        
+            Calling this method is equivalent to calling: :code:`q.subtract(p).getNormInf()` except that no intermediate vector is
+            built
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.Vector`): second vector
+        
+            Returns:
+                the distance between the instance and p according to the L :sub:`∞` norm
+        
+        
+        """
+        ...
+    def distanceSq(self, v: _Vector__V) -> float:
+        """
+            Compute the square of the distance between the instance and another vector.
+        
+            Calling this method is equivalent to calling: :code:`q.subtract(p).getNormSq()` except that no intermediate vector is
+            built
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.Vector`): second vector
+        
+            Returns:
+                the square of the distance between the instance and p
+        
+        
+        """
+        ...
+    def dotProduct(self, v: _Vector__V) -> float:
+        """
+            Compute the dot-product of the instance and another vector.
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.Vector`): second vector
+        
+            Returns:
+                the dot product this.v
+        
+        
+        """
+        ...
     def getNorm(self) -> float:
         """
             Get the L :sub:`2` norm for the vector.
@@ -410,9 +554,33 @@ class Vector(Point[_Vector__S], org.hipparchus.util.Blendable['Vector'[_Vector__
         """
         ...
     @typing.overload
-    def subtract(self, double: float, vector: 'Vector'[_Vector__S, _Vector__V]) -> _Vector__V: ...
+    def subtract(self, double: float, v: _Vector__V) -> _Vector__V:
+        """
+            Subtract a scaled vector from the instance.
+        
+            Parameters:
+                factor (double): scale factor to apply to v before subtracting it
+                v (:class:`~org.hipparchus.geometry.Vector`): vector to subtract
+        
+            Returns:
+                a new vector
+        
+        
+        """
+        ...
     @typing.overload
-    def subtract(self, vector: 'Vector'[_Vector__S, _Vector__V]) -> _Vector__V: ...
+    def subtract(self, v: _Vector__V) -> _Vector__V:
+        """
+            Subtract a vector from the instance.
+        
+            Parameters:
+                v (:class:`~org.hipparchus.geometry.Vector`): vector to subtract
+        
+            Returns:
+                a new vector
+        
+        """
+        ...
     def toString(self, numberFormat: java.text.NumberFormat) -> str:
         """
             Get a string representation of this vector.
@@ -431,6 +599,7 @@ class Vector(Point[_Vector__S], org.hipparchus.util.Blendable['Vector'[_Vector__
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.geometry")``.
 
+    Geometry: typing.Type[Geometry]
     LocalizedGeometryFormats: typing.Type[LocalizedGeometryFormats]
     Point: typing.Type[Point]
     Space: typing.Type[Space]
