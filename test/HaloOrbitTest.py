@@ -21,8 +21,7 @@ original copyright:
  Python version translated from Java by Petrus Hyvönen and copilot, 2024
 
 """
-import unittest
-import jpype
+import unittest, sys
 
 from orekit_jpype import initVM
 initVM()
@@ -212,4 +211,8 @@ class HaloOrbitTest(unittest.TestCase):
             manifold.getMomentum()
 
 if __name__ == '__main__':
-    unittest.main()
+    #unittest.main()
+    suite = unittest.TestLoader().loadTestsFromTestCase(HaloOrbitTest)
+    ret = not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+    sys.exit(ret)
+
