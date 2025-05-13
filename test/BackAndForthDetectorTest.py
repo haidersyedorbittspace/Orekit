@@ -47,7 +47,7 @@ import unittest
 import sys
 import math
 
-from jpype import JImplements, JOverride, shutdownJVM
+from jpype import JImplements, JOverride
 
 @JImplements(EventHandler)
 class Visibility(object): # implements EventHandler<ElevationDetector> {
@@ -123,6 +123,5 @@ class BackAndForthDetectorTest(unittest.TestCase):
 if __name__ == '__main__':
     suite = unittest.TestLoader().loadTestsFromTestCase(BackAndForthDetectorTest)
     ret = not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
-    shutdownJVM()
     sys.exit(ret)
 

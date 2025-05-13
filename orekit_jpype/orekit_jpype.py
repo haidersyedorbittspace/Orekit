@@ -39,12 +39,18 @@ def initVM(vmargs: Union[str, None] = None,
     if not jpype.isJVMStarted():
         jpype.addClassPath(os.path.join(dirpath, 'jars', '*'))
 
+        # Assemble JVM argument list
+        args = ["-XX:TieredStopAtLevel=1"]          # <-- disable C2 JIT
+        if vmargs:
+            args.extend(arg.strip() for arg in vmargs.split(",") if arg.strip())
+
+        # Avoid double‑injecting the flag if caller already passed it
+        args = list(dict.fromkeys(args))            # preserves order, removes dups
+
+
         # Start the JVM
         # '-Xcheck:jni','-verbose:jni','-verbose:class'
-        if vmargs is not None:
-            jpype.startJVM(*vmargs.split(","), convertStrings=True, jvmpath=jvmpath)
-        else:
-            jpype.startJVM(convertStrings=True, jvmpath=jvmpath)
+        jpype.startJVM(*args, convertStrings=True, jvmpath=jvmpath)
         logging.debug(f"JVM started, using: {jpype.getDefaultJVMPath()}")
     else:
         logging.debug("JVM already running, resuming on existing JVM")

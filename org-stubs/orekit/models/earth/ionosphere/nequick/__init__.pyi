@@ -19,6 +19,93 @@ import typing
 
 
 
+_FieldFourierTimeSeries__T = typing.TypeVar('_FieldFourierTimeSeries__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldFourierTimeSeries(typing.Generic[_FieldFourierTimeSeries__T]):
+    """
+    public class FieldFourierTimeSeries<T extends :class:`~org.orekit.models.earth.ionosphere.nequick.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.models.earth.ionosphere.nequick.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Fourier time series for the NeQuick model.
+    
+        Since:
+            13.0.1
+    
+        Also see:
+            :meth:`~org.orekit.models.earth.ionosphere.nequick.NeQuickModel.computeFourierTimeSeries`
+    """
+    def getAz(self) -> _FieldFourierTimeSeries__T:
+        """
+            Get effective ionisation level.
+        
+            Returns:
+                effective ionisation level
+        
+        
+        """
+        ...
+    def getAzr(self) -> _FieldFourierTimeSeries__T:
+        """
+            Get effective sunspot number.
+        
+            Returns:
+                effective sunspot number
+        
+        
+        """
+        ...
+    def getDateTime(self) -> org.orekit.time.DateTimeComponents:
+        """
+            Get date time components.
+        
+            Returns:
+                date time components
+        
+        
+        """
+        ...
+
+class FourierTimeSeries:
+    """
+    public class FourierTimeSeries extends :class:`~org.orekit.models.earth.ionosphere.nequick.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Fourier time series for the NeQuick model.
+    
+        Since:
+            13.0.1
+    
+        Also see:
+            :meth:`~org.orekit.models.earth.ionosphere.nequick.NeQuickModel.computeFourierTimeSeries`
+    """
+    def getAz(self) -> float:
+        """
+            Get effective ionisation level.
+        
+            Returns:
+                effective ionisation level
+        
+        
+        """
+        ...
+    def getAzr(self) -> float:
+        """
+            Get effective sunspot number.
+        
+            Returns:
+                effective sunspot number
+        
+        
+        """
+        ...
+    def getDateTime(self) -> org.orekit.time.DateTimeComponents:
+        """
+            Get date time components.
+        
+            Returns:
+                date time components
+        
+        
+        """
+        ...
+
 class NeQuickModel(org.orekit.models.earth.ionosphere.IonosphericModel):
     """
     public abstract class NeQuickModel extends :class:`~org.orekit.models.earth.ionosphere.nequick.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`
@@ -43,9 +130,46 @@ class NeQuickModel(org.orekit.models.earth.ionosphere.IonosphericModel):
     
     
     """
-    _electronDensity_1__T = typing.TypeVar('_electronDensity_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _computeFourierTimeSeries_0__T = typing.TypeVar('_computeFourierTimeSeries_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def electronDensity(self, dateTimeComponents: org.orekit.time.DateTimeComponents, double: float, double2: float, double3: float, double4: float) -> float:
+    def computeFourierTimeSeries(self, dateTimeComponents: org.orekit.time.DateTimeComponents, t: _computeFourierTimeSeries_0__T) -> FieldFourierTimeSeries[_computeFourierTimeSeries_0__T]:
+        """
+            Compute Fourier time series.
+        
+            Parameters:
+                dateTime (:class:`~org.orekit.time.DateTimeComponents`): current date time components
+                az (T): effective ionisation level
+        
+            Returns:
+                Fourier time series
+        
+            Since:
+                13.0.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def computeFourierTimeSeries(self, dateTimeComponents: org.orekit.time.DateTimeComponents, double: float) -> FourierTimeSeries:
+        """
+            Compute Fourier time series.
+        
+            Parameters:
+                dateTime (:class:`~org.orekit.time.DateTimeComponents`): current date time components
+                az (double): effective ionisation level
+        
+            Returns:
+                Fourier time series
+        
+            Since:
+                13.0.1
+        
+        """
+        ...
+    _electronDensity_2__T = typing.TypeVar('_electronDensity_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _electronDensity_3__T = typing.TypeVar('_electronDensity_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def electronDensity(self, fourierTimeSeries: FourierTimeSeries, double: float, double2: float, double3: float) -> float:
         """
             Computes the electron density at a given height.
         
@@ -62,10 +186,26 @@ class NeQuickModel(org.orekit.models.earth.ionosphere.IonosphericModel):
             Since:
                 13.0
         
+            Computes the electron density at a given height.
+        
+            Parameters:
+                fourierTimeSeries (:class:`~org.orekit.models.earth.ionosphere.nequick.FourierTimeSeries`): Fourier time series for foF2 and M(3000)F2 layer (flatten array)
+                latitude (double): latitude along the integration path
+                longitude (double): longitude along the integration path
+                h (double): height along the integration path in m
+        
+            Returns:
+                electron density [m⁻³]
+        
+            Since:
+                13.0.1
+        
         """
         ...
     @typing.overload
-    def electronDensity(self, dateTimeComponents: org.orekit.time.DateTimeComponents, t: _electronDensity_1__T, t2: _electronDensity_1__T, t3: _electronDensity_1__T, t4: _electronDensity_1__T) -> _electronDensity_1__T:
+    def electronDensity(self, dateTimeComponents: org.orekit.time.DateTimeComponents, double: float, double2: float, double3: float, double4: float) -> float: ...
+    @typing.overload
+    def electronDensity(self, fieldFourierTimeSeries: FieldFourierTimeSeries[_electronDensity_2__T], t: _electronDensity_2__T, t2: _electronDensity_2__T, t3: _electronDensity_2__T) -> _electronDensity_2__T:
         """
             Computes the electron density at a given height.
         
@@ -80,11 +220,27 @@ class NeQuickModel(org.orekit.models.earth.ionosphere.IonosphericModel):
                 electron density [m⁻³]
         
             Since:
-                13.0
+                13.0 CalculusFieldElement, CalculusFieldElement, CalculusFieldElement)}
+        
+            Computes the electron density at a given height.
+        
+            Parameters:
+                fourierTimeSeries (:class:`~org.orekit.models.earth.ionosphere.nequick.FieldFourierTimeSeries`<T> fourierTimeSeries): Fourier time series for foF2 and M(3000)F2 layer (flatten array)
+                latitude (T): latitude along the integration path
+                longitude (T): longitude along the integration path
+                h (T): height along the integration path in m
+        
+            Returns:
+                electron density [m⁻³]
+        
+            Since:
+                13.0.1
         
         
         """
         ...
+    @typing.overload
+    def electronDensity(self, dateTimeComponents: org.orekit.time.DateTimeComponents, t: _electronDensity_3__T, t2: _electronDensity_3__T, t3: _electronDensity_3__T, t4: _electronDensity_3__T) -> _electronDensity_3__T: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def getUtc(self) -> org.orekit.time.TimeScale:
         """
@@ -199,6 +355,9 @@ class NeQuickParameters:
             "European Union (2016). European GNSS (Galileo) Open Service-Ionospheric Correction Algorithm for Galileo Single
             Frequency Users. 1.2.", :class:`~org.orekit.models.earth.ionosphere.nequick.https:.www.itu.int.rec.R`
     """
+    @typing.overload
+    def __init__(self, fourierTimeSeries: FourierTimeSeries, double: float, double2: float, double3: float): ...
+    @typing.overload
     def __init__(self, dateTimeComponents: org.orekit.time.DateTimeComponents, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], double3: float, double4: float, double5: float, double6: float): ...
     def getAzr(self) -> float:
         """
@@ -564,6 +723,8 @@ class NeQuickItu(NeQuickModel):
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.models.earth.ionosphere.nequick")``.
 
+    FieldFourierTimeSeries: typing.Type[FieldFourierTimeSeries]
+    FourierTimeSeries: typing.Type[FourierTimeSeries]
     NeQuickGalileo: typing.Type[NeQuickGalileo]
     NeQuickItu: typing.Type[NeQuickItu]
     NeQuickModel: typing.Type[NeQuickModel]
