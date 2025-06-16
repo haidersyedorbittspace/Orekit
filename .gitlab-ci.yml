@@ -8,7 +8,7 @@ default:
     - pip install virtualenv
     - virtualenv venv
     - source venv/bin/activate
-    - pip install pytest numpy jpype1 stubgenj build pytest pytest-cov flake8 flake8-gl-codeclimate "jdk4py==17.0.9.2"
+    - pip install pytest numpy jpype1==1.5.0 stubgenj build pytest pytest-cov flake8 flake8-gl-codeclimate "jdk4py==17.0.9.2"
 
 variables:  # Change pip's cache directory to be inside the project directory since we can only cache local items.
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
