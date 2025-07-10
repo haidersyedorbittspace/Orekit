@@ -24,6 +24,7 @@ import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.numerical
 import org.orekit.time
+import org.orekit.utils.formatting
 import org.orekit.utils.units
 import typing
 
@@ -7935,4 +7936,5 @@ class __module_protocol__(Protocol):
     TrackingCoordinates: typing.Type[TrackingCoordinates]
     TruncatedCcsdsFormatter: typing.Type[TruncatedCcsdsFormatter]
     WaypointPVBuilder: typing.Type[WaypointPVBuilder]
+    formatting: org.orekit.utils.formatting.__module_protocol__
     units: org.orekit.utils.units.__module_protocol__

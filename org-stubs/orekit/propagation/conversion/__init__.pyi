@@ -1243,6 +1243,17 @@ class EphemerisPropagatorBuilder(AbstractPropagatorBuilder[org.orekit.propagatio
         
         """
         ...
+    def clone(self) -> 'EphemerisPropagatorBuilder':
+        """
+            ..
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.clone` in
+                class :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+        
+        
+        """
+        ...
 
 class FiniteDifferencePropagatorConverter(AbstractPropagatorConverter):
     """
@@ -1313,15 +1324,18 @@ class BrouwerLyddanePropagatorBuilder(AbstractAnalyticalPropagatorBuilder[org.or
         By default, Brouwer-Lyddane model considers only the perturbations due to zonal harmonics. However, for low Earth
         orbits, the magnitude of the perturbative acceleration due to atmospheric drag can be significant. Warren Phipps' 1992
         thesis considered the atmospheric drag by time derivatives of the *mean* mean anomaly using the catch-all coefficient
-        M2. Usually, M2 is adjusted during an orbit determination process and it represents the combination of all unmodeled
+        M2.
+    
+        Usually, M2 is adjusted during an orbit determination process, and it represents the combination of all un-modeled
         secular along-track effects (i.e. not just the atmospheric drag). The behavior of M2 is closed to the
-        :meth:`~org.orekit.propagation.analytical.tle.TLE.getBStar` parameter for the TLE. If the value of M2 is equal to
-        :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track secular effects are not
-        considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit type. However, the value
-        of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/s².
+        :meth:`~org.orekit.propagation.analytical.tle.TLE.getBStar` parameter for the TLE.
+    
+        If the value of M2 is equal to :meth:`~org.orekit.propagation.analytical.BrouwerLyddanePropagator.M2`, the along-track
+        secular effects are not considered in the dynamical model. Typical values for M2 are not known. It depends on the orbit
+        type. However, the value of M2 must be very small (e.g. between 1.0e-14 and 1.0e-15). The unit of M2 is rad/s².
     
         To estimate the M2 parameter, it is necessary to call the
-        :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.getPropagationParametersDrivers` method as follow:
+        :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.getPropagationParametersDrivers` method as follows:
     
         .. code-block: java
         
@@ -1365,11 +1379,22 @@ class BrouwerLyddanePropagatorBuilder(AbstractAnalyticalPropagatorBuilder[org.or
         
         """
         ...
+    def clone(self) -> 'BrouwerLyddanePropagatorBuilder':
+        """
+            ..
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.clone` in
+                class :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+        
+        
+        """
+        ...
     def getM2Value(self) -> float:
         """
             Get the value of the M2 parameter.
         
-            M2 represents the combination of all unmodeled secular along-track effects (e.g. drag). It is usually fitted during an
+            M2 represents the combination of all un-modeled secular along-track effects (e.g. drag). It is usually fitted during an
             orbit determination.
         
             Returns:
@@ -1512,6 +1537,17 @@ class DSSTPropagatorBuilder(AbstractIntegratedPropagatorBuilder[org.orekit.propa
         
             Returns:
                 an initialized propagator
+        
+        
+        """
+        ...
+    def clone(self) -> 'DSSTPropagatorBuilder':
+        """
+            ..
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.clone` in
+                class :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
         
         
         """
@@ -1731,6 +1767,17 @@ class EcksteinHechlerPropagatorBuilder(AbstractAnalyticalPropagatorBuilder[org.o
         
             Returns:
                 an initialized propagator
+        
+        
+        """
+        ...
+    def clone(self) -> 'EcksteinHechlerPropagatorBuilder':
+        """
+            ..
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.clone` in
+                class :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
         
         
         """
@@ -2032,6 +2079,17 @@ class KeplerianPropagatorBuilder(AbstractAnalyticalPropagatorBuilder[org.orekit.
         
         """
         ...
+    def clone(self) -> 'KeplerianPropagatorBuilder':
+        """
+            ..
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.clone` in
+                class :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+        
+        
+        """
+        ...
 
 _LutherFieldIntegratorBuilder__T = typing.TypeVar('_LutherFieldIntegratorBuilder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class LutherFieldIntegratorBuilder(AbstractFixedStepFieldIntegratorBuilder[_LutherFieldIntegratorBuilder__T, org.hipparchus.ode.nonstiff.LutherFieldIntegrator[_LutherFieldIntegratorBuilder__T]], FieldExplicitRungeKuttaIntegratorBuilder[_LutherFieldIntegratorBuilder__T], typing.Generic[_LutherFieldIntegratorBuilder__T]):
@@ -2274,6 +2332,17 @@ class NumericalPropagatorBuilder(AbstractIntegratedPropagatorBuilder[org.orekit.
         
         """
         ...
+    def clone(self) -> 'NumericalPropagatorBuilder':
+        """
+            ..
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.clone` in
+                class :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
+        
+        
+        """
+        ...
     def getAllForceModels(self) -> java.util.List[org.orekit.forces.ForceModel]: ...
 
 class TLEPropagatorBuilder(AbstractAnalyticalPropagatorBuilder[org.orekit.propagation.analytical.tle.TLEPropagator]):
@@ -2311,6 +2380,17 @@ class TLEPropagatorBuilder(AbstractAnalyticalPropagatorBuilder[org.orekit.propag
         
             Returns:
                 an initialized propagator
+        
+        
+        """
+        ...
+    def clone(self) -> 'TLEPropagatorBuilder':
+        """
+            ..
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder.clone` in
+                class :class:`~org.orekit.propagation.conversion.AbstractPropagatorBuilder`
         
         
         """
