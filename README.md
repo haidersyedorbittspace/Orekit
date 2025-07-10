@@ -130,9 +130,6 @@ os.environ["JAVA_HOME"] = str(jdk4py.JAVA_HOME)
 orekit.initVM()
 ```
 
-However, using `jpype` together with `jdk4py` seems to cause trouble in Windows: https://github.com/jpype-project/jpype/issues/1151
-
-
 # Packaging a project with `pyinstaller`
 
 This repository contains hooks for `pyinstaller` so that your project relying on Orekit can be packaged into an executable. No additional arguments are needed to `pyinstaller` thanks to the hooks, as long as `orekit_jpype` is installed in your Python packages.
