@@ -18,7 +18,7 @@ Please see the [repository](https://gitlab.orekit.org/orekit/orekit_jpype) examp
 # Installation
 
 * Requirements:
-  * JDK installed on your system (as Orekit is based on Java)
+  * JDK installed on your system (as Orekit is based on Java). As of jpype v1.6.0 (orekit_jpype v 13.0.3) java 11 or higher is required.
     * Or alternatively [jdk4py](https://pypi.org/project/jdk4py/) can be used to provide JDK using pip, see usage instructions below
   * Python >= 3.7 . Orekit Jpype is only tested for Python versions >= 3.9 because the CI pipeline depends on `jdk4py`, but Python 3.7 and 3.8 should work.
   * `pip`
