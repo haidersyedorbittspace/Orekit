@@ -146,13 +146,13 @@ s
             raise FileNotFoundError(datafile.getAbsolutePath())
 
 
-    logging.debug('Loading Orekit data from:', datafile.getAbsolutePath())
+    logging.debug(f"Loading Orekit data from: {datafile.getAbsolutePath()}")
     if os.path.isdir(filename):
         crawler = DirectoryCrawler(datafile)
     elif os.path.isfile(filename):
         crawler = ZipJarCrawler(datafile)
     else:
-        logging.warning('Could not load orekit data from filename: ', filename)
+        logging.warning(f'Could not load orekit data from filename: {filename}')
         raise FileNotFoundError(filename)
 
     DM.clearProviders()
