@@ -29,7 +29,7 @@ classifiers = [
 
 dependencies = [
     'Jpype1==1.6.0',
-    'numpy>=2.2,<2.3'  # issue with 2D arrays, https://github.com/jpype-project/jpype/issues/1307
+    'numpy<2.3'  # issue with 2D arrays, https://github.com/jpype-project/jpype/issues/1307
 ]
 
 [project.urls]
