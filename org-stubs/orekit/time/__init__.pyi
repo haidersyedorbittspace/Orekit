@@ -730,7 +730,7 @@ class DateTimeComponents(java.io.Serializable, java.lang.Comparable['DateTimeCom
                 minuteDuration (int): 59, 60, 61, or 62 seconds depending on the date being close to a leap second introduction and the magnitude of the leap
                     second.
                 fractionDigits (int): the number of digits to include after the decimal point in the string representation of the seconds. The date and time
-                    is first rounded as necessary. :code:`fractionDigits` must be greater than or equal to :code:`0`.
+                    are first rounded as necessary. :code:`fractionDigits` must be greater than or equal to :code:`0`.
         
             Returns:
                 string representation of this date, time, and UTC offset
@@ -1656,6 +1656,27 @@ class TimeOffset(java.lang.Comparable['TimeOffset'], java.io.Serializable):
         
         """
         ...
+    def getRoundedOffset(self, int: int) -> 'TimeOffset':
+        """
+            Round to specified accuracy.
+        
+            For simplicity of implementation, the tiebreaking rule applied here is to round half towards positive infinity. This
+            implies that rounding to 3 fraction digits an offset of exactly 2.0025s implies adding 0.0005s so the rounded value
+            becomes 2.003s, whereas rounding to 3 fraction digits an offset of exactly -2.0025s also implies adding 0.0005s so the
+            rounded value becomes -2.002s.
+        
+            Parameters:
+                fractionDigits (int): the number of decimal digits after the decimal point in the seconds number
+        
+            Returns:
+                rounded time offset
+        
+            Since:
+                13.0.3
+        
+        
+        """
+        ...
     def getRoundedTime(self, timeUnit: java.util.concurrent.TimeUnit) -> int:
         """
             Get the time in some unit.
@@ -1835,6 +1856,16 @@ class TimeOffset(java.lang.Comparable['TimeOffset'], java.io.Serializable):
         
             Returns:
                 time as a single double
+        
+        
+        """
+        ...
+    def toString(self) -> str:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -3743,8 +3774,7 @@ class AbsoluteDate(TimeOffset, TimeStamped, TimeShiftable['AbsoluteDate'], java.
             This method uses the :meth:`~org.orekit.data.DataContext.getDefault`.
         
             Overrides:
-                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.orekit.time.TimeOffset.toString` in class :class:`~org.orekit.time.TimeOffset`
         
             Returns:
                 a string representation of the instance, in ISO-8601 format if UTC is available from the default data context.

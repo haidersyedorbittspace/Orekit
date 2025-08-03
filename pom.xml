@@ -5,8 +5,8 @@
   <version>0.0.1-SNAPSHOT</version>
   <properties>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-      <orekit.version>13.0.2</orekit.version>
-      <rugged.version>4.0-SNAPSHOT</rugged.version>
+      <orekit.version>13.0.3</orekit.version>
+      <rugged.version>4.0</rugged.version>
       <hipparchus.version>4.0.1</hipparchus.version>
   </properties>
   <repositories>
@@ -20,7 +20,7 @@
       <id>orekit-snapshots</id>
       <url>https://packages.orekit.org/repository/maven-snapshots/</url>
       <releases><enabled>false</enabled></releases>
-      <snapshots><enabled>true</enabled></snapshots>
+      <snapshots><enabled>false</enabled></snapshots>
     </repository>
   </repositories>
   <build>

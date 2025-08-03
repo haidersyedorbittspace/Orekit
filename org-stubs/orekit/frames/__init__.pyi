@@ -32,6 +32,91 @@ class AbstractEopLoader(org.orekit.data.AbstractSelfFeedingLoader):
     """
     def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, supplier: typing.Union[java.util.function.Supplier[org.orekit.time.TimeScale], typing.Callable[[], org.orekit.time.TimeScale]]): ...
 
+class CachedTransformProvider:
+    """
+    public class CachedTransformProvider extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Thread-safe cached provider for frame transforms.
+    
+        This provider is based on a thread-safe Least Recently Used cache using date as it access key, hence saving computation
+        time on transform building.
+    
+        This class is thread-safe.
+    
+        Since:
+            13.0.3
+    """
+    def __init__(self, frame: 'Frame', frame2: 'Frame', function: typing.Union[java.util.function.Function[org.orekit.time.AbsoluteDate, 'Transform'], typing.Callable[[org.orekit.time.AbsoluteDate], 'Transform']], function2: typing.Union[java.util.function.Function[org.orekit.time.AbsoluteDate, 'KinematicTransform'], typing.Callable[[org.orekit.time.AbsoluteDate], 'KinematicTransform']], function3: typing.Union[java.util.function.Function[org.orekit.time.AbsoluteDate, 'StaticTransform'], typing.Callable[[org.orekit.time.AbsoluteDate], 'StaticTransform']], int: int): ...
+    def getCacheSize(self) -> int:
+        """
+            Get the nmber of transforms kept in the date-based cache.
+        
+            Returns:
+                nmber of transforms kept in the date-based cache
+        
+        
+        """
+        ...
+    def getDestination(self) -> 'Frame':
+        """
+            Get destination frame.
+        
+            Returns:
+                destination frame
+        
+        
+        """
+        ...
+    def getKinematicTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'KinematicTransform':
+        """
+            Get the :class:`~org.orekit.frames.Transform` corresponding to specified date.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                transform at specified date
+        
+        
+        """
+        ...
+    def getOrigin(self) -> 'Frame':
+        """
+            Get origin frame.
+        
+            Returns:
+                origin frame
+        
+        
+        """
+        ...
+    def getStaticTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'StaticTransform':
+        """
+            Get the :class:`~org.orekit.frames.Transform` corresponding to specified date.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                transform at specified date
+        
+        
+        """
+        ...
+    def getTransform(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'Transform':
+        """
+            Get the :class:`~org.orekit.frames.Transform` corresponding to specified date.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+        
+            Returns:
+                transform at specified date
+        
+        
+        """
+        ...
+
 class EOPEntry(org.orekit.time.TimeStamped, java.io.Serializable):
     """
     public class EOPEntry extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
@@ -609,6 +694,56 @@ class EopHistoryLoader:
         def newFinalsXmlParser(iERSConventions: org.orekit.utils.IERSConventions, itrfVersionProvider: typing.Union['ItrfVersionProvider', typing.Callable], timeScales: org.orekit.time.TimeScales) -> 'EopHistoryLoader.Parser': ...
         def parse(self, inputStream: java.io.InputStream, string: str) -> java.util.Collection[EOPEntry]: ...
 
+_FieldCachedTransformProvider__T = typing.TypeVar('_FieldCachedTransformProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldCachedTransformProvider(typing.Generic[_FieldCachedTransformProvider__T]):
+    """
+    public class FieldCachedTransformProvider<T extends :class:`~org.orekit.frames.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Thread-safe cached provider for frame transforms.
+    
+        This provider is based on a thread-safe Least Recently Used cache using date as it access key, hence saving computation
+        time on transform building.
+    
+        This class is thread-safe.
+    
+        Since:
+            13.0.3
+    """
+    def __init__(self, frame: 'Frame', frame2: 'Frame', function: typing.Union[java.util.function.Function[org.orekit.time.FieldAbsoluteDate[_FieldCachedTransformProvider__T], 'FieldTransform'[_FieldCachedTransformProvider__T]], typing.Callable[[org.orekit.time.FieldAbsoluteDate[_FieldCachedTransformProvider__T]], 'FieldTransform'[_FieldCachedTransformProvider__T]]], function2: typing.Union[java.util.function.Function[org.orekit.time.FieldAbsoluteDate[_FieldCachedTransformProvider__T], 'FieldKinematicTransform'[_FieldCachedTransformProvider__T]], typing.Callable[[org.orekit.time.FieldAbsoluteDate[_FieldCachedTransformProvider__T]], 'FieldKinematicTransform'[_FieldCachedTransformProvider__T]]], function3: typing.Union[java.util.function.Function[org.orekit.time.FieldAbsoluteDate[_FieldCachedTransformProvider__T], 'FieldStaticTransform'[_FieldCachedTransformProvider__T]], typing.Callable[[org.orekit.time.FieldAbsoluteDate[_FieldCachedTransformProvider__T]], 'FieldStaticTransform'[_FieldCachedTransformProvider__T]]], int: int): ...
+    def getCacheSize(self) -> int:
+        """
+            Get the nmber of transforms kept in the date-based cache.
+        
+            Returns:
+                nmber of transforms kept in the date-based cache
+        
+        
+        """
+        ...
+    def getDestination(self) -> 'Frame':
+        """
+            Get destination frame.
+        
+            Returns:
+                destination frame
+        
+        
+        """
+        ...
+    def getKinematicTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCachedTransformProvider__T]) -> 'FieldKinematicTransform'[_FieldCachedTransformProvider__T]: ...
+    def getOrigin(self) -> 'Frame':
+        """
+            Get origin frame.
+        
+            Returns:
+                origin frame
+        
+        
+        """
+        ...
+    def getStaticTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCachedTransformProvider__T]) -> 'FieldStaticTransform'[_FieldCachedTransformProvider__T]: ...
+    def getTransform(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldCachedTransformProvider__T]) -> 'FieldTransform'[_FieldCachedTransformProvider__T]: ...
+
 _FieldPoleCorrection__T = typing.TypeVar('_FieldPoleCorrection__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldPoleCorrection(typing.Generic[_FieldPoleCorrection__T]):
     """
@@ -975,6 +1110,19 @@ class Frame:
         
         """
         ...
+    def getPeer(self) -> 'Frame':
+        """
+            Get the peer associated to this frame.
+        
+            Returns:
+                peer associated with this frame, null if not peered at all
+        
+            Since:
+                13.0.3
+        
+        
+        """
+        ...
     @staticmethod
     def getRoot() -> 'Frame':
         """
@@ -1056,7 +1204,7 @@ class Frame:
         
             Parameters:
                 destination (:class:`~org.orekit.frames.Frame`): destination frame to which we want to transform vectors
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): the date (*must* be non-null, which is a more stringent condition * than in
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): the date (*must* be non-null, which is a more stringent condition than in
                     :meth:`~org.orekit.frames.Frame.getTransformTo`)
         
             Returns:
@@ -1072,7 +1220,7 @@ class Frame:
         
             Parameters:
                 destination (:class:`~org.orekit.frames.Frame`): destination frame to which we want to transform vectors
-                date (:class:`~org.orekit.time.AbsoluteDate`): the date (can be null if it is sure than no date dependent frame is used)
+                date (:class:`~org.orekit.time.AbsoluteDate`): the date (can be null if it is certain that no date dependent frame is used)
         
             Returns:
                 transform from the instance to the destination frame
@@ -1102,6 +1250,29 @@ class Frame:
         
             Returns:
                 true if frame is pseudo-inertial
+        
+        
+        """
+        ...
+    def setPeerCaching(self, frame: 'Frame', int: int) -> None:
+        """
+            Associate this frame with a peer, caching transforms.
+        
+            The cache is a LRU cache (Least Recently Used), so entries remain in the cache if they are used frequently, and only
+            older entries that have not been accessed for a while will be expunged.
+        
+            If a peer was already associated with this frame, it will be overridden.
+        
+            Peering is unidirectional, i.e. if frameA is peered with frameB, then frameB may be peered with another frameC or no
+            frame at all. This allows several frames to be peered with a pivot one (typically Earth frame and many topocentric
+            frames all peered with one inertial frame).
+        
+            Parameters:
+                peer (:class:`~org.orekit.frames.Frame`): peer frame
+                cacheSize (int): number of transforms kept in the date-based cache
+        
+            Since:
+                13.0.3
         
         
         """
@@ -5766,6 +5937,7 @@ class __module_protocol__(Protocol):
     AbstractEopLoader: typing.Type[AbstractEopLoader]
     AbstractFrames: typing.Type[AbstractFrames]
     CR3BPRotatingFrame: typing.Type[CR3BPRotatingFrame]
+    CachedTransformProvider: typing.Type[CachedTransformProvider]
     EOPBasedTransformProvider: typing.Type[EOPBasedTransformProvider]
     EOPEntry: typing.Type[EOPEntry]
     EOPFittedModel: typing.Type[EOPFittedModel]
@@ -5774,6 +5946,7 @@ class __module_protocol__(Protocol):
     EclipticProvider: typing.Type[EclipticProvider]
     EopHistoryLoader: typing.Type[EopHistoryLoader]
     FactoryManagedFrame: typing.Type[FactoryManagedFrame]
+    FieldCachedTransformProvider: typing.Type[FieldCachedTransformProvider]
     FieldKinematicTransform: typing.Type[FieldKinematicTransform]
     FieldPoleCorrection: typing.Type[FieldPoleCorrection]
     FieldStaticTransform: typing.Type[FieldStaticTransform]

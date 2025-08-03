@@ -517,11 +517,6 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         
         """
         ...
-    @typing.overload
-    def nextDouble(self, double: float) -> float: ...
-    @typing.overload
-    def nextDouble(self, double: float, double2: float) -> float: ...
-    @typing.overload
     def nextDouble(self) -> float:
         """
             Returns the next pseudorandom, uniformly distributed :code:`double` value between :code:`0.0` and :code:`1.0` from this
@@ -544,11 +539,6 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         
         """
         ...
-    @typing.overload
-    def nextFloat(self, float: float) -> float: ...
-    @typing.overload
-    def nextFloat(self, float: float, float2: float) -> float: ...
-    @typing.overload
     def nextFloat(self) -> float:
         """
             Returns the next pseudorandom, uniformly distributed :code:`float` value between :code:`0.0` and :code:`1.0` from this
@@ -571,9 +561,6 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         
         """
         ...
-    @typing.overload
-    def nextGaussian(self, double: float, double2: float) -> float: ...
-    @typing.overload
     def nextGaussian(self) -> float:
         """
             Returns the next pseudorandom, Gaussian ("normally") distributed :code:`double` value with mean :code:`0.0` and standard
@@ -597,8 +584,6 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         
         """
         ...
-    @typing.overload
-    def nextInt(self, int: int, int2: int) -> int: ...
     @typing.overload
     def nextInt(self) -> int:
         """
@@ -648,8 +633,6 @@ class RandomAdaptor(java.util.Random, RandomGenerator):
         
         """
         ...
-    @typing.overload
-    def nextLong(self, long: int, long2: int) -> int: ...
     @typing.overload
     def nextLong(self) -> int:
         """

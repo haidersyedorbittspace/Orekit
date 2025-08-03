@@ -7,7 +7,7 @@ allow-direct-references = true
 
 [project]
 name = "orekit_jpype"
-version = "13.0.3.0"
+version = "13.0.3.1"
 description = "A space dynamics library. This package is a jpype wrapping of the original orekit java code."
 readme = "README.md"
 authors = [{name = "Petrus Hyvönen", email = "petrus.hyvonen@gmail.com"}]
@@ -29,7 +29,7 @@ classifiers = [
 
 dependencies = [
     'Jpype1==1.6.0',
-    'numpy'
+    'numpy<2.3'  # issue with 2D arrays, https://github.com/jpype-project/jpype/issues/1307
 ]
 
 [project.urls]
