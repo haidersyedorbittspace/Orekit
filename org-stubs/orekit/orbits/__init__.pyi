@@ -1253,6 +1253,10 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
         
         """
         ...
+    @typing.overload
+    def getVelocity(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldOrbit__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldOrbit__T]: ...
+    @typing.overload
+    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldOrbit__T]: ...
     def hasNonKeplerianAcceleration(self) -> bool:
         """
             Check if orbit includes non-Keplerian rates.
@@ -2235,6 +2239,25 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
             Returns:
                 orbit type
+        
+        
+        """
+        ...
+    @typing.overload
+    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    @typing.overload
+    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the velocity in definition frame.
+        
+            Returns:
+                velocity in the definition frame
+        
+            Since:
+                13.1
+        
+            Also see:
+                :meth:`~org.orekit.orbits.Orbit.getPVCoordinates`
         
         
         """

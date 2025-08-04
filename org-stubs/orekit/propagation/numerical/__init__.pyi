@@ -603,7 +603,8 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             (:meth:`~org.orekit.propagation.numerical.NumericalPropagator.setOrbitType`),
           - the :class:`~org.orekit.orbits.PositionAngleType` of position angle to be used in orbital parameters to be used for
             propagation where it is relevant (:meth:`~org.orekit.propagation.numerical.NumericalPropagator.setPositionAngleType`),
-          - whether :class:`~org.orekit.propagation.MatricesHarvester` should be propagated along with orbital state
+          - whether :class:`~org.orekit.propagation.MatricesHarvester` (with the option to include mass if a 7x7 initial matrix is
+            passed) should be propagated along with orbital state
             (:meth:`~org.orekit.propagation.AbstractPropagator.setupMatricesComputation`),
           - whether :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider` should be propagated along with
             orbital state
@@ -697,6 +698,17 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             Also see:
                 :meth:`~org.orekit.propagation.numerical.NumericalPropagator.removeForceModels`,
                 :meth:`~org.orekit.propagation.numerical.NumericalPropagator.setMu`
+        
+        
+        """
+        ...
+    def clearMatricesComputation(self) -> None:
+        """
+            Erases the internal matrices harvester.
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.AbstractPropagator.clearMatricesComputation` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
         
         
         """

@@ -262,6 +262,18 @@ class AbstractAnalyticalPropagator(org.orekit.propagation.AbstractPropagator):
         
         """
         ...
+    def clearMatricesComputation(self) -> None:
+        """
+            Description copied from class: :meth:`~org.orekit.propagation.AbstractPropagator.clearMatricesComputation`
+            Erases the internal matrices harvester.
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.AbstractPropagator.clearMatricesComputation` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
+        
+        
+        """
+        ...
     def getEphemerisGenerator(self) -> org.orekit.propagation.EphemerisGenerator:
         """
             Set up an ephemeris generator that will monitor the propagation for building an ephemeris from it once completed.
@@ -557,12 +569,12 @@ class AggregateBoundedPropagator(AbstractAnalyticalPropagator, org.orekit.propag
         ...
     def getMaxDate(self) -> org.orekit.time.AbsoluteDate:
         """
-            Description copied from interface: :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate`
+            Description copied from interface: :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMaxDate`
             Get the last date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMaxDate` in
+                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
         
             Returns:
                 the last date of the range
@@ -572,12 +584,12 @@ class AggregateBoundedPropagator(AbstractAnalyticalPropagator, org.orekit.propag
         ...
     def getMinDate(self) -> org.orekit.time.AbsoluteDate:
         """
-            Description copied from interface: :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate`
+            Description copied from interface: :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMinDate`
             Get the first date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMinDate` in
+                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
         
             Returns:
                 the first date of the range
@@ -1458,8 +1470,8 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
             Get the last date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMaxDate` in
+                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
         
             Returns:
                 the last date of the range
@@ -1472,8 +1484,8 @@ class Ephemeris(AbstractAnalyticalPropagator, org.orekit.propagation.BoundedProp
             Get the first date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMinDate` in
+                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
         
             Returns:
                 the first date of the range

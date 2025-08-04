@@ -1168,6 +1168,24 @@ class BoundedAttitudeProvider(AttitudeProvider):
         
         """
         ...
+    @staticmethod
+    def of(attitudeProvider: AttitudeProvider, timeInterval: org.orekit.time.TimeInterval) -> 'BoundedAttitudeProvider':
+        """
+            Creates a bounded provider given a time interval and a standard attitude provider, with the same outputs.
+        
+            Parameters:
+                attitudeProvider (:class:`~org.orekit.attitudes.AttitudeProvider`): provider to be bounded
+                interval (:class:`~org.orekit.time.TimeInterval`): time interval
+        
+            Returns:
+                an instance of the interface
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
 
 class CelestialBodyPointed(AttitudeProvider):
     """

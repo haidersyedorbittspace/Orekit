@@ -242,7 +242,7 @@ class OpmParserTest(unittest.TestCase):
         assert AbsoluteDate(2000, 6, 5, 18, 59, 21, TimeScalesFactory.getUTC()) == file.getManeuvers().get(1).getEpochIgnition()
         assert 0.0 == file.getManeuver(1).getDuration()
         assert -1.469 == file.getManeuver(1).getDeltaMass()
-        assert LOFType.QSW == file.getManeuver(1).getReferenceFrame().asOrbitRelativeFrame().getLofType()
+        assert LOFType.QSW_INERTIAL == file.getManeuver(1).getReferenceFrame().asOrbitRelativeFrame().getLofType()
         assert file.getManeuver(1).getReferenceFrame().asFrame() is None
         assert file.getManeuver(1).getReferenceFrame().asCelestialBodyFrame() is None
         self.assertAlmostEqual(0.0, Vector3D(1.015, -1.873, 0.0).distance(file.getManeuver(1).getDV()))
