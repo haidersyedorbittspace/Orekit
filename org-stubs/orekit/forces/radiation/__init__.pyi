@@ -216,8 +216,8 @@ class KnockeRediffusedForceModel(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
-                attitude
+                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
+                dependency on attitude
         
         
         """
@@ -313,8 +313,8 @@ class RadiationForceModel(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
-                attitude
+                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
+                dependency on attitude
         
         
         """
@@ -833,24 +833,6 @@ class RadiationPressureModel(RadiationForceModel):
         
         """
         ...
-    def dependsOnPositionOnly(self) -> bool:
-        """
-            Check if force model depends on position only at a given, fixed date.
-        
-            Specified by:
-                :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
-        
-            Specified by:
-                :meth:`~org.orekit.forces.radiation.RadiationForceModel.dependsOnPositionOnly` in
-                interface :class:`~org.orekit.forces.radiation.RadiationForceModel`
-        
-            Returns:
-                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
-                attitude
-        
-        
-        """
-        ...
     @typing.overload
     def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
     @typing.overload
@@ -1088,17 +1070,6 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
         
             Returns:
                 acceleration in same frame as state
-        
-        """
-        ...
-    def dependsOnPositionOnly(self) -> bool:
-        """
-            Check if force model depends on position only at a given, fixed date.
-        
-            Returns:
-                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
-                attitude
-        
         
         """
         ...

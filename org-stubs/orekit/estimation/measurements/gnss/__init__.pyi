@@ -93,6 +93,19 @@ class AbstractWindUp(org.orekit.estimation.measurements.EstimationModifier[_Abst
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_AbstractWindUp__T]) -> None: ...
+    def setAngularWindUp(self, double: float) -> None:
+        """
+            Set cached value of angular wind-up.
+        
+            Parameters:
+                angularWindUp (double): angular wind-up value
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
 
 class AmbiguityAcceptance:
     """

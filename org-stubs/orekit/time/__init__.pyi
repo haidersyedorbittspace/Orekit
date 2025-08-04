@@ -852,7 +852,28 @@ class FieldTimeStamped(typing.Generic[_FieldTimeStamped__T]):
             :class:`~org.orekit.time.AbsoluteDate`, :class:`~org.orekit.time.ChronologicalComparator`,
             :class:`~org.orekit.utils.TimeStampedCache`
     """
-    def durationFrom(self, fieldTimeStamped: typing.Union['FieldTimeStamped'[_FieldTimeStamped__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> _FieldTimeStamped__T: ...
+    @typing.overload
+    def durationFrom(self, fieldTimeStamped: typing.Union['FieldTimeStamped'[_FieldTimeStamped__T], typing.Callable[[], 'FieldAbsoluteDate'[org.hipparchus.CalculusFieldElement]]]) -> _FieldTimeStamped__T:
+        """
+            Compute the physically elapsed duration between two instants.
+        
+            Parameters:
+                timeStamped (:class:`~org.orekit.time.TimeStamped`): instant to subtract from the instance
+        
+            Returns:
+                offset in seconds between the two instants (positive if the instance is posterior to the argument)
+        
+            Since:
+                131
+        
+            Also see:
+                :meth:`~org.orekit.time.FieldAbsoluteDate.durationFrom`
+        
+        
+        """
+        ...
+    @typing.overload
+    def durationFrom(self, timeStamped: typing.Union['TimeStamped', typing.Callable]) -> _FieldTimeStamped__T: ...
     def getDate(self) -> 'FieldAbsoluteDate'[_FieldTimeStamped__T]: ...
 
 class Month(java.lang.Enum['Month']):
@@ -1434,6 +1455,101 @@ class TimeInterpolator(typing.Generic[_TimeInterpolator__T]):
     def interpolate(self, absoluteDate: 'AbsoluteDate', collection: typing.Union[java.util.Collection[_TimeInterpolator__T], typing.Sequence[_TimeInterpolator__T], typing.Set[_TimeInterpolator__T]]) -> _TimeInterpolator__T: ...
     @typing.overload
     def interpolate(self, absoluteDate: 'AbsoluteDate', stream: java.util.stream.Stream[_TimeInterpolator__T]) -> _TimeInterpolator__T: ...
+
+class TimeInterval:
+    """
+    public interface TimeInterval
+    
+        Interface representing a closed time interval i.e. [a, b], possibly of infinite length.
+    
+        Since:
+            13.1
+    
+        Also see:
+            :class:`~org.orekit.time.AbsoluteDate`
+    """
+    @typing.overload
+    def contains(self, timeInterval: 'TimeInterval') -> bool:
+        """
+            Method returning true if and only if the dated input is contained within the closed interval.
+        
+            Parameters:
+                timeStamped (:class:`~org.orekit.time.TimeStamped`): time stamped object
+        
+            Returns:
+                boolean on inclusion
+        
+            Method returning true if and only if input (also a closed time interval) contains the instance.
+        
+            Parameters:
+                interval (:class:`~org.orekit.time.TimeInterval`): time interval
+        
+            Returns:
+                boolean on inclusion
+        
+        
+        """
+        ...
+    @typing.overload
+    def contains(self, timeStamped: typing.Union['TimeStamped', typing.Callable]) -> bool: ...
+    def duration(self) -> float:
+        """
+            Computes the interval length in seconds.
+        
+            Returns:
+                duration
+        
+        
+        """
+        ...
+    def getEndDate(self) -> 'AbsoluteDate':
+        """
+            Getter for the right end of the interval.
+        
+            Returns:
+                right end
+        
+        
+        """
+        ...
+    def getStartDate(self) -> 'AbsoluteDate':
+        """
+            Getter for the left end of the interval.
+        
+            Returns:
+                left end
+        
+        
+        """
+        ...
+    def intersects(self, timeInterval: 'TimeInterval') -> bool:
+        """
+            Method returning true if and only if input (also a closed time interval) intersects the instance.
+        
+            Parameters:
+                interval (:class:`~org.orekit.time.TimeInterval`): time interval
+        
+            Returns:
+                boolean on intersection
+        
+        
+        """
+        ...
+    @staticmethod
+    def of(absoluteDate: 'AbsoluteDate', absoluteDate2: 'AbsoluteDate') -> 'TimeInterval':
+        """
+            Create instance from two dates in arbitrary order.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): date
+                otherDate (:class:`~org.orekit.time.AbsoluteDate`): other date
+        
+            Returns:
+                time interval
+        
+        
+        """
+        ...
 
 class TimeOffset(java.lang.Comparable['TimeOffset'], java.io.Serializable):
     """
@@ -6027,7 +6143,10 @@ class TimeStampedDouble(TimeStamped):
         Also see:
             :class:`~org.orekit.time.AbsoluteDate`
     """
+    @typing.overload
     def __init__(self, double: float, absoluteDate: AbsoluteDate): ...
+    @typing.overload
+    def __init__(self, absoluteDate: AbsoluteDate, double: float): ...
     def getDate(self) -> AbsoluteDate:
         """
             Get the date.
@@ -6047,6 +6166,16 @@ class TimeStampedDouble(TimeStamped):
         
             Returns:
                 value
+        
+        
+        """
+        ...
+    def toString(self) -> str:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -7055,6 +7184,8 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
         """
         ...
     @typing.overload
+    def durationFrom(self, timeStamped: typing.Union[TimeStamped, typing.Callable]) -> _FieldAbsoluteDate__T: ...
+    @typing.overload
     def durationFrom(self, absoluteDate: AbsoluteDate) -> _FieldAbsoluteDate__T: ...
     @typing.overload
     def durationFrom(self, absoluteDate: AbsoluteDate, timeUnit: java.util.concurrent.TimeUnit) -> _FieldAbsoluteDate__T: ...
@@ -7074,7 +7205,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
                 other (:class:`~org.orekit.time.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): other date
         
             Returns:
-                true if the instance and the other date refer to the same instant
+                true if the instance and the other date refer to the same instant with same Field and addendum
         
         
         """
@@ -7476,6 +7607,7 @@ class FieldAbsoluteDate(FieldTimeStamped[_FieldAbsoluteDate__T], FieldTimeShifta
         
         """
         ...
+    def toFUD1Field(self) -> 'FieldAbsoluteDate'[org.hipparchus.analysis.differentiation.FieldUnivariateDerivative1[_FieldAbsoluteDate__T]]: ...
     def toFUD2Field(self) -> 'FieldAbsoluteDate'[org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2[_FieldAbsoluteDate__T]]: ...
     @typing.overload
     def toInstant(self) -> java.time.Instant:
@@ -8036,13 +8168,25 @@ class TimeStampedDoubleAndDerivative(TimeStampedDouble):
         Since:
             12.1
     """
+    @typing.overload
     def __init__(self, double: float, double2: float, absoluteDate: AbsoluteDate): ...
+    @typing.overload
+    def __init__(self, absoluteDate: AbsoluteDate, double: float, double2: float): ...
     def getDerivative(self) -> float:
         """
             Get time derivative.
         
             Returns:
-                time derivztive
+                time derivative
+        
+        
+        """
+        ...
+    def toString(self) -> str:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.time.TimeStampedDouble.toString` in class :class:`~org.orekit.time.TimeStampedDouble`
         
         
         """
@@ -8159,6 +8303,7 @@ class __module_protocol__(Protocol):
     TTScale: typing.Type[TTScale]
     TimeComponents: typing.Type[TimeComponents]
     TimeInterpolator: typing.Type[TimeInterpolator]
+    TimeInterval: typing.Type[TimeInterval]
     TimeOffset: typing.Type[TimeOffset]
     TimeScalarFunction: typing.Type[TimeScalarFunction]
     TimeScale: typing.Type[TimeScale]

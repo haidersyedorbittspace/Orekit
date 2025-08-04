@@ -235,12 +235,12 @@ class EphemerisSegmentPropagator(org.orekit.propagation.analytical.AbstractAnaly
         ...
     def getMaxDate(self) -> org.orekit.time.AbsoluteDate:
         """
-            Description copied from interface: :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate`
+            Description copied from interface: :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMaxDate`
             Get the last date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMaxDate` in
+                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
         
             Returns:
                 the last date of the range
@@ -250,12 +250,12 @@ class EphemerisSegmentPropagator(org.orekit.propagation.analytical.AbstractAnaly
         ...
     def getMinDate(self) -> org.orekit.time.AbsoluteDate:
         """
-            Description copied from interface: :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate`
+            Description copied from interface: :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMinDate`
             Get the first date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMinDate` in
+                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
         
             Returns:
                 the first date of the range

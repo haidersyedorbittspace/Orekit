@@ -372,8 +372,8 @@ class Maneuver(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
-                attitude
+                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
+                dependency on attitude
         
         
         """
@@ -450,6 +450,42 @@ class Maneuver(org.orekit.forces.ForceModel):
         
             Returns:
                 maneuver triggers' parameters
+        
+        
+        """
+        ...
+    _getMassDerivative_1__T = typing.TypeVar('_getMassDerivative_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getMassDerivative(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
+        """
+            Compute the mass rate. Zero by default.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.getMassDerivative` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
+                parameters (double[]): values of the force model parameters at state date
+        
+            Returns:
+                mass rate (kg/s)
+        
+        """
+        ...
+    @typing.overload
+    def getMassDerivative(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMassDerivative_1__T], tArray: typing.Union[typing.List[_getMassDerivative_1__T], jpype.JArray]) -> _getMassDerivative_1__T:
+        """
+            Compute the mass rate. Zero by default.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.getMassDerivative` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
+                parameters (T[]): values of the force model parameters at state date
+        
+            Returns:
+                mass rate (kg/s)
         
         
         """

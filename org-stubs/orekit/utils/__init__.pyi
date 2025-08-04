@@ -1707,6 +1707,27 @@ class DataDictionary(java.io.Serializable):
         def scaledIncrement(self, double: float, entry: 'DoubleArrayDictionary.Entry') -> None: ...
         def zero(self) -> None: ...
 
+class DerivativeStateUtils:
+    """
+    public class DerivativeStateUtils extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Utility class used to convert state vectors in Taylor differential algebra.
+    
+        Since:
+            13.1
+    
+        Also see:
+            :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.Gradient?is`
+    """
+    @staticmethod
+    def buildAbsolutePVGradient(gradientField: org.hipparchus.analysis.differentiation.GradientField, absolutePVCoordinates: 'AbsolutePVCoordinates') -> 'FieldAbsolutePVCoordinates'[org.hipparchus.analysis.differentiation.Gradient]: ...
+    @staticmethod
+    def buildOrbitGradient(gradientField: org.hipparchus.analysis.differentiation.GradientField, orbit: org.orekit.orbits.Orbit) -> org.orekit.orbits.FieldOrbit[org.hipparchus.analysis.differentiation.Gradient]: ...
+    @staticmethod
+    def buildSpacecraftStateGradient(gradientField: org.hipparchus.analysis.differentiation.GradientField, spacecraftState: org.orekit.propagation.SpacecraftState, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
+    @staticmethod
+    def buildSpacecraftStateTransitionGradient(spacecraftState: org.orekit.propagation.SpacecraftState, realMatrix: org.hipparchus.linear.RealMatrix, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
+
 class Differentiation:
     """
     public class Differentiation extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
@@ -1911,6 +1932,61 @@ class ElevationMask(java.io.Serializable):
         
             Returns:
                 elevation angle (rad)
+        
+        
+        """
+        ...
+
+class ExpungePolicy(java.lang.Enum['ExpungePolicy']):
+    """
+    public enum ExpungePolicy extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.utils.ExpungePolicy`>
+    
+        Expunge policy to apply when a :class:`~org.orekit.utils.TimeSpanMap` exceeds its capacity.
+    
+        Since:
+            13.1
+    """
+    EXPUNGE_EARLIEST: typing.ClassVar['ExpungePolicy'] = ...
+    EXPUNGE_LATEST: typing.ClassVar['ExpungePolicy'] = ...
+    EXPUNGE_FARTHEST: typing.ClassVar['ExpungePolicy'] = ...
+    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
+    @typing.overload
+    @staticmethod
+    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+    @typing.overload
+    @staticmethod
+    def valueOf(string: str) -> 'ExpungePolicy':
+        """
+            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
+            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
+        
+            Parameters:
+                name (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+        
+            Returns:
+                the enum constant with the specified name
+        
+            Raises:
+                :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+        
+        
+        """
+        ...
+    @staticmethod
+    def values() -> typing.MutableSequence['ExpungePolicy']:
+        """
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (ExpungePolicy c : ExpungePolicy.values())
+                System.out.println(c);
+            
+        
+            Returns:
+                an array containing the constants of this enum type, in the order they are declared
         
         
         """
@@ -2588,6 +2664,7 @@ class FieldPVCoordinatesProvider(typing.Generic[_FieldPVCoordinatesProvider__T])
     """
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> 'TimeStampedFieldPVCoordinates'[_FieldPVCoordinatesProvider__T]: ...
     def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldPVCoordinatesProvider__T]: ...
+    def getVelocity(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldPVCoordinatesProvider__T]: ...
 
 class FieldSortedListTrimmer:
     """
@@ -2631,29 +2708,123 @@ class FieldSortedListTrimmer:
         """
         ...
 
+_FieldTimeSpanMap__Span__S = typing.TypeVar('_FieldTimeSpanMap__Span__S')  # <S>
+_FieldTimeSpanMap__Span__F = typing.TypeVar('_FieldTimeSpanMap__Span__F', bound=org.hipparchus.CalculusFieldElement)  # <F>
 _FieldTimeSpanMap__Transition__S = typing.TypeVar('_FieldTimeSpanMap__Transition__S')  # <S>
-_FieldTimeSpanMap__Transition__D = typing.TypeVar('_FieldTimeSpanMap__Transition__D', bound=org.hipparchus.CalculusFieldElement)  # <D>
+_FieldTimeSpanMap__Transition__F = typing.TypeVar('_FieldTimeSpanMap__Transition__F', bound=org.hipparchus.CalculusFieldElement)  # <F>
 _FieldTimeSpanMap__T = typing.TypeVar('_FieldTimeSpanMap__T')  # <T>
-_FieldTimeSpanMap__D = typing.TypeVar('_FieldTimeSpanMap__D', bound=org.hipparchus.CalculusFieldElement)  # <D>
-class FieldTimeSpanMap(typing.Generic[_FieldTimeSpanMap__T, _FieldTimeSpanMap__D]):
+_FieldTimeSpanMap__F = typing.TypeVar('_FieldTimeSpanMap__F', bound=org.hipparchus.CalculusFieldElement)  # <F>
+class FieldTimeSpanMap(typing.Generic[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]):
     """
-    public class FieldTimeSpanMap<T, D extends :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<D>> extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldTimeSpanMap<T, F extends :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<F>> extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Container for objects that apply to spans of time.
+    
+        Time span maps can be seen either as an ordered collection of :class:`~org.orekit.utils.FieldTimeSpanMap.Span` or as an
+        ordered collection of :class:`~org.orekit.utils.FieldTimeSpanMap.Transition`. Both views are dual one to each other. A
+        time span extends from one transition to the next one, and a transition separates one time span from the next one. Each
+        time span contains one entry that is valid during the time span; this entry may be null if nothing is valid during this
+        time span.
+    
+        Typical uses of :class:`~org.orekit.utils.FieldTimeSpanMap` are to hold piecewise data, like for example an orbit count
+        that changes at ascending nodes (in which case the entry would be an
+        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`), or a visibility status
+        between several objects (in which case the entry would be a
+        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Boolean?is`), or a drag coefficient that is
+        expected to be estimated daily or three-hourly.
+    
+        Time span maps are built progressively. At first, they contain one :class:`~org.orekit.utils.FieldTimeSpanMap.Span` only
+        whose validity extends from past infinity to future infinity. Then new entries are added one at a time, associated with
+        transition dates, in order to build up the complete map. The transition dates can be either the start of validity (when
+        calling :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidAfter`), or the end of the validity (when calling
+        :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBefore`). Entries are often added at one end only (and mainly in
+        chronological order), but this is not required. It is possible for example to first set up a map that covers a large
+        range (say one day), and then to insert intermediate dates using for example propagation and event detectors to carve
+        out some parts. This is akin to the way Binary Space Partitioning Trees work.
+    
+        Since 13.1, this class is thread-safe
     
         Since:
             7.1
     """
-    def __init__(self, t: _FieldTimeSpanMap__T, field: org.hipparchus.Field[_FieldTimeSpanMap__D]): ...
-    def addValidAfter(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__D]) -> None: ...
-    def addValidBefore(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__D]) -> None: ...
-    def get(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__D]) -> _FieldTimeSpanMap__T: ...
-    def getTransitions(self) -> java.util.SortedSet['FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__D]]: ...
-    class Transition(org.orekit.time.TimeStamped, typing.Generic[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__D]):
-        def getAbsoluteDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Transition__D]: ...
+    def __init__(self, t: _FieldTimeSpanMap__T, field: org.hipparchus.Field[_FieldTimeSpanMap__F]): ...
+    @typing.overload
+    def addValidAfter(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F], boolean: bool) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    @typing.overload
+    def addValidAfter(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> None: ...
+    @typing.overload
+    def addValidBefore(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F], boolean: bool) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    @typing.overload
+    def addValidBefore(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> None: ...
+    def addValidBetween(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    def configureExpunge(self, int: int, double: float, expungePolicy: ExpungePolicy) -> None:
+        """
+            Configure (or reconfigure) expunge policy for later additions.
+        
+            When an entry is added to the map (using either :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBefore`,
+            :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBetween`, or :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidAfter`
+            that exceeds the allowed capacity in terms of number of time spans or maximum time range between the earliest and the
+            latest transitions, then exceeding data is expunged according to the :code:`expungePolicy`.
+        
+            Note that as the policy depends on the date at which new entries are added, the policy will be enforced only for the
+            *next* calls to :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBefore`,
+            :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBetween`, and
+            :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidAfter`, it is *not* enforce immediately.
+        
+            Parameters:
+                newMaxNbSpans (int): maximum number of time spans
+                newMaxRange (double): maximum time range between the earliest and the latest transitions
+                newExpungePolicy (:class:`~org.orekit.utils.ExpungePolicy`): expunge policy to apply when capacity is exceeded
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
+    def extractRange(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> 'FieldTimeSpanMap'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    def forEach(self, consumer: typing.Union[java.util.function.Consumer[_FieldTimeSpanMap__T], typing.Callable[[_FieldTimeSpanMap__T], None]]) -> None: ...
+    def get(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> _FieldTimeSpanMap__T: ...
+    def getFirstNonNullSpan(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    def getFirstSpan(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    def getFirstTransition(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    def getLastNonNullSpan(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    def getLastSpan(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    def getLastTransition(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    def getSpan(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
+    def getSpansNumber(self) -> int:
+        """
+            Get the number of spans.
+        
+            The number of spans is always at least 1. The number of transitions is always 1 lower than the number of spans.
+        
+            Returns:
+                number of spans
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
+    def getTransitions(self) -> java.util.SortedSet['FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]]: ...
+    class Span(typing.Generic[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]):
+        def getData(self) -> _FieldTimeSpanMap__Span__S: ...
+        def getEnd(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Span__F]: ...
+        def getEndTransition(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]: ...
+        def getStart(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Span__F]: ...
+        def getStartTransition(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]: ...
+        def next(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]: ...
+        def previous(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]: ...
+    class Transition(org.orekit.time.FieldTimeStamped[_FieldTimeSpanMap__Transition__F], typing.Generic[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]):
         def getAfter(self) -> _FieldTimeSpanMap__Transition__S: ...
         def getBefore(self) -> _FieldTimeSpanMap__Transition__S: ...
-        def getDate(self) -> org.orekit.time.AbsoluteDate: ...
+        def getDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Transition__F]: ...
+        def getSpanAfter(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]: ...
+        def getSpanBefore(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]: ...
+        def next(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]: ...
+        def previous(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]: ...
+        def resetDate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Transition__F], boolean: bool) -> None: ...
 
 _FieldTimeStampedCache__T = typing.TypeVar('_FieldTimeStampedCache__T', bound=org.orekit.time.FieldTimeStamped)  # <T>
 _FieldTimeStampedCache__KK = typing.TypeVar('_FieldTimeStampedCache__KK', bound=org.hipparchus.CalculusFieldElement)  # <KK>
@@ -3980,7 +4151,7 @@ class OrekitConfiguration:
                 Orekit version
         
             Since:
-                4.0
+                13.0
         
         
         """
@@ -4253,6 +4424,23 @@ class PVCoordinatesProvider:
         
             Since:
                 12.0
+        
+        
+        """
+        ...
+    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the velocity of the body in the selected frame.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
+        
+            Returns:
+                velocity of the body (m/s)
+        
+            Since:
+                13.1
         
         
         """
@@ -5604,7 +5792,7 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
         changes at ascending nodes (in which case the entry would be an
         :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`), or a visibility status
         between several objects (in which case the entry would be a
-        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Boolean?is`) or a drag coefficient that is
+        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Boolean?is`), or a drag coefficient that is
         expected to be estimated daily or three-hourly.
     
         Time span maps are built progressively. At first, they contain one :class:`~org.orekit.utils.TimeSpanMap.Span` only
@@ -5612,7 +5800,7 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
         transition dates, in order to build up the complete map. The transition dates can be either the start of validity (when
         calling :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter`), or the end of the validity (when calling
         :meth:`~org.orekit.utils.TimeSpanMap.addValidBefore`). Entries are often added at one end only (and mainly in
-        chronological order), but this is not required. It is possible for example to first set up a map that cover a large
+        chronological order), but this is not required. It is possible for example to first set up a map that covers a large
         range (say one day), and then to insert intermediate dates using for example propagation and event detectors to carve
         out some parts. This is akin to the way Binary Space Partitioning Trees work.
     
@@ -5625,6 +5813,31 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
     def addValidAfter(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
     def addValidBefore(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
     def addValidBetween(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
+    def configureExpunge(self, int: int, double: float, expungePolicy: ExpungePolicy) -> None:
+        """
+            Configure (or reconfigure) expunge policy for later additions.
+        
+            When an entry is added to the map (using either :meth:`~org.orekit.utils.TimeSpanMap.addValidBefore`,
+            :meth:`~org.orekit.utils.TimeSpanMap.addValidBetween`, or :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter` that
+            exceeds the allowed capacity in terms of number of time spans or maximum time range between the earliest and the latest
+            transitions, then exceeding data is expunged according to the :code:`expungePolicy`.
+        
+            Note that as the policy depends on the date at which new entries are added, the policy will be enforced only for the
+            *next* calls to :meth:`~org.orekit.utils.TimeSpanMap.addValidBefore`,
+            :meth:`~org.orekit.utils.TimeSpanMap.addValidBetween`, and :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter`, it is
+            *not* enforce immediately.
+        
+            Parameters:
+                newMaxNbSpans (int): maximum number of time spans
+                newMaxRange (double): maximum time range between the earliest and the latest transitions
+                newExpungePolicy (:class:`~org.orekit.utils.ExpungePolicy`): expunge policy to apply when capacity is exceeded
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
     def extractRange(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> 'TimeSpanMap'[_TimeSpanMap__T]: ...
     def forEach(self, consumer: typing.Union[java.util.function.Consumer[_TimeSpanMap__T], typing.Callable[[_TimeSpanMap__T], None]]) -> None: ...
     def get(self, absoluteDate: org.orekit.time.AbsoluteDate) -> _TimeSpanMap__T:
@@ -5657,7 +5870,7 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
         """
             Get the number of spans.
         
-            The number of spans is always at least 1. The number of transitions is always 1 less than the number of spans.
+            The number of spans is always at least 1. The number of transitions is always 1 lower than the number of spans.
         
             Returns:
                 number of spans
@@ -6286,6 +6499,54 @@ class AggregatedPVCoordinatesProvider(PVCoordinatesProvider):
         def __init__(self): ...
         def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> 'TimeStampedPVCoordinates': ...
 
+class BoundedPVCoordinatesProvider(PVCoordinatesProvider):
+    """
+    public interface BoundedPVCoordinatesProvider extends :class:`~org.orekit.utils.PVCoordinatesProvider`
+    
+        Interface for bounded PV coordinates providers.
+    
+        Since:
+            13.1
+    
+        Also see:
+            :class:`~org.orekit.utils.PVCoordinatesProvider`
+    """
+    def getMaxDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the last date of the range.
+        
+            Returns:
+                the last date of the range
+        
+        
+        """
+        ...
+    def getMinDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Get the first date of the range.
+        
+            Returns:
+                the first date of the range
+        
+        
+        """
+        ...
+    @staticmethod
+    def of(pVCoordinatesProvider: typing.Union[PVCoordinatesProvider, typing.Callable], timeInterval: org.orekit.time.TimeInterval) -> 'BoundedPVCoordinatesProvider':
+        """
+            Bound a given coordinates provider.
+        
+            Parameters:
+                interval (:class:`~org.orekit.utils.PVCoordinatesProvider`): time interval
+                provider (:class:`~org.orekit.time.TimeInterval`): input provider
+        
+            Returns:
+                bounded provider
+        
+        
+        """
+        ...
+
 class ConstantPVCoordinatesProvider(PVCoordinatesProvider):
     """
     public class ConstantPVCoordinatesProvider extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.PVCoordinatesProvider`
@@ -6480,6 +6741,22 @@ class ExtendedPositionProvider(PVCoordinatesProvider):
         """
         ...
 
+_FieldBoundedPVCoordinatesProvider__T = typing.TypeVar('_FieldBoundedPVCoordinatesProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldBoundedPVCoordinatesProvider(FieldPVCoordinatesProvider[_FieldBoundedPVCoordinatesProvider__T], typing.Generic[_FieldBoundedPVCoordinatesProvider__T]):
+    """
+    public interface FieldBoundedPVCoordinatesProvider<T extends :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T>
+    
+        Interface for bounded, Field PV coordinates providers.
+    
+        Since:
+            13.1
+    
+        Also see:
+            :class:`~org.orekit.utils.FieldPVCoordinatesProvider`
+    """
+    def getMaxDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldBoundedPVCoordinatesProvider__T]: ...
+    def getMinDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldBoundedPVCoordinatesProvider__T]: ...
+
 _FieldShiftingPVCoordinatesProvider__T = typing.TypeVar('_FieldShiftingPVCoordinatesProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldShiftingPVCoordinatesProvider(FieldPVCoordinatesProvider[_FieldShiftingPVCoordinatesProvider__T], typing.Generic[_FieldShiftingPVCoordinatesProvider__T]):
     """
@@ -6493,6 +6770,7 @@ class FieldShiftingPVCoordinatesProvider(FieldPVCoordinatesProvider[_FieldShifti
     """
     def __init__(self, timeStampedFieldPVCoordinates: 'TimeStampedFieldPVCoordinates'[_FieldShiftingPVCoordinatesProvider__T], frame: org.orekit.frames.Frame): ...
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldShiftingPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> 'TimeStampedFieldPVCoordinates'[_FieldShiftingPVCoordinatesProvider__T]: ...
+    def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldShiftingPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldShiftingPVCoordinatesProvider__T]: ...
 
 _GenericTimeStampedCache__T = typing.TypeVar('_GenericTimeStampedCache__T', bound=org.orekit.time.TimeStamped)  # <T>
 class GenericTimeStampedCache(TimeStampedCache[_GenericTimeStampedCache__T], typing.Generic[_GenericTimeStampedCache__T]):
@@ -6933,6 +7211,24 @@ class ShiftingPVCoordinatesProvider(PVCoordinatesProvider):
         
             Returns:
                 time-stamped position/velocity of the body (m and m/s)
+        
+        
+        """
+        ...
+    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the position of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
+        
+            Returns:
+                position of the body (m and)
         
         
         """
@@ -7870,15 +8166,18 @@ class __module_protocol__(Protocol):
     AggregatedPVCoordinatesProvider: typing.Type[AggregatedPVCoordinatesProvider]
     AngularCoordinates: typing.Type[AngularCoordinates]
     AngularDerivativesFilter: typing.Type[AngularDerivativesFilter]
+    BoundedPVCoordinatesProvider: typing.Type[BoundedPVCoordinatesProvider]
     CartesianCovarianceUtils: typing.Type[CartesianCovarianceUtils]
     CartesianDerivativesFilter: typing.Type[CartesianDerivativesFilter]
     ConstantPVCoordinatesProvider: typing.Type[ConstantPVCoordinatesProvider]
     Constants: typing.Type[Constants]
     DataDictionary: typing.Type[DataDictionary]
     DateDriver: typing.Type[DateDriver]
+    DerivativeStateUtils: typing.Type[DerivativeStateUtils]
     Differentiation: typing.Type[Differentiation]
     DoubleArrayDictionary: typing.Type[DoubleArrayDictionary]
     ElevationMask: typing.Type[ElevationMask]
+    ExpungePolicy: typing.Type[ExpungePolicy]
     ExtendedPVCoordinatesProvider: typing.Type[ExtendedPVCoordinatesProvider]
     ExtendedPositionProvider: typing.Type[ExtendedPositionProvider]
     ExtendedPositionProviderAdapter: typing.Type[ExtendedPositionProviderAdapter]
@@ -7886,6 +8185,7 @@ class __module_protocol__(Protocol):
     FieldAbsolutePVCoordinatesHermiteInterpolator: typing.Type[FieldAbsolutePVCoordinatesHermiteInterpolator]
     FieldAngularCoordinates: typing.Type[FieldAngularCoordinates]
     FieldArrayDictionary: typing.Type[FieldArrayDictionary]
+    FieldBoundedPVCoordinatesProvider: typing.Type[FieldBoundedPVCoordinatesProvider]
     FieldDataDictionary: typing.Type[FieldDataDictionary]
     FieldLegendrePolynomials: typing.Type[FieldLegendrePolynomials]
     FieldPVCoordinates: typing.Type[FieldPVCoordinates]

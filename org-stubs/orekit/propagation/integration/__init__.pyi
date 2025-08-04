@@ -1058,8 +1058,8 @@ class IntegratedEphemeris(org.orekit.propagation.analytical.AbstractAnalyticalPr
             Get the last date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMaxDate` in
+                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
         
             Returns:
                 the last date of the range
@@ -1072,8 +1072,8 @@ class IntegratedEphemeris(org.orekit.propagation.analytical.AbstractAnalyticalPr
             Get the first date of the range.
         
             Specified by:
-                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate` in
-                interface :class:`~org.orekit.propagation.BoundedPropagator`
+                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMinDate` in
+                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
         
             Returns:
                 the first date of the range

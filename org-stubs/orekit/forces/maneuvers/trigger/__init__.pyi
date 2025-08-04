@@ -626,6 +626,46 @@ class DateBasedManeuverTriggers(IntervalEventTrigger[org.orekit.propagation.even
         """
         ...
 
+class TimeIntervalsManeuverTrigger(IntervalEventTrigger[org.orekit.propagation.events.BooleanDetector]):
+    """
+    public class TimeIntervalsManeuverTrigger extends :class:`~org.orekit.forces.maneuvers.trigger.IntervalEventTrigger`<:class:`~org.orekit.propagation.events.BooleanDetector`>
+    
+        Maneuver trigger based on time intervals.
+    
+        Since:
+            13.1
+    
+        Also see:
+            :class:`~org.orekit.time.TimeInterval`, :class:`~org.orekit.forces.maneuvers.trigger.IntervalEventTrigger`
+    """
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    @typing.overload
+    @staticmethod
+    def of(*timeIntervalDetector: org.orekit.propagation.events.TimeIntervalDetector) -> 'TimeIntervalsManeuverTrigger':
+        """
+            Build an instance based on the input time intervals. Detectors are created with default settings.
+        
+            Parameters:
+                timeIntervals (:class:`~org.orekit.time.TimeInterval`...): intervals
+        
+            Returns:
+                maneuver trigger
+        
+            Build an instance based on the input time interval detectors.
+        
+            Parameters:
+                timeIntervalDetectors (:class:`~org.orekit.propagation.events.TimeIntervalDetector`...): detectors
+        
+            Returns:
+                maneuver trigger
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def of(*timeInterval: org.orekit.time.TimeInterval) -> 'TimeIntervalsManeuverTrigger': ...
+
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.maneuvers.trigger")``.
@@ -640,3 +680,4 @@ class __module_protocol__(Protocol):
     ManeuverTriggersResetter: typing.Type[ManeuverTriggersResetter]
     ResettableManeuverTriggers: typing.Type[ResettableManeuverTriggers]
     StartStopEventsTrigger: typing.Type[StartStopEventsTrigger]
+    TimeIntervalsManeuverTrigger: typing.Type[TimeIntervalsManeuverTrigger]

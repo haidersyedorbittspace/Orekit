@@ -1356,6 +1356,211 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
     @typing.overload
     def getThrustVector(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
 
+class SphericalConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
+    """
+    public class SphericalConstantThrustPropulsionModel extends :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+    
+        Constant thrust propulsion model with: - Constant thrust direction in spacecraft frame - Parameter drivers (for
+        estimation) for the thrust vector in spherical coordinates.
+    
+        Since:
+            13.1
+    
+        Also see:
+            :class:`~org.orekit.forces.maneuvers.propulsion.BasicConstantThrustPropulsionModel`
+    """
+    THRUST_MAGNITUDE: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` THRUST_MAGNITUDE
+    
+        Parameter name for thrust magnitude.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    THRUST_RIGHT_ASCENSION: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` THRUST_RIGHT_ASCENSION
+    
+        Parameter name for thrust right ascension.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    THRUST_DECLINATION: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.forces.maneuvers.propulsion.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` THRUST_DECLINATION
+    
+        Parameter name for thrust declination.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    THRUST_SCALE: typing.ClassVar[float] = ...
+    """
+    public static final double THRUST_SCALE
+    
+        Thrust scaling factor.
+    
+        We use a power of 2 to avoid numeric noise introduction in the multiplications/divisions sequences.
+    
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, string: str): ...
+    @typing.overload
+    def __init__(self, double: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, string: str): ...
+    _getFlowRate_5__T = typing.TypeVar('_getFlowRate_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _getFlowRate_6__T = typing.TypeVar('_getFlowRate_6__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Get the flow rate (kg/s). Here it does not depend on current S/C.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
+                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which the thrust vector wants to be known, often the date parameter will not be important and can be whatever if
+                    the thrust parameter driver as only value estimated over the all orbit determination interval
+        
+            Returns:
+                flow rate (kg/s)
+        
+            Get the flow rate (kg/s). Here it does not depend on current S/C state.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
+                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+        
+            Parameters:
+                parameters (double[]): propulsion model parameters
+        
+            Returns:
+                flow rate (kg/s)
+        
+        """
+        ...
+    @typing.overload
+    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    @typing.overload
+    def getFlowRate(self) -> float:
+        """
+            Get the flow rate (kg/s). Here it does not depend on current S/C.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
+                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+        
+            Returns:
+                flow rate (kg/s) will throw an exception if used on driver containing several value spans
+        
+        """
+        ...
+    @typing.overload
+    def getFlowRate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    @typing.overload
+    def getFlowRate(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float: ...
+    @typing.overload
+    def getFlowRate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getFlowRate_5__T], tArray: typing.Union[typing.List[_getFlowRate_5__T], jpype.JArray]) -> _getFlowRate_5__T: ...
+    @typing.overload
+    def getFlowRate(self, tArray: typing.Union[typing.List[_getFlowRate_6__T], jpype.JArray]) -> _getFlowRate_6__T:
+        """
+            Get the flow rate (kg/s). Here it does not depend on current S/C state.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getFlowRate` in
+                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+        
+            Parameters:
+                parameters (T[]): propulsion model parameters
+        
+            Returns:
+                flow rate (kg/s)
+        
+        
+        """
+        ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _getThrustVector_0__T = typing.TypeVar('_getThrustVector_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _getThrustVector_1__T = typing.TypeVar('_getThrustVector_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getThrustVector(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getThrustVector_0__T], tArray: typing.Union[typing.List[_getThrustVector_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getThrustVector_0__T]: ...
+    @typing.overload
+    def getThrustVector(self, tArray: typing.Union[typing.List[_getThrustVector_1__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getThrustVector_1__T]:
+        """
+            Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
+                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+        
+            Parameters:
+                parameters (T[]): propulsion model parameters
+        
+            Returns:
+                thrust vector in spacecraft frame (N)
+        
+        
+        """
+        ...
+    @typing.overload
+    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
+                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which the thrust vector wants to be known, often the date parameter will not be important and can be whatever if
+                    the thrust parameter driver as only value estimated over the all orbit determination interval
+        
+            Returns:
+                thrust vector in spacecraft frame (N)
+        
+            Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
+                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+        
+            Parameters:
+                parameters (double[]): propulsion model parameters
+        
+            Returns:
+                thrust vector in spacecraft frame (N)
+        
+        """
+        ...
+    @typing.overload
+    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    @typing.overload
+    def getThrustVector(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the thrust vector in spacecraft frame (N). Here it does not depend on current S/C state.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel.getThrustVector` in
+                class :class:`~org.orekit.forces.maneuvers.propulsion.AbstractConstantThrustPropulsionModel`
+        
+            Returns:
+                thrust vector in spacecraft frame (N), will throw an exception if used on driver containing several value spans
+        
+        """
+        ...
+    @typing.overload
+    def getThrustVector(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    @typing.overload
+    def getThrustVector(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.maneuvers.propulsion")``.
@@ -1366,5 +1571,6 @@ class __module_protocol__(Protocol):
     ProfileThrustPropulsionModel: typing.Type[ProfileThrustPropulsionModel]
     PropulsionModel: typing.Type[PropulsionModel]
     ScaledConstantThrustPropulsionModel: typing.Type[ScaledConstantThrustPropulsionModel]
+    SphericalConstantThrustPropulsionModel: typing.Type[SphericalConstantThrustPropulsionModel]
     ThrustPropulsionModel: typing.Type[ThrustPropulsionModel]
     ThrustVectorProvider: typing.Type[ThrustVectorProvider]

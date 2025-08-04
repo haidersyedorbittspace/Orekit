@@ -1745,6 +1745,42 @@ class SexagesimalAngle:
         """
         ...
 
+_FieldTimeStampedGeodeticPoint__T = typing.TypeVar('_FieldTimeStampedGeodeticPoint__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldTimeStampedGeodeticPoint(FieldGeodeticPoint[_FieldTimeStampedGeodeticPoint__T], org.orekit.time.FieldTimeStamped[_FieldTimeStampedGeodeticPoint__T], typing.Generic[_FieldTimeStampedGeodeticPoint__T]):
+    """
+    public class FieldTimeStampedGeodeticPoint<T extends :class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.bodies.FieldGeodeticPoint`<T> implements :class:`~org.orekit.time.FieldTimeStamped`<T>
+    
+        Implements a time-stamped :class:`~org.orekit.bodies.FieldGeodeticPoint`.
+    
+        Since:
+            13.1
+    """
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldTimeStampedGeodeticPoint__T], timeStampedGeodeticPoint: 'TimeStampedGeodeticPoint'): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeStampedGeodeticPoint__T], t: _FieldTimeStampedGeodeticPoint__T, t2: _FieldTimeStampedGeodeticPoint__T, t3: _FieldTimeStampedGeodeticPoint__T): ...
+    @typing.overload
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeStampedGeodeticPoint__T], fieldGeodeticPoint: FieldGeodeticPoint[_FieldTimeStampedGeodeticPoint__T]): ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.bodies.FieldGeodeticPoint.equals` in class :class:`~org.orekit.bodies.FieldGeodeticPoint`
+        
+        
+        """
+        ...
+    def getDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeStampedGeodeticPoint__T]: ...
+    def hashCode(self) -> int:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.bodies.FieldGeodeticPoint.hashCode` in class :class:`~org.orekit.bodies.FieldGeodeticPoint`
+        
+        
+        """
+        ...
+
 class JPLEphemeridesLoader(org.orekit.data.AbstractSelfFeedingLoader, CelestialBodyLoader):
     """
     public class JPLEphemeridesLoader extends :class:`~org.orekit.data.AbstractSelfFeedingLoader` implements :class:`~org.orekit.bodies.CelestialBodyLoader`
@@ -2743,6 +2779,84 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
     @typing.overload
     def transform(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> GeodeticPoint: ...
 
+class TimeStampedGeodeticPoint(GeodeticPoint, org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['TimeStampedGeodeticPoint']):
+    """
+    public class TimeStampedGeodeticPoint extends :class:`~org.orekit.bodies.GeodeticPoint` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.bodies.TimeStampedGeodeticPoint`>
+    
+        Implements a time-stamped :class:`~org.orekit.bodies.GeodeticPoint`.
+    
+        Since:
+            13.1
+    
+        Also see:
+            :meth:`~serialized`
+    """
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float): ...
+    @typing.overload
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, geodeticPoint: GeodeticPoint): ...
+    def equals(self, object: typing.Any) -> bool:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.bodies.GeodeticPoint.equals` in class :class:`~org.orekit.bodies.GeodeticPoint`
+        
+        
+        """
+        ...
+    def getDate(self) -> org.orekit.time.AbsoluteDate:
+        """
+            Description copied from interface: :meth:`~org.orekit.time.TimeStamped.getDate`
+            Get the date.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
+        
+            Returns:
+                date attached to the object
+        
+        
+        """
+        ...
+    def hashCode(self) -> int:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.bodies.GeodeticPoint.hashCode` in class :class:`~org.orekit.bodies.GeodeticPoint`
+        
+        
+        """
+        ...
+    @typing.overload
+    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> org.orekit.time.TimeShiftable:
+        """
+            Description copied from interface: :meth:`~org.orekit.time.TimeShiftable.shiftedBy`
+            Get a time-shifted instance.
+        
+            Specified by:
+                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
+        
+            Parameters:
+                dt (double): time shift in seconds
+        
+            Returns:
+                a new instance, shifted with respect to instance (which is not changed)
+        
+        
+        """
+        ...
+    @typing.overload
+    def shiftedBy(self, double: float) -> 'TimeStampedGeodeticPoint': ...
+    def toString(self) -> str:
+        """
+        
+            Overrides:
+                :meth:`~org.orekit.bodies.GeodeticPoint.toString` in class :class:`~org.orekit.bodies.GeodeticPoint`
+        
+        
+        """
+        ...
+
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.bodies")``.
@@ -2759,6 +2873,7 @@ class __module_protocol__(Protocol):
     Ellipsoid: typing.Type[Ellipsoid]
     FieldEllipse: typing.Type[FieldEllipse]
     FieldGeodeticPoint: typing.Type[FieldGeodeticPoint]
+    FieldTimeStampedGeodeticPoint: typing.Type[FieldTimeStampedGeodeticPoint]
     GeodeticPoint: typing.Type[GeodeticPoint]
     IAUPole: typing.Type[IAUPole]
     JPLEphemeridesLoader: typing.Type[JPLEphemeridesLoader]
@@ -2767,3 +2882,4 @@ class __module_protocol__(Protocol):
     LoxodromeArc: typing.Type[LoxodromeArc]
     OneAxisEllipsoid: typing.Type[OneAxisEllipsoid]
     SexagesimalAngle: typing.Type[SexagesimalAngle]
+    TimeStampedGeodeticPoint: typing.Type[TimeStampedGeodeticPoint]

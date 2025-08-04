@@ -29,6 +29,11 @@ To install from PyPi:
 pip install orekit-jpype
 ```
 
+To install with the optional `jdk4py` dependency if you don't have a JDK installed on your machine:
+```bash
+pip install orekit-jpype[jdk4py]
+```
+
 To install from source:
 ```bash
 git clone https://gitlab.orekit.org/orekit/orekit_jpype.git

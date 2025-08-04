@@ -8,6 +8,7 @@ else:
 import java.lang
 import java.util
 import java.util.stream
+import jpype
 import org.hipparchus
 import org.hipparchus.analysis.polynomials
 import org.hipparchus.geometry.euclidean.threed
@@ -807,6 +808,7 @@ class FieldSpacecraftState(org.orekit.time.FieldTimeStamped[_FieldSpacecraftStat
     def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldSpacecraftState__T]: ...
     @typing.overload
     def getPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldSpacecraftState__T]: ...
+    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldSpacecraftState__T]: ...
     def hasAdditionalData(self, string: str) -> bool:
         """
             Check if an additional data is available.
@@ -1028,6 +1030,71 @@ class FieldStateCovariance(org.orekit.time.FieldTimeStamped[_FieldStateCovarianc
         
             Returns:
                 new state covariance instance.
+        
+        
+        """
+        ...
+
+class LinearKeplerianCovarianceHandler(org.orekit.propagation.sampling.OrekitFixedStepHandler):
+    """
+    public class LinearKeplerianCovarianceHandler extends :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.OrekitFixedStepHandler`
+    
+        Class implementing step handlers to propagate orbital covariance using linearized Keplerian motion, no matter the
+        propagation model. Although less precise than using the same perturbations than the propagator, it is more
+        computationally performant.
+    
+        Since:
+            13.1
+    
+        Also see:
+            :class:`~org.orekit.propagation.StateCovarianceMatrixProvider`
+    """
+    def __init__(self, stateCovariance: 'StateCovariance'): ...
+    def getStatesCovariances(self) -> java.util.List['StateCovariance']: ...
+    def handleStep(self, spacecraftState: 'SpacecraftState') -> None:
+        """
+            Description copied from interface: :meth:`~org.orekit.propagation.sampling.OrekitFixedStepHandler.handleStep`
+            Handle the current step.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.sampling.OrekitFixedStepHandler.handleStep` in
+                interface :class:`~org.orekit.propagation.sampling.OrekitFixedStepHandler`
+        
+            Parameters:
+                currentState (:class:`~org.orekit.propagation.SpacecraftState`): current state at step time
+        
+        
+        """
+        ...
+    def init(self, spacecraftState: 'SpacecraftState', absoluteDate: org.orekit.time.AbsoluteDate, double: float) -> None:
+        """
+            Description copied from interface: :meth:`~org.orekit.propagation.sampling.OrekitFixedStepHandler.init`
+            Initialize step handler at the start of a propagation.
+        
+            This method is called once at the start of the propagation. It may be used by the step handler to initialize some
+            internal data if needed.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.sampling.OrekitFixedStepHandler.init` in
+                interface :class:`~org.orekit.propagation.sampling.OrekitFixedStepHandler`
+        
+            Parameters:
+                s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
+                t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
+                dt (double): the duration in seconds of the fixed step. This value is positive even if propagation is backwards.
+        
+        
+        """
+        ...
+    def toOrekitStepHandler(self) -> org.orekit.propagation.sampling.OrekitStepHandler:
+        """
+            Convert into a non-fixed step handler, based on the instance (so do not use it elsewhere for something else).
+        
+            Returns:
+                fixed-step handler
+        
+            Also see:
+                :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
         
         
         """
@@ -1888,10 +1955,10 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
     @typing.overload
     def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
-            Get the position in orbit definition frame.
+            Get the position in state definition frame.
         
             Returns:
-                position in orbit definition frame
+                position in state definition frame
         
             Since:
                 12.0
@@ -1914,6 +1981,22 @@ class SpacecraftState(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable
         
             Since:
                 12.0
+        
+            Also see:
+                :meth:`~org.orekit.propagation.SpacecraftState.getPVCoordinates`
+        
+        
+        """
+        ...
+    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the velocity in state definition frame.
+        
+            Returns:
+                velocity in state definition frame
+        
+            Since:
+                13.1
         
             Also see:
                 :meth:`~org.orekit.propagation.SpacecraftState.getPVCoordinates`
@@ -2373,20 +2456,7 @@ class StateCovariance(org.orekit.time.TimeStamped):
         """
         ...
     @staticmethod
-    def getStm(orbit: org.orekit.orbits.Orbit, double: float) -> org.hipparchus.linear.RealMatrix:
-        """
-            Get the state transition matrix considering Keplerian contribution only.
-        
-            Parameters:
-                initialOrbit (:class:`~org.orekit.orbits.Orbit`): orbit to which the initial covariance matrix should correspond
-                dt (double): time difference between the two orbits
-        
-            Returns:
-                the state transition matrix used to shift the covariance matrix
-        
-        
-        """
-        ...
+    def getStm(orbit: org.orekit.orbits.Orbit, double: float) -> org.hipparchus.linear.RealMatrix: ...
     @staticmethod
     def inputAndOutputAreIdentical(orbitType: org.orekit.orbits.OrbitType, positionAngleType: org.orekit.orbits.PositionAngleType, orbitType2: org.orekit.orbits.OrbitType, positionAngleType2: org.orekit.orbits.PositionAngleType) -> bool:
         """
@@ -2452,9 +2522,22 @@ class AbstractMatricesHarvester(MatricesHarvester):
     """
     STATE_DIMENSION: typing.ClassVar[int] = ...
     """
-    public static final int STATE_DIMENSION
+    :class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final int STATE_DIMENSION
     
+        Deprecated.
+        as of 13.1, use DEFAULT_STATE_DIMENSION
         State dimension, fixed to 6.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
+    DEFAULT_STATE_DIMENSION: typing.ClassVar[int] = ...
+    """
+    public static final int DEFAULT_STATE_DIMENSION
+    
+        Default state dimension, equivalent to position and velocity vectors.
     
         Also see:
             :meth:`~constant`
@@ -2509,6 +2592,19 @@ class AbstractMatricesHarvester(MatricesHarvester):
         
         """
         ...
+    def getStateDimension(self) -> int:
+        """
+            Getter for the state dimension.
+        
+            Returns:
+                state dimension
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
     def getStateTransitionMatrix(self, spacecraftState: SpacecraftState) -> org.hipparchus.linear.RealMatrix:
         """
             Extract state transition matrix from state.
@@ -2557,6 +2653,38 @@ class AbstractMatricesHarvester(MatricesHarvester):
         
         """
         ...
+    def toArray(self, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]) -> typing.MutableSequence[float]:
+        """
+            Set the STM data into an array.
+        
+            Parameters:
+                matrix (double[][]): STM matrix
+        
+            Returns:
+                an array containing the STM data
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
+    def toSquareMatrix(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.linear.RealMatrix:
+        """
+            Convert a flattened array to a square matrix.
+        
+            Parameters:
+                array (double[]): input array
+        
+            Returns:
+                the corresponding matrix
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
 
 class AbstractPropagator(Propagator):
     """
@@ -2577,6 +2705,16 @@ class AbstractPropagator(Propagator):
         
             Parameters:
                 provider (:class:`~org.orekit.propagation.AdditionalDataProvider`<?> provider): provider for additional data
+        
+        
+        """
+        ...
+    def clearMatricesComputation(self) -> None:
+        """
+            Erases the internal matrices harvester.
+        
+            Since:
+                13.1
         
         
         """
@@ -2700,6 +2838,19 @@ class AbstractPropagator(Propagator):
         
             Returns:
                 propagated state
+        
+        
+        """
+        ...
+    def removeAdditionalDataProvider(self, string: str) -> None:
+        """
+            Remove an additional data provider.
+        
+            Parameters:
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): data name
+        
+            Since:
+                13.1
         
         
         """
@@ -2861,9 +3012,9 @@ class AbstractStateModifier(AdditionalDataProvider[typing.MutableSequence[float]
         """
         ...
 
-class BoundedPropagator(Propagator):
+class BoundedPropagator(Propagator, org.orekit.utils.BoundedPVCoordinatesProvider):
     """
-    public interface BoundedPropagator extends :class:`~org.orekit.propagation.Propagator`
+    public interface BoundedPropagator extends :class:`~org.orekit.propagation.Propagator`, :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
     
         This interface is intended for ephemerides valid only during a time range.
     
@@ -2871,26 +3022,7 @@ class BoundedPropagator(Propagator):
         by orbit readers based on external data files and by continuous models built after numerical integration has been
         completed and dense output data as been gathered.
     """
-    def getMaxDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Get the last date of the range.
-        
-            Returns:
-                the last date of the range
-        
-        
-        """
-        ...
-    def getMinDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Get the first date of the range.
-        
-            Returns:
-                the first date of the range
-        
-        
-        """
-        ...
+    ...
 
 _FieldAbstractPropagator__T = typing.TypeVar('_FieldAbstractPropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAbstractPropagator(FieldPropagator[_FieldAbstractPropagator__T], typing.Generic[_FieldAbstractPropagator__T]):
@@ -2989,6 +3121,19 @@ class FieldAbstractPropagator(FieldPropagator[_FieldAbstractPropagator__T], typi
     def propagate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbstractPropagator__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldAbstractPropagator__T]) -> FieldSpacecraftState[_FieldAbstractPropagator__T]: ...
     @typing.overload
     def propagate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbstractPropagator__T]) -> FieldSpacecraftState[_FieldAbstractPropagator__T]: ...
+    def removeAdditionalDataProvider(self, string: str) -> None:
+        """
+            Remove an additional data provider.
+        
+            Parameters:
+                name (:class:`~org.orekit.propagation.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): data name
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
     def resetInitialState(self, fieldSpacecraftState: FieldSpacecraftState[_FieldAbstractPropagator__T]) -> None: ...
     def setAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
@@ -3048,9 +3193,9 @@ class FieldAbstractStateModifier(FieldAdditionalDataProvider[typing.MutableSeque
     def update(self, fieldSpacecraftState: FieldSpacecraftState[_FieldAbstractStateModifier__T]) -> FieldSpacecraftState[_FieldAbstractStateModifier__T]: ...
 
 _FieldBoundedPropagator__T = typing.TypeVar('_FieldBoundedPropagator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldBoundedPropagator(FieldPropagator[_FieldBoundedPropagator__T], typing.Generic[_FieldBoundedPropagator__T]):
+class FieldBoundedPropagator(FieldPropagator[_FieldBoundedPropagator__T], org.orekit.utils.FieldBoundedPVCoordinatesProvider[_FieldBoundedPropagator__T], typing.Generic[_FieldBoundedPropagator__T]):
     """
-    public interface FieldBoundedPropagator<T extends :class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.FieldPropagator`<T>
+    public interface FieldBoundedPropagator<T extends :class:`~org.orekit.propagation.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.FieldPropagator`<T>, :class:`~org.orekit.utils.FieldBoundedPVCoordinatesProvider`<T>
     
         This interface is intended for ephemerides valid only during a time range.
     
@@ -3058,8 +3203,7 @@ class FieldBoundedPropagator(FieldPropagator[_FieldBoundedPropagator__T], typing
         by orbit readers based on external data files and by continuous models built after numerical integration has been
         completed and dense output data as been gathered.
     """
-    def getMaxDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldBoundedPropagator__T]: ...
-    def getMinDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldBoundedPropagator__T]: ...
+    ...
 
 class StateCovarianceBlender(AbstractStateCovarianceInterpolator):
     """
@@ -3071,7 +3215,7 @@ class StateCovarianceBlender(AbstractStateCovarianceInterpolator):
         exposed in : "Efficient Covariance Interpolation using Blending of Approximate State Error Transitions" by Sergei
         Tanygin.
     
-        It propagates tabulated values to the interpolation date assuming a standard keplerian model and then blend each
+        It propagates tabulated values to the interpolation date assuming a standard Keplerian model and then blend each
         propagated covariances using a smoothstep function.
     
         It gives accurate results as explained :class:`~org.orekit.propagation.https:.orekit.org.doc.technical`. In the very
@@ -3477,6 +3621,7 @@ class __module_protocol__(Protocol):
     FieldSpacecraftState: typing.Type[FieldSpacecraftState]
     FieldSpacecraftStateInterpolator: typing.Type[FieldSpacecraftStateInterpolator]
     FieldStateCovariance: typing.Type[FieldStateCovariance]
+    LinearKeplerianCovarianceHandler: typing.Type[LinearKeplerianCovarianceHandler]
     MatricesHarvester: typing.Type[MatricesHarvester]
     PropagationType: typing.Type[PropagationType]
     Propagator: typing.Type[Propagator]

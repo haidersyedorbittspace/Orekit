@@ -379,11 +379,43 @@ class FieldPropagationStepRecorder(FieldOrekitStepHandler[_FieldPropagationStepR
     
         Since:
             13.0
+    
+        Also see:
+            :class:`~org.orekit.propagation.sampling.PropagationStepRecorder`
     """
+    @typing.overload
     def __init__(self): ...
+    @typing.overload
+    def __init__(self, boolean: bool): ...
     def copyStates(self) -> java.util.List[org.orekit.propagation.FieldSpacecraftState[_FieldPropagationStepRecorder__T]]: ...
     def handleStep(self, fieldOrekitStepInterpolator: FieldOrekitStepInterpolator[_FieldPropagationStepRecorder__T]) -> None: ...
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldPropagationStepRecorder__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldPropagationStepRecorder__T]) -> None: ...
+    def isResetAutomatically(self) -> bool:
+        """
+            Getter for resetting flag.
+        
+            Returns:
+                flag
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
+    def setResetAutomatically(self, boolean: bool) -> None:
+        """
+            Setter for resetting flag.
+        
+            Parameters:
+                resetAutomatically (boolean): flag
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
 
 _FieldStepHandlerMultiplexer__T = typing.TypeVar('_FieldStepHandlerMultiplexer__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldStepHandlerMultiplexer(FieldOrekitStepHandler[_FieldStepHandlerMultiplexer__T], typing.Generic[_FieldStepHandlerMultiplexer__T]):
@@ -558,7 +590,10 @@ class PropagationStepRecorder(OrekitStepHandler):
         Since:
             13.0
     """
+    @typing.overload
     def __init__(self): ...
+    @typing.overload
+    def __init__(self, boolean: bool): ...
     def copyStates(self) -> java.util.List[org.orekit.propagation.SpacecraftState]: ...
     def handleStep(self, orekitStepInterpolator: OrekitStepInterpolator) -> None:
         """
@@ -590,6 +625,32 @@ class PropagationStepRecorder(OrekitStepHandler):
             Parameters:
                 s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
                 t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
+        
+        
+        """
+        ...
+    def isResetAutomatically(self) -> bool:
+        """
+            Getter for resetting flag.
+        
+            Returns:
+                flag
+        
+            Since:
+                13.1
+        
+        
+        """
+        ...
+    def setResetAutomatically(self, boolean: bool) -> None:
+        """
+            Setter for resetting flag.
+        
+            Parameters:
+                resetAutomatically (boolean): flag
+        
+            Since:
+                13.1
         
         
         """
