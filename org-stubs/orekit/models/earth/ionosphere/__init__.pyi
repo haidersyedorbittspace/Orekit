@@ -6,6 +6,7 @@ else:
     from typing_extensions import Protocol
 
 import java.io
+import java.lang
 import java.util
 import jpype
 import org.hipparchus
@@ -501,15 +502,16 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
           - VTEC: The Vertical Total Electron Content in TECUnits.
           - F(elevation): A mapping function which depends on satellite elevation.
     
-        The VTEC is read from a IONEX file. A stream contains, for a given day, the values of the TEC for each hour of the day.
-        Values are given on a global 2.5° x 5.0° (latitude x longitude) grid.
+        The VTEC is read from a IONEX file. A file contains, for a given day, VTEC maps corresponding to snapshots at some
+        sampling hours within the day. VTEC maps are TEC Values on regular latitude, longitude grids (typically global 2.5° x
+        5.0° grids).
     
         A bilinear interpolation is performed the case of the user initialize the latitude and the longitude with values that
         are not contained in the stream.
     
         A temporal interpolation is also performed to compute the VTEC at the desired date.
     
-        IONEX files are obtained from :class:`~org.orekit.models.earth.ionosphere.ftp:.cddis.nasa.gov.gnss.products.ionex`.
+        IONEX files are obtained from :class:`~org.orekit.models.earth.ionosphere.https:.cddis.nasa.gov.gnss.products.ionex`.
     
         The files have to be extracted to UTF-8 text files before being read by this loader.
     
@@ -546,6 +548,10 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
             ...
          
     
+        Note that this model :meth:`~org.orekit.models.earth.ionosphere.GlobalIonosphereMapModel.pathDelay` methods *requires*
+        the :class:`~org.orekit.frames.TopocentricFrame` to lie on a :class:`~org.orekit.bodies.OneAxisEllipsoid` body shape,
+        because the single layer on which pierce point is computed must be an ellipsoidal shape at some altitude.
+    
         Also see:
             "Schaer, S., W. Gurtner, and J. Feltens, 1998, IONEX: The IONosphere Map EXchange Format Version 1, February 25, 1998,
             Proceedings of the IGS AC Workshop Darmstadt, Germany, February 9–11, 1998"
@@ -555,7 +561,24 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
     @typing.overload
     def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScale: org.orekit.time.TimeScale): ...
     @typing.overload
+    def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScale: org.orekit.time.TimeScale, timeInterpolator: 'GlobalIonosphereMapModel.TimeInterpolator'): ...
+    @typing.overload
     def __init__(self, timeScale: org.orekit.time.TimeScale, *dataSource: org.orekit.data.DataSource): ...
+    @typing.overload
+    def __init__(self, timeScale: org.orekit.time.TimeScale, timeInterpolator: 'GlobalIonosphereMapModel.TimeInterpolator', *dataSource: org.orekit.data.DataSource): ...
+    def getInterpolator(self) -> 'GlobalIonosphereMapModel.TimeInterpolator':
+        """
+            Get the time interpolator used.
+        
+            Returns:
+                time interpolator used
+        
+            Since:
+                13.1.1
+        
+        
+        """
+        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _pathDelay_3__T = typing.TypeVar('_pathDelay_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -664,6 +687,19 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
         ...
     @typing.overload
     def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_3__T], double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T: ...
+    class TimeInterpolator(java.lang.Enum['GlobalIonosphereMapModel.TimeInterpolator']):
+        NEAREST_MAP: typing.ClassVar['GlobalIonosphereMapModel.TimeInterpolator'] = ...
+        SIMPLE_LINEAR: typing.ClassVar['GlobalIonosphereMapModel.TimeInterpolator'] = ...
+        ROTATED_LINEAR: typing.ClassVar['GlobalIonosphereMapModel.TimeInterpolator'] = ...
+        _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
+        @typing.overload
+        @staticmethod
+        def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+        @typing.overload
+        @staticmethod
+        def valueOf(string: str) -> 'GlobalIonosphereMapModel.TimeInterpolator': ...
+        @staticmethod
+        def values() -> typing.MutableSequence['GlobalIonosphereMapModel.TimeInterpolator']: ...
 
 class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
     """

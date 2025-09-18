@@ -1053,7 +1053,7 @@ class NRLMSISE00(AbstractSunInfluencedAtmosphere):
         Dominik Brodowski implemented a C version of the NRLMSISE-00 model available at:
     
     
-        http://www.brodo.de/space/nrlmsise/index.html
+        https://www.brodo.de/space/nrlmsise/index.html
     
         Instances of this class are immutable.
     

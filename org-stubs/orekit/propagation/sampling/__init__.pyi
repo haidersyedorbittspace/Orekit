@@ -22,8 +22,9 @@ class FieldOrekitFixedStepHandler(typing.Generic[_FieldOrekitFixedStepHandler__T
     
         This interface is a space-dynamics aware fixed size step handler.
     
-        It mirrors the :code:`FixedStepHandler` interface from `commons-math <http://commons.apache.org/math/>` but provides a
-        space-dynamics interface to the methods.
+        It mirrors the :code:`FixedStepHandler` interface from
+        :class:`~org.orekit.propagation.sampling.https:.commons.apache.org.proper.commons` but provides a space-dynamics
+        interface to the methods.
     """
     def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldOrekitFixedStepHandler__T]) -> None: ...
     def handleStep(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldOrekitFixedStepHandler__T]) -> None: ...
@@ -36,8 +37,9 @@ class FieldOrekitStepHandler(typing.Generic[_FieldOrekitStepHandler__T]):
     
         This interface is a space-dynamics aware step handler.
     
-        It mirrors the :code:`StepHandler` interface from ` commons-math <http://commons.apache.org/math/>` but provides a
-        space-dynamics interface to the methods.
+        It mirrors the :code:`StepHandler` interface from
+        :class:`~org.orekit.propagation.sampling.https:.commons.apache.org.proper.commons` but provides a space-dynamics
+        interface to the methods.
     """
     def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldOrekitStepHandler__T]) -> None: ...
     def handleStep(self, fieldOrekitStepInterpolator: 'FieldOrekitStepInterpolator'[_FieldOrekitStepHandler__T]) -> None: ...
@@ -50,8 +52,9 @@ class FieldOrekitStepInterpolator(org.orekit.utils.FieldPVCoordinatesProvider[_F
     
         This interface is a space-dynamics aware step interpolator.
     
-        It mirrors the :code:`StepInterpolator` interface from ` commons-math <http://commons.apache.org/math/>` but provides a
-        space-dynamics interface to the methods.
+        It mirrors the :code:`StepInterpolator` interface from
+        :class:`~org.orekit.propagation.sampling.https:.commons.apache.org.proper.commons` but provides a space-dynamics
+        interface to the methods.
     """
     def getCurrentState(self) -> org.orekit.propagation.FieldSpacecraftState[_FieldOrekitStepInterpolator__T]: ...
     def getInterpolatedState(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldOrekitStepInterpolator__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldOrekitStepInterpolator__T]: ...
@@ -337,8 +340,9 @@ class FieldOrekitStepNormalizer(FieldOrekitStepHandler[_FieldOrekitStepNormalize
         This class wraps an object implementing :class:`~org.orekit.propagation.sampling.OrekitFixedStepHandler` into a
         :class:`~org.orekit.propagation.sampling.OrekitStepHandler`.
     
-        It mirrors the :code:`StepNormalizer` interface from `commons-math <http://commons.apache.org/math/>` but provides a
-        space-dynamics interface to the methods.
+        It mirrors the :code:`StepNormalizer` interface from
+        :class:`~org.orekit.propagation.sampling.https:.commons.apache.org.proper.commons` but provides a space-dynamics
+        interface to the methods.
     """
     def __init__(self, t: _FieldOrekitStepNormalizer__T, fieldOrekitFixedStepHandler: typing.Union[FieldOrekitFixedStepHandler[_FieldOrekitStepNormalizer__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement]], None]]): ...
     def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldOrekitStepNormalizer__T]) -> None: ...

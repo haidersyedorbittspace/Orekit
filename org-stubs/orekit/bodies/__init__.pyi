@@ -2364,8 +2364,10 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
     @typing.overload
     def azimuthBetweenPoints(self, fieldGeodeticPoint: FieldGeodeticPoint[_azimuthBetweenPoints_1__T], fieldGeodeticPoint2: FieldGeodeticPoint[_azimuthBetweenPoints_1__T]) -> _azimuthBetweenPoints_1__T:
         """
-            Compute the azimuth angle from local north between the two points. The angle is calculated clockwise from local north at
-            the origin point and follows the rhumb line to the destination point.
+            Compute the azimuth angle from local north between the two points.
+        
+            The angle is calculated clockwise from local north at the origin point and follows the rhumb line to the destination
+            point.
         
             Parameters:
                 origin (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> origin): the origin point, at which the azimuth angle will be computed (non-:code:`null`)
@@ -2441,6 +2443,9 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
             points case). The close parameter is used to select which of these points should be returned. The selected point is the
             one that is closest to the close point.
         
+            This method is similar to :meth:`~org.orekit.bodies.OneAxisEllipsoid.pointAtAltitude` *except* it returns a point in the
+            body frame (the other method returns a point in the same frame as the input line)
+        
             Parameters:
                 line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldLine?is`<T> line): test line (may intersect the body or not)
                 close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> close): point used for intersections selection
@@ -2448,7 +2453,7 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the line in given frame
         
             Returns:
-                intersection point at altitude zero or null if the line does not intersect the surface
+                intersection point in body frame at altitude zero or null if the line does not intersect the surface
         
             Since:
                 9.3
@@ -2465,6 +2470,9 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
             points case). The close parameter is used to select which of these points should be returned. The selected point is the
             one that is closest to the close point.
         
+            This method is similar to :meth:`~org.orekit.bodies.OneAxisEllipsoid.pointAtAltitude` pointAtAltitude} *except* it
+            returns a point in the body frame (the other method returns a point in the sameframe as the input line)
+        
             Parameters:
                 line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): test line (may intersect the body or not)
                 close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point used for intersections selection
@@ -2472,7 +2480,7 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
                 date (:class:`~org.orekit.time.AbsoluteDate`): date of the line in given frame
         
             Returns:
-                intersection point at altitude zero or null if the line does not intersect the surface
+                intersection point in body frame at altitude zero or null if the line does not intersect the surface
         
             Since:
                 9.3
@@ -2600,6 +2608,68 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         
             Since:
                 12.0
+        
+        """
+        ...
+    _pointAtAltitude_0__T = typing.TypeVar('_pointAtAltitude_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pointAtAltitude(self, fieldLine: org.hipparchus.geometry.euclidean.threed.FieldLine[_pointAtAltitude_0__T], t: _pointAtAltitude_0__T, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_pointAtAltitude_0__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pointAtAltitude_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_pointAtAltitude_0__T]:
+        """
+            Get point at some altitude along a line.
+        
+            A line may have several intersection points with a closed surface at some altitude (we consider the one point case as a
+            degenerated two points case). The close parameter is used to select which of these points should be returned. The
+            selected point is the one that is closest to the close point.
+        
+            This is a generalized version of :meth:`~org.orekit.bodies.OneAxisEllipsoid.getCartesianIntersectionPoint`, with a
+            non-zero altitude, *except* that it returns a point in the same frame as input line (the other method returns a point in
+            the body frame).
+        
+            This method was adapted from the sister Rugged library.
+        
+            Parameters:
+                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldLine?is`<T> line): test line (may intersect the body or not)
+                altitude (T): altitude with respect to ellipsoid (m)
+                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> close): point used for intersections selection
+                frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the line in given frame
+        
+            Returns:
+                intersection point at specified altitude zero or null if the line does not intersect the iso-altitude surface
+        
+            Since:
+                13.1.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def pointAtAltitude(self, line: org.hipparchus.geometry.euclidean.threed.Line, double: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get point at some altitude along a line.
+        
+            A line may have several intersection points with a closed surface at some altitude (we consider the one point case as a
+            degenerated two points case). The close parameter is used to select which of these points should be returned. The
+            selected point is the one that is closest to the close point.
+        
+            This is a generalized version of :meth:`~org.orekit.bodies.OneAxisEllipsoid.getCartesianIntersectionPoint`, with a
+            non-zero altitude, *except* that it returns a point in the same frame as input line (the other method returns a point in
+            the body frame).
+        
+            This method was adapted from the sister Rugged library.
+        
+            Parameters:
+                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): test line (may intersect the body or not)
+                altitude (double): altitude with respect to ellipsoid (m)
+                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point used for intersections selection
+                frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
+                date (:class:`~org.orekit.time.AbsoluteDate`): date of the line in given frame
+        
+            Returns:
+                intersection point at specified altitude zero or null if the line does not intersect the iso-altitude surface
+        
+            Since:
+                13.1.1
         
         """
         ...

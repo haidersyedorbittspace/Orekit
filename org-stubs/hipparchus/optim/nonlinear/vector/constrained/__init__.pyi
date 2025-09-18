@@ -15,8 +15,7 @@ import typing
 
 class ADMMQPConvergenceChecker(org.hipparchus.optim.ConvergenceChecker['LagrangeSolution'], org.hipparchus.optim.OptimizationData):
     """
-    public classADMMQPConvergenceChecker extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.optim.ConvergenceChecker`<:class:`~org.hipparchus.optim.nonlinear.vector.constrained.LagrangeSolution`>, :class:`~org.hipparchus.optim.OptimizationData`
+    public class ADMMQPConvergenceChecker extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.ConvergenceChecker`<:class:`~org.hipparchus.optim.nonlinear.vector.constrained.LagrangeSolution`>, :class:`~org.hipparchus.optim.OptimizationData`
     
         Convergence Checker for ADMM QP Optimizer.
     
@@ -118,7 +117,7 @@ class ADMMQPConvergenceChecker(org.hipparchus.optim.ConvergenceChecker['Lagrange
 
 class ADMMQPModifiedRuizEquilibrium:
     """
-    public classADMMQPModifiedRuizEquilibrium extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class ADMMQPModifiedRuizEquilibrium extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         TBD.
     
@@ -222,8 +221,7 @@ class ADMMQPModifiedRuizEquilibrium:
 
 class ADMMQPOption(org.hipparchus.optim.OptimizationData):
     """
-    public classADMMQPOption extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class ADMMQPOption extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Container for :class:`~org.hipparchus.optim.nonlinear.vector.constrained.ADMMQPOptimizer` settings.
     
@@ -237,9 +235,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Absolute and Relative Tolerance for convergence.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -250,9 +246,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Absolute and Relative Tolerance for Infeasible Criteria.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -263,9 +257,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Value of regularization term sigma for Karush–Kuhn–Tucker solver.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -276,9 +268,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Value of Alpha filter for ADMM iteration.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -289,9 +279,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Value for Enabling Problem Scaling.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -302,9 +290,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Value for the Max Iteration for the scaling.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -315,9 +301,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Value for adapting the weight during iterations.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -328,9 +312,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Max Value for the Weight for ADMM iteration.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -341,9 +323,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Min Value for the Weight for ADMM iteration.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -354,9 +334,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Max number of weight changes.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -367,9 +345,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Value for enabling polishing the solution.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -380,9 +356,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
         Default Value for Iteration of polishing Algorithm.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -630,7 +604,7 @@ class ADMMQPOption(org.hipparchus.optim.OptimizationData):
 
 class ConstraintOptimizer(org.hipparchus.optim.BaseMultivariateOptimizer['LagrangeSolution']):
     """
-    public abstract classConstraintOptimizer extends :class:`~org.hipparchus.optim.BaseMultivariateOptimizer`<:class:`~org.hipparchus.optim.nonlinear.vector.constrained.LagrangeSolution`>
+    public abstract class ConstraintOptimizer extends :class:`~org.hipparchus.optim.BaseMultivariateOptimizer`<:class:`~org.hipparchus.optim.nonlinear.vector.constrained.LagrangeSolution`>
     
         Abstract Constraint Optimizer.
     
@@ -646,7 +620,7 @@ class ConstraintOptimizer(org.hipparchus.optim.BaseMultivariateOptimizer['Lagran
 _KarushKuhnTuckerSolver__T = typing.TypeVar('_KarushKuhnTuckerSolver__T')  # <T>
 class KarushKuhnTuckerSolver(org.hipparchus.optim.OptimizationData, typing.Generic[_KarushKuhnTuckerSolver__T]):
     """
-    public interfaceKarushKuhnTuckerSolver<T>extends :class:`~org.hipparchus.optim.OptimizationData`
+    public interface KarushKuhnTuckerSolver<T> extends :class:`~org.hipparchus.optim.OptimizationData`
     
         Karush–Kuhn–Tucker Solver.
     
@@ -686,7 +660,7 @@ class KarushKuhnTuckerSolver(org.hipparchus.optim.OptimizationData, typing.Gener
 
 class LagrangeSolution:
     """
-    public classLagrangeSolution extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class LagrangeSolution extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Container for Lagrange t-uple.
     
@@ -727,8 +701,7 @@ class LagrangeSolution:
 
 class SQPOption(org.hipparchus.optim.OptimizationData):
     """
-    public classSQPOption extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class SQPOption extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Parameter for SQP Algorithm.
     
@@ -742,9 +715,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
         Default convergence criteria.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -755,9 +726,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
         Default tolerance for convergence and active constraint.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -768,9 +737,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
         Default weight for augmented QP subproblem.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -781,9 +748,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
         Default max value admitted for additional variable in QP subproblem.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -794,9 +759,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
         Default max iteration admitted for QP subproblem.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -807,9 +770,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
         Default parameter for evaluation of Armijo condition for descend direction.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -820,9 +781,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
         Default parameter for quadratic line search.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -833,9 +792,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
         Default flag for using BFGS update formula.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -846,9 +803,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
         Default max iteration before reset hessian.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1036,8 +991,7 @@ class SQPOption(org.hipparchus.optim.OptimizationData):
 
 class TwiceDifferentiableFunction(org.hipparchus.analysis.MultivariateFunction):
     """
-    public abstract classTwiceDifferentiableFunction extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.www.hipparchus.org.hipparchus`
+    public abstract class TwiceDifferentiableFunction extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.www.hipparchus.org.hipparchus`
     
         A MultivariateFunction that also has a defined gradient and Hessian.
     
@@ -1135,7 +1089,7 @@ class TwiceDifferentiableFunction(org.hipparchus.analysis.MultivariateFunction):
 
 class VectorDifferentiableFunction(org.hipparchus.analysis.MultivariateVectorFunction):
     """
-    public interfaceVectorDifferentiableFunctionextends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.www.hipparchus.org.hipparchus`
+    public interface VectorDifferentiableFunction extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.www.hipparchus.org.hipparchus`
     
         A MultivariateFunction that also has a defined gradient and Hessian.
     
@@ -1220,8 +1174,7 @@ class VectorDifferentiableFunction(org.hipparchus.analysis.MultivariateVectorFun
 
 class ADMMQPKKT(KarushKuhnTuckerSolver['ADMMQPSolution']):
     """
-    public classADMMQPKKT extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.optim.nonlinear.vector.constrained.KarushKuhnTuckerSolver`<:class:`~org.hipparchus.optim.nonlinear.vector.constrained.ADMMQPSolution`>
+    public class ADMMQPKKT extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.constrained.KarushKuhnTuckerSolver`<:class:`~org.hipparchus.optim.nonlinear.vector.constrained.ADMMQPSolution`>
     
         Alternative Direction Method of Multipliers Solver.
     
@@ -1296,7 +1249,7 @@ class ADMMQPKKT(KarushKuhnTuckerSolver['ADMMQPSolution']):
 
 class ADMMQPSolution(LagrangeSolution):
     """
-    public classADMMQPSolution extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.LagrangeSolution`
+    public class ADMMQPSolution extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.LagrangeSolution`
     
         Internal Solution for ADMM QP Optimizer.
     
@@ -1334,7 +1287,7 @@ class ADMMQPSolution(LagrangeSolution):
 
 class AbstractSQPOptimizer(ConstraintOptimizer):
     """
-    public abstract classAbstractSQPOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.ConstraintOptimizer`
+    public abstract class AbstractSQPOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.ConstraintOptimizer`
     
         Abstract class for Sequential Quadratic Programming solvers
     
@@ -1420,7 +1373,7 @@ class AbstractSQPOptimizer(ConstraintOptimizer):
 
 class Constraint(VectorDifferentiableFunction, org.hipparchus.optim.OptimizationData):
     """
-    public interfaceConstraintextends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.VectorDifferentiableFunction`, :class:`~org.hipparchus.optim.OptimizationData`
+    public interface Constraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.VectorDifferentiableFunction`, :class:`~org.hipparchus.optim.OptimizationData`
     
         Generic constraint.
     
@@ -1468,7 +1421,7 @@ class Constraint(VectorDifferentiableFunction, org.hipparchus.optim.Optimization
 
 class QPOptimizer(ConstraintOptimizer):
     """
-    public classQPOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.ConstraintOptimizer`
+    public class QPOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.ConstraintOptimizer`
     
         Quadratic programming Optimizater.
     
@@ -1479,7 +1432,7 @@ class QPOptimizer(ConstraintOptimizer):
 
 class QuadraticFunction(TwiceDifferentiableFunction):
     """
-    public classQuadraticFunction extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.TwiceDifferentiableFunction`
+    public class QuadraticFunction extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.TwiceDifferentiableFunction`
     
         Given P, Q, d, implements \(\frac{1}{2}x^T P X + Q^T x + d\). The gradient is P x + Q^T, and the Hessian is P
     
@@ -1598,7 +1551,7 @@ class QuadraticFunction(TwiceDifferentiableFunction):
 
 class ADMMQPOptimizer(QPOptimizer):
     """
-    public classADMMQPOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.QPOptimizer`
+    public class ADMMQPOptimizer extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.QPOptimizer`
     
         Alternating Direction Method of Multipliers Quadratic Programming Optimizer. \[ min \frac{1}{2} X^T Q X + G X a\\ A X =
         B_1\\ B X \ge B_2\\ l_b \le C X \le u_b \] Algorithm based on paper:"An Operator Splitting Solver for Quadratic
@@ -1671,8 +1624,7 @@ class ADMMQPOptimizer(QPOptimizer):
 
 class BoundedConstraint(Constraint):
     """
-    public abstract classBoundedConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.optim.nonlinear.vector.constrained.Constraint`
+    public abstract class BoundedConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.nonlinear.vector.constrained.Constraint`
     
         Constraint with lower and upper bounds: \(l \le f(x) \le u\).
     
@@ -1745,16 +1697,74 @@ class BoundedConstraint(Constraint):
         ...
 
 class SQPOptimizerGM(AbstractSQPOptimizer):
+    """
+    public class SQPOptimizerGM extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.AbstractSQPOptimizer`
+    
+        Sequential Quadratic Programming Optimizer.
+    
+        min f(x)
+    
+        q(x)=b1
+    
+        h(x)>=b2
+    
+        Algorithm based on paper:"Some Theoretical properties of an augmented lagrangian merit function
+        (Gill,Murray,Sauders,Wriht,April 1986)"
+    
+        Since:
+            3.1
+    """
     def __init__(self): ...
-    def doOptimize(self) -> LagrangeSolution: ...
+    def doOptimize(self) -> LagrangeSolution:
+        """
+            Performs the bulk of the optimization algorithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.optim.BaseOptimizer.doOptimize` in class :class:`~org.hipparchus.optim.BaseOptimizer`
+        
+            Returns:
+                the point/value pair giving the optimal value of the objective function.
+        
+        
+        """
+        ...
 
 class SQPOptimizerS(AbstractSQPOptimizer):
+    """
+    public class SQPOptimizerS extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.AbstractSQPOptimizer`
+    
+        Sequential Quadratic Programming Optimizer.
+    
+        min f(x)
+    
+        q(x)=b1
+    
+        h(x)>=b2
+    
+        Algorithm based on paper:"On the convergence of a sequential quadratic programming method(Klaus Shittkowki,January
+        1982)"
+    
+        Since:
+            3.1
+    """
     def __init__(self): ...
-    def doOptimize(self) -> LagrangeSolution: ...
+    def doOptimize(self) -> LagrangeSolution:
+        """
+            Performs the bulk of the optimization algorithm.
+        
+            Specified by:
+                :meth:`~org.hipparchus.optim.BaseOptimizer.doOptimize` in class :class:`~org.hipparchus.optim.BaseOptimizer`
+        
+            Returns:
+                the point/value pair giving the optimal value of the objective function.
+        
+        
+        """
+        ...
 
 class EqualityConstraint(BoundedConstraint):
     """
-    public abstract classEqualityConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.BoundedConstraint`
+    public abstract class EqualityConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.BoundedConstraint`
     
         Equality Constraint.
     
@@ -1765,7 +1775,7 @@ class EqualityConstraint(BoundedConstraint):
 
 class InequalityConstraint(BoundedConstraint):
     """
-    public abstract classInequalityConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.BoundedConstraint`
+    public abstract class InequalityConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.BoundedConstraint`
     
         Inequality Constraint with lower bound only: \(l \le f(x)\).
     
@@ -1776,8 +1786,7 @@ class InequalityConstraint(BoundedConstraint):
 
 class LinearBoundedConstraint(BoundedConstraint, org.hipparchus.optim.OptimizationData):
     """
-    public classLinearBoundedConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.BoundedConstraint`
-    implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class LinearBoundedConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.BoundedConstraint` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         A set of linear inequality constraints expressed as ub>Ax>lb.
     
@@ -1859,8 +1868,7 @@ class LinearBoundedConstraint(BoundedConstraint, org.hipparchus.optim.Optimizati
 
 class LinearEqualityConstraint(EqualityConstraint, org.hipparchus.optim.OptimizationData):
     """
-    public classLinearEqualityConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.EqualityConstraint`
-    implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class LinearEqualityConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.EqualityConstraint` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         A set of linear equality constraints given as Ax = b.
     
@@ -1942,8 +1950,7 @@ class LinearEqualityConstraint(EqualityConstraint, org.hipparchus.optim.Optimiza
 
 class LinearInequalityConstraint(InequalityConstraint, org.hipparchus.optim.OptimizationData):
     """
-    public classLinearInequalityConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.InequalityConstraint`
-    implements :class:`~org.hipparchus.optim.OptimizationData`
+    public class LinearInequalityConstraint extends :class:`~org.hipparchus.optim.nonlinear.vector.constrained.InequalityConstraint` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         Set of linear inequality constraints expressed as \( A x \gt B\).
     

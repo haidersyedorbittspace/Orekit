@@ -16,7 +16,7 @@ import typing
 
 class KalmanEstimate:
     """
-    public interfaceKalmanEstimate
+    public interface KalmanEstimate
     
         Interface representing a Kalman estimate.
     
@@ -57,7 +57,7 @@ class KalmanEstimate:
 
 class KalmanObserver:
     """
-    public interfaceKalmanObserver
+    public interface KalmanObserver
     
         Observer for Kalman filter recursions.
     
@@ -87,7 +87,7 @@ class KalmanObserver:
 
 class Measurement:
     """
-    public interfaceMeasurement
+    public interface Measurement
     
         Interface defining a measurement on process.
     
@@ -127,7 +127,7 @@ class Measurement:
 
 class ProcessEstimate:
     """
-    public classProcessEstimate extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class ProcessEstimate extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Holder for process state and covariance.
     
@@ -231,7 +231,7 @@ class ProcessEstimate:
 _KalmanFilter__T = typing.TypeVar('_KalmanFilter__T', bound=Measurement)  # <T>
 class KalmanFilter(KalmanEstimate, typing.Generic[_KalmanFilter__T]):
     """
-    public interfaceKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>extends :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
+    public interface KalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
     
         Interface representing a Kalman filter.
     
@@ -252,8 +252,7 @@ class KalmanFilter(KalmanEstimate, typing.Generic[_KalmanFilter__T]):
 
 class KalmanSmoother(KalmanObserver):
     """
-    public classKalmanSmoother extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.filtering.kalman.KalmanObserver`
+    public class KalmanSmoother extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.filtering.kalman.KalmanObserver`
     
         Kalman smoother for linear, extended or unscented filters.
     
@@ -279,8 +278,7 @@ class KalmanSmoother(KalmanObserver):
          
     
         Also see:
-    
-              - "Särkkä, S. Bayesian Filtering and Smoothing. Cambridge 2013"
+            "Särkkä, S. Bayesian Filtering and Smoothing. Cambridge 2013"
     """
     def __init__(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]): ...
     def backwardsSmooth(self) -> java.util.List[ProcessEstimate]: ...
@@ -318,8 +316,7 @@ class KalmanSmoother(KalmanObserver):
 _AbstractKalmanFilter__T = typing.TypeVar('_AbstractKalmanFilter__T', bound=Measurement)  # <T>
 class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generic[_AbstractKalmanFilter__T]):
     """
-    public abstract classAbstractKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.filtering.kalman.KalmanFilter`<T>
+    public abstract class AbstractKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.filtering.kalman.KalmanFilter`<T>
     
         Shared parts between linear and non-linear Kalman filters.
     

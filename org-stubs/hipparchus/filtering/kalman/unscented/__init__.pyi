@@ -15,7 +15,7 @@ import typing
 
 class UnscentedEvolution:
     """
-    public classUnscentedEvolution extends :class:`~org.hipparchus.filtering.kalman.unscented.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class UnscentedEvolution extends :class:`~org.hipparchus.filtering.kalman.unscented.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Container for :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess` evolution data.
     
@@ -23,8 +23,7 @@ class UnscentedEvolution:
             2.2
     
         Also see:
-    
-              - :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess`
+            :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess`
     """
     def __init__(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray]): ...
     def getCurrentStates(self) -> typing.MutableSequence[org.hipparchus.linear.RealVector]:
@@ -50,95 +49,18 @@ class UnscentedEvolution:
 
 _UnscentedKalmanFilter__T = typing.TypeVar('_UnscentedKalmanFilter__T', bound=org.hipparchus.filtering.kalman.Measurement)  # <T>
 class UnscentedKalmanFilter(org.hipparchus.filtering.kalman.KalmanFilter[_UnscentedKalmanFilter__T], typing.Generic[_UnscentedKalmanFilter__T]):
-    """
-    public classUnscentedKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.unscented.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.filtering.kalman.KalmanFilter`<T>
-    
-        Unscented Kalman filter for :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess`.
-    
-        Since:
-            2.2
-    
-        Also see:
-    
-              - "Wan, E. A., & Van Der Merwe, R. (2000, October). The unscented Kalman filter for nonlinear estimation. In Proceedings
-                of the IEEE 2000 Adaptive Systems for Signal Processing, Communications, and Control Symposium (Cat. No. 00EX373) (pp.
-                153-158)"
-    """
     def __init__(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable], unscentedProcess: 'UnscentedProcess'[_UnscentedKalmanFilter__T], processEstimate: org.hipparchus.filtering.kalman.ProcessEstimate, unscentedTransformProvider: org.hipparchus.util.UnscentedTransformProvider): ...
     def estimationStep(self, t: _UnscentedKalmanFilter__T) -> org.hipparchus.filtering.kalman.ProcessEstimate: ...
-    def getCorrected(self) -> org.hipparchus.filtering.kalman.ProcessEstimate:
-        """
-            Get the corrected state.
-        
-            Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanEstimate.getCorrected` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
-        
-            Returns:
-                corrected state
-        
-        
-        """
-        ...
-    def getPredicted(self) -> org.hipparchus.filtering.kalman.ProcessEstimate:
-        """
-            Get the predicted state.
-        
-            Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanEstimate.getPredicted` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
-        
-            Returns:
-                predicted state
-        
-        
-        """
-        ...
-    def getStateCrossCovariance(self) -> org.hipparchus.linear.RealMatrix:
-        """
-            Get the cross-covariance between the previous state and the prediction. Not required for forward filtering, but required
-            for the smoother.
-        
-            Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanEstimate.getStateCrossCovariance` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
-        
-            Returns:
-                cross-covariance
-        
-        
-        """
-        ...
-    def getUnscentedTransformProvider(self) -> org.hipparchus.util.UnscentedTransformProvider:
-        """
-            Get the unscented transform provider.
-        
-            Returns:
-                unscented transform provider
-        
-        
-        """
-        ...
-    def setObserver(self, kalmanObserver: typing.Union[org.hipparchus.filtering.kalman.KalmanObserver, typing.Callable]) -> None:
-        """
-            Set the filter observer callback.
-        
-            Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.setObserver` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
-        
-            Parameters:
-                kalmanObserver (:class:`~org.hipparchus.filtering.kalman.KalmanObserver`): the observer
-        
-        
-        """
-        ...
+    def getCorrected(self) -> org.hipparchus.filtering.kalman.ProcessEstimate: ...
+    def getPredicted(self) -> org.hipparchus.filtering.kalman.ProcessEstimate: ...
+    def getStateCrossCovariance(self) -> org.hipparchus.linear.RealMatrix: ...
+    def getUnscentedTransformProvider(self) -> org.hipparchus.util.UnscentedTransformProvider: ...
+    def setObserver(self, kalmanObserver: typing.Union[org.hipparchus.filtering.kalman.KalmanObserver, typing.Callable]) -> None: ...
 
 _UnscentedProcess__T = typing.TypeVar('_UnscentedProcess__T', bound=org.hipparchus.filtering.kalman.Measurement)  # <T>
 class UnscentedProcess(typing.Generic[_UnscentedProcess__T]):
     """
-    public interfaceUnscentedProcess<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>
+    public interface UnscentedProcess<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>
     
         Unscented process that can be estimated by a :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedKalmanFilter`.
     
@@ -148,9 +70,8 @@ class UnscentedProcess(typing.Generic[_UnscentedProcess__T]):
             2.2
     
         Also see:
-    
-              - :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedKalmanFilter`
-              - :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess`
+            :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedKalmanFilter`,
+            :class:`~org.hipparchus.filtering.kalman.unscented.UnscentedProcess`
     """
     def getEvolution(self, double: float, realVectorArray: typing.Union[typing.List[org.hipparchus.linear.RealVector], jpype.JArray], t: _UnscentedProcess__T) -> UnscentedEvolution:
         """

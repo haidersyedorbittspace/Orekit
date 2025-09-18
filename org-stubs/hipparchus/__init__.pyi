@@ -29,15 +29,14 @@ import typing
 _Field__T = typing.TypeVar('_Field__T', bound='FieldElement')  # <T>
 class Field(typing.Generic[_Field__T]):
     """
-    public interfaceField<T extends :class:`~org.hipparchus.FieldElement`<T>>
+    public interface Field<T extends :class:`~org.hipparchus.FieldElement`<T>>
     
         Interface representing a `field <http://mathworld.wolfram.com/Field.html>`.
     
         Classes implementing this interface will often be singletons.
     
         Also see:
-    
-              - :class:`~org.hipparchus.FieldElement`
+            :class:`~org.hipparchus.FieldElement`
     """
     def getOne(self) -> _Field__T:
         """
@@ -70,13 +69,12 @@ class Field(typing.Generic[_Field__T]):
 _FieldElement__T = typing.TypeVar('_FieldElement__T', bound='FieldElement')  # <T>
 class FieldElement(typing.Generic[_FieldElement__T]):
     """
-    public interfaceFieldElement<T extends FieldElement<T>>
+    public interface FieldElement<T extends FieldElement<T>>
     
         Interface representing `field <http://mathworld.wolfram.com/Field.html>` elements.
     
         Also see:
-    
-              - :class:`~org.hipparchus.Field`
+            :class:`~org.hipparchus.Field`
     """
     def add(self, t: _FieldElement__T) -> _FieldElement__T: ...
     def divide(self, t: _FieldElement__T) -> _FieldElement__T: ...
@@ -121,7 +119,7 @@ class FieldElement(typing.Generic[_FieldElement__T]):
             Returns:
                 A new element representing n × this.
         
-        :class:`~org.hipparchus.FieldElement` multiply(:class:`~org.hipparchus.FieldElement` a) throws :class:`~org.hipparchus.exception.NullArgumentException`
+        :class:`~org.hipparchus.FieldElement` multiply (:class:`~org.hipparchus.FieldElement` a) throws :class:`~org.hipparchus.exception.NullArgumentException`
         
             Compute this × a.
         
@@ -155,7 +153,7 @@ class FieldElement(typing.Generic[_FieldElement__T]):
 _CalculusFieldElement__T = typing.TypeVar('_CalculusFieldElement__T', bound=FieldElement)  # <T>
 class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generic[_CalculusFieldElement__T]):
     """
-    public interfaceCalculusFieldElement<T extends :class:`~org.hipparchus.FieldElement`<T>>extends :class:`~org.hipparchus.FieldElement`<T>
+    public interface CalculusFieldElement<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.FieldElement`<T>
     
         Interface representing a `field <http://mathworld.wolfram.com/Field.html>` with calculus capabilities (sin, cos, ...).
     
@@ -163,8 +161,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
             1.7
     
         Also see:
-    
-              - :class:`~org.hipparchus.FieldElement`
+            :class:`~org.hipparchus.FieldElement`
     """
     def abs(self) -> _CalculusFieldElement__T:
         """
@@ -478,10 +475,8 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -495,10 +490,8 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -514,10 +507,8 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -533,10 +524,8 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -554,10 +543,8 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
             Compute a linear combination.
         
@@ -575,10 +562,8 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
                 a :sub:`1` ×b :sub:`1` + a :sub:`2` ×b :sub:`2` + a :sub:`3` ×b :sub:`3` + a :sub:`4` ×b :sub:`4`
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
-        
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
+                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
         
         
         """
@@ -702,7 +687,7 @@ class CalculusFieldElement(FieldElement[_CalculusFieldElement__T], typing.Generi
             Returns:
                 this :sup:`n`
         
-        :class:`~org.hipparchus.CalculusFieldElement` pow(:class:`~org.hipparchus.CalculusFieldElement` e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        :class:`~org.hipparchus.CalculusFieldElement` pow (:class:`~org.hipparchus.CalculusFieldElement` e) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Power operation.
         

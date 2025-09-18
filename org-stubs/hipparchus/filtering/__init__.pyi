@@ -15,8 +15,7 @@ import typing
 
 class LocalizedFilterFormats(java.lang.Enum['LocalizedFilterFormats'], org.hipparchus.exception.Localizable):
     """
-    public enumLocalizedFilterFormats extends :class:`~org.hipparchus.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.filtering.LocalizedFilterFormats`>
-    implements :class:`~org.hipparchus.filtering.https:.www.hipparchus.org.hipparchus`
+    public enum LocalizedFilterFormats extends :class:`~org.hipparchus.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.filtering.LocalizedFilterFormats`> implements :class:`~org.hipparchus.filtering.https:.www.hipparchus.org.hipparchus`
     
         Enumeration for localized messages formats used in exceptions messages.
     
@@ -62,14 +61,14 @@ class LocalizedFilterFormats(java.lang.Enum['LocalizedFilterFormats'], org.hippa
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
+                :class:`~org.hipparchus.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.filtering.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -77,7 +76,14 @@ class LocalizedFilterFormats(java.lang.Enum['LocalizedFilterFormats'], org.hippa
     @staticmethod
     def values() -> typing.MutableSequence['LocalizedFilterFormats']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared.
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (LocalizedFilterFormats c : LocalizedFilterFormats.values())
+                System.out.println(c);
+            
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared

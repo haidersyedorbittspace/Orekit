@@ -5,9 +5,9 @@
   <version>0.0.1-SNAPSHOT</version>
   <properties>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-      <orekit.version>13.1</orekit.version>
+      <orekit.version>13.1.1</orekit.version>
       <rugged.version>4.0</rugged.version>
-      <hipparchus.version>4.0.1</hipparchus.version>
+      <hipparchus.version>4.0.2</hipparchus.version>
   </properties>
   <repositories>
     <repository>

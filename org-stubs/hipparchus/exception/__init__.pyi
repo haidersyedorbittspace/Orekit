@@ -14,7 +14,7 @@ import typing
 
 class Localizable(java.io.Serializable):
     """
-    public interfaceLocalizableextends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public interface Localizable extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Interface for localizable strings.
     """
@@ -24,7 +24,7 @@ class Localizable(java.io.Serializable):
             Gets the localized string.
         
             Parameters:
-                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): locale into which to get the string.
+                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): locale into which to get the string.
         
             Returns:
                 the localized string or the source string if no localized version is available.
@@ -32,9 +32,9 @@ class Localizable(java.io.Serializable):
             Gets the localized string.
         
             Parameters:
-                baseName (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): base name of the resource bundle
-                key (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): key of the item in the bundle
-                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): locale into which to get the string.
+                baseName (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): base name of the resource bundle
+                key (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): key of the item in the bundle
+                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): locale into which to get the string.
         
             Returns:
                 the localized string or the source string if no localized version is available.
@@ -57,7 +57,7 @@ class Localizable(java.io.Serializable):
 
 class LocalizedException:
     """
-    public interfaceLocalizedException
+    public interface LocalizedException
     
         This interface specified methods implemented by localized exception classes.
     
@@ -68,7 +68,7 @@ class LocalizedException:
             Gets the message in a specified locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): Locale in which the message should be translated
+                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -99,7 +99,7 @@ class LocalizedException:
 
 class UTF8Control(java.util.ResourceBundle.Control):
     """
-    public classUTF8Control extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.ResourceBundle.Control`
+    public class UTF8Control extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.ResourceBundle.Control?is`
     
         Control class loading properties in UTF-8 encoding.
     
@@ -112,14 +112,12 @@ class UTF8Control(java.util.ResourceBundle.Control):
 
 class DummyLocalizable(Localizable):
     """
-    public classDummyLocalizable extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.exception.Localizable`
+    public class DummyLocalizable extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.exception.Localizable`
     
         Dummy implementation of the :class:`~org.hipparchus.exception.Localizable` interface, without localization.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self, string: str): ...
     @typing.overload
@@ -134,7 +132,7 @@ class DummyLocalizable(Localizable):
                 interface :class:`~org.hipparchus.exception.Localizable`
         
             Parameters:
-                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): locale into which to get the string.
+                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): locale into which to get the string.
         
             Returns:
                 the localized string or the source string if no localized version is available.
@@ -160,8 +158,8 @@ class DummyLocalizable(Localizable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -169,8 +167,7 @@ class DummyLocalizable(Localizable):
 
 class LocalizedCoreFormats(java.lang.Enum['LocalizedCoreFormats'], Localizable):
     """
-    public enumLocalizedCoreFormats extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.exception.LocalizedCoreFormats`>
-    implements :class:`~org.hipparchus.exception.Localizable`
+    public enum LocalizedCoreFormats extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.exception.LocalizedCoreFormats`> implements :class:`~org.hipparchus.exception.Localizable`
     
         Enumeration for localized messages formats used in exceptions messages.
     
@@ -376,7 +373,7 @@ class LocalizedCoreFormats(java.lang.Enum['LocalizedCoreFormats'], Localizable):
                 interface :class:`~org.hipparchus.exception.Localizable`
         
             Parameters:
-                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): locale into which to get the string.
+                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): locale into which to get the string.
         
             Returns:
                 the localized string or the source string if no localized version is available.
@@ -410,14 +407,14 @@ class LocalizedCoreFormats(java.lang.Enum['LocalizedCoreFormats'], Localizable):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
+                :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -425,7 +422,14 @@ class LocalizedCoreFormats(java.lang.Enum['LocalizedCoreFormats'], Localizable):
     @staticmethod
     def values() -> typing.MutableSequence['LocalizedCoreFormats']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared.
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (LocalizedCoreFormats c : LocalizedCoreFormats.values())
+                System.out.println(c);
+            
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -436,14 +440,12 @@ class LocalizedCoreFormats(java.lang.Enum['LocalizedCoreFormats'], Localizable):
 
 class MathRuntimeException(java.lang.RuntimeException, LocalizedException):
     """
-    public classMathRuntimeException extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.RuntimeException`
-    implements :class:`~org.hipparchus.exception.LocalizedException`
+    public class MathRuntimeException extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.RuntimeException?is` implements :class:`~org.hipparchus.exception.LocalizedException`
     
         All exceptions thrown by the Hipparchus code inherit from this class.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, throwable: java.lang.Throwable, localizable: Localizable, *object: typing.Any): ...
@@ -467,7 +469,7 @@ class MathRuntimeException(java.lang.RuntimeException, LocalizedException):
             Create an exception for an internal error.
         
             Parameters:
-                cause (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable`): root cause
+                cause (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`): root cause
         
             Returns:
                 a new runtime exception, indicating an internal error and wrapping the given throwable
@@ -479,8 +481,8 @@ class MathRuntimeException(java.lang.RuntimeException, LocalizedException):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.getLocalizedMessage` in
-                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable`
+                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -490,8 +492,8 @@ class MathRuntimeException(java.lang.RuntimeException, LocalizedException):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.getMessage` in
-                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable`
+                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -506,7 +508,7 @@ class MathRuntimeException(java.lang.RuntimeException, LocalizedException):
                 interface :class:`~org.hipparchus.exception.LocalizedException`
         
             Parameters:
-                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): Locale in which the message should be translated
+                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -544,8 +546,7 @@ class MathRuntimeException(java.lang.RuntimeException, LocalizedException):
 
 class NullArgumentException(java.lang.NullPointerException, LocalizedException):
     """
-    public classNullArgumentException extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`
-    implements :class:`~org.hipparchus.exception.LocalizedException`
+    public class NullArgumentException extends :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is` implements :class:`~org.hipparchus.exception.LocalizedException`
     
         All conditions checks that fail due to a :code:`null` argument must throw this exception. This class is meant to signal
         a precondition violation ("null is an illegal argument") and so does not extend the standard
@@ -553,12 +554,11 @@ class NullArgumentException(java.lang.NullPointerException, LocalizedException):
         bug.
     
         Note: from 1.0 onwards, this class extends
-        :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException` instead of
+        :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is` instead of
         :class:`~org.hipparchus.exception.MathIllegalArgumentException`.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -568,8 +568,8 @@ class NullArgumentException(java.lang.NullPointerException, LocalizedException):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.getLocalizedMessage` in
-                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable`
+                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -579,8 +579,8 @@ class NullArgumentException(java.lang.NullPointerException, LocalizedException):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException.getMessage` in
-                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`
+                :meth:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable.html?is` in
+                class :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.Throwable?is`
         
         
         """
@@ -595,7 +595,7 @@ class NullArgumentException(java.lang.NullPointerException, LocalizedException):
                 interface :class:`~org.hipparchus.exception.LocalizedException`
         
             Parameters:
-                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): Locale in which the message should be translated
+                locale (:class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Locale in which the message should be translated
         
             Returns:
                 localized message
@@ -633,15 +633,14 @@ class NullArgumentException(java.lang.NullPointerException, LocalizedException):
 
 class MathIllegalArgumentException(MathRuntimeException):
     """
-    public classMathIllegalArgumentException extends :class:`~org.hipparchus.exception.MathRuntimeException`
+    public class MathIllegalArgumentException extends :class:`~org.hipparchus.exception.MathRuntimeException`
     
         Base class for all preconditions violation exceptions. In most cases, this class should not be instantiated directly: it
         should serve as a base class to create all the exceptions that have the semantics of the standard
-        :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`.
+        :class:`~org.hipparchus.exception.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, throwable: java.lang.Throwable, localizable: Localizable, *object: typing.Any): ...
@@ -650,14 +649,13 @@ class MathIllegalArgumentException(MathRuntimeException):
 
 class MathIllegalStateException(MathRuntimeException):
     """
-    public classMathIllegalStateException extends :class:`~org.hipparchus.exception.MathRuntimeException`
+    public class MathIllegalStateException extends :class:`~org.hipparchus.exception.MathRuntimeException`
     
         Base class for all exceptions that signal that the process throwing the exception is in a state that does not comply
         with the set of states that it is designed to be in.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, throwable: java.lang.Throwable, localizable: Localizable, *object: typing.Any): ...

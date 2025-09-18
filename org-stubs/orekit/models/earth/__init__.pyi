@@ -281,8 +281,8 @@ class GeoMagneticField:
         2010 software release (WMM_SubLibrary.c)
     
         Also see:
-            `World Magnetic Model Overview <http://www.ngdc.noaa.gov/geomag/WMM/DoDWMM.shtml>`, `WMM Software Downloads
-            <http://www.ngdc.noaa.gov/geomag/WMM/soft.shtml>`
+            :class:`~org.orekit.models.earth.https:.www.ngdc.noaa.gov.geomag.WMM.DoDWMM.`,
+            :class:`~org.orekit.models.earth.https:.www.ngdc.noaa.gov.geomag.WMM.soft.`
     """
     def calculateField(self, double: float, double2: float, double3: float) -> GeoMagneticElements:
         """
@@ -496,9 +496,9 @@ class GeoMagneticModelLoader(org.orekit.data.DataLoader):
     
         The format of the expected model file is either:
     
-          - combined format as used by the geomag software, available from the `IGRF model site
-            <http://www.ngdc.noaa.gov/IAGA/vmod/igrf.html>`; supports multiple epochs per file
-          - original format as used by the `WMM model site <http://www.ngdc.noaa.gov/geomag/WMM/DoDWMM.shtml>`.
+          - combined format as used by the geomag software, available from the
+            :class:`~org.orekit.models.earth.https:.www.ngdc.noaa.gov.IAGA.vmod.igrf`; supports multiple epochs per file
+          - original format as used by the :class:`~org.orekit.models.earth.https:.www.ngdc.noaa.gov.geomag.WMM.DoDWMM.`.
     
     
         **Combined Format**
@@ -565,9 +565,9 @@ class GeoMagneticModelParser:
     
         The format of the expected model file is either:
     
-          - combined format as used by the geomag software, available from the `IGRF model site
-            <http://www.ngdc.noaa.gov/IAGA/vmod/igrf.html>`; supports multiple epochs per file
-          - original format as used by the `WMM model site <http://www.ngdc.noaa.gov/geomag/WMM/DoDWMM.shtml>`.
+          - combined format as used by the geomag software, available from the
+            :class:`~org.orekit.models.earth.https:.www.ngdc.noaa.gov.IAGA.vmod.igrf`; supports multiple epochs per file
+          - original format as used by the :class:`~org.orekit.models.earth.https:.www.ngdc.noaa.gov.geomag.WMM.DoDWMM.`.
     
     
         **Combined Format**
@@ -700,11 +700,11 @@ class Geoid(EarthShape):
         References:
     
           1.  Dru A. Smith. There is no such thing as "The" EGM96 geoid: Subtle points on the use of a global geopotential model. IGeS
-            Bulletin No. 8:17-28, 1998. `http://www.ngs.noaa.gov/PUBS_LIB/EGM96_GEOID_PAPER/egm96_geoid_paper.html
-            <http://www.ngs.noaa.gov/PUBS_LIB/EGM96_GEOID_PAPER/egm96_geoid_paper.html>`
+            Bulletin No. 8:17-28, 1998.
+            :class:`~org.orekit.models.earth.https:.www.ngs.noaa.gov.PUBS_LIB.EGM96_GEOID_PAPER.egm96_geoid_paper`
           2.  Martin Losch, Verena Seufer. How to Compute Geoid Undulations (Geoid Height Relative to a Given Reference Ellipsoid)
-            from Spherical Harmonic Coefficients for Satellite Altimetry Applications. , 2003. `mitgcm.org/~mlosch/geoidcookbook.pdf
-            <http://mitgcm.org/~mlosch/geoidcookbook.pdf>`
+            from Spherical Harmonic Coefficients for Satellite Altimetry Applications. , 2003.
+            :class:`~org.orekit.models.earth.https:.mitgcm.org.~mlosch.geoidcookbook.pdf`
           3.  Weikko A. Heiskanen, Helmut Moritz. Physical Geodesy. W. H. Freeman and Company, 1967. (especially sections 2.13 and
             equation 2-144 Bruns Formula)
           4.  S. A. Holmes, W. E. Featherstone. A unified approach to the Clenshaw summation and the recursive computation of very
@@ -815,7 +815,7 @@ class Geoid(EarthShape):
                 the undulation in m, positive means the geoid is higher than the ellipsoid.
         
             Also see:
-                :class:`~org.orekit.models.earth.Geoid`, `Geoid on Wikipedia <http://en.wikipedia.org/wiki/Geoid>`
+                :class:`~org.orekit.models.earth.Geoid`, :class:`~org.orekit.models.earth.https:.en.wikipedia.org.wiki.Geoid`
         
         
         """
@@ -910,7 +910,8 @@ class Geoid(EarthShape):
                 :meth:`~org.orekit.models.earth.Geoid.getEllipsoid`.
         
             Also see:
-                :meth:`~org.orekit.models.earth.Geoid.transform`, `Orthometric_height <http://en.wikipedia.org/wiki/Orthometric_height>`
+                :meth:`~org.orekit.models.earth.Geoid.transform`,
+                :class:`~org.orekit.models.earth.https:.en.wikipedia.org.wiki.Orthometric_height`
         
             Transform a surface-relative point to a Cartesian point.
         
@@ -949,7 +950,8 @@ class Geoid(EarthShape):
                 :meth:`~org.orekit.models.earth.Geoid.getEllipsoid`.
         
             Also see:
-                :meth:`~org.orekit.models.earth.Geoid.transform`, `Orthometric_height <http://en.wikipedia.org/wiki/Orthometric_height>`
+                :meth:`~org.orekit.models.earth.Geoid.transform`,
+                :class:`~org.orekit.models.earth.https:.en.wikipedia.org.wiki.Orthometric_height`
         
         """
         ...

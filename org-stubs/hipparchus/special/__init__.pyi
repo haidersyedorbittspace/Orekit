@@ -15,8 +15,7 @@ import typing
 
 class BesselJ(org.hipparchus.analysis.UnivariateFunction):
     """
-    public classBesselJ extends :class:`~org.hipparchus.special.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.UnivariateFunction`
+    public class BesselJ extends :class:`~org.hipparchus.special.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.UnivariateFunction`
     
         This class provides computation methods related to Bessel functions of the first kind. Detailed descriptions of these
         functions are available in `Wikipedia <http://en.wikipedia.org/wiki/Bessel_function>`, `Abramowitz and Stegun
@@ -71,7 +70,7 @@ class BesselJ(org.hipparchus.analysis.UnivariateFunction):
 
 class Beta:
     """
-    public classBeta extends :class:`~org.hipparchus.special.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class Beta extends :class:`~org.hipparchus.special.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
     
         This is a utility class that provides computation methods related to the Beta family of functions.
@@ -187,7 +186,7 @@ class Beta:
 
 class Erf:
     """
-    public classErf extends :class:`~org.hipparchus.special.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class Erf extends :class:`~org.hipparchus.special.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This is a utility class that provides computation methods related to the error functions.
     """
@@ -215,9 +214,7 @@ class Erf:
                 :class:`~org.hipparchus.exception.MathIllegalStateException`: if the algorithm fails to converge.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.Gamma.regularizedGammaP`
-        
+                :meth:`~org.hipparchus.special.Gamma.regularizedGammaP`
         
             Returns the difference between erf(x1) and erf(x2).
         
@@ -257,9 +254,7 @@ class Erf:
                 :class:`~org.hipparchus.exception.MathIllegalStateException`: if the algorithm fails to converge.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.Gamma.regularizedGammaP`
-        
+                :meth:`~org.hipparchus.special.Gamma.regularizedGammaP`
         
             Returns the difference between erf(x1) and erf(x2).
         
@@ -342,9 +337,7 @@ class Erf:
                 :class:`~org.hipparchus.exception.MathIllegalStateException`: if the algorithm fails to converge.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.Gamma.regularizedGammaQ`
-        
+                :meth:`~org.hipparchus.special.Gamma.regularizedGammaQ`
         
         """
         ...
@@ -371,9 +364,7 @@ class Erf:
                 :class:`~org.hipparchus.exception.MathIllegalStateException`: if the algorithm fails to converge.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.special.Gamma.regularizedGammaQ`
-        
+                :meth:`~org.hipparchus.special.Gamma.regularizedGammaQ`
         
         
         """
@@ -411,7 +402,7 @@ class Erf:
 
 class Gamma:
     """
-    public classGamma extends :class:`~org.hipparchus.special.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class Gamma extends :class:`~org.hipparchus.special.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
     
         This is a utility class that provides computation methods related to the Γ (Gamma) family of functions.
@@ -438,9 +429,7 @@ class Gamma:
         `Euler-Mascheroni constant <http://en.wikipedia.org/wiki/Euler-Mascheroni_constant>`
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -451,9 +440,7 @@ class Gamma:
         The value of the :code:`g` constant in the Lanczos approximation, see :meth:`~org.hipparchus.special.Gamma.lanczos`.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -481,10 +468,8 @@ class Gamma:
                 digamma(x) to within 10-8 relative or absolute error whichever is smaller.
         
             Also see:
-        
-                  - `Digamma <http://en.wikipedia.org/wiki/Digamma_function>`
-                  - `Bernardo's original article <http://www.uv.es/~bernardo/1976AppStatist.pdf>`
-        
+                `Digamma <http://en.wikipedia.org/wiki/Digamma_function>`, `Bernardo's original article
+                <http://www.uv.es/~bernardo/1976AppStatist.pdf>`
         
         """
         ...
@@ -511,10 +496,8 @@ class Gamma:
                 digamma(x) to within 10-8 relative or absolute error whichever is smaller.
         
             Also see:
-        
-                  - `Digamma <http://en.wikipedia.org/wiki/Digamma_function>`
-                  - `Bernardo's original article <http://www.uv.es/~bernardo/1976AppStatist.pdf>`
-        
+                `Digamma <http://en.wikipedia.org/wiki/Digamma_function>`, `Bernardo's original article
+                <http://www.uv.es/~bernardo/1976AppStatist.pdf>`
         
         
         """
@@ -608,11 +591,9 @@ class Gamma:
                 The Lanczos approximation.
         
             Also see:
-        
-                  - `Lanczos Approximation <http://mathworld.wolfram.com/LanczosApproximation.html>` equations (1) through (5), and Paul
-                    Godfrey's `Note on the computation of the convergent Lanczos complex Gamma approximation
-                    <http://my.fit.edu/~gabdo/gamma.txt>`
-        
+                `Lanczos Approximation <http://mathworld.wolfram.com/LanczosApproximation.html>` equations (1) through (5), and Paul
+                Godfrey's `Note on the computation of the convergent Lanczos complex Gamma approximation
+                <http://my.fit.edu/~gabdo/gamma.txt>`
         
         """
         ...
@@ -632,11 +613,9 @@ class Gamma:
                 The Lanczos approximation.
         
             Also see:
-        
-                  - `Lanczos Approximation <http://mathworld.wolfram.com/LanczosApproximation.html>` equations (1) through (5), and Paul
-                    Godfrey's `Note on the computation of the convergent Lanczos complex Gamma approximation
-                    <http://my.fit.edu/~gabdo/gamma.txt>`
-        
+                `Lanczos Approximation <http://mathworld.wolfram.com/LanczosApproximation.html>` equations (1) through (5), and Paul
+                Godfrey's `Note on the computation of the convergent Lanczos complex Gamma approximation
+                <http://my.fit.edu/~gabdo/gamma.txt>`
         
         
         """
@@ -892,10 +871,7 @@ class Gamma:
                 trigamma(x) to within 10-8 relative or absolute error whichever is smaller
         
             Also see:
-        
-                  - `Trigamma <http://en.wikipedia.org/wiki/Trigamma_function>`
-                  - :meth:`~org.hipparchus.special.Gamma.digamma`
-        
+                `Trigamma <http://en.wikipedia.org/wiki/Trigamma_function>`, :meth:`~org.hipparchus.special.Gamma.digamma`
         
         """
         ...
@@ -912,10 +888,7 @@ class Gamma:
                 trigamma(x) to within 10-8 relative or absolute error whichever is smaller
         
             Also see:
-        
-                  - `Trigamma <http://en.wikipedia.org/wiki/Trigamma_function>`
-                  - :meth:`~org.hipparchus.special.Gamma.digamma`
-        
+                `Trigamma <http://en.wikipedia.org/wiki/Trigamma_function>`, :meth:`~org.hipparchus.special.Gamma.digamma`
         
         
         """

@@ -22,7 +22,7 @@ import typing
 
 class AnyMatrix:
     """
-    public interfaceAnyMatrix
+    public interface AnyMatrix
     
         Interface defining very basic matrix operations.
     """
@@ -59,7 +59,7 @@ class AnyMatrix:
 
 class CholeskyDecomposition:
     """
-    public classCholeskyDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class CholeskyDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the Cholesky decomposition of a matrix.
     
@@ -78,9 +78,8 @@ class CholeskyDecomposition:
     
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/CholeskyDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/Cholesky_decomposition>`
+            `MathWorld <http://mathworld.wolfram.com/CholeskyDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/Cholesky_decomposition>`
     """
     DEFAULT_RELATIVE_SYMMETRY_THRESHOLD: typing.ClassVar[float] = ...
     """
@@ -89,9 +88,7 @@ class CholeskyDecomposition:
         Default threshold above which off-diagonal elements are considered too different and matrix not symmetric.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -102,9 +99,7 @@ class CholeskyDecomposition:
         Default threshold below which diagonal elements are considered null and matrix not positive definite.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -159,7 +154,7 @@ class CholeskyDecomposition:
 
 class ComplexEigenDecomposition:
     """
-    public classComplexEigenDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class ComplexEigenDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Given a matrix A, it computes a complex eigen decomposition AV = VD.
     
@@ -194,9 +189,7 @@ class ComplexEigenDecomposition:
         Default threshold below which eigenvectors are considered equal.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -207,9 +200,7 @@ class ComplexEigenDecomposition:
         Default value to use for internal epsilon.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -220,9 +211,7 @@ class ComplexEigenDecomposition:
         Internally used epsilon criteria for final AV=VD check.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -267,7 +256,7 @@ class ComplexEigenDecomposition:
 
 class DecompositionSolver:
     """
-    public interfaceDecompositionSolver
+    public interface DecompositionSolver
     
         Interface handling decomposition algorithms that can solve A × X = B.
     
@@ -323,7 +312,7 @@ class DecompositionSolver:
 
 class DependentVectorsHandler(java.lang.Enum['DependentVectorsHandler']):
     """
-    public enumDependentVectorsHandler extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.linear.DependentVectorsHandler`>
+    public enum DependentVectorsHandler extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.linear.DependentVectorsHandler`>
     
         Enumerate to specify how dependent vectors should be handled in
         :meth:`~org.hipparchus.linear.MatrixUtils.orthonormalize` and :meth:`~org.hipparchus.linear.MatrixUtils.orthonormalize`.
@@ -351,14 +340,14 @@ class DependentVectorsHandler(java.lang.Enum['DependentVectorsHandler']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
+                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
         
         
         """
@@ -366,7 +355,14 @@ class DependentVectorsHandler(java.lang.Enum['DependentVectorsHandler']):
     @staticmethod
     def values() -> typing.MutableSequence['DependentVectorsHandler']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared.
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (DependentVectorsHandler c : DependentVectorsHandler.values())
+                System.out.println(c);
+            
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -377,7 +373,7 @@ class DependentVectorsHandler(java.lang.Enum['DependentVectorsHandler']):
 
 class EigenDecompositionNonSymmetric:
     """
-    public classEigenDecompositionNonSymmetric extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class EigenDecompositionNonSymmetric extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the eigen decomposition of a non-symmetric real matrix.
     
@@ -414,9 +410,8 @@ class EigenDecompositionNonSymmetric:
             3.0
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/EigenDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/Eigendecomposition_of_a_matrix>`
+            `MathWorld <http://mathworld.wolfram.com/EigenDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/Eigendecomposition_of_a_matrix>`
     """
     DEFAULT_EPSILON: typing.ClassVar[float] = ...
     """
@@ -425,9 +420,7 @@ class EigenDecompositionNonSymmetric:
         Default epsilon value to use for internal epsilon
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -467,10 +460,8 @@ class EigenDecompositionNonSymmetric:
                 i :sup:`th` eigenvalue of the original matrix.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionNonSymmetric.getD`
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionNonSymmetric.getEigenvalues`
-        
+                :meth:`~org.hipparchus.linear.EigenDecompositionNonSymmetric.getD`,
+                :meth:`~org.hipparchus.linear.EigenDecompositionNonSymmetric.getEigenvalues`
         
         
         """
@@ -483,10 +474,8 @@ class EigenDecompositionNonSymmetric:
                 a copy of the eigenvalues of the original matrix.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionNonSymmetric.getD`
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionNonSymmetric.getEigenvalue`
-        
+                :meth:`~org.hipparchus.linear.EigenDecompositionNonSymmetric.getD`,
+                :meth:`~org.hipparchus.linear.EigenDecompositionNonSymmetric.getEigenvalue`
         
         
         """
@@ -526,7 +515,7 @@ class EigenDecompositionNonSymmetric:
 
 class EigenDecompositionSymmetric:
     """
-    public classEigenDecompositionSymmetric extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class EigenDecompositionSymmetric extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the eigen decomposition of a symmetric real matrix.
     
@@ -556,9 +545,8 @@ class EigenDecompositionSymmetric:
         Wilksinson and Reinsch (1971) Handbook for automatic computation, vol. 2, Linear algebra, Springer-Verlag, New-York.
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/EigenDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/Eigendecomposition_of_a_matrix>`
+            `MathWorld <http://mathworld.wolfram.com/EigenDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/Eigendecomposition_of_a_matrix>`
     """
     DEFAULT_EPSILON: typing.ClassVar[float] = ...
     """
@@ -567,9 +555,7 @@ class EigenDecompositionSymmetric:
         Default epsilon value to use for internal epsilon
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -589,9 +575,7 @@ class EigenDecompositionSymmetric:
                 the D matrix.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getEigenvalues`
-        
+                :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getEigenvalues`
         
         
         """
@@ -617,10 +601,8 @@ class EigenDecompositionSymmetric:
                 real part of the i :sup:`th` eigenvalue of the original matrix.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getD`
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getEigenvalues`
-        
+                :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getD`,
+                :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getEigenvalues`
         
         
         """
@@ -633,10 +615,8 @@ class EigenDecompositionSymmetric:
                 a copy of the eigenvalues of the original matrix.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getD`
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getEigenvalue`
-        
+                :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getD`,
+                :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getEigenvalue`
         
         
         """
@@ -654,9 +634,7 @@ class EigenDecompositionSymmetric:
                 a copy of the i :sup:`th` eigenvector of the original matrix.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getD`
-        
+                :meth:`~org.hipparchus.linear.EigenDecompositionSymmetric.getD`
         
         
         """
@@ -722,7 +700,7 @@ class EigenDecompositionSymmetric:
 _FieldDecompositionSolver__T = typing.TypeVar('_FieldDecompositionSolver__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldDecompositionSolver(typing.Generic[_FieldDecompositionSolver__T]):
     """
-    public interfaceFieldDecompositionSolver<T extends :class:`~org.hipparchus.FieldElement`<T>>
+    public interface FieldDecompositionSolver<T extends :class:`~org.hipparchus.FieldElement`<T>>
     
         Interface handling decomposition algorithms that can solve A × X = B.
     
@@ -779,7 +757,7 @@ class FieldDecompositionSolver(typing.Generic[_FieldDecompositionSolver__T]):
 _FieldLUDecomposition__T = typing.TypeVar('_FieldLUDecomposition__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldLUDecomposition(typing.Generic[_FieldLUDecomposition__T]):
     """
-    public classFieldLUDecomposition<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FieldLUDecomposition<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the LUP-decomposition of a square matrix.
     
@@ -798,9 +776,8 @@ class FieldLUDecomposition(typing.Generic[_FieldLUDecomposition__T]):
     
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/LUDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/LU_decomposition>`
+            `MathWorld <http://mathworld.wolfram.com/LUDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/LU_decomposition>`
     """
     @typing.overload
     def __init__(self, fieldMatrix: 'FieldMatrix'[_FieldLUDecomposition__T]): ...
@@ -828,9 +805,7 @@ class FieldLUDecomposition(typing.Generic[_FieldLUDecomposition__T]):
                 the pivot permutation vector
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.FieldLUDecomposition.getP`
-        
+                :meth:`~org.hipparchus.linear.FieldLUDecomposition.getP`
         
         
         """
@@ -841,7 +816,7 @@ class FieldLUDecomposition(typing.Generic[_FieldLUDecomposition__T]):
 _FieldMatrixChangingVisitor__T = typing.TypeVar('_FieldMatrixChangingVisitor__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldMatrixChangingVisitor(typing.Generic[_FieldMatrixChangingVisitor__T]):
     """
-    public interfaceFieldMatrixChangingVisitor<T extends :class:`~org.hipparchus.FieldElement`<?>>
+    public interface FieldMatrixChangingVisitor<T extends :class:`~org.hipparchus.FieldElement`<?>>
     
         Interface defining a visitor for matrix entries.
     """
@@ -893,7 +868,7 @@ class FieldMatrixChangingVisitor(typing.Generic[_FieldMatrixChangingVisitor__T])
 _FieldMatrixDecomposer__T = typing.TypeVar('_FieldMatrixDecomposer__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldMatrixDecomposer(typing.Generic[_FieldMatrixDecomposer__T]):
     """
-    public interfaceFieldMatrixDecomposer<T extends :class:`~org.hipparchus.FieldElement`<T>>
+    public interface FieldMatrixDecomposer<T extends :class:`~org.hipparchus.FieldElement`<T>>
     
         Interface for all algorithms providing matrix decomposition.
     
@@ -905,7 +880,7 @@ class FieldMatrixDecomposer(typing.Generic[_FieldMatrixDecomposer__T]):
 _FieldMatrixPreservingVisitor__T = typing.TypeVar('_FieldMatrixPreservingVisitor__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldMatrixPreservingVisitor(typing.Generic[_FieldMatrixPreservingVisitor__T]):
     """
-    public interfaceFieldMatrixPreservingVisitor<T extends :class:`~org.hipparchus.FieldElement`<?>>
+    public interface FieldMatrixPreservingVisitor<T extends :class:`~org.hipparchus.FieldElement`<?>>
     
         Interface defining a visitor for matrix entries.
     """
@@ -954,7 +929,7 @@ class FieldMatrixPreservingVisitor(typing.Generic[_FieldMatrixPreservingVisitor_
 _FieldQRDecomposition__T = typing.TypeVar('_FieldQRDecomposition__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldQRDecomposition(typing.Generic[_FieldQRDecomposition__T]):
     """
-    public classFieldQRDecomposition<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FieldQRDecomposition<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the QR-decomposition of a field matrix.
     
@@ -969,9 +944,8 @@ class FieldQRDecomposition(typing.Generic[_FieldQRDecomposition__T]):
         This class is based on the class :class:`~org.hipparchus.linear.QRDecomposition`.
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/QRDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/QR_decomposition>`
+            `MathWorld <http://mathworld.wolfram.com/QRDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/QR_decomposition>`
     """
     @typing.overload
     def __init__(self, fieldMatrix: 'FieldMatrix'[_FieldQRDecomposition__T]): ...
@@ -988,7 +962,7 @@ class FieldQRDecomposition(typing.Generic[_FieldQRDecomposition__T]):
 _FieldVector__T = typing.TypeVar('_FieldVector__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldVector(typing.Generic[_FieldVector__T]):
     """
-    public interfaceFieldVector<T extends :class:`~org.hipparchus.FieldElement`<T>>
+    public interface FieldVector<T extends :class:`~org.hipparchus.FieldElement`<T>>
     
         Interface defining a field-valued vector with basic algebraic operations.
     
@@ -1073,7 +1047,7 @@ class FieldVector(typing.Generic[_FieldVector__T]):
 _FieldVectorChangingVisitor__T = typing.TypeVar('_FieldVectorChangingVisitor__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldVectorChangingVisitor(typing.Generic[_FieldVectorChangingVisitor__T]):
     """
-    public interfaceFieldVectorChangingVisitor<T extends :class:`~org.hipparchus.FieldElement`<?>>
+    public interface FieldVectorChangingVisitor<T extends :class:`~org.hipparchus.FieldElement`<?>>
     
         This interface defines a visitor for the entries of a vector. Visitors implementing this interface may alter the entries
         of the vector being visited.
@@ -1118,7 +1092,7 @@ class FieldVectorChangingVisitor(typing.Generic[_FieldVectorChangingVisitor__T])
 _FieldVectorPreservingVisitor__T = typing.TypeVar('_FieldVectorPreservingVisitor__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldVectorPreservingVisitor(typing.Generic[_FieldVectorPreservingVisitor__T]):
     """
-    public interfaceFieldVectorPreservingVisitor<T extends :class:`~org.hipparchus.FieldElement`<?>>
+    public interface FieldVectorPreservingVisitor<T extends :class:`~org.hipparchus.FieldElement`<?>>
     
         This interface defines a visitor for the entries of a vector. Visitors implementing this interface do not alter the
         entries of the vector being visited.
@@ -1159,7 +1133,7 @@ class FieldVectorPreservingVisitor(typing.Generic[_FieldVectorPreservingVisitor_
 
 class HessenbergTransformer:
     """
-    public classHessenbergTransformer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class HessenbergTransformer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class transforming a general real matrix to Hessenberg form.
     
@@ -1175,9 +1149,8 @@ class HessenbergTransformer:
         <http://math.nist.gov/javanumerics/jama/>` library.
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/HessenbergDecomposition.html>`
-              - `Householder Transformations <http://en.wikipedia.org/wiki/Householder_transformation>`
+            `MathWorld <http://mathworld.wolfram.com/HessenbergDecomposition.html>`, `Householder Transformations
+            <http://en.wikipedia.org/wiki/Householder_transformation>`
     """
     def __init__(self, realMatrix: 'RealMatrix'): ...
     def getH(self) -> 'RealMatrix':
@@ -1217,7 +1190,7 @@ class HessenbergTransformer:
 
 class IterativeLinearSolver:
     """
-    public abstract classIterativeLinearSolver extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public abstract class IterativeLinearSolver extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         This abstract class defines an iterative solver for the linear system A · x = b. In what follows, the *residual* r is
         defined as r = b - A · x, where A is the linear operator of the linear system, b is the right-hand side vector, and x
@@ -1241,14 +1214,13 @@ class IterativeLinearSolver:
 
 class IterativeLinearSolverEvent(org.hipparchus.util.IterationEvent):
     """
-    public abstract classIterativeLinearSolverEvent extends :class:`~org.hipparchus.util.IterationEvent`
+    public abstract class IterativeLinearSolverEvent extends :class:`~org.hipparchus.util.IterationEvent`
     
         This is the base class for all events occurring during the iterations of a
         :class:`~org.hipparchus.linear.IterativeLinearSolver`.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def getNormOfResidual(self) -> float:
         """
@@ -1324,7 +1296,7 @@ class IterativeLinearSolverEvent(org.hipparchus.util.IterationEvent):
 
 class LUDecomposition:
     """
-    public classLUDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class LUDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the LUP-decomposition of a square matrix.
     
@@ -1345,9 +1317,8 @@ class LUDecomposition:
     
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/LUDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/LU_decomposition>`
+            `MathWorld <http://mathworld.wolfram.com/LUDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/LU_decomposition>`
     """
     @typing.overload
     def __init__(self, realMatrix: 'RealMatrix'): ...
@@ -1388,9 +1359,7 @@ class LUDecomposition:
                 the P rows permutation matrix (or null if decomposed matrix is singular)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.LUDecomposition.getPivot`
-        
+                :meth:`~org.hipparchus.linear.LUDecomposition.getPivot`
         
         
         """
@@ -1403,9 +1372,7 @@ class LUDecomposition:
                 the pivot permutation vector
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.LUDecomposition.getP`
-        
+                :meth:`~org.hipparchus.linear.LUDecomposition.getP`
         
         
         """
@@ -1435,7 +1402,7 @@ class LUDecomposition:
 
 class MatrixDecomposer:
     """
-    public interfaceMatrixDecomposer
+    public interface MatrixDecomposer
     
         Interface for all algorithms providing matrix decomposition.
     
@@ -1446,7 +1413,7 @@ class MatrixDecomposer:
 
 class MatrixUtils:
     """
-    public classMatrixUtils extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class MatrixUtils extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         A collection of static methods that operate on or return matrices.
     """
@@ -1557,7 +1524,7 @@ class MatrixUtils:
                 identity matrix
         
             Raises:
-                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if dimension is not positive
+                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if dimension is not positive
         
         
         """
@@ -1585,11 +1552,9 @@ class MatrixUtils:
                 FieldMatrix with specified dimensions
         
             Also see:
+                :meth:`~org.hipparchus.linear.MatrixUtils.createFieldMatrix`
         
-                  - :meth:`~org.hipparchus.linear.MatrixUtils.createFieldMatrix`
-        
-        
-        public static <T extends :class:`~org.hipparchus.FieldElement`<T>> :class:`~org.hipparchus.linear.FieldMatrix`<T> createFieldMatrix(T[][] data) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
+        public static <T extends :class:`~org.hipparchus.FieldElement`<T>> :class:`~org.hipparchus.linear.FieldMatrix`<T> createFieldMatrix (T[][] data) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
         
             Returns a :class:`~org.hipparchus.linear.FieldMatrix` whose entries are the the values in the the input array.
         
@@ -1611,9 +1576,7 @@ class MatrixUtils:
                 :class:`~org.hipparchus.exception.NullArgumentException`: if either :code:`data` or :code:`data[0]` is :code:`null`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.MatrixUtils.createFieldMatrix`
-        
+                :meth:`~org.hipparchus.linear.MatrixUtils.createFieldMatrix`
         
         
         """
@@ -1671,7 +1634,7 @@ class MatrixUtils:
                 identity matrix
         
             Raises:
-                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if dimension is not positive
+                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if dimension is not positive
         
         
         """
@@ -1696,11 +1659,9 @@ class MatrixUtils:
                 RealMatrix with specified dimensions
         
             Also see:
+                :meth:`~org.hipparchus.linear.MatrixUtils.createRealMatrix`
         
-                  - :meth:`~org.hipparchus.linear.MatrixUtils.createRealMatrix`
-        
-        
-        public static :class:`~org.hipparchus.linear.RealMatrix` createRealMatrix(double[][] data) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
+        public static :class:`~org.hipparchus.linear.RealMatrix` createRealMatrix (double[][] data) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
         
             Returns a :class:`~org.hipparchus.linear.RealMatrix` whose entries are the the values in the the input array.
         
@@ -1723,9 +1684,7 @@ class MatrixUtils:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`data` is not rectangular.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.MatrixUtils.createRealMatrix`
-        
+                :meth:`~org.hipparchus.linear.MatrixUtils.createRealMatrix`
         
         
         """
@@ -1817,7 +1776,7 @@ class MatrixUtils:
 
 class QRDecomposition:
     """
-    public classQRDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class QRDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the QR-decomposition of a matrix.
     
@@ -1839,9 +1798,8 @@ class QRDecomposition:
     
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/QRDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/QR_decomposition>`
+            `MathWorld <http://mathworld.wolfram.com/QRDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/QR_decomposition>`
     """
     @typing.overload
     def __init__(self, realMatrix: 'RealMatrix'): ...
@@ -1914,7 +1872,7 @@ class QRDecomposition:
 
 class RealLinearOperator:
     """
-    public interfaceRealLinearOperator
+    public interface RealLinearOperator
     
         This class defines a linear operator operating on real (:code:`double`) vector spaces. No direct access to the
         coefficients of the underlying matrix is provided.
@@ -1969,13 +1927,12 @@ class RealLinearOperator:
 
 class RealMatrixChangingVisitor:
     """
-    public interfaceRealMatrixChangingVisitor
+    public interface RealMatrixChangingVisitor
     
         Interface defining a visitor for matrix entries.
     
         Also see:
-    
-              - :class:`~org.hipparchus.linear.DefaultRealMatrixChangingVisitor`
+            :class:`~org.hipparchus.linear.DefaultRealMatrixChangingVisitor`
     """
     def end(self) -> float:
         """
@@ -2024,7 +1981,7 @@ class RealMatrixChangingVisitor:
 
 class RealMatrixFormat:
     """
-    public classRealMatrixFormat extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class RealMatrixFormat extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Formats a :code:`nxm` matrix in components list format "{{a :sub:`0` :sub:`0` ,a :sub:`0` :sub:`1` , ..., a :sub:`0`
         :sub:`m-1` },{a :sub:`1` :sub:`0` , a :sub:`1` :sub:`1` , ..., a :sub:`1` :sub:`m-1` },{...},{ a :sub:`n-1` :sub:`0` , a
@@ -2039,8 +1996,8 @@ class RealMatrixFormat:
         position after parsing will be just after the closing curly brace, i.e. just before the trailing space.
     
         **Note:** the grouping functionality of the used
-        :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` is disabled to prevent
-        problems when parsing (e.g. 1,345.34 would be a valid number but conflicts with the default column separator).
+        :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` is disabled to
+        prevent problems when parsing (e.g. 1,345.34 would be a valid number but conflicts with the default column separator).
     """
     @typing.overload
     def __init__(self): ...
@@ -2065,8 +2022,8 @@ class RealMatrixFormat:
         
             Parameters:
                 matrix (:class:`~org.hipparchus.linear.RealMatrix`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
-                pos (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                toAppendTo (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
+                pos (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
@@ -2082,7 +2039,7 @@ class RealMatrixFormat:
             Get the set of locales for which real vectors formats are available.
         
             This is the same set as the
-            :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` set.
+            :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` set.
         
             Returns:
                 available real vector format locales.
@@ -2141,7 +2098,7 @@ class RealMatrixFormat:
             Returns the default real vector format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
         
             Returns:
                 the real vector format specific to the given locale.
@@ -2198,7 +2155,7 @@ class RealMatrixFormat:
             Parse a string to produce a :class:`~org.hipparchus.linear.RealMatrix` object.
         
             Parameters:
-                source (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): String to parse.
+                source (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): String to parse.
         
             Returns:
                 the parsed :class:`~org.hipparchus.linear.RealMatrix` object.
@@ -2209,8 +2166,8 @@ class RealMatrixFormat:
             Parse a string to produce a :class:`~org.hipparchus.linear.RealMatrix` object.
         
             Parameters:
-                source (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): String to parse.
-                pos (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/ouput parsing parameter.
+                source (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): String to parse.
+                pos (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/ouput parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.linear.RealMatrix` object.
@@ -2223,13 +2180,12 @@ class RealMatrixFormat:
 
 class RealMatrixPreservingVisitor:
     """
-    public interfaceRealMatrixPreservingVisitor
+    public interface RealMatrixPreservingVisitor
     
         Interface defining a visitor for matrix entries.
     
         Also see:
-    
-              - :class:`~org.hipparchus.linear.DefaultRealMatrixPreservingVisitor`
+            :class:`~org.hipparchus.linear.DefaultRealMatrixPreservingVisitor`
     """
     def end(self) -> float:
         """
@@ -2275,7 +2231,7 @@ class RealMatrixPreservingVisitor:
 
 class RealVector:
     """
-    public abstract classRealVector extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public abstract class RealVector extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class defining a real-valued vector with basic algebraic operations.
     
@@ -2357,11 +2313,8 @@ class RealVector:
                 the norm.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealVector.getNorm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getLInfNorm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getL1Distance`
-        
+                :meth:`~org.hipparchus.linear.RealVector.getNorm`, :meth:`~org.hipparchus.linear.RealVector.getLInfNorm`,
+                :meth:`~org.hipparchus.linear.RealVector.getL1Distance`
         
         
         """
@@ -2377,11 +2330,8 @@ class RealVector:
                 the norm.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealVector.getNorm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getL1Norm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getLInfDistance`
-        
+                :meth:`~org.hipparchus.linear.RealVector.getNorm`, :meth:`~org.hipparchus.linear.RealVector.getL1Norm`,
+                :meth:`~org.hipparchus.linear.RealVector.getLInfDistance`
         
         
         """
@@ -2436,11 +2386,8 @@ class RealVector:
                 the norm.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealVector.getL1Norm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getLInfNorm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getDistance`
-        
+                :meth:`~org.hipparchus.linear.RealVector.getL1Norm`, :meth:`~org.hipparchus.linear.RealVector.getLInfNorm`,
+                :meth:`~org.hipparchus.linear.RealVector.getDistance`
         
         
         """
@@ -2691,7 +2638,7 @@ class RealVector:
             Returns:
                 the value returned by :meth:`~org.hipparchus.linear.RealVectorPreservingVisitor.end` at the end of the walk
         
-        public double walkInDefaultOrder(:class:`~org.hipparchus.linear.RealVectorPreservingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInDefaultOrder (:class:`~org.hipparchus.linear.RealVectorPreservingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visits (but does not alter) some entries of this vector in default order (increasing index).
         
@@ -2715,7 +2662,7 @@ class RealVector:
             Returns:
                 the value returned by :meth:`~org.hipparchus.linear.RealVectorChangingVisitor.end` at the end of the walk
         
-        public double walkInDefaultOrder(:class:`~org.hipparchus.linear.RealVectorChangingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInDefaultOrder (:class:`~org.hipparchus.linear.RealVectorChangingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visits (and possibly alters) some entries of this vector in default order (increasing index).
         
@@ -2753,7 +2700,7 @@ class RealVector:
             Returns:
                 the value returned by :meth:`~org.hipparchus.linear.RealVectorPreservingVisitor.end` at the end of the walk
         
-        public double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealVectorPreservingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealVectorPreservingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visits (but does not alter) some entries of this vector in optimized order. The order in which the entries are visited
             is selected so as to lead to the most efficient implementation; it might depend on the concrete implementation of this
@@ -2781,7 +2728,7 @@ class RealVector:
             Returns:
                 the value returned by :meth:`~org.hipparchus.linear.RealVectorChangingVisitor.end` at the end of the walk
         
-        public double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealVectorChangingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealVectorChangingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visits (and possibly change) some entries of this vector in optimized order. The order in which the entries are visited
             is selected so as to lead to the most efficient implementation; it might depend on the concrete implementation of this
@@ -2817,7 +2764,7 @@ class RealVector:
 
 class RealVectorChangingVisitor:
     """
-    public interfaceRealVectorChangingVisitor
+    public interface RealVectorChangingVisitor
     
         This interface defines a visitor for the entries of a vector. Visitors implementing this interface may alter the entries
         of the vector being visited.
@@ -2864,7 +2811,7 @@ class RealVectorChangingVisitor:
 
 class RealVectorFormat:
     """
-    public classRealVectorFormat extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class RealVectorFormat extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Formats a vector in components list format "{v0; v1; ...; vk-1}".
     
@@ -2899,8 +2846,8 @@ class RealVectorFormat:
         
             Parameters:
                 vector (:class:`~org.hipparchus.linear.RealVector`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
-                pos (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                toAppendTo (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
+                pos (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
@@ -2916,7 +2863,7 @@ class RealVectorFormat:
             Get the set of locales for which real vectors formats are available.
         
             This is the same set as the
-            :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` set.
+            :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` set.
         
             Returns:
                 available real vector format locales.
@@ -2965,7 +2912,7 @@ class RealVectorFormat:
             Returns the default real vector format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
         
             Returns:
                 the real vector format specific to the given locale.
@@ -3002,7 +2949,7 @@ class RealVectorFormat:
             Parse a string to produce a :class:`~org.hipparchus.linear.RealVector` object.
         
             Parameters:
-                source (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): String to parse.
+                source (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): String to parse.
         
             Returns:
                 the parsed :class:`~org.hipparchus.linear.RealVector` object.
@@ -3013,8 +2960,8 @@ class RealVectorFormat:
             Parse a string to produce a :class:`~org.hipparchus.linear.RealVector` object.
         
             Parameters:
-                source (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): String to parse.
-                pos (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/ouput parsing parameter.
+                source (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): String to parse.
+                pos (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/ouput parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.linear.RealVector` object.
@@ -3027,7 +2974,7 @@ class RealVectorFormat:
 
 class RealVectorPreservingVisitor:
     """
-    public interfaceRealVectorPreservingVisitor
+    public interface RealVectorPreservingVisitor
     
         This interface defines a visitor for the entries of a vector. Visitors implementing this interface do not alter the
         entries of the vector being visited.
@@ -3071,7 +3018,7 @@ class RealVectorPreservingVisitor:
 
 class RectangularCholeskyDecomposition:
     """
-    public classRectangularCholeskyDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class RectangularCholeskyDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the rectangular Cholesky decomposition of a matrix.
     
@@ -3089,9 +3036,8 @@ class RectangularCholeskyDecomposition:
         :class:`~org.hipparchus.linear.DecompositionSolver`.
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/CholeskyDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/Cholesky_decomposition>`
+            `MathWorld <http://mathworld.wolfram.com/CholeskyDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/Cholesky_decomposition>`
     """
     @typing.overload
     def __init__(self, realMatrix: 'RealMatrix'): ...
@@ -3106,9 +3052,7 @@ class RectangularCholeskyDecomposition:
                 r of the square matrix.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RectangularCholeskyDecomposition.getRootMatrix`
-        
+                :meth:`~org.hipparchus.linear.RectangularCholeskyDecomposition.getRootMatrix`
         
         
         """
@@ -3122,9 +3066,7 @@ class RectangularCholeskyDecomposition:
                 root of the square matrix
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RectangularCholeskyDecomposition.getRank`
-        
+                :meth:`~org.hipparchus.linear.RectangularCholeskyDecomposition.getRank`
         
         
         """
@@ -3132,7 +3074,7 @@ class RectangularCholeskyDecomposition:
 
 class RiccatiEquationSolver:
     """
-    public interfaceRiccatiEquationSolver
+    public interface RiccatiEquationSolver
     
         An algebraic Riccati equation is a type of nonlinear equation that arises in the context of infinite-horizon optimal
         control problems in continuous time or discrete time. The continuous time algebraic Riccati equation (CARE): \[
@@ -3162,7 +3104,7 @@ class RiccatiEquationSolver:
 
 class SchurTransformer:
     """
-    public classSchurTransformer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class SchurTransformer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Class transforming a general real matrix to Schur form.
     
@@ -3178,10 +3120,9 @@ class SchurTransformer:
         <http://math.nist.gov/javanumerics/jama/>` library.
     
         Also see:
-    
-              - `Schur Decomposition - MathWorld <http://mathworld.wolfram.com/SchurDecomposition.html>`
-              - `Schur Decomposition - Wikipedia <http://en.wikipedia.org/wiki/Schur_decomposition>`
-              - `Householder Transformations <http://en.wikipedia.org/wiki/Householder_transformation>`
+            `Schur Decomposition - MathWorld <http://mathworld.wolfram.com/SchurDecomposition.html>`, `Schur Decomposition -
+            Wikipedia <http://en.wikipedia.org/wiki/Schur_decomposition>`, `Householder Transformations
+            <http://en.wikipedia.org/wiki/Householder_transformation>`
     """
     @typing.overload
     def __init__(self, realMatrix: 'RealMatrix'): ...
@@ -3224,7 +3165,7 @@ class SchurTransformer:
 
 class SemiDefinitePositiveCholeskyDecomposition:
     """
-    public classSemiDefinitePositiveCholeskyDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class SemiDefinitePositiveCholeskyDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the Cholesky decomposition of a positive semidefinite matrix.
     
@@ -3236,9 +3177,8 @@ class SemiDefinitePositiveCholeskyDecomposition:
             2.2
     
         Also see:
-    
-              - "J. Hartikainen, A. Solin, and S. Särkkä. Optimal ﬁltering with Kalman ﬁlters and smoothers, Dept. of Biomedica
-                Engineering and Computational Sciences, Aalto University School of Science, Aug. 2011."
+            "J. Hartikainen, A. Solin, and S. Särkkä. Optimal ﬁltering with Kalman ﬁlters and smoothers, Dept. of Biomedica
+            Engineering and Computational Sciences, Aalto University School of Science, Aug. 2011."
     """
     POSITIVITY_THRESHOLD: typing.ClassVar[float] = ...
     """
@@ -3247,9 +3187,7 @@ class SemiDefinitePositiveCholeskyDecomposition:
         Default threshold below which elements are not considered positive.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -3284,7 +3222,7 @@ class SemiDefinitePositiveCholeskyDecomposition:
 
 class SingularValueDecomposition:
     """
-    public classSingularValueDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class SingularValueDecomposition extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Calculates the compact Singular Value Decomposition of a matrix.
     
@@ -3306,9 +3244,8 @@ class SingularValueDecomposition:
     
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/SingularValueDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/Singular_value_decomposition>`
+            `MathWorld <http://mathworld.wolfram.com/SingularValueDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/Singular_value_decomposition>`
     """
     def __init__(self, realMatrix: 'RealMatrix'): ...
     def getConditionNumber(self) -> float:
@@ -3335,7 +3272,7 @@ class SingularValueDecomposition:
                 covariance matrix
         
             Raises:
-                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if minSingularValue is larger than the largest singular value, meaning all singular values are ignored
+                :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if minSingularValue is larger than the largest singular value, meaning all singular values are ignored
         
         
         """
@@ -3422,9 +3359,7 @@ class SingularValueDecomposition:
                 the U matrix
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.SingularValueDecomposition.getUT`
-        
+                :meth:`~org.hipparchus.linear.SingularValueDecomposition.getUT`
         
         
         """
@@ -3439,9 +3374,7 @@ class SingularValueDecomposition:
                 the U matrix (or null if decomposed matrix is singular)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.SingularValueDecomposition.getU`
-        
+                :meth:`~org.hipparchus.linear.SingularValueDecomposition.getU`
         
         
         """
@@ -3456,9 +3389,7 @@ class SingularValueDecomposition:
                 the V matrix (or null if decomposed matrix is singular)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.SingularValueDecomposition.getVT`
-        
+                :meth:`~org.hipparchus.linear.SingularValueDecomposition.getVT`
         
         
         """
@@ -3473,9 +3404,7 @@ class SingularValueDecomposition:
                 the V matrix (or null if decomposed matrix is singular)
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.SingularValueDecomposition.getV`
-        
+                :meth:`~org.hipparchus.linear.SingularValueDecomposition.getV`
         
         
         """
@@ -3484,15 +3413,13 @@ class SingularValueDecomposition:
 _ArrayFieldVector__T = typing.TypeVar('_ArrayFieldVector__T', bound=org.hipparchus.FieldElement)  # <T>
 class ArrayFieldVector(FieldVector[_ArrayFieldVector__T], java.io.Serializable, typing.Generic[_ArrayFieldVector__T]):
     """
-    public classArrayFieldVector<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.FieldVector`<T>, :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class ArrayFieldVector<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.FieldVector`<T>, :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         This class implements the :class:`~org.hipparchus.linear.FieldVector` interface with a
         :class:`~org.hipparchus.FieldElement` array.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, int: int, t: _ArrayFieldVector__T): ...
@@ -3556,11 +3483,11 @@ class ArrayFieldVector(FieldVector[_ArrayFieldVector__T], java.io.Serializable, 
             Test for the equality of two vectors.
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                other (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality.
+                other (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality.
         
             Returns:
                 :code:`true` if two vector objects are equal, :code:`false` otherwise.
@@ -3607,9 +3534,7 @@ class ArrayFieldVector(FieldVector[_ArrayFieldVector__T], java.io.Serializable, 
                 the vector entry at :code:`index`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.FieldVector.setEntry`
-        
+                :meth:`~org.hipparchus.linear.FieldVector.setEntry`
         
         
         """
@@ -3623,8 +3548,8 @@ class ArrayFieldVector(FieldVector[_ArrayFieldVector__T], java.io.Serializable, 
             All NaN values have the same hash code.
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a hash code value for this object
@@ -3678,9 +3603,7 @@ class ArrayFieldVector(FieldVector[_ArrayFieldVector__T], java.io.Serializable, 
                 value (:class:`~org.hipparchus.linear.ArrayFieldVector`): new value for the element.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.FieldVector.getEntry`
-        
+                :meth:`~org.hipparchus.linear.FieldVector.getEntry`
         
         
         """
@@ -3709,8 +3632,8 @@ class ArrayFieldVector(FieldVector[_ArrayFieldVector__T], java.io.Serializable, 
         """
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Since:
                 2.0
@@ -3737,14 +3660,12 @@ class ArrayFieldVector(FieldVector[_ArrayFieldVector__T], java.io.Serializable, 
 
 class ArrayRealVector(RealVector, java.io.Serializable):
     """
-    public classArrayRealVector extends :class:`~org.hipparchus.linear.RealVector`
-    implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class ArrayRealVector extends :class:`~org.hipparchus.linear.RealVector` implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         This class implements the :class:`~org.hipparchus.linear.RealVector` interface with a double array.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -3855,7 +3776,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
                 :meth:`~org.hipparchus.linear.RealVector.equals` in class :class:`~org.hipparchus.linear.RealVector`
         
             Parameters:
-                other (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality.
+                other (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality.
         
             Returns:
                 :code:`true` if two vector objects are equal, :code:`false` if :code:`other` is null, not an instance of
@@ -3903,11 +3824,8 @@ class ArrayRealVector(RealVector, java.io.Serializable):
                 the norm.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealVector.getNorm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getLInfNorm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getL1Distance`
-        
+                :meth:`~org.hipparchus.linear.RealVector.getNorm`, :meth:`~org.hipparchus.linear.RealVector.getLInfNorm`,
+                :meth:`~org.hipparchus.linear.RealVector.getL1Distance`
         
         
         """
@@ -3926,11 +3844,8 @@ class ArrayRealVector(RealVector, java.io.Serializable):
                 the norm.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealVector.getNorm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getL1Norm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getLInfDistance`
-        
+                :meth:`~org.hipparchus.linear.RealVector.getNorm`, :meth:`~org.hipparchus.linear.RealVector.getL1Norm`,
+                :meth:`~org.hipparchus.linear.RealVector.getLInfDistance`
         
         
         """
@@ -3948,11 +3863,8 @@ class ArrayRealVector(RealVector, java.io.Serializable):
                 the norm.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealVector.getL1Norm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getLInfNorm`
-                  - :meth:`~org.hipparchus.linear.RealVector.getDistance`
-        
+                :meth:`~org.hipparchus.linear.RealVector.getL1Norm`, :meth:`~org.hipparchus.linear.RealVector.getLInfNorm`,
+                :meth:`~org.hipparchus.linear.RealVector.getDistance`
         
         
         """
@@ -4159,8 +4071,8 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -4179,7 +4091,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
             Returns:
                 the value returned by :meth:`~org.hipparchus.linear.RealVectorPreservingVisitor.end` at the end of the walk
         
-        public double walkInDefaultOrder(:class:`~org.hipparchus.linear.RealVectorPreservingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInDefaultOrder (:class:`~org.hipparchus.linear.RealVectorPreservingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visits (but does not alter) some entries of this vector in default order (increasing index).
         
@@ -4196,7 +4108,6 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`end < start`.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
         
             Visits (and possibly alters) all entries of this vector in default order (increasing index).
         
@@ -4209,7 +4120,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
             Returns:
                 the value returned by :meth:`~org.hipparchus.linear.RealVectorChangingVisitor.end` at the end of the walk
         
-        public double walkInDefaultOrder(:class:`~org.hipparchus.linear.RealVectorChangingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInDefaultOrder (:class:`~org.hipparchus.linear.RealVectorChangingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visits (and possibly alters) some entries of this vector in default order (increasing index).
         
@@ -4226,7 +4137,6 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`end < start`.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
         
         
         """
@@ -4253,7 +4163,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
             Returns:
                 the value returned by :meth:`~org.hipparchus.linear.RealVectorPreservingVisitor.end` at the end of the walk
         
-        public double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealVectorPreservingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealVectorPreservingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visits (but does not alter) some entries of this vector in optimized order. The order in which the entries are visited
             is selected so as to lead to the most efficient implementation; it might depend on the concrete implementation of this
@@ -4272,7 +4182,6 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`end < start`.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
         
             Visits (and possibly alters) all entries of this vector in optimized order. The order in which the entries are visited
             is selected so as to lead to the most efficient implementation; it might depend on the concrete implementation of this
@@ -4287,7 +4196,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
             Returns:
                 the value returned by :meth:`~org.hipparchus.linear.RealVectorChangingVisitor.end` at the end of the walk
         
-        public double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealVectorChangingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealVectorChangingVisitor` visitor, int start, int end) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visits (and possibly change) some entries of this vector in optimized order. The order in which the entries are visited
             is selected so as to lead to the most efficient implementation; it might depend on the concrete implementation of this
@@ -4306,7 +4215,6 @@ class ArrayRealVector(RealVector, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`end < start`.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
         
         
         """
@@ -4320,8 +4228,7 @@ class ArrayRealVector(RealVector, java.io.Serializable):
 
 class CholeskyDecomposer(MatrixDecomposer):
     """
-    public classCholeskyDecomposer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.MatrixDecomposer`
+    public class CholeskyDecomposer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.MatrixDecomposer`
     
         Matrix decomposer using Cholseky decomposition.
     
@@ -4349,8 +4256,7 @@ class CholeskyDecomposer(MatrixDecomposer):
 _DefaultFieldMatrixChangingVisitor__T = typing.TypeVar('_DefaultFieldMatrixChangingVisitor__T', bound=org.hipparchus.FieldElement)  # <T>
 class DefaultFieldMatrixChangingVisitor(FieldMatrixChangingVisitor[_DefaultFieldMatrixChangingVisitor__T], typing.Generic[_DefaultFieldMatrixChangingVisitor__T]):
     """
-    public classDefaultFieldMatrixChangingVisitor<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.FieldMatrixChangingVisitor`<T>
+    public class DefaultFieldMatrixChangingVisitor<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.FieldMatrixChangingVisitor`<T>
     
         Default implementation of the :class:`~org.hipparchus.linear.FieldMatrixChangingVisitor` interface.
     
@@ -4418,8 +4324,7 @@ class DefaultFieldMatrixChangingVisitor(FieldMatrixChangingVisitor[_DefaultField
 _DefaultFieldMatrixPreservingVisitor__T = typing.TypeVar('_DefaultFieldMatrixPreservingVisitor__T', bound=org.hipparchus.FieldElement)  # <T>
 class DefaultFieldMatrixPreservingVisitor(FieldMatrixPreservingVisitor[_DefaultFieldMatrixPreservingVisitor__T], typing.Generic[_DefaultFieldMatrixPreservingVisitor__T]):
     """
-    public classDefaultFieldMatrixPreservingVisitor<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.FieldMatrixPreservingVisitor`<T>
+    public class DefaultFieldMatrixPreservingVisitor<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.FieldMatrixPreservingVisitor`<T>
     
         Default implementation of the :class:`~org.hipparchus.linear.FieldMatrixPreservingVisitor` interface.
     
@@ -4483,13 +4388,12 @@ class DefaultFieldMatrixPreservingVisitor(FieldMatrixPreservingVisitor[_DefaultF
 
 class DefaultIterativeLinearSolverEvent(IterativeLinearSolverEvent):
     """
-    public classDefaultIterativeLinearSolverEvent extends :class:`~org.hipparchus.linear.IterativeLinearSolverEvent`
+    public class DefaultIterativeLinearSolverEvent extends :class:`~org.hipparchus.linear.IterativeLinearSolverEvent`
     
         A default concrete implementation of the abstract class :class:`~org.hipparchus.linear.IterativeLinearSolverEvent`.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, object: typing.Any, int: int, realVector: RealVector, realVector2: RealVector, double: float): ...
@@ -4591,8 +4495,7 @@ class DefaultIterativeLinearSolverEvent(IterativeLinearSolverEvent):
 
 class DefaultRealMatrixChangingVisitor(RealMatrixChangingVisitor):
     """
-    public classDefaultRealMatrixChangingVisitor extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.RealMatrixChangingVisitor`
+    public class DefaultRealMatrixChangingVisitor extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.RealMatrixChangingVisitor`
     
         Default implementation of the :class:`~org.hipparchus.linear.RealMatrixChangingVisitor` interface.
     
@@ -4659,8 +4562,7 @@ class DefaultRealMatrixChangingVisitor(RealMatrixChangingVisitor):
 
 class DefaultRealMatrixPreservingVisitor(RealMatrixPreservingVisitor):
     """
-    public classDefaultRealMatrixPreservingVisitor extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.RealMatrixPreservingVisitor`
+    public class DefaultRealMatrixPreservingVisitor extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.RealMatrixPreservingVisitor`
     
         Default implementation of the :class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` interface.
     
@@ -4725,8 +4627,7 @@ class DefaultRealMatrixPreservingVisitor(RealMatrixPreservingVisitor):
 _FieldLUDecomposer__T = typing.TypeVar('_FieldLUDecomposer__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldLUDecomposer(FieldMatrixDecomposer[_FieldLUDecomposer__T], typing.Generic[_FieldLUDecomposer__T]):
     """
-    public classFieldLUDecomposer<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.FieldMatrixDecomposer`<T>
+    public class FieldLUDecomposer<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.FieldMatrixDecomposer`<T>
     
         Matrix decomposer using LU-decomposition.
     
@@ -4739,7 +4640,7 @@ class FieldLUDecomposer(FieldMatrixDecomposer[_FieldLUDecomposer__T], typing.Gen
 _FieldMatrix__T = typing.TypeVar('_FieldMatrix__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldMatrix(AnyMatrix, org.hipparchus.util.FieldBlendable['FieldMatrix'[_FieldMatrix__T], _FieldMatrix__T], typing.Generic[_FieldMatrix__T]):
     """
-    public interfaceFieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>>extends :class:`~org.hipparchus.linear.AnyMatrix`, :class:`~org.hipparchus.util.FieldBlendable`<:class:`~org.hipparchus.linear.FieldMatrix`<T>,T>
+    public interface FieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.AnyMatrix`, :class:`~org.hipparchus.util.FieldBlendable`<:class:`~org.hipparchus.linear.FieldMatrix`<T>, T>
     
         Interface defining field-valued matrix with basic algebraic operations.
     
@@ -4835,8 +4736,7 @@ class FieldMatrix(AnyMatrix, org.hipparchus.util.FieldBlendable['FieldMatrix'[_F
 _FieldQRDecomposer__T = typing.TypeVar('_FieldQRDecomposer__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldQRDecomposer(FieldMatrixDecomposer[_FieldQRDecomposer__T], typing.Generic[_FieldQRDecomposer__T]):
     """
-    public classFieldQRDecomposer<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.FieldMatrixDecomposer`<T>
+    public class FieldQRDecomposer<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.FieldMatrixDecomposer`<T>
     
         Matrix decomposer using QR-decomposition.
     
@@ -4848,8 +4748,7 @@ class FieldQRDecomposer(FieldMatrixDecomposer[_FieldQRDecomposer__T], typing.Gen
 
 class JacobiPreconditioner(RealLinearOperator):
     """
-    public classJacobiPreconditioner extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.RealLinearOperator`
+    public class JacobiPreconditioner extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.RealLinearOperator`
     
         This class implements the standard Jacobi (diagonal) preconditioner. For a matrix A :sub:`ij` , this preconditioner is M
         = diag(1 / A :sub:`11` , 1 / A :sub:`22` , …).
@@ -4916,8 +4815,7 @@ class JacobiPreconditioner(RealLinearOperator):
 
 class LUDecomposer(MatrixDecomposer):
     """
-    public classLUDecomposer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.MatrixDecomposer`
+    public class LUDecomposer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.MatrixDecomposer`
     
         Matrix decomposer using LU-decomposition.
     
@@ -4944,7 +4842,7 @@ class LUDecomposer(MatrixDecomposer):
 
 class OrderedComplexEigenDecomposition(ComplexEigenDecomposition):
     """
-    public classOrderedComplexEigenDecomposition extends :class:`~org.hipparchus.linear.ComplexEigenDecomposition`
+    public class OrderedComplexEigenDecomposition extends :class:`~org.hipparchus.linear.ComplexEigenDecomposition`
     
         Given a matrix A, it computes a complex eigen decomposition A = VDV^{T}. It ensures that eigen values in the diagonal of
         D are in ascending order.
@@ -4959,7 +4857,7 @@ class OrderedComplexEigenDecomposition(ComplexEigenDecomposition):
 
 class PreconditionedIterativeLinearSolver(IterativeLinearSolver):
     """
-    public abstract classPreconditionedIterativeLinearSolver extends :class:`~org.hipparchus.linear.IterativeLinearSolver`
+    public abstract class PreconditionedIterativeLinearSolver extends :class:`~org.hipparchus.linear.IterativeLinearSolver`
     
     
         This abstract class defines preconditioned iterative solvers. When A is ill-conditioned, instead of solving system A ·
@@ -4988,8 +4886,7 @@ class PreconditionedIterativeLinearSolver(IterativeLinearSolver):
 
 class QRDecomposer(MatrixDecomposer):
     """
-    public classQRDecomposer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.MatrixDecomposer`
+    public class QRDecomposer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.MatrixDecomposer`
     
         Matrix decomposer using QR-decomposition.
     
@@ -5016,7 +4913,7 @@ class QRDecomposer(MatrixDecomposer):
 
 class RRQRDecomposition(QRDecomposition):
     """
-    public classRRQRDecomposition extends :class:`~org.hipparchus.linear.QRDecomposition`
+    public class RRQRDecomposition extends :class:`~org.hipparchus.linear.QRDecomposition`
     
         Calculates the rank-revealing QR-decomposition of a matrix, with column pivoting.
     
@@ -5041,9 +4938,8 @@ class RRQRDecomposition(QRDecomposition):
     
     
         Also see:
-    
-              - `MathWorld <http://mathworld.wolfram.com/QRDecomposition.html>`
-              - `Wikipedia <http://en.wikipedia.org/wiki/QR_decomposition>`
+            `MathWorld <http://mathworld.wolfram.com/QRDecomposition.html>`, `Wikipedia
+            <http://en.wikipedia.org/wiki/QR_decomposition>`
     """
     @typing.overload
     def __init__(self, realMatrix: 'RealMatrix'): ...
@@ -5107,7 +5003,7 @@ class RRQRDecomposition(QRDecomposition):
 
 class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
     """
-    public interfaceRealMatrixextends :class:`~org.hipparchus.linear.AnyMatrix`, :class:`~org.hipparchus.util.Blendable`<:class:`~org.hipparchus.linear.RealMatrix`>
+    public interface RealMatrix extends :class:`~org.hipparchus.linear.AnyMatrix`, :class:`~org.hipparchus.util.Blendable`<:class:`~org.hipparchus.linear.RealMatrix`>
     
         Interface defining a real-valued matrix with basic algebraic operations.
     
@@ -5315,19 +5211,15 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries in column order.
         
@@ -5341,21 +5233,17 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        double walkInColumnOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double walkInColumnOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries in column order.
         
@@ -5377,21 +5265,17 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        double walkInColumnOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double walkInColumnOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries in column order.
         
@@ -5413,19 +5297,15 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -5450,19 +5330,15 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries using the fastest possible order.
         
@@ -5475,21 +5351,17 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries using the fastest possible order.
         
@@ -5510,21 +5382,17 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries using the fastest possible order.
         
@@ -5545,19 +5413,15 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -5583,19 +5447,15 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries in row order.
         
@@ -5609,21 +5469,17 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        double walkInRowOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double walkInRowOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries in row order.
         
@@ -5645,21 +5501,17 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        double walkInRowOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        double walkInRowOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries in row order.
         
@@ -5681,19 +5533,15 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -5707,8 +5555,7 @@ class RealMatrix(AnyMatrix, org.hipparchus.util.Blendable['RealMatrix']):
 
 class RiccatiEquationSolverImpl(RiccatiEquationSolver):
     """
-    public classRiccatiEquationSolverImpl extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.RiccatiEquationSolver`
+    public class RiccatiEquationSolverImpl extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.RiccatiEquationSolver`
     
         This solver computes the solution using the following approach: 1. Compute the Hamiltonian matrix 2. Extract its complex
         eigen vectors (not the best solution, a better solution would be ordered Schur transformation) 3. Approximate the
@@ -5746,8 +5593,7 @@ class RiccatiEquationSolverImpl(RiccatiEquationSolver):
 
 class SingularValueDecomposer(MatrixDecomposer):
     """
-    public classSingularValueDecomposer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.MatrixDecomposer`
+    public class SingularValueDecomposer extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.MatrixDecomposer`
     
         Matrix decomposer using Singular Value Decomposition.
     
@@ -5775,8 +5621,7 @@ class SingularValueDecomposer(MatrixDecomposer):
 _SparseFieldVector__T = typing.TypeVar('_SparseFieldVector__T', bound=org.hipparchus.FieldElement)  # <T>
 class SparseFieldVector(FieldVector[_SparseFieldVector__T], java.io.Serializable, typing.Generic[_SparseFieldVector__T]):
     """
-    public classSparseFieldVector<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.FieldVector`<T>, :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class SparseFieldVector<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.FieldVector`<T>, :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         This class implements the :class:`~org.hipparchus.linear.FieldVector` interface with a
         :class:`~org.hipparchus.util.OpenIntToFieldHashMap` backing store.
@@ -5786,8 +5631,7 @@ class SparseFieldVector(FieldVector[_SparseFieldVector__T], java.io.Serializable
         infinities) may thus give incorrect results.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_SparseFieldVector__T]): ...
@@ -5817,8 +5661,8 @@ class SparseFieldVector(FieldVector[_SparseFieldVector__T], java.io.Serializable
         """
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -5843,8 +5687,8 @@ class SparseFieldVector(FieldVector[_SparseFieldVector__T], java.io.Serializable
         """
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
         
         """
@@ -5920,7 +5764,7 @@ class SparseFieldVector(FieldVector[_SparseFieldVector__T], java.io.Serializable
 
 class SparseRealVector(RealVector):
     """
-    public abstract classSparseRealVector extends :class:`~org.hipparchus.linear.RealVector`
+    public abstract class SparseRealVector extends :class:`~org.hipparchus.linear.RealVector`
     
         Marker class for RealVectors that require sparse backing storage
     
@@ -5933,8 +5777,7 @@ class SparseRealVector(RealVector):
 _AbstractFieldMatrix__T = typing.TypeVar('_AbstractFieldMatrix__T', bound=org.hipparchus.FieldElement)  # <T>
 class AbstractFieldMatrix(FieldMatrix[_AbstractFieldMatrix__T], typing.Generic[_AbstractFieldMatrix__T]):
     """
-    public abstract classAbstractFieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.FieldMatrix`<T>
+    public abstract class AbstractFieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.FieldMatrix`<T>
     
         Basic implementation of :class:`~org.hipparchus.linear.FieldMatrix` methods regardless of the underlying storage.
     
@@ -5955,11 +5798,11 @@ class AbstractFieldMatrix(FieldMatrix[_AbstractFieldMatrix__T], typing.Generic[_
             matrix entries are equal.
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                object (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): the object to test equality against.
+                object (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): the object to test equality against.
         
             Returns:
                 true if object equals this
@@ -6024,8 +5867,8 @@ class AbstractFieldMatrix(FieldMatrix[_AbstractFieldMatrix__T], typing.Generic[_
             Computes a hashcode for the matrix.
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 hashcode for matrix
@@ -6075,8 +5918,8 @@ class AbstractFieldMatrix(FieldMatrix[_AbstractFieldMatrix__T], typing.Generic[_
             Get a string representation for this matrix.
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a string representation for this matrix
@@ -6112,8 +5955,7 @@ class AbstractFieldMatrix(FieldMatrix[_AbstractFieldMatrix__T], typing.Generic[_
 
 class AbstractRealMatrix(RealMatrix, RealLinearOperator):
     """
-    public abstract classAbstractRealMatrix extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.linear.RealMatrix`, :class:`~org.hipparchus.linear.RealLinearOperator`
+    public abstract class AbstractRealMatrix extends :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.linear.RealMatrix`, :class:`~org.hipparchus.linear.RealLinearOperator`
     
         Basic implementation of RealMatrix methods regardless of the underlying storage.
     
@@ -6146,11 +5988,11 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
             matrix entries are equal.
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Parameters:
-                object (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): the object to test equality against.
+                object (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): the object to test equality against.
         
             Returns:
                 true if object equals this
@@ -6235,8 +6077,8 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
             Computes a hashcode for the matrix.
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 hashcode for matrix
@@ -6316,8 +6158,8 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
             Get a string representation for this matrix.
         
             Overrides:
-                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
-                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+                :meth:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
+                class :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
         
             Returns:
                 a string representation for this matrix
@@ -6356,19 +6198,15 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries in column order.
         
@@ -6385,21 +6223,17 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInColumnOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInColumnOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries in column order.
         
@@ -6421,24 +6255,19 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInColumnOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInColumnOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries in column order.
         
@@ -6460,22 +6289,17 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -6503,19 +6327,15 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries using the fastest possible order.
         
@@ -6531,21 +6351,17 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries using the fastest possible order.
         
@@ -6566,24 +6382,19 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries using the fastest possible order.
         
@@ -6604,22 +6415,17 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -6648,19 +6454,15 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries in row order.
         
@@ -6677,21 +6479,17 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInRowOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInRowOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries in row order.
         
@@ -6713,24 +6511,19 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInRowOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInRowOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries in row order.
         
@@ -6752,22 +6545,17 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -6781,7 +6569,7 @@ class AbstractRealMatrix(RealMatrix, RealLinearOperator):
 
 class ConjugateGradient(PreconditionedIterativeLinearSolver):
     """
-    public classConjugateGradient extends :class:`~org.hipparchus.linear.PreconditionedIterativeLinearSolver`
+    public class ConjugateGradient extends :class:`~org.hipparchus.linear.PreconditionedIterativeLinearSolver`
     
     
         This is an implementation of the conjugate gradient method for :class:`~org.hipparchus.linear.RealLinearOperator`. It
@@ -6824,27 +6612,23 @@ class ConjugateGradient(PreconditionedIterativeLinearSolver):
     """
     OPERATOR: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` OPERATOR
+    public static final :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` OPERATOR
     
         Key for the :meth:`~org.hipparchus.linear.ConjugateGradient.context`.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
     VECTOR: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` VECTOR
+    public static final :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` VECTOR
     
         Key for the :meth:`~org.hipparchus.linear.ConjugateGradient.context`.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -6872,8 +6656,7 @@ class ConjugateGradient(PreconditionedIterativeLinearSolver):
 
 class OpenMapRealVector(SparseRealVector, java.io.Serializable):
     """
-    public classOpenMapRealVector extends :class:`~org.hipparchus.linear.SparseRealVector`
-    implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class OpenMapRealVector extends :class:`~org.hipparchus.linear.SparseRealVector` implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         This class implements the :class:`~org.hipparchus.linear.RealVector` interface with a
         :class:`~org.hipparchus.util.OpenIntToDoubleHashMap` backing store.
@@ -6883,8 +6666,7 @@ class OpenMapRealVector(SparseRealVector, java.io.Serializable):
         infinities) may thus give incorrect results, like multiplications, divisions or functions mapping.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     DEFAULT_ZERO_TOLERANCE: typing.ClassVar[float] = ...
     """
@@ -6893,9 +6675,7 @@ class OpenMapRealVector(SparseRealVector, java.io.Serializable):
         Default Tolerance for having a value considered zero.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -6997,7 +6777,7 @@ class OpenMapRealVector(SparseRealVector, java.io.Serializable):
                 :meth:`~org.hipparchus.linear.RealVector.equals` in class :class:`~org.hipparchus.linear.RealVector`
         
             Parameters:
-                obj (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality.
+                obj (:class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality.
         
             Returns:
                 :code:`true` if two vector objects are equal, :code:`false` if :code:`other` is null, not an instance of
@@ -7149,7 +6929,7 @@ class OpenMapRealVector(SparseRealVector, java.io.Serializable):
 
 class SparseRealMatrix(RealMatrix):
     """
-    public interfaceSparseRealMatrixextends :class:`~org.hipparchus.linear.RealMatrix`
+    public interface SparseRealMatrix extends :class:`~org.hipparchus.linear.RealMatrix`
     
         Marker interface for :class:`~org.hipparchus.linear.RealMatrix` implementations that require sparse backing storage
     
@@ -7161,7 +6941,7 @@ class SparseRealMatrix(RealMatrix):
 
 class SymmLQ(PreconditionedIterativeLinearSolver):
     """
-    public classSymmLQ extends :class:`~org.hipparchus.linear.PreconditionedIterativeLinearSolver`
+    public class SymmLQ extends :class:`~org.hipparchus.linear.PreconditionedIterativeLinearSolver`
     
     
         Implementation of the SYMMLQ iterative linear solver proposed by :meth:`~org.hipparchus.linear.SymmLQ.PAIG1975`. This
@@ -7282,8 +7062,7 @@ class SymmLQ(PreconditionedIterativeLinearSolver):
 _Array2DRowFieldMatrix__T = typing.TypeVar('_Array2DRowFieldMatrix__T', bound=org.hipparchus.FieldElement)  # <T>
 class Array2DRowFieldMatrix(AbstractFieldMatrix[_Array2DRowFieldMatrix__T], java.io.Serializable, typing.Generic[_Array2DRowFieldMatrix__T]):
     """
-    public classArray2DRowFieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.AbstractFieldMatrix`<T>
-    implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class Array2DRowFieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.AbstractFieldMatrix`<T> implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Implementation of :class:`~org.hipparchus.linear.FieldMatrix` using a :class:`~org.hipparchus.FieldElement`[][] array to
         store entries.
@@ -7292,8 +7071,7 @@ class Array2DRowFieldMatrix(AbstractFieldMatrix[_Array2DRowFieldMatrix__T], java
         :code:`getEntry(0, 0)` returns the element in the first row, first column of the matrix
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_Array2DRowFieldMatrix__T]): ...
@@ -7433,14 +7211,12 @@ class Array2DRowFieldMatrix(AbstractFieldMatrix[_Array2DRowFieldMatrix__T], java
 
 class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
     """
-    public classArray2DRowRealMatrix extends :class:`~org.hipparchus.linear.AbstractRealMatrix`
-    implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class Array2DRowRealMatrix extends :class:`~org.hipparchus.linear.AbstractRealMatrix` implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Implementation of :class:`~org.hipparchus.linear.RealMatrix` using a :code:`double[][]` array to store entries.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -7671,19 +7447,15 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries in column order.
         
@@ -7704,21 +7476,17 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInColumnOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInColumnOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries in column order.
         
@@ -7744,24 +7512,19 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInColumnOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInColumnOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries in column order.
         
@@ -7787,22 +7550,17 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -7835,19 +7593,15 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries in row order.
         
@@ -7868,21 +7622,17 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInRowOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInRowOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries in row order.
         
@@ -7908,24 +7658,19 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInRowOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInRowOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries in row order.
         
@@ -7951,22 +7696,17 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -7981,8 +7721,7 @@ class Array2DRowRealMatrix(AbstractRealMatrix, java.io.Serializable):
 _BlockFieldMatrix__T = typing.TypeVar('_BlockFieldMatrix__T', bound=org.hipparchus.FieldElement)  # <T>
 class BlockFieldMatrix(AbstractFieldMatrix[_BlockFieldMatrix__T], java.io.Serializable, typing.Generic[_BlockFieldMatrix__T]):
     """
-    public classBlockFieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.AbstractFieldMatrix`<T>
-    implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class BlockFieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.AbstractFieldMatrix`<T> implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Cache-friendly implementation of FieldMatrix using a flat arrays to store square blocks of the matrix.
     
@@ -8010,8 +7749,7 @@ class BlockFieldMatrix(AbstractFieldMatrix[_BlockFieldMatrix__T], java.io.Serial
         1%). The gain from cache efficiency leads to up to 3-fold improvements for matrices of moderate to large size.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     BLOCK_SIZE: typing.ClassVar[int] = ...
     """
@@ -8020,9 +7758,7 @@ class BlockFieldMatrix(AbstractFieldMatrix[_BlockFieldMatrix__T], java.io.Serial
         Block size.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -8056,10 +7792,8 @@ class BlockFieldMatrix(AbstractFieldMatrix[_BlockFieldMatrix__T], java.io.Serial
                 a new data array in blocks layout.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.BlockFieldMatrix.toBlocksLayout`
-                  - :meth:`~org.hipparchus.linear.BlockFieldMatrix.%3Cinit%3E`
-        
+                :meth:`~org.hipparchus.linear.BlockFieldMatrix.toBlocksLayout`,
+                :meth:`~org.hipparchus.linear.BlockFieldMatrix.%3Cinit%3E`
         
         
         """
@@ -8189,8 +7923,7 @@ class BlockFieldMatrix(AbstractFieldMatrix[_BlockFieldMatrix__T], java.io.Serial
 
 class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
     """
-    public classBlockRealMatrix extends :class:`~org.hipparchus.linear.AbstractRealMatrix`
-    implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class BlockRealMatrix extends :class:`~org.hipparchus.linear.AbstractRealMatrix` implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Cache-friendly implementation of RealMatrix using a flat arrays to store square blocks of the matrix.
     
@@ -8219,8 +7952,7 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         1%). The gain from cache efficiency leads to up to 3-fold improvements for matrices of moderate to large size.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     BLOCK_SIZE: typing.ClassVar[int] = ...
     """
@@ -8229,9 +7961,7 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         Block size.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -8278,10 +8008,7 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
                 a new data array in blocks layout.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.BlockRealMatrix.toBlocksLayout`
-                  - :meth:`~org.hipparchus.linear.BlockRealMatrix.%3Cinit%3E`
-        
+                :meth:`~org.hipparchus.linear.BlockRealMatrix.toBlocksLayout`, :meth:`~org.hipparchus.linear.BlockRealMatrix.%3Cinit%3E`
         
         
         """
@@ -8517,19 +8244,15 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries using the fastest possible order.
         
@@ -8549,21 +8272,17 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries using the fastest possible order.
         
@@ -8588,24 +8307,19 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInOptimizedOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInOptimizedOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries using the fastest possible order.
         
@@ -8630,22 +8344,17 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -8678,19 +8387,15 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixChangingVisitor.end` at the end of the walk
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
             Visit (but don't change) all matrix entries in row order.
         
@@ -8711,21 +8416,17 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
                 the value returned by :meth:`~org.hipparchus.linear.RealMatrixPreservingVisitor.end` at the end of the walk
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInRowOrder(:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInRowOrder (:class:`~org.hipparchus.linear.RealMatrixChangingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (and possibly change) some matrix entries in row order.
         
@@ -8751,24 +8452,19 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
-        
-        public double walkInRowOrder(:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public double walkInRowOrder (:class:`~org.hipparchus.linear.RealMatrixPreservingVisitor` visitor, int startRow, int endRow, int startColumn, int endColumn) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Visit (but don't change) some matrix entries in row order.
         
@@ -8794,22 +8490,17 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
         
             Raises:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if the indices are not valid.
-                :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`endRow < startRow` or :code:`endColumn < startColumn`.
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-                  - :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
-        
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInRowOrder`, :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInColumnOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`,
+                :meth:`~org.hipparchus.linear.RealMatrix.walkInOptimizedOrder`
         
         
         """
@@ -8823,14 +8514,12 @@ class BlockRealMatrix(AbstractRealMatrix, java.io.Serializable):
 
 class DiagonalMatrix(AbstractRealMatrix, java.io.Serializable):
     """
-    public classDiagonalMatrix extends :class:`~org.hipparchus.linear.AbstractRealMatrix`
-    implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class DiagonalMatrix extends :class:`~org.hipparchus.linear.AbstractRealMatrix` implements :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Implementation of a diagonal matrix.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
@@ -8997,8 +8686,7 @@ class DiagonalMatrix(AbstractRealMatrix, java.io.Serializable):
 
 class OpenMapRealMatrix(AbstractRealMatrix, SparseRealMatrix, java.io.Serializable):
     """
-    public classOpenMapRealMatrix extends :class:`~org.hipparchus.linear.AbstractRealMatrix`
-    implements :class:`~org.hipparchus.linear.SparseRealMatrix`, :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class OpenMapRealMatrix extends :class:`~org.hipparchus.linear.AbstractRealMatrix` implements :class:`~org.hipparchus.linear.SparseRealMatrix`, :class:`~org.hipparchus.linear.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Sparse matrix implementation based on an open addressed map.
     
@@ -9007,8 +8695,7 @@ class OpenMapRealMatrix(AbstractRealMatrix, SparseRealMatrix, java.io.Serializab
         infinities) may thus give incorrect results.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, int: int, int2: int): ...
@@ -9095,7 +8782,7 @@ class OpenMapRealMatrix(AbstractRealMatrix, SparseRealMatrix, java.io.Serializab
 _SparseFieldMatrix__T = typing.TypeVar('_SparseFieldMatrix__T', bound=org.hipparchus.FieldElement)  # <T>
 class SparseFieldMatrix(AbstractFieldMatrix[_SparseFieldMatrix__T], typing.Generic[_SparseFieldMatrix__T]):
     """
-    public classSparseFieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.AbstractFieldMatrix`<T>
+    public class SparseFieldMatrix<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.linear.AbstractFieldMatrix`<T>
     
         Sparse matrix implementation based on an open addressed map.
     

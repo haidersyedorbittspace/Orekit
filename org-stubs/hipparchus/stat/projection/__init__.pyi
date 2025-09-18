@@ -12,7 +12,7 @@ import typing
 
 class PCA:
     """
-    public classPCA extends :class:`~org.hipparchus.stat.projection.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class PCA extends :class:`~org.hipparchus.stat.projection.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Principal component analysis (PCA) is a statistical technique for reducing the dimensionality of a dataset.
         :class:`~org.hipparchus.stat.projection.https:.en.wikipedia.org.wiki.Principal_component_analysis` can be thought of as

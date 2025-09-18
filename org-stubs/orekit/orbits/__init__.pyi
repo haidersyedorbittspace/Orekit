@@ -7072,7 +7072,7 @@ class FieldOrbitHermiteInterpolator(AbstractFieldOrbitInterpolator[_FieldOrbitHe
     
     
         In any case, it should be used only with small number of interpolation points (about 10-20 points) in order to avoid
-        `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and numerical problems (including NaN
+        :class:`~org.orekit.orbits.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and numerical problems (including NaN
         appearing).
     
         Also see:
@@ -7853,7 +7853,7 @@ class OrbitHermiteInterpolator(AbstractOrbitInterpolator):
     
     
         In any case, it should be used only with small number of interpolation points (about 10-20 points) in order to avoid
-        `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and numerical problems (including NaN
+        :class:`~org.orekit.orbits.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and numerical problems (including NaN
         appearing).
     
         Also see:

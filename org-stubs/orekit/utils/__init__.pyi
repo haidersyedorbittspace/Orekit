@@ -37,7 +37,7 @@ class AbsolutePVCoordinatesHermiteInterpolator(org.orekit.time.AbstractTimeInter
         Class using a Hermite interpolator to interpolate absolute position-velocity-acceleration coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
+        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -2019,7 +2019,7 @@ class FieldAbsolutePVCoordinatesHermiteInterpolator(org.orekit.time.AbstractFiel
         Class using a Hermite interpolator to interpolate absolute position-velocity-acceleration coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
+        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -4265,7 +4265,7 @@ class PVCoordinates(org.orekit.time.TimeShiftable['PVCoordinates'], org.hipparch
                 the angular velocity vector
         
             Also see:
-                `Angular Velocity on Wikipedia <http://en.wikipedia.org/wiki/Angular_velocity>`
+                :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Angular_velocity`
         
         
         """
@@ -5906,7 +5906,7 @@ class TimeStampedAngularCoordinatesHermiteInterpolator(org.orekit.time.AbstractT
         Class using Hermite interpolator to interpolate time stamped angular coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
+        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -5969,7 +5969,7 @@ class TimeStampedFieldAngularCoordinatesHermiteInterpolator(org.orekit.time.Abst
         Class using Hermite interpolator to interpolate time stamped angular coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
+        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -6004,7 +6004,7 @@ class TimeStampedFieldPVCoordinatesHermiteInterpolator(org.orekit.time.AbstractF
         Class using a Hermite interpolator to interpolate time stamped position-velocity-acceleration coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
+        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -6067,7 +6067,7 @@ class TimeStampedPVCoordinatesHermiteInterpolator(org.orekit.time.AbstractTimeIn
         Class using a Hermite interpolator to interpolate time stamped position-velocity-acceleration coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
+        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
         numerical problems (including NaN appearing).
     
         Also see:

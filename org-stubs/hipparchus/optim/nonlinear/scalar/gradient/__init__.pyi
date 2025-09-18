@@ -15,7 +15,7 @@ import typing
 
 class Preconditioner:
     """
-    public interfacePreconditioner
+    public interface Preconditioner
     
         This interface represents a preconditioner for differentiable scalar objective function optimizers.
     """
@@ -43,7 +43,7 @@ class Preconditioner:
 
 class NonLinearConjugateGradientOptimizer(org.hipparchus.optim.nonlinear.scalar.GradientMultivariateOptimizer):
     """
-    public classNonLinearConjugateGradientOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.GradientMultivariateOptimizer`
+    public class NonLinearConjugateGradientOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.GradientMultivariateOptimizer`
     
         Non-linear conjugate gradient optimizer.
     

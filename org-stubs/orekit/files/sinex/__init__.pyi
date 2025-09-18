@@ -384,6 +384,7 @@ class DifferentialSignalBias:
         
         """
         ...
+    def getTimeSpanMap(self, observationType: org.orekit.gnss.ObservationType, observationType2: org.orekit.gnss.ObservationType) -> org.orekit.utils.TimeSpanMap[float]: ...
 
 _LineParser__T = typing.TypeVar('_LineParser__T', bound='ParseInfo')  # <T>
 class LineParser(typing.Generic[_LineParser__T]):
@@ -478,6 +479,7 @@ class ObservableSpecificSignalBias:
         
         """
         ...
+    def getTimeSpanMap(self, observationType: org.orekit.gnss.ObservationType) -> org.orekit.utils.TimeSpanMap[float]: ...
 
 _ParseInfo__T = typing.TypeVar('_ParseInfo__T', bound=AbstractSinex)  # <T>
 class ParseInfo(typing.Generic[_ParseInfo__T]):
