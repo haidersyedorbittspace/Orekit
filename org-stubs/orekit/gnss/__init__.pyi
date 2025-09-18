@@ -33,7 +33,7 @@ class DOP:
             8.0
     
         Also see:
-            `Dilution of precision <http://en.wikipedia.org/wiki/Dilution_of_precision_%28GPS%29>`
+            :class:`~org.orekit.gnss.https:.en.wikipedia.org.wiki.Dilution_of_precision_%28GPS%29`
     """
     def __init__(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, absoluteDate: org.orekit.time.AbsoluteDate, int: int, double: float, double2: float, double3: float, double4: float, double5: float): ...
     def getDate(self) -> org.orekit.time.AbsoluteDate:
@@ -127,7 +127,7 @@ class DOPComputer:
             8.0
     
         Also see:
-            `Dilution of precision <http://en.wikipedia.org/wiki/Dilution_of_precision_%28GPS%29>`
+            :class:`~org.orekit.gnss.https:.en.wikipedia.org.wiki.Dilution_of_precision_%28GPS%29`
     """
     DOP_MIN_ELEVATION: typing.ClassVar[float] = ...
     """

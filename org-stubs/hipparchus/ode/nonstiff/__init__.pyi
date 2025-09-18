@@ -17,7 +17,7 @@ import typing
 _AdamsFieldIntegrator__T = typing.TypeVar('_AdamsFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class AdamsFieldIntegrator(org.hipparchus.ode.MultistepFieldIntegrator[_AdamsFieldIntegrator__T], typing.Generic[_AdamsFieldIntegrator__T]):
     """
-    public abstract classAdamsFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.MultistepFieldIntegrator`<T>
+    public abstract class AdamsFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.MultistepFieldIntegrator`<T>
     
         Base class for :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthFieldIntegrator` and
         :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonFieldIntegrator` integrators.
@@ -28,7 +28,7 @@ class AdamsFieldIntegrator(org.hipparchus.ode.MultistepFieldIntegrator[_AdamsFie
 
 class AdamsIntegrator(org.hipparchus.ode.MultistepIntegrator):
     """
-    public abstract classAdamsIntegrator extends :class:`~org.hipparchus.ode.MultistepIntegrator`
+    public abstract class AdamsIntegrator extends :class:`~org.hipparchus.ode.MultistepIntegrator`
     
         Base class for :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthIntegrator` and
         :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonIntegrator` integrators.
@@ -51,9 +51,7 @@ class AdamsIntegrator(org.hipparchus.ode.MultistepIntegrator):
                 updated high order derivatives
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.nonstiff.AdamsIntegrator.updateHighOrderDerivativesPhase2`
-        
+                :meth:`~org.hipparchus.ode.nonstiff.AdamsIntegrator.updateHighOrderDerivativesPhase2`
         
         
         """
@@ -73,9 +71,7 @@ class AdamsIntegrator(org.hipparchus.ode.MultistepIntegrator):
                 highOrder (:class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`): high order scaled derivatives, will be modified (h :sup:`2` /2 y'', ... h :sup:`k` /k! y(k))
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.nonstiff.AdamsIntegrator.updateHighOrderDerivativesPhase1`
-        
+                :meth:`~org.hipparchus.ode.nonstiff.AdamsIntegrator.updateHighOrderDerivativesPhase1`
         
         
         """
@@ -84,7 +80,7 @@ class AdamsIntegrator(org.hipparchus.ode.MultistepIntegrator):
 _AdamsNordsieckFieldTransformer__T = typing.TypeVar('_AdamsNordsieckFieldTransformer__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class AdamsNordsieckFieldTransformer(typing.Generic[_AdamsNordsieckFieldTransformer__T]):
     """
-    public classAdamsNordsieckFieldTransformer<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class AdamsNordsieckFieldTransformer<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Transformer to Nordsieck vectors for Adams integrators.
     
@@ -180,7 +176,7 @@ class AdamsNordsieckFieldTransformer(typing.Generic[_AdamsNordsieckFieldTransfor
 
 class AdamsNordsieckTransformer:
     """
-    public classAdamsNordsieckTransformer extends :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class AdamsNordsieckTransformer extends :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Transformer to Nordsieck vectors for Adams integrators.
     
@@ -299,9 +295,7 @@ class AdamsNordsieckTransformer:
                 updated high order derivatives
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.nonstiff.AdamsNordsieckTransformer.updateHighOrderDerivativesPhase2`
-        
+                :meth:`~org.hipparchus.ode.nonstiff.AdamsNordsieckTransformer.updateHighOrderDerivativesPhase2`
         
         
         """
@@ -321,9 +315,7 @@ class AdamsNordsieckTransformer:
                 highOrder (:class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`): high order scaled derivatives, will be modified (h :sup:`2` /2 y'', ... h :sup:`k` /k! y(k))
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.ode.nonstiff.AdamsNordsieckTransformer.updateHighOrderDerivativesPhase1`
-        
+                :meth:`~org.hipparchus.ode.nonstiff.AdamsNordsieckTransformer.updateHighOrderDerivativesPhase1`
         
         
         """
@@ -332,7 +324,7 @@ class AdamsNordsieckTransformer:
 _AdaptiveStepsizeFieldIntegrator__T = typing.TypeVar('_AdaptiveStepsizeFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class AdaptiveStepsizeFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegrator[_AdaptiveStepsizeFieldIntegrator__T], typing.Generic[_AdaptiveStepsizeFieldIntegrator__T]):
     """
-    public abstract classAdaptiveStepsizeFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.AbstractFieldIntegrator`<T>
+    public abstract class AdaptiveStepsizeFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.AbstractFieldIntegrator`<T>
     
         This abstract class holds the common part of all adaptive stepsize integrators for Ordinary Differential Equations.
     
@@ -431,7 +423,7 @@ class AdaptiveStepsizeFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegrator
 
 class AdaptiveStepsizeIntegrator(org.hipparchus.ode.AbstractIntegrator):
     """
-    public abstract classAdaptiveStepsizeIntegrator extends :class:`~org.hipparchus.ode.AbstractIntegrator`
+    public abstract class AdaptiveStepsizeIntegrator extends :class:`~org.hipparchus.ode.AbstractIntegrator`
     
         This abstract class holds the common part of all adaptive stepsize integrators for Ordinary Differential Equations.
     
@@ -531,14 +523,13 @@ class AdaptiveStepsizeIntegrator(org.hipparchus.ode.AbstractIntegrator):
 
 class ButcherArrayProvider:
     """
-    public interfaceButcherArrayProvider
+    public interface ButcherArrayProvider
     
         This interface represents an integrator based on Butcher arrays.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
     """
     def getA(self) -> typing.MutableSequence[typing.MutableSequence[float]]:
         """
@@ -574,14 +565,13 @@ class ButcherArrayProvider:
 _FieldButcherArrayProvider__T = typing.TypeVar('_FieldButcherArrayProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldButcherArrayProvider(typing.Generic[_FieldButcherArrayProvider__T]):
     """
-    public interfaceFieldButcherArrayProvider<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>>
+    public interface FieldButcherArrayProvider<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>>
     
         This interface represents an integrator based on Butcher arrays.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`
     """
     def getA(self) -> typing.MutableSequence[typing.MutableSequence[_FieldButcherArrayProvider__T]]:
         """
@@ -616,7 +606,7 @@ class FieldButcherArrayProvider(typing.Generic[_FieldButcherArrayProvider__T]):
 
 class StepsizeHelper:
     """
-    public classStepsizeHelper extends :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class StepsizeHelper extends :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Helper for adaptive stepsize control.
     
@@ -745,7 +735,7 @@ class StepsizeHelper:
 _AdamsBashforthFieldIntegrator__T = typing.TypeVar('_AdamsBashforthFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class AdamsBashforthFieldIntegrator(AdamsFieldIntegrator[_AdamsBashforthFieldIntegrator__T], typing.Generic[_AdamsBashforthFieldIntegrator__T]):
     """
-    public classAdamsBashforthFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.AdamsFieldIntegrator`<T>
+    public class AdamsBashforthFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.AdamsFieldIntegrator`<T>
     
         This class implements explicit Adams-Bashforth integrators for Ordinary Differential Equations.
     
@@ -829,14 +819,12 @@ class AdamsBashforthFieldIntegrator(AdamsFieldIntegrator[_AdamsBashforthFieldInt
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -847,7 +835,7 @@ class AdamsBashforthFieldIntegrator(AdamsFieldIntegrator[_AdamsBashforthFieldInt
 
 class AdamsBashforthIntegrator(AdamsIntegrator):
     """
-    public classAdamsBashforthIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdamsIntegrator`
+    public class AdamsBashforthIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdamsIntegrator`
     
         This class implements explicit Adams-Bashforth integrators for Ordinary Differential Equations.
     
@@ -931,14 +919,12 @@ class AdamsBashforthIntegrator(AdamsIntegrator):
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -950,7 +936,7 @@ class AdamsBashforthIntegrator(AdamsIntegrator):
 _AdamsMoultonFieldIntegrator__T = typing.TypeVar('_AdamsMoultonFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class AdamsMoultonFieldIntegrator(AdamsFieldIntegrator[_AdamsMoultonFieldIntegrator__T], typing.Generic[_AdamsMoultonFieldIntegrator__T]):
     """
-    public classAdamsMoultonFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.AdamsFieldIntegrator`<T>
+    public class AdamsMoultonFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.AdamsFieldIntegrator`<T>
     
         This class implements implicit Adams-Moulton integrators for Ordinary Differential Equations.
     
@@ -1048,14 +1034,12 @@ class AdamsMoultonFieldIntegrator(AdamsFieldIntegrator[_AdamsMoultonFieldIntegra
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1066,7 +1050,7 @@ class AdamsMoultonFieldIntegrator(AdamsFieldIntegrator[_AdamsMoultonFieldIntegra
 
 class AdamsMoultonIntegrator(AdamsIntegrator):
     """
-    public classAdamsMoultonIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdamsIntegrator`
+    public class AdamsMoultonIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdamsIntegrator`
     
         This class implements implicit Adams-Moulton integrators for Ordinary Differential Equations.
     
@@ -1164,14 +1148,12 @@ class AdamsMoultonIntegrator(AdamsIntegrator):
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1182,7 +1164,7 @@ class AdamsMoultonIntegrator(AdamsIntegrator):
 
 class ExplicitRungeKuttaIntegrator(ButcherArrayProvider, org.hipparchus.ode.ODEIntegrator):
     """
-    public interfaceExplicitRungeKuttaIntegratorextends :class:`~org.hipparchus.ode.nonstiff.ButcherArrayProvider`, :class:`~org.hipparchus.ode.ODEIntegrator`
+    public interface ExplicitRungeKuttaIntegrator extends :class:`~org.hipparchus.ode.nonstiff.ButcherArrayProvider`, :class:`~org.hipparchus.ode.ODEIntegrator`
     
         This interface implements the part of Runge-Kutta integrators for Ordinary Differential Equations common to fixed- and
         adaptive steps.
@@ -1204,10 +1186,9 @@ class ExplicitRungeKuttaIntegrator(ButcherArrayProvider, org.hipparchus.ode.ODEI
             3.1
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.ButcherArrayProvider`
-              - :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.ButcherArrayProvider`,
+            :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
     """
     @staticmethod
     def applyExternalButcherWeights(doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], double3: float, doubleArray3: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
@@ -1215,8 +1196,8 @@ class ExplicitRungeKuttaIntegrator(ButcherArrayProvider, org.hipparchus.ode.ODEI
             Apply external weights of Butcher array, assuming internal ones have been applied.
         
             Parameters:
-                y0 (double[]): initial value of the state vector at t0
-                yDotK (double[][]): output of stages
+                yDotK (double[]): output of stages
+                y0 (double[][]): initial value of the state vector at t0
                 h (double): step size
                 b (double[]): external weights of Butcher array
         
@@ -1284,7 +1265,7 @@ class ExplicitRungeKuttaIntegrator(ButcherArrayProvider, org.hipparchus.ode.ODEI
 _FieldExplicitRungeKuttaIntegrator__T = typing.TypeVar('_FieldExplicitRungeKuttaIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldExplicitRungeKuttaIntegrator(FieldButcherArrayProvider[_FieldExplicitRungeKuttaIntegrator__T], org.hipparchus.ode.FieldODEIntegrator[_FieldExplicitRungeKuttaIntegrator__T], typing.Generic[_FieldExplicitRungeKuttaIntegrator__T]):
     """
-    public interfaceFieldExplicitRungeKuttaIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>>extends :class:`~org.hipparchus.ode.nonstiff.FieldButcherArrayProvider`<T>, :class:`~org.hipparchus.ode.FieldODEIntegrator`<T>
+    public interface FieldExplicitRungeKuttaIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FieldButcherArrayProvider`<T>, :class:`~org.hipparchus.ode.FieldODEIntegrator`<T>
     
         This interface implements the part of Runge-Kutta Field integrators for Ordinary Differential Equations common to fixed-
         and adaptive steps.
@@ -1306,10 +1287,9 @@ class FieldExplicitRungeKuttaIntegrator(FieldButcherArrayProvider[_FieldExplicit
             3.1
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.FieldButcherArrayProvider`
-              - :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.FieldButcherArrayProvider`,
+            :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`
     """
     _applyExternalButcherWeights_0__T = typing.TypeVar('_applyExternalButcherWeights_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _applyExternalButcherWeights_1__T = typing.TypeVar('_applyExternalButcherWeights_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -1320,8 +1300,8 @@ class FieldExplicitRungeKuttaIntegrator(FieldButcherArrayProvider[_FieldExplicit
             Apply external weights of Butcher array, assuming internal ones have been applied.
         
             Parameters:
-                y0 (T[]): initial value of the state vector at t0
-                yDotK (T[][]): output of stages
+                yDotK (T[]): output of stages
+                y0 (T[][]): initial value of the state vector at t0
                 h (T): step size
                 b (T[]): external weights of Butcher array
         
@@ -1332,8 +1312,8 @@ class FieldExplicitRungeKuttaIntegrator(FieldButcherArrayProvider[_FieldExplicit
             (non-Field version).
         
             Parameters:
-                y0 (T[]): initial value of the state vector at t0
-                yDotK (T[][]): output of stages
+                yDotK (T[]): output of stages
+                y0 (T[][]): initial value of the state vector at t0
                 h (T): step size
                 b (double[]): external weights of Butcher array
         
@@ -1466,7 +1446,7 @@ class FieldExplicitRungeKuttaIntegrator(FieldButcherArrayProvider[_FieldExplicit
 
 class GraggBulirschStoerIntegrator(AdaptiveStepsizeIntegrator):
     """
-    public classGraggBulirschStoerIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator`
+    public class GraggBulirschStoerIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator`
     
         This class implements a Gragg-Bulirsch-Stoer integrator for Ordinary Differential Equations.
     
@@ -1507,14 +1487,12 @@ class GraggBulirschStoerIntegrator(AdaptiveStepsizeIntegrator):
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -1623,8 +1601,7 @@ class GraggBulirschStoerIntegrator(AdaptiveStepsizeIntegrator):
 _EmbeddedRungeKuttaFieldIntegrator__T = typing.TypeVar('_EmbeddedRungeKuttaFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class EmbeddedRungeKuttaFieldIntegrator(AdaptiveStepsizeFieldIntegrator[_EmbeddedRungeKuttaFieldIntegrator__T], FieldExplicitRungeKuttaIntegrator[_EmbeddedRungeKuttaFieldIntegrator__T], typing.Generic[_EmbeddedRungeKuttaFieldIntegrator__T]):
     """
-    public abstract classEmbeddedRungeKuttaFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeFieldIntegrator`<T>
-    implements :class:`~org.hipparchus.ode.nonstiff.FieldExplicitRungeKuttaIntegrator`<T>
+    public abstract class EmbeddedRungeKuttaFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeFieldIntegrator`<T> implements :class:`~org.hipparchus.ode.nonstiff.FieldExplicitRungeKuttaIntegrator`<T>
     
         This class implements the common part of all embedded Runge-Kutta integrators for Ordinary Differential Equations.
     
@@ -1764,8 +1741,7 @@ class EmbeddedRungeKuttaFieldIntegrator(AdaptiveStepsizeFieldIntegrator[_Embedde
 
 class EmbeddedRungeKuttaIntegrator(AdaptiveStepsizeIntegrator, ExplicitRungeKuttaIntegrator):
     """
-    public abstract classEmbeddedRungeKuttaIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator`
-    implements :class:`~org.hipparchus.ode.nonstiff.ExplicitRungeKuttaIntegrator`
+    public abstract class EmbeddedRungeKuttaIntegrator extends :class:`~org.hipparchus.ode.nonstiff.AdaptiveStepsizeIntegrator` implements :class:`~org.hipparchus.ode.nonstiff.ExplicitRungeKuttaIntegrator`
     
         This class implements the common part of all embedded Runge-Kutta integrators for Ordinary Differential Equations.
     
@@ -1871,8 +1847,7 @@ class EmbeddedRungeKuttaIntegrator(AdaptiveStepsizeIntegrator, ExplicitRungeKutt
 _FixedStepRungeKuttaFieldIntegrator__T = typing.TypeVar('_FixedStepRungeKuttaFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FixedStepRungeKuttaFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegrator[_FixedStepRungeKuttaFieldIntegrator__T], FieldExplicitRungeKuttaIntegrator[_FixedStepRungeKuttaFieldIntegrator__T], typing.Generic[_FixedStepRungeKuttaFieldIntegrator__T]):
     """
-    public abstract classFixedStepRungeKuttaFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.AbstractFieldIntegrator`<T>
-    implements :class:`~org.hipparchus.ode.nonstiff.FieldExplicitRungeKuttaIntegrator`<T>
+    public abstract class FixedStepRungeKuttaFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.AbstractFieldIntegrator`<T> implements :class:`~org.hipparchus.ode.nonstiff.FieldExplicitRungeKuttaIntegrator`<T>
     
         This class implements the common part of all fixed step Runge-Kutta integrators for Ordinary Differential Equations.
     
@@ -1890,11 +1865,9 @@ class FixedStepRungeKuttaFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegra
          
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`, :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`
     """
     def getDefaultStep(self) -> _FixedStepRungeKuttaFieldIntegrator__T:
         """
@@ -1948,8 +1921,7 @@ class FixedStepRungeKuttaFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegra
 
 class FixedStepRungeKuttaIntegrator(org.hipparchus.ode.AbstractIntegrator, ExplicitRungeKuttaIntegrator):
     """
-    public abstract classFixedStepRungeKuttaIntegrator extends :class:`~org.hipparchus.ode.AbstractIntegrator`
-    implements :class:`~org.hipparchus.ode.nonstiff.ExplicitRungeKuttaIntegrator`
+    public abstract class FixedStepRungeKuttaIntegrator extends :class:`~org.hipparchus.ode.AbstractIntegrator` implements :class:`~org.hipparchus.ode.nonstiff.ExplicitRungeKuttaIntegrator`
     
         This class implements the common part of all fixed step Runge-Kutta integrators for Ordinary Differential Equations.
     
@@ -1967,11 +1939,9 @@ class FixedStepRungeKuttaIntegrator(org.hipparchus.ode.AbstractIntegrator, Expli
          
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`, :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`
     """
     def getDefaultStep(self) -> float:
         """
@@ -1991,7 +1961,7 @@ class FixedStepRungeKuttaIntegrator(org.hipparchus.ode.AbstractIntegrator, Expli
 _ClassicalRungeKuttaFieldIntegrator__T = typing.TypeVar('_ClassicalRungeKuttaFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class ClassicalRungeKuttaFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_ClassicalRungeKuttaFieldIntegrator__T], typing.Generic[_ClassicalRungeKuttaFieldIntegrator__T]):
     """
-    public classClassicalRungeKuttaFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
+    public class ClassicalRungeKuttaFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
     
         This class implements the classical fourth order Runge-Kutta integrator for Ordinary Differential Equations (it is the
         most often used Runge-Kutta method).
@@ -2009,23 +1979,19 @@ class ClassicalRungeKuttaFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_Cla
          
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`, :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2063,7 +2029,7 @@ class ClassicalRungeKuttaFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_Cla
 
 class ClassicalRungeKuttaIntegrator(FixedStepRungeKuttaIntegrator):
     """
-    public classClassicalRungeKuttaIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
+    public class ClassicalRungeKuttaIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
     
         This class implements the classical fourth order Runge-Kutta integrator for Ordinary Differential Equations (it is the
         most often used Runge-Kutta method).
@@ -2081,23 +2047,18 @@ class ClassicalRungeKuttaIntegrator(FixedStepRungeKuttaIntegrator):
          
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`, :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`, :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2136,7 +2097,7 @@ class ClassicalRungeKuttaIntegrator(FixedStepRungeKuttaIntegrator):
 _DormandPrince54FieldIntegrator__T = typing.TypeVar('_DormandPrince54FieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class DormandPrince54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_DormandPrince54FieldIntegrator__T], typing.Generic[_DormandPrince54FieldIntegrator__T]):
     """
-    public classDormandPrince54FieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`<T>
+    public class DormandPrince54FieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`<T>
     
         This class implements the 5(4) Dormand-Prince integrator for Ordinary Differential Equations.
     
@@ -2158,14 +2119,12 @@ class DormandPrince54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_DormandP
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2220,7 +2179,7 @@ class DormandPrince54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_DormandP
 
 class DormandPrince54Integrator(EmbeddedRungeKuttaIntegrator):
     """
-    public classDormandPrince54Integrator extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
+    public class DormandPrince54Integrator extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
     
         This class implements the 5(4) Dormand-Prince integrator for Ordinary Differential Equations.
     
@@ -2242,14 +2201,12 @@ class DormandPrince54Integrator(EmbeddedRungeKuttaIntegrator):
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2305,7 +2262,7 @@ class DormandPrince54Integrator(EmbeddedRungeKuttaIntegrator):
 _DormandPrince853FieldIntegrator__T = typing.TypeVar('_DormandPrince853FieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class DormandPrince853FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_DormandPrince853FieldIntegrator__T], typing.Generic[_DormandPrince853FieldIntegrator__T]):
     """
-    public classDormandPrince853FieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`<T>
+    public class DormandPrince853FieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`<T>
     
         This class implements the 8(5,3) Dormand-Prince integrator for Ordinary Differential Equations.
     
@@ -2327,14 +2284,12 @@ class DormandPrince853FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_Dormand
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2389,7 +2344,7 @@ class DormandPrince853FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_Dormand
 
 class DormandPrince853Integrator(EmbeddedRungeKuttaIntegrator):
     """
-    public classDormandPrince853Integrator extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
+    public class DormandPrince853Integrator extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
     
         This class implements the 8(5,3) Dormand-Prince integrator for Ordinary Differential Equations.
     
@@ -2411,14 +2366,12 @@ class DormandPrince853Integrator(EmbeddedRungeKuttaIntegrator):
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2474,7 +2427,7 @@ class DormandPrince853Integrator(EmbeddedRungeKuttaIntegrator):
 _EulerFieldIntegrator__T = typing.TypeVar('_EulerFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class EulerFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_EulerFieldIntegrator__T], typing.Generic[_EulerFieldIntegrator__T]):
     """
-    public classEulerFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
+    public class EulerFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
     
         This class implements a simple Euler integrator for Ordinary Differential Equations.
     
@@ -2489,23 +2442,20 @@ class EulerFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_EulerFieldIntegra
         integrators.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2543,7 +2493,7 @@ class EulerFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_EulerFieldIntegra
 
 class EulerIntegrator(FixedStepRungeKuttaIntegrator):
     """
-    public classEulerIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
+    public class EulerIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
     
         This class implements a simple Euler integrator for Ordinary Differential Equations.
     
@@ -2558,23 +2508,19 @@ class EulerIntegrator(FixedStepRungeKuttaIntegrator):
         integrators.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`, :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2613,7 +2559,7 @@ class EulerIntegrator(FixedStepRungeKuttaIntegrator):
 _GillFieldIntegrator__T = typing.TypeVar('_GillFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class GillFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_GillFieldIntegrator__T], typing.Generic[_GillFieldIntegrator__T]):
     """
-    public classGillFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
+    public class GillFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
     
         This class implements the Gill fourth order Runge-Kutta integrator for Ordinary Differential Equations .
     
@@ -2632,23 +2578,20 @@ class GillFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_GillFieldIntegrato
         where q = sqrt(2)
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2686,7 +2629,7 @@ class GillFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_GillFieldIntegrato
 
 class GillIntegrator(FixedStepRungeKuttaIntegrator):
     """
-    public classGillIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
+    public class GillIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
     
         This class implements the Gill fourth order Runge-Kutta integrator for Ordinary Differential Equations .
     
@@ -2705,23 +2648,19 @@ class GillIntegrator(FixedStepRungeKuttaIntegrator):
         where q = sqrt(2)
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`, :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2760,7 +2699,7 @@ class GillIntegrator(FixedStepRungeKuttaIntegrator):
 _HighamHall54FieldIntegrator__T = typing.TypeVar('_HighamHall54FieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class HighamHall54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_HighamHall54FieldIntegrator__T], typing.Generic[_HighamHall54FieldIntegrator__T]):
     """
-    public classHighamHall54FieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`<T>
+    public class HighamHall54FieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`<T>
     
         This class implements the 5(4) Higham and Hall integrator for Ordinary Differential Equations.
     
@@ -2770,14 +2709,12 @@ class HighamHall54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_HighamHall5
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2832,7 +2769,7 @@ class HighamHall54FieldIntegrator(EmbeddedRungeKuttaFieldIntegrator[_HighamHall5
 
 class HighamHall54Integrator(EmbeddedRungeKuttaIntegrator):
     """
-    public classHighamHall54Integrator extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
+    public class HighamHall54Integrator extends :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
     
         This class implements the 5(4) Higham and Hall integrator for Ordinary Differential Equations.
     
@@ -2842,14 +2779,12 @@ class HighamHall54Integrator(EmbeddedRungeKuttaIntegrator):
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2905,7 +2840,7 @@ class HighamHall54Integrator(EmbeddedRungeKuttaIntegrator):
 _LutherFieldIntegrator__T = typing.TypeVar('_LutherFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class LutherFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_LutherFieldIntegrator__T], typing.Generic[_LutherFieldIntegrator__T]):
     """
-    public classLutherFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
+    public class LutherFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
     
         This class implements the Luther sixth order Runge-Kutta integrator for Ordinary Differential Equations.
     
@@ -2930,23 +2865,20 @@ class LutherFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_LutherFieldInteg
         where q = √21
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -2984,7 +2916,7 @@ class LutherFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_LutherFieldInteg
 
 class LutherIntegrator(FixedStepRungeKuttaIntegrator):
     """
-    public classLutherIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
+    public class LutherIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
     
         This class implements the Luther sixth order Runge-Kutta integrator for Ordinary Differential Equations.
     
@@ -3009,23 +2941,19 @@ class LutherIntegrator(FixedStepRungeKuttaIntegrator):
         where q = √21
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`, :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -3064,7 +2992,7 @@ class LutherIntegrator(FixedStepRungeKuttaIntegrator):
 _MidpointFieldIntegrator__T = typing.TypeVar('_MidpointFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class MidpointFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_MidpointFieldIntegrator__T], typing.Generic[_MidpointFieldIntegrator__T]):
     """
-    public classMidpointFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
+    public class MidpointFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
     
         This class implements a second order Runge-Kutta integrator for Ordinary Differential Equations.
     
@@ -3079,23 +3007,20 @@ class MidpointFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_MidpointFieldI
          
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -3133,7 +3058,7 @@ class MidpointFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_MidpointFieldI
 
 class MidpointIntegrator(FixedStepRungeKuttaIntegrator):
     """
-    public classMidpointIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
+    public class MidpointIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
     
         This class implements a second order Runge-Kutta integrator for Ordinary Differential Equations.
     
@@ -3148,23 +3073,19 @@ class MidpointIntegrator(FixedStepRungeKuttaIntegrator):
          
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`, :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -3203,7 +3124,7 @@ class MidpointIntegrator(FixedStepRungeKuttaIntegrator):
 _ThreeEighthesFieldIntegrator__T = typing.TypeVar('_ThreeEighthesFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class ThreeEighthesFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_ThreeEighthesFieldIntegrator__T], typing.Generic[_ThreeEighthesFieldIntegrator__T]):
     """
-    public classThreeEighthesFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
+    public class ThreeEighthesFieldIntegrator<T extends :class:`~org.hipparchus.ode.nonstiff.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`<T>
     
         This class implements the 3/8 fourth order Runge-Kutta integrator for Ordinary Differential Equations.
     
@@ -3220,23 +3141,20 @@ class ThreeEighthesFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_ThreeEigh
          
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -3274,7 +3192,7 @@ class ThreeEighthesFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_ThreeEigh
 
 class ThreeEighthesIntegrator(FixedStepRungeKuttaIntegrator):
     """
-    public classThreeEighthesIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
+    public class ThreeEighthesIntegrator extends :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
     
         This class implements the 3/8 fourth order Runge-Kutta integrator for Ordinary Differential Equations.
     
@@ -3291,23 +3209,19 @@ class ThreeEighthesIntegrator(FixedStepRungeKuttaIntegrator):
          
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`, :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
     """
     METHOD_NAME: typing.ClassVar[str] = ...
     """
-    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` METHOD_NAME
+    public static final :class:`~org.hipparchus.ode.nonstiff.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` METHOD_NAME
     
         Name of integration scheme.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """

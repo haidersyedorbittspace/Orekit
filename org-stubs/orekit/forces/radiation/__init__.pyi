@@ -12,6 +12,7 @@ import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
 import org.orekit.forces
+import org.orekit.frames
 import org.orekit.propagation
 import org.orekit.propagation.events
 import org.orekit.time
@@ -986,7 +987,10 @@ class ECOM2(AbstractRadiationForceModel):
     
     
     """
+    @typing.overload
     def __init__(self, int: int, int2: int, double: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double2: float): ...
+    @typing.overload
+    def __init__(self, int: int, int2: int, double: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double2: float, frames: org.orekit.frames.Frames): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:

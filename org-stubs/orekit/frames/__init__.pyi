@@ -126,7 +126,10 @@ class EOPEntry(org.orekit.time.TimeStamped, java.io.Serializable):
         Also see:
             :meth:`~serialized`
     """
+    @typing.overload
     def __init__(self, int: int, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, iTRFVersion: 'ITRFVersion', absoluteDate: org.orekit.time.AbsoluteDate): ...
+    @typing.overload
+    def __init__(self, int: int, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float, double8: float, double9: float, double10: float, iTRFVersion: 'ITRFVersion', absoluteDate: org.orekit.time.AbsoluteDate, eopDataType: 'EopDataType'): ...
     def getDate(self) -> org.orekit.time.AbsoluteDate:
         """
             Get the date.
@@ -176,6 +179,19 @@ class EOPEntry(org.orekit.time.TimeStamped, java.io.Serializable):
         
             Returns:
                 correction for Celestial Intermediate Pole (CIP) coordinates
+        
+        
+        """
+        ...
+    def getEopDataType(self) -> 'EopDataType':
+        """
+            Get the EOP data type.
+        
+            Returns:
+                EOP data type
+        
+            Since:
+                13.1.1
         
         
         """
@@ -444,6 +460,22 @@ class EOPHistory:
         """
         ...
     def getEntries(self) -> java.util.List[EOPEntry]: ...
+    def getEopDataType(self, absoluteDate: org.orekit.time.AbsoluteDate) -> 'EopDataType':
+        """
+            Get the EOP data type.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which the value is desired
+        
+            Returns:
+                data type of the EOP covering the specified date
+        
+            Since:
+                13.1.1
+        
+        
+        """
+        ...
     _getEquinoxNutationCorrection_1__T = typing.TypeVar('_getEquinoxNutationCorrection_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def getEquinoxNutationCorrection(self, absoluteDate: org.orekit.time.AbsoluteDate) -> typing.MutableSequence[float]:
@@ -668,6 +700,62 @@ class EOPHistory:
         
             Returns:
                 :code:`true` if tidal corrections are ignored, :code:`false` otherwise.
+        
+        
+        """
+        ...
+
+class EopDataType(java.lang.Enum['EopDataType']):
+    """
+    public enum EopDataType extends :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.frames.EopDataType`>
+    
+        EOP data types.
+    
+        Since:
+            13.1.1
+    """
+    UNKNOWN: typing.ClassVar['EopDataType'] = ...
+    FINAL: typing.ClassVar['EopDataType'] = ...
+    RAPID: typing.ClassVar['EopDataType'] = ...
+    PREDICTED: typing.ClassVar['EopDataType'] = ...
+    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
+    @typing.overload
+    @staticmethod
+    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
+    @typing.overload
+    @staticmethod
+    def valueOf(string: str) -> 'EopDataType':
+        """
+            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
+            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
+        
+            Parameters:
+                name (:class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+        
+            Returns:
+                the enum constant with the specified name
+        
+            Raises:
+                :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
+                :class:`~org.orekit.frames.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+        
+        
+        """
+        ...
+    @staticmethod
+    def values() -> typing.MutableSequence['EopDataType']:
+        """
+            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
+            iterate over the constants as follows:
+        
+            .. code-block: java
+            
+            for (EopDataType c : EopDataType.values())
+                System.out.println(c);
+            
+        
+            Returns:
+                an array containing the constants of this enum type, in the order they are declared
         
         
         """
@@ -6031,6 +6119,7 @@ class __module_protocol__(Protocol):
     EOPFitter: typing.Type[EOPFitter]
     EOPHistory: typing.Type[EOPHistory]
     EclipticProvider: typing.Type[EclipticProvider]
+    EopDataType: typing.Type[EopDataType]
     EopHistoryLoader: typing.Type[EopHistoryLoader]
     FactoryManagedFrame: typing.Type[FactoryManagedFrame]
     FieldCachedTransformProvider: typing.Type[FieldCachedTransformProvider]

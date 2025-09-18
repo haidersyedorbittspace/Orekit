@@ -6693,8 +6693,8 @@ class UTCTAIOffset(TimeStamped, java.io.Serializable):
     
         The :class:`~org.orekit.time.UTCScale` and :class:`~org.orekit.time.TAIScale` time scales are two scales offset with
         respect to each other. The :class:`~org.orekit.time.TAIScale` scale is continuous whereas the
-        :class:`~org.orekit.time.UTCScale` includes some discontinuity when leap seconds are introduced by the `International
-        Earth Rotation Service <http://www.iers.org/>` (IERS).
+        :class:`~org.orekit.time.UTCScale` includes some discontinuity when leap seconds are introduced by the
+        :class:`~org.orekit.time.https:.www.iers.org` (IERS).
     
         This class represents the offset between the two scales that is valid between two leap seconds occurrences. It handles
         both the linear offsets used from 1961-01-01 to 1971-12-31 and the constant integer offsets used since 1972-01-01.
@@ -7854,8 +7854,8 @@ class LazyLoadedTimeScales(AbstractTimeScales):
                 7.1
         
             Also see:
-                `USNO tai-utc.dat file <http://maia.usno.navy.mil/ser7/tai-utc.dat>`, `IERS UTC-TAI.history file
-                <http://hpiers.obspm.fr/eoppc/bul/bulc/UTC-TAI.history>`, :class:`~org.orekit.time.TAIUTCDatFilesLoader`,
+                `USNO tai-utc.dat file <http://maia.usno.navy.mil/ser7/tai-utc.dat>`,
+                :class:`~org.orekit.time.https:.hpiers.obspm.fr.eoppc.bul.bulc.UTC`, :class:`~org.orekit.time.TAIUTCDatFilesLoader`,
                 :class:`~org.orekit.time.UTCTAIHistoryFilesLoader`, :class:`~org.orekit.time.AGILeapSecondFilesLoader`,
                 :meth:`~org.orekit.time.LazyLoadedTimeScales.getUTC`,
                 :meth:`~org.orekit.time.LazyLoadedTimeScales.clearUTCTAIOffsetsLoaders`
@@ -8119,8 +8119,7 @@ class QZSSScale(ConstantOffsetTimeScale):
     
         By convention, TQZSS = TAI - 19 s.
     
-        The time scale is defined in ` Quasi-Zenith Satellite System Navigation Service - Interface Specification for QZSS
-        <http://qzss.go.jp/en/technical/download/pdf/ps-is-qzss/is-qzss-pnt-003.pdf?t=1549268771755>` version 1.6, 2014.
+        The time scale is defined in :class:`~org.orekit.time.https:.qzss.go.jp.en.technical.download.pdf.ps` version 1.6, 2014.
     
         This is intended to be accessed thanks to :class:`~org.orekit.time.TimeScales`, so there is no public constructor.
     
@@ -8236,7 +8235,7 @@ class TimeStampedFieldHermiteInterpolator(AbstractFieldTimeInterpolator[TimeStam
         Hermite interpolator of time stamped field value.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
+        (about 10-20 points) in order to avoid :class:`~org.orekit.time.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
         numerical problems (including NaN appearing).
     
         Also see:

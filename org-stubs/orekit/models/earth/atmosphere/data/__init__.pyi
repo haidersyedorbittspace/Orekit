@@ -569,9 +569,9 @@ class CssiSpaceWeatherData(AbstractSolarActivityData['CssiSpaceWeatherDataLoader
     
         The data are retrieved through space weather files offered by AGI/CSSI on the AGI
         :class:`~org.orekit.models.earth.atmosphere.data.https:.ftp.agi.com.pub.DynamicEarthData.SpaceWeather` as well as on the
-        CelesTrack `website <http://celestrak.com/SpaceData/>`. These files are updated several times a day by using several
-        sources mentioned in the `Celestrak space weather data documentation
-        <http://celestrak.com/SpaceData/SpaceWx-format.php>`.
+        CelesTrack :class:`~org.orekit.models.earth.atmosphere.data.https:.celestrak.org.SpaceData`. These files are updated
+        several times a day by using several sources mentioned in the
+        :class:`~org.orekit.models.earth.atmosphere.data.https:.celestrak.org.SpaceData.SpaceWx`.
     
         Since:
             10.2
@@ -719,8 +719,8 @@ class CssiSpaceWeatherDataLoader(AbstractSolarActivityDataLoader['CssiSpaceWeath
     
         The data are retrieved through space weather files offered by CSSI/AGI. The data can be retrieved on the AGI
         :class:`~org.orekit.models.earth.atmosphere.data.ftp:.ftp.agi.com.pub.DynamicEarthData.SpaceWeather`. This file is
-        updated several times a day by using several sources mentioned in the ` Celestrak space weather data documentation
-        <http://celestrak.com/SpaceData/SpaceWx-format.php>`.
+        updated several times a day by using several sources mentioned in the
+        :class:`~org.orekit.models.earth.atmosphere.data.https:.celestrak.org.SpaceData.SpaceWx`.
     
         Since:
             10.2
@@ -844,7 +844,8 @@ class MarshallSolarActivityFutureEstimation(AbstractSolarActivityData['MarshallS
         """
             The Kp index is derived from the Ap index.
         
-            The method used is explained on ` NOAA website. <http://www.ngdc.noaa.gov/stp/GEOMAG/kp_ap.html>` as follows:
+            The method used is explained on
+            :class:`~org.orekit.models.earth.atmosphere.data.https:.www.ngdc.noaa.gov.stp.GEOMAG.kp_ap` as follows:
         
             The scale is 0 to 9 expressed in thirds of a unit, e.g. 5- is 4 2/3, 5 is 5 and 5+ is 5 1/3. The ap (equivalent range)
             index is derived from the Kp index as follows:

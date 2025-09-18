@@ -18,8 +18,7 @@ import typing
 
 class AbstractSimplex(org.hipparchus.optim.OptimizationData):
     """
-    public abstract classAbstractSimplex extends :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.optim.OptimizationData`
+    public abstract class AbstractSimplex extends :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.optim.OptimizationData`
     
         This class implements the simplex concept. It is intended to be used in conjunction with
         :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.SimplexOptimizer`.
@@ -36,8 +35,7 @@ class AbstractSimplex(org.hipparchus.optim.OptimizationData):
         create the data structure that will be acted on by the other methods of this class.
     
         Also see:
-    
-              - :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.SimplexOptimizer`
+            :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.SimplexOptimizer`
     """
     def build(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
@@ -101,7 +99,7 @@ class AbstractSimplex(org.hipparchus.optim.OptimizationData):
 
 class BOBYQAOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer):
     """
-    public classBOBYQAOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer`
+    public class BOBYQAOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer`
     
         Powell's BOBYQA algorithm. This implementation is translated and adapted from the Fortran version available `here
         <http://plato.asu.edu/ftp/other_software/bobyqa.zip>`. See ` this paper
@@ -121,9 +119,7 @@ class BOBYQAOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimize
         Minimum dimension of the problem: 2
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -134,9 +130,7 @@ class BOBYQAOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimize
         Default value for :code:`initialTrustRegionRadius`: 10.0 .
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -147,9 +141,7 @@ class BOBYQAOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimize
         Default value for :code:`stoppingTrustRegionRadius`: 1.0E-8 .
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -160,7 +152,7 @@ class BOBYQAOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimize
 
 class CMAESOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer):
     """
-    public classCMAESOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer`
+    public class CMAESOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer`
     
         An implementation of the active Covariance Matrix Adaptation Evolution Strategy (CMA-ES) for non-linear, non-convex,
         non-smooth, global function minimization.
@@ -207,7 +199,7 @@ class CMAESOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer
 
 class PowellOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer):
     """
-    public classPowellOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer`
+    public class PowellOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer`
     
         Powell's algorithm. This code is translated and adapted from the Python version of this algorithm (as implemented in
         module :code:`optimize.py` v0.5 of *SciPy*).
@@ -237,7 +229,7 @@ class PowellOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimize
 
 class SimplexOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer):
     """
-    public classSimplexOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer`
+    public class SimplexOptimizer extends :class:`~org.hipparchus.optim.nonlinear.scalar.MultivariateOptimizer`
     
         This class implements simplex-based direct search optimization.
     
@@ -315,7 +307,7 @@ class SimplexOptimizer(org.hipparchus.optim.nonlinear.scalar.MultivariateOptimiz
 
 class MultiDirectionalSimplex(AbstractSimplex):
     """
-    public classMultiDirectionalSimplex extends :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.AbstractSimplex`
+    public class MultiDirectionalSimplex extends :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.AbstractSimplex`
     
         This class implements the multi-directional direct search method.
     """
@@ -339,7 +331,7 @@ class MultiDirectionalSimplex(AbstractSimplex):
 
 class NelderMeadSimplex(AbstractSimplex):
     """
-    public classNelderMeadSimplex extends :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.AbstractSimplex`
+    public class NelderMeadSimplex extends :class:`~org.hipparchus.optim.nonlinear.scalar.noderiv.AbstractSimplex`
     
         This class implements the Nelder-Mead simplex algorithm.
     """

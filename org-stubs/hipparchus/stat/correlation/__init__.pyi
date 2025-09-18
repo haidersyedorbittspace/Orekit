@@ -14,7 +14,7 @@ import typing
 
 class Covariance:
     """
-    public classCovariance extends :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class Covariance extends :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Computes covariances for pairs of arrays or columns of a matrix.
     
@@ -68,7 +68,7 @@ class Covariance:
 
 class KendallsCorrelation:
     """
-    public classKendallsCorrelation extends :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class KendallsCorrelation extends :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Implementation of Kendall's Tau-b rank correlation.
     
@@ -94,10 +94,9 @@ class KendallsCorrelation:
         Calculating Kendall's Tau with Ungrouped Data" in the Journal of the American Statistical Association.
     
         Also see:
-    
-              - ` Kendall tau rank correlation coefficient (Wikipedia)
-                <http://en.wikipedia.org/wiki/Kendall_tau_rank_correlation_coefficient>`
-              - `A Computer Method for Calculating Kendall's Tau with Ungrouped Data <http://www.jstor.org/stable/2282833>`
+            ` Kendall tau rank correlation coefficient (Wikipedia)
+            <http://en.wikipedia.org/wiki/Kendall_tau_rank_correlation_coefficient>`, `A Computer Method for Calculating Kendall's
+            Tau with Ungrouped Data <http://www.jstor.org/stable/2282833>`
     """
     @typing.overload
     def __init__(self): ...
@@ -144,7 +143,7 @@ class KendallsCorrelation:
 
 class PearsonsCorrelation:
     """
-    public classPearsonsCorrelation extends :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class PearsonsCorrelation extends :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Computes Pearson's product-moment correlation coefficients for pairs of arrays or columns of a matrix.
     
@@ -194,9 +193,7 @@ class PearsonsCorrelation:
                 :class:`~org.hipparchus.stat.correlation.https:.www.hipparchus.org.hipparchus`: if the matrix does not contain sufficient data
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.stat.correlation.PearsonsCorrelation.correlation`
-        
+                :meth:`~org.hipparchus.stat.correlation.PearsonsCorrelation.correlation`
         
             Computes the correlation matrix for the columns of the input rectangular array. The columns of the array represent
             values of variables to be correlated. Throws MathIllegalArgumentException if the matrix does not have at least two
@@ -213,9 +210,7 @@ class PearsonsCorrelation:
                 :class:`~org.hipparchus.stat.correlation.https:.www.hipparchus.org.hipparchus`: if the array does not contain sufficient data
         
             Also see:
-        
-                  - :meth:`~org.hipparchus.stat.correlation.PearsonsCorrelation.correlation`
-        
+                :meth:`~org.hipparchus.stat.correlation.PearsonsCorrelation.correlation`
         
         
         """
@@ -297,7 +292,7 @@ class PearsonsCorrelation:
         
             Raises:
                 :class:`~org.hipparchus.stat.correlation.https:.www.hipparchus.org.hipparchus`: if an error occurs estimating probabilities
-                :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if this instance was created with no data
+                :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if this instance was created with no data
         
         
         """
@@ -322,7 +317,7 @@ class PearsonsCorrelation:
                 matrix of correlation standard errors
         
             Raises:
-                :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if this instance was created with no data
+                :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if this instance was created with no data
         
         
         """
@@ -330,7 +325,7 @@ class PearsonsCorrelation:
 
 class SpearmansCorrelation:
     """
-    public classSpearmansCorrelation extends :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class SpearmansCorrelation extends :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Spearman's rank correlation. This implementation performs a rank transformation on the input data and then computes
         :class:`~org.hipparchus.stat.correlation.PearsonsCorrelation` on the ranked data.
@@ -398,7 +393,7 @@ class SpearmansCorrelation:
                 Spearman Rank Correlation Matrix
         
             Raises:
-                :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if this instance was created with no data
+                :class:`~org.hipparchus.stat.correlation.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if this instance was created with no data
         
         
         """
@@ -421,7 +416,7 @@ class SpearmansCorrelation:
 
 class StorelessCovariance(Covariance):
     """
-    public classStorelessCovariance extends :class:`~org.hipparchus.stat.correlation.Covariance`
+    public class StorelessCovariance extends :class:`~org.hipparchus.stat.correlation.Covariance`
     
         Covariance implementation that does not require input data to be stored in memory. The size of the covariance matrix is
         specified in the constructor. Specific elements of the matrix are incrementally updated with calls to incrementRow() or

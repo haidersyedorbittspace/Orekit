@@ -384,8 +384,8 @@ class SP3CoordinateHermiteInterpolator(org.orekit.time.AbstractTimeInterpolator[
         Interpolator for :class:`~org.orekit.files.sp3.SP3Coordinate`.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
-        numerical problems (including NaN appearing).
+        (about 10-20 points) in order to avoid :class:`~org.orekit.files.sp3.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon`
+        and numerical problems (including NaN appearing).
     
         If some clock or clock rate are present in the SP3 files as default values (999999.999999), then they are replaced by
         :code:`Double.NaN` during parsing, so the interpolation will exhibit NaNs, but the positions will be properly

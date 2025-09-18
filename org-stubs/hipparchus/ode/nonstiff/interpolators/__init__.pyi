@@ -17,7 +17,7 @@ import typing
 _AdamsFieldStateInterpolator__T = typing.TypeVar('_AdamsFieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class AdamsFieldStateInterpolator(org.hipparchus.ode.sampling.AbstractFieldODEStateInterpolator[_AdamsFieldStateInterpolator__T], typing.Generic[_AdamsFieldStateInterpolator__T]):
     """
-    public classAdamsFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.sampling.AbstractFieldODEStateInterpolator`<T>
+    public class AdamsFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.sampling.AbstractFieldODEStateInterpolator`<T>
     
         This class implements an interpolator for Adams integrators using Nordsieck representation.
     
@@ -25,9 +25,8 @@ class AdamsFieldStateInterpolator(org.hipparchus.ode.sampling.AbstractFieldODESt
         formulas.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonFieldIntegrator`
     """
     def __init__(self, t: _AdamsFieldStateInterpolator__T, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_AdamsFieldStateInterpolator__T], tArray: typing.Union[typing.List[_AdamsFieldStateInterpolator__T], jpype.JArray], array2DRowFieldMatrix: org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsFieldStateInterpolator__T], boolean: bool, fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_AdamsFieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_AdamsFieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_AdamsFieldStateInterpolator__T]): ...
     def getNordsieck(self) -> org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsFieldStateInterpolator__T]: ...
@@ -64,7 +63,7 @@ class AdamsFieldStateInterpolator(org.hipparchus.ode.sampling.AbstractFieldODESt
 
 class AdamsStateInterpolator(org.hipparchus.ode.sampling.AbstractODEStateInterpolator):
     """
-    public classAdamsStateInterpolator extends :class:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator`
+    public class AdamsStateInterpolator extends :class:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator`
     
         This class implements an interpolator for integrators using Nordsieck representation.
     
@@ -72,10 +71,8 @@ class AdamsStateInterpolator(org.hipparchus.ode.sampling.AbstractODEStateInterpo
         formulas.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.AdamsBashforthIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.AdamsMoultonIntegrator`, :meth:`~serialized`
     """
     def __init__(self, double: float, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, doubleArray: typing.Union[typing.List[float], jpype.JArray], array2DRowRealMatrix: org.hipparchus.linear.Array2DRowRealMatrix, boolean: bool, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
     def getNordsieck(self) -> org.hipparchus.linear.Array2DRowRealMatrix:
@@ -120,7 +117,7 @@ class AdamsStateInterpolator(org.hipparchus.ode.sampling.AbstractODEStateInterpo
 
 class GraggBulirschStoerStateInterpolator(org.hipparchus.ode.sampling.AbstractODEStateInterpolator):
     """
-    public classGraggBulirschStoerStateInterpolator extends :class:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator`
+    public class GraggBulirschStoerStateInterpolator extends :class:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator`
     
         This class implements an interpolator for the Gragg-Bulirsch-Stoer integrator.
     
@@ -151,9 +148,7 @@ class GraggBulirschStoerStateInterpolator(org.hipparchus.ode.sampling.AbstractOD
             IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.**
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.GraggBulirschStoerIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.GraggBulirschStoerIntegrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], int: int): ...
     def estimateError(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
@@ -173,37 +168,34 @@ class GraggBulirschStoerStateInterpolator(org.hipparchus.ode.sampling.AbstractOD
 _RungeKuttaFieldStateInterpolator__T = typing.TypeVar('_RungeKuttaFieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class RungeKuttaFieldStateInterpolator(org.hipparchus.ode.sampling.AbstractFieldODEStateInterpolator[_RungeKuttaFieldStateInterpolator__T], typing.Generic[_RungeKuttaFieldStateInterpolator__T]):
     """
-    public abstract classRungeKuttaFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.sampling.AbstractFieldODEStateInterpolator`<T>
+    public abstract class RungeKuttaFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.sampling.AbstractFieldODEStateInterpolator`<T>
     
         This class represents an interpolator over the last step during an ODE integration for Runge-Kutta and embedded
         Runge-Kutta integrators.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaFieldIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaFieldIntegrator`
     """
     ...
 
 class RungeKuttaStateInterpolator(org.hipparchus.ode.sampling.AbstractODEStateInterpolator):
     """
-    public abstract classRungeKuttaStateInterpolator extends :class:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator`
+    public abstract class RungeKuttaStateInterpolator extends :class:`~org.hipparchus.ode.sampling.AbstractODEStateInterpolator`
     
         This class represents an interpolator over the last step during an ODE integration for Runge-Kutta and embedded
         Runge-Kutta integrators.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`
-              - :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.FixedStepRungeKuttaIntegrator`,
+            :class:`~org.hipparchus.ode.nonstiff.EmbeddedRungeKuttaIntegrator`, :meth:`~serialized`
     """
     ...
 
 _ClassicalRungeKuttaFieldStateInterpolator__T = typing.TypeVar('_ClassicalRungeKuttaFieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class ClassicalRungeKuttaFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_ClassicalRungeKuttaFieldStateInterpolator__T], typing.Generic[_ClassicalRungeKuttaFieldStateInterpolator__T]):
     """
-    public classClassicalRungeKuttaFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
+    public class ClassicalRungeKuttaFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
     
         This class implements a step interpolator for the classical fourth order Runge-Kutta integrator.
     
@@ -226,14 +218,13 @@ class ClassicalRungeKuttaFieldStateInterpolator(RungeKuttaFieldStateInterpolator
         computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_ClassicalRungeKuttaFieldStateInterpolator__T], boolean: bool, tArray: typing.Union[typing.List[typing.MutableSequence[_ClassicalRungeKuttaFieldStateInterpolator__T]], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_ClassicalRungeKuttaFieldStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_ClassicalRungeKuttaFieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_ClassicalRungeKuttaFieldStateInterpolator__T], fieldODEStateAndDerivative4: org.hipparchus.ode.FieldODEStateAndDerivative[_ClassicalRungeKuttaFieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_ClassicalRungeKuttaFieldStateInterpolator__T]): ...
 
 class ClassicalRungeKuttaStateInterpolator(RungeKuttaStateInterpolator):
     """
-    public classClassicalRungeKuttaStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
+    public class ClassicalRungeKuttaStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
     
         This class implements a step interpolator for the classical fourth order Runge-Kutta integrator.
     
@@ -256,72 +247,64 @@ class ClassicalRungeKuttaStateInterpolator(RungeKuttaStateInterpolator):
         computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.ClassicalRungeKuttaIntegrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
 
 _DormandPrince54FieldStateInterpolator__T = typing.TypeVar('_DormandPrince54FieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class DormandPrince54FieldStateInterpolator(RungeKuttaFieldStateInterpolator[_DormandPrince54FieldStateInterpolator__T], typing.Generic[_DormandPrince54FieldStateInterpolator__T]):
     """
-    public classDormandPrince54FieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
+    public class DormandPrince54FieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
     
         This class represents an interpolator over the last step during an ODE integration for the 5(4) Dormand-Prince
         integrator.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.DormandPrince54Integrator`
+            :class:`~org.hipparchus.ode.nonstiff.DormandPrince54Integrator`
     """
     def __init__(self, field: org.hipparchus.Field[_DormandPrince54FieldStateInterpolator__T], boolean: bool, tArray: typing.Union[typing.List[typing.MutableSequence[_DormandPrince54FieldStateInterpolator__T]], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_DormandPrince54FieldStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_DormandPrince54FieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_DormandPrince54FieldStateInterpolator__T], fieldODEStateAndDerivative4: org.hipparchus.ode.FieldODEStateAndDerivative[_DormandPrince54FieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_DormandPrince54FieldStateInterpolator__T]): ...
 
 class DormandPrince54StateInterpolator(RungeKuttaStateInterpolator):
     """
-    public classDormandPrince54StateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
+    public class DormandPrince54StateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
     
         This class represents an interpolator over the last step during an ODE integration for the 5(4) Dormand-Prince
         integrator.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.DormandPrince54Integrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.DormandPrince54Integrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
 
 _DormandPrince853FieldStateInterpolator__T = typing.TypeVar('_DormandPrince853FieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class DormandPrince853FieldStateInterpolator(RungeKuttaFieldStateInterpolator[_DormandPrince853FieldStateInterpolator__T], typing.Generic[_DormandPrince853FieldStateInterpolator__T]):
     """
-    public classDormandPrince853FieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
+    public class DormandPrince853FieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
     
         This class represents an interpolator over the last step during an ODE integration for the 8(5,3) Dormand-Prince
         integrator.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.DormandPrince853FieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.DormandPrince853FieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_DormandPrince853FieldStateInterpolator__T], boolean: bool, tArray: typing.Union[typing.List[typing.MutableSequence[_DormandPrince853FieldStateInterpolator__T]], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_DormandPrince853FieldStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_DormandPrince853FieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_DormandPrince853FieldStateInterpolator__T], fieldODEStateAndDerivative4: org.hipparchus.ode.FieldODEStateAndDerivative[_DormandPrince853FieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_DormandPrince853FieldStateInterpolator__T]): ...
 
 class DormandPrince853StateInterpolator(RungeKuttaStateInterpolator):
     """
-    public classDormandPrince853StateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
+    public class DormandPrince853StateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
     
         This class represents an interpolator over the last step during an ODE integration for the 8(5,3) Dormand-Prince
         integrator.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.DormandPrince853Integrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.DormandPrince853Integrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
 
 _EulerFieldStateInterpolator__T = typing.TypeVar('_EulerFieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class EulerFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_EulerFieldStateInterpolator__T], typing.Generic[_EulerFieldStateInterpolator__T]):
     """
-    public classEulerFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
+    public class EulerFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
     
         This class implements a linear interpolator for step.
     
@@ -341,14 +324,13 @@ class EulerFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_EulerFieldSt
         where θ belongs to [0 ; 1] and where y' is the evaluation of the derivatives already computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.EulerFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_EulerFieldStateInterpolator__T], boolean: bool, tArray: typing.Union[typing.List[typing.MutableSequence[_EulerFieldStateInterpolator__T]], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_EulerFieldStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_EulerFieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_EulerFieldStateInterpolator__T], fieldODEStateAndDerivative4: org.hipparchus.ode.FieldODEStateAndDerivative[_EulerFieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_EulerFieldStateInterpolator__T]): ...
 
 class EulerStateInterpolator(RungeKuttaStateInterpolator):
     """
-    public classEulerStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
+    public class EulerStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
     
         This class implements a linear interpolator for step.
     
@@ -368,16 +350,14 @@ class EulerStateInterpolator(RungeKuttaStateInterpolator):
         where θ belongs to [0 ; 1] and where y' is the evaluation of the derivatives already computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.EulerIntegrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
 
 _GillFieldStateInterpolator__T = typing.TypeVar('_GillFieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class GillFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_GillFieldStateInterpolator__T], typing.Generic[_GillFieldStateInterpolator__T]):
     """
-    public classGillFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
+    public class GillFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
     
         This class implements a step interpolator for the Gill fourth order Runge-Kutta integrator.
     
@@ -400,14 +380,13 @@ class GillFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_GillFieldStat
         computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.GillFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_GillFieldStateInterpolator__T], boolean: bool, tArray: typing.Union[typing.List[typing.MutableSequence[_GillFieldStateInterpolator__T]], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_GillFieldStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_GillFieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_GillFieldStateInterpolator__T], fieldODEStateAndDerivative4: org.hipparchus.ode.FieldODEStateAndDerivative[_GillFieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_GillFieldStateInterpolator__T]): ...
 
 class GillStateInterpolator(RungeKuttaStateInterpolator):
     """
-    public classGillStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
+    public class GillStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
     
         This class implements a step interpolator for the Gill fourth order Runge-Kutta integrator.
     
@@ -430,44 +409,39 @@ class GillStateInterpolator(RungeKuttaStateInterpolator):
         computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.GillIntegrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
 
 _HighamHall54FieldStateInterpolator__T = typing.TypeVar('_HighamHall54FieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class HighamHall54FieldStateInterpolator(RungeKuttaFieldStateInterpolator[_HighamHall54FieldStateInterpolator__T], typing.Generic[_HighamHall54FieldStateInterpolator__T]):
     """
-    public classHighamHall54FieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
+    public class HighamHall54FieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
     
         This class represents an interpolator over the last step during an ODE integration for the 5(4) Higham and Hall
         integrator.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.HighamHall54FieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.HighamHall54FieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_HighamHall54FieldStateInterpolator__T], boolean: bool, tArray: typing.Union[typing.List[typing.MutableSequence[_HighamHall54FieldStateInterpolator__T]], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_HighamHall54FieldStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_HighamHall54FieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_HighamHall54FieldStateInterpolator__T], fieldODEStateAndDerivative4: org.hipparchus.ode.FieldODEStateAndDerivative[_HighamHall54FieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_HighamHall54FieldStateInterpolator__T]): ...
 
 class HighamHall54StateInterpolator(RungeKuttaStateInterpolator):
     """
-    public classHighamHall54StateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
+    public class HighamHall54StateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
     
         This class represents an interpolator over the last step during an ODE integration for the 5(4) Higham and Hall
         integrator.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.HighamHall54Integrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.HighamHall54Integrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
 
 _LutherFieldStateInterpolator__T = typing.TypeVar('_LutherFieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class LutherFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_LutherFieldStateInterpolator__T], typing.Generic[_LutherFieldStateInterpolator__T]):
     """
-    public classLutherFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
+    public class LutherFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
     
         This class represents an interpolator over the last step during an ODE integration for the 6th order Luther integrator.
     
@@ -475,14 +449,13 @@ class LutherFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_LutherField
         integration scheme.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.LutherFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_LutherFieldStateInterpolator__T], boolean: bool, tArray: typing.Union[typing.List[typing.MutableSequence[_LutherFieldStateInterpolator__T]], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_LutherFieldStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_LutherFieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_LutherFieldStateInterpolator__T], fieldODEStateAndDerivative4: org.hipparchus.ode.FieldODEStateAndDerivative[_LutherFieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_LutherFieldStateInterpolator__T]): ...
 
 class LutherStateInterpolator(RungeKuttaStateInterpolator):
     """
-    public classLutherStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
+    public class LutherStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
     
         This class represents an interpolator over the last step during an ODE integration for the 6th order Luther integrator.
     
@@ -490,16 +463,14 @@ class LutherStateInterpolator(RungeKuttaStateInterpolator):
         integration scheme.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.LutherIntegrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
 
 _MidpointFieldStateInterpolator__T = typing.TypeVar('_MidpointFieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class MidpointFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_MidpointFieldStateInterpolator__T], typing.Generic[_MidpointFieldStateInterpolator__T]):
     """
-    public classMidpointFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
+    public class MidpointFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
     
         This class implements a step interpolator for second order Runge-Kutta integrator.
     
@@ -520,14 +491,13 @@ class MidpointFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_MidpointF
         computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.MidpointFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_MidpointFieldStateInterpolator__T], boolean: bool, tArray: typing.Union[typing.List[typing.MutableSequence[_MidpointFieldStateInterpolator__T]], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_MidpointFieldStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_MidpointFieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_MidpointFieldStateInterpolator__T], fieldODEStateAndDerivative4: org.hipparchus.ode.FieldODEStateAndDerivative[_MidpointFieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_MidpointFieldStateInterpolator__T]): ...
 
 class MidpointStateInterpolator(RungeKuttaStateInterpolator):
     """
-    public classMidpointStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
+    public class MidpointStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
     
         This class implements a step interpolator for second order Runge-Kutta integrator.
     
@@ -548,16 +518,14 @@ class MidpointStateInterpolator(RungeKuttaStateInterpolator):
         computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.MidpointIntegrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
 
 _ThreeEighthesFieldStateInterpolator__T = typing.TypeVar('_ThreeEighthesFieldStateInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class ThreeEighthesFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_ThreeEighthesFieldStateInterpolator__T], typing.Generic[_ThreeEighthesFieldStateInterpolator__T]):
     """
-    public classThreeEighthesFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
+    public class ThreeEighthesFieldStateInterpolator<T extends :class:`~org.hipparchus.ode.nonstiff.interpolators.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaFieldStateInterpolator`<T>
     
         This class implements a step interpolator for the 3/8 fourth order Runge-Kutta integrator.
     
@@ -580,14 +548,13 @@ class ThreeEighthesFieldStateInterpolator(RungeKuttaFieldStateInterpolator[_Thre
         computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`
+            :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesFieldIntegrator`
     """
     def __init__(self, field: org.hipparchus.Field[_ThreeEighthesFieldStateInterpolator__T], boolean: bool, tArray: typing.Union[typing.List[typing.MutableSequence[_ThreeEighthesFieldStateInterpolator__T]], jpype.JArray], fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_ThreeEighthesFieldStateInterpolator__T], fieldODEStateAndDerivative2: org.hipparchus.ode.FieldODEStateAndDerivative[_ThreeEighthesFieldStateInterpolator__T], fieldODEStateAndDerivative3: org.hipparchus.ode.FieldODEStateAndDerivative[_ThreeEighthesFieldStateInterpolator__T], fieldODEStateAndDerivative4: org.hipparchus.ode.FieldODEStateAndDerivative[_ThreeEighthesFieldStateInterpolator__T], fieldEquationsMapper: org.hipparchus.ode.FieldEquationsMapper[_ThreeEighthesFieldStateInterpolator__T]): ...
 
 class ThreeEighthesStateInterpolator(RungeKuttaStateInterpolator):
     """
-    public classThreeEighthesStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
+    public class ThreeEighthesStateInterpolator extends :class:`~org.hipparchus.ode.nonstiff.interpolators.RungeKuttaStateInterpolator`
     
         This class implements a step interpolator for the 3/8 fourth order Runge-Kutta integrator.
     
@@ -610,9 +577,7 @@ class ThreeEighthesStateInterpolator(RungeKuttaStateInterpolator):
         computed during the step.
     
         Also see:
-    
-              - :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`
-              - :meth:`~serialized`
+            :class:`~org.hipparchus.ode.nonstiff.ThreeEighthesIntegrator`, :meth:`~serialized`
     """
     def __init__(self, boolean: bool, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], oDEStateAndDerivative: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative2: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative3: org.hipparchus.ode.ODEStateAndDerivative, oDEStateAndDerivative4: org.hipparchus.ode.ODEStateAndDerivative, equationsMapper: org.hipparchus.ode.EquationsMapper): ...
 

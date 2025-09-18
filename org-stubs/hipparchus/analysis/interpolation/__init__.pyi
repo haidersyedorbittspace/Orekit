@@ -18,8 +18,7 @@ import typing
 
 class BicubicInterpolatingFunction(org.hipparchus.analysis.BivariateFunction):
     """
-    public classBicubicInterpolatingFunction extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.BivariateFunction`
+    public class BicubicInterpolatingFunction extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.BivariateFunction`
     
         Function that implements the ` bicubic spline interpolation <http://en.wikipedia.org/wiki/Bicubic_interpolation>`.
     """
@@ -42,8 +41,7 @@ class BicubicInterpolatingFunction(org.hipparchus.analysis.BivariateFunction):
 
 class BilinearInterpolatingFunction(org.hipparchus.analysis.BivariateFunction, org.hipparchus.analysis.FieldBivariateFunction, java.io.Serializable):
     """
-    public classBilinearInterpolatingFunction extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.BivariateFunction`, :class:`~org.hipparchus.analysis.FieldBivariateFunction`, :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class BilinearInterpolatingFunction extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.BivariateFunction`, :class:`~org.hipparchus.analysis.FieldBivariateFunction`, :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Interpolate grid data using bi-linear interpolation.
     
@@ -53,8 +51,7 @@ class BilinearInterpolatingFunction(org.hipparchus.analysis.BivariateFunction, o
             1.4
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
     def getXInf(self) -> float:
@@ -141,7 +138,7 @@ class BilinearInterpolatingFunction(org.hipparchus.analysis.BivariateFunction, o
 
 class BivariateGridInterpolator:
     """
-    public interfaceBivariateGridInterpolator
+    public interface BivariateGridInterpolator
     
         Interface representing a bivariate real interpolating function where the sample points must be specified on a regular
         grid.
@@ -151,8 +148,7 @@ class BivariateGridInterpolator:
 _FieldBilinearInterpolatingFunction__T = typing.TypeVar('_FieldBilinearInterpolatingFunction__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldBilinearInterpolatingFunction(org.hipparchus.analysis.CalculusFieldBivariateFunction[_FieldBilinearInterpolatingFunction__T], typing.Generic[_FieldBilinearInterpolatingFunction__T]):
     """
-    public classFieldBilinearInterpolatingFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.CalculusFieldBivariateFunction`<T>
+    public class FieldBilinearInterpolatingFunction<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.CalculusFieldBivariateFunction`<T>
     
         Interpolate grid data using bi-linear interpolation.
     
@@ -224,7 +220,7 @@ class FieldBilinearInterpolatingFunction(org.hipparchus.analysis.CalculusFieldBi
 _FieldBivariateGridInterpolator__T = typing.TypeVar('_FieldBivariateGridInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldBivariateGridInterpolator(typing.Generic[_FieldBivariateGridInterpolator__T]):
     """
-    public interfaceFieldBivariateGridInterpolator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>
+    public interface FieldBivariateGridInterpolator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>
     
         Interface representing a bivariate field interpolating function where the sample points must be specified on a regular
         grid.
@@ -237,7 +233,7 @@ class FieldBivariateGridInterpolator(typing.Generic[_FieldBivariateGridInterpola
 _FieldGridAxis__T = typing.TypeVar('_FieldGridAxis__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldGridAxis(typing.Generic[_FieldGridAxis__T]):
     """
-    public classFieldGridAxis<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FieldGridAxis<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Helper for finding interpolation nodes along one axis of grid data.
     
@@ -337,7 +333,7 @@ class FieldGridAxis(typing.Generic[_FieldGridAxis__T]):
 _FieldHermiteInterpolator__T = typing.TypeVar('_FieldHermiteInterpolator__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldHermiteInterpolator(typing.Generic[_FieldHermiteInterpolator__T]):
     """
-    public classFieldHermiteInterpolator<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class FieldHermiteInterpolator<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Polynomial interpolator using both sample values and sample derivatives.
     
@@ -356,7 +352,7 @@ class FieldHermiteInterpolator(typing.Generic[_FieldHermiteInterpolator__T]):
 
 class FieldUnivariateInterpolator:
     """
-    public interfaceFieldUnivariateInterpolator
+    public interface FieldUnivariateInterpolator
     
         Interface representing a univariate field interpolating function.
     
@@ -368,8 +364,7 @@ class FieldUnivariateInterpolator:
 
 class GridAxis(java.io.Serializable):
     """
-    public classGridAxis extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class GridAxis extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Helper for finding interpolation nodes along one axis of grid data.
     
@@ -389,8 +384,7 @@ class GridAxis(java.io.Serializable):
             1.4
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int): ...
     def getN(self) -> int:
@@ -472,8 +466,7 @@ class GridAxis(java.io.Serializable):
 
 class HermiteInterpolator(org.hipparchus.analysis.differentiation.UnivariateDifferentiableVectorFunction):
     """
-    public classHermiteInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableVectorFunction`
+    public class HermiteInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableVectorFunction`
     
         Polynomial interpolator using both sample values and sample derivatives.
     
@@ -497,7 +490,7 @@ class HermiteInterpolator(org.hipparchus.analysis.differentiation.UnivariateDiff
 
 class InterpolatingMicrosphere:
     """
-    public classInterpolatingMicrosphere extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class InterpolatingMicrosphere extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Utility class for the :class:`~org.hipparchus.analysis.interpolation.MicrosphereProjectionInterpolator` algorithm.
     """
@@ -558,7 +551,7 @@ class InterpolatingMicrosphere:
 
 class MultivariateInterpolator:
     """
-    public interfaceMultivariateInterpolator
+    public interface MultivariateInterpolator
     
         Interface representing a univariate real interpolating function.
     """
@@ -566,8 +559,7 @@ class MultivariateInterpolator:
 
 class PiecewiseBicubicSplineInterpolatingFunction(org.hipparchus.analysis.BivariateFunction, org.hipparchus.analysis.FieldBivariateFunction):
     """
-    public classPiecewiseBicubicSplineInterpolatingFunction extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.BivariateFunction`, :class:`~org.hipparchus.analysis.FieldBivariateFunction`
+    public class PiecewiseBicubicSplineInterpolatingFunction extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.BivariateFunction`, :class:`~org.hipparchus.analysis.FieldBivariateFunction`
     
         Function that implements the `bicubic spline <http://www.paulinternet.nl/?page=bicubic>` interpolation. This
         implementation currently uses :class:`~org.hipparchus.analysis.interpolation.AkimaSplineInterpolator` as the underlying
@@ -597,8 +589,7 @@ class PiecewiseBicubicSplineInterpolatingFunction(org.hipparchus.analysis.Bivari
 
 class TricubicInterpolatingFunction(org.hipparchus.analysis.TrivariateFunction):
     """
-    public classTricubicInterpolatingFunction extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.TrivariateFunction`
+    public class TricubicInterpolatingFunction extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.TrivariateFunction`
     
         Function that implements the ` tricubic spline interpolation <http://en.wikipedia.org/wiki/Tricubic_interpolation>`, as
         proposed in
@@ -630,7 +621,7 @@ class TricubicInterpolatingFunction(org.hipparchus.analysis.TrivariateFunction):
 
 class TrivariateGridInterpolator:
     """
-    public interfaceTrivariateGridInterpolator
+    public interface TrivariateGridInterpolator
     
         Interface representing a trivariate real interpolating function where the sample points must be specified on a regular
         grid.
@@ -639,7 +630,7 @@ class TrivariateGridInterpolator:
 
 class UnivariateInterpolator:
     """
-    public interfaceUnivariateInterpolator
+    public interface UnivariateInterpolator
     
         Interface representing a univariate real interpolating function.
     """
@@ -647,8 +638,7 @@ class UnivariateInterpolator:
 
 class AkimaSplineInterpolator(UnivariateInterpolator, FieldUnivariateInterpolator):
     """
-    public classAkimaSplineInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.FieldUnivariateInterpolator`
+    public class AkimaSplineInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.FieldUnivariateInterpolator`
     
         Computes a cubic spline interpolation for the data set using the Akima algorithm, as originally formulated by Hiroshi
         Akima in his 1970 paper `A New Method of Interpolation and Smooth Curve Fitting Based on Local Procedures.
@@ -674,8 +664,7 @@ class AkimaSplineInterpolator(UnivariateInterpolator, FieldUnivariateInterpolato
 
 class BicubicInterpolator(BivariateGridInterpolator):
     """
-    public classBicubicInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.BivariateGridInterpolator`
+    public class BicubicInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.BivariateGridInterpolator`
     
         Generates a :class:`~org.hipparchus.analysis.interpolation.BicubicInterpolatingFunction`.
     
@@ -691,8 +680,7 @@ class BicubicInterpolator(BivariateGridInterpolator):
 
 class BilinearInterpolator(BivariateGridInterpolator):
     """
-    public classBilinearInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.BivariateGridInterpolator`
+    public class BilinearInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.BivariateGridInterpolator`
     
         Interpolate grid data using bi-linear interpolation.
     
@@ -704,8 +692,7 @@ class BilinearInterpolator(BivariateGridInterpolator):
 
 class DividedDifferenceInterpolator(UnivariateInterpolator, java.io.Serializable):
     """
-    public classDividedDifferenceInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class DividedDifferenceInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Implements the ` Divided Difference Algorithm
         <http://mathworld.wolfram.com/NewtonsDividedDifferenceInterpolationFormula.html>` for interpolation of real univariate
@@ -715,8 +702,7 @@ class DividedDifferenceInterpolator(UnivariateInterpolator, java.io.Serializable
         interface to it.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self): ...
     def interpolate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.analysis.polynomials.PolynomialFunctionNewtonForm: ...
@@ -724,8 +710,7 @@ class DividedDifferenceInterpolator(UnivariateInterpolator, java.io.Serializable
 _FieldBilinearInterpolator__T = typing.TypeVar('_FieldBilinearInterpolator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldBilinearInterpolator(FieldBivariateGridInterpolator[_FieldBilinearInterpolator__T], typing.Generic[_FieldBilinearInterpolator__T]):
     """
-    public classFieldBilinearInterpolator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.FieldBivariateGridInterpolator`<T>
+    public class FieldBilinearInterpolator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.FieldBivariateGridInterpolator`<T>
     
         Interpolate grid data using bi-linear interpolation.
     
@@ -737,7 +722,7 @@ class FieldBilinearInterpolator(FieldBivariateGridInterpolator[_FieldBilinearInt
 
 class InterpolatingMicrosphere2D(InterpolatingMicrosphere):
     """
-    public classInterpolatingMicrosphere2D extends :class:`~org.hipparchus.analysis.interpolation.InterpolatingMicrosphere`
+    public class InterpolatingMicrosphere2D extends :class:`~org.hipparchus.analysis.interpolation.InterpolatingMicrosphere`
     
         Utility class for the :class:`~org.hipparchus.analysis.interpolation.MicrosphereProjectionInterpolator` algorithm. For
         2D interpolation, this class constructs the microsphere as a series of evenly spaced facets (rather than generating
@@ -761,8 +746,7 @@ class InterpolatingMicrosphere2D(InterpolatingMicrosphere):
 
 class LinearInterpolator(UnivariateInterpolator, FieldUnivariateInterpolator):
     """
-    public classLinearInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.FieldUnivariateInterpolator`
+    public class LinearInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.FieldUnivariateInterpolator`
     
         Implements a linear function for interpolation of real univariate functions.
     """
@@ -775,8 +759,7 @@ class LinearInterpolator(UnivariateInterpolator, FieldUnivariateInterpolator):
 
 class LoessInterpolator(UnivariateInterpolator, java.io.Serializable):
     """
-    public classLoessInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class LoessInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Implements the ` Local Regression Algorithm <http://en.wikipedia.org/wiki/Local_regression>` (also Loess, Lowess) for
         interpolation of real univariate functions.
@@ -788,8 +771,7 @@ class LoessInterpolator(UnivariateInterpolator, java.io.Serializable):
         on the obtained loess fit.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     DEFAULT_BANDWIDTH: typing.ClassVar[float] = ...
     """
@@ -798,9 +780,7 @@ class LoessInterpolator(UnivariateInterpolator, java.io.Serializable):
         Default value of the bandwidth parameter.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -811,9 +791,7 @@ class LoessInterpolator(UnivariateInterpolator, java.io.Serializable):
         Default value of the number of robustness iterations.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -824,9 +802,7 @@ class LoessInterpolator(UnivariateInterpolator, java.io.Serializable):
         Default value for accuracy.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """
@@ -844,8 +820,7 @@ class LoessInterpolator(UnivariateInterpolator, java.io.Serializable):
 
 class MicrosphereProjectionInterpolator(MultivariateInterpolator):
     """
-    public classMicrosphereProjectionInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.MultivariateInterpolator`
+    public class MicrosphereProjectionInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.MultivariateInterpolator`
     
         Interpolator that implements the algorithm described in *William Dudziak*'s `MS thesis
         <http://www.dudziak.com/microsphere.pdf>`.
@@ -858,8 +833,7 @@ class MicrosphereProjectionInterpolator(MultivariateInterpolator):
 
 class NevilleInterpolator(UnivariateInterpolator, java.io.Serializable):
     """
-    public classNevilleInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
+    public class NevilleInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`, :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Implements the ` Neville's Algorithm <http://mathworld.wolfram.com/NevillesAlgorithm.html>` for interpolation of real
         univariate functions. For reference, see **Introduction to Numerical Analysis**, ISBN 038795452X, chapter 2.
@@ -868,16 +842,14 @@ class NevilleInterpolator(UnivariateInterpolator, java.io.Serializable):
         interface to it.
     
         Also see:
-    
-              - :meth:`~serialized`
+            :meth:`~serialized`
     """
     def __init__(self): ...
     def interpolate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.analysis.polynomials.PolynomialFunctionLagrangeForm: ...
 
 class PiecewiseBicubicSplineInterpolator(BivariateGridInterpolator):
     """
-    public classPiecewiseBicubicSplineInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.BivariateGridInterpolator`
+    public class PiecewiseBicubicSplineInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.BivariateGridInterpolator`
     
         Generates a piecewise-bicubic interpolating function.
     """
@@ -894,8 +866,7 @@ class SplineInterpolator(UnivariateInterpolator, FieldUnivariateInterpolator):
 
 class TricubicInterpolator(TrivariateGridInterpolator):
     """
-    public classTricubicInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.TrivariateGridInterpolator`
+    public class TricubicInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.TrivariateGridInterpolator`
     
         Generates a tricubic interpolating function.
     """
@@ -904,8 +875,7 @@ class TricubicInterpolator(TrivariateGridInterpolator):
 
 class UnivariatePeriodicInterpolator(UnivariateInterpolator):
     """
-    public classUnivariatePeriodicInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
-    implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`
+    public class UnivariatePeriodicInterpolator extends :class:`~org.hipparchus.analysis.interpolation.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator`
     
         Adapter for classes implementing the :class:`~org.hipparchus.analysis.interpolation.UnivariateInterpolator` interface.
         The data to be interpolated is assumed to be periodic. Thus values that are outside of the range can be passed to the
@@ -919,9 +889,7 @@ class UnivariatePeriodicInterpolator(UnivariateInterpolator):
         Default number of extension points of the samples array.
     
         Also see:
-    
-              - :meth:`~constant`
-    
+            :meth:`~constant`
     
     
     """

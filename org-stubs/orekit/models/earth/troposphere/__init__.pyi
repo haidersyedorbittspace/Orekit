@@ -671,9 +671,9 @@ class ViennaModelCoefficientsLoader(org.orekit.data.AbstractSelfFeedingLoader, o
         A bilinear interpolation is performed the case of the user initialize the latitude and the longitude with values that
         are not contained in the stream.
     
-        The coefficients are obtained from `Vienna Mapping Functions Open Access Data
-        <http://vmf.geo.tuwien.ac.at/trop_products/GRID/>`. Find more on the files at the `VMF Model Documentation
-        <http://vmf.geo.tuwien.ac.at/readme.txt>`.
+        The coefficients are obtained from
+        :class:`~org.orekit.models.earth.troposphere.https:.vmf.geo.tuwien.ac.at.trop_products.GRID`. Find more on the files at
+        the :class:`~org.orekit.models.earth.troposphere.https:.vmf.geo.tuwien.ac.at`.
     
         The files have to be extracted to UTF-8 text files before being read by this loader.
     
@@ -694,7 +694,7 @@ class ViennaModelCoefficientsLoader(org.orekit.data.AbstractSelfFeedingLoader, o
          ! Epoch:              2018 11 19 18 00  0.0
          ! Scale_factor:       1.e+00
          ! Range/resolution:   -90 90 0 360 2 2.5
-         ! Comment:            http://vmf.geo.tuwien.ac.at/trop_products/GRID/2.5x2/VMF1/VMF1_OP/
+         ! Comment:            https://vmf.geo.tuwien.ac.at/trop_products/GRID/2.5x2/VMF1/VMF1_OP/
           90.0   0.0 0.00116059  0.00055318  2.3043  0.0096
           90.0   2.5 0.00116059  0.00055318  2.3043  0.0096
           90.0   5.0 0.00116059  0.00055318  2.3043  0.0096

@@ -13,7 +13,7 @@ import typing
 
 class LinearEvolution:
     """
-    public classLinearEvolution extends :class:`~org.hipparchus.filtering.kalman.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    public class LinearEvolution extends :class:`~org.hipparchus.filtering.kalman.linear.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Container for :class:`~org.hipparchus.filtering.kalman.linear.LinearProcess` evolution data.
     
@@ -21,8 +21,7 @@ class LinearEvolution:
             1.3
     
         Also see:
-    
-              - :class:`~org.hipparchus.filtering.kalman.linear.LinearProcess`
+            :class:`~org.hipparchus.filtering.kalman.linear.LinearProcess`
     """
     def __init__(self, realMatrix: org.hipparchus.linear.RealMatrix, realMatrix2: org.hipparchus.linear.RealMatrix, realVector: org.hipparchus.linear.RealVector, realMatrix3: org.hipparchus.linear.RealMatrix, realMatrix4: org.hipparchus.linear.RealMatrix): ...
     def getCommand(self) -> org.hipparchus.linear.RealVector:
@@ -79,7 +78,7 @@ class LinearEvolution:
 _LinearKalmanFilter__T = typing.TypeVar('_LinearKalmanFilter__T', bound=org.hipparchus.filtering.kalman.Measurement)  # <T>
 class LinearKalmanFilter(org.hipparchus.filtering.kalman.AbstractKalmanFilter[_LinearKalmanFilter__T], typing.Generic[_LinearKalmanFilter__T]):
     """
-    public classLinearKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.AbstractKalmanFilter`<T>
+    public class LinearKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.AbstractKalmanFilter`<T>
     
         Kalman filter for :class:`~org.hipparchus.filtering.kalman.linear.LinearProcess`.
     
@@ -92,7 +91,7 @@ class LinearKalmanFilter(org.hipparchus.filtering.kalman.AbstractKalmanFilter[_L
 _LinearProcess__T = typing.TypeVar('_LinearProcess__T', bound=org.hipparchus.filtering.kalman.Measurement)  # <T>
 class LinearProcess(typing.Generic[_LinearProcess__T]):
     """
-    public interfaceLinearProcess<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>
+    public interface LinearProcess<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>
     
         Linear process that can be estimated by a :class:`~org.hipparchus.filtering.kalman.linear.LinearKalmanFilter`.
     
@@ -110,9 +109,8 @@ class LinearProcess(typing.Generic[_LinearProcess__T]):
             1.3
     
         Also see:
-    
-              - :class:`~org.hipparchus.filtering.kalman.linear.LinearKalmanFilter`
-              - :class:`~org.hipparchus.filtering.kalman.extended.NonLinearProcess`
+            :class:`~org.hipparchus.filtering.kalman.linear.LinearKalmanFilter`,
+            :class:`~org.hipparchus.filtering.kalman.extended.NonLinearProcess`
     """
     def getEvolution(self, t: _LinearProcess__T) -> LinearEvolution:
         """
