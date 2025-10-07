@@ -6485,6 +6485,25 @@ class AggregatedPVCoordinatesProvider(PVCoordinatesProvider):
         
         """
         ...
+    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity`
+            Get the velocity of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
+        
+            Returns:
+                velocity of the body (m/s)
+        
+        
+        """
+        ...
     class Builder:
         @typing.overload
         def __init__(self): ...
@@ -6568,7 +6587,6 @@ class ConstantPVCoordinatesProvider(PVCoordinatesProvider):
     def __init__(self, pVCoordinates: PVCoordinates, frame: org.orekit.frames.Frame): ...
     def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> 'TimeStampedPVCoordinates':
         """
-            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`
             Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
         
             Specified by:
@@ -6587,7 +6605,6 @@ class ConstantPVCoordinatesProvider(PVCoordinatesProvider):
         ...
     def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
-            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition`
             Get the position of the body in the selected frame.
         
             Specified by:
@@ -6600,6 +6617,24 @@ class ConstantPVCoordinatesProvider(PVCoordinatesProvider):
         
             Returns:
                 position of the body (m and)
+        
+        
+        """
+        ...
+    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the velocity of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
+        
+            Returns:
+                velocity of the body (m/s)
         
         
         """
@@ -6711,6 +6746,24 @@ class ExtendedPositionProvider(PVCoordinatesProvider):
         ...
     @typing.overload
     def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the velocity of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
+        
+            Returns:
+                velocity of the body (m/s)
+        
+        
+        """
+        ...
     def toExtendedPVCoordinatesProvider(self) -> 'ExtendedPVCoordinatesProvider':
         """
             Deprecated.
@@ -7186,6 +7239,117 @@ class ParameterDriversList:
         ...
     class DelegatingDriver(ParameterDriver):
         def getRawDrivers(self) -> java.util.List[ParameterDriver]: ...
+
+_ShiftablePVCoordinatesHolder__T = typing.TypeVar('_ShiftablePVCoordinatesHolder__T', bound=PVCoordinatesProvider)  # <T>
+class ShiftablePVCoordinatesHolder(PVCoordinatesProvider, org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['ShiftablePVCoordinatesHolder'[_ShiftablePVCoordinatesHolder__T]], typing.Generic[_ShiftablePVCoordinatesHolder__T]):
+    """
+    public interface ShiftablePVCoordinatesHolder<T extends :class:`~org.orekit.utils.PVCoordinatesProvider`> extends :class:`~org.orekit.utils.PVCoordinatesProvider`, :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.utils.ShiftablePVCoordinatesHolder`<T>>
+    
+        Interface for time-shiftable PV provider holding themselves PV coordinates.
+    
+        Since:
+            13.1.2
+    """
+    def getFrame(self) -> org.orekit.frames.Frame:
+        """
+            Getter for the intrinsic frame.
+        
+            Returns:
+                frame
+        
+        
+        """
+        ...
+    @typing.overload
+    def getPVCoordinates(self) -> 'TimeStampedPVCoordinates':
+        """
+            Getter for the intrinsic position-velocity vector.
+        
+            Returns:
+                position-velocity
+        
+        """
+        ...
+    @typing.overload
+    def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> 'TimeStampedPVCoordinates':
+        """
+            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`
+            Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
+        
+            Returns:
+                time-stamped position/velocity of the body (m and m/s)
+        
+        
+        """
+        ...
+    @typing.overload
+    def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Getter for the position vector.
+        
+            Returns:
+                position
+        
+        """
+        ...
+    @typing.overload
+    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition`
+            Get the position of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
+        
+            Returns:
+                position of the body (m and)
+        
+        
+        """
+        ...
+    @typing.overload
+    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Getter for the velocity vector.
+        
+            Returns:
+                velocity
+        
+        """
+        ...
+    @typing.overload
+    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity`
+            Get the velocity of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
+        
+            Returns:
+                velocity of the body (m/s)
+        
+        
+        """
+        ...
 
 class ShiftingPVCoordinatesProvider(PVCoordinatesProvider):
     """
@@ -7799,7 +7963,6 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
             Also see:
                 :meth:`~org.orekit.utils.AbsolutePVCoordinates.getPVCoordinates`
         
-            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`
             Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
         
             Specified by:
@@ -7819,8 +7982,6 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
     @typing.overload
     def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> TimeStampedPVCoordinates: ...
     @typing.overload
-    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-    @typing.overload
     def getPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the position in a specified frame.
@@ -7837,9 +7998,24 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
             Also see:
                 :meth:`~org.orekit.utils.AbsolutePVCoordinates.getPVCoordinates`
         
+            Get the position of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                otherDate (:class:`~org.orekit.time.AbsoluteDate`): current date
+                outputFrame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
+        
+            Returns:
+                position of the body (m and)
+        
         
         """
         ...
+    @typing.overload
+    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
     @typing.overload
     def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
     @typing.overload
@@ -8019,9 +8195,9 @@ class FieldAbsolutePVCoordinates(TimeStampedFieldPVCoordinates[_FieldAbsolutePVC
     @typing.overload
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbsolutePVCoordinates__T], frame: org.orekit.frames.Frame) -> TimeStampedFieldPVCoordinates[_FieldAbsolutePVCoordinates__T]: ...
     @typing.overload
-    def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbsolutePVCoordinates__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldAbsolutePVCoordinates__T]: ...
-    @typing.overload
     def getPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldAbsolutePVCoordinates__T]: ...
+    @typing.overload
+    def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbsolutePVCoordinates__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldAbsolutePVCoordinates__T]: ...
     @typing.overload
     def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldAbsolutePVCoordinates__T]: ...
     @typing.overload
@@ -8218,6 +8394,7 @@ class __module_protocol__(Protocol):
     ParameterFunction: typing.Type[ParameterFunction]
     ParameterObserver: typing.Type[ParameterObserver]
     SecularAndHarmonic: typing.Type[SecularAndHarmonic]
+    ShiftablePVCoordinatesHolder: typing.Type[ShiftablePVCoordinatesHolder]
     ShiftingPVCoordinatesProvider: typing.Type[ShiftingPVCoordinatesProvider]
     SortedListTrimmer: typing.Type[SortedListTrimmer]
     StateFunction: typing.Type[StateFunction]

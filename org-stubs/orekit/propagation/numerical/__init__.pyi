@@ -707,8 +707,8 @@ class NumericalPropagator(org.orekit.propagation.integration.AbstractIntegratedP
             Erases the internal matrices harvester.
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.clearMatricesComputation` in
-                class :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.integration.AbstractIntegratedPropagator.clearMatricesComputation` in
+                class :class:`~org.orekit.propagation.integration.AbstractIntegratedPropagator`
         
         
         """

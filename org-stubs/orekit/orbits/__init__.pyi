@@ -1254,9 +1254,9 @@ class FieldOrbit(org.orekit.utils.FieldPVCoordinatesProvider[_FieldOrbit__T], or
         """
         ...
     @typing.overload
-    def getVelocity(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldOrbit__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldOrbit__T]: ...
-    @typing.overload
     def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldOrbit__T]: ...
+    @typing.overload
+    def getVelocity(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldOrbit__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldOrbit__T]: ...
     def hasNonKeplerianAcceleration(self) -> bool:
         """
             Check if orbit includes non-Keplerian rates.
@@ -1744,9 +1744,9 @@ class LibrationOrbitType(java.lang.Enum['LibrationOrbitType']):
         """
         ...
 
-class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'], org.orekit.utils.PVCoordinatesProvider):
+class Orbit(org.orekit.utils.ShiftablePVCoordinatesHolder['Orbit']):
     """
-    public abstract class Orbit extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.orbits.Orbit`>, :class:`~org.orekit.utils.PVCoordinatesProvider`
+    public abstract class Orbit extends :class:`~org.orekit.orbits.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.ShiftablePVCoordinatesHolder`<:class:`~org.orekit.orbits.Orbit`>
     
         This class handles orbital parameters.
     
@@ -1898,6 +1898,10 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
     def getFrame(self) -> org.orekit.frames.Frame:
         """
             Get the frame in which the orbital parameters are defined.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.ShiftablePVCoordinatesHolder.getFrame` in
+                interface :class:`~org.orekit.utils.ShiftablePVCoordinatesHolder`
         
             Returns:
                 frame in which the orbital parameters are defined
@@ -2138,9 +2142,15 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         """
         ...
     @typing.overload
+    def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates: ...
+    @typing.overload
     def getPVCoordinates(self) -> org.orekit.utils.TimeStampedPVCoordinates:
         """
             Get the :class:`~org.orekit.utils.TimeStampedPVCoordinates` in definition frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.ShiftablePVCoordinatesHolder.getPVCoordinates` in
+                interface :class:`~org.orekit.utils.ShiftablePVCoordinatesHolder`
         
             Returns:
                 pvCoordinates in the definition frame
@@ -2165,27 +2175,18 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
             Also see:
                 :meth:`~org.orekit.orbits.Orbit.getPVCoordinates`
         
-            Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                otherDate (:class:`~org.orekit.time.AbsoluteDate`): current date
-                otherFrame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                time-stamped position/velocity of the body (m and m/s)
-        
         """
         ...
     @typing.overload
-    def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.orekit.utils.TimeStampedPVCoordinates: ...
+    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
     @typing.overload
     def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the position in definition frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.ShiftablePVCoordinatesHolder.getPosition` in
+                interface :class:`~org.orekit.utils.ShiftablePVCoordinatesHolder`
         
             Returns:
                 position in the definition frame
@@ -2202,19 +2203,6 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
     @typing.overload
     def getPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
-            Get the position of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                otherDate (:class:`~org.orekit.time.AbsoluteDate`): current date
-                otherFrame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                position of the body (m and)
-        
             Get the position in a specified frame.
         
             Parameters:
@@ -2231,33 +2219,12 @@ class Orbit(org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['Orbit'],
         
         """
         ...
-    @typing.overload
-    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
     def getType(self) -> 'OrbitType':
         """
             Get the orbit type.
         
             Returns:
                 orbit type
-        
-        
-        """
-        ...
-    @typing.overload
-    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-    @typing.overload
-    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the velocity in definition frame.
-        
-            Returns:
-                velocity in the definition frame
-        
-            Since:
-                13.1
-        
-            Also see:
-                :meth:`~org.orekit.orbits.Orbit.getPVCoordinates`
         
         
         """

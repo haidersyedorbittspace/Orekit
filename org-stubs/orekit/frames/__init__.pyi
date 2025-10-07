@@ -5017,6 +5017,28 @@ class TopocentricFrame(Frame, org.orekit.utils.ExtendedPositionProvider):
         
         """
         ...
+    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the velocity of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.utils.ExtendedPositionProvider.getVelocity` in
+                interface :class:`~org.orekit.utils.ExtendedPositionProvider`
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
+        
+            Returns:
+                velocity of the body (m/s)
+        
+        
+        """
+        ...
     def getWest(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the west direction of topocentric frame, expressed in parent shape frame.
