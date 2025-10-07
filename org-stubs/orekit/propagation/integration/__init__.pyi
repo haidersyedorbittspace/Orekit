@@ -103,6 +103,18 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         
         """
         ...
+    def clearMatricesComputation(self) -> None:
+        """
+            Description copied from class: :meth:`~org.orekit.propagation.AbstractPropagator.clearMatricesComputation`
+            Erases the internal matrices harvester.
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.AbstractPropagator.clearMatricesComputation` in
+                class :class:`~org.orekit.propagation.AbstractPropagator`
+        
+        
+        """
+        ...
     def getAdditionalDerivativesProviders(self) -> java.util.List['AdditionalDerivativesProvider']: ...
     def getBasicDimension(self) -> int:
         """

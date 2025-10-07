@@ -307,6 +307,28 @@ class EphemerisSegmentPropagator(org.orekit.propagation.analytical.AbstractAnaly
         
         """
         ...
+    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Description copied from interface: :meth:`~org.orekit.propagation.Propagator.getVelocity`
+            Get the velocity of the body in the selected frame.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.Propagator.getVelocity` in interface :class:`~org.orekit.propagation.Propagator`
+        
+            Specified by:
+                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
+                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
+        
+            Returns:
+                velocity of the body (m/s)
+        
+        
+        """
+        ...
     def propagateOrbit(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.orbits.Orbit:
         """
             Description copied from class: :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit`
