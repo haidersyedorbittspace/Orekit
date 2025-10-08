@@ -43,7 +43,7 @@ test:
   image: python:$PYTHON_VERSION-bookworm
   parallel:
     matrix:
-      - PYTHON_VERSION: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+      - PYTHON_VERSION: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
   script:
     - source venv/bin/activate
     - python3 -m pip install .[tests,jdk4py]
