@@ -56,7 +56,7 @@ def initVM(vmargs: Union[str, None] = None,
         logging.debug("JVM already running, resuming on existing JVM")
 
     # get java version
-    java_major_version,_,_ = jpype.getJVMVersion()
+    java_major_version = jpype.getJVMVersion()[0]
 
     if jpype.__version__ >= '1.6.0' and java_major_version < 11:
         raise RuntimeError(f"Orekit dependency Jpype {jpype.__version__} requires Java 11 or higher, but found Java {java_major_version}.")
