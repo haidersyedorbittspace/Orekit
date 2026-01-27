@@ -34,7 +34,8 @@ class AbsolutePVCoordinatesHermiteInterpolator(org.orekit.time.AbstractTimeInter
     """
     public class AbsolutePVCoordinatesHermiteInterpolator extends :class:`~org.orekit.time.AbstractTimeInterpolator`<:class:`~org.orekit.utils.AbsolutePVCoordinates`>
     
-        Class using a Hermite interpolator to interpolate absolute position-velocity-acceleration coordinates.
+        Class using a Hermite interpolator to interpolate absolute position-velocity-acceleration coordinates. It is assumed
+        that provided samples have the same frame.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
         (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and

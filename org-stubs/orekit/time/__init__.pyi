@@ -4205,7 +4205,7 @@ class AbstractTimeInterpolator(TimeInterpolator[_AbstractTimeInterpolator__T], t
     @staticmethod
     def getCentralDate(absoluteDate: AbsoluteDate, absoluteDate2: AbsoluteDate, absoluteDate3: AbsoluteDate, double: float) -> AbsoluteDate:
         """
-            Get the central date to use to find neighbors while taking into account extrapolation threshold.
+            Get the central date to use to find neighbors while taking into account an extrapolation threshold.
         
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): interpolation date

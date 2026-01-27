@@ -255,6 +255,7 @@ class AttitudeInterpolator(org.orekit.time.AbstractTimeInterpolator[Attitude]):
         
         """
         ...
+    def getSubInterpolators(self) -> java.util.List[org.orekit.time.TimeInterpolator[org.orekit.time.TimeStamped]]: ...
 
 class AttitudeRotationModel(org.orekit.utils.ParameterDriversProvider):
     """
@@ -419,6 +420,7 @@ class FieldAttitudeInterpolator(org.orekit.time.AbstractFieldTimeInterpolator[Fi
         
         """
         ...
+    def getSubInterpolators(self) -> java.util.List[org.orekit.time.FieldTimeInterpolator[org.orekit.time.FieldTimeStamped[_FieldAttitudeInterpolator__KK], _FieldAttitudeInterpolator__KK]]: ...
 
 _FieldInertia__T = typing.TypeVar('_FieldInertia__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldInertia(typing.Generic[_FieldInertia__T]):

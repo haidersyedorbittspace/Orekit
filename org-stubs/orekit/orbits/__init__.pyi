@@ -7808,7 +7808,8 @@ class OrbitHermiteInterpolator(AbstractOrbitInterpolator):
     """
     public class OrbitHermiteInterpolator extends :class:`~org.orekit.orbits.AbstractOrbitInterpolator`
     
-        Class using a Hermite interpolator to interpolate orbits.
+        Class using a Hermite interpolator to interpolate orbits. It is assumed that provided samples have the same
+        gravitational parameter and frame. Otherwise, an error will be thrown
     
         Depending on given sample orbit type, the interpolation may differ :
     

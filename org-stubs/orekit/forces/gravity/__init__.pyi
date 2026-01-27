@@ -285,6 +285,8 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.ForceModel, org.orekit
         """
             Compute the gradient of the non-central part of the gravity field.
         
+            If U represents the non-central part of the gravity field, this method returns the negative gradient of U (-grad(U)).
+        
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 position (:class:`~org.orekit.forces.gravity.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position at which gravity field is desired in body frame
@@ -299,6 +301,8 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.ForceModel, org.orekit
     def gradient(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_gradient_1__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_gradient_1__T], t: _gradient_1__T) -> typing.MutableSequence[_gradient_1__T]:
         """
             Compute the gradient of the non-central part of the gravity field.
+        
+            If U represents the non-central part of the gravity field, this method returns the negative gradient of U (-grad(U)).
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
