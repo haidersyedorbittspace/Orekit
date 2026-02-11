@@ -295,7 +295,6 @@ class DataSourceTerm(org.orekit.files.iirv.terms.base.LongValuedIIRVTerm):
           - 4 = Off-line/mean
     
     
-    
         Since:
             13.0
     """

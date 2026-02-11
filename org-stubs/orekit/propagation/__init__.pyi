@@ -3609,7 +3609,6 @@ class ToleranceProvider(CartesianToleranceProvider):
         
             Orbits Jacobian matrices are used to get consistent errors on orbital parameters.
         
-        
             Parameters:
                 cartesianToleranceProvider (:class:`~org.orekit.propagation.CartesianToleranceProvider`): tolerance provider dedicated to Cartesian propagation
         
