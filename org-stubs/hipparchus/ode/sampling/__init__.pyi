@@ -119,6 +119,7 @@ class FieldODEStepHandler(typing.Generic[_FieldODEStepHandler__T]):
     def finish(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEStepHandler__T]) -> None: ...
     def handleStep(self, fieldODEStateInterpolator: FieldODEStateInterpolator[_FieldODEStepHandler__T]) -> None: ...
     def init(self, fieldODEStateAndDerivative: org.hipparchus.ode.FieldODEStateAndDerivative[_FieldODEStepHandler__T], t: _FieldODEStepHandler__T) -> None: ...
+    def updateOnStep(self, fieldODEStateInterpolator: FieldODEStateInterpolator[_FieldODEStepHandler__T]) -> None: ...
 
 class ODEFixedStepHandler:
     """
@@ -330,6 +331,19 @@ class ODEStepHandler:
             Parameters:
                 initialState (:class:`~org.hipparchus.ode.ODEStateAndDerivative`): initial time, state vector and derivative
                 finalTime (double): target time for the integration
+        
+        
+        """
+        ...
+    def updateOnStep(self, oDEStateInterpolator: ODEStateInterpolator) -> None:
+        """
+            Update the handler at the beginning of the step
+        
+            Parameters:
+                interpolator (:class:`~org.hipparchus.ode.sampling.ODEStateInterpolator`): interpolator for the current step
+        
+            Since:
+                4.0.3
         
         
         """

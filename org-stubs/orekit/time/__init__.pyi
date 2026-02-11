@@ -4136,6 +4136,16 @@ class AbstractFieldTimeInterpolator(FieldTimeInterpolator[_AbstractFieldTimeInte
         
         """
         ...
+    def getInternalNbInterpolationPoints(self) -> int:
+        """
+            Get the number of interpolation points for this instance only i.e., not taking into account sub-interpolators.
+        
+            Returns:
+                required the number of interpolation points for this instance only i.e., not taking into account sub-interpolators.
+        
+        
+        """
+        ...
     def getNbInterpolationPoints(self) -> int:
         """
             Get the number of interpolation points. In the specific case where this interpolator contains multiple
@@ -4251,6 +4261,16 @@ class AbstractTimeInterpolator(TimeInterpolator[_AbstractTimeInterpolator__T], t
         
             Returns:
                 get the extrapolation threshold
+        
+        
+        """
+        ...
+    def getInternalNbInterpolationPoints(self) -> int:
+        """
+            Get the number of interpolation points for this instance only i.e., not taking into account sub-interpolators.
+        
+            Returns:
+                required the number of interpolation points for this instance only i.e., not taking into account sub-interpolators.
         
         
         """
