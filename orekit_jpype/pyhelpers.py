@@ -19,7 +19,6 @@
 import shutil
 from datetime import datetime, timedelta, timezone
 
-import math
 import os
 import logging
 from typing import List, Union
@@ -38,10 +37,7 @@ from java.lang.reflect import Modifier
 from java.util import Map
 from java.util.concurrent import TimeUnit
 
-try:
-    import urllib.request as urlrequest
-except ImportError:
-    import urllib as urlrequest
+import urllib.request as urlrequest
 
 
 def download_orekit_data_curdir(filename='orekit-data.zip'):
@@ -87,7 +83,7 @@ def setup_orekit_curdir(filename: str = 'orekit-data.zip', from_pip_library: boo
     depending on whether `filename` is the path to a file or to a folder, and whether from_pip_library is True or False
 
     The `orekitdata` library is installable with `pip install git+https://gitlab.orekit.org/orekit/orekit-data.git`
-s
+
     Then the function sets up the Orekit DataProviders to access it.
 
     The JVM needs to be initiated prior to calling this function:
@@ -100,35 +96,56 @@ s
 
     """
 
-    DM = DataContext.getDefault().getDataProvidersManager()
+    setup_orekit_data(filenames=filename, from_pip_library=from_pip_library)
 
-    data_load_from_library_successful = False
+
+def setup_orekit_data(filenames: Union[str, List[str], None] = 'orekit-data.zip', from_pip_library: bool = True) -> None:
+    """
+    Sets up the orekit data from a file, folder or list of files/folders.
+    Can also load the data from the `orekitdata` python library. (default)
+
+    Args:
+        filenames (Union[str, List[str], None]): Name of zip or folder with orekit data, or a list of them.
+            Default filename is 'orekit-data.zip'
+        from_pip_library (bool), default True: if True, will first try to load the data from the `orekitdata` python library
+
+    """
+    # Normalise to a list
+    if filenames is None:
+        files_to_load: List[str] = []
+    elif isinstance(filenames, str):
+        files_to_load = [filenames]
+    else:
+        files_to_load = list(filenames)
+
+    # Optionally prepend the pip library path
     if from_pip_library:
         try:
             import orekitdata
-            datafile = File(orekitdata.__path__[0])
-            if not datafile.exists():
-                logging.info(f"""Unable to find orekitdata library folder,
-                      will try to load Orekit data using the folder or filename {filename}""")
+            lib_path = orekitdata.__path__[0]
+            if File(lib_path).exists():
+                files_to_load = [lib_path] + files_to_load
             else:
-                filename = orekitdata.__path__[0]
-                data_load_from_library_successful = True
-        except ImportError as e:
+                logging.info(f"Unable to find orekitdata library folder, will try filenames: {files_to_load}")
+        except ImportError:
             logging.warning(f"""Failed to load orekitdata library.
                   Install with `pip install git+https://gitlab.orekit.org/orekit/orekit-data.git`
-                  Will try to load Orekit data using the folder or filename {filename}""")
+                  Will try to load Orekit data using: {files_to_load}""")
 
+    if not files_to_load:
+        logging.warning("No orekit data sources specified")
+        raise FileNotFoundError("No orekit data sources specified")
 
-    if not data_load_from_library_successful:
-        if filename is None:
-            logging.warning("filename argument was None, unable to load orekit data from file or folder")
-            raise FileNotFoundError("filename argument was None, unable to load orekit data from file or folder")
+    DM = DataContext.getDefault().getDataProvidersManager()
+    DM.clearProviders()
+    DM.clearLoadedDataNames()
+    DM.resetFiltersToDefault()
 
+    for filename in files_to_load:
         datafile = File(filename)
         if not datafile.exists():
             logging.warning(f"File or folder: {datafile.getAbsolutePath()} not found")
             logging.warning("""
-
             The Orekit library relies on some external data for physical models.
             Typical data are the Earth Orientation Parameters and the leap seconds history,
             both being provided by the IERS or the planetary ephemerides provided by JPL.
@@ -140,39 +157,17 @@ s
 
             or by the function:
             orekit.pyhelpers.download_orekit_data_curdir()
-
             """)
-
             raise FileNotFoundError(datafile.getAbsolutePath())
 
-
-    logging.debug(f"Loading Orekit data from: {datafile.getAbsolutePath()}")
-    if os.path.isdir(filename):
-        crawler = DirectoryCrawler(datafile)
-    elif os.path.isfile(filename):
-        crawler = ZipJarCrawler(datafile)
-    else:
-        logging.warning(f'Could not load orekit data from filename: {filename}')
-        raise FileNotFoundError(filename)
-
-    DM.clearProviders()
-    DM.clearLoadedDataNames()
-    DM.resetFiltersToDefault()
-    DM.addProvider(crawler)
-
-
-def setup_orekit_data(filenames: Union[str, List[str], None] = 'orekit-data.zip', from_pip_library: bool = True) -> None:
-    """
-    Sets up the orekit data from a file, folder or list of files/folders.
-    Can also load the data from the `orekitdata` python library. (default)
-
-    Args:
-        filenames (Union[str, List[str]]): Name of zip or folder with orekit data. Default filename is 'orekit-data.zip'
-        from_pip_library (bool), default True: if True, will first try to load the data from the `orekitdata` python library
-
-    """
-
-    setup_orekit_curdir(filename=filenames, from_pip_library=from_pip_library)
+        logging.debug(f"Loading Orekit data from: {datafile.getAbsolutePath()}")
+        if os.path.isdir(filename):
+            DM.addProvider(DirectoryCrawler(datafile))
+        elif os.path.isfile(filename):
+            DM.addProvider(ZipJarCrawler(datafile))
+        else:
+            logging.warning(f'Could not load orekit data from filename: {filename}')
+            raise FileNotFoundError(filename)
 
 
 MICROSECOND_MULTIPLIER = 1000000
