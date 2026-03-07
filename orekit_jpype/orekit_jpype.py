@@ -58,7 +58,8 @@ def initVM(vmargs: Union[str, None] = None,
     # get java version
     java_major_version = jpype.getJVMVersion()[0]
 
-    if jpype.__version__ >= '1.6.0' and java_major_version < 11:
+    jpype_version = tuple(int(x) for x in jpype.__version__.split('.')[:3])  # type: ignore[attr-defined]
+    if jpype_version >= (1, 6, 0) and java_major_version < 11:
         raise RuntimeError(f"Orekit dependency Jpype {jpype.__version__} requires Java 11 or higher, but found Java {java_major_version}.")
 
     # Perform modifications for orekit
