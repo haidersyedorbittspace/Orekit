@@ -49,33 +49,33 @@ class _JAbsoluteDate(object):
         """
         return absolutedate_to_datetime(self)
 
-    @JImplementationFor("double[][]")
-    class _JDouble2DArray(object):
+@JImplementationFor("double[][]")
+class _JDouble2DArray(object):
 
-        def to_numpy(self) -> np.ndarray:
-            """
-            Get the Java Double 2D Array as a Python numpy array
+    def to_numpy(self) -> np.ndarray:
+        """
+        Get the Java Double 2D Array as a Python numpy array
 
-            Returns: the Double Array as numpy 2D array
+        Returns: the Double Array as numpy 2D array
 
-            """
-            return np.array(self)
+        """
+        return np.array(self)
 
-        def __repr__(self):
-            np_2darray_prettier = str(self.to_numpy()).replace('\n', ',')
-            return f"<{self.getClass().getSimpleName()}: {np_2darray_prettier}>"
+    def __repr__(self):
+        np_2darray_prettier = str(self.to_numpy()).replace('\n', ',')
+        return f"<{self.getClass().getSimpleName()}: {np_2darray_prettier}>"
 
-    @JImplementationFor("double[]")
-    class _JDoubleArray(object):
-        def to_numpy(self):
-            """
-            Get the Java Double Array as a Python numpy array
-            Returns: the Double Array as numpy array
-            """
-            return np.array(self)
+@JImplementationFor("double[]")
+class _JDoubleArray(object):
+    def to_numpy(self):
+        """
+        Get the Java Double Array as a Python numpy array
+        Returns: the Double Array as numpy array
+        """
+        return np.array(self)
 
-        def __repr__(self):
-            return f"<{self.getClass().getSimpleName()}: {self.to_numpy()}>"
+    def __repr__(self):
+        return f"<{self.getClass().getSimpleName()}: {self.to_numpy()}>"
 
 
 # Conversions
