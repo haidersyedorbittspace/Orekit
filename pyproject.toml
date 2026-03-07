@@ -7,29 +7,28 @@ allow-direct-references = true
 
 [project]
 name = "orekit_jpype"
-version = "13.1.4.0"
+version = "12.2.1.0"
 description = "A space dynamics library. This package is a jpype wrapping of the original orekit java code."
 readme = "README.md"
 authors = [{name = "Petrus Hyvönen", email = "petrus.hyvonen@gmail.com"}]
 maintainers = [{name = "Clément Jonglez", email = "clement@jonglez.space"}]
 license = {text = "License :: OSI Approved :: Apache Software License"}
-requires-python = ">=3.8"
+requires-python = ">=3.7"
 classifiers = [
     'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.7',
     'Programming Language :: Python :: 3.8',
     'Programming Language :: Python :: 3.9',
     'Programming Language :: Python :: 3.10',
     'Programming Language :: Python :: 3.11',
     'Programming Language :: Python :: 3.12',
-    'Programming Language :: Python :: 3.13',
-    'Programming Language :: Python :: 3.14',
     'Topic :: Scientific/Engineering',
     "Operating System :: OS Independent",
 ]
 
 dependencies = [
-    'Jpype1==1.5.2',
-    'numpy<2.3'  # issue with 2D arrays, https://github.com/jpype-project/jpype/issues/1307
+    'Jpype1',
+    'numpy'
 ]
 
 [project.urls]
@@ -42,16 +41,6 @@ tests = [
     "pytest",
     "coverage",
     "pytest-cov"
-]
-jdk4py = [
-    "jdk4py"
-]
-dev = [
-    "orekit_jpype[tests,jdk4py]",
-    "stubgenj",
-    "build",
-    "flake8",
-    "flake8-gl-codeclimate"
 ]
 
 [pytest]
@@ -79,4 +68,3 @@ members = ["examples"]
 # Use local orekit-jpype for this workspace
 [tool.uv.sources]
 orekit-jpype = { workspace = true }
-

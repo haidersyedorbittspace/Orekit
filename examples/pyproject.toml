@@ -19,11 +19,9 @@ dependencies = [
     "cesiumpy",
     "ipykernel",
     "pip"
-    "orekit_jpype"
 ]
 
 [tool.uv.sources]
 orekitdata = { git = "https://gitlab.orekit.org/orekit/orekit-data.git" }
-orekit_jpype = { workspace = true }
 orekit-jpype = { workspace = true }
 cesiumpy = { git = "https://github.com/open-space-collective/cesiumpy.git" }
