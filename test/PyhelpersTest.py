@@ -38,7 +38,7 @@ def test_setup_orekit_data_from_invalid_folder():
 
 def test_setup_orekit_data_default_args():
     """
-    This test case has two different behaviours depending if the§ orekitdata library is installed or not
+    This test case has two different behaviours depending if the orekitdata library is installed or not
     """
     try:
         import orekitdata

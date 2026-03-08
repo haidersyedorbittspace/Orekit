@@ -1,4 +1,3 @@
-# encoding: utf-8
 
 #   Copyright 2014 SSC
 #   Licensed under the Apache License, Version 2.0 (the "License");
@@ -92,7 +91,8 @@ def setup_orekit_curdir(filename: str = 'orekit-data.zip', from_pip_library: boo
 
     Args:
         filename (str): Name of zip or folder with orekit data. Default filename is 'orekit-data.zip'
-        from_pip_library (bool), default False: if True, will first try to load the data from the `orekitdata` python library
+        from_pip_library (bool), default False: if True, will first try to load the data from the `orekitdata` python library.
+            Note: prefer using `setup_orekit_data` directly, which supports multiple data sources and defaults to True for this flag.
 
     """
 
