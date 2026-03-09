@@ -1,9 +1,6 @@
 build-wheel:
   stage: build
-  image: ghcr.io/astral-sh/uv:python${PYTHON_VERSION}-bookworm
-  parallel:
-    matrix:
-      - PYTHON_VERSION: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm
   script:
     - uv run --extra dev -m build
   artifacts:
@@ -13,7 +10,7 @@ build-wheel:
 
 flake8:
   stage: test
-  image: ghcr.io/astral-sh/uv:python3.11-bookworm
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm
   script:
     - uv run --extra dev flake8 --format gl-codeclimate --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics --output-file gl-code-quality-report.json orekit_jpype
   artifacts:
@@ -36,7 +33,7 @@ test:
 
 coverage:
   stage: test
-  image: ghcr.io/astral-sh/uv:python3.11-bookworm
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm
   script:
     - cd test
     - uv run --extra tests --extra jdk4py pytest --cov --cov-report term --cov-report xml:coverage.xml
