@@ -1,12 +1,6 @@
-build-wheel:
-  stage: build
-  image: ghcr.io/astral-sh/uv:python3.12-bookworm
-  script:
-    - uv run --extra dev -m build
-  artifacts:
-    paths:
-      - dist
-    expire_in: 1 day
+variables:
+  PY_DEFAULT_VER: "3.12"
+  UV_BASE_LAYER: bookworm
 
 .base_ruff:
   stage: build
@@ -30,9 +24,19 @@ ruff_check:
 #  script:
 #    - ruff format --diff
 
+build-wheel:
+  stage: build
+  image: ghcr.io/astral-sh/uv:python$PY_DEFAULT_VER-$UV_BASE_LAYER
+  script:
+    - uv run --extra dev -m build
+  artifacts:
+    paths:
+      - dist
+    expire_in: 1 day
+
 test:
   stage: test
-  image: ghcr.io/astral-sh/uv:python${PYTHON_VERSION}-bookworm
+  image: ghcr.io/astral-sh/uv:python${PYTHON_VERSION}-$UV_BASE_LAYER
   parallel:
     matrix:
       - PYTHON_VERSION: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
@@ -45,7 +49,7 @@ test:
 
 coverage:
   stage: test
-  image: ghcr.io/astral-sh/uv:python3.12-bookworm
+  image: ghcr.io/astral-sh/uv:python$PY_DEFAULT_VER-$UV_BASE_LAYER
   script:
     - cd test
     - uv run --extra tests --extra jdk4py pytest --cov --cov-report term --cov-report xml:coverage.xml
