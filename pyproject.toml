@@ -74,7 +74,7 @@ packages = [
 ]
 
 [tool.uv.workspace]
-members = ["examples"]
+exclude = ["examples"]
 
 # Use local orekit-jpype for this workspace
 [tool.uv.sources]
