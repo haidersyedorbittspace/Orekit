@@ -28,7 +28,7 @@ build-wheel:
   stage: build
   image: ghcr.io/astral-sh/uv:python$PY_DEFAULT_VER-$UV_BASE_LAYER
   script:
-    - uv run --extra dev -m build
+    - uv build
   artifacts:
     paths:
       - dist
