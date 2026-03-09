@@ -8,15 +8,27 @@ build-wheel:
       - dist
     expire_in: 1 day
 
-flake8:
-  stage: test
-  image: ghcr.io/astral-sh/uv:python3.12-bookworm
+.base_ruff:
+  stage: build
+  interruptible: true
+  image:
+    name: ghcr.io/astral-sh/ruff:0.15.5-alpine
+  before_script:
+    - cd $CI_PROJECT_DIR
+    - ruff --version
+
+ruff_check:
+  extends: .base_ruff
   script:
-    - uv run --extra dev flake8 --format gl-codeclimate --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics --output-file gl-code-quality-report.json orekit_jpype
+    - ruff check --output-format=gitlab --output-file=code-quality-report.json
   artifacts:
     reports:
-      codequality: gl-code-quality-report.json
-    expire_in: 1 month
+      codequality: $CI_PROJECT_DIR/code-quality-report.json
+
+#ruff_format:
+#  extends: .base_ruff
+#  script:
+#    - ruff format --diff
 
 test:
   stage: test
