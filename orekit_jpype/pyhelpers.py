@@ -107,7 +107,7 @@ def setup_orekit_data(filenames: Union[str, List[str], None] = 'orekit-data.zip'
     Args:
         filenames (Union[str, List[str], None]): Name of zip or folder with orekit data, or a list of them.
             Default filename is 'orekit-data.zip'
-        from_pip_library (bool), default True: if True, will first try to load the data from the `orekitdata` python library
+        from_pip_library (bool), default True: if True, will only try to load the data from the `orekitdata` python library
 
     """
     # Normalise to a list
@@ -124,7 +124,7 @@ def setup_orekit_data(filenames: Union[str, List[str], None] = 'orekit-data.zip'
             import orekitdata
             lib_path = orekitdata.__path__[0]
             if File(lib_path).exists():
-                files_to_load = [lib_path] + files_to_load
+                files_to_load = [lib_path]
             else:
                 logging.info(f"Unable to find orekitdata library folder, will try filenames: {files_to_load}")
         except ImportError:
