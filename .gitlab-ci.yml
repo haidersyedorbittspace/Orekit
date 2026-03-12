@@ -82,3 +82,14 @@ coverage:
         coverage_format: cobertura
         path: test/coverage.xml
     expire_in: 1 week
+
+test_notebooks:
+  extends: .base_uv
+  stage: test
+  image: ghcr.io/astral-sh/uv:python$PY_DEFAULT_VER-$UV_BASE_LAYER
+  script:
+    - cd examples
+    - uv run jupyter nbconvert --execute --to html *.ipynb
+  artifacts:
+    paths:
+      - examples/*.html
