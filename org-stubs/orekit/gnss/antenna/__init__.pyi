@@ -31,12 +31,12 @@ class Antenna:
         Also see:
             :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
     """
-    def getEccentricities(self, radioWave: typing.Union[org.orekit.gnss.RadioWave, typing.Callable]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def getEccentricities(self, frequency: org.orekit.gnss.Frequency) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the phase center eccentricities.
         
             Parameters:
-                radioWave (:class:`~org.orekit.gnss.RadioWave`): radio wave of the signal to consider
+                frequency (:class:`~org.orekit.gnss.Frequency`): frequency of the signal to consider
         
             Returns:
                 phase center eccentricities (m)
@@ -44,12 +44,13 @@ class Antenna:
         
         """
         ...
-    def getPattern(self, radioWave: typing.Union[org.orekit.gnss.RadioWave, typing.Callable]) -> 'FrequencyPattern':
+    def getFrequencies(self) -> java.util.List[org.orekit.gnss.Frequency]: ...
+    def getPattern(self, frequency: org.orekit.gnss.Frequency) -> 'FrequencyPattern':
         """
             Get a frequency pattern.
         
             Parameters:
-                radioWave (:class:`~org.orekit.gnss.RadioWave`): radio wave of the signal to consider
+                frequency (:class:`~org.orekit.gnss.Frequency`): frequency of the signal to consider
         
             Returns:
                 pattern for this frequency
@@ -57,12 +58,12 @@ class Antenna:
         
         """
         ...
-    def getPhaseCenterVariation(self, radioWave: typing.Union[org.orekit.gnss.RadioWave, typing.Callable], vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> float:
+    def getPhaseCenterVariation(self, frequency: org.orekit.gnss.Frequency, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> float:
         """
             Get the value of the phase center variation in a signal direction.
         
             Parameters:
-                radioWave (:class:`~org.orekit.gnss.RadioWave`): radio wave of the signal to consider
+                frequency (:class:`~org.orekit.gnss.Frequency`): frequency of the signal to consider
                 direction (:class:`~org.orekit.gnss.antenna.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): signal direction in antenna reference frame
         
             Returns:
@@ -71,7 +72,6 @@ class Antenna:
         
         """
         ...
-    def getRadioWaves(self) -> java.util.List[org.orekit.gnss.RadioWave]: ...
     def getSinexCode(self) -> str:
         """
             Get the sinex code of the antenna.
@@ -122,7 +122,7 @@ class AntexLoader:
     def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScale: org.orekit.time.TimeScale): ...
     @typing.overload
     def __init__(self, dataSource: org.orekit.data.DataSource, timeScale: org.orekit.time.TimeScale): ...
-    def findSatelliteAntenna(self, satInSystem: org.orekit.gnss.SatInSystem) -> org.orekit.utils.TimeSpanMap['SatelliteAntenna']: ...
+    def findSatelliteAntenna(self, satelliteSystem: org.orekit.gnss.SatelliteSystem, int: int) -> org.orekit.utils.TimeSpanMap['SatelliteAntenna']: ...
     def getReceiversAntennas(self) -> java.util.List['ReceiverAntenna']: ...
     def getSatellitesAntennas(self) -> java.util.List[org.orekit.utils.TimeSpanMap['SatelliteAntenna']]: ...
 
@@ -202,10 +202,7 @@ class PhaseCenterVariationFunction:
         
             Parameters:
                 polarAngle (double): angle from antenna axial direction (zenith angle for receiver antennas, nadir angle for GNSS satellites antennas)
-                azimuthAngle (double): angle around axial direction, counted from +X to +Y (note that this convention is consistent with
-                    :meth:`~org.orekit.gnss.antenna.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D.html?is`,
-                    but it is *different* from :meth:`~org.orekit.utils.TrackingCoordinates.getAzimuth`, so care must be taken when using
-                    this for ground receivers)
+                azimuthAngle (double): angle around axial direction
         
             Returns:
                 phase center variation in the signal direction (m)
@@ -249,14 +246,13 @@ class SatelliteType(java.lang.Enum['SatelliteType']):
     GLONASS_M: typing.ClassVar['SatelliteType'] = ...
     GLONASS_K1: typing.ClassVar['SatelliteType'] = ...
     GLONASS_K2: typing.ClassVar['SatelliteType'] = ...
-    NAVIC_1GEO: typing.ClassVar['SatelliteType'] = ...
-    NAVIC_2GEO: typing.ClassVar['SatelliteType'] = ...
-    NAVIC_1IGSO: typing.ClassVar['SatelliteType'] = ...
+    IRNSS_1GEO: typing.ClassVar['SatelliteType'] = ...
+    IRNSS_1IGSO: typing.ClassVar['SatelliteType'] = ...
     QZSS: typing.ClassVar['SatelliteType'] = ...
     QZSS_2A: typing.ClassVar['SatelliteType'] = ...
     QZSS_2I: typing.ClassVar['SatelliteType'] = ...
     QZSS_2G: typing.ClassVar['SatelliteType'] = ...
-    def buildAttitudeProvider(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], frame: org.orekit.frames.Frame, int: int) -> org.orekit.gnss.attitude.GNSSAttitudeProvider:
+    def buildAttitudeProvider(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], frame: org.orekit.frames.Frame, int: int) -> org.orekit.gnss.attitude.GNSSAttitudeProvider:
         """
             Build an attitude provider suitable for this satellite type.
         
@@ -269,7 +265,7 @@ class SatelliteType(java.lang.Enum['SatelliteType']):
             Parameters:
                 validityStart (:class:`~org.orekit.time.AbsoluteDate`): start of validity for this provider
                 validityEnd (:class:`~org.orekit.time.AbsoluteDate`): end of validity for this provider
-                sun (:class:`~org.orekit.utils.ExtendedPositionProvider`): provider for Sun position
+                sun (:class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`): provider for Sun position
                 inertialFrame (:class:`~org.orekit.frames.Frame`): inertial frame where velocity are computed
                 prnNumber (int): number within the satellite system
         
@@ -354,10 +350,7 @@ class OneDVariation(PhaseCenterVariationFunction):
         
             Parameters:
                 polarAngle (double): angle from antenna axial direction (zenith angle for receiver antennas, nadir angle for GNSS satellites antennas)
-                azimuthAngle (double): angle around axial direction, counted from +X to +Y (note that this convention is consistent with
-                    :meth:`~org.orekit.gnss.antenna.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D.html?is`,
-                    but it is *different* from :meth:`~org.orekit.utils.TrackingCoordinates.getAzimuth`, so care must be taken when using
-                    this for ground receivers)
+                azimuthAngle (double): angle around axial direction
         
             Returns:
                 phase center variation in the signal direction (m)
@@ -378,7 +371,7 @@ class ReceiverAntenna(Antenna):
         Also see:
             :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
     """
-    def __init__(self, string: str, string2: str, map: typing.Union[java.util.Map[typing.Union[org.orekit.gnss.RadioWave, typing.Callable], FrequencyPattern], typing.Mapping[typing.Union[org.orekit.gnss.RadioWave, typing.Callable], FrequencyPattern]], string3: str): ...
+    def __init__(self, string: str, string2: str, map: typing.Union[java.util.Map[org.orekit.gnss.Frequency, FrequencyPattern], typing.Mapping[org.orekit.gnss.Frequency, FrequencyPattern]], string3: str): ...
     def getSerialNumber(self) -> str:
         """
             Get the serial number.
@@ -402,7 +395,7 @@ class SatelliteAntenna(Antenna):
         Also see:
             :class:`~org.orekit.gnss.antenna.ftp:.www.igs.org.pub.station.general.antex14.txt`
     """
-    def __init__(self, string: str, string2: str, map: typing.Union[java.util.Map[typing.Union[org.orekit.gnss.RadioWave, typing.Callable], FrequencyPattern], typing.Mapping[typing.Union[org.orekit.gnss.RadioWave, typing.Callable], FrequencyPattern]], satInSystem: org.orekit.gnss.SatInSystem, satelliteType: SatelliteType, int: int, string3: str, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate): ...
+    def __init__(self, string: str, string2: str, map: typing.Union[java.util.Map[org.orekit.gnss.Frequency, FrequencyPattern], typing.Mapping[org.orekit.gnss.Frequency, FrequencyPattern]], satelliteSystem: org.orekit.gnss.SatelliteSystem, int: int, satelliteType: SatelliteType, int2: int, string3: str, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate): ...
     def getCosparID(self) -> str:
         """
             Get COSPAR ID.
@@ -413,15 +406,12 @@ class SatelliteAntenna(Antenna):
         
         """
         ...
-    def getSatInSystem(self) -> org.orekit.gnss.SatInSystem:
+    def getPrnNumber(self) -> int:
         """
-            Get satellite in system.
+            Get PRN number.
         
             Returns:
-                satellite in system
-        
-            Since:
-                13.0
+                PRN number
         
         
         """
@@ -432,6 +422,16 @@ class SatelliteAntenna(Antenna):
         
             Returns:
                 satellite code
+        
+        
+        """
+        ...
+    def getSatelliteSystem(self) -> org.orekit.gnss.SatelliteSystem:
+        """
+            Get satellite system.
+        
+            Returns:
+                satellite system
         
         
         """
@@ -490,10 +490,7 @@ class TwoDVariation(PhaseCenterVariationFunction):
         
             Parameters:
                 polarAngle (double): angle from antenna axial direction (zenith angle for receiver antennas, nadir angle for GNSS satellites antennas)
-                azimuthAngle (double): angle around axial direction, counted from +X to +Y (note that this convention is consistent with
-                    :meth:`~org.orekit.gnss.antenna.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D.html?is`,
-                    but it is *different* from :meth:`~org.orekit.utils.TrackingCoordinates.getAzimuth`, so care must be taken when using
-                    this for ground receivers)
+                azimuthAngle (double): angle around axial direction
         
             Returns:
                 phase center variation in the signal direction (m)

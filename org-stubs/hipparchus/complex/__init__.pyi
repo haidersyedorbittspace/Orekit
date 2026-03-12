@@ -20,12 +20,13 @@ import typing
 
 class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparable['Complex'], java.io.Serializable):
     """
-    public class Complex extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.complex.Complex`>, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.hipparchus.complex.Complex`>, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classComplex extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.complex.Complex`>, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`<:class:`~org.hipparchus.complex.Complex`>, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Representation of a Complex number, i.e. a number which has both a real and imaginary part.
     
         Implementations of arithmetic operations handle :code:`NaN` and infinite values according to the rules for
-        :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double?is`, i.e.
+        :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double`, i.e.
         :meth:`~org.hipparchus.complex.Complex.equals` is an equivalence relation for all instances that have a :code:`NaN` in
         either real or imaginary part, e.g. the following are considered equal:
     
@@ -40,7 +41,8 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
         Java object types.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     I: typing.ClassVar['Complex'] = ...
     """
@@ -178,7 +180,9 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 :code:`this + addend`.
         
             Also see:
-                :meth:`~org.hipparchus.complex.Complex.add`
+        
+                  - :meth:`~org.hipparchus.complex.Complex.add`
+        
         
         
         """
@@ -324,8 +328,8 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
             order.
         
             Specified by:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
-                interface :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.compareTo` in
+                interface :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`
         
             Since:
                 3.0
@@ -476,7 +480,9 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 :code:`this / divisor`.
         
             Also see:
-                :meth:`~org.hipparchus.complex.Complex.divide`
+        
+                  - :meth:`~org.hipparchus.complex.Complex.divide`
+        
         
         
         """
@@ -488,7 +494,7 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
         """
             Test for equality with another object. If both the real and imaginary parts of two complex numbers are exactly the same,
             and neither is :code:`Double.NaN`, the two Complex objects are considered to be equal. The behavior is the same as for
-            JDK's :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`:
+            JDK's :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.equals`:
         
               - All :code:`NaN` values are considered to be equal, i.e, if either (or both) real and imaginary parts of the complex
                 number are equal to :code:`Double.NaN`, the complex number is equal to :code:`NaN`.
@@ -496,11 +502,11 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
         
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality with this instance.
+                other (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality with this instance.
         
             Returns:
                 :code:`true` if the objects are equal, :code:`false` if object is :code:`null`, not an instance of :code:`Complex`, or
@@ -520,7 +526,9 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 :code:`x` and :code:`y`.
         
             Also see:
-                :meth:`~org.hipparchus.util.Precision.equals`
+        
+                  - :meth:`~org.hipparchus.util.Precision.equals`
+        
         
             Returns :code:`true` iff the values are equal as defined by :meth:`~org.hipparchus.complex.Complex.equals`.
         
@@ -544,7 +552,9 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 :code:`true` if the values are two adjacent floating point numbers or they are within range of each other.
         
             Also see:
-                :meth:`~org.hipparchus.util.Precision.equals`
+        
+                  - :meth:`~org.hipparchus.util.Precision.equals`
+        
         
         
         """
@@ -574,7 +584,9 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 :code:`true` if the values are two adjacent floating point numbers or they are within range of each other.
         
             Also see:
-                :meth:`~org.hipparchus.util.Precision.equalsWithRelativeTolerance`
+        
+                  - :meth:`~org.hipparchus.util.Precision.equalsWithRelativeTolerance`
+        
         
         
         """
@@ -646,27 +658,6 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
         
             Since:
                 1.7
-        
-        
-        """
-        ...
-    def getAddendum(self) -> 'Complex':
-        """
-            Get the addendum to the real value of the number.
-        
-            The addendum is considered to be the part that when added back to the :meth:`~org.hipparchus.FieldElement.getReal`
-            recovers the instance. This means that when :code:`e.getReal()` is finite (i.e. neither infinite nor NaN), then
-            :code:`e.getAddendum().add(e.getReal())` is :code:`e` and :code:`e.subtract(e.getReal())` is :code:`e.getAddendum()`.
-            Beware that for non-finite numbers, these two equalities may not hold. The first equality (with the addition), always
-            holds even for infinity and NaNs if the real part is independent of the addendum (this is the case for all derivatives
-            types, as well as for complex and Dfp, but it is not the case for Tuple and FieldTuple). The second equality (with the
-            subtraction), generally doesn't hold for non-finite numbers, because the subtraction generates NaNs.
-        
-            Specified by:
-                :meth:`~org.hipparchus.CalculusFieldElement.getAddendum` in interface :class:`~org.hipparchus.CalculusFieldElement`
-        
-            Returns:
-                real value
         
         
         """
@@ -770,8 +761,8 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
             code :code:`7`.
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object.
@@ -901,8 +892,10 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 1.7
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -923,8 +916,10 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 1.7
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -947,8 +942,10 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 1.7
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -971,8 +968,10 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 1.7
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -997,8 +996,10 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 1.7
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
             Compute a linear combination.
         
@@ -1023,8 +1024,10 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 1.7
         
             Also see:
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`,
-                :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+                  - :meth:`~org.hipparchus.CalculusFieldElement.linearCombination`
+        
         
         
         """
@@ -1134,7 +1137,9 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 :code:`this * factor`.
         
             Also see:
-                :meth:`~org.hipparchus.complex.Complex.multiply`
+        
+                  - :meth:`~org.hipparchus.complex.Complex.multiply`
+        
         
             Returns a :code:`Complex` whose value is :code:`this * factor`, with :code:`factor` interpreted as a real number.
         
@@ -1148,7 +1153,9 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 :code:`this * factor`.
         
             Also see:
-                :meth:`~org.hipparchus.complex.Complex.multiply`
+        
+                  - :meth:`~org.hipparchus.complex.Complex.multiply`
+        
         
         
         """
@@ -1567,7 +1574,9 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
                 :code:`this - subtrahend`.
         
             Also see:
-                :meth:`~org.hipparchus.complex.Complex.subtract`
+        
+                  - :meth:`~org.hipparchus.complex.Complex.subtract`
+        
         
         
         """
@@ -1683,8 +1692,8 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
         """
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1732,12 +1741,14 @@ class Complex(org.hipparchus.CalculusFieldElement['Complex'], java.lang.Comparab
 
 class ComplexComparator(java.util.Comparator[Complex], java.io.Serializable):
     """
-    public class ComplexComparator extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator?is`<:class:`~org.hipparchus.complex.Complex`>, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classComplexComparator extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator`<:class:`~org.hipparchus.complex.Complex`>, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Comparator for Complex Numbers.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def __init__(self): ...
     def compare(self, complex: Complex, complex2: Complex) -> int:
@@ -1746,8 +1757,8 @@ class ComplexComparator(java.util.Comparator[Complex], java.io.Serializable):
             order.
         
             Specified by:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator.html?is` in
-                interface :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator.compare` in
+                interface :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Comparator`
         
             Parameters:
                 o1 (:class:`~org.hipparchus.complex.Complex`): first complex number
@@ -1763,21 +1774,24 @@ class ComplexComparator(java.util.Comparator[Complex], java.io.Serializable):
 
 class ComplexField(org.hipparchus.Field[Complex], java.io.Serializable):
     """
-    public class ComplexField extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.complex.Complex`>, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classComplexField extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.complex.Complex`>, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Representation of the complex numbers field.
     
         This class is a singleton.
     
         Also see:
-            :class:`~org.hipparchus.complex.Complex`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.complex.Complex`
+              - :meth:`~serialized`
     """
     def equals(self, object: typing.Any) -> bool:
         """
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1830,8 +1844,8 @@ class ComplexField(org.hipparchus.Field[Complex], java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1839,7 +1853,7 @@ class ComplexField(org.hipparchus.Field[Complex], java.io.Serializable):
 
 class ComplexFormat:
     """
-    public class ComplexFormat extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classComplexFormat extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Formats a Complex number in cartesian format "Re(c) + Im(c)i". 'i' can be replaced with 'j' (or anything else), and the
         number format for both real and imaginary parts can be configured.
@@ -1870,7 +1884,7 @@ class ComplexFormat:
             This method calls :meth:`~org.hipparchus.complex.ComplexFormat.format`.
         
             Parameters:
-                c (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double?is`): Double object to format.
+                c (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double`): Double object to format.
         
             Returns:
                 A formatted number.
@@ -1879,24 +1893,24 @@ class ComplexFormat:
         
             Parameters:
                 complex (:class:`~org.hipparchus.complex.Complex`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
-                pos (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                toAppendTo (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
+                pos (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
         
-        public :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is` format (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` obj, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is` toAppendTo, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is` pos) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer` format(:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object` obj, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer` toAppendTo, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition` pos) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Formats a object to produce a string. :code:`obj` must be either a :class:`~org.hipparchus.complex.Complex` object or a
-            :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is` object. Any other type of
+            :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number` object. Any other type of
             object will result in an
-            :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is` being
+            :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException` being
             thrown.
         
             Parameters:
-                obj (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
-                pos (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                obj (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): the object to format.
+                toAppendTo (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
+                pos (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
@@ -1905,7 +1919,9 @@ class ComplexFormat:
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: is :code:`obj` is not a valid type.
         
             Also see:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.Format.html?is`
+        
+                  - :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.Format.format`
+        
         
         
         """
@@ -1922,7 +1938,7 @@ class ComplexFormat:
             Get the set of locales for which complex formats are available.
         
             This is the same set as the
-            :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` set.
+            :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` set.
         
             Returns:
                 available complex format locales.
@@ -1954,7 +1970,7 @@ class ComplexFormat:
             Returns the default complex format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
         
             Returns:
                 the complex format specific to the given locale.
@@ -1962,13 +1978,13 @@ class ComplexFormat:
             Since:
                 1.4
         
-        public static :class:`~org.hipparchus.complex.ComplexFormat` getComplexFormat (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` imaginaryCharacter, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is` locale) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
+        public static :class:`~org.hipparchus.complex.ComplexFormat` getComplexFormat(:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String` imaginaryCharacter, :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale` locale) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.NullArgumentException`
         
             Returns the default complex format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the specific locale used by the format.
-                imaginaryCharacter (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): Imaginary character.
+                locale (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the specific locale used by the format.
+                imaginaryCharacter (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): Imaginary character.
         
             Returns:
                 the complex format specific to the given locale.
@@ -2019,8 +2035,8 @@ class ComplexFormat:
             Parses a string to produce a :class:`~org.hipparchus.complex.Complex` object.
         
             Parameters:
-                source (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
-                pos (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/ouput parsing parameter.
+                source (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
+                pos (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/ouput parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.complex.Complex` object.
@@ -2033,7 +2049,7 @@ class ComplexFormat:
 
 class ComplexUnivariateIntegrator:
     """
-    public class ComplexUnivariateIntegrator extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classComplexUnivariateIntegrator extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Wrapper to perform univariate complex integration using an underlying real integration algorithms.
     
@@ -2048,7 +2064,7 @@ class ComplexUnivariateIntegrator:
 
 class ComplexUtils:
     """
-    public class ComplexUtils extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classComplexUtils extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Static implementations of common :class:`~org.hipparchus.complex.Complex` utilities functions.
     """
@@ -2077,12 +2093,13 @@ class ComplexUtils:
 _FieldComplex__T = typing.TypeVar('_FieldComplex__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComplex__T]], typing.Generic[_FieldComplex__T]):
     """
-    public class FieldComplex<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.complex.FieldComplex`<T>>
+    public classFieldComplex<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.CalculusFieldElement`<:class:`~org.hipparchus.complex.FieldComplex`<T>>
     
         Representation of a Complex number, i.e. a number which has both a real and imaginary part.
     
         Implementations of arithmetic operations handle :code:`NaN` and infinite values according to the rules for
-        :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double?is`, i.e.
+        :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double`, i.e.
         :meth:`~org.hipparchus.complex.FieldComplex.equals` is an equivalence relation for all instances that have a :code:`NaN`
         in either real or imaginary part, e.g. the following are considered equal:
     
@@ -2140,7 +2157,7 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
         """
             Test for equality with another object. If both the real and imaginary parts of two complex numbers are exactly the same,
             and neither is :code:`Double.NaN`, the two Complex objects are considered to be equal. The behavior is the same as for
-            JDK's :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.html?is`:
+            JDK's :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double.equals`:
         
               - All :code:`NaN` values are considered to be equal, i.e, if either (or both) real and imaginary parts of the complex
                 number are equal to :code:`Double.NaN`, the complex number is equal to :code:`NaN`.
@@ -2148,11 +2165,11 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
         
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality with this instance.
+                other (:class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality with this instance.
         
             Returns:
                 :code:`true` if the objects are equal, :code:`false` if object is :code:`null`, not an instance of :code:`Complex`, or
@@ -2193,7 +2210,9 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
                 :code:`x` and :code:`y`.
         
             Also see:
-                :meth:`~org.hipparchus.util.Precision.equals`
+        
+                  - :meth:`~org.hipparchus.util.Precision.equals`
+        
         
             Returns :code:`true` if, both for the real part and for the imaginary part, there is no T value strictly between the
             arguments or the difference between them is within the range of allowed error (inclusive). Returns :code:`false` if
@@ -2208,7 +2227,9 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
                 :code:`true` if the values are two adjacent floating point numbers or they are within range of each other.
         
             Also see:
-                :meth:`~org.hipparchus.util.Precision.equals`
+        
+                  - :meth:`~org.hipparchus.util.Precision.equals`
+        
         
         
         """
@@ -2233,7 +2254,9 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
                 :code:`true` if the values are two adjacent floating point numbers or they are within range of each other.
         
             Also see:
-                :meth:`~org.hipparchus.util.Precision.equalsWithRelativeTolerance`
+        
+                  - :meth:`~org.hipparchus.util.Precision.equalsWithRelativeTolerance`
+        
         
         
         """
@@ -2241,7 +2264,6 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
     def exp(self) -> 'FieldComplex'[_FieldComplex__T]: ...
     def expm1(self) -> 'FieldComplex'[_FieldComplex__T]: ...
     def floor(self) -> 'FieldComplex'[_FieldComplex__T]: ...
-    def getAddendum(self) -> 'FieldComplex'[_FieldComplex__T]: ...
     def getArgument(self) -> _FieldComplex__T:
         """
             Compute the argument of this complex number. The argument is the angle phi between the positive real axis and the point
@@ -2444,8 +2466,8 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
             code :code:`7`.
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object.
@@ -2591,8 +2613,8 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
         """
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -2631,7 +2653,8 @@ class FieldComplex(org.hipparchus.CalculusFieldElement['FieldComplex'[_FieldComp
 _FieldComplexField__T = typing.TypeVar('_FieldComplexField__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldComplexField(org.hipparchus.Field[FieldComplex[_FieldComplexField__T]], typing.Generic[_FieldComplexField__T]):
     """
-    public class FieldComplexField<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.complex.FieldComplex`<T>>
+    public classFieldComplexField<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.complex.FieldComplex`<T>>
     
         Representation of the complex numbers field.
     
@@ -2639,14 +2662,15 @@ class FieldComplexField(org.hipparchus.Field[FieldComplex[_FieldComplexField__T]
             2.0
     
         Also see:
-            :class:`~org.hipparchus.complex.FieldComplex`
+    
+              - :class:`~org.hipparchus.complex.FieldComplex`
     """
     def equals(self, object: typing.Any) -> bool:
         """
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -2673,8 +2697,8 @@ class FieldComplexField(org.hipparchus.Field[FieldComplex[_FieldComplexField__T]
         """
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -2683,7 +2707,7 @@ class FieldComplexField(org.hipparchus.Field[FieldComplex[_FieldComplexField__T]
 _FieldComplexUnivariateIntegrator__T = typing.TypeVar('_FieldComplexUnivariateIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldComplexUnivariateIntegrator(typing.Generic[_FieldComplexUnivariateIntegrator__T]):
     """
-    public class FieldComplexUnivariateIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldComplexUnivariateIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Wrapper to perform univariate complex integration using an underlying real integration algorithms.
     
@@ -2698,14 +2722,16 @@ class FieldComplexUnivariateIntegrator(typing.Generic[_FieldComplexUnivariateInt
 
 class Quaternion(java.io.Serializable):
     """
-    public final class Quaternion extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public final classQuaternion extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class implements ` quaternions <http://mathworld.wolfram.com/Quaternion.html>` (Hamilton's hypercomplex numbers).
     
         Instance of this class are guaranteed to be immutable.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     IDENTITY: typing.ClassVar['Quaternion'] = ...
     """
@@ -2805,8 +2831,8 @@ class Quaternion(java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Checks whether this instance is equal to another quaternion within a given tolerance.
         
@@ -2913,7 +2939,9 @@ class Quaternion(java.io.Serializable):
                 the scalar part.
         
             Also see:
-                :meth:`~org.hipparchus.complex.Quaternion.getQ0`
+        
+                  - :meth:`~org.hipparchus.complex.Quaternion.getQ0`
+        
         
         
         """
@@ -2926,8 +2954,11 @@ class Quaternion(java.io.Serializable):
                 the vector part.
         
             Also see:
-                :meth:`~org.hipparchus.complex.Quaternion.getQ1`, :meth:`~org.hipparchus.complex.Quaternion.getQ2`,
-                :meth:`~org.hipparchus.complex.Quaternion.getQ3`
+        
+                  - :meth:`~org.hipparchus.complex.Quaternion.getQ1`
+                  - :meth:`~org.hipparchus.complex.Quaternion.getQ2`
+                  - :meth:`~org.hipparchus.complex.Quaternion.getQ3`
+        
         
         
         """
@@ -2936,8 +2967,8 @@ class Quaternion(java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -3047,8 +3078,8 @@ class Quaternion(java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -3056,12 +3087,14 @@ class Quaternion(java.io.Serializable):
 
 class RootsOfUnity(java.io.Serializable):
     """
-    public class RootsOfUnity extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classRootsOfUnity extends :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.complex.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         A helper class for the computation and caching of the :code:`n`-th roots of unity.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def __init__(self): ...
     def computeRoots(self, int: int) -> None: ...

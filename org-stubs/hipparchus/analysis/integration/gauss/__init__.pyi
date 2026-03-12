@@ -16,7 +16,7 @@ import typing
 _FieldGaussIntegrator__T = typing.TypeVar('_FieldGaussIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldGaussIntegrator(typing.Generic[_FieldGaussIntegrator__T]):
     """
-    public class FieldGaussIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldGaussIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Class that implements the Gaussian rule for
         :meth:`~org.hipparchus.analysis.integration.gauss.FieldGaussIntegrator.integrate` a weighted function.
@@ -70,7 +70,7 @@ class FieldGaussIntegrator(typing.Generic[_FieldGaussIntegrator__T]):
 _FieldGaussIntegratorFactory__T = typing.TypeVar('_FieldGaussIntegratorFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldGaussIntegratorFactory(typing.Generic[_FieldGaussIntegratorFactory__T]):
     """
-    public class FieldGaussIntegratorFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldGaussIntegratorFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Class that provides different ways to compute the nodes and weights to be used by the
         :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator`.
@@ -89,7 +89,7 @@ class FieldGaussIntegratorFactory(typing.Generic[_FieldGaussIntegratorFactory__T
 _FieldRuleFactory__T = typing.TypeVar('_FieldRuleFactory__T', bound=org.hipparchus.FieldElement)  # <T>
 class FieldRuleFactory(typing.Generic[_FieldRuleFactory__T]):
     """
-    public interface FieldRuleFactory<T extends :class:`~org.hipparchus.FieldElement`<T>>
+    public interfaceFieldRuleFactory<T extends :class:`~org.hipparchus.FieldElement`<T>>
     
         Interface for rules that determines the integration nodes and their weights.
     
@@ -100,7 +100,7 @@ class FieldRuleFactory(typing.Generic[_FieldRuleFactory__T]):
 
 class GaussIntegrator:
     """
-    public class GaussIntegrator extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classGaussIntegrator extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Class that implements the Gaussian rule for :meth:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator.integrate`
         a weighted function.
@@ -164,7 +164,7 @@ class GaussIntegrator:
 
 class GaussIntegratorFactory:
     """
-    public class GaussIntegratorFactory extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classGaussIntegratorFactory extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Class that provides different ways to compute the nodes and weights to be used by the
         :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator`.
@@ -176,7 +176,9 @@ class GaussIntegratorFactory:
         Number of digits for Legendre high precision.
     
         Also see:
-            :meth:`~constant`
+    
+              - :meth:`~constant`
+    
     
     
     """
@@ -230,7 +232,7 @@ class GaussIntegratorFactory:
             Returns:
                 a Gauss-Legendre integrator.
         
-        public :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator` legendre (int numberOfPoints, double lowerBound, double upperBound) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
+        public :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator` legendre(int numberOfPoints, double lowerBound, double upperBound) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`
         
             Creates a Gauss-Legendre integrator of the given order. The call to the
             :meth:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator.integrate` method will perform an integration on the
@@ -259,7 +261,7 @@ class GaussIntegratorFactory:
 
 class RuleFactory:
     """
-    public interface RuleFactory
+    public interfaceRuleFactory
     
         Interface for rules that determines the integration nodes and their weights.
     
@@ -270,7 +272,8 @@ class RuleFactory:
 
 class AbstractRuleFactory(RuleFactory):
     """
-    public abstract class AbstractRuleFactory extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.integration.gauss.RuleFactory`
+    public abstract classAbstractRuleFactory extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.integration.gauss.RuleFactory`
     
         Base class for rules that determines the integration nodes and their weights. Subclasses must implement the
         :meth:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory.computeRule` method.
@@ -278,12 +281,14 @@ class AbstractRuleFactory(RuleFactory):
         Since:
             2.0
     """
+    def __init__(self): ...
     def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.MutableSequence[float], typing.MutableSequence[float]]: ...
 
 _FieldAbstractRuleFactory__T = typing.TypeVar('_FieldAbstractRuleFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAbstractRuleFactory(FieldRuleFactory[_FieldAbstractRuleFactory__T], typing.Generic[_FieldAbstractRuleFactory__T]):
     """
-    public abstract class FieldAbstractRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.integration.gauss.FieldRuleFactory`<T>
+    public abstract classFieldAbstractRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.integration.gauss.FieldRuleFactory`<T>
     
         Base class for rules that determines the integration nodes and their weights. Subclasses must implement the
         :meth:`~org.hipparchus.analysis.integration.gauss.FieldAbstractRuleFactory.computeRule` method.
@@ -291,13 +296,14 @@ class FieldAbstractRuleFactory(FieldRuleFactory[_FieldAbstractRuleFactory__T], t
         Since:
             2.0
     """
+    def __init__(self, field: org.hipparchus.Field[_FieldAbstractRuleFactory__T]): ...
     def getField(self) -> org.hipparchus.Field[_FieldAbstractRuleFactory__T]: ...
     def getRule(self, int: int) -> org.hipparchus.util.Pair[typing.MutableSequence[_FieldAbstractRuleFactory__T], typing.MutableSequence[_FieldAbstractRuleFactory__T]]: ...
 
 _SymmetricFieldGaussIntegrator__T = typing.TypeVar('_SymmetricFieldGaussIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class SymmetricFieldGaussIntegrator(FieldGaussIntegrator[_SymmetricFieldGaussIntegrator__T], typing.Generic[_SymmetricFieldGaussIntegrator__T]):
     """
-    public class SymmetricFieldGaussIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.FieldGaussIntegrator`<T>
+    public classSymmetricFieldGaussIntegrator<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.FieldGaussIntegrator`<T>
     
         This class's implements :meth:`~org.hipparchus.analysis.integration.gauss.SymmetricFieldGaussIntegrator.integrate`
         method assuming that the integral is symmetric about 0. This allows to reduce numerical errors.
@@ -313,7 +319,7 @@ class SymmetricFieldGaussIntegrator(FieldGaussIntegrator[_SymmetricFieldGaussInt
 
 class SymmetricGaussIntegrator(GaussIntegrator):
     """
-    public class SymmetricGaussIntegrator extends :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator`
+    public classSymmetricGaussIntegrator extends :class:`~org.hipparchus.analysis.integration.gauss.GaussIntegrator`
     
         This class's implements :meth:`~org.hipparchus.analysis.integration.gauss.SymmetricGaussIntegrator.integrate` method
         assuming that the integral is symmetric about 0. This allows to reduce numerical errors.
@@ -345,7 +351,7 @@ class SymmetricGaussIntegrator(GaussIntegrator):
 _ConvertingRuleFactory__T = typing.TypeVar('_ConvertingRuleFactory__T', bound=org.hipparchus.FieldElement)  # <T>
 class ConvertingRuleFactory(AbstractRuleFactory, typing.Generic[_ConvertingRuleFactory__T]):
     """
-    public class ConvertingRuleFactory<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory`
+    public classConvertingRuleFactory<T extends :class:`~org.hipparchus.FieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory`
     
         Factory converting :class:`~org.hipparchus.CalculusFieldElement`
         :class:`~org.hipparchus.analysis.integration.gauss.FieldRuleFactory` into
@@ -359,7 +365,7 @@ class ConvertingRuleFactory(AbstractRuleFactory, typing.Generic[_ConvertingRuleF
 _FieldHermiteRuleFactory__T = typing.TypeVar('_FieldHermiteRuleFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldHermiteRuleFactory(FieldAbstractRuleFactory[_FieldHermiteRuleFactory__T], typing.Generic[_FieldHermiteRuleFactory__T]):
     """
-    public class FieldHermiteRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.FieldAbstractRuleFactory`<T>
+    public classFieldHermiteRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.FieldAbstractRuleFactory`<T>
     
         Factory that creates a ` Gauss-type quadrature rule using Hermite polynomials
         <http://en.wikipedia.org/wiki/Gauss-Hermite_quadrature>` of the first kind. Such a quadrature rule allows the
@@ -381,7 +387,7 @@ class FieldHermiteRuleFactory(FieldAbstractRuleFactory[_FieldHermiteRuleFactory_
 _FieldLaguerreRuleFactory__T = typing.TypeVar('_FieldLaguerreRuleFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldLaguerreRuleFactory(FieldAbstractRuleFactory[_FieldLaguerreRuleFactory__T], typing.Generic[_FieldLaguerreRuleFactory__T]):
     """
-    public class FieldLaguerreRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.FieldAbstractRuleFactory`<T>
+    public classFieldLaguerreRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.FieldAbstractRuleFactory`<T>
     
         Factory that creates Gauss-type quadrature rule using Laguerre polynomials.
     
@@ -389,7 +395,8 @@ class FieldLaguerreRuleFactory(FieldAbstractRuleFactory[_FieldLaguerreRuleFactor
             2.0
     
         Also see:
-            `Gauss-Laguerre quadrature (Wikipedia) <http://en.wikipedia.org/wiki/Gauss%E2%80%93Laguerre_quadrature>`
+    
+              - `Gauss-Laguerre quadrature (Wikipedia) <http://en.wikipedia.org/wiki/Gauss%E2%80%93Laguerre_quadrature>`
     """
     def __init__(self, field: org.hipparchus.Field[_FieldLaguerreRuleFactory__T]): ...
     def computeRule(self, int: int) -> org.hipparchus.util.Pair[typing.MutableSequence[_FieldLaguerreRuleFactory__T], typing.MutableSequence[_FieldLaguerreRuleFactory__T]]: ...
@@ -397,7 +404,7 @@ class FieldLaguerreRuleFactory(FieldAbstractRuleFactory[_FieldLaguerreRuleFactor
 _FieldLegendreRuleFactory__T = typing.TypeVar('_FieldLegendreRuleFactory__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldLegendreRuleFactory(FieldAbstractRuleFactory[_FieldLegendreRuleFactory__T], typing.Generic[_FieldLegendreRuleFactory__T]):
     """
-    public class FieldLegendreRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.FieldAbstractRuleFactory`<T>
+    public classFieldLegendreRuleFactory<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.integration.gauss.FieldAbstractRuleFactory`<T>
     
         Factory that creates Gauss-type quadrature rule using Legendre polynomials. In this implementation, the lower and upper
         bounds of the natural interval of integration are -1 and 1, respectively. The Legendre polynomials are evaluated using
@@ -412,7 +419,7 @@ class FieldLegendreRuleFactory(FieldAbstractRuleFactory[_FieldLegendreRuleFactor
 
 class HermiteRuleFactory(AbstractRuleFactory):
     """
-    public class HermiteRuleFactory extends :class:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory`
+    public classHermiteRuleFactory extends :class:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory`
     
         Factory that creates a ` Gauss-type quadrature rule using Hermite polynomials
         <http://en.wikipedia.org/wiki/Gauss-Hermite_quadrature>` of the first kind. Such a quadrature rule allows the
@@ -427,18 +434,19 @@ class HermiteRuleFactory(AbstractRuleFactory):
 
 class LaguerreRuleFactory(AbstractRuleFactory):
     """
-    public class LaguerreRuleFactory extends :class:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory`
+    public classLaguerreRuleFactory extends :class:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory`
     
         Factory that creates Gauss-type quadrature rule using Laguerre polynomials.
     
         Also see:
-            `Gauss-Laguerre quadrature (Wikipedia) <http://en.wikipedia.org/wiki/Gauss%E2%80%93Laguerre_quadrature>`
+    
+              - `Gauss-Laguerre quadrature (Wikipedia) <http://en.wikipedia.org/wiki/Gauss%E2%80%93Laguerre_quadrature>`
     """
     def __init__(self): ...
 
 class LegendreRuleFactory(AbstractRuleFactory):
     """
-    public class LegendreRuleFactory extends :class:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory`
+    public classLegendreRuleFactory extends :class:`~org.hipparchus.analysis.integration.gauss.AbstractRuleFactory`
     
         Factory that creates Gauss-type quadrature rule using Legendre polynomials. In this implementation, the lower and upper
         bounds of the natural interval of integration are -1 and 1, respectively. The Legendre polynomials are evaluated using

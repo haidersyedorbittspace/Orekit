@@ -75,9 +75,9 @@ class AnalyticalSolarPositionProvider(org.orekit.utils.ExtendedPositionProvider)
         """
         ...
 
-class BodyShape:
+class BodyShape(java.io.Serializable):
     """
-    public interface BodyShape
+    public interface BodyShape extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Interface representing the rigid surface shape of a natural body.
     
@@ -586,9 +586,9 @@ class CelestialBodies:
         """
         ...
 
-class CelestialBody(org.orekit.utils.ExtendedPositionProvider):
+class CelestialBody(java.io.Serializable, org.orekit.utils.ExtendedPVCoordinatesProvider):
     """
-    public interface CelestialBody extends :class:`~org.orekit.utils.ExtendedPositionProvider`
+    public interface CelestialBody extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`
     
         Interface for celestial bodies like Sun, Moon or solar system planets.
     
@@ -882,9 +882,9 @@ class CelestialBodyLoader:
         """
         ...
 
-class Ellipse:
+class Ellipse(java.io.Serializable):
     """
-    public class Ellipse extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class Ellipse extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Model of a 2D ellipse in 3D space.
     
@@ -896,7 +896,7 @@ class Ellipse:
             7.0
     
         Also see:
-            :meth:`~org.orekit.bodies.Ellipsoid.getPlaneSection`
+            :meth:`~org.orekit.bodies.Ellipsoid.getPlaneSection`, :meth:`~serialized`
     """
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D3: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, double2: float, frame: org.orekit.frames.Frame): ...
     def getA(self) -> float:
@@ -1045,14 +1045,17 @@ class Ellipse:
         """
         ...
 
-class Ellipsoid:
+class Ellipsoid(java.io.Serializable):
     """
-    public class Ellipsoid extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class Ellipsoid extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Modeling of a general three-axes ellipsoid.
     
         Since:
             7.0
+    
+        Also see:
+            :meth:`~serialized`
     """
     def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, double3: float): ...
     def getA(self) -> float:
@@ -1662,7 +1665,7 @@ class Loxodrome:
     def pointAtDistance(self, double: float) -> GeodeticPoint:
         """
             Calculate the point at the specified distance from the origin point along the loxodrome. A positive distance follows the
-            line in the azimuth direction (i.e. northward for arcs with azimuth angles :code:`[3π/2, 2π]` or :code:`[0, π/2]`).
+            line in the azumuth direction (i.e. northward for arcs with azimuth angles :code:`[3pi/2, 2pi]` or :code:`[0, pi/2]`).
             Negative distances travel in the opposite direction along the rhumb line. Distance is computed at the altitude of the
             origin point.
         
@@ -1671,111 +1674,6 @@ class Loxodrome:
         
             Returns:
                 the point at the specified distance from the origin
-        
-        
-        """
-        ...
-
-class SexagesimalAngle:
-    """
-    public class SexagesimalAngle extends :class:`~org.orekit.bodies.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Container for sexagesimal angle.
-    
-        Instance of this class are guaranteed to be immutable.
-    
-        Since:
-            13.0
-    
-        Also see:
-            :class:`~org.orekit.bodies.GeodeticPoint`
-    """
-    @typing.overload
-    def __init__(self, double: float): ...
-    @typing.overload
-    def __init__(self, int: int, int2: int, int3: int, double: float): ...
-    def getAngle(self) -> float:
-        """
-            Get the corresponding angle in radians.
-        
-            Returns:
-                angle in radians
-        
-        
-        """
-        ...
-    def getArcMinute(self) -> int:
-        """
-            Get arc-minute part of the angle.
-        
-            Returns:
-                arc-minute part of the angle
-        
-        
-        """
-        ...
-    def getArcSecond(self) -> float:
-        """
-            Get arc-second part of the angle.
-        
-            Returns:
-                arc-second part of the angle
-        
-        
-        """
-        ...
-    def getDegree(self) -> int:
-        """
-            Get degree part of the angle.
-        
-            Returns:
-                degree part of the angle
-        
-        
-        """
-        ...
-    def getSign(self) -> int:
-        """
-            Get sign.
-        
-            Returns:
-                sign
-        
-        
-        """
-        ...
-
-_FieldTimeStampedGeodeticPoint__T = typing.TypeVar('_FieldTimeStampedGeodeticPoint__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldTimeStampedGeodeticPoint(FieldGeodeticPoint[_FieldTimeStampedGeodeticPoint__T], org.orekit.time.FieldTimeStamped[_FieldTimeStampedGeodeticPoint__T], typing.Generic[_FieldTimeStampedGeodeticPoint__T]):
-    """
-    public class FieldTimeStampedGeodeticPoint<T extends :class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.bodies.FieldGeodeticPoint`<T> implements :class:`~org.orekit.time.FieldTimeStamped`<T>
-    
-        Implements a time-stamped :class:`~org.orekit.bodies.FieldGeodeticPoint`.
-    
-        Since:
-            13.1
-    """
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldTimeStampedGeodeticPoint__T], timeStampedGeodeticPoint: 'TimeStampedGeodeticPoint'): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeStampedGeodeticPoint__T], t: _FieldTimeStampedGeodeticPoint__T, t2: _FieldTimeStampedGeodeticPoint__T, t3: _FieldTimeStampedGeodeticPoint__T): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeStampedGeodeticPoint__T], fieldGeodeticPoint: FieldGeodeticPoint[_FieldTimeStampedGeodeticPoint__T]): ...
-    def equals(self, object: typing.Any) -> bool:
-        """
-        
-            Overrides:
-                :meth:`~org.orekit.bodies.FieldGeodeticPoint.equals` in class :class:`~org.orekit.bodies.FieldGeodeticPoint`
-        
-        
-        """
-        ...
-    def getDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeStampedGeodeticPoint__T]: ...
-    def hashCode(self) -> int:
-        """
-        
-            Overrides:
-                :meth:`~org.orekit.bodies.FieldGeodeticPoint.hashCode` in class :class:`~org.orekit.bodies.FieldGeodeticPoint`
         
         
         """
@@ -2340,6 +2238,9 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         One-axis ellipsoids is a good approximate model for most planet-size and larger natural bodies. It is the equilibrium
         shape reached by a fluid body under its own gravity field when it rotates. The symmetry axis is the rotation or polar
         axis.
+    
+        Also see:
+            :meth:`~serialized`
     """
     def __init__(self, double: float, double2: float, frame: org.orekit.frames.Frame): ...
     _azimuthBetweenPoints_1__T = typing.TypeVar('_azimuthBetweenPoints_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -2364,10 +2265,8 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
     @typing.overload
     def azimuthBetweenPoints(self, fieldGeodeticPoint: FieldGeodeticPoint[_azimuthBetweenPoints_1__T], fieldGeodeticPoint2: FieldGeodeticPoint[_azimuthBetweenPoints_1__T]) -> _azimuthBetweenPoints_1__T:
         """
-            Compute the azimuth angle from local north between the two points.
-        
-            The angle is calculated clockwise from local north at the origin point and follows the rhumb line to the destination
-            point.
+            Compute the azimuth angle from local north between the two points. The angle is calculated clockwise from local north at
+            the origin point and follows the rhumb line to the destination point.
         
             Parameters:
                 origin (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> origin): the origin point, at which the azimuth angle will be computed (non-:code:`null`)
@@ -2422,8 +2321,6 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         """
             Get body frame related to body shape.
         
-            Be mindful that the OneAxisEllipsoid.getBodyFrame() and the OneAxisEllipsoid.getFrame() methods return the same object.
-        
             Specified by:
                 :meth:`~org.orekit.bodies.BodyShape.getBodyFrame` in interface :class:`~org.orekit.bodies.BodyShape`
         
@@ -2443,9 +2340,6 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
             points case). The close parameter is used to select which of these points should be returned. The selected point is the
             one that is closest to the close point.
         
-            This method is similar to :meth:`~org.orekit.bodies.OneAxisEllipsoid.pointAtAltitude` *except* it returns a point in the
-            body frame (the other method returns a point in the same frame as the input line)
-        
             Parameters:
                 line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldLine?is`<T> line): test line (may intersect the body or not)
                 close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> close): point used for intersections selection
@@ -2453,7 +2347,7 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the line in given frame
         
             Returns:
-                intersection point in body frame at altitude zero or null if the line does not intersect the surface
+                intersection point at altitude zero or null if the line does not intersect the surface
         
             Since:
                 9.3
@@ -2470,9 +2364,6 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
             points case). The close parameter is used to select which of these points should be returned. The selected point is the
             one that is closest to the close point.
         
-            This method is similar to :meth:`~org.orekit.bodies.OneAxisEllipsoid.pointAtAltitude` pointAtAltitude} *except* it
-            returns a point in the body frame (the other method returns a point in the sameframe as the input line)
-        
             Parameters:
                 line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): test line (may intersect the body or not)
                 close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point used for intersections selection
@@ -2480,7 +2371,7 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
                 date (:class:`~org.orekit.time.AbsoluteDate`): date of the line in given frame
         
             Returns:
-                intersection point in body frame at altitude zero or null if the line does not intersect the surface
+                intersection point at altitude zero or null if the line does not intersect the surface
         
             Since:
                 9.3
@@ -2608,68 +2499,6 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         
             Since:
                 12.0
-        
-        """
-        ...
-    _pointAtAltitude_0__T = typing.TypeVar('_pointAtAltitude_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def pointAtAltitude(self, fieldLine: org.hipparchus.geometry.euclidean.threed.FieldLine[_pointAtAltitude_0__T], t: _pointAtAltitude_0__T, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_pointAtAltitude_0__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pointAtAltitude_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_pointAtAltitude_0__T]:
-        """
-            Get point at some altitude along a line.
-        
-            A line may have several intersection points with a closed surface at some altitude (we consider the one point case as a
-            degenerated two points case). The close parameter is used to select which of these points should be returned. The
-            selected point is the one that is closest to the close point.
-        
-            This is a generalized version of :meth:`~org.orekit.bodies.OneAxisEllipsoid.getCartesianIntersectionPoint`, with a
-            non-zero altitude, *except* that it returns a point in the same frame as input line (the other method returns a point in
-            the body frame).
-        
-            This method was adapted from the sister Rugged library.
-        
-            Parameters:
-                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldLine?is`<T> line): test line (may intersect the body or not)
-                altitude (T): altitude with respect to ellipsoid (m)
-                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> close): point used for intersections selection
-                frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date of the line in given frame
-        
-            Returns:
-                intersection point at specified altitude zero or null if the line does not intersect the iso-altitude surface
-        
-            Since:
-                13.1.1
-        
-        
-        """
-        ...
-    @typing.overload
-    def pointAtAltitude(self, line: org.hipparchus.geometry.euclidean.threed.Line, double: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get point at some altitude along a line.
-        
-            A line may have several intersection points with a closed surface at some altitude (we consider the one point case as a
-            degenerated two points case). The close parameter is used to select which of these points should be returned. The
-            selected point is the one that is closest to the close point.
-        
-            This is a generalized version of :meth:`~org.orekit.bodies.OneAxisEllipsoid.getCartesianIntersectionPoint`, with a
-            non-zero altitude, *except* that it returns a point in the same frame as input line (the other method returns a point in
-            the body frame).
-        
-            This method was adapted from the sister Rugged library.
-        
-            Parameters:
-                line (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Line?is`): test line (may intersect the body or not)
-                altitude (double): altitude with respect to ellipsoid (m)
-                close (:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): point used for intersections selection
-                frame (:class:`~org.orekit.frames.Frame`): frame in which line is expressed
-                date (:class:`~org.orekit.time.AbsoluteDate`): date of the line in given frame
-        
-            Returns:
-                intersection point at specified altitude zero or null if the line does not intersect the iso-altitude surface
-        
-            Since:
-                13.1.1
         
         """
         ...
@@ -2829,7 +2658,7 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
             Returns:
                 point at the same location but as a surface-relative point
         
-        public :class:`~org.orekit.bodies.FieldGeodeticPoint`<:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.UnivariateDerivative2?is`> transform (:class:`~org.orekit.utils.PVCoordinates` point, :class:`~org.orekit.frames.Frame` frame, :class:`~org.orekit.time.AbsoluteDate` date)
+        public :class:`~org.orekit.bodies.FieldGeodeticPoint`<:class:`~org.orekit.bodies.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.DerivativeStructure?is`> transform (:class:`~org.orekit.utils.PVCoordinates` point, :class:`~org.orekit.frames.Frame` frame, :class:`~org.orekit.time.AbsoluteDate` date)
         
             Transform a Cartesian point to a surface-relative point.
         
@@ -2845,87 +2674,9 @@ class OneAxisEllipsoid(Ellipsoid, BodyShape):
         """
         ...
     @typing.overload
-    def transform(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> FieldGeodeticPoint[org.hipparchus.analysis.differentiation.UnivariateDerivative2]: ...
+    def transform(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> FieldGeodeticPoint[org.hipparchus.analysis.differentiation.DerivativeStructure]: ...
     @typing.overload
     def transform(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> GeodeticPoint: ...
-
-class TimeStampedGeodeticPoint(GeodeticPoint, org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['TimeStampedGeodeticPoint']):
-    """
-    public class TimeStampedGeodeticPoint extends :class:`~org.orekit.bodies.GeodeticPoint` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.bodies.TimeStampedGeodeticPoint`>
-    
-        Implements a time-stamped :class:`~org.orekit.bodies.GeodeticPoint`.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :meth:`~serialized`
-    """
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, double2: float, double3: float): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, geodeticPoint: GeodeticPoint): ...
-    def equals(self, object: typing.Any) -> bool:
-        """
-        
-            Overrides:
-                :meth:`~org.orekit.bodies.GeodeticPoint.equals` in class :class:`~org.orekit.bodies.GeodeticPoint`
-        
-        
-        """
-        ...
-    def getDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Description copied from interface: :meth:`~org.orekit.time.TimeStamped.getDate`
-            Get the date.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeStamped.getDate` in interface :class:`~org.orekit.time.TimeStamped`
-        
-            Returns:
-                date attached to the object
-        
-        
-        """
-        ...
-    def hashCode(self) -> int:
-        """
-        
-            Overrides:
-                :meth:`~org.orekit.bodies.GeodeticPoint.hashCode` in class :class:`~org.orekit.bodies.GeodeticPoint`
-        
-        
-        """
-        ...
-    @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> org.orekit.time.TimeShiftable:
-        """
-            Description copied from interface: :meth:`~org.orekit.time.TimeShiftable.shiftedBy`
-            Get a time-shifted instance.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
-        
-            Parameters:
-                dt (double): time shift in seconds
-        
-            Returns:
-                a new instance, shifted with respect to instance (which is not changed)
-        
-        
-        """
-        ...
-    @typing.overload
-    def shiftedBy(self, double: float) -> 'TimeStampedGeodeticPoint': ...
-    def toString(self) -> str:
-        """
-        
-            Overrides:
-                :meth:`~org.orekit.bodies.GeodeticPoint.toString` in class :class:`~org.orekit.bodies.GeodeticPoint`
-        
-        
-        """
-        ...
 
 
 class __module_protocol__(Protocol):
@@ -2943,7 +2694,6 @@ class __module_protocol__(Protocol):
     Ellipsoid: typing.Type[Ellipsoid]
     FieldEllipse: typing.Type[FieldEllipse]
     FieldGeodeticPoint: typing.Type[FieldGeodeticPoint]
-    FieldTimeStampedGeodeticPoint: typing.Type[FieldTimeStampedGeodeticPoint]
     GeodeticPoint: typing.Type[GeodeticPoint]
     IAUPole: typing.Type[IAUPole]
     JPLEphemeridesLoader: typing.Type[JPLEphemeridesLoader]
@@ -2951,5 +2701,3 @@ class __module_protocol__(Protocol):
     Loxodrome: typing.Type[Loxodrome]
     LoxodromeArc: typing.Type[LoxodromeArc]
     OneAxisEllipsoid: typing.Type[OneAxisEllipsoid]
-    SexagesimalAngle: typing.Type[SexagesimalAngle]
-    TimeStampedGeodeticPoint: typing.Type[TimeStampedGeodeticPoint]

@@ -17,7 +17,8 @@ import typing
 
 class AbstractMultivariateRealDistribution(org.hipparchus.distribution.MultivariateRealDistribution):
     """
-    public abstract class AbstractMultivariateRealDistribution extends :class:`~org.hipparchus.distribution.multivariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.distribution.MultivariateRealDistribution`
+    public abstract classAbstractMultivariateRealDistribution extends :class:`~org.hipparchus.distribution.multivariate.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.distribution.MultivariateRealDistribution`
     
         Base class for multivariate probability distributions.
     """
@@ -80,7 +81,9 @@ class AbstractMultivariateRealDistribution(org.hipparchus.distribution.Multivari
                 an array representing the random samples.
         
             Also see:
-                :meth:`~org.hipparchus.distribution.MultivariateRealDistribution.sample`
+        
+                  - :meth:`~org.hipparchus.distribution.MultivariateRealDistribution.sample`
+        
         
         
         """
@@ -89,7 +92,7 @@ class AbstractMultivariateRealDistribution(org.hipparchus.distribution.Multivari
 _MixtureMultivariateRealDistribution__T = typing.TypeVar('_MixtureMultivariateRealDistribution__T', bound=org.hipparchus.distribution.MultivariateRealDistribution)  # <T>
 class MixtureMultivariateRealDistribution(AbstractMultivariateRealDistribution, typing.Generic[_MixtureMultivariateRealDistribution__T]):
     """
-    public class MixtureMultivariateRealDistribution<T extends :class:`~org.hipparchus.distribution.MultivariateRealDistribution`> extends :class:`~org.hipparchus.distribution.multivariate.AbstractMultivariateRealDistribution`
+    public classMixtureMultivariateRealDistribution<T extends :class:`~org.hipparchus.distribution.MultivariateRealDistribution`> extends :class:`~org.hipparchus.distribution.multivariate.AbstractMultivariateRealDistribution`
     
         Class for representing ` mixture model <http://en.wikipedia.org/wiki/Mixture_model>` distributions.
     """
@@ -156,13 +159,14 @@ class MixtureMultivariateRealDistribution(AbstractMultivariateRealDistribution, 
 
 class MultivariateNormalDistribution(AbstractMultivariateRealDistribution):
     """
-    public class MultivariateNormalDistribution extends :class:`~org.hipparchus.distribution.multivariate.AbstractMultivariateRealDistribution`
+    public classMultivariateNormalDistribution extends :class:`~org.hipparchus.distribution.multivariate.AbstractMultivariateRealDistribution`
     
         Implementation of the multivariate normal (Gaussian) distribution.
     
         Also see:
-            ` Multivariate normal distribution (Wikipedia) <http://en.wikipedia.org/wiki/Multivariate_normal_distribution>`, `
-            Multivariate normal distribution (MathWorld) <http://mathworld.wolfram.com/MultivariateNormalDistribution.html>`
+    
+              - ` Multivariate normal distribution (Wikipedia) <http://en.wikipedia.org/wiki/Multivariate_normal_distribution>`
+              - ` Multivariate normal distribution (MathWorld) <http://mathworld.wolfram.com/MultivariateNormalDistribution.html>`
     """
     @typing.overload
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray]): ...
@@ -237,12 +241,13 @@ class MultivariateNormalDistribution(AbstractMultivariateRealDistribution):
 
 class MixtureMultivariateNormalDistribution(MixtureMultivariateRealDistribution[MultivariateNormalDistribution]):
     """
-    public class MixtureMultivariateNormalDistribution extends :class:`~org.hipparchus.distribution.multivariate.MixtureMultivariateRealDistribution`<:class:`~org.hipparchus.distribution.multivariate.MultivariateNormalDistribution`>
+    public classMixtureMultivariateNormalDistribution extends :class:`~org.hipparchus.distribution.multivariate.MixtureMultivariateRealDistribution`<:class:`~org.hipparchus.distribution.multivariate.MultivariateNormalDistribution`>
     
         Multivariate normal mixture distribution. This class is mainly syntactic sugar.
     
         Also see:
-            :class:`~org.hipparchus.distribution.multivariate.MixtureMultivariateRealDistribution`
+    
+              - :class:`~org.hipparchus.distribution.multivariate.MixtureMultivariateRealDistribution`
     """
     @typing.overload
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray3: typing.Union[typing.List[typing.MutableSequence[typing.MutableSequence[float]]], jpype.JArray]): ...

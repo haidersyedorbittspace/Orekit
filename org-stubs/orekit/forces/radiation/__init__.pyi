@@ -12,7 +12,6 @@ import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
 import org.orekit.forces
-import org.orekit.frames
 import org.orekit.propagation
 import org.orekit.propagation.events
 import org.orekit.time
@@ -44,9 +43,9 @@ class KnockeRediffusedForceModel(org.orekit.forces.ForceModel):
             10.3
     """
     @typing.overload
-    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], radiationSensitive: 'RadiationSensitive', double: float, double2: float): ...
+    def __init__(self, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], radiationSensitive: 'RadiationSensitive', double: float, double2: float): ...
     @typing.overload
-    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], radiationSensitive: 'RadiationSensitive', double: float, double2: float, timeScale: org.orekit.time.TimeScale): ...
+    def __init__(self, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], radiationSensitive: 'RadiationSensitive', double: float, double2: float, timeScale: org.orekit.time.TimeScale): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
@@ -117,7 +116,7 @@ class KnockeRediffusedForceModel(org.orekit.forces.ForceModel):
         ...
     _computeElementaryFlux_0__T = typing.TypeVar('_computeElementaryFlux_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def computeElementaryFlux(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_computeElementaryFlux_0__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_computeElementaryFlux_0__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_computeElementaryFlux_0__T], t: _computeElementaryFlux_0__T) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_computeElementaryFlux_0__T]:
+    def computeElementaryFlux(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_computeElementaryFlux_0__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_computeElementaryFlux_0__T], fieldVector3D2: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_computeElementaryFlux_0__T], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, t: _computeElementaryFlux_0__T) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_computeElementaryFlux_0__T]:
         """
             Compute elementary rediffused flux on satellite.
         
@@ -125,6 +124,7 @@ class KnockeRediffusedForceModel(org.orekit.forces.ForceModel):
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): the current spacecraft state
                 elementCenter (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> elementCenter): the position of the considered area center
                 sunPosition (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> sunPosition): the position of the Sun in the spacecraft frame
+                earth (:class:`~org.orekit.bodies.OneAxisEllipsoid`): the Earth model
                 elementArea (T): the area of the current element
         
             Returns:
@@ -134,7 +134,7 @@ class KnockeRediffusedForceModel(org.orekit.forces.ForceModel):
         """
         ...
     @typing.overload
-    def computeElementaryFlux(self, spacecraftState: org.orekit.propagation.SpacecraftState, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def computeElementaryFlux(self, spacecraftState: org.orekit.propagation.SpacecraftState, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, double: float) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Compute elementary rediffused flux on satellite.
         
@@ -142,6 +142,7 @@ class KnockeRediffusedForceModel(org.orekit.forces.ForceModel):
                 state (:class:`~org.orekit.propagation.SpacecraftState`): the current spacecraft state
                 elementCenter (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the position of the considered area center
                 sunPosition (:class:`~org.orekit.forces.radiation.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): the position of the Sun in the spacecraft frame
+                earth (:class:`~org.orekit.bodies.OneAxisEllipsoid`): the Earth model
                 elementArea (double): the area of the current element
         
             Returns:
@@ -217,8 +218,8 @@ class KnockeRediffusedForceModel(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
@@ -314,8 +315,8 @@ class RadiationForceModel(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
@@ -534,7 +535,7 @@ class AbstractRadiationForceModel(RadiationForceModel):
             Central body is already considered, it shall not be added this way.
         
             Parameters:
-                provider (:class:`~org.orekit.utils.ExtendedPositionProvider`): body PV provider
+                provider (:class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`): body PV provider
                 radius (double): body mean radius
         
             Also see:
@@ -557,21 +558,7 @@ class AbstractRadiationForceModel(RadiationForceModel):
         """
         ...
     @typing.overload
-    def addOccultingBody(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double: float) -> None: ...
-    @staticmethod
-    def getDefaultEclipseDetectionSettings() -> org.orekit.propagation.events.EventDetectionSettings:
-        """
-            Get the default eclipse detection settings.
-        
-            Returns:
-                detection settings
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
+    def addOccultingBody(self, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], double: float) -> None: ...
     @typing.overload
     def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
     @typing.overload
@@ -834,6 +821,24 @@ class RadiationPressureModel(RadiationForceModel):
         
         """
         ...
+    def dependsOnPositionOnly(self) -> bool:
+        """
+            Check if force model depends on position only at a given, fixed date.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Specified by:
+                :meth:`~org.orekit.forces.radiation.RadiationForceModel.dependsOnPositionOnly` in
+                interface :class:`~org.orekit.forces.radiation.RadiationForceModel`
+        
+            Returns:
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
+        
+        
+        """
+        ...
     @typing.overload
     def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
     @typing.overload
@@ -987,10 +992,7 @@ class ECOM2(AbstractRadiationForceModel):
     
     
     """
-    @typing.overload
-    def __init__(self, int: int, int2: int, double: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double2: float): ...
-    @typing.overload
-    def __init__(self, int: int, int2: int, double: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double2: float, frames: org.orekit.frames.Frames): ...
+    def __init__(self, int: int, int2: int, double: float, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], double2: float): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
@@ -1042,11 +1044,9 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
         :code:`srp.addOccultingBody(CelestialBodyFactory.getMoon(), Constants.MOON_EQUATORIAL_RADIUS);`
     """
     @typing.overload
-    def __init__(self, double: float, double2: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: RadiationSensitive): ...
+    def __init__(self, double: float, double2: float, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: RadiationSensitive): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: RadiationSensitive, eventDetectionSettings: org.orekit.propagation.events.EventDetectionSettings): ...
-    @typing.overload
-    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: RadiationSensitive): ...
+    def __init__(self, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid, radiationSensitive: RadiationSensitive): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
@@ -1074,6 +1074,17 @@ class SolarRadiationPressure(AbstractRadiationForceModel):
         
             Returns:
                 acceleration in same frame as state
+        
+        """
+        ...
+    def dependsOnPositionOnly(self) -> bool:
+        """
+            Check if force model depends on position only at a given, fixed date.
+        
+            Returns:
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
+        
         
         """
         ...

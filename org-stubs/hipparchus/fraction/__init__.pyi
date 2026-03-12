@@ -20,12 +20,14 @@ import typing
 
 class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], java.lang.Comparable['BigFraction'], java.io.Serializable):
     """
-    public class BigFraction extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is` implements :class:`~org.hipparchus.FieldElement`<:class:`~org.hipparchus.fraction.BigFraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.hipparchus.fraction.BigFraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classBigFraction extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
+    implements :class:`~org.hipparchus.FieldElement`<:class:`~org.hipparchus.fraction.BigFraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`<:class:`~org.hipparchus.fraction.BigFraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Representation of a rational number without any overflow. This class is immutable.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     TWO: typing.ClassVar['BigFraction'] = ...
     """
@@ -209,10 +211,12 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
                 the fraction as a :code:`BigDecimal`.
         
             Raises:
-                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArithmeticException?is`: if the exact quotient does not have a terminating decimal expansion.
+                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArithmeticException`: if the exact quotient does not have a terminating decimal expansion.
         
             Also see:
-                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is`
+        
+                  - :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal`
+        
         
         """
         ...
@@ -225,15 +229,17 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
         
             Parameters:
                 scale (int): scale of the :code:`BigDecimal` quotient to be returned. see
-                    :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is` for more information.
-                roundingMode (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode?is`): rounding mode to apply. see
-                    :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is` constants.
+                    :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal` for more information.
+                roundingMode (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode`): rounding mode to apply. see
+                    :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal` constants.
         
             Returns:
                 the fraction as a :code:`BigDecimal`.
         
             Also see:
-                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is`
+        
+                  - :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal`
+        
         
         
         """
@@ -246,17 +252,19 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             numerator divided by denominator.
         
             Parameters:
-                roundingMode (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode?is`): rounding mode to apply. see
-                    :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is` constants.
+                roundingMode (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.RoundingMode`): rounding mode to apply. see
+                    :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal` constants.
         
             Returns:
                 the fraction as a :code:`BigDecimal`.
         
             Raises:
-                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if :code:`roundingMode` does not represent a valid rounding mode.
+                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if :code:`roundingMode` does not represent a valid rounding mode.
         
             Also see:
-                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal?is`
+        
+                  - :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigDecimal`
+        
         
         """
         ...
@@ -266,8 +274,8 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             Compares this object to another based on size.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
-                interface :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.compareTo` in
+                interface :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`
         
             Parameters:
                 object (:class:`~org.hipparchus.fraction.BigFraction`): the object to compare to, must not be :code:`null`.
@@ -276,7 +284,9 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
                 -1 if this is less than :code:`object`, +1 if this is greater than :code:`object`, 0 if they are equal.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.compareTo`
+        
         
         
         """
@@ -293,7 +303,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             reduced form.
         
             Parameters:
-                bg (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger?is`): the :code:`BigInteger` to divide by, must not be :code:`null`
+                bg (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger`): the :code:`BigInteger` to divide by, must not be :code:`null`
         
             Returns:
                 a :class:`~org.hipparchus.fraction.BigFraction` instance with the resulting values
@@ -359,14 +369,16 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             Gets the fraction as a :code:`double`. This calculates the fraction as the numerator divided by denominator.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.doubleValue` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
         
             Returns:
                 the fraction as a :code:`double`
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.doubleValue`
+        
         
         
         """
@@ -378,18 +390,20 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             the two fractions are considered to be equal.
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): fraction to test for equality to this fraction, can be :code:`null`.
+                other (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): fraction to test for equality to this fraction, can be :code:`null`.
         
             Returns:
                 true if two fractions are equal, false if object is :code:`null`, not an instance of
                 :class:`~org.hipparchus.fraction.BigFraction`, or not equal to this fraction instance.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals`
+        
         
         
         """
@@ -400,14 +414,16 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             Gets the fraction as a :code:`float`. This calculates the fraction as the numerator divided by denominator.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.floatValue` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
         
             Returns:
                 the fraction as a :code:`float`.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.floatValue`
+        
         
         
         """
@@ -536,7 +552,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
                 a new fraction instance, with the numerator and denominator reduced.
         
             Raises:
-                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArithmeticException?is`: if the denominator is :code:`zero`.
+                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.ArithmeticException`: if the denominator is :code:`zero`.
         
         
         """
@@ -547,14 +563,16 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             Gets a hashCode for the fraction.
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode`
+        
         
         
         """
@@ -565,14 +583,16 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             Gets the fraction as an :code:`int`. This returns the whole number part of the fraction.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.intValue` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
         
             Returns:
                 the whole number fraction part.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.intValue`
+        
         
         
         """
@@ -609,14 +629,16 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             Gets the fraction as a :code:`long`. This returns the whole number part of the fraction.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.longValue` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
         
             Returns:
                 the whole number fraction part.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.longValue`
+        
         
         
         """
@@ -628,7 +650,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             Multiplies the value of this fraction by the passed :code:`BigInteger`, returning the result in reduced form.
         
             Parameters:
-                bg (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger?is`): the :code:`BigInteger` to multiply by.
+                bg (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger`): the :code:`BigInteger` to multiply by.
         
             Returns:
                 a :code:`BigFraction` instance with the resulting values.
@@ -732,7 +754,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             Returns a :code:`BigFraction` whose value is this :sup:`exponent` , returning the result in reduced form.
         
             Parameters:
-                exponent (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger?is`): exponent to which this :code:`BigFraction` is to be raised.
+                exponent (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger`): exponent to which this :code:`BigFraction` is to be raised.
         
             Returns:
                 this :sup:`exponent` as a :code:`BigFraction`.
@@ -801,19 +823,18 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
         """
         
             Subtracts the value of an
-            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger?is` from the value of
-            this :code:`BigFraction`, returning the result in reduced form.
+            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger` from the value of this
+            :code:`BigFraction`, returning the result in reduced form.
         
             Parameters:
-                bg (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger?is`): the :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger?is` to subtract,
-                    cannot be :code:`null`.
+                bg (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger`): the :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger` to subtract, cannot
+                    be :code:`null`.
         
             Returns:
                 a :code:`BigFraction` instance with the resulting values.
         
             Raises:
-                :class:`~org.hipparchus.exception.NullArgumentException`: if the :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger?is` is
-                    :code:`null`.
+                :class:`~org.hipparchus.exception.NullArgumentException`: if the :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger` is :code:`null`.
         
         
             Subtracts the value of an :code:`integer` from the value of this :code:`BigFraction`, returning the result in reduced
@@ -864,14 +885,16 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
             Returns the :code:`String` representing this fraction, ie "num / dem" or just "num" if the denominator is one.
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a string representation of the fraction.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString`
+        
         
         
         """
@@ -881,21 +904,24 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
 
 class BigFractionField(org.hipparchus.Field[BigFraction], java.io.Serializable):
     """
-    public class BigFractionField extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.fraction.BigFraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classBigFractionField extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.fraction.BigFraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Representation of the fractional numbers without any overflow field.
     
         This class is a singleton.
     
         Also see:
-            :class:`~org.hipparchus.fraction.Fraction`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.fraction.Fraction`
+              - :meth:`~serialized`
     """
     def equals(self, object: typing.Any) -> bool:
         """
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -948,8 +974,8 @@ class BigFractionField(org.hipparchus.Field[BigFraction], java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -957,12 +983,14 @@ class BigFractionField(org.hipparchus.Field[BigFraction], java.io.Serializable):
 
 class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.lang.Comparable['Fraction'], java.io.Serializable):
     """
-    public class Fraction extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is` implements :class:`~org.hipparchus.FieldElement`<:class:`~org.hipparchus.fraction.Fraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`<:class:`~org.hipparchus.fraction.Fraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classFraction extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
+    implements :class:`~org.hipparchus.FieldElement`<:class:`~org.hipparchus.fraction.Fraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`<:class:`~org.hipparchus.fraction.Fraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Representation of a rational number.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     TWO: typing.ClassVar['Fraction'] = ...
     """
@@ -1118,8 +1146,8 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
             Compares this object to another based on size.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
-                interface :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.compareTo` in
+                interface :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable`
         
             Parameters:
                 object (:class:`~org.hipparchus.fraction.Fraction`): the object to compare to
@@ -1149,7 +1177,7 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
                 a :code:`Fraction` instance with the resulting values
         
             Raises:
-                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if the fraction is :code:`null`
+                :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if the fraction is :code:`null`
                 :class:`~org.hipparchus.exception.MathRuntimeException`: if the fraction to divide by is zero
                 :class:`~org.hipparchus.exception.MathRuntimeException`: if the resulting numerator or denominator exceeds :code:`Integer.MAX_VALUE`
         
@@ -1171,8 +1199,8 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
             Gets the fraction as a :code:`double`. This calculates the fraction as the numerator divided by denominator.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.doubleValue` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
         
             Returns:
                 the fraction as a :code:`double`
@@ -1186,11 +1214,11 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
             the two fractions are considered to be equal.
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): fraction to test for equality to this fraction
+                other (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): fraction to test for equality to this fraction
         
             Returns:
                 true if two fractions are equal, false if object is :code:`null`, not an instance of
@@ -1204,8 +1232,8 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
             Gets the fraction as a :code:`float`. This calculates the fraction as the numerator divided by denominator.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.floatValue` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
         
             Returns:
                 the fraction as a :code:`float`
@@ -1300,8 +1328,8 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
             Gets a hashCode for the fraction.
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object
@@ -1314,8 +1342,8 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
             Gets the fraction as an :code:`int`. This returns the whole number part of the fraction.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.intValue` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
         
             Returns:
                 the whole number fraction part
@@ -1354,8 +1382,8 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
             Gets the fraction as a :code:`long`. This returns the whole number part of the fraction.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number.longValue` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number`
         
             Returns:
                 the whole number fraction part
@@ -1486,14 +1514,16 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
             Returns the :code:`String` representing this fraction, ie "num / dem" or just "num" if the denominator is one.
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a string representation of the fraction.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString`
+        
         
         
         """
@@ -1503,21 +1533,24 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
 
 class FractionField(org.hipparchus.Field[Fraction], java.io.Serializable):
     """
-    public class FractionField extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.fraction.Fraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classFractionField extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.Field`<:class:`~org.hipparchus.fraction.Fraction`>, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Representation of the fractional numbers field.
     
         This class is a singleton.
     
         Also see:
-            :class:`~org.hipparchus.fraction.Fraction`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.fraction.Fraction`
+              - :meth:`~serialized`
     """
     def equals(self, object: typing.Any) -> bool:
         """
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1570,8 +1603,8 @@ class FractionField(org.hipparchus.Field[Fraction], java.io.Serializable):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -1579,14 +1612,16 @@ class FractionField(org.hipparchus.Field[Fraction], java.io.Serializable):
 
 class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializable):
     """
-    public class BigFractionFormat extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` implements :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classBigFractionFormat extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
+    implements :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Formats a BigFraction number in proper format or improper format.
     
         The number format for each of the whole number, numerator and, denominator can be configured.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1602,28 +1637,28 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
         
             Parameters:
                 BigFraction (:class:`~org.hipparchus.fraction.BigFraction`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
         
             Formats an object and appends the result to a StringBuffer. :code:`obj` must be either a
             :class:`~org.hipparchus.fraction.BigFraction` object or a
-            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger?is` object or a
-            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is` object. Any other type of
+            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.math.BigInteger` object or a
+            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number` object. Any other type of
             object will result in an
-            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is` being
+            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException` being
             thrown.
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
-                obj (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                obj (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): the object to format.
+                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
@@ -1632,41 +1667,47 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`obj` is not a valid type.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.Format.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.Format.format`
+        
         
             Formats a double value as a fraction and appends the result to a StringBuffer.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
                 value (double): the double value to format
-                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): StringBuffer to append to
-                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): StringBuffer to append to
+                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 a reference to the appended buffer
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format`
+        
         
             Formats a long value as a fraction and appends the result to a StringBuffer.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
                 value (long): the long value to format
-                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): StringBuffer to append to
-                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): StringBuffer to append to
+                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 a reference to the appended buffer
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format`
+        
         
         
         """
@@ -1697,7 +1738,7 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
     def getAvailableLocales() -> typing.MutableSequence[java.util.Locale]:
         """
             Get the set of locales for which complex formats are available. This is the same set as the
-            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` set.
+            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` set.
         
             Returns:
                 available complex format locales.
@@ -1723,7 +1764,7 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
             Returns the default complex format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
         
             Returns:
                 the complex format specific to the given locale.
@@ -1749,7 +1790,7 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
             Returns the default complex format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
         
             Returns:
                 the complex format specific to the given locale.
@@ -1764,12 +1805,12 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
             formatted as an improper BigFraction.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.parse` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
-                source (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/output parsing parameter.
+                source (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/output parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.fraction.BigFraction` object.
@@ -1782,14 +1823,15 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
 
 class FractionFormat(org.hipparchus.fraction.AbstractFormat):
     """
-    public class FractionFormat extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+    public classFractionFormat extends :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
     
         Formats a Fraction number in proper format or improper format.
     
         The number format for each of the whole number, numerator and, denominator can be configured.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1805,29 +1847,29 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
         
             Parameters:
                 fraction (:class:`~org.hipparchus.fraction.Fraction`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
         
-        public :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is` format (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` obj, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is` toAppendTo, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is` pos) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.MathIllegalStateException`
+        public :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer` format(:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object` obj, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer` toAppendTo, :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition` pos) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.MathIllegalStateException`
         
             Formats an object and appends the result to a StringBuffer. :code:`obj` must be either a
             :class:`~org.hipparchus.fraction.Fraction` object or a
-            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number?is` object. Any other type of
+            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Number` object. Any other type of
             object will result in an
-            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is` being
+            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException` being
             thrown.
         
             Overrides:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
-                obj (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                obj (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): the object to format.
+                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
@@ -1837,41 +1879,47 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
                 :class:`~org.hipparchus.exception.MathIllegalArgumentException`: if :code:`obj` is not a valid type.
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.Format.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.Format.format`
+        
         
             Formats a double value as a fraction and appends the result to a StringBuffer.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
                 value (double): the double value to format
-                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): StringBuffer to append to
-                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): StringBuffer to append to
+                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 a reference to the appended buffer
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format`
+        
         
             Formats a long value as a fraction and appends the result to a StringBuffer.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
                 value (long): the long value to format
-                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): StringBuffer to append to
-                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): StringBuffer to append to
+                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 a reference to the appended buffer
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format`
+        
         
         
         """
@@ -1902,7 +1950,7 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
     def getAvailableLocales() -> typing.MutableSequence[java.util.Locale]:
         """
             Get the set of locales for which complex formats are available. This is the same set as the
-            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` set.
+            :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` set.
         
             Returns:
                 available complex format locales.
@@ -1928,7 +1976,7 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
             Returns the default complex format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
         
             Returns:
                 the complex format specific to the given locale.
@@ -1954,7 +2002,7 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
             Returns the default complex format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
         
             Returns:
                 the complex format specific to the given locale.
@@ -1969,12 +2017,12 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
             formatted as an improper fraction.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.parse` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
-                source (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/output parsing parameter.
+                source (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/output parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.fraction.Fraction` object.
@@ -1987,7 +2035,7 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
 
 class ProperBigFractionFormat(BigFractionFormat):
     """
-    public class ProperBigFractionFormat extends :class:`~org.hipparchus.fraction.BigFractionFormat`
+    public classProperBigFractionFormat extends :class:`~org.hipparchus.fraction.BigFractionFormat`
     
         Formats a BigFraction number in proper format. The number format for each of the whole number, numerator and,
         denominator can be configured.
@@ -1996,7 +2044,8 @@ class ProperBigFractionFormat(BigFractionFormat):
         invalid and will result in a :code:`ParseException`.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -2015,8 +2064,8 @@ class ProperBigFractionFormat(BigFractionFormat):
         
             Parameters:
                 fraction (:class:`~org.hipparchus.fraction.BigFraction`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
@@ -2024,36 +2073,40 @@ class ProperBigFractionFormat(BigFractionFormat):
             Formats a double value as a fraction and appends the result to a StringBuffer.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
                 value (double): the double value to format
-                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): StringBuffer to append to
-                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): StringBuffer to append to
+                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 a reference to the appended buffer
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format`
+        
         
             Formats a long value as a fraction and appends the result to a StringBuffer.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
                 value (long): the long value to format
-                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): StringBuffer to append to
-                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): StringBuffer to append to
+                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 a reference to the appended buffer
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format`
+        
         
         
         """
@@ -2089,8 +2142,8 @@ class ProperBigFractionFormat(BigFractionFormat):
                 :meth:`~org.hipparchus.fraction.BigFractionFormat.parse` in class :class:`~org.hipparchus.fraction.BigFractionFormat`
         
             Parameters:
-                source (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/ouput parsing parameter.
+                source (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/ouput parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.fraction.BigFraction` object.
@@ -2103,7 +2156,7 @@ class ProperBigFractionFormat(BigFractionFormat):
 
 class ProperFractionFormat(FractionFormat):
     """
-    public class ProperFractionFormat extends :class:`~org.hipparchus.fraction.FractionFormat`
+    public classProperFractionFormat extends :class:`~org.hipparchus.fraction.FractionFormat`
     
         Formats a Fraction number in proper format. The number format for each of the whole number, numerator and, denominator
         can be configured.
@@ -2112,7 +2165,8 @@ class ProperFractionFormat(FractionFormat):
         invalid and will result in a :code:`ParseException`.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -2131,8 +2185,8 @@ class ProperFractionFormat(FractionFormat):
         
             Parameters:
                 fraction (:class:`~org.hipparchus.fraction.Fraction`): the object to format.
-                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): where the text is to be appended
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                toAppendTo (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): where the text is to be appended
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 the value passed in as toAppendTo.
@@ -2140,36 +2194,40 @@ class ProperFractionFormat(FractionFormat):
             Formats a double value as a fraction and appends the result to a StringBuffer.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
                 value (double): the double value to format
-                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): StringBuffer to append to
-                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): StringBuffer to append to
+                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 a reference to the appended buffer
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format`
+        
         
             Formats a long value as a fraction and appends the result to a StringBuffer.
         
             Specified by:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is` in
-                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format` in
+                class :class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         
             Parameters:
                 value (long): the long value to format
-                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer?is`): StringBuffer to append to
-                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition?is`): On input: an alignment field, if desired. On output: the offsets of the alignment field
+                buffer (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.StringBuffer`): StringBuffer to append to
+                position (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.FieldPosition`): On input: an alignment field, if desired. On output: the offsets of the alignment field
         
             Returns:
                 a reference to the appended buffer
         
             Also see:
-                :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.html?is`
+        
+                  - :meth:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat.format`
+        
         
         
         """
@@ -2205,8 +2263,8 @@ class ProperFractionFormat(FractionFormat):
                 :meth:`~org.hipparchus.fraction.FractionFormat.parse` in class :class:`~org.hipparchus.fraction.FractionFormat`
         
             Parameters:
-                source (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
-                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/ouput parsing parameter.
+                source (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
+                pos (:class:`~org.hipparchus.fraction.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/ouput parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.fraction.Fraction` object.

@@ -5,7 +5,6 @@ if sys.version_info >= (3, 8):
 else:
     from typing_extensions import Protocol
 
-import java.io
 import java.util
 import jpype
 import org.hipparchus
@@ -194,12 +193,6 @@ class ExtendedEllipsoid(org.orekit.bodies.OneAxisEllipsoid):
         ...
     @typing.overload
     def convertLos(self, geodeticPoint: org.orekit.bodies.GeodeticPoint, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-    _pointAtAltitude_0__T = typing.TypeVar('_pointAtAltitude_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def pointAtAltitude(self, fieldLine: org.hipparchus.geometry.euclidean.threed.FieldLine[_pointAtAltitude_0__T], t: _pointAtAltitude_0__T, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_pointAtAltitude_0__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pointAtAltitude_0__T]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_pointAtAltitude_0__T]: ...
-    @typing.overload
-    def pointAtAltitude(self, line: org.hipparchus.geometry.euclidean.threed.Line, double: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-    @typing.overload
     def pointAtAltitude(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get point at some altitude along a pixel line of sight.
@@ -300,7 +293,7 @@ class ExtendedEllipsoid(org.orekit.bodies.OneAxisEllipsoid):
     @typing.overload
     def transform(self, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_transform_2__T], frame: org.orekit.frames.Frame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_transform_2__T]) -> org.orekit.bodies.FieldGeodeticPoint[_transform_2__T]: ...
     @typing.overload
-    def transform(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.bodies.FieldGeodeticPoint[org.hipparchus.analysis.differentiation.UnivariateDerivative2]: ...
+    def transform(self, pVCoordinates: org.orekit.utils.PVCoordinates, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.bodies.FieldGeodeticPoint[org.hipparchus.analysis.differentiation.DerivativeStructure]: ...
     @typing.overload
     def transform(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.bodies.GeodeticPoint: ...
     @typing.overload
@@ -444,134 +437,6 @@ class Selector:
         """
         ...
 
-class SpacecraftToObservedBody(java.io.Serializable):
-    """
-    public class SpacecraftToObservedBody extends :class:`~org.orekit.rugged.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.rugged.utils.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
-    
-        Provider for observation transforms.
-    
-        Also see:
-            :meth:`~serialized`
-    """
-    @typing.overload
-    def __init__(self, frame: org.orekit.frames.Frame, frame2: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, double: float, double2: float, list: java.util.List[org.orekit.utils.TimeStampedPVCoordinates], int: int, cartesianDerivativesFilter: org.orekit.utils.CartesianDerivativesFilter, list2: java.util.List[org.orekit.utils.TimeStampedAngularCoordinates], int2: int, angularDerivativesFilter: org.orekit.utils.AngularDerivativesFilter): ...
-    @typing.overload
-    def __init__(self, frame: org.orekit.frames.Frame, frame2: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, double: float, double2: float, list: java.util.List[org.orekit.frames.Transform], list2: java.util.List[org.orekit.frames.Transform]): ...
-    def getBodyFrame(self) -> org.orekit.frames.Frame:
-        """
-            Get the body frame.
-        
-            Returns:
-                body frame
-        
-        
-        """
-        ...
-    def getBodyToInertial(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.frames.Transform:
-        """
-            Get transform from observed body frame to inertial frame.
-        
-            Parameters:
-                date (org.orekit.time.AbsoluteDate): date of the transform
-        
-            Returns:
-                transform from observed body frame to inertial frame
-        
-        
-        """
-        ...
-    def getInertialFrame(self) -> org.orekit.frames.Frame:
-        """
-            Get the inertial frame.
-        
-            Returns:
-                inertial frame
-        
-        
-        """
-        ...
-    def getInertialToBody(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.frames.Transform:
-        """
-            Get transform from inertial frame to observed body frame.
-        
-            Parameters:
-                date (org.orekit.time.AbsoluteDate): date of the transform
-        
-            Returns:
-                transform from inertial frame to observed body frame
-        
-        
-        """
-        ...
-    def getMaxDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Get the end of search time span.
-        
-            Returns:
-                end of search time span
-        
-        
-        """
-        ...
-    def getMinDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Get the start of search time span.
-        
-            Returns:
-                start of search time span
-        
-        
-        """
-        ...
-    def getOvershootTolerance(self) -> float:
-        """
-            Get the tolerance in seconds allowed for :meth:`~org.orekit.rugged.utils.SpacecraftToObservedBody.getMinDate` and
-            :meth:`~org.orekit.rugged.utils.SpacecraftToObservedBody.getMaxDate` overshooting.
-        
-            Returns:
-                tolerance in seconds allowed for :meth:`~org.orekit.rugged.utils.SpacecraftToObservedBody.getMinDate` and
-                :meth:`~org.orekit.rugged.utils.SpacecraftToObservedBody.getMaxDate` overshooting
-        
-        
-        """
-        ...
-    def getScToInertial(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.frames.Transform:
-        """
-            Get transform from spacecraft to inertial frame.
-        
-            Parameters:
-                date (org.orekit.time.AbsoluteDate): date of the transform
-        
-            Returns:
-                transform from spacecraft to inertial frame
-        
-        
-        """
-        ...
-    def getTStep(self) -> float:
-        """
-            Get the step to use for inertial frame to body frame transforms cache computations.
-        
-            Returns:
-                step to use for inertial frame to body frame transforms cache computations
-        
-        
-        """
-        ...
-    def isInRange(self, absoluteDate: org.orekit.time.AbsoluteDate) -> bool:
-        """
-            Check if a date is in the supported range.
-        
-            Parameters:
-                date (org.orekit.time.AbsoluteDate): date to check
-        
-            Returns:
-                true if date is in the supported range
-        
-        
-        """
-        ...
-
 class DSGenerator(DerivativeGenerator[org.hipparchus.analysis.differentiation.DerivativeStructure]):
     """
     public interface DSGenerator extends :class:`~org.orekit.rugged.utils.DerivativeGenerator`<org.hipparchus.analysis.differentiation.DerivativeStructure>
@@ -683,4 +548,3 @@ class __module_protocol__(Protocol):
     NormalizedGeodeticPoint: typing.Type[NormalizedGeodeticPoint]
     RoughVisibilityEstimator: typing.Type[RoughVisibilityEstimator]
     Selector: typing.Type[Selector]
-    SpacecraftToObservedBody: typing.Type[SpacecraftToObservedBody]

@@ -13,7 +13,7 @@ import typing
 
 class CopolarC:
     """
-    public class CopolarC extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classCopolarC extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Copolar trio with pole at point c in Glaisher’s Notation.
     
@@ -56,7 +56,7 @@ class CopolarC:
 
 class CopolarD:
     """
-    public class CopolarD extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classCopolarD extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Copolar trio with pole at point d in Glaisher’s Notation.
     
@@ -99,7 +99,7 @@ class CopolarD:
 
 class CopolarN:
     """
-    public class CopolarN extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classCopolarN extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Copolar trio with pole at point n in Glaisher’s Notation.
     
@@ -142,7 +142,7 @@ class CopolarN:
 
 class CopolarS:
     """
-    public class CopolarS extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classCopolarS extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Copolar trio with pole at point s in Glaisher’s Notation.
     
@@ -186,7 +186,7 @@ class CopolarS:
 _FieldCopolarC__T = typing.TypeVar('_FieldCopolarC__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCopolarC(typing.Generic[_FieldCopolarC__T]):
     """
-    public class FieldCopolarC<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldCopolarC<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Copolar trio with pole at point c in Glaisher’s Notation.
     
@@ -230,7 +230,7 @@ class FieldCopolarC(typing.Generic[_FieldCopolarC__T]):
 _FieldCopolarD__T = typing.TypeVar('_FieldCopolarD__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCopolarD(typing.Generic[_FieldCopolarD__T]):
     """
-    public class FieldCopolarD<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldCopolarD<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Copolar trio with pole at point d in Glaisher’s Notation.
     
@@ -274,7 +274,7 @@ class FieldCopolarD(typing.Generic[_FieldCopolarD__T]):
 _FieldCopolarN__T = typing.TypeVar('_FieldCopolarN__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCopolarN(typing.Generic[_FieldCopolarN__T]):
     """
-    public class FieldCopolarN<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldCopolarN<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Copolar trio with pole at point n in Glaisher’s Notation.
     
@@ -318,7 +318,7 @@ class FieldCopolarN(typing.Generic[_FieldCopolarN__T]):
 _FieldCopolarS__T = typing.TypeVar('_FieldCopolarS__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCopolarS(typing.Generic[_FieldCopolarS__T]):
     """
-    public class FieldCopolarS<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldCopolarS<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Copolar trio with pole at point s in Glaisher’s Notation.
     
@@ -362,7 +362,7 @@ class FieldCopolarS(typing.Generic[_FieldCopolarS__T]):
 _FieldJacobiElliptic__T = typing.TypeVar('_FieldJacobiElliptic__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldJacobiElliptic(typing.Generic[_FieldJacobiElliptic__T]):
     """
-    public abstract class FieldJacobiElliptic<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract classFieldJacobiElliptic<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Computation of Jacobi elliptic functions. The Jacobi elliptic functions are related to elliptic integrals.
     
@@ -759,7 +759,7 @@ class FieldJacobiElliptic(typing.Generic[_FieldJacobiElliptic__T]):
 _FieldJacobiTheta__T = typing.TypeVar('_FieldJacobiTheta__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldJacobiTheta(typing.Generic[_FieldJacobiTheta__T]):
     """
-    public class FieldJacobiTheta<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldJacobiTheta<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Algorithm computing Jacobi theta functions.
     
@@ -782,7 +782,7 @@ class FieldJacobiTheta(typing.Generic[_FieldJacobiTheta__T]):
 _FieldTheta__T = typing.TypeVar('_FieldTheta__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldTheta(typing.Generic[_FieldTheta__T]):
     """
-    public class FieldTheta<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldTheta<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Values of :class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiTheta` functions.
     
@@ -792,7 +792,8 @@ class FieldTheta(typing.Generic[_FieldTheta__T]):
             2.0
     
         Also see:
-            :class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiTheta`
+    
+              - :class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiTheta`
     """
     def theta1(self) -> _FieldTheta__T:
         """
@@ -837,7 +838,7 @@ class FieldTheta(typing.Generic[_FieldTheta__T]):
 
 class JacobiElliptic:
     """
-    public abstract class JacobiElliptic extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public abstract classJacobiElliptic extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Algorithm computing Jacobi elliptic functions.
     
@@ -1105,7 +1106,7 @@ class JacobiElliptic:
 
 class JacobiEllipticBuilder:
     """
-    public class JacobiEllipticBuilder extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classJacobiEllipticBuilder extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Builder for algorithms compmuting Jacobi elliptic functions.
     
@@ -1132,7 +1133,7 @@ class JacobiEllipticBuilder:
             Returns:
                 selected algorithm
         
-        public static :class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`<:class:`~org.hipparchus.complex.Complex`> build (:class:`~org.hipparchus.complex.Complex` m)
+        public static :class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`<:class:`~org.hipparchus.complex.Complex`> build(:class:`~org.hipparchus.complex.Complex` m)
         
             Build an algorithm for computing Jacobi elliptic functions.
         
@@ -1142,7 +1143,7 @@ class JacobiEllipticBuilder:
             Returns:
                 selected algorithm
         
-        public static <T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> :class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`<:class:`~org.hipparchus.complex.FieldComplex`<T>> build (:class:`~org.hipparchus.complex.FieldComplex`<T> m)
+        public static <T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> :class:`~org.hipparchus.special.elliptic.jacobi.FieldJacobiElliptic`<:class:`~org.hipparchus.complex.FieldComplex`<T>> build(:class:`~org.hipparchus.complex.FieldComplex`<T> m)
         
             Build an algorithm for computing Jacobi elliptic functions.
         
@@ -1178,7 +1179,7 @@ class JacobiEllipticBuilder:
 
 class JacobiTheta:
     """
-    public class JacobiTheta extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classJacobiTheta extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Algorithm computing Jacobi theta functions.
     
@@ -1212,7 +1213,7 @@ class JacobiTheta:
 
 class Theta:
     """
-    public class Theta extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classTheta extends :class:`~org.hipparchus.special.elliptic.jacobi.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Values of :class:`~org.hipparchus.special.elliptic.jacobi.JacobiTheta` functions.
     
@@ -1222,7 +1223,8 @@ class Theta:
             2.0
     
         Also see:
-            :class:`~org.hipparchus.special.elliptic.jacobi.JacobiTheta`
+    
+              - :class:`~org.hipparchus.special.elliptic.jacobi.JacobiTheta`
     """
     def theta1(self) -> org.hipparchus.complex.Complex:
         """

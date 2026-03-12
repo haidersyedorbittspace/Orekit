@@ -12,7 +12,6 @@ import org.orekit.attitudes
 import org.orekit.bodies
 import org.orekit.data
 import org.orekit.frames
-import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.analytical
 import org.orekit.time
@@ -235,12 +234,12 @@ class EphemerisSegmentPropagator(org.orekit.propagation.analytical.AbstractAnaly
         ...
     def getMaxDate(self) -> org.orekit.time.AbsoluteDate:
         """
-            Description copied from interface: :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMaxDate`
+            Description copied from interface: :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate`
             Get the last date of the range.
         
             Specified by:
-                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMaxDate` in
-                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
+                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate` in
+                interface :class:`~org.orekit.propagation.BoundedPropagator`
         
             Returns:
                 the last date of the range
@@ -250,12 +249,12 @@ class EphemerisSegmentPropagator(org.orekit.propagation.analytical.AbstractAnaly
         ...
     def getMinDate(self) -> org.orekit.time.AbsoluteDate:
         """
-            Description copied from interface: :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMinDate`
+            Description copied from interface: :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate`
             Get the first date of the range.
         
             Specified by:
-                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMinDate` in
-                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
+                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate` in
+                interface :class:`~org.orekit.propagation.BoundedPropagator`
         
             Returns:
                 the first date of the range
@@ -303,46 +302,6 @@ class EphemerisSegmentPropagator(org.orekit.propagation.analytical.AbstractAnaly
         
             Returns:
                 position of the body (m and)
-        
-        
-        """
-        ...
-    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.Propagator.getVelocity`
-            Get the velocity of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.Propagator.getVelocity` in interface :class:`~org.orekit.propagation.Propagator`
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
-        
-            Returns:
-                velocity of the body (m/s)
-        
-        
-        """
-        ...
-    def propagateOrbit(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.orbits.Orbit:
-        """
-            Description copied from class: :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit`
-            Extrapolate an orbit up to a specific target date.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit` in
-                class :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): target date for the orbit
-        
-            Returns:
-                extrapolated parameters
         
         
         """

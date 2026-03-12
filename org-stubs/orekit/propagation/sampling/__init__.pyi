@@ -22,9 +22,8 @@ class FieldOrekitFixedStepHandler(typing.Generic[_FieldOrekitFixedStepHandler__T
     
         This interface is a space-dynamics aware fixed size step handler.
     
-        It mirrors the :code:`FixedStepHandler` interface from
-        :class:`~org.orekit.propagation.sampling.https:.commons.apache.org.proper.commons` but provides a space-dynamics
-        interface to the methods.
+        It mirrors the :code:`FixedStepHandler` interface from `commons-math <http://commons.apache.org/math/>` but provides a
+        space-dynamics interface to the methods.
     """
     def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldOrekitFixedStepHandler__T]) -> None: ...
     def handleStep(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldOrekitFixedStepHandler__T]) -> None: ...
@@ -37,9 +36,8 @@ class FieldOrekitStepHandler(typing.Generic[_FieldOrekitStepHandler__T]):
     
         This interface is a space-dynamics aware step handler.
     
-        It mirrors the :code:`StepHandler` interface from
-        :class:`~org.orekit.propagation.sampling.https:.commons.apache.org.proper.commons` but provides a space-dynamics
-        interface to the methods.
+        It mirrors the :code:`StepHandler` interface from ` commons-math <http://commons.apache.org/math/>` but provides a
+        space-dynamics interface to the methods.
     """
     def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldOrekitStepHandler__T]) -> None: ...
     def handleStep(self, fieldOrekitStepInterpolator: 'FieldOrekitStepInterpolator'[_FieldOrekitStepHandler__T]) -> None: ...
@@ -52,9 +50,8 @@ class FieldOrekitStepInterpolator(org.orekit.utils.FieldPVCoordinatesProvider[_F
     
         This interface is a space-dynamics aware step interpolator.
     
-        It mirrors the :code:`StepInterpolator` interface from
-        :class:`~org.orekit.propagation.sampling.https:.commons.apache.org.proper.commons` but provides a space-dynamics
-        interface to the methods.
+        It mirrors the :code:`StepInterpolator` interface from ` commons-math <http://commons.apache.org/math/>` but provides a
+        space-dynamics interface to the methods.
     """
     def getCurrentState(self) -> org.orekit.propagation.FieldSpacecraftState[_FieldOrekitStepInterpolator__T]: ...
     def getInterpolatedState(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldOrekitStepInterpolator__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldOrekitStepInterpolator__T]: ...
@@ -340,9 +337,8 @@ class FieldOrekitStepNormalizer(FieldOrekitStepHandler[_FieldOrekitStepNormalize
         This class wraps an object implementing :class:`~org.orekit.propagation.sampling.OrekitFixedStepHandler` into a
         :class:`~org.orekit.propagation.sampling.OrekitStepHandler`.
     
-        It mirrors the :code:`StepNormalizer` interface from
-        :class:`~org.orekit.propagation.sampling.https:.commons.apache.org.proper.commons` but provides a space-dynamics
-        interface to the methods.
+        It mirrors the :code:`StepNormalizer` interface from `commons-math <http://commons.apache.org/math/>` but provides a
+        space-dynamics interface to the methods.
     """
     def __init__(self, t: _FieldOrekitStepNormalizer__T, fieldOrekitFixedStepHandler: typing.Union[FieldOrekitFixedStepHandler[_FieldOrekitStepNormalizer__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement]], None]]): ...
     def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldOrekitStepNormalizer__T]) -> None: ...
@@ -369,53 +365,6 @@ class FieldOrekitStepNormalizer(FieldOrekitStepHandler[_FieldOrekitStepNormalize
         
             Returns:
                 always true
-        
-        
-        """
-        ...
-
-_FieldPropagationStepRecorder__T = typing.TypeVar('_FieldPropagationStepRecorder__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldPropagationStepRecorder(FieldOrekitStepHandler[_FieldPropagationStepRecorder__T], typing.Generic[_FieldPropagationStepRecorder__T]):
-    """
-    public class FieldPropagationStepRecorder<T extends :class:`~org.orekit.propagation.sampling.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.FieldOrekitStepHandler`<T>
-    
-        Step handler recording states. Automatically clears them at start of propagation.
-    
-        Since:
-            13.0
-    
-        Also see:
-            :class:`~org.orekit.propagation.sampling.PropagationStepRecorder`
-    """
-    @typing.overload
-    def __init__(self): ...
-    @typing.overload
-    def __init__(self, boolean: bool): ...
-    def copyStates(self) -> java.util.List[org.orekit.propagation.FieldSpacecraftState[_FieldPropagationStepRecorder__T]]: ...
-    def handleStep(self, fieldOrekitStepInterpolator: FieldOrekitStepInterpolator[_FieldPropagationStepRecorder__T]) -> None: ...
-    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldPropagationStepRecorder__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldPropagationStepRecorder__T]) -> None: ...
-    def isResetAutomatically(self) -> bool:
-        """
-            Getter for resetting flag.
-        
-            Returns:
-                flag
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
-    def setResetAutomatically(self, boolean: bool) -> None:
-        """
-            Setter for resetting flag.
-        
-            Parameters:
-                resetAutomatically (boolean): flag
-        
-            Since:
-                13.1
         
         
         """
@@ -585,81 +534,6 @@ class OrekitStepNormalizer(OrekitStepHandler):
         """
         ...
 
-class PropagationStepRecorder(OrekitStepHandler):
-    """
-    public class PropagationStepRecorder extends :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
-    
-        Step handler recording states. Automatically clears them at start of propagation.
-    
-        Since:
-            13.0
-    """
-    @typing.overload
-    def __init__(self): ...
-    @typing.overload
-    def __init__(self, boolean: bool): ...
-    def copyStates(self) -> java.util.List[org.orekit.propagation.SpacecraftState]: ...
-    def handleStep(self, orekitStepInterpolator: OrekitStepInterpolator) -> None:
-        """
-            Handle the current step.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.handleStep` in
-                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
-        
-            Parameters:
-                interpolator (:class:`~org.orekit.propagation.sampling.OrekitStepInterpolator`): interpolator set up for the current step
-        
-        
-        """
-        ...
-    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Initialize step handler at the start of a propagation.
-        
-            This method is called once at the start of the propagation. It may be used by the step handler to initialize some
-            internal data if needed.
-        
-            The default method does nothing
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.sampling.OrekitStepHandler.init` in
-                interface :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
-        
-            Parameters:
-                s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
-                t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
-        
-        
-        """
-        ...
-    def isResetAutomatically(self) -> bool:
-        """
-            Getter for resetting flag.
-        
-            Returns:
-                flag
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
-    def setResetAutomatically(self, boolean: bool) -> None:
-        """
-            Setter for resetting flag.
-        
-            Parameters:
-                resetAutomatically (boolean): flag
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
-
 class StepHandlerMultiplexer(OrekitStepHandler):
     """
     public class StepHandlerMultiplexer extends :class:`~org.orekit.propagation.sampling.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.sampling.OrekitStepHandler`
@@ -810,7 +684,6 @@ class __module_protocol__(Protocol):
     FieldOrekitStepHandler: typing.Type[FieldOrekitStepHandler]
     FieldOrekitStepInterpolator: typing.Type[FieldOrekitStepInterpolator]
     FieldOrekitStepNormalizer: typing.Type[FieldOrekitStepNormalizer]
-    FieldPropagationStepRecorder: typing.Type[FieldPropagationStepRecorder]
     FieldStepHandlerMultiplexer: typing.Type[FieldStepHandlerMultiplexer]
     MultiSatFixedStepHandler: typing.Type[MultiSatFixedStepHandler]
     MultiSatStepHandler: typing.Type[MultiSatStepHandler]
@@ -819,5 +692,4 @@ class __module_protocol__(Protocol):
     OrekitStepHandler: typing.Type[OrekitStepHandler]
     OrekitStepInterpolator: typing.Type[OrekitStepInterpolator]
     OrekitStepNormalizer: typing.Type[OrekitStepNormalizer]
-    PropagationStepRecorder: typing.Type[PropagationStepRecorder]
     StepHandlerMultiplexer: typing.Type[StepHandlerMultiplexer]

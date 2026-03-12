@@ -228,113 +228,6 @@ class LineSensor:
         """
         ...
 
-class SensorMeanPlaneCrossing:
-    """
-    public class SensorMeanPlaneCrossing extends :class:`~org.orekit.rugged.linesensor.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Class dedicated to find when ground point crosses mean sensor plane.
-    
-        This class is used in the first stage of inverse location.
-    """
-    @typing.overload
-    def __init__(self, lineSensor: LineSensor, spacecraftToObservedBody: org.orekit.rugged.utils.SpacecraftToObservedBody, int: int, int2: int, boolean: bool, boolean2: bool, int3: int, double: float): ...
-    @typing.overload
-    def __init__(self, lineSensor: LineSensor, spacecraftToObservedBody: org.orekit.rugged.utils.SpacecraftToObservedBody, int: int, int2: int, boolean: bool, boolean2: bool, int3: int, double: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, stream: java.util.stream.Stream['SensorMeanPlaneCrossing.CrossingResult']): ...
-    def find(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> 'SensorMeanPlaneCrossing.CrossingResult':
-        """
-            Find mean plane crossing.
-        
-            Parameters:
-                target (org.hipparchus.geometry.euclidean.threed.Vector3D): target ground point
-        
-            Returns:
-                line number and target direction at mean plane crossing, or null if search interval does not bracket a solution
-        
-        
-        """
-        ...
-    def getAccuracy(self) -> float:
-        """
-            Get the accuracy to use for finding crossing line number.
-        
-            Returns:
-                accuracy to use for finding crossing line number
-        
-        
-        """
-        ...
-    def getCachedResults(self) -> java.util.stream.Stream['SensorMeanPlaneCrossing.CrossingResult']: ...
-    def getMaxEval(self) -> int:
-        """
-            Get the maximum number of evaluations.
-        
-            Returns:
-                maximum number of evaluations
-        
-        
-        """
-        ...
-    def getMaxLine(self) -> int:
-        """
-            Get the maximum line number in the search interval.
-        
-            Returns:
-                maximum line number in the search interval
-        
-        
-        """
-        ...
-    def getMeanPlaneNormal(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the mean plane normal.
-        
-            The normal is oriented such traversing pixels in increasing indices order corresponds is consistent with trigonometric
-            order (i.e. counterclockwise).
-        
-            Returns:
-                mean plane normal
-        
-        
-        """
-        ...
-    def getMinLine(self) -> int:
-        """
-            Get the minimum line number in the search interval.
-        
-            Returns:
-                minimum line number in the search interval
-        
-        
-        """
-        ...
-    def getScToBody(self) -> org.orekit.rugged.utils.SpacecraftToObservedBody:
-        """
-            Get converter between spacecraft and body.
-        
-            Returns:
-                converter between spacecraft and body
-        
-        
-        """
-        ...
-    def getSensor(self) -> LineSensor:
-        """
-            Get the underlying sensor.
-        
-            Returns:
-                underlying sensor
-        
-        
-        """
-        ...
-    class CrossingResult:
-        def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, double: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D3: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
-        def getDate(self) -> org.orekit.time.AbsoluteDate: ...
-        def getLine(self) -> float: ...
-        def getTarget(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-        def getTargetDirection(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-        def getTargetDirectionDerivative(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-
 class SensorPixel(java.io.Serializable):
     """
     public class SensorPixel extends :class:`~org.orekit.rugged.linesensor.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.rugged.linesensor.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
@@ -459,6 +352,5 @@ class __module_protocol__(Protocol):
     LineDatation: typing.Type[LineDatation]
     LineSensor: typing.Type[LineSensor]
     LinearLineDatation: typing.Type[LinearLineDatation]
-    SensorMeanPlaneCrossing: typing.Type[SensorMeanPlaneCrossing]
     SensorPixel: typing.Type[SensorPixel]
     SensorPixelCrossing: typing.Type[SensorPixelCrossing]

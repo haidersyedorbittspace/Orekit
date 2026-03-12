@@ -6,6 +6,7 @@ else:
     from typing_extensions import Protocol
 
 import java.util
+import java.util.stream
 import jpype
 import org.hipparchus
 import org.hipparchus.geometry.euclidean.threed
@@ -14,6 +15,7 @@ import org.orekit.forces
 import org.orekit.forces.gravity.potential
 import org.orekit.frames
 import org.orekit.propagation
+import org.orekit.propagation.events
 import org.orekit.propagation.numerical
 import org.orekit.time
 import org.orekit.utils
@@ -46,8 +48,8 @@ class AbstractBodyAttraction(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
@@ -138,13 +140,13 @@ class DeSitterRelativity(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
         ...
-    def getEarth(self) -> org.orekit.utils.ExtendedPositionProvider:
+    def getEarth(self) -> org.orekit.bodies.CelestialBody:
         """
             Get the Earth model used to compute De Sitter effect.
         
@@ -233,8 +235,8 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.ForceModel, org.orekit
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
@@ -285,8 +287,6 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.ForceModel, org.orekit
         """
             Compute the gradient of the non-central part of the gravity field.
         
-            If U represents the non-central part of the gravity field, this method returns the negative gradient of U (-grad(U)).
-        
             Parameters:
                 date (:class:`~org.orekit.time.AbsoluteDate`): current date
                 position (:class:`~org.orekit.forces.gravity.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): position at which gravity field is desired in body frame
@@ -301,8 +301,6 @@ class HolmesFeatherstoneAttractionModel(org.orekit.forces.ForceModel, org.orekit
     def gradient(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_gradient_1__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_gradient_1__T], t: _gradient_1__T) -> typing.MutableSequence[_gradient_1__T]:
         """
             Compute the gradient of the non-central part of the gravity field.
-        
-            If U represents the non-central part of the gravity field, this method returns the negative gradient of U (-grad(U)).
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
@@ -444,8 +442,8 @@ class J2OnlyPerturbation(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
@@ -571,8 +569,8 @@ class LenseThirringRelativity(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
@@ -674,8 +672,8 @@ class NewtonianAttraction(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
@@ -711,9 +709,9 @@ class NewtonianAttraction(org.orekit.forces.ForceModel):
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
 
-class OceanTides(org.orekit.forces.ForceModelModifier):
+class OceanTides(org.orekit.forces.ForceModel):
     """
-    public class OceanTides extends :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.ForceModelModifier`
+    public class OceanTides extends :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.ForceModel`
     
         Ocean tides force model.
     
@@ -748,21 +746,67 @@ class OceanTides(org.orekit.forces.ForceModelModifier):
     def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, boolean: bool, double3: float, int: int, int2: int, int3: int, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, gravityFields: org.orekit.forces.gravity.potential.GravityFields): ...
     @typing.overload
     def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, int: int, int2: int, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale): ...
-    def getUnderlyingModel(self) -> org.orekit.forces.ForceModel:
+    _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
         """
-            Description copied from interface: :meth:`~org.orekit.forces.ForceModelModifier.getUnderlyingModel`
-            Get the underlying force model.
+            Compute acceleration.
         
             Specified by:
-                :meth:`~org.orekit.forces.ForceModelModifier.getUnderlyingModel` in
-                interface :class:`~org.orekit.forces.ForceModelModifier`
+                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current state information: date, kinematics, attitude
+                parameters (T[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
-                underlying model
+                acceleration in same frame as state
         
         
         """
         ...
+    @typing.overload
+    def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Compute acceleration.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
+                parameters (double[]): values of the force model parameters at state date, only 1 value for each parameterDriver
+        
+            Returns:
+                acceleration in same frame as state
+        
+        """
+        ...
+    def dependsOnPositionOnly(self) -> bool:
+        """
+            Check if force model depends on position only at a given, fixed date.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Returns:
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
+        
+        
+        """
+        ...
+    @typing.overload
+    def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    @typing.overload
+    def getEventDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    _getFieldEventDetectors_0__T = typing.TypeVar('_getFieldEventDetectors_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _getFieldEventDetectors_1__T = typing.TypeVar('_getFieldEventDetectors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_0__T], list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_0__T]]: ...
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_1__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_1__T]]: ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
 
 class Relativity(org.orekit.forces.ForceModel):
     """
@@ -822,17 +866,17 @@ class Relativity(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
         ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
 
-class SolidTides(org.orekit.forces.ForceModelModifier):
+class SolidTides(org.orekit.forces.ForceModel):
     """
-    public class SolidTides extends :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.ForceModelModifier`
+    public class SolidTides extends :class:`~org.orekit.forces.gravity.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.ForceModel`
     
         Solid tides force model.
     
@@ -865,21 +909,67 @@ class SolidTides(org.orekit.forces.ForceModelModifier):
     def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, boolean: bool, double3: float, int: int, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, *celestialBody: org.orekit.bodies.CelestialBody): ...
     @typing.overload
     def __init__(self, frame: org.orekit.frames.Frame, double: float, double2: float, tideSystem: org.orekit.forces.gravity.potential.TideSystem, iERSConventions: org.orekit.utils.IERSConventions, uT1Scale: org.orekit.time.UT1Scale, *celestialBody: org.orekit.bodies.CelestialBody): ...
-    def getUnderlyingModel(self) -> org.orekit.forces.ForceModel:
+    _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
         """
-            Description copied from interface: :meth:`~org.orekit.forces.ForceModelModifier.getUnderlyingModel`
-            Get the underlying force model.
+            Compute acceleration.
         
             Specified by:
-                :meth:`~org.orekit.forces.ForceModelModifier.getUnderlyingModel` in
-                interface :class:`~org.orekit.forces.ForceModelModifier`
+                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> s): current state information: date, kinematics, attitude
+                parameters (T[]): values of the force model parameters at state date, only 1 value for each parameterDriver
         
             Returns:
-                underlying model
+                acceleration in same frame as state
         
         
         """
         ...
+    @typing.overload
+    def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Compute acceleration.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.acceleration` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
+                parameters (double[]): values of the force model parameters at state date, only 1 value for each parameterDriver
+        
+            Returns:
+                acceleration in same frame as state
+        
+        """
+        ...
+    def dependsOnPositionOnly(self) -> bool:
+        """
+            Check if force model depends on position only at a given, fixed date.
+        
+            Specified by:
+                :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
+        
+            Returns:
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
+        
+        
+        """
+        ...
+    @typing.overload
+    def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    @typing.overload
+    def getEventDetectors(self) -> java.util.stream.Stream[org.orekit.propagation.events.EventDetector]: ...
+    _getFieldEventDetectors_0__T = typing.TypeVar('_getFieldEventDetectors_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _getFieldEventDetectors_1__T = typing.TypeVar('_getFieldEventDetectors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_0__T], list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_0__T]]: ...
+    @typing.overload
+    def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_1__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_1__T]]: ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
 
 class SingleBodyAbsoluteAttraction(AbstractBodyAttraction):
     """
@@ -912,10 +1002,7 @@ class SingleBodyAbsoluteAttraction(AbstractBodyAttraction):
         Also see:
             :class:`~org.orekit.forces.inertia.InertialForces`
     """
-    @typing.overload
     def __init__(self, celestialBody: org.orekit.bodies.CelestialBody): ...
-    @typing.overload
-    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], string: str, double: float): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
@@ -953,10 +1040,7 @@ class SingleBodyRelativeAttraction(AbstractBodyAttraction):
     
         Body attraction force model computed as relative acceleration towards frame center.
     """
-    @typing.overload
     def __init__(self, celestialBody: org.orekit.bodies.CelestialBody): ...
-    @typing.overload
-    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], string: str, double: float): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
@@ -994,10 +1078,7 @@ class ThirdBodyAttraction(AbstractBodyAttraction):
     
         Third body attraction force model.
     """
-    @typing.overload
     def __init__(self, celestialBody: org.orekit.bodies.CelestialBody): ...
-    @typing.overload
-    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], string: str, double: float): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:

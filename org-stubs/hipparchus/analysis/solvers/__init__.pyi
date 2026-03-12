@@ -18,7 +18,7 @@ import typing
 
 class AllowedSolution(java.lang.Enum['AllowedSolution']):
     """
-    public enum AllowedSolution extends :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.analysis.solvers.AllowedSolution`>
+    public enumAllowedSolution extends :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.analysis.solvers.AllowedSolution`>
     
         The kinds of solutions that a :class:`~org.hipparchus.analysis.solvers.BracketedUnivariateSolver` may accept as
         solutions. This basically controls whether or not under-approximations and over-approximations are allowed.
@@ -30,7 +30,8 @@ class AllowedSolution(java.lang.Enum['AllowedSolution']):
         to guarantee that a solution is returned that lies on a specific side the solution.
     
         Also see:
-            :class:`~org.hipparchus.analysis.solvers.BracketedUnivariateSolver`
+    
+              - :class:`~org.hipparchus.analysis.solvers.BracketedUnivariateSolver`
     """
     ANY_SIDE: typing.ClassVar['AllowedSolution'] = ...
     LEFT_SIDE: typing.ClassVar['AllowedSolution'] = ...
@@ -49,14 +50,14 @@ class AllowedSolution(java.lang.Enum['AllowedSolution']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
         
         
         """
@@ -64,14 +65,7 @@ class AllowedSolution(java.lang.Enum['AllowedSolution']):
     @staticmethod
     def values() -> typing.MutableSequence['AllowedSolution']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            for (AllowedSolution c : AllowedSolution.values())
-                System.out.println(c);
-            
+            Returns an array containing the constants of this enum type, in the order they are declared.
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -83,7 +77,7 @@ class AllowedSolution(java.lang.Enum['AllowedSolution']):
 _BaseUnivariateSolver__F = typing.TypeVar('_BaseUnivariateSolver__F', bound=org.hipparchus.analysis.UnivariateFunction)  # <F>
 class BaseUnivariateSolver(typing.Generic[_BaseUnivariateSolver__F]):
     """
-    public interface BaseUnivariateSolver<F extends :class:`~org.hipparchus.analysis.UnivariateFunction`>
+    public interfaceBaseUnivariateSolver<F extends :class:`~org.hipparchus.analysis.UnivariateFunction`>
     
         Interface for (univariate real) rootfinding algorithms. Implementations will search for only one zero in the given
         interval. This class is not intended for use outside of the Hipparchus library, regular user should rely on more
@@ -92,8 +86,10 @@ class BaseUnivariateSolver(typing.Generic[_BaseUnivariateSolver__F]):
         :class:`~org.hipparchus.analysis.solvers.UnivariateDifferentiableSolver`.
     
         Also see:
-            :class:`~org.hipparchus.analysis.solvers.UnivariateSolver`, :class:`~org.hipparchus.analysis.solvers.PolynomialSolver`,
-            :class:`~org.hipparchus.analysis.solvers.UnivariateDifferentiableSolver`
+    
+              - :class:`~org.hipparchus.analysis.solvers.UnivariateSolver`
+              - :class:`~org.hipparchus.analysis.solvers.PolynomialSolver`
+              - :class:`~org.hipparchus.analysis.solvers.UnivariateDifferentiableSolver`
     """
     def getAbsoluteAccuracy(self) -> float:
         """
@@ -171,7 +167,7 @@ _BracketedRealFieldUnivariateSolver__Interval__T = typing.TypeVar('_BracketedRea
 _BracketedRealFieldUnivariateSolver__T = typing.TypeVar('_BracketedRealFieldUnivariateSolver__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class BracketedRealFieldUnivariateSolver(typing.Generic[_BracketedRealFieldUnivariateSolver__T]):
     """
-    public interface BracketedRealFieldUnivariateSolver<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>
+    public interfaceBracketedRealFieldUnivariateSolver<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>>
     
         Interface for :class:`~org.hipparchus.analysis.solvers.UnivariateSolver` that maintain a bracketed solution. There are
         several advantages to having such root-finding algorithms:
@@ -188,7 +184,8 @@ class BracketedRealFieldUnivariateSolver(typing.Generic[_BracketedRealFieldUniva
         :meth:`~org.hipparchus.analysis.solvers.AllowedSolution.ANY_SIDE` as default for the allowed solutions.
     
         Also see:
-            :class:`~org.hipparchus.analysis.solvers.AllowedSolution`
+    
+              - :class:`~org.hipparchus.analysis.solvers.AllowedSolution`
     """
     def getAbsoluteAccuracy(self) -> _BracketedRealFieldUnivariateSolver__T:
         """
@@ -265,7 +262,7 @@ class BracketedRealFieldUnivariateSolver(typing.Generic[_BracketedRealFieldUniva
 
 class UnivariateSolverUtils:
     """
-    public class UnivariateSolverUtils extends :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classUnivariateSolverUtils extends :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Utility routines for :class:`~org.hipparchus.analysis.solvers.UnivariateSolver` objects.
     """
@@ -341,7 +338,8 @@ class UnivariateSolverUtils:
 _BaseAbstractUnivariateSolver__F = typing.TypeVar('_BaseAbstractUnivariateSolver__F', bound=org.hipparchus.analysis.UnivariateFunction)  # <F>
 class BaseAbstractUnivariateSolver(BaseUnivariateSolver[_BaseAbstractUnivariateSolver__F], typing.Generic[_BaseAbstractUnivariateSolver__F]):
     """
-    public abstract class BaseAbstractUnivariateSolver<F extends :class:`~org.hipparchus.analysis.UnivariateFunction`> extends :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<F>
+    public abstract classBaseAbstractUnivariateSolver<F extends :class:`~org.hipparchus.analysis.UnivariateFunction`> extends :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<F>
     
         Provide a default implementation for several functions useful to generic solvers. The default values for relative and
         function tolerances are 1e-14 and 1e-15, respectively. It is however highly recommended to not rely on the default, but
@@ -459,7 +457,7 @@ class BaseAbstractUnivariateSolver(BaseUnivariateSolver[_BaseAbstractUnivariateS
             Returns:
                 a value where the function is zero.
         
-        public double solve (int maxEval, :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver` f, double startValue) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.MathIllegalStateException`
+        public double solve(int maxEval, :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver` f, double startValue) throws :class:`~org.hipparchus.exception.MathIllegalArgumentException`, :class:`~org.hipparchus.exception.MathIllegalStateException`
         
             Solve for a zero in the vicinity of :code:`startValue`.
         
@@ -490,7 +488,7 @@ class BaseAbstractUnivariateSolver(BaseUnivariateSolver[_BaseAbstractUnivariateS
 _BracketedUnivariateSolver__F = typing.TypeVar('_BracketedUnivariateSolver__F', bound=org.hipparchus.analysis.UnivariateFunction)  # <F>
 class BracketedUnivariateSolver(BaseUnivariateSolver[_BracketedUnivariateSolver__F], typing.Generic[_BracketedUnivariateSolver__F]):
     """
-    public interface BracketedUnivariateSolver<F extends :class:`~org.hipparchus.analysis.UnivariateFunction`> extends :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<F>
+    public interfaceBracketedUnivariateSolver<F extends :class:`~org.hipparchus.analysis.UnivariateFunction`>extends :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<F>
     
         Interface for :class:`~org.hipparchus.analysis.solvers.UnivariateSolver` that maintain a bracketed solution. There are
         several advantages to having such root-finding algorithms:
@@ -507,7 +505,8 @@ class BracketedUnivariateSolver(BaseUnivariateSolver[_BracketedUnivariateSolver_
         :meth:`~org.hipparchus.analysis.solvers.AllowedSolution.ANY_SIDE` as default for the allowed solutions.
     
         Also see:
-            :class:`~org.hipparchus.analysis.solvers.AllowedSolution`
+    
+              - :class:`~org.hipparchus.analysis.solvers.AllowedSolution`
     """
     @typing.overload
     def solve(self, int: int, f: _BracketedUnivariateSolver__F, double: float) -> float:
@@ -574,7 +573,8 @@ class BracketedUnivariateSolver(BaseUnivariateSolver[_BracketedUnivariateSolver_
 _FieldBracketingNthOrderBrentSolver__T = typing.TypeVar('_FieldBracketingNthOrderBrentSolver__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldBracketingNthOrderBrentSolver(BracketedRealFieldUnivariateSolver[_FieldBracketingNthOrderBrentSolver__T], typing.Generic[_FieldBracketingNthOrderBrentSolver__T]):
     """
-    public class FieldBracketingNthOrderBrentSolver<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.analysis.solvers.BracketedRealFieldUnivariateSolver`<T>
+    public classFieldBracketingNthOrderBrentSolver<T extends :class:`~org.hipparchus.CalculusFieldElement`<T>> extends :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.analysis.solvers.BracketedRealFieldUnivariateSolver`<T>
     
         This class implements a modification of the ` Brent algorithm <http://mathworld.wolfram.com/BrentsMethod.html>`.
     
@@ -680,7 +680,7 @@ class FieldBracketingNthOrderBrentSolver(BracketedRealFieldUnivariateSolver[_Fie
 
 class PolynomialSolver(BaseUnivariateSolver[org.hipparchus.analysis.polynomials.PolynomialFunction]):
     """
-    public interface PolynomialSolver extends :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<:class:`~org.hipparchus.analysis.polynomials.PolynomialFunction`>
+    public interfacePolynomialSolverextends :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<:class:`~org.hipparchus.analysis.polynomials.PolynomialFunction`>
     
         Interface for (polynomial) root-finding algorithms. Implementations will search for only one zero in the given interval.
     """
@@ -688,7 +688,7 @@ class PolynomialSolver(BaseUnivariateSolver[org.hipparchus.analysis.polynomials.
 
 class UnivariateDifferentiableSolver(BaseUnivariateSolver[org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction]):
     """
-    public interface UnivariateDifferentiableSolver extends :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`>
+    public interfaceUnivariateDifferentiableSolverextends :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`>
     
         Interface for (univariate real) rootfinding algorithms. Implementations will search for only one zero in the given
         interval.
@@ -697,7 +697,7 @@ class UnivariateDifferentiableSolver(BaseUnivariateSolver[org.hipparchus.analysi
 
 class UnivariateSolver(BaseUnivariateSolver[org.hipparchus.analysis.UnivariateFunction]):
     """
-    public interface UnivariateSolver extends :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<:class:`~org.hipparchus.analysis.UnivariateFunction`>
+    public interfaceUnivariateSolverextends :class:`~org.hipparchus.analysis.solvers.BaseUnivariateSolver`<:class:`~org.hipparchus.analysis.UnivariateFunction`>
     
         Interface for (univariate real) root-finding algorithms. Implementations will search for only one zero in the given
         interval.
@@ -706,7 +706,8 @@ class UnivariateSolver(BaseUnivariateSolver[org.hipparchus.analysis.UnivariateFu
 
 class AbstractPolynomialSolver(BaseAbstractUnivariateSolver[org.hipparchus.analysis.polynomials.PolynomialFunction], PolynomialSolver):
     """
-    public abstract class AbstractPolynomialSolver extends :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver`<:class:`~org.hipparchus.analysis.polynomials.PolynomialFunction`> implements :class:`~org.hipparchus.analysis.solvers.PolynomialSolver`
+    public abstract classAbstractPolynomialSolver extends :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver`<:class:`~org.hipparchus.analysis.polynomials.PolynomialFunction`>
+    implements :class:`~org.hipparchus.analysis.solvers.PolynomialSolver`
     
         Base class for solvers.
     """
@@ -714,7 +715,8 @@ class AbstractPolynomialSolver(BaseAbstractUnivariateSolver[org.hipparchus.analy
 
 class AbstractUnivariateDifferentiableSolver(BaseAbstractUnivariateSolver[org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction], UnivariateDifferentiableSolver):
     """
-    public abstract class AbstractUnivariateDifferentiableSolver extends :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`> implements :class:`~org.hipparchus.analysis.solvers.UnivariateDifferentiableSolver`
+    public abstract classAbstractUnivariateDifferentiableSolver extends :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver`<:class:`~org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunction`>
+    implements :class:`~org.hipparchus.analysis.solvers.UnivariateDifferentiableSolver`
     
         Provide a default implementation for several functions useful to generic solvers.
     """
@@ -722,7 +724,8 @@ class AbstractUnivariateDifferentiableSolver(BaseAbstractUnivariateSolver[org.hi
 
 class AbstractUnivariateSolver(BaseAbstractUnivariateSolver[org.hipparchus.analysis.UnivariateFunction], UnivariateSolver):
     """
-    public abstract class AbstractUnivariateSolver extends :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver`<:class:`~org.hipparchus.analysis.UnivariateFunction`> implements :class:`~org.hipparchus.analysis.solvers.UnivariateSolver`
+    public abstract classAbstractUnivariateSolver extends :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver`<:class:`~org.hipparchus.analysis.UnivariateFunction`>
+    implements :class:`~org.hipparchus.analysis.solvers.UnivariateSolver`
     
         Base class for solvers.
     """
@@ -730,7 +733,8 @@ class AbstractUnivariateSolver(BaseAbstractUnivariateSolver[org.hipparchus.analy
 
 class BaseSecantSolver(AbstractUnivariateSolver, BracketedUnivariateSolver[org.hipparchus.analysis.UnivariateFunction]):
     """
-    public abstract class BaseSecantSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver` implements :class:`~org.hipparchus.analysis.solvers.BracketedUnivariateSolver`<:class:`~org.hipparchus.analysis.UnivariateFunction`>
+    public abstract classBaseSecantSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
+    implements :class:`~org.hipparchus.analysis.solvers.BracketedUnivariateSolver`<:class:`~org.hipparchus.analysis.UnivariateFunction`>
     
         Base class for all bracketing *Secant*-based methods for root-finding (approximating a zero of a univariate real
         function).
@@ -826,7 +830,7 @@ class BaseSecantSolver(AbstractUnivariateSolver, BracketedUnivariateSolver[org.h
 
 class BisectionSolver(AbstractUnivariateSolver):
     """
-    public class BisectionSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
+    public classBisectionSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
     
         Implements the ` bisection algorithm <http://mathworld.wolfram.com/Bisection.html>` for finding zeros of univariate real
         functions.
@@ -842,7 +846,8 @@ class BisectionSolver(AbstractUnivariateSolver):
 
 class BracketingNthOrderBrentSolver(AbstractUnivariateSolver, BracketedUnivariateSolver[org.hipparchus.analysis.UnivariateFunction]):
     """
-    public class BracketingNthOrderBrentSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver` implements :class:`~org.hipparchus.analysis.solvers.BracketedUnivariateSolver`<:class:`~org.hipparchus.analysis.UnivariateFunction`>
+    public classBracketingNthOrderBrentSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
+    implements :class:`~org.hipparchus.analysis.solvers.BracketedUnivariateSolver`<:class:`~org.hipparchus.analysis.UnivariateFunction`>
     
         This class implements a modification of the ` Brent algorithm <http://mathworld.wolfram.com/BrentsMethod.html>`.
     
@@ -890,7 +895,7 @@ class BracketingNthOrderBrentSolver(AbstractUnivariateSolver, BracketedUnivariat
 
 class BrentSolver(AbstractUnivariateSolver):
     """
-    public class BrentSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
+    public classBrentSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
     
         This class implements the ` Brent algorithm <http://mathworld.wolfram.com/BrentsMethod.html>` for finding zeros of real
         univariate functions. The function should be continuous but not necessarily smooth. The :code:`solve` method returns a
@@ -903,7 +908,8 @@ class BrentSolver(AbstractUnivariateSolver):
             **Algorithms for Minimization Without Derivatives**, *Richard P. Brent*, Dover, 2002
     
         Also see:
-            :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver`
+    
+              - :class:`~org.hipparchus.analysis.solvers.BaseAbstractUnivariateSolver`
     """
     @typing.overload
     def __init__(self): ...
@@ -916,7 +922,7 @@ class BrentSolver(AbstractUnivariateSolver):
 
 class LaguerreSolver(AbstractPolynomialSolver):
     """
-    public class LaguerreSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractPolynomialSolver`
+    public classLaguerreSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractPolynomialSolver`
     
         Implements the ` Laguerre's Method <http://mathworld.wolfram.com/LaguerresMethod.html>` for root finding of real
         coefficient polynomials. For reference, see
@@ -941,7 +947,7 @@ class LaguerreSolver(AbstractPolynomialSolver):
 
 class MullerSolver(AbstractUnivariateSolver):
     """
-    public class MullerSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
+    public classMullerSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
     
         This class implements the ` Muller's Method <http://mathworld.wolfram.com/MullersMethod.html>` for root finding of real
         univariate functions. For reference, see **Elementary Numerical Analysis**, ISBN 0070124477, chapter 3.
@@ -960,7 +966,8 @@ class MullerSolver(AbstractUnivariateSolver):
         The formulas here use divided differences directly.
     
         Also see:
-            :class:`~org.hipparchus.analysis.solvers.MullerSolver2`
+    
+              - :class:`~org.hipparchus.analysis.solvers.MullerSolver2`
     """
     @typing.overload
     def __init__(self): ...
@@ -971,7 +978,7 @@ class MullerSolver(AbstractUnivariateSolver):
 
 class MullerSolver2(AbstractUnivariateSolver):
     """
-    public class MullerSolver2 extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
+    public classMullerSolver2 extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
     
         This class implements the ` Muller's Method <http://mathworld.wolfram.com/MullersMethod.html>` for root finding of real
         univariate functions. For reference, see **Elementary Numerical Analysis**, ISBN 0070124477, chapter 3.
@@ -989,7 +996,8 @@ class MullerSolver2(AbstractUnivariateSolver):
         The formulas here do not use divided differences directly.
     
         Also see:
-            :class:`~org.hipparchus.analysis.solvers.MullerSolver`
+    
+              - :class:`~org.hipparchus.analysis.solvers.MullerSolver`
     """
     @typing.overload
     def __init__(self): ...
@@ -1000,7 +1008,7 @@ class MullerSolver2(AbstractUnivariateSolver):
 
 class NewtonRaphsonSolver(AbstractUnivariateDifferentiableSolver):
     """
-    public class NewtonRaphsonSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateDifferentiableSolver`
+    public classNewtonRaphsonSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateDifferentiableSolver`
     
         Implements ` Newton's Method <http://mathworld.wolfram.com/NewtonsMethod.html>` for finding zeros of real univariate
         differentiable functions.
@@ -1018,7 +1026,7 @@ class NewtonRaphsonSolver(AbstractUnivariateDifferentiableSolver):
 
 class RiddersSolver(AbstractUnivariateSolver):
     """
-    public class RiddersSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
+    public classRiddersSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
     
         Implements the ` Ridders' Method <http://mathworld.wolfram.com/RiddersMethod.html>` for root finding of real univariate
         functions. For reference, see C. Ridders, *A new algorithm for computing a single root of a real continuous function*,
@@ -1035,7 +1043,7 @@ class RiddersSolver(AbstractUnivariateSolver):
 
 class SecantSolver(AbstractUnivariateSolver):
     """
-    public class SecantSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
+    public classSecantSolver extends :class:`~org.hipparchus.analysis.solvers.AbstractUnivariateSolver`
     
         Implements the *Secant* method for root-finding (approximating a zero of a univariate real function). The solution that
         is maintained is not bracketed, and as such convergence is not guaranteed.
@@ -1057,7 +1065,7 @@ class SecantSolver(AbstractUnivariateSolver):
 
 class IllinoisSolver(BaseSecantSolver):
     """
-    public class IllinoisSolver extends :class:`~org.hipparchus.analysis.solvers.BaseSecantSolver`
+    public classIllinoisSolver extends :class:`~org.hipparchus.analysis.solvers.BaseSecantSolver`
     
         Implements the *Illinois* method for root-finding (approximating a zero of a univariate real function). It is a modified
         :class:`~org.hipparchus.analysis.solvers.RegulaFalsiSolver` method.
@@ -1083,7 +1091,7 @@ class IllinoisSolver(BaseSecantSolver):
 
 class PegasusSolver(BaseSecantSolver):
     """
-    public class PegasusSolver extends :class:`~org.hipparchus.analysis.solvers.BaseSecantSolver`
+    public classPegasusSolver extends :class:`~org.hipparchus.analysis.solvers.BaseSecantSolver`
     
         Implements the *Pegasus* method for root-finding (approximating a zero of a univariate real function). It is a modified
         :class:`~org.hipparchus.analysis.solvers.RegulaFalsiSolver` method.
@@ -1110,7 +1118,7 @@ class PegasusSolver(BaseSecantSolver):
 
 class RegulaFalsiSolver(BaseSecantSolver):
     """
-    public class RegulaFalsiSolver extends :class:`~org.hipparchus.analysis.solvers.BaseSecantSolver`
+    public classRegulaFalsiSolver extends :class:`~org.hipparchus.analysis.solvers.BaseSecantSolver`
     
         Implements the *Regula Falsi* or *False position* method for root-finding (approximating a zero of a univariate real
         function). It is a modified :class:`~org.hipparchus.analysis.solvers.SecantSolver` method.
@@ -1124,10 +1132,10 @@ class RegulaFalsiSolver(BaseSecantSolver):
     
         Unlike the *Secant* method, the *Regula Falsi* guarantees convergence, by maintaining a bracketed solution. Note
         however, that due to the finite/limited precision of Java's
-        :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double?is` type, which is
-        used in this implementation, the algorithm may get stuck in a situation where it no longer makes any progress. Such
-        cases are detected and result in a :code:`MathIllegalStateException` exception being thrown. In other words, the
-        algorithm theoretically guarantees convergence, but the implementation does not.
+        :class:`~org.hipparchus.analysis.solvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Double` type, which is used
+        in this implementation, the algorithm may get stuck in a situation where it no longer makes any progress. Such cases are
+        detected and result in a :code:`MathIllegalStateException` exception being thrown. In other words, the algorithm
+        theoretically guarantees convergence, but the implementation does not.
     
         The *Regula Falsi* method assumes that the function is continuous, but not necessarily smooth.
     

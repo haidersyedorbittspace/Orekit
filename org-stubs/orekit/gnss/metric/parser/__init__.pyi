@@ -12,7 +12,6 @@ import java.util.regex
 import jpype
 import org.orekit.gnss
 import org.orekit.gnss.metric.messages
-import org.orekit.time
 import org.orekit.utils.units
 import typing
 
@@ -254,14 +253,13 @@ class MessageType:
         Since:
             11.0
     """
-    def parse(self, encodedMessage: typing.Union[EncodedMessage, typing.Callable], int: int, timeScales: org.orekit.time.TimeScales) -> org.orekit.gnss.metric.messages.ParsedMessage:
+    def parse(self, encodedMessage: typing.Union[EncodedMessage, typing.Callable], int: int) -> org.orekit.gnss.metric.messages.ParsedMessage:
         """
             Parse an encoded message.
         
             Parameters:
                 encodedMessage (:class:`~org.orekit.gnss.metric.parser.EncodedMessage`): encoded message to parse
                 messageNumber (int): message number
-                timeScales (:class:`~org.orekit.time.TimeScales`): known time scales
         
             Returns:
                 parsed message
@@ -279,6 +277,7 @@ class MessagesParser:
         Since:
             11.0
     """
+    def __init__(self, list: java.util.List[int]): ...
     def parse(self, encodedMessage: typing.Union[EncodedMessage, typing.Callable], boolean: bool) -> org.orekit.gnss.metric.messages.ParsedMessage:
         """
             Parse one message.
@@ -616,7 +615,7 @@ class IgsSsrMessagesParser(MessagesParser):
         Since:
             11.0
     """
-    def __init__(self, list: java.util.List[int], timeScales: org.orekit.time.TimeScales): ...
+    def __init__(self, list: java.util.List[int]): ...
 
 class RtcmDataField(java.lang.Enum['RtcmDataField'], DataField):
     """
@@ -947,7 +946,7 @@ class RtcmMessagesParser(MessagesParser):
         Since:
             11.0
     """
-    def __init__(self, list: java.util.List[int], timeScales: org.orekit.time.TimeScales): ...
+    def __init__(self, list: java.util.List[int]): ...
 
 class ByteArrayEncodedMessage(AbstractEncodedMessage):
     """

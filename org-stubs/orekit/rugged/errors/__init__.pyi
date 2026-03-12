@@ -12,7 +12,6 @@ import jpype.protocol
 import org.hipparchus.exception
 import org.hipparchus.geometry.euclidean.threed
 import org.orekit.bodies
-import org.orekit.frames
 import org.orekit.rugged.api
 import org.orekit.rugged.linesensor
 import org.orekit.rugged.raster
@@ -21,243 +20,6 @@ import org.orekit.time
 import typing
 
 
-
-class DumpManager:
-    """
-    public class DumpManager extends :class:`~org.orekit.rugged.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Class managing debug dumps.
-    
-        *WARNING*: this class is public only for technical reasons, it is not considered to belong to the public API of the
-        library and should not be called by user code. It is only intended to be called internally by the Rugged library itself.
-        This class may be changed or even removed at any time, so user code should not rely on it.
-    """
-    @staticmethod
-    def activate(file: typing.Union[java.io.File, jpype.protocol.SupportsPath]) -> None:
-        """
-            Activate debug dump.
-        
-            Parameters:
-                file (:class:`~org.orekit.rugged.errors.https:.docs.oracle.com.javase.8.docs.api.java.io.File?is`): dump file
-        
-        
-        """
-        ...
-    @staticmethod
-    def deactivate() -> None:
-        """
-            Deactivate debug dump.
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def dumpAlgorithm(algorithmId: org.orekit.rugged.api.AlgorithmId) -> None:
-        """
-            Dump algorithm data.
-        
-            Parameters:
-                algorithmId (:class:`~org.orekit.rugged.api.AlgorithmId`): algorithm ID
-        
-            Dump algorithm data.
-        
-            Parameters:
-                algorithmId (:class:`~org.orekit.rugged.api.AlgorithmId`): algorithm ID
-                specific (double): algorithm specific extra data
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def dumpAlgorithm(algorithmId: org.orekit.rugged.api.AlgorithmId, double: float) -> None: ...
-    @staticmethod
-    def dumpDirectLocation(absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, boolean: bool, boolean2: bool, boolean3: bool) -> None:
-        """
-            Dump a direct location computation.
-        
-            Parameters:
-                date (org.orekit.time.AbsoluteDate): date of the location
-                sensorPosition (org.hipparchus.geometry.euclidean.threed.Vector3D): sensor position in spacecraft frame
-                los (org.hipparchus.geometry.euclidean.threed.Vector3D): normalized line-of-sight in spacecraft frame
-                lightTimeCorrection (boolean): flag for light time correction
-                aberrationOfLightCorrection (boolean): flag for aberration of light correction
-                refractionCorrection (boolean): flag for refraction correction
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpDirectLocationResult(geodeticPoint: org.orekit.bodies.GeodeticPoint) -> None:
-        """
-            Dump a direct location result.
-        
-            Parameters:
-                gp (org.orekit.bodies.GeodeticPoint): resulting geodetic point
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpEllipsoid(extendedEllipsoid: org.orekit.rugged.utils.ExtendedEllipsoid) -> None:
-        """
-            Dump ellipsoid data.
-        
-            Parameters:
-                ellipsoid (:class:`~org.orekit.rugged.utils.ExtendedEllipsoid`): ellipsoid to dump
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpInverseLocation(lineSensor: org.orekit.rugged.linesensor.LineSensor, geodeticPoint: org.orekit.bodies.GeodeticPoint, extendedEllipsoid: org.orekit.rugged.utils.ExtendedEllipsoid, int: int, int2: int, boolean: bool, boolean2: bool, boolean3: bool) -> None:
-        """
-            Dump an inverse location computation.
-        
-            Parameters:
-                sensor (:class:`~org.orekit.rugged.linesensor.LineSensor`): sensor
-                point (org.orekit.bodies.GeodeticPoint): point to localize
-                ellipsoid (:class:`~org.orekit.rugged.utils.ExtendedEllipsoid`): the used ellipsoid
-                minLine (int): minimum line number
-                maxLine (int): maximum line number
-                lightTimeCorrection (boolean): flag for light time correction
-                aberrationOfLightCorrection (boolean): flag for aberration of light correction
-                refractionCorrection (boolean): flag for refraction correction
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpInverseLocationResult(sensorPixel: org.orekit.rugged.linesensor.SensorPixel) -> None:
-        """
-            Dump an inverse location result.
-        
-            Parameters:
-                pixel (:class:`~org.orekit.rugged.linesensor.SensorPixel`): resulting sensor pixel
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpSensorDatation(lineSensor: org.orekit.rugged.linesensor.LineSensor, double: float, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Dump a sensor datation.
-        
-            Parameters:
-                sensor (:class:`~org.orekit.rugged.linesensor.LineSensor`): sensor
-                lineNumber (double): line number
-                date (org.orekit.time.AbsoluteDate): date
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpSensorLOS(lineSensor: org.orekit.rugged.linesensor.LineSensor, absoluteDate: org.orekit.time.AbsoluteDate, int: int, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> None:
-        """
-            Dump a sensor LOS.
-        
-            Parameters:
-                sensor (:class:`~org.orekit.rugged.linesensor.LineSensor`): sensor
-                date (org.orekit.time.AbsoluteDate): date
-                i (int): pixel index
-                los (org.hipparchus.geometry.euclidean.threed.Vector3D): pixel normalized line-of-sight
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpSensorMeanPlane(sensorMeanPlaneCrossing: org.orekit.rugged.linesensor.SensorMeanPlaneCrossing) -> None:
-        """
-            Dump a sensor mean plane.
-        
-            Parameters:
-                meanPlane (:class:`~org.orekit.rugged.linesensor.SensorMeanPlaneCrossing`): mean plane associated with sensor
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpSensorRate(lineSensor: org.orekit.rugged.linesensor.LineSensor, double: float, double2: float) -> None:
-        """
-            Dump a sensor rate.
-        
-            Parameters:
-                sensor (:class:`~org.orekit.rugged.linesensor.LineSensor`): sensor
-                lineNumber (double): line number
-                rate (double): lines rate
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpTileCell(tile: org.orekit.rugged.raster.Tile, int: int, int2: int, double: float) -> None:
-        """
-            Dump DEM cell data.
-        
-            Parameters:
-                tile (:class:`~org.orekit.rugged.raster.Tile`): tile to which the cell belongs
-                latitudeIndex (int): latitude index of the cell
-                longitudeIndex (int): longitude index of the cell
-                elevation (double): elevation of the cell
-        
-        
-        """
-        ...
-    @staticmethod
-    def dumpTransform(spacecraftToObservedBody: org.orekit.rugged.utils.SpacecraftToObservedBody, int: int, transform: org.orekit.frames.Transform, transform2: org.orekit.frames.Transform) -> None:
-        """
-            Dump an observation transform transform.
-        
-            Parameters:
-                scToBody (:class:`~org.orekit.rugged.utils.SpacecraftToObservedBody`): provider for observation
-                index (int): index of the transform
-                bodyToInertial (org.orekit.frames.Transform): transform from body frame to inertial frame
-                scToInertial (org.orekit.frames.Transform): transfrom from spacecraft frame to inertial frame
-        
-        
-        """
-        ...
-    @staticmethod
-    def endNicely() -> None:
-        """
-            In case dump is suspended and an exception is thrown, allows the dump to end nicely.
-        
-        """
-        ...
-    @staticmethod
-    def isActive() -> bool:
-        """
-            Check if dump is active for this thread.
-        
-            Returns:
-                true if dump is active for this thread
-        
-        
-        """
-        ...
-    @staticmethod
-    def resume(boolean: bool) -> None:
-        """
-            Resume the dump, only if it was not already suspended.
-        
-            Parameters:
-                wasSuspended (:class:`~org.orekit.rugged.errors.https:.docs.oracle.com.javase.8.docs.api.java.lang.Boolean?is`): flag to tell if the dump was already suspended (true; false otherwise)
-        
-        
-        """
-        ...
-    @staticmethod
-    def suspend() -> bool:
-        """
-            Suspend the dump. In case the dump is already suspended, keep the previous status in order to correctly deal the resume
-            stage.
-        
-            Returns:
-                a flag to tell if the dump is already suspended (true; false otherwise)
-        
-        
-        """
-        ...
 
 class DumpReplayer:
     """
@@ -523,9 +285,6 @@ class RuggedMessages(java.lang.Enum['RuggedMessages'], org.hipparchus.exception.
     INVALID_RANGE_FOR_LINES: typing.ClassVar['RuggedMessages'] = ...
     SENSOR_PIXEL_NOT_FOUND_IN_RANGE_LINES: typing.ClassVar['RuggedMessages'] = ...
     SENSOR_PIXEL_NOT_FOUND_IN_PIXELS_LINE: typing.ClassVar['RuggedMessages'] = ...
-    @typing.overload
-    def getLocalizedString(self, string: str, string2: str, locale: java.util.Locale) -> str: ...
-    @typing.overload
     def getLocalizedString(self, locale: java.util.Locale) -> str:
         """
         
@@ -594,7 +353,6 @@ class RuggedMessages(java.lang.Enum['RuggedMessages'], org.hipparchus.exception.
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.rugged.errors")``.
 
-    DumpManager: typing.Type[DumpManager]
     DumpReplayer: typing.Type[DumpReplayer]
     RuggedException: typing.Type[RuggedException]
     RuggedExceptionWrapper: typing.Type[RuggedExceptionWrapper]

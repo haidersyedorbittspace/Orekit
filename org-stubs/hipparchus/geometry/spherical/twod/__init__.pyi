@@ -16,13 +16,14 @@ import typing
 
 
 
-class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Point', 'Circle', 'SubCircle'], org.hipparchus.geometry.partitioning.Embedding['Sphere2D', 'S2Point', org.hipparchus.geometry.spherical.oned.Sphere1D, org.hipparchus.geometry.spherical.oned.S1Point]):
+class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D'], org.hipparchus.geometry.partitioning.Embedding['Sphere2D', org.hipparchus.geometry.spherical.oned.Sphere1D]):
     """
-    public class Circle extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`, :class:`~org.hipparchus.geometry.spherical.twod.S2Point`, :class:`~org.hipparchus.geometry.spherical.twod.Circle`, :class:`~org.hipparchus.geometry.spherical.twod.SubCircle`>, :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`, :class:`~org.hipparchus.geometry.spherical.twod.S2Point`, :class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`, :class:`~org.hipparchus.geometry.spherical.oned.S1Point`>
+    public classCircle extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`>, :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`,:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
     
         This class represents an oriented great circle on the 2-sphere.
     
-        An oriented circle can be defined by a center point. The circle is the set of points that are in the normal plan the
+        An oriented circle can be defined by a center point. The circle is the the set of points that are in the normal plan the
         center.
     
         Since it is oriented the two spherical caps at its two sides are unambiguously identified as a left cap and a right cap.
@@ -35,25 +36,11 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
     def __init__(self, circle: 'Circle'): ...
     @typing.overload
     def __init__(self, s2Point: 'S2Point', s2Point2: 'S2Point', double: float): ...
-    def arbitraryPoint(self) -> 'S2Point':
-        """
-            Get an arbitrary point in the hyperplane.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.arbitraryPoint` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Returns:
-                arbirary point in the hyperplane
-        
-        
-        """
-        ...
     def copySelf(self) -> 'Circle':
         """
             Copy the instance.
         
-            The instance created is completely independent of the original one. A deep copy is used, none of the underlying objects
+            The instance created is completely independant of the original one. A deep copy is used, none of the underlying objects
             are shared (except for immutable objects).
         
             Specified by:
@@ -109,26 +96,8 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
         """
         ...
     @typing.overload
-    def getOffset(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> float:
+    def getOffset(self, point: org.hipparchus.geometry.Point['Sphere2D']) -> float:
         """
-            Get the offset (oriented distance) of a point.
-        
-            The offset is 0 if the point is on the underlying hyperplane, it is positive if the point is on one particular side of
-            the hyperplane, and it is negative if the point is on the other side, according to the hyperplane natural orientation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.getOffset` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.spherical.twod.S2Point`): point to check
-        
-            Returns:
-                offset of the point
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getOffset`
-        
             Get the offset (oriented distance) of a direction.
         
             The offset is defined as the angular distance between the circle center and the direction minus the circle radius. It is
@@ -142,13 +111,15 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
                 offset of the direction
         
             Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getOffset`
+        
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getOffset`
+        
         
         
         """
         ...
     @typing.overload
-    def getOffset(self, s2Point: 'S2Point') -> float: ...
+    def getOffset(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> float: ...
     def getPhase(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> float:
         """
             Get the phase angle of a direction.
@@ -163,7 +134,9 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
                 phase angle of the direction around the circle
         
             Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.toSubSpace`
+        
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.toSubSpace`
+        
         
         
         """
@@ -179,9 +152,11 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
                 circle point on the sphere
         
             Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.toSpace`,
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getXAxis`,
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getYAxis`
+        
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.toSpace`
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getXAxis`
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getYAxis`
+        
         
         
         """
@@ -196,8 +171,10 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
                 pole of the circle
         
             Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getXAxis`,
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getYAxis`
+        
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getXAxis`
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getYAxis`
+        
         
         
         """
@@ -229,7 +206,7 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
         """
         ...
     @staticmethod
-    def getTransform(rotation: org.hipparchus.geometry.euclidean.threed.Rotation) -> org.hipparchus.geometry.partitioning.Transform['Sphere2D', 'S2Point', 'Circle', 'SubCircle', org.hipparchus.geometry.spherical.oned.Sphere1D, org.hipparchus.geometry.spherical.oned.S1Point, org.hipparchus.geometry.spherical.oned.LimitAngle, org.hipparchus.geometry.spherical.oned.SubLimitAngle]: ...
+    def getTransform(rotation: org.hipparchus.geometry.euclidean.threed.Rotation) -> org.hipparchus.geometry.partitioning.Transform['Sphere2D', org.hipparchus.geometry.spherical.oned.Sphere1D]: ...
     def getXAxis(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the X axis of the circle.
@@ -241,9 +218,11 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
                 an arbitrary x axis on the circle
         
             Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPointAt`,
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getYAxis`,
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPole`
+        
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPointAt`
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getYAxis`
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPole`
+        
         
         
         """
@@ -259,50 +238,16 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
                 an arbitrary y axis point on the circle
         
             Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPointAt`,
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getXAxis`,
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPole`
         
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPointAt`
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getXAxis`
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPole`
         
-        """
-        ...
-    def moveToOffset(self, s2Point: 'S2Point', double: float) -> 'S2Point':
-        """
-            Move point up to specified offset.
-        
-            Motion is *orthogonal* to the hyperplane
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.moveToOffset` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.spherical.twod.S2Point`): point to move
-                offset (double): desired offset
-        
-            Returns:
-                moved point at desired offset
         
         
         """
         ...
-    def project(self, s2Point: 'S2Point') -> 'S2Point':
-        """
-            Project a point to the hyperplane.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.project` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.spherical.twod.S2Point`): point to project
-        
-            Returns:
-                projected point
-        
-        
-        """
-        ...
+    def project(self, point: org.hipparchus.geometry.Point['Sphere2D']) -> org.hipparchus.geometry.Point['Sphere2D']: ...
     def reset(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> None:
         """
             Reset the instance as if built from a pole.
@@ -321,66 +266,9 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
         
         """
         ...
-    def sameOrientationAs(self, circle: 'Circle') -> bool:
-        """
-            Check if the instance has the same orientation as another hyperplane.
-        
-            This method is expected to be called on parallel hyperplanes. The method should *not* re-check for parallelism, only for
-            orientation, typically by testing something like the sign of the dot-products of normals.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.sameOrientationAs` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.geometry.spherical.twod.Circle`): other hyperplane to check against the instance
-        
-            Returns:
-                true if the instance and the other hyperplane have the same orientation
-        
-        
-        """
-        ...
-    def toSpace(self, s1Point: org.hipparchus.geometry.spherical.oned.S1Point) -> 'S2Point':
-        """
-            Transform a sub-space point into a space point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSpace` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.spherical.oned.S1Point`): (n-1)-dimension point of the sub-space
-        
-            Returns:
-                n-dimension point of the space corresponding to the specified sub-space point
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPointAt`
-        
-        
-        """
-        ...
-    def toSubSpace(self, s2Point: 'S2Point') -> org.hipparchus.geometry.spherical.oned.S1Point:
-        """
-            Transform a space point into a sub-space point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSubSpace` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.spherical.twod.S2Point`): n-dimension point of the space
-        
-            Returns:
-                (n-1)-dimension point of the sub-space corresponding to the specified space point
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.Circle.getPhase`
-        
-        
-        """
-        ...
+    def sameOrientationAs(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D']) -> bool: ...
+    def toSpace(self, point: org.hipparchus.geometry.Point[org.hipparchus.geometry.spherical.oned.Sphere1D]) -> 'S2Point': ...
+    def toSubSpace(self, point: org.hipparchus.geometry.Point['Sphere2D']) -> org.hipparchus.geometry.spherical.oned.S1Point: ...
     def wholeHyperplane(self) -> 'SubCircle':
         """
             Build a sub-hyperplane covering the whole hyperplane.
@@ -413,13 +301,14 @@ class Circle(org.hipparchus.geometry.partitioning.Hyperplane['Sphere2D', 'S2Poin
 
 class Edge:
     """
-    public class Edge extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classEdge extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Spherical polygons boundary edge.
     
         Also see:
-            :meth:`~org.hipparchus.geometry.spherical.twod.SphericalPolygonsSet.getBoundaryLoops`,
-            :class:`~org.hipparchus.geometry.spherical.twod.Vertex`
+    
+              - :meth:`~org.hipparchus.geometry.spherical.twod.SphericalPolygonsSet.getBoundaryLoops`
+              - :class:`~org.hipparchus.geometry.spherical.twod.Vertex`
     """
     def getCircle(self) -> Circle:
         """
@@ -479,9 +368,10 @@ class Edge:
         """
         ...
 
-class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
+class S2Point(org.hipparchus.geometry.Point['Sphere2D']):
     """
-    public class S2Point extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`, :class:`~org.hipparchus.geometry.spherical.twod.S2Point`>
+    public classS2Point extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`>
     
         This class represents a point on the 2-sphere.
     
@@ -492,7 +382,8 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
         Instances of this class are guaranteed to be immutable.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     PLUS_I: typing.ClassVar['S2Point'] = ...
     """
@@ -548,19 +439,8 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
     @typing.overload
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
     @typing.overload
-    def distance(self, s2Point: 'S2Point') -> float:
+    def distance(self, point: org.hipparchus.geometry.Point['Sphere2D']) -> float:
         """
-            Compute the distance between the instance and another point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Point.distance` in interface :class:`~org.hipparchus.geometry.Point`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.spherical.twod.S2Point`): second point
-        
-            Returns:
-                the distance between the instance and p
-        
             Compute the distance (angular separation) between two points.
         
             Parameters:
@@ -588,11 +468,11 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
             :meth:`~org.hipparchus.geometry.spherical.twod.S2Point.NaN`.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two points on the 2-sphere objects are equal, false if object is null, not an instance of S2Point, or not equal
@@ -614,7 +494,7 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
             returns :code:`false` despite the instance is checked against itself.
         
             Parameters:
-                other (:class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two points objects are equal, false if object is null, not an instance of S2Point, or not equal to this S2Point
@@ -634,7 +514,9 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
                 polar angle \( \varphi \)
         
             Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.S2Point.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.S2Point.%3Cinit%3E`
+        
         
         
         """
@@ -660,7 +542,9 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
                 azimuthal angle \( \theta \) in the x-y plane
         
             Also see:
-                :meth:`~org.hipparchus.geometry.spherical.twod.S2Point.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.spherical.twod.S2Point.%3Cinit%3E`
+        
         
         
         """
@@ -682,8 +566,8 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
             All NaN values have the same hash code.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object
@@ -704,26 +588,6 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
         
         """
         ...
-    def moveTowards(self, s2Point: 'S2Point', double: float) -> 'S2Point':
-        """
-            Move towards another point.
-        
-            Motion is linear (along space curvature) and based on a ratio where 0.0 stands for not moving at all, 0.5 stands for
-            moving halfway towards other point, and 1.0 stands for moving fully to the other point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Point.moveTowards` in interface :class:`~org.hipparchus.geometry.Point`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.geometry.spherical.twod.S2Point`): other point
-                ratio (double): motion ratio,
-        
-            Returns:
-                moved point
-        
-        
-        """
-        ...
     def negate(self) -> 'S2Point':
         """
             Get the opposite of the instance.
@@ -738,8 +602,8 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
         """
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
         
         """
@@ -747,7 +611,8 @@ class S2Point(org.hipparchus.geometry.Point['Sphere2D', 'S2Point']):
 
 class Sphere2D(java.io.Serializable, org.hipparchus.geometry.Space):
     """
-    public class Sphere2D extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.hipparchus.geometry.Space`
+    public classSphere2D extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`, :class:`~org.hipparchus.geometry.Space`
     
         This class implements a two-dimensional sphere (i.e. the regular sphere).
     
@@ -755,7 +620,8 @@ class Sphere2D(java.io.Serializable, org.hipparchus.geometry.Space):
         MathWorld), i.e. the 2-sphere is the two-dimensional surface defined in 3D as x :sup:`2` +y :sup:`2` +z :sup:`2` =1.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     SMALLEST_TOLERANCE: typing.ClassVar[float] = ...
     """
@@ -807,15 +673,17 @@ class Sphere2D(java.io.Serializable, org.hipparchus.geometry.Space):
                 n-1 dimension sub-space of this space
         
             Also see:
-                :meth:`~org.hipparchus.geometry.Space.getDimension`
+        
+                  - :meth:`~org.hipparchus.geometry.Space.getDimension`
+        
         
         
         """
         ...
 
-class SphericalPolygonsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Sphere2D, S2Point, Circle, 'SubCircle', org.hipparchus.geometry.spherical.oned.Sphere1D, org.hipparchus.geometry.spherical.oned.S1Point, org.hipparchus.geometry.spherical.oned.LimitAngle, org.hipparchus.geometry.spherical.oned.SubLimitAngle]):
+class SphericalPolygonsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Sphere2D, org.hipparchus.geometry.spherical.oned.Sphere1D]):
     """
-    public class SphericalPolygonsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`, :class:`~org.hipparchus.geometry.spherical.twod.S2Point`, :class:`~org.hipparchus.geometry.spherical.twod.Circle`, :class:`~org.hipparchus.geometry.spherical.twod.SubCircle`, :class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`, :class:`~org.hipparchus.geometry.spherical.oned.S1Point`, :class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`, :class:`~org.hipparchus.geometry.spherical.oned.SubLimitAngle`>
+    public classSphericalPolygonsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`,:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
     
         This class represents a region on the 2-sphere: a set of spherical polygons.
     """
@@ -824,55 +692,36 @@ class SphericalPolygonsSet(org.hipparchus.geometry.partitioning.AbstractRegion[S
     @typing.overload
     def __init__(self, double: float, *s2Point: S2Point): ...
     @typing.overload
-    def __init__(self, collection: typing.Union[java.util.Collection['SubCircle'], typing.Sequence['SubCircle'], typing.Set['SubCircle']], double: float): ...
+    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Sphere2D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Sphere2D]], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane[Sphere2D]]], double: float): ...
     @typing.overload
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
     @typing.overload
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, vector3D2: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, int: int, double2: float): ...
     @typing.overload
-    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Sphere2D, S2Point, Circle, 'SubCircle'], double: float): ...
-    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Sphere2D, S2Point, Circle, 'SubCircle']) -> 'SphericalPolygonsSet': ...
+    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Sphere2D], double: float): ...
+    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Sphere2D]) -> 'SphericalPolygonsSet': ...
     def getBoundaryLoops(self) -> java.util.List['Vertex']: ...
     def getEnclosingCap(self) -> org.hipparchus.geometry.enclosing.EnclosingBall[Sphere2D, S2Point]: ...
-    def getInteriorPoint(self) -> S2Point:
-        """
-            Get an interior point.
-        
-            Returns:
-                an arbitrary interior point, or null if region is empty
-        
-        
-        """
-        ...
 
-class SubCircle(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Sphere2D, S2Point, Circle, 'SubCircle', org.hipparchus.geometry.spherical.oned.Sphere1D, org.hipparchus.geometry.spherical.oned.S1Point, org.hipparchus.geometry.spherical.oned.LimitAngle, org.hipparchus.geometry.spherical.oned.SubLimitAngle]):
+class SubCircle(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Sphere2D, org.hipparchus.geometry.spherical.oned.Sphere1D]):
     """
-    public class SubCircle extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`, :class:`~org.hipparchus.geometry.spherical.twod.S2Point`, :class:`~org.hipparchus.geometry.spherical.twod.Circle`, :class:`~org.hipparchus.geometry.spherical.twod.SubCircle`, :class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`, :class:`~org.hipparchus.geometry.spherical.oned.S1Point`, :class:`~org.hipparchus.geometry.spherical.oned.LimitAngle`, :class:`~org.hipparchus.geometry.spherical.oned.SubLimitAngle`>
+    public classSubCircle extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.spherical.twod.Sphere2D`,:class:`~org.hipparchus.geometry.spherical.oned.Sphere1D`>
     
         This class represents a sub-hyperplane for :class:`~org.hipparchus.geometry.spherical.twod.Circle`.
     """
-    def __init__(self, circle: Circle, region: org.hipparchus.geometry.partitioning.Region[org.hipparchus.geometry.spherical.oned.Sphere1D, org.hipparchus.geometry.spherical.oned.S1Point, org.hipparchus.geometry.spherical.oned.LimitAngle, org.hipparchus.geometry.spherical.oned.SubLimitAngle]): ...
-    def getInteriorPoint(self) -> S2Point:
-        """
-            Get an interior point.
-        
-            Returns:
-                an arbitrary interior point, or null if sub-hyperplane is empty
-        
-        
-        """
-        ...
-    def split(self, circle: Circle) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Sphere2D, S2Point, Circle, 'SubCircle']: ...
+    def __init__(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Sphere2D], region: org.hipparchus.geometry.partitioning.Region[org.hipparchus.geometry.spherical.oned.Sphere1D]): ...
+    def split(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Sphere2D]) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Sphere2D]: ...
 
 class Vertex:
     """
-    public class Vertex extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classVertex extends :class:`~org.hipparchus.geometry.spherical.twod.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Spherical polygons boundary vertex.
     
         Also see:
-            :meth:`~org.hipparchus.geometry.spherical.twod.SphericalPolygonsSet.getBoundaryLoops`,
-            :class:`~org.hipparchus.geometry.spherical.twod.Edge`
+    
+              - :meth:`~org.hipparchus.geometry.spherical.twod.SphericalPolygonsSet.getBoundaryLoops`
+              - :class:`~org.hipparchus.geometry.spherical.twod.Edge`
     """
     def getIncoming(self) -> Edge:
         """

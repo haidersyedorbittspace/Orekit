@@ -63,7 +63,7 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
                 11.1
         
             Also see:
-                :meth:`~org.orekit.propagation.AbstractPropagator.addAdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AbstractPropagator.addAdditionalStateProvider`
         
         
         """
@@ -77,17 +77,7 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         
             Also see:
                 :meth:`~org.orekit.propagation.Propagator.clearEventsDetectors`,
-                :meth:`~org.orekit.propagation.Propagator.getEventDetectors`
-        
-        
-        """
-        ...
-    def clearEphemerisGenerators(self) -> None:
-        """
-            Clear the ephemeris generators.
-        
-            Since:
-                13.0
+                :meth:`~org.orekit.propagation.Propagator.getEventsDetectors`
         
         
         """
@@ -98,19 +88,7 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         
             Also see:
                 :meth:`~org.orekit.propagation.Propagator.addEventDetector`,
-                :meth:`~org.orekit.propagation.Propagator.getEventDetectors`
-        
-        
-        """
-        ...
-    def clearMatricesComputation(self) -> None:
-        """
-            Description copied from class: :meth:`~org.orekit.propagation.AbstractPropagator.clearMatricesComputation`
-            Erases the internal matrices harvester.
-        
-            Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.clearMatricesComputation` in
-                class :class:`~org.orekit.propagation.AbstractPropagator`
+                :meth:`~org.orekit.propagation.Propagator.getEventsDetectors`
         
         
         """
@@ -170,7 +148,7 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         
         """
         ...
-    def getEventDetectors(self) -> java.util.Collection[org.orekit.propagation.events.EventDetector]: ...
+    def getEventsDetectors(self) -> java.util.Collection[org.orekit.propagation.events.EventDetector]: ...
     def getIntegratorName(self) -> str:
         """
             Get the integrator's name.
@@ -184,20 +162,20 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         
         """
         ...
-    def getManagedAdditionalData(self) -> typing.MutableSequence[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
-            Get all the names of all managed additional data.
+            Get all the names of all managed states.
         
             Specified by:
-                :meth:`~org.orekit.propagation.Propagator.getManagedAdditionalData` in
+                :meth:`~org.orekit.propagation.Propagator.getManagedAdditionalStates` in
                 interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.getManagedAdditionalData` in
+                :meth:`~org.orekit.propagation.AbstractPropagator.getManagedAdditionalStates` in
                 class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Returns:
-                names of all managed additional data
+                names of all managed states
         
         
         """
@@ -241,33 +219,33 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         
         """
         ...
-    def isAdditionalDataManaged(self, string: str) -> bool:
+    def isAdditionalStateManaged(self, string: str) -> bool:
         """
-            Check if an additional data is managed.
+            Check if an additional state is managed.
         
-            Managed data are the ones for which the propagators know how to compute its evolution. They correspond to additional
-            data for which a :class:`~org.orekit.propagation.AdditionalDataProvider` has been registered by calling the
-            :meth:`~org.orekit.propagation.Propagator.addAdditionalDataProvider` method.
+            Managed states are states for which the propagators know how to compute its evolution. They correspond to additional
+            states for which a :class:`~org.orekit.propagation.AdditionalStateProvider` has been registered by calling the
+            :meth:`~org.orekit.propagation.Propagator.addAdditionalStateProvider` method.
         
-            Additional data that are present in the :meth:`~org.orekit.propagation.Propagator.getInitialState` but have no evolution
-            method registered are *not* considered as managed data. These unmanaged additional data are not lost during propagation,
-            though. Their value are piecewise constant between state resets that may change them if some event handler
-            :meth:`~org.orekit.propagation.events.handlers.EventHandler.resetState` method is called at an event occurrence and
-            happens to change the unmanaged additional data.
+            Additional states that are present in the :meth:`~org.orekit.propagation.Propagator.getInitialState` but have no
+            evolution method registered are *not* considered as managed states. These unmanaged additional states are not lost
+            during propagation, though. Their value are piecewise constant between state resets that may change them if some event
+            handler :meth:`~org.orekit.propagation.events.handlers.EventHandler.resetState` method is called at an event occurrence
+            and happens to change the unmanaged additional state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.Propagator.isAdditionalDataManaged` in
+                :meth:`~org.orekit.propagation.Propagator.isAdditionalStateManaged` in
                 interface :class:`~org.orekit.propagation.Propagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.isAdditionalDataManaged` in
+                :meth:`~org.orekit.propagation.AbstractPropagator.isAdditionalStateManaged` in
                 class :class:`~org.orekit.propagation.AbstractPropagator`
         
             Parameters:
-                name (:class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional data
+                name (:class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
-                true if the additional data is managed
+                true if the additional state is managed
         
         
         """
@@ -402,7 +380,7 @@ class AdditionalDerivativesProvider:
         object the sets of parameters which equations can interact on each others states.
     
         This interface is the numerical (read not already integrated) counterpart of the
-        :class:`~org.orekit.propagation.AdditionalDataProvider` interface. It allows to append various additional state
+        :class:`~org.orekit.propagation.AdditionalStateProvider` interface. It allows to append various additional state
         parameters to any :class:`~org.orekit.propagation.numerical.NumericalPropagator` or
         :class:`~org.orekit.propagation.semianalytical.dsst.DSSTPropagator`.
     
@@ -465,7 +443,7 @@ class AdditionalDerivativesProvider:
             Check if this provider should yield so another provider has an opportunity to add missing parts.
         
             Decision to yield is often based on an additional state being
-            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalData` in the provided :code:`state` (but it could
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalState` in the provided :code:`state` (but it could
             theoretically also depend on an additional state derivative being
             :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalStateDerivative`, or any other criterion). If for example a
             provider needs the state transition matrix, it could implement this method as:
@@ -537,23 +515,13 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
     def addAdditionalDerivativesProvider(self, fieldAdditionalDerivativesProvider: 'FieldAdditionalDerivativesProvider'[_FieldAbstractIntegratedPropagator__T]) -> None: ...
     _addEventDetector__D = typing.TypeVar('_addEventDetector__D', bound=org.orekit.propagation.events.FieldEventDetector)  # <D>
     def addEventDetector(self, d: _addEventDetector__D) -> None: ...
-    def clearEphemerisGenerators(self) -> None:
-        """
-            Clear the ephemeris generators.
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def clearEventsDetectors(self) -> None:
         """
             Remove all events detectors.
         
             Also see:
                 :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`,
-                :meth:`~org.orekit.propagation.FieldPropagator.getEventDetectors`
+                :meth:`~org.orekit.propagation.FieldPropagator.getEventsDetectors`
         
         
         """
@@ -583,7 +551,7 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
         """
         ...
     def getEphemerisGenerator(self) -> org.orekit.propagation.FieldEphemerisGenerator[_FieldAbstractIntegratedPropagator__T]: ...
-    def getEventDetectors(self) -> java.util.Collection[org.orekit.propagation.events.FieldEventDetector[_FieldAbstractIntegratedPropagator__T]]: ...
+    def getEventsDetectors(self) -> java.util.Collection[org.orekit.propagation.events.FieldEventDetector[_FieldAbstractIntegratedPropagator__T]]: ...
     def getIntegratorName(self) -> str:
         """
             Get the integrator's name.
@@ -597,20 +565,20 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
         
         """
         ...
-    def getManagedAdditionalData(self) -> typing.MutableSequence[str]:
+    def getManagedAdditionalStates(self) -> typing.MutableSequence[str]:
         """
-            Get all the names of all managed data.
+            Get all the names of all managed states.
         
             Specified by:
-                :meth:`~org.orekit.propagation.FieldPropagator.getManagedAdditionalData` in
+                :meth:`~org.orekit.propagation.FieldPropagator.getManagedAdditionalStates` in
                 interface :class:`~org.orekit.propagation.FieldPropagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.FieldAbstractPropagator.getManagedAdditionalData` in
+                :meth:`~org.orekit.propagation.FieldAbstractPropagator.getManagedAdditionalStates` in
                 class :class:`~org.orekit.propagation.FieldAbstractPropagator`
         
             Returns:
-                names of all managed data
+                names of all managed states
         
         
         """
@@ -654,37 +622,37 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
         
         """
         ...
-    def isAdditionalDataManaged(self, string: str) -> bool:
+    def isAdditionalStateManaged(self, string: str) -> bool:
         """
-            Check if an additional data is managed.
+            Check if an additional state is managed.
         
-            Managed data are the ones for which the propagators know how to compute its evolution. They correspond to additional
-            data for which an :class:`~org.orekit.propagation.FieldAdditionalDataProvider` has been registered by calling the
-            :meth:`~org.orekit.propagation.FieldPropagator.addAdditionalDataProvider` method. If the propagator is an
+            Managed states are states for which the propagators know how to compute its evolution. They correspond to additional
+            states for which an :class:`~org.orekit.propagation.FieldAdditionalStateProvider` has been registered by calling the
+            :meth:`~org.orekit.propagation.FieldPropagator.addAdditionalStateProvider` method. If the propagator is an
             :class:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator`, the states for which a set of
             :class:`~org.orekit.propagation.integration.FieldAdditionalDerivativesProvider` has been registered by calling the
             :meth:`~org.orekit.propagation.integration.FieldAbstractIntegratedPropagator.addAdditionalDerivativesProvider` method
             are also counted as managed additional states.
         
-            Additional data that are present in the :meth:`~org.orekit.propagation.FieldPropagator.getInitialState` but have no
-            evolution method registered are *not* considered as managed data. These unmanaged additional data are not lost during
-            propagation, though. Their value are piecewise constant between state resets that may change them if some event handler
-            :meth:`~org.orekit.propagation.events.handlers.FieldEventHandler.resetState` method is called at an event occurrence and
-            happens to change the unmanaged additional data.
+            Additional states that are present in the :meth:`~org.orekit.propagation.FieldPropagator.getInitialState` but have no
+            evolution method registered are *not* considered as managed states. These unmanaged additional states are not lost
+            during propagation, though. Their value are piecewise constant between state resets that may change them if some event
+            handler :meth:`~org.orekit.propagation.events.handlers.FieldEventHandler.resetState` method is called at an event
+            occurrence and happens to change the unmanaged additional state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.FieldPropagator.isAdditionalDataManaged` in
+                :meth:`~org.orekit.propagation.FieldPropagator.isAdditionalStateManaged` in
                 interface :class:`~org.orekit.propagation.FieldPropagator`
         
             Overrides:
-                :meth:`~org.orekit.propagation.FieldAbstractPropagator.isAdditionalDataManaged` in
+                :meth:`~org.orekit.propagation.FieldAbstractPropagator.isAdditionalStateManaged` in
                 class :class:`~org.orekit.propagation.FieldAbstractPropagator`
         
             Parameters:
-                name (:class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional data
+                name (:class:`~org.orekit.propagation.integration.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name of the additional state
         
             Returns:
-                true if the additional data is managed
+                true if the additional state is managed
         
         
         """
@@ -768,7 +736,7 @@ class FieldAdditionalDerivativesProvider(typing.Generic[_FieldAdditionalDerivati
         object the sets of parameters which equations can interact on each others states.
     
         This interface is the numerical (read not already integrated) counterpart of the
-        :class:`~org.orekit.propagation.FieldAdditionalDataProvider` interface. It allows to append various additional state
+        :class:`~org.orekit.propagation.FieldAdditionalStateProvider` interface. It allows to append various additional state
         parameters to any :class:`~org.orekit.propagation.numerical.FieldNumericalPropagator` or
         :class:`~org.orekit.propagation.semianalytical.dsst.FieldDSSTPropagator`.
     
@@ -860,8 +828,7 @@ class FieldIntegratedEphemeris(org.orekit.propagation.analytical.FieldAbstractAn
         Also see:
             :class:`~org.orekit.propagation.numerical.NumericalPropagator`
     """
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate3: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldStateMapper: 'FieldStateMapper'[_FieldIntegratedEphemeris__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, propagationType: org.orekit.propagation.PropagationType, fieldDenseOutputModel: org.hipparchus.ode.FieldDenseOutputModel[_FieldIntegratedEphemeris__T], fieldDataDictionary: org.orekit.utils.FieldDataDictionary[_FieldIntegratedEphemeris__T], list: java.util.List[org.orekit.propagation.FieldAdditionalDataProvider[typing.Any, _FieldIntegratedEphemeris__T]], stringArray: typing.Union[typing.List[str], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray]): ...
-    def basicPropagate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldIntegratedEphemeris__T]: ...
+    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldAbsoluteDate3: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], fieldStateMapper: 'FieldStateMapper'[_FieldIntegratedEphemeris__T], propagationType: org.orekit.propagation.PropagationType, fieldDenseOutputModel: org.hipparchus.ode.FieldDenseOutputModel[_FieldIntegratedEphemeris__T], fieldArrayDictionary: org.orekit.utils.FieldArrayDictionary[_FieldIntegratedEphemeris__T], list: java.util.List[org.orekit.propagation.FieldAdditionalStateProvider[_FieldIntegratedEphemeris__T]], stringArray: typing.Union[typing.List[str], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     def getFrame(self) -> org.orekit.frames.Frame:
         """
             Description copied from class: :meth:`~org.orekit.propagation.FieldAbstractPropagator.getFrame`
@@ -890,9 +857,7 @@ class FieldIntegratedEphemeris(org.orekit.propagation.analytical.FieldAbstractAn
     def getMaxDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T]: ...
     def getMinDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    def propagateOrbit(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntegratedEphemeris__T], tArray: typing.Union[typing.List[_FieldIntegratedEphemeris__T], jpype.JArray]) -> org.orekit.orbits.FieldOrbit[_FieldIntegratedEphemeris__T]: ...
     def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldIntegratedEphemeris__T]) -> None: ...
-    def updateAdditionalData(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldIntegratedEphemeris__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldIntegratedEphemeris__T]: ...
 
 _FieldStateMapper__T = typing.TypeVar('_FieldStateMapper__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldStateMapper(typing.Generic[_FieldStateMapper__T]):
@@ -1001,29 +966,7 @@ class IntegratedEphemeris(org.orekit.propagation.analytical.AbstractAnalyticalPr
         Also see:
             :class:`~org.orekit.propagation.numerical.NumericalPropagator`
     """
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, absoluteDate3: org.orekit.time.AbsoluteDate, stateMapper: 'StateMapper', attitudeProvider: org.orekit.attitudes.AttitudeProvider, propagationType: org.orekit.propagation.PropagationType, denseOutputModel: org.hipparchus.ode.DenseOutputModel, dataDictionary: org.orekit.utils.DataDictionary, list: java.util.List[org.orekit.propagation.AdditionalDataProvider[typing.Any]], stringArray: typing.Union[typing.List[str], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray]): ...
-    def basicPropagate(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.propagation.SpacecraftState:
-        """
-            Propagate an orbit without any fancy features.
-        
-            This method is similar in spirit to the
-            :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagate` method, except that it does **not**
-            call any handler during propagation, nor any discrete events, not additional states. It always stops exactly at the
-            specified date.
-        
-            Overrides:
-                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.basicPropagate` in
-                class :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): target date for propagation
-        
-            Returns:
-                state at specified date
-        
-        
-        """
-        ...
+    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate, absoluteDate3: org.orekit.time.AbsoluteDate, stateMapper: 'StateMapper', propagationType: org.orekit.propagation.PropagationType, denseOutputModel: org.hipparchus.ode.DenseOutputModel, doubleArrayDictionary: org.orekit.utils.DoubleArrayDictionary, list: java.util.List[org.orekit.propagation.AdditionalStateProvider], stringArray: typing.Union[typing.List[str], jpype.JArray], intArray: typing.Union[typing.List[int], jpype.JArray]): ...
     def getFrame(self) -> org.orekit.frames.Frame:
         """
             Description copied from class: :meth:`~org.orekit.propagation.AbstractPropagator.getFrame`
@@ -1070,8 +1013,8 @@ class IntegratedEphemeris(org.orekit.propagation.analytical.AbstractAnalyticalPr
             Get the last date of the range.
         
             Specified by:
-                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMaxDate` in
-                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
+                :meth:`~org.orekit.propagation.BoundedPropagator.getMaxDate` in
+                interface :class:`~org.orekit.propagation.BoundedPropagator`
         
             Returns:
                 the last date of the range
@@ -1084,28 +1027,11 @@ class IntegratedEphemeris(org.orekit.propagation.analytical.AbstractAnalyticalPr
             Get the first date of the range.
         
             Specified by:
-                :meth:`~org.orekit.utils.BoundedPVCoordinatesProvider.getMinDate` in
-                interface :class:`~org.orekit.utils.BoundedPVCoordinatesProvider`
+                :meth:`~org.orekit.propagation.BoundedPropagator.getMinDate` in
+                interface :class:`~org.orekit.propagation.BoundedPropagator`
         
             Returns:
                 the first date of the range
-        
-        
-        """
-        ...
-    def propagateOrbit(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.orbits.Orbit:
-        """
-            Extrapolate an orbit up to a specific target date.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit` in
-                class :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): target date for the orbit
-        
-            Returns:
-                extrapolated parameters
         
         
         """
@@ -1140,28 +1066,6 @@ class IntegratedEphemeris(org.orekit.propagation.analytical.AbstractAnalyticalPr
         
             Parameters:
                 attitudeProvider (:class:`~org.orekit.attitudes.AttitudeProvider`): attitude provider
-        
-        
-        """
-        ...
-    def updateAdditionalData(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.propagation.SpacecraftState:
-        """
-            Update state by adding all additional data.
-        
-            Overrides:
-                :meth:`~org.orekit.propagation.AbstractPropagator.updateAdditionalData` in
-                class :class:`~org.orekit.propagation.AbstractPropagator`
-        
-            Parameters:
-                original (:class:`~org.orekit.propagation.SpacecraftState`): original state
-        
-            Returns:
-                updated state, with all additional data included (including
-                :meth:`~org.orekit.propagation.AbstractPropagator.updateUnmanagedData` data)
-        
-            Also see:
-                :meth:`~org.orekit.propagation.AbstractPropagator.addAdditionalDataProvider`,
-                :meth:`~org.orekit.propagation.AbstractPropagator.updateUnmanagedData`
         
         
         """

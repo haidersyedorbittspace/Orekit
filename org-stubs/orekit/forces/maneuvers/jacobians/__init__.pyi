@@ -5,7 +5,6 @@ if sys.version_info >= (3, 8):
 else:
     from typing_extensions import Protocol
 
-import org.orekit.forces
 import org.orekit.forces.maneuvers
 import org.orekit.forces.maneuvers.trigger
 import org.orekit.propagation
@@ -15,9 +14,9 @@ import typing
 
 
 
-class Duration(org.orekit.propagation.AdditionalDataProvider[typing.MutableSequence[float]]):
+class Duration(org.orekit.propagation.AdditionalStateProvider):
     """
-    public class Duration extends :class:`~org.orekit.forces.maneuvers.jacobians.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.AdditionalDataProvider`<double[]>
+    public class Duration extends :class:`~org.orekit.forces.maneuvers.jacobians.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.AdditionalStateProvider`
     
         Generator for one column of a Jacobian matrix for special case of maneuver duration.
     
@@ -31,16 +30,16 @@ class Duration(org.orekit.propagation.AdditionalDataProvider[typing.MutableSeque
             :class:`~org.orekit.forces.maneuvers.jacobians.MedianDate`, :class:`~org.orekit.forces.maneuvers.jacobians.TriggerDate`
     """
     def __init__(self, string: str, string2: str, string3: str): ...
-    def getAdditionalData(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
-            Get the additional data.
+            Get the additional state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.getAdditionalData` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.getAdditionalState` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state to which additional data should correspond
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state to which additional state should correspond
         
             Returns:
                 additional state corresponding to spacecraft state
@@ -50,17 +49,17 @@ class Duration(org.orekit.propagation.AdditionalDataProvider[typing.MutableSeque
         ...
     def getName(self) -> str:
         """
-            Get the name of the additional data.
+            Get the name of the additional state.
         
-            If a provider just modifies one of the basic elements (orbit, attitude or mass) without adding any new data, it should
+            If a provider just modifies one of the basic elements (orbit, attitude or mass) without adding any new state, it should
             return the empty string as its name.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.getName` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.getName` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Returns:
-                name of the additional data (names containing "orekit" with any case are reserved for the library internal use)
+                name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
         
         
         """
@@ -69,8 +68,8 @@ class Duration(org.orekit.propagation.AdditionalDataProvider[typing.MutableSeque
         """
             Check if this provider should yield so another provider has an opportunity to add missing parts.
         
-            Decision to yield is often based on an additional data being
-            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalData` in the provided :code:`state` (but it could
+            Decision to yield is often based on an additional state being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalState` in the provided :code:`state` (but it could
             theoretically also depend on an additional state derivative being
             :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalStateDerivative`, or any other criterion). If for example a
             provider needs the state transition matrix, it could implement this method as:
@@ -78,18 +77,18 @@ class Duration(org.orekit.propagation.AdditionalDataProvider[typing.MutableSeque
             .. code-block: java
             
              public boolean yields(final SpacecraftState state) {
-                 return !state.hasAdditionalData("STM");
+                 return !state.getAdditionalStates().containsKey("STM");
              }
              
         
             The default implementation returns :code:`false`, meaning that state data can be
-            :meth:`~org.orekit.propagation.AdditionalDataProvider.getAdditionalData` immediately.
+            :meth:`~org.orekit.propagation.AdditionalStateProvider.getAdditionalState` immediately.
         
             The column state can be computed only if the start and stop dates columns are available.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.yields` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.yields` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): state to handle
@@ -106,9 +105,7 @@ class MassDepletionDelay(org.orekit.propagation.integration.AdditionalDerivative
     """
     public class MassDepletionDelay extends :class:`~org.orekit.forces.maneuvers.jacobians.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.integration.AdditionalDerivativesProvider`
     
-        Generator for effect of delaying mass depletion when delaying a maneuver, when the mass itself is not included in the
-        transition matrix. It neglects the influence of mass in other force models e.g. drag. For more accurate derivatives, one
-        should use the full 7x7 state transition matrix instead.
+        Generator for effect of delaying mass depletion when delaying a maneuver.
     
         Since:
             11.1
@@ -124,7 +121,7 @@ class MassDepletionDelay(org.orekit.propagation.integration.AdditionalDerivative
     
     
     """
-    def __init__(self, string: str, boolean: bool, maneuver: org.orekit.forces.maneuvers.Maneuver, *forceModel: org.orekit.forces.ForceModel): ...
+    def __init__(self, string: str, boolean: bool, maneuver: org.orekit.forces.maneuvers.Maneuver): ...
     def combinedDerivatives(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.propagation.integration.CombinedDerivatives:
         """
             Compute the derivatives related to the additional state (and optionally main state increments).
@@ -187,9 +184,9 @@ class MassDepletionDelay(org.orekit.propagation.integration.AdditionalDerivative
         """
         ...
 
-class MedianDate(org.orekit.propagation.AdditionalDataProvider[typing.MutableSequence[float]]):
+class MedianDate(org.orekit.propagation.AdditionalStateProvider):
     """
-    public class MedianDate extends :class:`~org.orekit.forces.maneuvers.jacobians.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.AdditionalDataProvider`<double[]>
+    public class MedianDate extends :class:`~org.orekit.forces.maneuvers.jacobians.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.AdditionalStateProvider`
     
         Generator for one column of a Jacobian matrix for special case of maneuver median date.
     
@@ -203,16 +200,16 @@ class MedianDate(org.orekit.propagation.AdditionalDataProvider[typing.MutableSeq
             :class:`~org.orekit.forces.maneuvers.jacobians.Duration`, :class:`~org.orekit.forces.maneuvers.jacobians.TriggerDate`
     """
     def __init__(self, string: str, string2: str, string3: str): ...
-    def getAdditionalData(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
-            Get the additional data.
+            Get the additional state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.getAdditionalData` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.getAdditionalState` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state to which additional data should correspond
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state to which additional state should correspond
         
             Returns:
                 additional state corresponding to spacecraft state
@@ -222,17 +219,17 @@ class MedianDate(org.orekit.propagation.AdditionalDataProvider[typing.MutableSeq
         ...
     def getName(self) -> str:
         """
-            Get the name of the additional data.
+            Get the name of the additional state.
         
-            If a provider just modifies one of the basic elements (orbit, attitude or mass) without adding any new data, it should
+            If a provider just modifies one of the basic elements (orbit, attitude or mass) without adding any new state, it should
             return the empty string as its name.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.getName` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.getName` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Returns:
-                name of the additional data (names containing "orekit" with any case are reserved for the library internal use)
+                name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
         
         
         """
@@ -241,8 +238,8 @@ class MedianDate(org.orekit.propagation.AdditionalDataProvider[typing.MutableSeq
         """
             Check if this provider should yield so another provider has an opportunity to add missing parts.
         
-            Decision to yield is often based on an additional data being
-            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalData` in the provided :code:`state` (but it could
+            Decision to yield is often based on an additional state being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalState` in the provided :code:`state` (but it could
             theoretically also depend on an additional state derivative being
             :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalStateDerivative`, or any other criterion). If for example a
             provider needs the state transition matrix, it could implement this method as:
@@ -250,18 +247,18 @@ class MedianDate(org.orekit.propagation.AdditionalDataProvider[typing.MutableSeq
             .. code-block: java
             
              public boolean yields(final SpacecraftState state) {
-                 return !state.hasAdditionalData("STM");
+                 return !state.getAdditionalStates().containsKey("STM");
              }
              
         
             The default implementation returns :code:`false`, meaning that state data can be
-            :meth:`~org.orekit.propagation.AdditionalDataProvider.getAdditionalData` immediately.
+            :meth:`~org.orekit.propagation.AdditionalStateProvider.getAdditionalState` immediately.
         
             The column state can be computed only if the start and stop dates columns are available.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.yields` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.yields` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): state to handle
@@ -274,9 +271,9 @@ class MedianDate(org.orekit.propagation.AdditionalDataProvider[typing.MutableSeq
         """
         ...
 
-class TriggerDate(org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter, org.orekit.propagation.AdditionalDataProvider[typing.MutableSequence[float]]):
+class TriggerDate(org.orekit.propagation.AdditionalStateProvider, org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter):
     """
-    public class TriggerDate extends :class:`~org.orekit.forces.maneuvers.jacobians.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter`, :class:`~org.orekit.propagation.AdditionalDataProvider`<double[]>
+    public class TriggerDate extends :class:`~org.orekit.forces.maneuvers.jacobians.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.AdditionalStateProvider`, :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter`
     
         Generator for one column of a Jacobian matrix for special case of trigger dates.
     
@@ -288,11 +285,10 @@ class TriggerDate(org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter, 
         maneuver to the global ODE \(\frac{dy}{dt} = f(t, y)\). We are interested in the Jacobian column \(\frac{\partial
         y_t}{\partial t_1}\).
     
-        There are two parts in this Jacobian: the primary part corresponds to the full contribution of the jump in the dynamics
-        due to the maneuver as it is delayed by a small amount \(dt_1\), whereas the secondary part corresponds to change of
+        There are two parts in this Jacobian: the primary part corresponds to the full contribution of the acceleration due to
+        the maneuver as it is delayed by a small amount \(dt_1\), whereas the secondary part corresponds to change of
         acceleration after maneuver start as the mass depletion is delayed and therefore the spacecraft mass is different from
-        the mass for nominal start time. This second part is already contained in the first one when the mass is included in the
-        transition matrix (7x7 instead of 6x6).
+        the mass for nominal start time.
     
         The primary part is computed as follows. After trigger time \(t_1\) (according to propagation direction),
         \[\frac{\partial y_t}{\partial t_1} = \pm \frac{\partial y_t}{\partial y_1} f_m(t_1, y_1)\] where the sign depends on
@@ -312,20 +308,17 @@ class TriggerDate(org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter, 
         \pm f_m(t_1, y_1)\).
     
         As the primary part of the column is generated using a closed-form expression, this generator implements the
-        :class:`~org.orekit.propagation.AdditionalDataProvider` interface and stores the column directly in the primary state
+        :class:`~org.orekit.propagation.AdditionalStateProvider` interface and stores the column directly in the primary state
         during propagation.
     
         As the closed-form expression requires picking \(c_1\) at trigger time \(t_1\), it works only if propagation starts
         outside of the maneuver and passes over \(t_1\) during integration.
     
-        The secondary part, if needed (as it is not required if the mass is already included the state transition matrix i.e.
-        when the latter is 7x7), is computed as follows. Let m be the mass and m_s its value at switching time t_s. Let (x,y,z)
-        be the position vector, (vx, vy, vz) the velocity and (ax, ay, az) the total acceleration, we have \(\dot \frac{\partial
-        x} {\partial \partial m_s} = \frac{\partial vx }{\partial m_s})) and similar expressions for y and z. Furthermore,
-        \(\dot \frac{\partial vx}{ \partial \partial m_s} = \frac{\partial ax }{\partial m} . \frac{\partial m }{\partial m_s}
-        \), and symmetric equations for vy and vy. The fact is that \( \frac{\partial m}{ \partial m_s} = 1 \) assuming the mass
-        rate q only depends on time. On the other hand, \( \frac{\partial m_s}{ \partial t_s }= q(t_s) \)/ By the chain rule of
-        derivation, one gets the contribution due to the mass depletion delay.
+        The secondary part is computed as follows. We have acceleration \(\vec{\Gamma} = \frac{\vec{F}}{m}\) and \(m = m_0 - q
+        (t - t_s)\), where \(m\) is current mass, \(m_0\) is initial mass and \(t_s\) is maneuver trigger time. A delay \(dt_s\)
+        on trigger time induces delaying mass depletion. We get: \[d\vec{\Gamma} = \frac{-\vec{F}}{m^2} dm =
+        \frac{-\vec{F}}{m^2} q dt_s = -\vec{\Gamma}\frac{q}{m} dt_s\] From this total differential, we extract the partial
+        derivative of the acceleration \[\frac{\partial\vec{\Gamma}}{\partial t_s} = -\vec{\Gamma}\frac{q}{m}\]
     
         The contribution of the secondary part to the Jacobian column can therefore be computed by integrating the partial
         derivative of the acceleration, to get the partial derivative of the position.
@@ -345,20 +338,17 @@ class TriggerDate(org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter, 
         Also see:
             :class:`~org.orekit.forces.maneuvers.jacobians.MedianDate`, :class:`~org.orekit.forces.maneuvers.jacobians.Duration`
     """
-    @typing.overload
-    def __init__(self, string: str, string2: str, boolean: bool, maneuver: org.orekit.forces.maneuvers.Maneuver, double: float, boolean2: bool, *forceModel: org.orekit.forces.ForceModel): ...
-    @typing.overload
-    def __init__(self, string: str, string2: str, boolean: bool, maneuver: org.orekit.forces.maneuvers.Maneuver, double: float, *forceModel: org.orekit.forces.ForceModel): ...
-    def getAdditionalData(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
+    def __init__(self, string: str, string2: str, boolean: bool, maneuver: org.orekit.forces.maneuvers.Maneuver, double: float): ...
+    def getAdditionalState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> typing.MutableSequence[float]:
         """
-            Get the additional data.
+            Get the additional state.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.getAdditionalData` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.getAdditionalState` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state to which additional data should correspond
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state to which additional state should correspond
         
             Returns:
                 additional state corresponding to spacecraft state
@@ -368,7 +358,7 @@ class TriggerDate(org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter, 
         ...
     def getMassDepletionDelay(self) -> MassDepletionDelay:
         """
-            Get the mass depletion effect processor. Can be null.
+            Get the mass depletion effect processor.
         
             Returns:
                 mass depletion effect processor
@@ -378,38 +368,36 @@ class TriggerDate(org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter, 
         ...
     def getName(self) -> str:
         """
-            Get the name of the additional data.
+            Get the name of the additional state.
         
-            If a provider just modifies one of the basic elements (orbit, attitude or mass) without adding any new data, it should
+            If a provider just modifies one of the basic elements (orbit, attitude or mass) without adding any new state, it should
             return the empty string as its name.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.getName` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.getName` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Returns:
-                name of the additional data (names containing "orekit" with any case are reserved for the library internal use)
+                name of the additional state (names containing "orekit" with any case are reserved for the library internal use)
         
         
         """
         ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Initialization method called at propagation start.
-        
-            The default implementation does nothing.
+            Initialize the additional state provider at the start of propagation.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.init` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.init` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Specified by:
                 :meth:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter.init` in
                 interface :class:`~org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter`
         
             Parameters:
-                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial spacecraft state (at the start of propagation).
-                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation. Not equal to :code:`initialState.getDate()`.
+                initialState (:class:`~org.orekit.propagation.SpacecraftState`): initial state information at the start of propagation
+                target (:class:`~org.orekit.time.AbsoluteDate`): date of propagation
         
         
         """
@@ -455,8 +443,8 @@ class TriggerDate(org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter, 
         """
             Check if this provider should yield so another provider has an opportunity to add missing parts.
         
-            Decision to yield is often based on an additional data being
-            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalData` in the provided :code:`state` (but it could
+            Decision to yield is often based on an additional state being
+            :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalState` in the provided :code:`state` (but it could
             theoretically also depend on an additional state derivative being
             :meth:`~org.orekit.propagation.SpacecraftState.hasAdditionalStateDerivative`, or any other criterion). If for example a
             provider needs the state transition matrix, it could implement this method as:
@@ -464,18 +452,18 @@ class TriggerDate(org.orekit.forces.maneuvers.trigger.ManeuverTriggersResetter, 
             .. code-block: java
             
              public boolean yields(final SpacecraftState state) {
-                 return !state.hasAdditionalData("STM");
+                 return !state.getAdditionalStates().containsKey("STM");
              }
              
         
             The default implementation returns :code:`false`, meaning that state data can be
-            :meth:`~org.orekit.propagation.AdditionalDataProvider.getAdditionalData` immediately.
+            :meth:`~org.orekit.propagation.AdditionalStateProvider.getAdditionalState` immediately.
         
             The column state can be computed only if the State Transition Matrix state is available.
         
             Specified by:
-                :meth:`~org.orekit.propagation.AdditionalDataProvider.yields` in
-                interface :class:`~org.orekit.propagation.AdditionalDataProvider`
+                :meth:`~org.orekit.propagation.AdditionalStateProvider.yields` in
+                interface :class:`~org.orekit.propagation.AdditionalStateProvider`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): state to handle

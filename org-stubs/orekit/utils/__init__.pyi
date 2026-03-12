@@ -24,7 +24,6 @@ import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.numerical
 import org.orekit.time
-import org.orekit.utils.formatting
 import org.orekit.utils.units
 import typing
 
@@ -34,11 +33,10 @@ class AbsolutePVCoordinatesHermiteInterpolator(org.orekit.time.AbstractTimeInter
     """
     public class AbsolutePVCoordinatesHermiteInterpolator extends :class:`~org.orekit.time.AbstractTimeInterpolator`<:class:`~org.orekit.utils.AbsolutePVCoordinates`>
     
-        Class using a Hermite interpolator to interpolate absolute position-velocity-acceleration coordinates. It is assumed
-        that provided samples have the same frame.
+        Class using a Hermite interpolator to interpolate absolute position-velocity-acceleration coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
+        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -74,6 +72,61 @@ class AbsolutePVCoordinatesHermiteInterpolator(org.orekit.time.AbstractTimeInter
         
         """
         ...
+
+class AccurateFormatter:
+    """
+    public class AccurateFormatter extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Formatter used to produce strings from data with high accuracy.
+    
+        When producing test output from computed data, we want the shortest decimal representation of a floating point number
+        that maintains round-trip safety. That is, a correct parser can recover the exact original number.
+    
+        For efficiency, this class uses the
+        :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.util.RyuDouble?is` algorithm for producing
+        shortest string representation with round-trip safety.
+    
+        Since:
+            11.0
+    """
+    STANDARDIZED_LOCALE: typing.ClassVar[java.util.Locale] = ...
+    """
+    public static final :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is` STANDARDIZED_LOCALE
+    
+        Standardized locale to use, to ensure files can be exchanged without internationalization issues.
+    
+    """
+    @typing.overload
+    @staticmethod
+    def format(double: float) -> str:
+        """
+            Format a double number.
+        
+            Parameters:
+                value (double): number to format
+        
+            Returns:
+                number formatted to full accuracy
+        
+            Format a date.
+        
+            Parameters:
+                year (int): year
+                month (int): month
+                day (int): day
+                hour (int): hour
+                minute (int): minute
+                seconds (double): seconds
+        
+            Returns:
+                date formatted to full accuracy
+        
+        
+        """
+        ...
+    @typing.overload
+    @staticmethod
+    def format(int: int, int2: int, int3: int, int4: int, int5: int, double: float) -> str: ...
 
 class AngularCoordinates(org.orekit.time.TimeShiftable['AngularCoordinates'], java.io.Serializable):
     """
@@ -309,8 +362,7 @@ class AngularCoordinates(org.orekit.time.TimeShiftable['AngularCoordinates'], ja
         
         """
         ...
-    @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> org.orekit.time.TimeShiftable:
+    def shiftedBy(self, double: float) -> 'AngularCoordinates':
         """
             Get a time-shifted state.
         
@@ -330,8 +382,6 @@ class AngularCoordinates(org.orekit.time.TimeShiftable['AngularCoordinates'], ja
         
         """
         ...
-    @typing.overload
-    def shiftedBy(self, double: float) -> 'AngularCoordinates': ...
     def subtractOffset(self, angularCoordinates: 'AngularCoordinates') -> 'AngularCoordinates':
         """
             Subtract an offset from the instance.
@@ -1564,171 +1614,6 @@ class Constants:
     
     """
 
-class DataDictionary(java.io.Serializable):
-    """
-    public class DataDictionary extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
-    
-        String → Object mapping, for small number of keys.
-    
-        This class is a low overhead for a very small number of keys. It is based on simple array and string comparison. It
-        plays the same role a :code:`Map<String, Object>` but with reduced features and not intended for large number of keys.
-        For such needs the regular :code:`Map<String, Object>` should be preferred.
-    
-        Since:
-            13.0
-    
-        Also see:
-            :class:`~org.orekit.utils.DoubleArrayDictionary`, :meth:`~serialized`
-    """
-    @typing.overload
-    def __init__(self): ...
-    @typing.overload
-    def __init__(self, int: int): ...
-    @typing.overload
-    def __init__(self, dataDictionary: 'DataDictionary'): ...
-    def clear(self) -> None:
-        """
-            Remove all entries.
-        
-        """
-        ...
-    def get(self, string: str) -> typing.Any:
-        """
-            Get the value corresponding to a key.
-        
-            Parameters:
-                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
-        
-            Returns:
-                copy of the value corresponding to the key or null if key not present
-        
-        
-        """
-        ...
-    def getData(self) -> java.util.List['DataDictionary.Entry']: ...
-    def getEntry(self, string: str) -> 'DataDictionary.Entry':
-        """
-            Get a complete entry.
-        
-            Parameters:
-                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
-        
-            Returns:
-                entry with key if it exists, null otherwise
-        
-        
-        """
-        ...
-    def put(self, string: str, object: typing.Any) -> None:
-        """
-            Add an entry.
-        
-            If an entry with the same key already exists, it will be removed first.
-        
-            The new entry is always put at the end.
-        
-            Parameters:
-                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
-                value (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): entry value
-        
-        
-        """
-        ...
-    def putAll(self, dataDictionary: 'DataDictionary') -> None:
-        """
-            Put all the entries from another dictionary.
-        
-            Parameters:
-                dictionary (:class:`~org.orekit.utils.DataDictionary`): dictionary to copy into the instance
-        
-        
-        """
-        ...
-    def putAllDoubles(self, map: typing.Union[java.util.Map[str, typing.Union[typing.List[float], jpype.JArray]], typing.Mapping[str, typing.Union[typing.List[float], jpype.JArray]]]) -> None: ...
-    def remove(self, string: str) -> bool:
-        """
-            Remove an entry.
-        
-            Parameters:
-                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): key of the entry to remove
-        
-            Returns:
-                true if an entry has been removed, false if the key was not present
-        
-        
-        """
-        ...
-    def size(self) -> int:
-        """
-            Get the number of dictionary entries.
-        
-            Returns:
-                number of dictionary entries
-        
-        
-        """
-        ...
-    def toDoubleDictionary(self) -> 'DoubleArrayDictionary':
-        """
-            Creates a double values dictionary.
-        
-            Creates a DoubleArrayDictionary with all double[] values contained in the instance.
-        
-            Returns:
-                a double values dictionary
-        
-        
-        """
-        ...
-    def toMap(self) -> java.util.Map[str, typing.Any]: ...
-    @typing.overload
-    def toString(self) -> str:
-        """
-            Get a string representation of the dictionary.
-        
-            This string representation is intended for improving displays in debuggers only.
-        
-            Overrides:
-                :meth:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Returns:
-                string representation of the dictionary
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def toString(map: typing.Union[java.util.Map[str, typing.Any], typing.Mapping[str, typing.Any]]) -> str: ...
-    class Entry(java.io.Serializable):
-        def getKey(self) -> str: ...
-        def getValue(self) -> typing.Any: ...
-        def increment(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
-        def scaledIncrement(self, double: float, entry: 'DoubleArrayDictionary.Entry') -> None: ...
-        def zero(self) -> None: ...
-
-class DerivativeStateUtils:
-    """
-    public class DerivativeStateUtils extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Utility class used to convert state vectors in Taylor differential algebra.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.analysis.differentiation.Gradient?is`
-    """
-    @staticmethod
-    def buildAbsolutePVGradient(gradientField: org.hipparchus.analysis.differentiation.GradientField, absolutePVCoordinates: 'AbsolutePVCoordinates') -> 'FieldAbsolutePVCoordinates'[org.hipparchus.analysis.differentiation.Gradient]: ...
-    @staticmethod
-    def buildOrbitGradient(gradientField: org.hipparchus.analysis.differentiation.GradientField, orbit: org.orekit.orbits.Orbit) -> org.orekit.orbits.FieldOrbit[org.hipparchus.analysis.differentiation.Gradient]: ...
-    @staticmethod
-    def buildSpacecraftStateGradient(gradientField: org.hipparchus.analysis.differentiation.GradientField, spacecraftState: org.orekit.propagation.SpacecraftState, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
-    @staticmethod
-    def buildSpacecraftStateTransitionGradient(spacecraftState: org.orekit.propagation.SpacecraftState, realMatrix: org.hipparchus.linear.RealMatrix, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> org.orekit.propagation.FieldSpacecraftState[org.hipparchus.analysis.differentiation.Gradient]: ...
-
 class Differentiation:
     """
     public class Differentiation extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
@@ -1790,7 +1675,7 @@ class DoubleArrayDictionary(java.io.Serializable):
             11.1
     
         Also see:
-            :class:`~org.orekit.utils.DataDictionary`, :meth:`~serialized`
+            :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -1901,6 +1786,20 @@ class DoubleArrayDictionary(java.io.Serializable):
         
         """
         ...
+    def unmodifiableView(self) -> 'DoubleArrayDictionary':
+        """
+            Get an unmodifiable view of the dictionary.
+        
+            The return dictionary is backed by the original instance and offers :code:`read-only` access to it, but all operations
+            that modify it throw an
+            :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.UnsupportedOperationException?is`.
+        
+            Returns:
+                unmodifiable view of the dictionary
+        
+        
+        """
+        ...
     class Entry(java.io.Serializable):
         def getKey(self) -> str: ...
         def getValue(self) -> typing.MutableSequence[float]: ...
@@ -1938,66 +1837,11 @@ class ElevationMask(java.io.Serializable):
         """
         ...
 
-class ExpungePolicy(java.lang.Enum['ExpungePolicy']):
+class ExtendedPVCoordinatesProviderAdapter(org.orekit.frames.Frame):
     """
-    public enum ExpungePolicy extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.orekit.utils.ExpungePolicy`>
+    public class ExtendedPVCoordinatesProviderAdapter extends :class:`~org.orekit.frames.Frame`
     
-        Expunge policy to apply when a :class:`~org.orekit.utils.TimeSpanMap` exceeds its capacity.
-    
-        Since:
-            13.1
-    """
-    EXPUNGE_EARLIEST: typing.ClassVar['ExpungePolicy'] = ...
-    EXPUNGE_LATEST: typing.ClassVar['ExpungePolicy'] = ...
-    EXPUNGE_FARTHEST: typing.ClassVar['ExpungePolicy'] = ...
-    _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
-    @typing.overload
-    @staticmethod
-    def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
-    @typing.overload
-    @staticmethod
-    def valueOf(string: str) -> 'ExpungePolicy':
-        """
-            Returns the enum constant of this type with the specified name. The string must match *exactly* an identifier used to
-            declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
-        
-            Parameters:
-                name (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
-        
-            Returns:
-                the enum constant with the specified name
-        
-            Raises:
-                :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
-        
-        
-        """
-        ...
-    @staticmethod
-    def values() -> typing.MutableSequence['ExpungePolicy']:
-        """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            for (ExpungePolicy c : ExpungePolicy.values())
-                System.out.println(c);
-            
-        
-            Returns:
-                an array containing the constants of this enum type, in the order they are declared
-        
-        
-        """
-        ...
-
-class ExtendedPositionProviderAdapter(org.orekit.frames.Frame):
-    """
-    public class ExtendedPositionProviderAdapter extends :class:`~org.orekit.frames.Frame`
-    
-        Adapter from :class:`~org.orekit.utils.ExtendedPositionProvider` to :class:`~org.orekit.frames.TransformProvider`.
+        Adapter from :class:`~org.orekit.utils.ExtendedPVCoordinatesProvider` to :class:`~org.orekit.frames.TransformProvider`.
     
         The transform provider is a simple translation from a defining frame such that the origin of the transformed frame
         corresponds to the moving point.
@@ -2008,9 +1852,9 @@ class ExtendedPositionProviderAdapter(org.orekit.frames.Frame):
             12.0
     
         Also see:
-            :class:`~org.orekit.utils.FrameAdapter`
+            :class:`~org.orekit.utils.FrameAdapter`, :meth:`~serialized`
     """
-    def __init__(self, frame: org.orekit.frames.Frame, extendedPositionProvider: typing.Union['ExtendedPositionProvider', typing.Callable], string: str): ...
+    def __init__(self, frame: org.orekit.frames.Frame, extendedPVCoordinatesProvider: typing.Union['ExtendedPVCoordinatesProvider', typing.Callable], string: str): ...
 
 _FieldAbsolutePVCoordinatesHermiteInterpolator__KK = typing.TypeVar('_FieldAbsolutePVCoordinatesHermiteInterpolator__KK', bound=org.hipparchus.CalculusFieldElement)  # <KK>
 class FieldAbsolutePVCoordinatesHermiteInterpolator(org.orekit.time.AbstractFieldTimeInterpolator['FieldAbsolutePVCoordinates'[_FieldAbsolutePVCoordinatesHermiteInterpolator__KK], _FieldAbsolutePVCoordinatesHermiteInterpolator__KK], typing.Generic[_FieldAbsolutePVCoordinatesHermiteInterpolator__KK]):
@@ -2020,7 +1864,7 @@ class FieldAbsolutePVCoordinatesHermiteInterpolator(org.orekit.time.AbstractFiel
         Class using a Hermite interpolator to interpolate absolute position-velocity-acceleration coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
+        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -2198,8 +2042,6 @@ class FieldAngularCoordinates(org.orekit.time.FieldTimeShiftable['FieldAngularCo
     def revert(self) -> 'FieldAngularCoordinates'[_FieldAngularCoordinates__T]: ...
     def rotationShiftedBy(self, t: _FieldAngularCoordinates__T) -> org.hipparchus.geometry.euclidean.threed.FieldRotation[_FieldAngularCoordinates__T]: ...
     @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _FieldAngularCoordinates__T: ...
-    @typing.overload
     def shiftedBy(self, double: float) -> 'FieldAngularCoordinates'[_FieldAngularCoordinates__T]: ...
     @typing.overload
     def shiftedBy(self, t: _FieldAngularCoordinates__T) -> 'FieldAngularCoordinates'[_FieldAngularCoordinates__T]: ...
@@ -2361,134 +2203,6 @@ class FieldArrayDictionary(typing.Generic[_FieldArrayDictionary__T]):
         def size(self) -> int: ...
         def zero(self) -> None: ...
 
-_FieldDataDictionary__T = typing.TypeVar('_FieldDataDictionary__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldDataDictionary(typing.Generic[_FieldDataDictionary__T]):
-    """
-    public class FieldDataDictionary<T extends :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        String → Object mapping, for small number of keys.
-    
-        This class is a low overhead for a very small number of keys. It is based on simple array and string comparison. It
-        plays the same role a :code:`Map<String, Object>` but with reduced features and not intended for large number of keys.
-        For such needs the regular :code:`Map<String, Object>` should be preferred.
-    
-        Since:
-            13.0
-    
-        Also see:
-            :class:`~org.orekit.utils.FieldArrayDictionary`
-    """
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldDataDictionary__T]): ...
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldDataDictionary__T], int: int): ...
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldDataDictionary__T], map: typing.Union[java.util.Map[str, typing.Any], typing.Mapping[str, typing.Any]]): ...
-    @typing.overload
-    def __init__(self, fieldDataDictionary: 'FieldDataDictionary'[_FieldDataDictionary__T]): ...
-    def clear(self) -> None:
-        """
-            Remove all entries.
-        
-        """
-        ...
-    def get(self, string: str) -> typing.Any:
-        """
-            Get the value corresponding to a key.
-        
-            Parameters:
-                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
-        
-            Returns:
-                copy of the value corresponding to the key or null if key not present
-        
-        
-        """
-        ...
-    def getData(self) -> java.util.List['FieldDataDictionary.Entry']: ...
-    def getEntry(self, string: str) -> 'FieldDataDictionary.Entry':
-        """
-            Get a complete entry.
-        
-            Parameters:
-                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
-        
-            Returns:
-                entry with key if it exists, null otherwise
-        
-        
-        """
-        ...
-    def getField(self) -> org.hipparchus.Field[_FieldDataDictionary__T]: ...
-    def put(self, string: str, object: typing.Any) -> None:
-        """
-            Add an entry.
-        
-            If an entry with the same key already exists, it will be removed first.
-        
-            The new entry is always put at the end.
-        
-            Parameters:
-                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): entry key
-                value (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): entry value
-        
-        
-        """
-        ...
-    @typing.overload
-    def putAll(self, map: typing.Union[java.util.Map[str, typing.Any], typing.Mapping[str, typing.Any]]) -> None: ...
-    @typing.overload
-    def putAll(self, fieldDataDictionary: 'FieldDataDictionary'[_FieldDataDictionary__T]) -> None: ...
-    def putAllFields(self, map: typing.Union[java.util.Map[str, typing.Union[typing.List[_FieldDataDictionary__T], jpype.JArray]], typing.Mapping[str, typing.Union[typing.List[_FieldDataDictionary__T], jpype.JArray]]]) -> None: ...
-    def remove(self, string: str) -> bool:
-        """
-            Remove an entry.
-        
-            Parameters:
-                key (:class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): key of the entry to remove
-        
-            Returns:
-                true if an entry has been removed, false if the key was not present
-        
-        
-        """
-        ...
-    def size(self) -> int:
-        """
-            Get the number of dictionary entries.
-        
-            Returns:
-                number of dictionary entries
-        
-        
-        """
-        ...
-    def toFieldArrayDictionary(self) -> FieldArrayDictionary[_FieldDataDictionary__T]: ...
-    def toMap(self) -> java.util.Map[str, typing.Any]: ...
-    def toString(self) -> str:
-        """
-            Get a string representation of the dictionary.
-        
-            This string representation is intended for improving displays in debuggers only.
-        
-            Overrides:
-                :meth:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-        
-            Returns:
-                string representation of the dictionary
-        
-        
-        """
-        ...
-    class Entry:
-        def getKey(self) -> str: ...
-        def getValue(self) -> typing.Any: ...
-        @typing.overload
-        def scaledIncrement(self, double: float, fieldArrayDictionary: FieldArrayDictionary.Entry) -> None: ...
-        @typing.overload
-        def scaledIncrement(self, t: _FieldDataDictionary__T, fieldArrayDictionary: FieldArrayDictionary.Entry) -> None: ...
-
 _FieldLegendrePolynomials__T = typing.TypeVar('_FieldLegendrePolynomials__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldLegendrePolynomials(typing.Generic[_FieldLegendrePolynomials__T]):
     """
@@ -2620,8 +2334,6 @@ class FieldPVCoordinates(org.orekit.time.FieldTimeShiftable['FieldPVCoordinates'
     def normalize(self) -> 'FieldPVCoordinates'[_FieldPVCoordinates__T]: ...
     def positionShiftedBy(self, t: _FieldPVCoordinates__T) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldPVCoordinates__T]: ...
     @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _FieldPVCoordinates__T: ...
-    @typing.overload
     def shiftedBy(self, double: float) -> 'FieldPVCoordinates'[_FieldPVCoordinates__T]: ...
     @typing.overload
     def shiftedBy(self, t: _FieldPVCoordinates__T) -> 'FieldPVCoordinates'[_FieldPVCoordinates__T]: ...
@@ -2665,7 +2377,6 @@ class FieldPVCoordinatesProvider(typing.Generic[_FieldPVCoordinatesProvider__T])
     """
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> 'TimeStampedFieldPVCoordinates'[_FieldPVCoordinatesProvider__T]: ...
     def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldPVCoordinatesProvider__T]: ...
-    def getVelocity(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldPVCoordinatesProvider__T]: ...
 
 class FieldSortedListTrimmer:
     """
@@ -2709,123 +2420,29 @@ class FieldSortedListTrimmer:
         """
         ...
 
-_FieldTimeSpanMap__Span__S = typing.TypeVar('_FieldTimeSpanMap__Span__S')  # <S>
-_FieldTimeSpanMap__Span__F = typing.TypeVar('_FieldTimeSpanMap__Span__F', bound=org.hipparchus.CalculusFieldElement)  # <F>
 _FieldTimeSpanMap__Transition__S = typing.TypeVar('_FieldTimeSpanMap__Transition__S')  # <S>
-_FieldTimeSpanMap__Transition__F = typing.TypeVar('_FieldTimeSpanMap__Transition__F', bound=org.hipparchus.CalculusFieldElement)  # <F>
+_FieldTimeSpanMap__Transition__D = typing.TypeVar('_FieldTimeSpanMap__Transition__D', bound=org.hipparchus.CalculusFieldElement)  # <D>
 _FieldTimeSpanMap__T = typing.TypeVar('_FieldTimeSpanMap__T')  # <T>
-_FieldTimeSpanMap__F = typing.TypeVar('_FieldTimeSpanMap__F', bound=org.hipparchus.CalculusFieldElement)  # <F>
-class FieldTimeSpanMap(typing.Generic[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]):
+_FieldTimeSpanMap__D = typing.TypeVar('_FieldTimeSpanMap__D', bound=org.hipparchus.CalculusFieldElement)  # <D>
+class FieldTimeSpanMap(typing.Generic[_FieldTimeSpanMap__T, _FieldTimeSpanMap__D]):
     """
-    public class FieldTimeSpanMap<T, F extends :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<F>> extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public class FieldTimeSpanMap<T, D extends :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<D>> extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Container for objects that apply to spans of time.
-    
-        Time span maps can be seen either as an ordered collection of :class:`~org.orekit.utils.FieldTimeSpanMap.Span` or as an
-        ordered collection of :class:`~org.orekit.utils.FieldTimeSpanMap.Transition`. Both views are dual one to each other. A
-        time span extends from one transition to the next one, and a transition separates one time span from the next one. Each
-        time span contains one entry that is valid during the time span; this entry may be null if nothing is valid during this
-        time span.
-    
-        Typical uses of :class:`~org.orekit.utils.FieldTimeSpanMap` are to hold piecewise data, like for example an orbit count
-        that changes at ascending nodes (in which case the entry would be an
-        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`), or a visibility status
-        between several objects (in which case the entry would be a
-        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Boolean?is`), or a drag coefficient that is
-        expected to be estimated daily or three-hourly.
-    
-        Time span maps are built progressively. At first, they contain one :class:`~org.orekit.utils.FieldTimeSpanMap.Span` only
-        whose validity extends from past infinity to future infinity. Then new entries are added one at a time, associated with
-        transition dates, in order to build up the complete map. The transition dates can be either the start of validity (when
-        calling :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidAfter`), or the end of the validity (when calling
-        :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBefore`). Entries are often added at one end only (and mainly in
-        chronological order), but this is not required. It is possible for example to first set up a map that covers a large
-        range (say one day), and then to insert intermediate dates using for example propagation and event detectors to carve
-        out some parts. This is akin to the way Binary Space Partitioning Trees work.
-    
-        Since 13.1, this class is thread-safe
     
         Since:
             7.1
     """
-    def __init__(self, t: _FieldTimeSpanMap__T, field: org.hipparchus.Field[_FieldTimeSpanMap__F]): ...
-    @typing.overload
-    def addValidAfter(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F], boolean: bool) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    @typing.overload
-    def addValidAfter(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> None: ...
-    @typing.overload
-    def addValidBefore(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F], boolean: bool) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    @typing.overload
-    def addValidBefore(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> None: ...
-    def addValidBetween(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    def configureExpunge(self, int: int, double: float, expungePolicy: ExpungePolicy) -> None:
-        """
-            Configure (or reconfigure) expunge policy for later additions.
-        
-            When an entry is added to the map (using either :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBefore`,
-            :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBetween`, or :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidAfter`
-            that exceeds the allowed capacity in terms of number of time spans or maximum time range between the earliest and the
-            latest transitions, then exceeding data is expunged according to the :code:`expungePolicy`.
-        
-            Note that as the policy depends on the date at which new entries are added, the policy will be enforced only for the
-            *next* calls to :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBefore`,
-            :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidBetween`, and
-            :meth:`~org.orekit.utils.FieldTimeSpanMap.addValidAfter`, it is *not* enforce immediately.
-        
-            Parameters:
-                newMaxNbSpans (int): maximum number of time spans
-                newMaxRange (double): maximum time range between the earliest and the latest transitions
-                newExpungePolicy (:class:`~org.orekit.utils.ExpungePolicy`): expunge policy to apply when capacity is exceeded
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
-    def extractRange(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> 'FieldTimeSpanMap'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    def forEach(self, consumer: typing.Union[java.util.function.Consumer[_FieldTimeSpanMap__T], typing.Callable[[_FieldTimeSpanMap__T], None]]) -> None: ...
-    def get(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> _FieldTimeSpanMap__T: ...
-    def getFirstNonNullSpan(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    def getFirstSpan(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    def getFirstTransition(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    def getLastNonNullSpan(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    def getLastSpan(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    def getLastTransition(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    def getSpan(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__F]) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]: ...
-    def getSpansNumber(self) -> int:
-        """
-            Get the number of spans.
-        
-            The number of spans is always at least 1. The number of transitions is always 1 lower than the number of spans.
-        
-            Returns:
-                number of spans
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
-    def getTransitions(self) -> java.util.SortedSet['FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__F]]: ...
-    class Span(typing.Generic[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]):
-        def getData(self) -> _FieldTimeSpanMap__Span__S: ...
-        def getEnd(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Span__F]: ...
-        def getEndTransition(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]: ...
-        def getStart(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Span__F]: ...
-        def getStartTransition(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]: ...
-        def next(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]: ...
-        def previous(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__Span__S, _FieldTimeSpanMap__Span__F]: ...
-    class Transition(org.orekit.time.FieldTimeStamped[_FieldTimeSpanMap__Transition__F], typing.Generic[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]):
+    def __init__(self, t: _FieldTimeSpanMap__T, field: org.hipparchus.Field[_FieldTimeSpanMap__D]): ...
+    def addValidAfter(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__D]) -> None: ...
+    def addValidBefore(self, t: _FieldTimeSpanMap__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__D]) -> None: ...
+    def get(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__D]) -> _FieldTimeSpanMap__T: ...
+    def getTransitions(self) -> java.util.SortedSet['FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__T, _FieldTimeSpanMap__D]]: ...
+    class Transition(org.orekit.time.TimeStamped, typing.Generic[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__D]):
+        def getAbsoluteDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Transition__D]: ...
         def getAfter(self) -> _FieldTimeSpanMap__Transition__S: ...
         def getBefore(self) -> _FieldTimeSpanMap__Transition__S: ...
-        def getDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Transition__F]: ...
-        def getSpanAfter(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]: ...
-        def getSpanBefore(self) -> 'FieldTimeSpanMap.Span'[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]: ...
-        def next(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]: ...
-        def previous(self) -> 'FieldTimeSpanMap.Transition'[_FieldTimeSpanMap__Transition__S, _FieldTimeSpanMap__Transition__F]: ...
-        def resetDate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldTimeSpanMap__Transition__F], boolean: bool) -> None: ...
+        def getDate(self) -> org.orekit.time.AbsoluteDate: ...
 
 _FieldTimeStampedCache__T = typing.TypeVar('_FieldTimeStampedCache__T', bound=org.orekit.time.FieldTimeStamped)  # <T>
 _FieldTimeStampedCache__KK = typing.TypeVar('_FieldTimeStampedCache__KK', bound=org.hipparchus.CalculusFieldElement)  # <KK>
@@ -2917,6 +2534,7 @@ class Fieldifier:
     """
     _fieldify_0__T = typing.TypeVar('_fieldify_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _fieldify_1__T = typing.TypeVar('_fieldify_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _fieldify_2__T = typing.TypeVar('_fieldify_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
     def fieldify(field: org.hipparchus.Field[_fieldify_0__T], realMatrix: org.hipparchus.linear.RealMatrix) -> org.hipparchus.linear.FieldMatrix[_fieldify_0__T]:
@@ -2947,66 +2565,10 @@ class Fieldifier:
         ...
     @typing.overload
     @staticmethod
-    def fieldify(field: org.hipparchus.Field[_fieldify_1__T], stateCovariance: org.orekit.propagation.StateCovariance) -> org.orekit.propagation.FieldStateCovariance[_fieldify_1__T]: ...
-
-class Formatter:
-    """
-    public interface Formatter
-    
-        Formatter used to produce strings from data.
-    
-        Interface for formatters to be passed to generators, dictating how to write doubles and datetime.
-    
-        Since:
-            13.0
-    """
-    STANDARDIZED_LOCALE: typing.ClassVar[java.util.Locale] = ...
-    """
-    static final :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is` STANDARDIZED_LOCALE
-    
-        Standardized locale to use, to ensure files can be exchanged without internationalization issues.
-    
-    """
-    DATE_FORMAT: typing.ClassVar[str] = ...
-    """
-    static final :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` DATE_FORMAT
-    
-        String format used for dates.
-    
-        Also see:
-            :meth:`~constant`
-    
-    
-    """
+    def fieldify(field: org.hipparchus.Field[_fieldify_1__T], orbit: org.orekit.orbits.Orbit) -> org.orekit.orbits.FieldOrbit[_fieldify_1__T]: ...
     @typing.overload
-    def toString(self, double: float) -> str:
-        """
-            Format a double number.
-        
-            Parameters:
-                value (double): number to format
-        
-            Returns:
-                number formatted.
-        
-            Format a date. Does not check if date time is real or if it will meet formating requirements.
-        
-            Parameters:
-                year (int): of date to be formatted
-                month (int): of date to be formatted
-                day (int): of month to be formatted
-                hour (int): to be formatted
-                minute (int): to be formatted
-                seconds (double): and sub-seconds to be formatted
-        
-            Returns:
-                date formatted to match the following format [yyyy-MM-ddTHH:mm:ss.S#]
-        
-        
-        """
-        ...
-    @typing.overload
-    def toString(self, int: int, int2: int, int3: int, int4: int, int5: int, double: float) -> str: ...
+    @staticmethod
+    def fieldify(field: org.hipparchus.Field[_fieldify_2__T], stateCovariance: org.orekit.propagation.StateCovariance) -> org.orekit.propagation.FieldStateCovariance[_fieldify_2__T]: ...
 
 class IERSConventions(java.lang.Enum['IERSConventions']):
     """
@@ -4055,7 +3617,7 @@ class OccultationEngine:
         Since:
             12.0
     """
-    def __init__(self, extendedPositionProvider: typing.Union['ExtendedPositionProvider', typing.Callable], double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
+    def __init__(self, extendedPVCoordinatesProvider: typing.Union['ExtendedPVCoordinatesProvider', typing.Callable], double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
     _angles_0__T = typing.TypeVar('_angles_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def angles(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_angles_0__T]) -> 'OccultationEngine.FieldOccultationAngles'[_angles_0__T]:
@@ -4084,7 +3646,7 @@ class OccultationEngine:
         
         """
         ...
-    def getOcculted(self) -> 'ExtendedPositionProvider':
+    def getOcculted(self) -> 'ExtendedPVCoordinatesProvider':
         """
             Getter for the occulted body.
         
@@ -4141,23 +3703,6 @@ class OrekitConfiguration:
         """
         ...
     @staticmethod
-    def getOrekitVersion() -> str:
-        """
-            Get Orekit version.
-        
-            The version is automatically retrieved from a properties file generated at maven compilation time. When using an IDE not
-            configured to use maven, then a default value :code:`"unknown"` will be returned.
-        
-            Returns:
-                Orekit version
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
-    @staticmethod
     def setCacheSlotsNumber(int: int) -> None:
         """
             Set the number of slots to use in caches.
@@ -4169,9 +3714,9 @@ class OrekitConfiguration:
         """
         ...
 
-class PVCoordinates(org.orekit.time.TimeShiftable['PVCoordinates'], org.hipparchus.util.Blendable['PVCoordinates']):
+class PVCoordinates(org.orekit.time.TimeShiftable['PVCoordinates'], org.hipparchus.util.Blendable['PVCoordinates'], java.io.Serializable):
     """
-    public class PVCoordinates extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.utils.PVCoordinates`>, :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.util.Blendable?is`<:class:`~org.orekit.utils.PVCoordinates`>
+    public class PVCoordinates extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.utils.PVCoordinates`>, :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.util.Blendable?is`<:class:`~org.orekit.utils.PVCoordinates`>, :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
     
         Simple container for Position/Velocity/Acceleration triplets.
     
@@ -4182,6 +3727,9 @@ class PVCoordinates(org.orekit.time.TimeShiftable['PVCoordinates'], org.hipparch
         This class is the angular counterpart to :class:`~org.orekit.utils.AngularCoordinates`.
     
         Instances of this class are guaranteed to be immutable.
+    
+        Also see:
+            :meth:`~serialized`
     """
     ZERO: typing.ClassVar['PVCoordinates'] = ...
     """
@@ -4266,7 +3814,7 @@ class PVCoordinates(org.orekit.time.TimeShiftable['PVCoordinates'], org.hipparch
                 the angular velocity vector
         
             Also see:
-                :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Angular_velocity`
+                `Angular Velocity on Wikipedia <http://en.wikipedia.org/wiki/Angular_velocity>`
         
         
         """
@@ -4348,8 +3896,7 @@ class PVCoordinates(org.orekit.time.TimeShiftable['PVCoordinates'], org.hipparch
         
         """
         ...
-    @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> org.orekit.time.TimeShiftable:
+    def shiftedBy(self, double: float) -> 'PVCoordinates':
         """
             Get a time-shifted state.
         
@@ -4369,8 +3916,6 @@ class PVCoordinates(org.orekit.time.TimeShiftable['PVCoordinates'], org.hipparch
         
         """
         ...
-    @typing.overload
-    def shiftedBy(self, double: float) -> 'PVCoordinates': ...
     def toDerivativeStructurePV(self, int: int) -> FieldPVCoordinates[org.hipparchus.analysis.differentiation.DerivativeStructure]: ...
     def toDerivativeStructureVector(self, int: int) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[org.hipparchus.analysis.differentiation.DerivativeStructure]: ...
     def toString(self) -> str:
@@ -4429,23 +3974,6 @@ class PVCoordinatesProvider:
         
         """
         ...
-    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the velocity of the body in the selected frame.
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
-        
-            Returns:
-                velocity of the body (m/s)
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
 
 class ParameterDriver:
     """
@@ -4468,22 +3996,22 @@ class ParameterDriver:
             and a validity period (in sec) for the driver, the :meth:`~org.orekit.utils.ParameterDriver.addSpans` method will cut
             the interval of name and value time span map from start date to date end in several interval of validity period
             duration. This method should not be called on orbital drivers and must be called only once at beginning of the process
-            (for example beginning of orbit determination). **WARNING : In order to ensure convergence for orbit determination, the
-            start, end date and driver periodicity must be wisely chosen**. There must be enough measurements on each interval or
-            convergence won't reach or singular matrices will appear.
+            (for example beginning of orbit determination). **WARNING : In order to ensure converge for orbit determination, the
+            start, end date and driver periodicity must be wisely choosen**. There must be enough measurements on each interval or
+            convergence won't reach or singular matrixes will appear.
           - Active cut calling the :meth:`~org.orekit.utils.ParameterDriver.addSpanAtDate` method. Given a date, the method will cut
             the value and name time span name, in order to have a new span starting at the given date. Can be called several time to
-            cut the time map as wished. **WARNING : In order to ensure convergence for orbit determination, if the method is called
-            several time, the start date must be wisely chosen**. There must be enough measurements on each interval or convergence
-            won't reach or singular matrices will appear.
+            cut the time map as wished. **WARNING : In order to ensure converge for orbit determination, if the method is called
+            several time, the start date must be wisely choosen**. There must be enough measurements on each interval or convergence
+            won't reach or singular matrixes will appear.
     
     
         Several ways exist in order to get a ParameterDriver value at a certain date for parameters having several values on
         several intervals.
     
           - First of all, the step estimation, that is to say, if a value wants to be known at a certain date, the value returned is
-            the one of span beginning corresponding to the date. With this definition a value will be kept constant all along the
-            span duration and will be the value at span start.
+            the one of span beginning corresponding to the date. With this definition a value will be kept all along the span
+            duration and will be the value of the span start.
           - The continuous estimation, that is to say, when a value wants be to known at a date t, the value returned would be a
             linear interpolation between the value at the beginning of the span corresponding to date t and end this span (which is
             also the beginning of next span). NOT IMPLEMENTED FOR NOW
@@ -4491,10 +4019,10 @@ class ParameterDriver:
         Each time the value is set, the physical model will be notified as it will register a
         :class:`~org.orekit.utils.ParameterObserver` for this purpose.
     
-        This design has two major goals. First, it allows an external algorithm to drive internal parameters blindly, as it only
-        needs to get a list of instances of this class, without knowing what they really drive. Second, it allows the physical
-        model to not expose directly setters methods for its parameters. In order to be able to modify the parameter value, the
-        algorithm *must* retrieve a parameter driver.
+        This design has two major goals. First, it allows an external algorithm to drive internal parameters almost anonymously,
+        as it only needs to get a list of instances of this class, without knowing what they really drive. Second, it allows the
+        physical model to not expose directly setters methods for its parameters. In order to be able to modify the parameter
+        value, the algorithm *must* retrieve a parameter driver.
     
         Since:
             8.0
@@ -4701,10 +4229,10 @@ class ParameterDriver:
         ...
     def getTransitionDates(self) -> typing.MutableSequence[org.orekit.time.AbsoluteDate]:
         """
-            Get the dates of the transitions :class:`~org.orekit.utils.TimeSpanMap`.
+            Get the dates of the transitions for the drag sensitive models :class:`~org.orekit.utils.TimeSpanMap`.
         
             Returns:
-                dates of the transitions :class:`~org.orekit.utils.TimeSpanMap`
+                dates of the transitions for the drag sensitive models :class:`~org.orekit.utils.TimeSpanMap`
         
             Since:
                 12.0
@@ -5080,8 +4608,6 @@ class ParameterDriversProvider:
         Since:
             11.2
     """
-    @staticmethod
-    def findByName(list: java.util.List[ParameterDriver], string: str) -> bool: ...
     def getNbParametersDriversValue(self) -> int:
         """
             Get total number of spans for all the parameters driver.
@@ -5238,7 +4764,7 @@ class ParameterDriversProvider:
 
 class ParameterFunction:
     """
-    :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface ParameterFunction
+    public interface ParameterFunction
     
         Interface representing a scalar function depending on a :class:`~org.orekit.utils.ParameterDriver`.
     
@@ -5724,7 +5250,7 @@ class SortedListTrimmer:
 
 class StateFunction:
     """
-    :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface StateFunction
+    public interface StateFunction
     
         Interface representing a vector function depending on :class:`~org.orekit.propagation.SpacecraftState`.
     
@@ -5750,7 +5276,7 @@ class StateFunction:
 
 class StateJacobian:
     """
-    :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface StateJacobian
+    public interface StateJacobian
     
         Interface representing the Jacobian of a vector function depending on :class:`~org.orekit.propagation.SpacecraftState`.
     
@@ -5793,7 +5319,7 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
         changes at ascending nodes (in which case the entry would be an
         :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Integer?is`), or a visibility status
         between several objects (in which case the entry would be a
-        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Boolean?is`), or a drag coefficient that is
+        :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Boolean?is`) or a drag coefficient that is
         expected to be estimated daily or three-hourly.
     
         Time span maps are built progressively. At first, they contain one :class:`~org.orekit.utils.TimeSpanMap.Span` only
@@ -5801,7 +5327,7 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
         transition dates, in order to build up the complete map. The transition dates can be either the start of validity (when
         calling :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter`), or the end of the validity (when calling
         :meth:`~org.orekit.utils.TimeSpanMap.addValidBefore`). Entries are often added at one end only (and mainly in
-        chronological order), but this is not required. It is possible for example to first set up a map that covers a large
+        chronological order), but this is not required. It is possible for example to first set up a map that cover a large
         range (say one day), and then to insert intermediate dates using for example propagation and event detectors to carve
         out some parts. This is akin to the way Binary Space Partitioning Trees work.
     
@@ -5814,31 +5340,6 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
     def addValidAfter(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
     def addValidBefore(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
     def addValidBetween(self, t: _TimeSpanMap__T, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> 'TimeSpanMap.Span'[_TimeSpanMap__T]: ...
-    def configureExpunge(self, int: int, double: float, expungePolicy: ExpungePolicy) -> None:
-        """
-            Configure (or reconfigure) expunge policy for later additions.
-        
-            When an entry is added to the map (using either :meth:`~org.orekit.utils.TimeSpanMap.addValidBefore`,
-            :meth:`~org.orekit.utils.TimeSpanMap.addValidBetween`, or :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter` that
-            exceeds the allowed capacity in terms of number of time spans or maximum time range between the earliest and the latest
-            transitions, then exceeding data is expunged according to the :code:`expungePolicy`.
-        
-            Note that as the policy depends on the date at which new entries are added, the policy will be enforced only for the
-            *next* calls to :meth:`~org.orekit.utils.TimeSpanMap.addValidBefore`,
-            :meth:`~org.orekit.utils.TimeSpanMap.addValidBetween`, and :meth:`~org.orekit.utils.TimeSpanMap.addValidAfter`, it is
-            *not* enforce immediately.
-        
-            Parameters:
-                newMaxNbSpans (int): maximum number of time spans
-                newMaxRange (double): maximum time range between the earliest and the latest transitions
-                newExpungePolicy (:class:`~org.orekit.utils.ExpungePolicy`): expunge policy to apply when capacity is exceeded
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
     def extractRange(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> 'TimeSpanMap'[_TimeSpanMap__T]: ...
     def forEach(self, consumer: typing.Union[java.util.function.Consumer[_TimeSpanMap__T], typing.Callable[[_TimeSpanMap__T], None]]) -> None: ...
     def get(self, absoluteDate: org.orekit.time.AbsoluteDate) -> _TimeSpanMap__T:
@@ -5871,7 +5372,7 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
         """
             Get the number of spans.
         
-            The number of spans is always at least 1. The number of transitions is always 1 lower than the number of spans.
+            The number of spans is always at least 1. The number of transitions is always 1 less than the number of spans.
         
             Returns:
                 number of spans
@@ -5898,7 +5399,6 @@ class TimeSpanMap(typing.Generic[_TimeSpanMap__T]):
         def getSpanBefore(self) -> 'TimeSpanMap.Span'[_TimeSpanMap__Transition__S]: ...
         def next(self) -> 'TimeSpanMap.Transition'[_TimeSpanMap__Transition__S]: ...
         def previous(self) -> 'TimeSpanMap.Transition'[_TimeSpanMap__Transition__S]: ...
-        def resetDate(self, absoluteDate: org.orekit.time.AbsoluteDate, boolean: bool) -> None: ...
 
 class TimeStampedAngularCoordinatesHermiteInterpolator(org.orekit.time.AbstractTimeInterpolator['TimeStampedAngularCoordinates']):
     """
@@ -5907,7 +5407,7 @@ class TimeStampedAngularCoordinatesHermiteInterpolator(org.orekit.time.AbstractT
         Class using Hermite interpolator to interpolate time stamped angular coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
+        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -5970,7 +5470,7 @@ class TimeStampedFieldAngularCoordinatesHermiteInterpolator(org.orekit.time.Abst
         Class using Hermite interpolator to interpolate time stamped angular coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
+        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -6005,7 +5505,7 @@ class TimeStampedFieldPVCoordinatesHermiteInterpolator(org.orekit.time.AbstractF
         Class using a Hermite interpolator to interpolate time stamped position-velocity-acceleration coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
+        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -6068,7 +5568,7 @@ class TimeStampedPVCoordinatesHermiteInterpolator(org.orekit.time.AbstractTimeIn
         Class using a Hermite interpolator to interpolate time stamped position-velocity-acceleration coordinates.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid :class:`~org.orekit.utils.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon` and
+        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
         numerical problems (including NaN appearing).
     
         Also see:
@@ -6149,18 +5649,14 @@ class WaypointPVBuilder:
     public class WaypointPVBuilder extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
     
         Builder class, enabling incremental building of an :class:`~org.orekit.utils.PVCoordinatesProvider` instance using
-        waypoints defined on an ellipsoid.
-    
-        Given a series of waypoints (:code:`(date, point)` tuples), build a :class:`~org.orekit.utils.PVCoordinatesProvider`
-        representing the path. The static methods provide implementations for the most common path definitions (cartesian,
-        great-circle, loxodrome). If these methods are insufficient, the public constructor provides a way to customize the path
-        definition.
-    
-        This class connects the path segments using the :class:`~org.orekit.utils.AggregatedPVCoordinatesProvider`. As such, no
-        effort is made to smooth the velocity between segments. While position is unaffected, the velocity may be discontinuous
-        between adjacent time points. Thus, care should be taken when modeling paths with abrupt direction changes (e.g.
-        fast-moving aircraft); understand how the :class:`~org.orekit.utils.PVCoordinatesProvider` will be used in the
-        particular application.
+        waypoints defined on an ellipsoid. Given a series of waypoints (:code:`(date, point)` tuples), build a
+        :class:`~org.orekit.utils.PVCoordinatesProvider` representing the path. The static methods provide implementations for
+        the most common path definitions (cartesian, great-circle, loxodrome). If these methods are insufficient, the public
+        constructor provides a way to customize the path definition. This class connects the path segments using the
+        :class:`~org.orekit.utils.AggregatedPVCoordinatesProvider`. As such, no effort is made to smooth the velocity between
+        segments. While position is unaffected, the velocity may be discontinuous between adjacent time points. Thus, care
+        should be taken when modeling paths with abrupt direction changes (e.g. fast-moving aircraft); understand how the
+        :class:`~org.orekit.utils.PVCoordinatesProvider` will be used in the particular application.
     
         Since:
             11.3
@@ -6229,10 +5725,9 @@ class WaypointPVBuilder:
     @staticmethod
     def greatCircleBuilder(oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid) -> 'WaypointPVBuilder':
         """
-            Construct a waypoint builder interpolating points using a great-circle.
-        
-            The altitude of the intermediate points is linearly interpolated from the bounding waypoints. Extrapolating before the
-            first waypoint or after the last waypoint may result in undefined altitudes.
+            Construct a waypoint builder interpolating points using a great-circle. The altitude of the intermediate points is
+            linearly interpolated from the bounding waypoints. Extrapolating before the first waypoint or after the last waypoint
+            may result in undefined altitudes.
         
             Parameters:
                 body (:class:`~org.orekit.bodies.OneAxisEllipsoid`): the reference ellipsoid on which the waypoints are defined.
@@ -6351,75 +5846,12 @@ class AbstractMultipleShooting(MultipleShooting):
         """
         ...
 
-class AccurateFormatter(Formatter):
-    """
-    public class AccurateFormatter extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.Formatter`
-    
-        Formatter used to produce strings from data with high accuracy.
-    
-        When producing test output from computed data, we want the shortest decimal representation of a floating point number
-        that maintains round-trip safety. That is, a correct parser can recover the exact original number.
-    
-        For efficiency, this class uses the
-        :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.util.RyuDouble?is` algorithm for producing
-        shortest string representation with round-trip safety.
-    
-        Since:
-            11.0
-    """
-    def __init__(self): ...
-    @typing.overload
-    @staticmethod
-    def format(double: float) -> str: ...
-    @typing.overload
-    @staticmethod
-    def format(int: int, int2: int, int3: int, int4: int, int5: int, double: float) -> str: ...
-    @typing.overload
-    def toString(self) -> str: ...
-    @typing.overload
-    def toString(self, double: float) -> str:
-        """
-            Formats to full accuracy. Format a double number.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.Formatter.toString` in interface :class:`~org.orekit.utils.Formatter`
-        
-            Parameters:
-                value (double): number to format
-        
-            Returns:
-                number formatted.
-        
-            Formats the seconds variable with maximum precision needed. Format a date. Does not check if date time is real or if it
-            will meet formating requirements.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.Formatter.toString` in interface :class:`~org.orekit.utils.Formatter`
-        
-            Parameters:
-                year (int): of date to be formatted
-                month (int): of date to be formatted
-                day (int): of month to be formatted
-                hour (int): to be formatted
-                minute (int): to be formatted
-                seconds (double): and sub-seconds to be formatted
-        
-            Returns:
-                date formatted to match the following format [yyyy-MM-ddTHH:mm:ss.S#]
-        
-        
-        """
-        ...
-    @typing.overload
-    def toString(self, int: int, int2: int, int3: int, int4: int, int5: int, double: float) -> str: ...
-
 class AggregatedPVCoordinatesProvider(PVCoordinatesProvider):
     """
     public class AggregatedPVCoordinatesProvider extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.PVCoordinatesProvider`
     
-        Aggregate multiple :class:`~org.orekit.utils.PVCoordinatesProvider` instances together.
-    
-        This can be used to describe an aircraft or surface vehicle.
+        Aggreate multiple :class:`~org.orekit.utils.PVCoordinatesProvider` instances together This can be used to describe an
+        aircraft or surface vehicle.
     
         Since:
             11.3
@@ -6486,25 +5918,6 @@ class AggregatedPVCoordinatesProvider(PVCoordinatesProvider):
         
         """
         ...
-    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity`
-            Get the velocity of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
-        
-            Returns:
-                velocity of the body (m/s)
-        
-        
-        """
-        ...
     class Builder:
         @typing.overload
         def __init__(self): ...
@@ -6518,54 +5931,6 @@ class AggregatedPVCoordinatesProvider(PVCoordinatesProvider):
     class InvalidPVProvider(PVCoordinatesProvider):
         def __init__(self): ...
         def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> 'TimeStampedPVCoordinates': ...
-
-class BoundedPVCoordinatesProvider(PVCoordinatesProvider):
-    """
-    public interface BoundedPVCoordinatesProvider extends :class:`~org.orekit.utils.PVCoordinatesProvider`
-    
-        Interface for bounded PV coordinates providers.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :class:`~org.orekit.utils.PVCoordinatesProvider`
-    """
-    def getMaxDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Get the last date of the range.
-        
-            Returns:
-                the last date of the range
-        
-        
-        """
-        ...
-    def getMinDate(self) -> org.orekit.time.AbsoluteDate:
-        """
-            Get the first date of the range.
-        
-            Returns:
-                the first date of the range
-        
-        
-        """
-        ...
-    @staticmethod
-    def of(pVCoordinatesProvider: typing.Union[PVCoordinatesProvider, typing.Callable], timeInterval: org.orekit.time.TimeInterval) -> 'BoundedPVCoordinatesProvider':
-        """
-            Bound a given coordinates provider.
-        
-            Parameters:
-                interval (:class:`~org.orekit.utils.PVCoordinatesProvider`): time interval
-                provider (:class:`~org.orekit.time.TimeInterval`): input provider
-        
-            Returns:
-                bounded provider
-        
-        
-        """
-        ...
 
 class ConstantPVCoordinatesProvider(PVCoordinatesProvider):
     """
@@ -6588,6 +5953,7 @@ class ConstantPVCoordinatesProvider(PVCoordinatesProvider):
     def __init__(self, pVCoordinates: PVCoordinates, frame: org.orekit.frames.Frame): ...
     def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> 'TimeStampedPVCoordinates':
         """
+            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`
             Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
         
             Specified by:
@@ -6606,6 +5972,7 @@ class ConstantPVCoordinatesProvider(PVCoordinatesProvider):
         ...
     def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
+            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition`
             Get the position of the body in the selected frame.
         
             Specified by:
@@ -6618,24 +5985,6 @@ class ConstantPVCoordinatesProvider(PVCoordinatesProvider):
         
             Returns:
                 position of the body (m and)
-        
-        
-        """
-        ...
-    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the velocity of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
-        
-            Returns:
-                velocity of the body (m/s)
         
         
         """
@@ -6747,39 +6096,6 @@ class ExtendedPositionProvider(PVCoordinatesProvider):
         ...
     @typing.overload
     def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the velocity of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
-        
-            Returns:
-                velocity of the body (m/s)
-        
-        
-        """
-        ...
-    def toExtendedPVCoordinatesProvider(self) -> 'ExtendedPVCoordinatesProvider':
-        """
-            Deprecated.
-            since 13.0. Only there to help transition out.
-            Method to convert as :class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`.
-        
-            Returns:
-                converted object
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     _toFieldPVCoordinatesProvider__T = typing.TypeVar('_toFieldPVCoordinatesProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     def toFieldPVCoordinatesProvider(self, field: org.hipparchus.Field[_toFieldPVCoordinatesProvider__T]) -> FieldPVCoordinatesProvider[_toFieldPVCoordinatesProvider__T]:
         """
@@ -6795,22 +6111,6 @@ class ExtendedPositionProvider(PVCoordinatesProvider):
         """
         ...
 
-_FieldBoundedPVCoordinatesProvider__T = typing.TypeVar('_FieldBoundedPVCoordinatesProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldBoundedPVCoordinatesProvider(FieldPVCoordinatesProvider[_FieldBoundedPVCoordinatesProvider__T], typing.Generic[_FieldBoundedPVCoordinatesProvider__T]):
-    """
-    public interface FieldBoundedPVCoordinatesProvider<T extends :class:`~org.orekit.utils.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T>
-    
-        Interface for bounded, Field PV coordinates providers.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :class:`~org.orekit.utils.FieldPVCoordinatesProvider`
-    """
-    def getMaxDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldBoundedPVCoordinatesProvider__T]: ...
-    def getMinDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldBoundedPVCoordinatesProvider__T]: ...
-
 _FieldShiftingPVCoordinatesProvider__T = typing.TypeVar('_FieldShiftingPVCoordinatesProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldShiftingPVCoordinatesProvider(FieldPVCoordinatesProvider[_FieldShiftingPVCoordinatesProvider__T], typing.Generic[_FieldShiftingPVCoordinatesProvider__T]):
     """
@@ -6824,7 +6124,6 @@ class FieldShiftingPVCoordinatesProvider(FieldPVCoordinatesProvider[_FieldShifti
     """
     def __init__(self, timeStampedFieldPVCoordinates: 'TimeStampedFieldPVCoordinates'[_FieldShiftingPVCoordinatesProvider__T], frame: org.orekit.frames.Frame): ...
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldShiftingPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> 'TimeStampedFieldPVCoordinates'[_FieldShiftingPVCoordinatesProvider__T]: ...
-    def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldShiftingPVCoordinatesProvider__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldShiftingPVCoordinatesProvider__T]: ...
 
 _GenericTimeStampedCache__T = typing.TypeVar('_GenericTimeStampedCache__T', bound=org.orekit.time.TimeStamped)  # <T>
 class GenericTimeStampedCache(TimeStampedCache[_GenericTimeStampedCache__T], typing.Generic[_GenericTimeStampedCache__T]):
@@ -6981,10 +6280,13 @@ class ImmutableFieldTimeStampedCache(FieldTimeStampedCache[_ImmutableFieldTimeSt
         provides convenient methods for accessing the data.
     """
     def __init__(self, int: int, collection: typing.Union[java.util.Collection[_ImmutableFieldTimeStampedCache__T], typing.Sequence[_ImmutableFieldTimeStampedCache__T], typing.Set[_ImmutableFieldTimeStampedCache__T]]): ...
-    _emptyCache__TS = typing.TypeVar('_emptyCache__TS', bound=org.orekit.time.FieldTimeStamped)  # <TS>
-    _emptyCache__CFE = typing.TypeVar('_emptyCache__CFE', bound=org.hipparchus.CalculusFieldElement)  # <CFE>
+    _emptyCache_0__TS = typing.TypeVar('_emptyCache_0__TS', bound=org.orekit.time.FieldTimeStamped)  # <TS>
+    _emptyCache_0__CFE = typing.TypeVar('_emptyCache_0__CFE', bound=org.hipparchus.CalculusFieldElement)  # <CFE>
+    _emptyCache_1__TS = typing.TypeVar('_emptyCache_1__TS', bound=org.orekit.time.FieldTimeStamped)  # <TS>
+    _emptyCache_1__CFE = typing.TypeVar('_emptyCache_1__CFE', bound=org.hipparchus.CalculusFieldElement)  # <CFE>
+    @typing.overload
     @staticmethod
-    def emptyCache() -> 'ImmutableFieldTimeStampedCache'[_emptyCache__TS, _emptyCache__CFE]:
+    def emptyCache() -> 'ImmutableFieldTimeStampedCache'[_emptyCache_0__TS, _emptyCache_0__CFE]:
         """
             Get an empty immutable cache.
         
@@ -6997,6 +6299,9 @@ class ImmutableFieldTimeStampedCache(FieldTimeStampedCache[_ImmutableFieldTimeSt
         
         """
         ...
+    @typing.overload
+    @staticmethod
+    def emptyCache(field: org.hipparchus.Field[_emptyCache_1__CFE]) -> 'ImmutableFieldTimeStampedCache'[_emptyCache_1__TS, _emptyCache_1__CFE]: ...
     def getAll(self) -> java.util.List[_ImmutableFieldTimeStampedCache__T]: ...
     def getEarliest(self) -> _ImmutableFieldTimeStampedCache__T:
         """
@@ -7159,7 +6464,7 @@ class ParameterDriversList:
             overrides the parameter value).
         
             Warning if a driver is added and a driver with the same name was already added before, they should have the same
-            validity periods to avoid surprises. Whatever, all driver having same name will have their valueSpanMap, nameSpanMap and
+            validity Period to avoid surprises. Whatever, all driver having same name will have their valueSpanMap, nameSpanMap and
             validity period overwritten with the last driver added attributes.
         
             Parameters:
@@ -7241,117 +6546,6 @@ class ParameterDriversList:
     class DelegatingDriver(ParameterDriver):
         def getRawDrivers(self) -> java.util.List[ParameterDriver]: ...
 
-_ShiftablePVCoordinatesHolder__T = typing.TypeVar('_ShiftablePVCoordinatesHolder__T', bound=PVCoordinatesProvider)  # <T>
-class ShiftablePVCoordinatesHolder(PVCoordinatesProvider, org.orekit.time.TimeStamped, org.orekit.time.TimeShiftable['ShiftablePVCoordinatesHolder'[_ShiftablePVCoordinatesHolder__T]], typing.Generic[_ShiftablePVCoordinatesHolder__T]):
-    """
-    public interface ShiftablePVCoordinatesHolder<T extends :class:`~org.orekit.utils.PVCoordinatesProvider`> extends :class:`~org.orekit.utils.PVCoordinatesProvider`, :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.time.TimeShiftable`<:class:`~org.orekit.utils.ShiftablePVCoordinatesHolder`<T>>
-    
-        Interface for time-shiftable PV provider holding themselves PV coordinates.
-    
-        Since:
-            13.1.2
-    """
-    def getFrame(self) -> org.orekit.frames.Frame:
-        """
-            Getter for the intrinsic frame.
-        
-            Returns:
-                frame
-        
-        
-        """
-        ...
-    @typing.overload
-    def getPVCoordinates(self) -> 'TimeStampedPVCoordinates':
-        """
-            Getter for the intrinsic position-velocity vector.
-        
-            Returns:
-                position-velocity
-        
-        """
-        ...
-    @typing.overload
-    def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> 'TimeStampedPVCoordinates':
-        """
-            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`
-            Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                time-stamped position/velocity of the body (m and m/s)
-        
-        
-        """
-        ...
-    @typing.overload
-    def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Getter for the position vector.
-        
-            Returns:
-                position
-        
-        """
-        ...
-    @typing.overload
-    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition`
-            Get the position of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                position of the body (m and)
-        
-        
-        """
-        ...
-    @typing.overload
-    def getVelocity(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Getter for the velocity vector.
-        
-            Returns:
-                velocity
-        
-        """
-        ...
-    @typing.overload
-    def getVelocity(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity`
-            Get the velocity of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getVelocity` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the velocity
-        
-            Returns:
-                velocity of the body (m/s)
-        
-        
-        """
-        ...
-
 class ShiftingPVCoordinatesProvider(PVCoordinatesProvider):
     """
     public class ShiftingPVCoordinatesProvider extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.PVCoordinatesProvider`
@@ -7376,24 +6570,6 @@ class ShiftingPVCoordinatesProvider(PVCoordinatesProvider):
         
             Returns:
                 time-stamped position/velocity of the body (m and m/s)
-        
-        
-        """
-        ...
-    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the position of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                position of the body (m and)
         
         
         """
@@ -7476,7 +6652,6 @@ class TimeStampedAngularCoordinates(AngularCoordinates, org.orekit.time.TimeStam
         
         """
         ...
-    @typing.overload
     def shiftedBy(self, double: float) -> 'TimeStampedAngularCoordinates':
         """
             Get a time-shifted state.
@@ -7496,28 +6671,9 @@ class TimeStampedAngularCoordinates(AngularCoordinates, org.orekit.time.TimeStam
             Returns:
                 a new state, shifted with respect to the instance (which is immutable)
         
-            Get a time-shifted state.
-        
-            The state can be slightly shifted to close dates. This shift is based on a simple linear model. It is *not* intended as
-            a replacement for proper attitude propagation but should be sufficient for either small time shifts or coarse accuracy.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
-        
-            Parameters:
-                dt (:class:`~org.orekit.time.TimeOffset`): time shift in seconds
-        
-            Returns:
-                a new state, shifted with respect to the instance (which is immutable)
-        
-            Since:
-                13.0
-        
         
         """
         ...
-    @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> 'TimeStampedAngularCoordinates': ...
     def subtractOffset(self, angularCoordinates: AngularCoordinates) -> 'TimeStampedAngularCoordinates':
         """
             Subtract an offset from the instance.
@@ -7575,8 +6731,6 @@ class TimeStampedFieldAngularCoordinates(FieldAngularCoordinates[_TimeStampedFie
     def addOffset(self, fieldAngularCoordinates: FieldAngularCoordinates[_TimeStampedFieldAngularCoordinates__T]) -> 'TimeStampedFieldAngularCoordinates'[_TimeStampedFieldAngularCoordinates__T]: ...
     def getDate(self) -> org.orekit.time.FieldAbsoluteDate[_TimeStampedFieldAngularCoordinates__T]: ...
     def revert(self) -> 'TimeStampedFieldAngularCoordinates'[_TimeStampedFieldAngularCoordinates__T]: ...
-    @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _TimeStampedFieldAngularCoordinates__T: ...
     @typing.overload
     def shiftedBy(self, double: float) -> 'TimeStampedFieldAngularCoordinates'[_TimeStampedFieldAngularCoordinates__T]: ...
     @typing.overload
@@ -7662,8 +6816,6 @@ class TimeStampedFieldPVCoordinates(FieldPVCoordinates[_TimeStampedFieldPVCoordi
     def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_TimeStampedFieldPVCoordinates__T], fieldPVCoordinates: FieldPVCoordinates[_TimeStampedFieldPVCoordinates__T], fieldPVCoordinates2: FieldPVCoordinates[_TimeStampedFieldPVCoordinates__T]): ...
     def getDate(self) -> org.orekit.time.FieldAbsoluteDate[_TimeStampedFieldPVCoordinates__T]: ...
     @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _TimeStampedFieldPVCoordinates__T: ...
-    @typing.overload
     def shiftedBy(self, double: float) -> 'TimeStampedFieldPVCoordinates'[_TimeStampedFieldPVCoordinates__T]: ...
     @typing.overload
     def shiftedBy(self, t: _TimeStampedFieldPVCoordinates__T) -> 'TimeStampedFieldPVCoordinates'[_TimeStampedFieldPVCoordinates__T]: ...
@@ -7720,6 +6872,9 @@ class TimeStampedPVCoordinates(PVCoordinates, org.orekit.time.TimeStamped):
     
         Since:
             7.0
+    
+        Also see:
+            :meth:`~serialized`
     """
     ___init___4__U = typing.TypeVar('___init___4__U', bound=org.hipparchus.analysis.differentiation.Derivative)  # <U>
     @typing.overload
@@ -7753,7 +6908,6 @@ class TimeStampedPVCoordinates(PVCoordinates, org.orekit.time.TimeStamped):
         
         """
         ...
-    @typing.overload
     def shiftedBy(self, double: float) -> 'TimeStampedPVCoordinates':
         """
             Get a time-shifted state.
@@ -7774,29 +6928,9 @@ class TimeStampedPVCoordinates(PVCoordinates, org.orekit.time.TimeStamped):
             Returns:
                 a new state, shifted with respect to the instance (which is immutable)
         
-            Get a time-shifted state.
-        
-            The state can be slightly shifted to close dates. This shift is based on a simple Taylor expansion. It is *not* intended
-            as a replacement for proper orbit propagation (it is not even Keplerian!) but should be sufficient for either small time
-            shifts or coarse accuracy.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
-        
-            Parameters:
-                dt (:class:`~org.orekit.time.TimeOffset`): time shift
-        
-            Returns:
-                a new state, shifted with respect to the instance (which is immutable)
-        
-            Since:
-                13.0
-        
         
         """
         ...
-    @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> 'TimeStampedPVCoordinates': ...
     @typing.overload
     def toString(self) -> str:
         """
@@ -7844,67 +6978,14 @@ class TimeStampedPVCoordinates(PVCoordinates, org.orekit.time.TimeStamped):
         """
         ...
 
-class TruncatedCcsdsFormatter(Formatter):
+class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStamped, java.io.Serializable, PVCoordinatesProvider):
     """
-    public class TruncatedCcsdsFormatter extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.Formatter`
-    
-        Formatter used to produce strings from data that are compliant with CCSDS standards.
-    
-        Formats a double number to achieve CCSDS formatting standards for: OPM, OMM, OEM, or OCM (502.0-B-3 7.5.6), CDM
-        (508.0-B-1 6.3.2.2), TDM (503.0-B-2 4.3.4), and ADM (504.0-B-2 6.8.4.1). This states that the mantissa shall not exceed
-        16 digits.
-    
-        This does NOT ensure round-trip safety. See :class:`~org.orekit.utils.AccurateFormatter` for a formatter that ensures
-        round trip safety.
-    
-        Since:
-            13.0
-    """
-    def __init__(self): ...
-    @typing.overload
-    def toString(self) -> str: ...
-    @typing.overload
-    def toString(self, double: float) -> str:
-        """
-            Format a double number. Formats to CCSDS compliant standards.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.Formatter.toString` in interface :class:`~org.orekit.utils.Formatter`
-        
-            Parameters:
-                value (double): number to format
-        
-            Returns:
-                number formatted to full accuracy or CCSDS standards
-        
-            Formats to CCSDS 16 digit standard for the seconds variable. Format a date. Does not check if date time is real or if it
-            will meet formating requirements.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.Formatter.toString` in interface :class:`~org.orekit.utils.Formatter`
-        
-            Parameters:
-                year (int): of date to be formatted
-                month (int): of date to be formatted
-                day (int): of month to be formatted
-                hour (int): to be formatted
-                minute (int): to be formatted
-                seconds (double): and sub-seconds to be formatted
-        
-            Returns:
-                date formatted to match the following format [yyyy-MM-ddTHH:mm:ss.S#]
-        
-        
-        """
-        ...
-    @typing.overload
-    def toString(self, int: int, int2: int, int3: int, int4: int, int5: int, double: float) -> str: ...
-
-class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStamped, PVCoordinatesProvider):
-    """
-    public class AbsolutePVCoordinates extends :class:`~org.orekit.utils.TimeStampedPVCoordinates` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.utils.PVCoordinatesProvider`
+    public class AbsolutePVCoordinates extends :class:`~org.orekit.utils.TimeStampedPVCoordinates` implements :class:`~org.orekit.time.TimeStamped`, :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.orekit.utils.PVCoordinatesProvider`
     
         Position - Velocity - Acceleration linked to a date and a frame.
+    
+        Also see:
+            :meth:`~serialized`
     """
     ___init___0__U = typing.TypeVar('___init___0__U', bound=org.hipparchus.analysis.differentiation.Derivative)  # <U>
     @typing.overload
@@ -7964,6 +7045,7 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
             Also see:
                 :meth:`~org.orekit.utils.AbsolutePVCoordinates.getPVCoordinates`
         
+            Description copied from interface: :meth:`~org.orekit.utils.PVCoordinatesProvider.getPVCoordinates`
             Get the :class:`~org.orekit.utils.PVCoordinates` of the body in the selected frame.
         
             Specified by:
@@ -7983,6 +7065,8 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
     @typing.overload
     def getPVCoordinates(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> TimeStampedPVCoordinates: ...
     @typing.overload
+    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    @typing.overload
     def getPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
             Get the position in a specified frame.
@@ -7999,27 +7083,11 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
             Also see:
                 :meth:`~org.orekit.utils.AbsolutePVCoordinates.getPVCoordinates`
         
-            Get the position of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                otherDate (:class:`~org.orekit.time.AbsoluteDate`): current date
-                outputFrame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                position of the body (m and)
-        
         
         """
         ...
     @typing.overload
-    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-    @typing.overload
     def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
-    @typing.overload
     def shiftedBy(self, double: float) -> 'AbsolutePVCoordinates':
         """
             Get a time-shifted state.
@@ -8041,33 +7109,9 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
             Returns:
                 a new state, shifted with respect to the instance (which is immutable)
         
-            Get a time-shifted state.
-        
-            The state can be slightly shifted to close dates. This shift is based on a simple Taylor expansion. It is *not* intended
-            as a replacement for proper orbit propagation (it is not even Keplerian!) but should be sufficient for either small time
-            shifts or coarse accuracy.
-        
-            Specified by:
-                :meth:`~org.orekit.time.TimeShiftable.shiftedBy` in interface :class:`~org.orekit.time.TimeShiftable`
-        
-            Overrides:
-                :meth:`~org.orekit.utils.TimeStampedPVCoordinates.shiftedBy` in
-                class :class:`~org.orekit.utils.TimeStampedPVCoordinates`
-        
-            Parameters:
-                dt (:class:`~org.orekit.time.TimeOffset`): time shift in seconds
-        
-            Returns:
-                a new state, shifted with respect to the instance (which is immutable)
-        
-            Since:
-                13.0
-        
         
         """
         ...
-    @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> 'AbsolutePVCoordinates': ...
     @typing.overload
     def toTaylorProvider(self) -> PVCoordinatesProvider:
         """
@@ -8087,10 +7131,8 @@ class AbsolutePVCoordinates(TimeStampedPVCoordinates, org.orekit.time.TimeStampe
 
 class ExtendedPVCoordinatesProvider(ExtendedPositionProvider):
     """
-    :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public interface ExtendedPVCoordinatesProvider extends :class:`~org.orekit.utils.ExtendedPositionProvider`
+    public interface ExtendedPVCoordinatesProvider extends :class:`~org.orekit.utils.ExtendedPositionProvider`
     
-        Deprecated.
-        since 13.0. Use :class:`~org.orekit.utils.ExtendedPositionProvider` instead.
         Interface for PV coordinates providers that also support fields.
     
         Since:
@@ -8100,7 +7142,6 @@ class ExtendedPVCoordinatesProvider(ExtendedPositionProvider):
     @typing.overload
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getPVCoordinates_0__T], frame: org.orekit.frames.Frame) -> TimeStampedFieldPVCoordinates[_getPVCoordinates_0__T]:
         """
-            Deprecated.
             Get the :class:`~org.orekit.utils.FieldPVCoordinates` of the body in the selected frame.
         
             Specified by:
@@ -8123,7 +7164,6 @@ class ExtendedPVCoordinatesProvider(ExtendedPositionProvider):
     @typing.overload
     def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getPosition_0__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getPosition_0__T]:
         """
-            Deprecated.
             Get the position of the body in the selected frame.
         
             Specified by:
@@ -8196,13 +7236,11 @@ class FieldAbsolutePVCoordinates(TimeStampedFieldPVCoordinates[_FieldAbsolutePVC
     @typing.overload
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbsolutePVCoordinates__T], frame: org.orekit.frames.Frame) -> TimeStampedFieldPVCoordinates[_FieldAbsolutePVCoordinates__T]: ...
     @typing.overload
-    def getPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldAbsolutePVCoordinates__T]: ...
-    @typing.overload
     def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbsolutePVCoordinates__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldAbsolutePVCoordinates__T]: ...
     @typing.overload
-    def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldAbsolutePVCoordinates__T]: ...
+    def getPosition(self, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldAbsolutePVCoordinates__T]: ...
     @typing.overload
-    def shiftedBy(self, timeOffset: org.orekit.time.TimeOffset) -> _FieldAbsolutePVCoordinates__T: ...
+    def getPosition(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldAbsolutePVCoordinates__T]: ...
     @typing.overload
     def shiftedBy(self, double: float) -> 'FieldAbsolutePVCoordinates'[_FieldAbsolutePVCoordinates__T]: ...
     @typing.overload
@@ -8219,39 +7257,58 @@ class FieldAbsolutePVCoordinates(TimeStampedFieldPVCoordinates[_FieldAbsolutePVC
         ...
     def toTaylorProvider(self) -> FieldPVCoordinatesProvider[_FieldAbsolutePVCoordinates__T]: ...
 
-class FrameAdapter(ExtendedPositionProvider):
+class MultipleShooter(AbstractMultipleShooting):
     """
-    public class FrameAdapter extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.ExtendedPositionProvider`
+    public class MultipleShooter extends :class:`~org.orekit.utils.AbstractMultipleShooting`
     
-        Adapter from :class:`~org.orekit.frames.Frame` to :class:`~org.orekit.utils.ExtendedPositionProvider`.
+        Multiple shooting method applicable for trajectories, in an ephemeris model. Not suited for closed orbits.
+    
+        Since:
+            10.2
+    
+        Also see:
+            "TRAJECTORY DESIGN AND ORBIT MAINTENANCE STRATEGIES IN MULTI-BODY DYNAMICAL REGIMES by Thomas A. Pavlak, Purdue
+            University"
+    """
+    def __init__(self, list: java.util.List[org.orekit.propagation.SpacecraftState], list2: java.util.List[org.orekit.propagation.numerical.NumericalPropagator], list3: java.util.List[org.orekit.propagation.numerical.EpochDerivativesEquations], double: float, int: int): ...
+
+class FrameAdapter(ExtendedPVCoordinatesProvider):
+    """
+    public class FrameAdapter extends :class:`~org.orekit.utils.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`
+    
+        Adapter from :class:`~org.orekit.frames.Frame` to :class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`.
     
         The moving point is the origin of the adapted frame.
     
-        This class is roughly the inverse of :class:`~org.orekit.utils.ExtendedPositionProviderAdapter`
+        This class is roughly the inverse of :class:`~org.orekit.utils.ExtendedPVCoordinatesProviderAdapter`
     
         Since:
             12.0
     
         Also see:
-            :class:`~org.orekit.utils.ExtendedPositionProviderAdapter`
+            :class:`~org.orekit.utils.ExtendedPVCoordinatesProviderAdapter`
     """
     def __init__(self, frame: org.orekit.frames.Frame): ...
     _getPVCoordinates_0__T = typing.TypeVar('_getPVCoordinates_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def getPVCoordinates(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getPVCoordinates_0__T], frame: org.orekit.frames.Frame) -> TimeStampedFieldPVCoordinates[_getPVCoordinates_0__T]:
         """
-            Get the position-velocity-acceleration in the selected frame.
+            Get the :class:`~org.orekit.utils.FieldPVCoordinates` of the body in the selected frame.
         
             Specified by:
                 :meth:`~org.orekit.utils.ExtendedPositionProvider.getPVCoordinates` in
                 interface :class:`~org.orekit.utils.ExtendedPositionProvider`
+        
+            Specified by:
+                :meth:`~org.orekit.utils.ExtendedPVCoordinatesProvider.getPVCoordinates` in
+                interface :class:`~org.orekit.utils.ExtendedPVCoordinatesProvider`
         
             Parameters:
                 date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
                 frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
         
             Returns:
-                position-velocity-acceleration vector
+                time-stamped position/velocity of the body (m and m/s)
         
         
         """
@@ -8278,59 +7335,6 @@ class FrameAdapter(ExtendedPositionProvider):
         
         """
         ...
-    _getPosition_0__T = typing.TypeVar('_getPosition_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getPosition(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getPosition_0__T], frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_getPosition_0__T]:
-        """
-            Get the position in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.ExtendedPositionProvider.getPosition` in
-                interface :class:`~org.orekit.utils.ExtendedPositionProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                position
-        
-        
-        """
-        ...
-    @typing.overload
-    def getPosition(self, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
-        """
-            Get the position of the body in the selected frame.
-        
-            Specified by:
-                :meth:`~org.orekit.utils.PVCoordinatesProvider.getPosition` in
-                interface :class:`~org.orekit.utils.PVCoordinatesProvider`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): current date
-                frame (:class:`~org.orekit.frames.Frame`): the frame where to define the position
-        
-            Returns:
-                position of the body (m and)
-        
-        """
-        ...
-
-class MultipleShooter(AbstractMultipleShooting):
-    """
-    public class MultipleShooter extends :class:`~org.orekit.utils.AbstractMultipleShooting`
-    
-        Multiple shooting method applicable for trajectories, in an ephemeris model. Not suited for closed orbits.
-    
-        Since:
-            10.2
-    
-        Also see:
-            "TRAJECTORY DESIGN AND ORBIT MAINTENANCE STRATEGIES IN MULTI-BODY DYNAMICAL REGIMES by Thomas A. Pavlak, Purdue
-            University"
-    """
-    def __init__(self, list: java.util.List[org.orekit.propagation.SpacecraftState], list2: java.util.List[org.orekit.propagation.numerical.NumericalPropagator], list3: java.util.List[org.orekit.propagation.numerical.EpochDerivativesEquations], double: float, int: int): ...
 
 
 class __module_protocol__(Protocol):
@@ -8343,27 +7347,21 @@ class __module_protocol__(Protocol):
     AggregatedPVCoordinatesProvider: typing.Type[AggregatedPVCoordinatesProvider]
     AngularCoordinates: typing.Type[AngularCoordinates]
     AngularDerivativesFilter: typing.Type[AngularDerivativesFilter]
-    BoundedPVCoordinatesProvider: typing.Type[BoundedPVCoordinatesProvider]
     CartesianCovarianceUtils: typing.Type[CartesianCovarianceUtils]
     CartesianDerivativesFilter: typing.Type[CartesianDerivativesFilter]
     ConstantPVCoordinatesProvider: typing.Type[ConstantPVCoordinatesProvider]
     Constants: typing.Type[Constants]
-    DataDictionary: typing.Type[DataDictionary]
     DateDriver: typing.Type[DateDriver]
-    DerivativeStateUtils: typing.Type[DerivativeStateUtils]
     Differentiation: typing.Type[Differentiation]
     DoubleArrayDictionary: typing.Type[DoubleArrayDictionary]
     ElevationMask: typing.Type[ElevationMask]
-    ExpungePolicy: typing.Type[ExpungePolicy]
     ExtendedPVCoordinatesProvider: typing.Type[ExtendedPVCoordinatesProvider]
+    ExtendedPVCoordinatesProviderAdapter: typing.Type[ExtendedPVCoordinatesProviderAdapter]
     ExtendedPositionProvider: typing.Type[ExtendedPositionProvider]
-    ExtendedPositionProviderAdapter: typing.Type[ExtendedPositionProviderAdapter]
     FieldAbsolutePVCoordinates: typing.Type[FieldAbsolutePVCoordinates]
     FieldAbsolutePVCoordinatesHermiteInterpolator: typing.Type[FieldAbsolutePVCoordinatesHermiteInterpolator]
     FieldAngularCoordinates: typing.Type[FieldAngularCoordinates]
     FieldArrayDictionary: typing.Type[FieldArrayDictionary]
-    FieldBoundedPVCoordinatesProvider: typing.Type[FieldBoundedPVCoordinatesProvider]
-    FieldDataDictionary: typing.Type[FieldDataDictionary]
     FieldLegendrePolynomials: typing.Type[FieldLegendrePolynomials]
     FieldPVCoordinates: typing.Type[FieldPVCoordinates]
     FieldPVCoordinatesProvider: typing.Type[FieldPVCoordinatesProvider]
@@ -8373,7 +7371,6 @@ class __module_protocol__(Protocol):
     FieldTimeStampedCache: typing.Type[FieldTimeStampedCache]
     FieldTrackingCoordinates: typing.Type[FieldTrackingCoordinates]
     Fieldifier: typing.Type[Fieldifier]
-    Formatter: typing.Type[Formatter]
     FrameAdapter: typing.Type[FrameAdapter]
     GenericTimeStampedCache: typing.Type[GenericTimeStampedCache]
     IERSConventions: typing.Type[IERSConventions]
@@ -8395,7 +7392,6 @@ class __module_protocol__(Protocol):
     ParameterFunction: typing.Type[ParameterFunction]
     ParameterObserver: typing.Type[ParameterObserver]
     SecularAndHarmonic: typing.Type[SecularAndHarmonic]
-    ShiftablePVCoordinatesHolder: typing.Type[ShiftablePVCoordinatesHolder]
     ShiftingPVCoordinatesProvider: typing.Type[ShiftingPVCoordinatesProvider]
     SortedListTrimmer: typing.Type[SortedListTrimmer]
     StateFunction: typing.Type[StateFunction]
@@ -8412,7 +7408,5 @@ class __module_protocol__(Protocol):
     TimeStampedPVCoordinates: typing.Type[TimeStampedPVCoordinates]
     TimeStampedPVCoordinatesHermiteInterpolator: typing.Type[TimeStampedPVCoordinatesHermiteInterpolator]
     TrackingCoordinates: typing.Type[TrackingCoordinates]
-    TruncatedCcsdsFormatter: typing.Type[TruncatedCcsdsFormatter]
     WaypointPVBuilder: typing.Type[WaypointPVBuilder]
-    formatting: org.orekit.utils.formatting.__module_protocol__
     units: org.orekit.utils.units.__module_protocol__

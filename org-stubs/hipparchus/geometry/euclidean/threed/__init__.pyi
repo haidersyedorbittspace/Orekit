@@ -23,12 +23,14 @@ import typing
 
 class Euclidean3D(java.io.Serializable, org.hipparchus.geometry.Space):
     """
-    public class Euclidean3D extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.hipparchus.geometry.Space`
+    public classEuclidean3D extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`, :class:`~org.hipparchus.geometry.Space`
     
         This class implements a three-dimensional space.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def getDimension(self) -> int:
         """
@@ -65,7 +67,9 @@ class Euclidean3D(java.io.Serializable, org.hipparchus.geometry.Space):
                 n-1 dimension sub-space of this space
         
             Also see:
-                :meth:`~org.hipparchus.geometry.Space.getDimension`
+        
+                  - :meth:`~org.hipparchus.geometry.Space.getDimension`
+        
         
         
         """
@@ -74,7 +78,7 @@ class Euclidean3D(java.io.Serializable, org.hipparchus.geometry.Space):
 _FieldLine__T = typing.TypeVar('_FieldLine__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldLine(typing.Generic[_FieldLine__T]):
     """
-    public class FieldLine<T extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classFieldLine<T extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         The class represent lines in a three dimensional space.
     
@@ -114,7 +118,7 @@ class FieldLine(typing.Generic[_FieldLine__T]):
             Returns:
                 distance between the instance and the point
         
-        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldLine` distance (:class:`~org.hipparchus.geometry.euclidean.threed.FieldLine`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldLine`> line)
+        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldLine` distance(:class:`~org.hipparchus.geometry.euclidean.threed.FieldLine`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldLine`> line)
         
             Compute the shortest distance between the instance and another line.
         
@@ -173,7 +177,8 @@ class FieldLine(typing.Generic[_FieldLine__T]):
 _FieldRotation__T = typing.TypeVar('_FieldRotation__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
     """
-    public class FieldRotation<T extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classFieldRotation<T extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class is a re-implementation of :class:`~org.hipparchus.geometry.euclidean.threed.Rotation` using
         :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`.
@@ -181,8 +186,10 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
         Instance of this class are guaranteed to be immutable.
     
         Also see:
-            :class:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D`,
-            :class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D`
+              - :class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, t: _FieldRotation__T, t2: _FieldRotation__T, t3: _FieldRotation__T, t4: _FieldRotation__T, boolean: bool): ...
@@ -221,7 +228,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
             Returns:
                 a new vector which such that u is its image by the rotation
         
-        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> applyInverseTo (:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> r)
+        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> applyInverseTo(:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> r)
         
             Apply the inverse of the instance to another rotation.
         
@@ -234,7 +241,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
             Returns:
                 a new rotation which is the composition of r by the inverse of the instance
         
-        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> applyInverseTo (:class:`~org.hipparchus.geometry.euclidean.threed.Rotation` r)
+        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> applyInverseTo(:class:`~org.hipparchus.geometry.euclidean.threed.Rotation` r)
         
             Apply the inverse of the instance to another rotation.
         
@@ -307,7 +314,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
             Returns:
                 a new vector which is the image of u by the rotation
         
-        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> applyTo (:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> r)
+        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> applyTo(:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> r)
         
             Apply the instance to another rotation.
         
@@ -319,7 +326,7 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
             Returns:
                 a new rotation which is the composition of r by the instance
         
-        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> applyTo (:class:`~org.hipparchus.geometry.euclidean.threed.Rotation` r)
+        public :class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`> applyTo(:class:`~org.hipparchus.geometry.euclidean.threed.Rotation` r)
         
             Apply the instance to another rotation.
         
@@ -412,7 +419,9 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
                 angle of the rotation (between 0 and π)
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.FieldRotation.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.FieldRotation.%3Cinit%3E`
+        
         
         
         """
@@ -431,11 +440,13 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
               - for Euler angles, the chosen set is the one for which the second angle is between 0 and π (i.e its sine is positive).
         
         
-            The algorithm used here works even when the rotation is exactly at the the singularity of the rotation order and
-            convention. In this case, one of the angles in the singular pair is arbitrarily set to exactly 0 and the second angle is
-            computed. The angle set to 0 in the singular case is the angle of the first rotation in the case of Cardan orders, and
-            it is the angle of the last rotation in the case of Euler orders. This implies that extracting the angles of a rotation
-            never fails (it used to trigger an exception in singular cases up to Hipparchus 3.0).
+            Cardan and Euler angle have a very disappointing drawback: all of them have singularities. This means that if the
+            instance is too close to the singularities corresponding to the given rotation order, it will be impossible to retrieve
+            the angles. For Cardan angles, this is often called gimbal lock. There is *nothing* to do to prevent this, it is an
+            intrinsic problem with Cardan and Euler representation (but not a problem with the rotation itself, which is perfectly
+            well defined). For Cardan angles, singularities occur when the second angle is close to -π/2 or +π/2, for Euler angle
+            singularities occur when the second angle is close to 0 or π, this implies that the identity rotation is always
+            singular for Euler angles!
         
             Parameters:
                 order (:class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`): rotation order to use
@@ -528,7 +539,8 @@ class FieldRotation(java.io.Serializable, typing.Generic[_FieldRotation__T]):
 _FieldVector3D__T = typing.TypeVar('_FieldVector3D__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVector3D__T], _FieldVector3D__T], java.io.Serializable, typing.Generic[_FieldVector3D__T]):
     """
-    public class FieldVector3D<T extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D`<T>, T>, :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classFieldVector3D<T extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`<T>> extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`<:class:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D`<T>,T>, :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class is a re-implementation of :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D` using
         :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`.
@@ -536,7 +548,8 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
         Instance of this class are guaranteed to be immutable.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, fieldVector3D: 'FieldVector3D'[_FieldVector3D__T]): ...
@@ -940,7 +953,9 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
                 the dot product this.v
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`
+        
         
         """
         ...
@@ -998,11 +1013,11 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
             all) real part of the coordinates of the 3D vector are :code:`NaN`, the 3D vector is :code:`NaN`.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two 3D vector objects are equal, false if object is null, not an instance of FieldVector3D, or not equal to this
@@ -1019,7 +1034,9 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
                 azimuth (α) of the vector, between -π and +π
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
         
         
         """
@@ -1032,7 +1049,9 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
                 elevation (δ) of the vector, between -π/2 and +π/2
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
         
         
         """
@@ -1220,7 +1239,9 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
                 abscissa of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
         
         
         """
@@ -1233,7 +1254,9 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
                 ordinate of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
         
         
         """
@@ -1246,7 +1269,9 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
                 height of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
         
         
         """
@@ -1273,8 +1298,8 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
             All NaN values have the same hash code.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object
@@ -1329,7 +1354,9 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
                 vector coordinates
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.FieldVector3D.%3Cinit%3E`
+        
         
         
         """
@@ -1340,8 +1367,8 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
             Get a string representation of this vector.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a string representation of this vector
@@ -1354,7 +1381,7 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
             Get a string representation of this vector.
         
             Parameters:
-                format (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`): the custom format for components
+                format (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`): the custom format for components
         
             Returns:
                 a string representation of this vector
@@ -1373,9 +1400,10 @@ class FieldVector3D(org.hipparchus.util.FieldBlendable['FieldVector3D'[_FieldVec
         """
         ...
 
-class Line(org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, 'Vector3D', org.hipparchus.geometry.euclidean.oned.Euclidean1D, org.hipparchus.geometry.euclidean.oned.Vector1D]):
+class Line(org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, org.hipparchus.geometry.euclidean.oned.Euclidean1D]):
     """
-    public class Line extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`, :class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`, :class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`>
+    public classLine extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
     
         The class represent lines in a three dimensional space.
     
@@ -1384,8 +1412,9 @@ class Line(org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, 'Vector3D
         the point of the line which is closest to the origin. Abscissa increases in the line direction.
     
         Also see:
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Line.fromDirection`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Line.%3Cinit%3E`
+    
+              - :meth:`~org.hipparchus.geometry.euclidean.threed.Line.fromDirection`
+              - :meth:`~org.hipparchus.geometry.euclidean.threed.Line.%3Cinit%3E`
     """
     @typing.overload
     def __init__(self, line: 'Line'): ...
@@ -1458,7 +1487,9 @@ class Line(org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, 'Vector3D
                 :class:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`: if :code:`direction` is the zero vector.
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Line.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Line.%3Cinit%3E`
+        
         
         
         """
@@ -1561,46 +1592,14 @@ class Line(org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, 'Vector3D
         
         """
         ...
-    def toSpace(self, vector1D: org.hipparchus.geometry.euclidean.oned.Vector1D) -> 'Vector3D':
-        """
-            Transform a sub-space point into a space point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSpace` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): (n-1)-dimension point of the sub-space
-        
-            Returns:
-                n-dimension point of the space corresponding to the specified sub-space point
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Line.pointAt`
-        
-        
-        """
-        ...
-    def toSubSpace(self, vector3D: 'Vector3D') -> org.hipparchus.geometry.euclidean.oned.Vector1D:
-        """
-            Transform a space point into a sub-space point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSubSpace` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): n-dimension point of the space
-        
-            Returns:
-                (n-1)-dimension point of the sub-space corresponding to the specified space point
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Line.getAbscissa`
-        
-        
-        """
-        ...
+    @typing.overload
+    def toSpace(self, point: org.hipparchus.geometry.Point[org.hipparchus.geometry.euclidean.oned.Euclidean1D]) -> 'Vector3D': ...
+    @typing.overload
+    def toSpace(self, vector: org.hipparchus.geometry.Vector[org.hipparchus.geometry.euclidean.oned.Euclidean1D, org.hipparchus.geometry.euclidean.oned.Vector1D]) -> 'Vector3D': ...
+    @typing.overload
+    def toSubSpace(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> org.hipparchus.geometry.euclidean.oned.Vector1D: ...
+    @typing.overload
+    def toSubSpace(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> org.hipparchus.geometry.euclidean.oned.Vector1D: ...
     def wholeLine(self) -> 'SubLine':
         """
             Build a sub-line covering the whole line.
@@ -1614,7 +1613,7 @@ class Line(org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, 'Vector3D
 
 class OutlineExtractor:
     """
-    public class OutlineExtractor extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classOutlineExtractor extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Extractor for :class:`~org.hipparchus.geometry.euclidean.twod.PolygonsSet` outlines.
     
@@ -1636,9 +1635,10 @@ class OutlineExtractor:
         """
         ...
 
-class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector3D', 'Plane', 'SubPlane'], org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, 'Vector3D', org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D]):
+class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], org.hipparchus.geometry.partitioning.Embedding[Euclidean3D, org.hipparchus.geometry.euclidean.twod.Euclidean2D]):
     """
-    public class Plane extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Plane`, :class:`~org.hipparchus.geometry.euclidean.threed.SubPlane`>, :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`, :class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`>
+    public classPlane extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`>, :class:`~org.hipparchus.geometry.partitioning.Embedding`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>
     
         The class represent planes in a three dimensional space.
     """
@@ -1650,20 +1650,6 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
     def __init__(self, vector3D: 'Vector3D', vector3D2: 'Vector3D', double: float): ...
     @typing.overload
     def __init__(self, vector3D: 'Vector3D', vector3D2: 'Vector3D', vector3D3: 'Vector3D', double: float): ...
-    def arbitraryPoint(self) -> 'Vector3D':
-        """
-            Get an arbitrary point in the hyperplane.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.arbitraryPoint` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Returns:
-                arbirary point in the hyperplane
-        
-        
-        """
-        ...
     def contains(self, vector3D: 'Vector3D') -> bool:
         """
             Check if the instance contains a point.
@@ -1713,21 +1699,23 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
             Get the normalized normal vector.
         
             The frame defined by (:meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`, :code:`getNormal()`) is a right-handed orthonormalized
-            frame).
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`,
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a rigth-handed orthonormalized frame).
         
             Returns:
                 normalized normal vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`,
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`
+        
         
         
         """
         ...
     @typing.overload
-    def getOffset(self, plane: 'Plane') -> float:
+    def getOffset(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> float:
         """
             Get the offset (oriented distance) of a parallel plane.
         
@@ -1742,6 +1730,18 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
             Returns:
                 offset of the plane
         
+        public double getOffset(:class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`> vector)
+        
+            Get the offset (oriented distance) of a vector.
+        
+            Parameters:
+                vector (:class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`> vector): vector to check
+        
+            Returns:
+                offset of the vector
+        
+        public double getOffset(:class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`> point)
+        
             Get the offset (oriented distance) of a point.
         
             The offset is 0 if the point is on the underlying hyperplane, it is positive if the point is on one particular side of
@@ -1752,7 +1752,7 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
                 interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
         
             Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): point to check
+                point (:class:`~org.hipparchus.geometry.Point`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`> point): point to check
         
             Returns:
                 offset of the point
@@ -1761,7 +1761,9 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
         """
         ...
     @typing.overload
-    def getOffset(self, vector3D: 'Vector3D') -> float: ...
+    def getOffset(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float: ...
+    @typing.overload
+    def getOffset(self, plane: 'Plane') -> float: ...
     def getOrigin(self) -> 'Vector3D':
         """
             Get the origin point of the plane frame.
@@ -1806,15 +1808,18 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
         """
             Get the plane first canonical vector.
         
-            The frame defined by (:code:`getU()`, :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a right-handed orthonormalized frame).
+            The frame defined by (:meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`,
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`,
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a rigth-handed orthonormalized frame).
         
             Returns:
                 normalized first canonical vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`,
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`
+        
         
         
         """
@@ -1823,15 +1828,18 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
         """
             Get the plane second canonical vector.
         
-            The frame defined by (:meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`, :code:`getV()`,
-            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a right-handed orthonormalized frame).
+            The frame defined by (:meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`,
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getV`,
+            :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`) is a rigth-handed orthonormalized frame).
         
             Returns:
                 normalized second canonical vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`,
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getU`
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.getNormal`
+        
         
         
         """
@@ -1890,43 +1898,7 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
         
         """
         ...
-    def moveToOffset(self, vector3D: 'Vector3D', double: float) -> 'Vector3D':
-        """
-            Move point up to specified offset.
-        
-            Motion is *orthogonal* to the hyperplane
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.moveToOffset` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): point to move
-                offset (double): desired offset
-        
-            Returns:
-                moved point at desired offset
-        
-        
-        """
-        ...
-    def project(self, vector3D: 'Vector3D') -> 'Vector3D':
-        """
-            Project a point to the hyperplane.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.project` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): point to project
-        
-            Returns:
-                projected point
-        
-        
-        """
-        ...
+    def project(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> org.hipparchus.geometry.Point[Euclidean3D]: ...
     @typing.overload
     def reset(self, plane: 'Plane') -> None:
         """
@@ -1974,63 +1946,15 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
         
         """
         ...
-    def sameOrientationAs(self, plane: 'Plane') -> bool:
-        """
-            Check if the instance has the same orientation as another hyperplane.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.sameOrientationAs` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.geometry.euclidean.threed.Plane`): other hyperplane to check against the instance
-        
-            Returns:
-                true if the instance and the other hyperplane have the same orientation
-        
-        
-        """
-        ...
-    def toSpace(self, vector2D: org.hipparchus.geometry.euclidean.twod.Vector2D) -> 'Vector3D':
-        """
-            Transform an in-plane point into a 3D space point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSpace` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`): in-plane point (must be a :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D` instance)
-        
-            Returns:
-                3D space point (really a :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D` instance)
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.toSubSpace`
-        
-        
-        """
-        ...
-    def toSubSpace(self, vector3D: 'Vector3D') -> org.hipparchus.geometry.euclidean.twod.Vector2D:
-        """
-            Transform a 3D space point into an in-plane point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSubSpace` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Embedding`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): point of the space (must be a :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D` instance)
-        
-            Returns:
-                in-plane point (really a :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D` instance)
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Plane.toSpace`
-        
-        
-        """
-        ...
+    def sameOrientationAs(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D]) -> bool: ...
+    @typing.overload
+    def toSpace(self, point: org.hipparchus.geometry.Point[org.hipparchus.geometry.euclidean.twod.Euclidean2D]) -> 'Vector3D': ...
+    @typing.overload
+    def toSpace(self, vector: org.hipparchus.geometry.Vector[org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D]) -> 'Vector3D': ...
+    @typing.overload
+    def toSubSpace(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> org.hipparchus.geometry.euclidean.twod.Vector2D: ...
+    @typing.overload
+    def toSubSpace(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> org.hipparchus.geometry.euclidean.twod.Vector2D: ...
     def translate(self, vector3D: 'Vector3D') -> 'Plane':
         """
             Translate the plane by the specified amount.
@@ -2075,9 +1999,9 @@ class Plane(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D, 'Vector
         """
         ...
 
-class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean3D, 'Vector3D', Plane, 'SubPlane', org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D, org.hipparchus.geometry.euclidean.twod.Line, org.hipparchus.geometry.euclidean.twod.SubLine]):
+class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean3D, org.hipparchus.geometry.euclidean.twod.Euclidean2D]):
     """
-    public class PolyhedronsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Plane`, :class:`~org.hipparchus.geometry.euclidean.threed.SubPlane`, :class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Line`, :class:`~org.hipparchus.geometry.euclidean.twod.SubLine`>
+    public classPolyhedronsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>
     
         This class represents a 3D region: a set of polyhedrons.
     """
@@ -2086,26 +2010,16 @@ class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclide
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float, double4: float, double5: float, double6: float, double7: float): ...
     @typing.overload
-    def __init__(self, collection: typing.Union[java.util.Collection['SubPlane'], typing.Sequence['SubPlane'], typing.Set['SubPlane']], double: float): ...
+    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]]], double: float): ...
     @typing.overload
     def __init__(self, list: java.util.List['Vector3D'], list2: java.util.List[typing.Union[typing.List[int], jpype.JArray]], double: float): ...
     @typing.overload
     def __init__(self, bRep: 'PolyhedronsSet.BRep', double: float): ...
     @typing.overload
-    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean3D, 'Vector3D', Plane, 'SubPlane'], double: float): ...
-    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean3D, 'Vector3D', Plane, 'SubPlane']) -> 'PolyhedronsSet': ...
-    def firstIntersection(self, vector3D: 'Vector3D', line: Line) -> org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D, 'Vector3D', Plane, 'SubPlane']: ...
+    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean3D], double: float): ...
+    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean3D]) -> 'PolyhedronsSet': ...
+    def firstIntersection(self, vector3D: 'Vector3D', line: Line) -> org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean3D]: ...
     def getBRep(self) -> 'PolyhedronsSet.BRep': ...
-    def getInteriorPoint(self) -> 'Vector3D':
-        """
-            Get an interior point.
-        
-            Returns:
-                an arbitrary interior point, or null if region is empty
-        
-        
-        """
-        ...
     def rotate(self, vector3D: 'Vector3D', rotation: 'Rotation') -> 'PolyhedronsSet':
         """
             Rotate the region around the specified point.
@@ -2144,7 +2058,8 @@ class PolyhedronsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclide
 
 class Rotation(java.io.Serializable):
     """
-    public class Rotation extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classRotation extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class implements rotations in a three-dimensional space.
     
@@ -2200,8 +2115,10 @@ class Rotation(java.io.Serializable):
         Rotations are guaranteed to be immutable objects.
     
         Also see:
-            :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`,
-            :class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`, :meth:`~serialized`
+    
+              - :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`
+              - :class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`
+              - :meth:`~serialized`
     """
     IDENTITY: typing.ClassVar['Rotation'] = ...
     """
@@ -2386,7 +2303,9 @@ class Rotation(java.io.Serializable):
                 angle of the rotation (between 0 and π)
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Rotation.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Rotation.%3Cinit%3E`
+        
         
         
         """
@@ -2405,11 +2324,13 @@ class Rotation(java.io.Serializable):
               - for Euler angles, the chosen set is the one for which the second angle is between 0 and π (i.e its sine is positive).
         
         
-            The algorithm used here works even when the rotation is exactly at the the singularity of the rotation order and
-            convention. In this case, one of the angles in the singular pair is arbitrarily set to exactly 0 and the second angle is
-            computed. The angle set to 0 in the singular case is the angle of the first rotation in the case of Cardan orders, and
-            it is the angle of the last rotation in the case of Euler orders. This implies that extracting the angles of a rotation
-            never fails (it used to trigger an exception in singular cases up to Hipparchus 3.0).
+            Cardan and Euler angle have a very disappointing drawback: all of them have singularities. This means that if the
+            instance is too close to the singularities corresponding to the given rotation order, it will be impossible to retrieve
+            the angles. For Cardan angles, this is often called gimbal lock. There is *nothing* to do to prevent this, it is an
+            intrinsic problem with Cardan and Euler representation (but not a problem with the rotation itself, which is perfectly
+            well defined). For Cardan angles, singularities occur when the second angle is close to -π/2 or +π/2, for Euler angle
+            singularities occur when the second angle is close to 0 or π, this implies that the identity rotation is always
+            singular for Euler angles!
         
             Parameters:
                 order (:class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`): rotation order to use
@@ -2435,7 +2356,9 @@ class Rotation(java.io.Serializable):
                 normalized axis of the rotation
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Rotation.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Rotation.%3Cinit%3E`
+        
         
         
         """
@@ -2504,12 +2427,13 @@ class Rotation(java.io.Serializable):
 
 class RotationConvention(java.lang.Enum['RotationConvention']):
     """
-    public enum RotationConvention extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.geometry.euclidean.threed.RotationConvention`>
+    public enumRotationConvention extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.geometry.euclidean.threed.RotationConvention`>
     
         This enumerates is used to differentiate the semantics of a rotation.
     
         Also see:
-            :class:`~org.hipparchus.geometry.euclidean.threed.Rotation`
+    
+              - :class:`~org.hipparchus.geometry.euclidean.threed.Rotation`
     """
     VECTOR_OPERATOR: typing.ClassVar['RotationConvention'] = ...
     FRAME_TRANSFORM: typing.ClassVar['RotationConvention'] = ...
@@ -2525,14 +2449,14 @@ class RotationConvention(java.lang.Enum['RotationConvention']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
         
         
         """
@@ -2540,14 +2464,7 @@ class RotationConvention(java.lang.Enum['RotationConvention']):
     @staticmethod
     def values() -> typing.MutableSequence['RotationConvention']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            for (RotationConvention c : RotationConvention.values())
-                System.out.println(c);
-            
+            Returns an array containing the constants of this enum type, in the order they are declared.
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -2558,7 +2475,7 @@ class RotationConvention(java.lang.Enum['RotationConvention']):
 
 class RotationOrder(java.lang.Enum['RotationOrder']):
     """
-    public enum RotationOrder extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`>
+    public enumRotationOrder extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.geometry.euclidean.threed.RotationOrder`>
     
         Enumerate representing a rotation order specification for Cardan or Euler angles.
     
@@ -2612,12 +2529,6 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
         """
             Get the Cardan or Euler angles corresponding to the instance.
         
-            The algorithm used here works even when the rotation is exactly at the the singularity of the rotation order and
-            convention. In this case, one of the angles in the singular pair is arbitrarily set to exactly 0 and the second angle is
-            computed. The angle set to 0 in the singular case is the angle of the first rotation in the case of Cardan orders, and
-            it is the angle of the last rotation in the case of Euler orders. This implies that extracting the angles of a rotation
-            never fails (it used to trigger an exception in singular cases up to Hipparchus 3.0).
-        
             Parameters:
                 rotation (:class:`~org.hipparchus.geometry.euclidean.threed.Rotation`): rotation from which angles should be extracted
                 convention (:class:`~org.hipparchus.geometry.euclidean.threed.RotationConvention`): convention to use for the semantics of the angle
@@ -2634,12 +2545,6 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
     def getAngles(self, fieldRotation: FieldRotation[_getAngles_1__T], rotationConvention: RotationConvention) -> typing.MutableSequence[_getAngles_1__T]:
         """
             Get the Cardan or Euler angles corresponding to the instance.
-        
-            The algorithm used here works even when the rotation is exactly at the the singularity of the rotation order and
-            convention. In this case, one of the angles in the singular pair is arbitrarily set to exactly 0 and the second angle is
-            computed. The angle set to 0 in the singular case is the angle of the first rotation in the case of Cardan orders, and
-            it is the angle of the last rotation in the case of Euler orders. This implies that extracting the angles of a rotation
-            never fails (it used to trigger an exception in singular cases up to Hipparchus 3.0).
         
             Parameters:
                 rotation (:class:`~org.hipparchus.geometry.euclidean.threed.FieldRotation`<T> rotation): rotation from which angles should be extracted
@@ -2660,7 +2565,7 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
             Get the rotation order corresponding to a string representation.
         
             Parameters:
-                value (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): name
+                value (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): name
         
             Returns:
                 a rotation order object
@@ -2676,8 +2581,8 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
             Get a string representation of the instance.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`
+                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum.toString` in
+                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`
         
             Returns:
                 a string representation of the instance (in fact, its name)
@@ -2697,14 +2602,14 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
         
         
         """
@@ -2712,14 +2617,7 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
     @staticmethod
     def values() -> typing.MutableSequence['RotationOrder']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            for (RotationOrder c : RotationOrder.values())
-                System.out.println(c);
-            
+            Returns an array containing the constants of this enum type, in the order they are declared.
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -2730,7 +2628,7 @@ class RotationOrder(java.lang.Enum['RotationOrder']):
 
 class Segment:
     """
-    public class Segment extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classSegment extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Simple container for a two-points segment.
     """
@@ -2768,7 +2666,8 @@ class Segment:
 
 class SphereGenerator(org.hipparchus.geometry.enclosing.SupportBallGenerator[Euclidean3D, 'Vector3D']):
     """
-    public class SphereGenerator extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.enclosing.SupportBallGenerator`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`>
+    public classSphereGenerator extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.enclosing.SupportBallGenerator`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`>
     
         Class generating an enclosing ball from its support points.
     """
@@ -2777,7 +2676,8 @@ class SphereGenerator(org.hipparchus.geometry.enclosing.SupportBallGenerator[Euc
 
 class SphericalCoordinates(java.io.Serializable):
     """
-    public class SphericalCoordinates extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classSphericalCoordinates extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         This class provides conversions related to `spherical coordinates
         <http://mathworld.wolfram.com/SphericalCoordinates.html>`.
@@ -2803,7 +2703,8 @@ class SphericalCoordinates(java.io.Serializable):
         coordinates.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float): ...
@@ -2827,8 +2728,10 @@ class SphericalCoordinates(java.io.Serializable):
                 polar (co-latitude) angle Φ
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getR`,
-                :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getTheta`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getR`
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getTheta`
+        
         
         
         """
@@ -2841,8 +2744,10 @@ class SphericalCoordinates(java.io.Serializable):
                 radius r
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getTheta`,
-                :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getPhi`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getTheta`
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getPhi`
+        
         
         
         """
@@ -2855,8 +2760,10 @@ class SphericalCoordinates(java.io.Serializable):
                 azimuthal angle in x-y plane θ
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getR`,
-                :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getPhi`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getR`
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.SphericalCoordinates.getPhi`
+        
         
         
         """
@@ -2898,7 +2805,7 @@ class SphericalCoordinates(java.io.Serializable):
 
 class SubLine:
     """
-    public class SubLine extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classSubLine extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         This class represents a subset of a :class:`~org.hipparchus.geometry.euclidean.threed.Line`.
     """
@@ -2930,35 +2837,27 @@ class SubLine:
         """
         ...
 
-class SubPlane(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Euclidean3D, 'Vector3D', Plane, 'SubPlane', org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D, org.hipparchus.geometry.euclidean.twod.Line, org.hipparchus.geometry.euclidean.twod.SubLine]):
+class SubPlane(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Euclidean3D, org.hipparchus.geometry.euclidean.twod.Euclidean2D]):
     """
-    public class SubPlane extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Plane`, :class:`~org.hipparchus.geometry.euclidean.threed.SubPlane`, :class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Vector2D`, :class:`~org.hipparchus.geometry.euclidean.twod.Line`, :class:`~org.hipparchus.geometry.euclidean.twod.SubLine`>
+    public classSubPlane extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.twod.Euclidean2D`>
     
         This class represents a sub-hyperplane for :class:`~org.hipparchus.geometry.euclidean.threed.Plane`.
     """
-    def __init__(self, plane: Plane, region: org.hipparchus.geometry.partitioning.Region[org.hipparchus.geometry.euclidean.twod.Euclidean2D, org.hipparchus.geometry.euclidean.twod.Vector2D, org.hipparchus.geometry.euclidean.twod.Line, org.hipparchus.geometry.euclidean.twod.SubLine]): ...
-    def getInteriorPoint(self) -> 'Vector3D':
-        """
-            Get an interior point.
-        
-            Returns:
-                an arbitrary interior point, or null if sub-hyperplane is empty
-        
-        
-        """
-        ...
-    def split(self, plane: Plane) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Euclidean3D, 'Vector3D', Plane, 'SubPlane']: ...
+    def __init__(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D], region: org.hipparchus.geometry.partitioning.Region[org.hipparchus.geometry.euclidean.twod.Euclidean2D]): ...
+    def split(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean3D]) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Euclidean3D]: ...
 
 class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']):
     """
-    public class Vector3D extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`>
+    public classVector3D extends :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`, :class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`>
     
         This class implements vectors in a three-dimensional space.
     
         Instance of this class are guaranteed to be immutable.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     ZERO: typing.ClassVar['Vector3D'] = ...
     """
@@ -3045,52 +2944,14 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @typing.overload
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def add(self, double: float, vector3D: 'Vector3D') -> 'Vector3D':
-        """
-            Add a scaled vector to the instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.add` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                factor (double): scale factor to apply to v before adding it
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): vector to add
-        
-            Returns:
-                a new vector
-        
-        
-        """
-        ...
+    def add(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
     @typing.overload
-    def add(self, vector3D: 'Vector3D') -> 'Vector3D':
-        """
-            Add a vector to the instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.add` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): vector to add
-        
-            Returns:
-                a new vector
-        
-        """
-        ...
+    def add(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
     @staticmethod
     def angle(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def crossProduct(self, vector3D: 'Vector3D') -> 'Vector3D':
+    def crossProduct(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D':
         """
-            Compute the cross-product of the instance with another vector.
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): other vector
-        
-            Returns:
-                the cross product this ^ v as a new Vector3D
-        
             Compute the cross-product of two vectors.
         
             Parameters:
@@ -3107,19 +2968,8 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def crossProduct(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> 'Vector3D': ...
     @typing.overload
-    def distance(self, vector3D: 'Vector3D') -> float:
+    def distance(self, point: org.hipparchus.geometry.Point[Euclidean3D]) -> float:
         """
-            Compute the distance between the instance and another point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Point.distance` in interface :class:`~org.hipparchus.geometry.Point`
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second point
-        
-            Returns:
-                the distance between the instance and p
-        
             Compute the distance between two vectors according to the L :sub:`2` norm.
         
             Calling this method is equivalent to calling: :code:`v1.subtract(v2).getNorm()` except that no intermediate vector is
@@ -3139,22 +2989,8 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def distance(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def distance1(self, vector3D: 'Vector3D') -> float:
+    def distance1(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float:
         """
-            Compute the distance between the instance and another vector according to the L :sub:`1` norm.
-        
-            Calling this method is equivalent to calling: :code:`q.subtract(p).getNorm1()` except that no intermediate vector is
-            built
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.distance1` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second vector
-        
-            Returns:
-                the distance between the instance and p according to the L :sub:`1` norm
-        
             Compute the distance between two vectors according to the L :sub:`1` norm.
         
             Calling this method is equivalent to calling: :code:`v1.subtract(v2).getNorm1()` except that no intermediate vector is
@@ -3174,22 +3010,8 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def distance1(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def distanceInf(self, vector3D: 'Vector3D') -> float:
+    def distanceInf(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float:
         """
-            Compute the distance between the instance and another vector according to the L :sub:`∞` norm.
-        
-            Calling this method is equivalent to calling: :code:`q.subtract(p).getNormInf()` except that no intermediate vector is
-            built
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.distanceInf` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second vector
-        
-            Returns:
-                the distance between the instance and p according to the L :sub:`∞` norm
-        
             Compute the distance between two vectors according to the L :sub:`∞` norm.
         
             Calling this method is equivalent to calling: :code:`v1.subtract(v2).getNormInf()` except that no intermediate vector is
@@ -3209,22 +3031,8 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def distanceInf(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def distanceSq(self, vector3D: 'Vector3D') -> float:
+    def distanceSq(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float:
         """
-            Compute the square of the distance between the instance and another vector.
-        
-            Calling this method is equivalent to calling: :code:`q.subtract(p).getNormSq()` except that no intermediate vector is
-            built
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.distanceSq` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second vector
-        
-            Returns:
-                the square of the distance between the instance and p
-        
             Compute the square of the distance between two vectors.
         
             Calling this method is equivalent to calling: :code:`v1.subtract(v2).getNormSq()` except that no intermediate vector is
@@ -3244,25 +3052,8 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
     @staticmethod
     def distanceSq(vector3D: 'Vector3D', vector3D2: 'Vector3D') -> float: ...
     @typing.overload
-    def dotProduct(self, vector3D: 'Vector3D') -> float:
+    def dotProduct(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> float:
         """
-            Compute the dot-product of the instance and another vector.
-        
-            The implementation uses specific multiplication and addition algorithms to preserve accuracy and reduce cancellation
-            effects. It should be very accurate even for nearly orthogonal vectors.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.dotProduct` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): second vector
-        
-            Returns:
-                the dot product this.v
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.www.hipparchus.org.hipparchus`
-        
             Compute the dot-product of two vectors.
         
             Parameters:
@@ -3290,11 +3081,11 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
             :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.NaN`.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two 3D vector objects are equal, false if object is null, not an instance of Vector3D, or not equal to this
@@ -3316,7 +3107,7 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
             returns :code:`false` despite the instance is checked against itself.
         
             Parameters:
-                other (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two 3D vector objects are equal, false if object is null, not an instance of Vector3D, or not equal to this
@@ -3336,7 +3127,9 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
                 azimuth (α) of the vector, between -π and +π
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
         
         
         """
@@ -3349,7 +3142,9 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
                 elevation (δ) of the vector, between -π/2 and +π/2
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
         
         
         """
@@ -3427,7 +3222,9 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
                 abscissa of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
         
         
         """
@@ -3440,7 +3237,9 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
                 ordinate of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
         
         
         """
@@ -3453,7 +3252,9 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
                 height of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
         
         
         """
@@ -3478,8 +3279,8 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
             All NaN values have the same hash code.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object
@@ -3509,26 +3310,6 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
         
             Returns:
                 true if any coordinate of this point is NaN; false otherwise
-        
-        
-        """
-        ...
-    def moveTowards(self, vector3D: 'Vector3D', double: float) -> 'Vector3D':
-        """
-            Move towards another point.
-        
-            Motion is linear (along space curvature) and based on a ratio where 0.0 stands for not moving at all, 0.5 stands for
-            moving halfway towards other point, and 1.0 stands for moving fully to the other point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Point.moveTowards` in interface :class:`~org.hipparchus.geometry.Point`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): other point
-                ratio (double): motion ratio,
-        
-            Returns:
-                moved point
         
         
         """
@@ -3564,39 +3345,9 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
         """
         ...
     @typing.overload
-    def subtract(self, double: float, vector3D: 'Vector3D') -> 'Vector3D':
-        """
-            Subtract a scaled vector from the instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.subtract` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                factor (double): scale factor to apply to v before subtracting it
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): vector to subtract
-        
-            Returns:
-                a new vector
-        
-        
-        """
-        ...
+    def subtract(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
     @typing.overload
-    def subtract(self, vector3D: 'Vector3D') -> 'Vector3D':
-        """
-            Subtract a vector from the instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.subtract` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`): vector to subtract
-        
-            Returns:
-                a new vector
-        
-        """
-        ...
+    def subtract(self, vector: org.hipparchus.geometry.Vector[Euclidean3D, 'Vector3D']) -> 'Vector3D': ...
     def toArray(self) -> typing.MutableSequence[float]:
         """
             Get the vector coordinates as a dimension 3 array.
@@ -3605,7 +3356,9 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
                 vector coordinates
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.threed.Vector3D.%3Cinit%3E`
+        
         
         
         """
@@ -3616,8 +3369,8 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
             Get a string representation of this vector.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a string representation of this vector
@@ -3633,7 +3386,7 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
                 :meth:`~org.hipparchus.geometry.Vector.toString` in interface :class:`~org.hipparchus.geometry.Vector`
         
             Parameters:
-                format (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`): the custom format for components
+                format (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`): the custom format for components
         
             Returns:
                 a string representation of this vector
@@ -3644,7 +3397,7 @@ class Vector3D(java.io.Serializable, org.hipparchus.geometry.Vector[Euclidean3D,
 
 class Vector3DFormat(org.hipparchus.geometry.VectorFormat[Euclidean3D, Vector3D]):
     """
-    public class Vector3DFormat extends :class:`~org.hipparchus.geometry.VectorFormat`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`, :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`>
+    public classVector3DFormat extends :class:`~org.hipparchus.geometry.VectorFormat`<:class:`~org.hipparchus.geometry.euclidean.threed.Euclidean3D`,:class:`~org.hipparchus.geometry.euclidean.threed.Vector3D`>
     
         Formats a 3D vector in components list format "{x; y; z}".
     
@@ -3657,9 +3410,9 @@ class Vector3DFormat(org.hipparchus.geometry.VectorFormat[Euclidean3D, Vector3D]
         position after parsing will be just after the closing curly brace, i.e. just before the trailing space.
     
         **Note:** using "," as a separator may interfere with the grouping separator of the default
-        :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
-        for the current locale. Thus it is advised to use a
-        :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+        :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` for
+        the current locale. Thus it is advised to use a
+        :class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         instance with disabled grouping in such a case.
     """
     @typing.overload
@@ -3695,7 +3448,7 @@ class Vector3DFormat(org.hipparchus.geometry.VectorFormat[Euclidean3D, Vector3D]
             Returns the default 3D vector format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
         
             Returns:
                 the 3D vector format specific to the given locale.
@@ -3715,8 +3468,8 @@ class Vector3DFormat(org.hipparchus.geometry.VectorFormat[Euclidean3D, Vector3D]
                 :meth:`~org.hipparchus.geometry.VectorFormat.parse` in class :class:`~org.hipparchus.geometry.VectorFormat`
         
             Parameters:
-                source (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
-                pos (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/ouput parsing parameter.
+                source (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
+                pos (:class:`~org.hipparchus.geometry.euclidean.threed.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/ouput parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.geometry.euclidean.threed.Vector3D` object.

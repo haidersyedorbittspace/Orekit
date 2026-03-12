@@ -12,7 +12,6 @@ import jpype
 import org.orekit.errors
 import org.orekit.gnss.metric.messages
 import org.orekit.gnss.metric.parser
-import org.orekit.time
 import typing
 
 
@@ -471,7 +470,7 @@ class NtripClient:
     
     
     """
-    def __init__(self, string: str, int: int, timeScales: org.orekit.time.TimeScales): ...
+    def __init__(self, string: str, int: int): ...
     def addObserver(self, int: int, string: str, messageObserver: typing.Union[MessageObserver, typing.Callable]) -> None:
         """
             Add an observer for an encoded messages.
@@ -531,19 +530,6 @@ class NtripClient:
         
             Returns:
                 source table from the caster
-        
-        
-        """
-        ...
-    def getTimeScales(self) -> org.orekit.time.TimeScales:
-        """
-            Get the known time scales.
-        
-            Returns:
-                known time scales
-        
-            Since:
-                13.0
         
         
         """
@@ -828,7 +814,7 @@ class Type(java.lang.Enum['Type']):
     """
     RTCM: typing.ClassVar['Type'] = ...
     IGS_SSR: typing.ClassVar['Type'] = ...
-    def getParser(self, list: java.util.List[int], timeScales: org.orekit.time.TimeScales) -> org.orekit.gnss.metric.parser.MessagesParser: ...
+    def getParser(self, list: java.util.List[int]) -> org.orekit.gnss.metric.parser.MessagesParser: ...
     _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
     @typing.overload
     @staticmethod

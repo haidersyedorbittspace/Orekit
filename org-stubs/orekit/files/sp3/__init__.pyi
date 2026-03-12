@@ -267,6 +267,9 @@ class SP3Coordinate(org.orekit.utils.TimeStampedPVCoordinates):
     
         Since:
             12.0
+    
+        Also see:
+            :meth:`~serialized`
     """
     DUMMY: typing.ClassVar['SP3Coordinate'] = ...
     """
@@ -384,8 +387,8 @@ class SP3CoordinateHermiteInterpolator(org.orekit.time.AbstractTimeInterpolator[
         Interpolator for :class:`~org.orekit.files.sp3.SP3Coordinate`.
     
         As this implementation of interpolation is polynomial, it should be used only with small number of interpolation points
-        (about 10-20 points) in order to avoid :class:`~org.orekit.files.sp3.https:.en.wikipedia.org.wiki.Runge%27s_phenomenon`
-        and numerical problems (including NaN appearing).
+        (about 10-20 points) in order to avoid `Runge's phenomenon <http://en.wikipedia.org/wiki/Runge%27s_phenomenon>` and
+        numerical problems (including NaN appearing).
     
         If some clock or clock rate are present in the SP3 files as default values (999999.999999), then they are replaced by
         :code:`Double.NaN` during parsing, so the interpolation will exhibit NaNs, but the positions will be properly
@@ -427,8 +430,9 @@ class SP3Ephemeris(org.orekit.files.general.EphemerisFile.SatelliteEphemeris[SP3
             Extract the clock model.
         
             There are always 2n+1 :meth:`~org.orekit.time.AggregatedClockModel.getModels` underlying clock models when there are n
-            :meth:`~org.orekit.files.sp3.SP3Ephemeris.getSegments` in the ephemeris. This happens because there are spans with
-            :code:`null` data before the first segment, between all regular segments and after last segment.
+            :meth:`~org.orekit.files.sp3.SP3Ephemeris.getSegments` in the ephemeris. This happens because there are
+            :class:`~org.orekit.utils.TimeSpanMap.Span` with :code:`null` :meth:`~org.orekit.utils.TimeSpanMap.Span.getData` before
+            the first segment, between all regular segments and after last segment.
         
             Returns:
                 extracted clock model
@@ -547,7 +551,7 @@ class SP3FileType(java.lang.Enum['SP3FileType']):
     LEO: typing.ClassVar['SP3FileType'] = ...
     GALILEO: typing.ClassVar['SP3FileType'] = ...
     SBAS: typing.ClassVar['SP3FileType'] = ...
-    NAVIC: typing.ClassVar['SP3FileType'] = ...
+    IRNSS: typing.ClassVar['SP3FileType'] = ...
     COMPASS: typing.ClassVar['SP3FileType'] = ...
     QZSS: typing.ClassVar['SP3FileType'] = ...
     UNDEFINED: typing.ClassVar['SP3FileType'] = ...
@@ -1102,11 +1106,13 @@ class SP3Parser(org.orekit.files.general.EphemerisFileParser[SP3]):
             :class:`~org.orekit.files.sp3.https:.files.igs.org.pub.data.format.sp3c.txt`,
             :class:`~org.orekit.files.sp3.https:.files.igs.org.pub.data.format.sp3d.pdf`
     """
-    DEFAULT_INTERPOLATION_SAMPLES: typing.ClassVar[int] = ...
+    SP3_FRAME_CENTER_STRING: typing.ClassVar[str] = ...
     """
-    public static final int DEFAULT_INTERPOLATION_SAMPLES
+    :class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public static final :class:`~org.orekit.files.sp3.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` SP3_FRAME_CENTER_STRING
     
-        Default number of samples to use when interpolating SP3 coordinates.
+        Deprecated.
+        as of 12.1 not used anymore
+        String representation of the center of ephemeris coordinate system.
     
         Also see:
             :meth:`~constant`
@@ -1119,6 +1125,8 @@ class SP3Parser(org.orekit.files.general.EphemerisFileParser[SP3]):
     def __init__(self, double: float, int: int, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]]): ...
     @typing.overload
     def __init__(self, double: float, int: int, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]], timeScales: org.orekit.time.TimeScales): ...
+    @staticmethod
+    def guessFrame(string: str) -> org.orekit.frames.Frame: ...
     def parse(self, dataSource: org.orekit.data.DataSource) -> SP3:
         """
             Description copied from interface: :meth:`~org.orekit.files.general.EphemerisFileParser.parse`

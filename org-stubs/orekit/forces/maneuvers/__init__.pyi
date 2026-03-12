@@ -21,43 +21,12 @@ import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.analytical
 import org.orekit.propagation.events
-import org.orekit.propagation.events.handlers
 import org.orekit.propagation.numerical
 import org.orekit.time
 import org.orekit.utils
 import typing
 
 
-
-class AbstractImpulseManeuver:
-    """
-    public abstract class AbstractImpulseManeuver extends :class:`~org.orekit.forces.maneuvers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
-    
-        Abstract class for impulsive maneuvers.
-    
-        Since:
-            13.0
-    """
-    def getAttitudeOverride(self) -> org.orekit.attitudes.AttitudeProvider:
-        """
-            Get the Attitude Provider to use during maneuver.
-        
-            Returns:
-                the attitude provider
-        
-        
-        """
-        ...
-    def getControl3DVectorCostType(self) -> 'Control3DVectorCostType':
-        """
-            Get the control vector's cost type.
-        
-            Returns:
-                control cost type
-        
-        
-        """
-        ...
 
 class Control3DVectorCostType(java.lang.Enum['Control3DVectorCostType']):
     """
@@ -153,125 +122,228 @@ class Control3DVectorCostType(java.lang.Enum['Control3DVectorCostType']):
         """
         ...
 
-_FieldImpulseProvider__T = typing.TypeVar('_FieldImpulseProvider__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldImpulseProvider(typing.Generic[_FieldImpulseProvider__T]):
+_FieldImpulseManeuver__D = typing.TypeVar('_FieldImpulseManeuver__D', bound=org.orekit.propagation.events.FieldEventDetector)  # <D>
+_FieldImpulseManeuver__T = typing.TypeVar('_FieldImpulseManeuver__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldImpulseManeuver(org.orekit.propagation.events.FieldAbstractDetector['FieldImpulseManeuver'[_FieldImpulseManeuver__D, _FieldImpulseManeuver__T], _FieldImpulseManeuver__T], typing.Generic[_FieldImpulseManeuver__D, _FieldImpulseManeuver__T]):
     """
-    public interface FieldImpulseProvider<T extends :class:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
+    public class FieldImpulseManeuver<D extends :class:`~org.orekit.propagation.events.FieldEventDetector`<T>, T extends :class:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.forces.maneuvers.FieldImpulseManeuver`<D, T>, T>
     
-        Interface providing velocity increment vectors to impulsive maneuvers (Field version).
+        Impulse maneuver model for propagators working with Fields.
+    
+        This class implements an impulse maneuver as a discrete event that can be provided to any
+        :class:`~org.orekit.propagation.FieldPropagator` and mirrors the standard version
+        :class:`~org.orekit.forces.maneuvers.ImpulseManeuver`.
+    
+        The maneuver is triggered when an underlying event generates a
+        :meth:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is` event,
+        in which case this class will generate a
+        :meth:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is` event
+        (the stop event from the underlying object is therefore filtered out). In the simple cases, the underlying event
+        detector may be a basic :class:`~org.orekit.propagation.events.FieldDateDetector`, but it can also be a more elaborate
+        :class:`~org.orekit.propagation.events.FieldApsideDetector` for apogee maneuvers for example.
+    
+        The maneuver is defined by a single velocity increment. If no AttitudeProvider is given, the current attitude of the
+        spacecraft, defined by the current spacecraft state, will be used as the :class:`~org.orekit.attitudes.AttitudeProvider`
+        so the velocity increment should be given in the same pseudoinertial frame as the
+        :class:`~org.orekit.propagation.FieldSpacecraftState` used to construct the propagator that will handle the maneuver. If
+        an AttitudeProvider is given, the velocity increment given should be defined appropriately in consideration of that
+        provider. So, a typical case for tangential maneuvers is to provide a :class:`~org.orekit.attitudes.LofOffset` attitude
+        provider along with a velocity increment defined in accordance with that LOF aligned attitude provider; e.g. if the LOF
+        aligned attitude provider was constructed using LOFType.VNC the velocity increment should be provided in VNC
+        coordinates.
+    
+        The norm through which the delta-V maps to the mass consumption is chosen via the enum
+        :class:`~org.orekit.forces.maneuvers.Control3DVectorCostType`. Default is Euclidean.
+    
+        Beware that the triggering event detector must behave properly both before and after maneuver. If for example a node
+        detector is used to trigger an inclination maneuver and the maneuver change the orbit to an equatorial one, the node
+        detector will fail just after the maneuver, being unable to find a node on an equatorial orbit! This is a real case that
+        has been encountered during validation ...
     
         Since:
-            13.0
+            12.0
     
         Also see:
-            :class:`~org.orekit.forces.maneuvers.ImpulseProvider`, :class:`~org.orekit.forces.maneuvers.FieldImpulseManeuver`
+            :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`, :class:`~org.orekit.forces.maneuvers.ImpulseManeuver`
     """
-    def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldImpulseProvider__T]) -> None: ...
-    def getImpulse(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldImpulseProvider__T], boolean: bool) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldImpulseProvider__T]: ...
-    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldImpulseProvider__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldImpulseProvider__T]) -> None: ...
-    _of_0__T = typing.TypeVar('_of_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _of_1__T = typing.TypeVar('_of_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _of_2__T = typing.TypeVar('_of_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    @staticmethod
-    def of(field: org.hipparchus.Field[_of_0__T], vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> 'FieldImpulseProvider'[_of_0__T]:
-        """
-            Get a provider returning a given vector for forward propagation and its opposite for backward.
-        
-            Parameters:
-                forwardImpulse (:class:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): forward impulse vector
-                field (:class:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): field
-        
-            Returns:
-                constant provider
-        
-        """
-        ...
+    def __init__(self, d: _FieldImpulseManeuver__D, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldImpulseManeuver__T], t: _FieldImpulseManeuver__T): ...
     @typing.overload
-    @staticmethod
-    def of(fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_of_1__T]) -> 'FieldImpulseProvider'[_of_1__T]:
+    def __init__(self, d: _FieldImpulseManeuver__D, attitudeProvider: org.orekit.attitudes.AttitudeProvider, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldImpulseManeuver__T], t: _FieldImpulseManeuver__T): ...
+    @typing.overload
+    def __init__(self, d: _FieldImpulseManeuver__D, attitudeProvider: org.orekit.attitudes.AttitudeProvider, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldImpulseManeuver__T], t: _FieldImpulseManeuver__T, control3DVectorCostType: Control3DVectorCostType): ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldImpulseManeuver__T]) -> _FieldImpulseManeuver__T: ...
+    def getAttitudeOverride(self) -> org.orekit.attitudes.AttitudeProvider:
         """
-            Get a provider returning a given vector for forward propagation and its opposite for backward.
-        
-            Parameters:
-                forwardImpulse (:class:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> forwardImpulse): forward impulse vector
+            Get the Attitude Provider to use during maneuver.
         
             Returns:
-                constant provider
-        
-            Get a provider from a non-Field version.
-        
-            Parameters:
-                impulseProvider (:class:`~org.orekit.forces.maneuvers.ImpulseProvider`): impulse provider
-        
-            Returns:
-                provider
+                the attitude provider
         
         
         """
         ...
-    @typing.overload
-    @staticmethod
-    def of(impulseProvider: typing.Union['ImpulseProvider', typing.Callable]) -> 'FieldImpulseProvider'[_of_2__T]: ...
+    def getControl3DVectorCostType(self) -> Control3DVectorCostType:
+        """
+            Get the control vector's cost type.
+        
+            Returns:
+                control cost type
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def getDeltaVSat(self) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldImpulseManeuver__T]: ...
+    def getIsp(self) -> _FieldImpulseManeuver__T:
+        """
+            Get the specific impulse.
+        
+            Returns:
+                specific impulse
+        
+        
+        """
+        ...
+    def getTrigger(self) -> org.orekit.propagation.events.FieldEventDetector[_FieldImpulseManeuver__T]: ...
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldImpulseManeuver__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldImpulseManeuver__T]) -> None: ...
 
-class ImpulseProvider:
+class ImpulseManeuver(org.orekit.propagation.events.AbstractDetector['ImpulseManeuver']):
     """
-    public interface ImpulseProvider
+    public class ImpulseManeuver extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.forces.maneuvers.ImpulseManeuver`>
     
-        Interface providing velocity increment vectors to impulsive maneuvers.
+        Impulse maneuver model.
     
-        Since:
-            13.0
+        This class implements an impulse maneuver as a discrete event that can be provided to any
+        :class:`~org.orekit.propagation.Propagator`.
+    
+        The maneuver is triggered when an underlying event generates a
+        :meth:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is` event,
+        in which case this class will generate a
+        :meth:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is` event
+        (the stop event from the underlying object is therefore filtered out). In the simple cases, the underlying event
+        detector may be a basic :class:`~org.orekit.propagation.events.DateDetector`, but it can also be a more elaborate
+        :class:`~org.orekit.propagation.events.ApsideDetector` for apogee maneuvers for example.
+    
+        The maneuver is defined by a single velocity increment. If no AttitudeProvider is given, the current attitude of the
+        spacecraft, defined by the current spacecraft state, will be used as the :class:`~org.orekit.attitudes.AttitudeProvider`
+        so the velocity increment should be given in the same pseudoinertial frame as the
+        :class:`~org.orekit.propagation.SpacecraftState` used to construct the propagator that will handle the maneuver. If an
+        AttitudeProvider is given, the velocity increment given should be defined appropriately in consideration of that
+        provider. So, a typical case for tangential maneuvers is to provide a :class:`~org.orekit.attitudes.LofOffset` attitude
+        provider along with a velocity increment defined in accordance with that LOF aligned attitude provider; e.g. if the LOF
+        aligned attitude provider was constructed using LOFType.VNC the velocity increment should be provided in VNC
+        coordinates.
+    
+        The norm through which the delta-V maps to the mass consumption is chosen via the enum
+        :class:`~org.orekit.forces.maneuvers.Control3DVectorCostType`. Default is Euclidean.
+    
+        Beware that the triggering event detector must behave properly both before and after maneuver. If for example a node
+        detector is used to trigger an inclination maneuver and the maneuver change the orbit to an equatorial one, the node
+        detector will fail just after the maneuver, being unable to find a node on an equatorial orbit! This is a real case that
+        has been encountered during validation ...
     
         Also see:
-            :class:`~org.orekit.forces.maneuvers.ImpulseManeuver`
+            :meth:`~org.orekit.propagation.Propagator.addEventDetector`
     """
-    def finish(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
+    @typing.overload
+    def __init__(self, eventDetector: org.orekit.propagation.events.EventDetector, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
+    @typing.overload
+    def __init__(self, eventDetector: org.orekit.propagation.events.EventDetector, attitudeProvider: org.orekit.attitudes.AttitudeProvider, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
+    @typing.overload
+    def __init__(self, eventDetector: org.orekit.propagation.events.EventDetector, attitudeProvider: org.orekit.attitudes.AttitudeProvider, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, control3DVectorCostType: Control3DVectorCostType): ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
-            Method called at end of propagation.
+            Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
+            the integrator will need to find its roots to locate the events.
         
             Parameters:
-                finalState (:class:`~org.orekit.propagation.SpacecraftState`): state at end of propagation
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                value of the switching function
         
         
         """
         ...
-    def getImpulse(self, spacecraftState: org.orekit.propagation.SpacecraftState, boolean: bool) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def getAttitudeOverride(self) -> org.orekit.attitudes.AttitudeProvider:
         """
-            Method returning the impulse to be applied.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): state before the maneuver is applied if :code:`isForward` is true, after otherwise
-                isForward (boolean): flag on propagation direction
+            Get the Attitude Provider to use during maneuver.
         
             Returns:
-                impulse in satellite's frame
+                the attitude provider
+        
+        
+        """
+        ...
+    def getControl3DVectorCostType(self) -> Control3DVectorCostType:
+        """
+            Get the control vector's cost type.
+        
+            Returns:
+                control cost type
+        
+            Since:
+                12.0
+        
+        
+        """
+        ...
+    def getDeltaVSat(self) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+        """
+            Get the velocity increment in satellite frame.
+        
+            Returns:
+                velocity increment in satellite frame
+        
+        
+        """
+        ...
+    def getIsp(self) -> float:
+        """
+            Get the specific impulse.
+        
+            Returns:
+                specific impulse
+        
+        
+        """
+        ...
+    def getTrigger(self) -> org.orekit.propagation.events.EventDetector:
+        """
+            Get the triggering event.
+        
+            Returns:
+                triggering event
         
         
         """
         ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Method called at start of propagation.
+            Initialize event handler at the start of a propagation.
+        
+            This method is called once at the start of the propagation. It may be used by the event handler to initialize some
+            internal data if needed.
+        
+            The default implementation does nothing
+        
+            This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
+            method it should call :code:`super.init(s0, t)`.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.init` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.init` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
         
             Parameters:
-                initialState (:class:`~org.orekit.propagation.SpacecraftState`): state at start of propagation
-                targetDate (:class:`~org.orekit.time.AbsoluteDate`): target end date
-        
-        
-        """
-        ...
-    @staticmethod
-    def of(vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D) -> 'ImpulseProvider':
-        """
-            Get a provider returning a given vector for forward propagation and its opposite for backward. The attitude comes from
-            the state directly.
-        
-            Parameters:
-                forwardImpulse (:class:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): forward impulse vector
-        
-            Returns:
-                constant provider
+                s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
+                t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
         
         
         """
@@ -286,19 +358,20 @@ class Maneuver(org.orekit.forces.ForceModel):
         :class:`~org.orekit.forces.maneuvers.FieldImpulseManeuver`). It contains: - An attitude override, this is the attitude
         used during the maneuver, it can be different from the one used for propagation; - A maneuver triggers object from the
         trigger sub-package. It defines the triggers used to start and stop the maneuvers (dates or events for example). - A
-        propulsion model from sub-package propulsion. It defines the thrust or ΔV, isp, flow rate etc. Both the propulsion
-        model and the maneuver triggers can contain parameter drivers (for estimation), as well as the attitude override if set.
-        The convention here is the following: drivers from propulsion model first, then maneuver triggers and if any the
-        attitude override when calling the method :meth:`~org.orekit.forces.maneuvers.Maneuver.getParametersDrivers`
+        propulsion model from sub-package propulsion. It defines the thrust or ΔV, isp, flow rate etc.. Both the propulsion
+        model and the maneuver triggers can contain parameter drivers (for estimation). The convention here is that the
+        propulsion model drivers are given before the maneuver triggers when calling the method
+        :meth:`~org.orekit.forces.maneuvers.Maneuver.getParametersDrivers`
     
         Since:
             10.2
     """
-    def __init__(self, attitudeRotationModel: org.orekit.attitudes.AttitudeRotationModel, maneuverTriggers: org.orekit.forces.maneuvers.trigger.ManeuverTriggers, propulsionModel: org.orekit.forces.maneuvers.propulsion.PropulsionModel): ...
+    def __init__(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider, maneuverTriggers: org.orekit.forces.maneuvers.trigger.ManeuverTriggers, propulsionModel: org.orekit.forces.maneuvers.propulsion.PropulsionModel): ...
     _acceleration_0__T = typing.TypeVar('_acceleration_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def acceleration(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_acceleration_0__T], tArray: typing.Union[typing.List[_acceleration_0__T], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.FieldVector3D[_acceleration_0__T]:
         """
+            Description copied from interface: :meth:`~org.orekit.forces.ForceModel.acceleration`
             Compute acceleration.
         
             Specified by:
@@ -317,6 +390,7 @@ class Maneuver(org.orekit.forces.ForceModel):
     @typing.overload
     def acceleration(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
+            Description copied from interface: :meth:`~org.orekit.forces.ForceModel.acceleration`
             Compute acceleration.
         
             Specified by:
@@ -372,21 +446,18 @@ class Maneuver(org.orekit.forces.ForceModel):
                 :meth:`~org.orekit.forces.ForceModel.dependsOnPositionOnly` in interface :class:`~org.orekit.forces.ForceModel`
         
             Returns:
-                true if force model depends on position only, false if it depends on mass or velocity, either directly or due to a
-                dependency on attitude
+                true if force model depends on position only, false if it depends on velocity, either directly or due to a dependency on
+                attitude
         
         
         """
         ...
-    def getAttitudeOverride(self) -> org.orekit.attitudes.AttitudeRotationModel:
+    def getAttitudeOverride(self) -> org.orekit.attitudes.AttitudeProvider:
         """
             Get the attitude override used for the maneuver.
         
             Returns:
                 the attitude override
-        
-            Since:
-                13.0
         
         
         """
@@ -450,42 +521,6 @@ class Maneuver(org.orekit.forces.ForceModel):
         
             Returns:
                 maneuver triggers' parameters
-        
-        
-        """
-        ...
-    _getMassDerivative_1__T = typing.TypeVar('_getMassDerivative_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def getMassDerivative(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
-        """
-            Compute the mass rate. Zero by default.
-        
-            Specified by:
-                :meth:`~org.orekit.forces.ForceModel.getMassDerivative` in interface :class:`~org.orekit.forces.ForceModel`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): current state information: date, kinematics, attitude
-                parameters (double[]): values of the force model parameters at state date
-        
-            Returns:
-                mass rate (kg/s)
-        
-        """
-        ...
-    @typing.overload
-    def getMassDerivative(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_getMassDerivative_1__T], tArray: typing.Union[typing.List[_getMassDerivative_1__T], jpype.JArray]) -> _getMassDerivative_1__T:
-        """
-            Compute the mass rate. Zero by default.
-        
-            Specified by:
-                :meth:`~org.orekit.forces.ForceModel.getMassDerivative` in interface :class:`~org.orekit.forces.ForceModel`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): current state information: date, kinematics, attitude
-                parameters (T[]): values of the force model parameters at state date
-        
-            Returns:
-                mass rate (kg/s)
         
         
         """
@@ -725,6 +760,81 @@ class SmallManeuverAnalyticalModel(org.orekit.propagation.analytical.AdapterProp
             Returns:
                 mass after maneuver
         
+        
+        """
+        ...
+
+class ConfigurableLowThrustManeuver(Maneuver):
+    """
+    public class ConfigurableLowThrustManeuver extends :class:`~org.orekit.forces.maneuvers.Maneuver`
+    
+        This class implements a configurable low thrust maneuver.
+    
+        The maneuver is composed of succession of a burn interval. Burn intervals are defined by two detectors. See
+        :class:`~org.orekit.forces.maneuvers.trigger.StartStopEventsTrigger` for more details on the detectors. The attitude and
+        the thrust direction are provided by an instance of ThrustDirectionProvider See
+        :class:`~org.orekit.forces.maneuvers.propulsion.ThrustDirectionAndAttitudeProvider` for more details on thrust direction
+        and attitude.
+    
+        Since:
+            10.2
+    """
+    def __init__(self, thrustDirectionAndAttitudeProvider: org.orekit.forces.maneuvers.propulsion.ThrustDirectionAndAttitudeProvider, maneuverTriggers: org.orekit.forces.maneuvers.trigger.ManeuverTriggers, double: float, double2: float): ...
+    @typing.overload
+    def getIsp(self) -> float:
+        """
+            Get the specific impulse.
+        
+            Returns:
+                specific impulse (s). Will throw an exception if the Thrust driver has several values driven
+        
+        
+        """
+        ...
+    @typing.overload
+    def getIsp(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+        """
+            Get the specific impulse.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): at which the ISP wants to be known
+        
+            Returns:
+                specific impulse (s).
+        
+        """
+        ...
+    def getThrustDirectionProvider(self) -> org.orekit.forces.maneuvers.propulsion.ThrustDirectionAndAttitudeProvider:
+        """
+            Getter on Thrust direction and spacecraft attitude provided by an external object.
+        
+            Returns:
+                internal field
+        
+        
+        """
+        ...
+    @typing.overload
+    def getThrustMagnitude(self) -> float:
+        """
+            Get the thrust magnitude.
+        
+            Returns:
+                thrust force (N). Will throw an exception if the Thrust driver has several values driven
+        
+        
+        """
+        ...
+    @typing.overload
+    def getThrustMagnitude(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
+        """
+            Get the thrust magnitude.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): at which the Thrust wants to be known
+        
+            Returns:
+                thrust force (N).
         
         """
         ...
@@ -970,268 +1080,15 @@ class ConstantThrustManeuver(Maneuver):
     @typing.overload
     def isFiring(self, absoluteDate: org.orekit.time.AbsoluteDate) -> bool: ...
 
-_FieldImpulseManeuver__T = typing.TypeVar('_FieldImpulseManeuver__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldImpulseManeuver(AbstractImpulseManeuver, org.orekit.propagation.events.FieldDetectorModifier[_FieldImpulseManeuver__T], typing.Generic[_FieldImpulseManeuver__T]):
-    """
-    public class FieldImpulseManeuver<T extends :class:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.forces.maneuvers.AbstractImpulseManeuver` implements :class:`~org.orekit.propagation.events.FieldDetectorModifier`<T>
-    
-        Impulse maneuver model for propagators working with Fields.
-    
-        This class implements an impulse maneuver as a discrete event that can be provided to any
-        :class:`~org.orekit.propagation.FieldPropagator` and mirrors the standard version
-        :class:`~org.orekit.forces.maneuvers.ImpulseManeuver`.
-    
-        The maneuver is executed when an underlying is triggered, in which case this class will generate a
-        :meth:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is` event.
-        By default, the detection settings are those of the trigger. In the simple cases, the underlying event detector may be a
-        basic :class:`~org.orekit.propagation.events.FieldDateDetector`, but it can also be a more elaborate
-        :class:`~org.orekit.propagation.events.FieldApsideDetector` for apogee maneuvers for example.
-    
-        The maneuver velocity increment is defined via :class:`~org.orekit.forces.maneuvers.FieldImpulseProvider`. If no
-        AttitudeProvider is given, the current attitude of the spacecraft, defined by the current spacecraft state, will be used
-        as the :class:`~org.orekit.attitudes.AttitudeProvider` so the velocity increment should be given in the same
-        pseudoinertial frame as the :class:`~org.orekit.propagation.FieldSpacecraftState` used to construct the propagator that
-        will handle the maneuver. If an AttitudeProvider is given, the velocity increment given should be defined appropriately
-        in consideration of that provider. So, a typical case for tangential maneuvers is to provide a
-        :class:`~org.orekit.attitudes.LofOffset` attitude provider along with a velocity increment defined in accordance with
-        that LOF aligned attitude provider; e.g. if the LOF aligned attitude provider was constructed using LOFType.VNC the
-        velocity increment should be provided in VNC coordinates.
-    
-        The norm through which the delta-V maps to the mass consumption is chosen via the enum
-        :class:`~org.orekit.forces.maneuvers.Control3DVectorCostType`. Default is Euclidean.
-    
-        Beware that the triggering event detector must behave properly both before and after maneuver. If for example a node
-        detector is used to trigger an inclination maneuver and the maneuver change the orbit to an equatorial one, the node
-        detector will fail just after the maneuver, being unable to find a node on an equatorial orbit! This is a real case that
-        has been encountered during validation ...
-    
-        Since:
-            12.0
-    
-        Also see:
-            :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`, :class:`~org.orekit.forces.maneuvers.ImpulseManeuver`
-    """
-    @typing.overload
-    def __init__(self, fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldImpulseManeuver__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldImpulseManeuver__T], t: _FieldImpulseManeuver__T): ...
-    @typing.overload
-    def __init__(self, fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldImpulseManeuver__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldImpulseManeuver__T], t: _FieldImpulseManeuver__T): ...
-    @typing.overload
-    def __init__(self, fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldImpulseManeuver__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_FieldImpulseManeuver__T], t: _FieldImpulseManeuver__T, control3DVectorCostType: Control3DVectorCostType): ...
-    @typing.overload
-    def __init__(self, fieldEventDetector: org.orekit.propagation.events.FieldEventDetector[_FieldImpulseManeuver__T], attitudeProvider: org.orekit.attitudes.AttitudeProvider, fieldImpulseProvider: typing.Union[FieldImpulseProvider[_FieldImpulseManeuver__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.geometry.euclidean.threed.FieldVector3D[org.hipparchus.CalculusFieldElement]]], t: _FieldImpulseManeuver__T, control3DVectorCostType: Control3DVectorCostType): ...
-    def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldImpulseManeuver__T]) -> None: ...
-    def getDetectionSettings(self) -> org.orekit.propagation.events.FieldEventDetectionSettings[_FieldImpulseManeuver__T]: ...
-    def getDetector(self) -> org.orekit.propagation.events.FieldEventDetector[_FieldImpulseManeuver__T]: ...
-    def getFieldImpulseProvider(self) -> FieldImpulseProvider[_FieldImpulseManeuver__T]: ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.FieldEventHandler[_FieldImpulseManeuver__T]: ...
-    def getIsp(self) -> _FieldImpulseManeuver__T:
-        """
-            Get the specific impulse.
-        
-            Returns:
-                specific impulse
-        
-        
-        """
-        ...
-    def getTrigger(self) -> org.orekit.propagation.events.FieldEventDetector[_FieldImpulseManeuver__T]: ...
-    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldImpulseManeuver__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldImpulseManeuver__T]) -> None: ...
-    def withDetectionSettings(self, fieldEventDetectionSettings: org.orekit.propagation.events.FieldEventDetectionSettings[_FieldImpulseManeuver__T]) -> 'FieldImpulseManeuver'[_FieldImpulseManeuver__T]: ...
-
-class ImpulseManeuver(AbstractImpulseManeuver, org.orekit.propagation.events.DetectorModifier):
-    """
-    public class ImpulseManeuver extends :class:`~org.orekit.forces.maneuvers.AbstractImpulseManeuver` implements :class:`~org.orekit.propagation.events.DetectorModifier`
-    
-        Impulse maneuver model.
-    
-        This class implements an impulse maneuver as a discrete event that can be provided to any
-        :class:`~org.orekit.propagation.Propagator`.
-    
-        The maneuver is executed when an underlying is triggered, in which case this class will generate a
-        :meth:`~org.orekit.forces.maneuvers.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is` event.
-        By default, the detection settings are those of the trigger. In the simple cases, the underlying event detector may be a
-        basic :class:`~org.orekit.propagation.events.DateDetector`, but it can also be a more elaborate
-        :class:`~org.orekit.propagation.events.ApsideDetector` for apogee maneuvers for example.
-    
-        The maneuver velocity increment is defined via :class:`~org.orekit.forces.maneuvers.ImpulseProvider`. If no
-        AttitudeProvider is given, the current attitude of the spacecraft, defined by the current spacecraft state, will be used
-        as the :class:`~org.orekit.attitudes.AttitudeProvider` so the velocity increment should be given in the same
-        pseudoinertial frame as the :class:`~org.orekit.propagation.SpacecraftState` used to construct the propagator that will
-        handle the maneuver. If an AttitudeProvider is given, the velocity increment given should be defined appropriately in
-        consideration of that provider. So, a typical case for tangential maneuvers is to provide a
-        :class:`~org.orekit.attitudes.LofOffset` attitude provider along with a velocity increment defined in accordance with
-        that LOF aligned attitude provider; e.g. if the LOF aligned attitude provider was constructed using LOFType.VNC the
-        velocity increment should be provided in VNC coordinates.
-    
-        The norm through which the delta-V maps to the mass consumption is chosen via the enum
-        :class:`~org.orekit.forces.maneuvers.Control3DVectorCostType`. Default is Euclidean.
-    
-        Beware that the triggering event detector must behave properly both before and after maneuver. If for example a node
-        detector is used to trigger an inclination maneuver and the maneuver change the orbit to an equatorial one, the node
-        detector will fail just after the maneuver, being unable to find a node on an equatorial orbit! This is a real case that
-        has been encountered during validation ...
-    
-        Also see:
-            :meth:`~org.orekit.propagation.Propagator.addEventDetector`
-    """
-    @typing.overload
-    def __init__(self, eventDetector: org.orekit.propagation.events.EventDetector, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
-    @typing.overload
-    def __init__(self, eventDetector: org.orekit.propagation.events.EventDetector, attitudeProvider: org.orekit.attitudes.AttitudeProvider, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float): ...
-    @typing.overload
-    def __init__(self, eventDetector: org.orekit.propagation.events.EventDetector, attitudeProvider: org.orekit.attitudes.AttitudeProvider, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, double: float, control3DVectorCostType: Control3DVectorCostType): ...
-    @typing.overload
-    def __init__(self, eventDetector: org.orekit.propagation.events.EventDetector, attitudeProvider: org.orekit.attitudes.AttitudeProvider, impulseProvider: typing.Union[ImpulseProvider, typing.Callable], double: float, control3DVectorCostType: Control3DVectorCostType): ...
-    def finish(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
-        """
-            This method finalizes the event detector's job.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.finish` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.finish` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): state at propagation end
-        
-        
-        """
-        ...
-    def getDetectionSettings(self) -> org.orekit.propagation.events.EventDetectionSettings:
-        """
-            Getter for the settings.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getDetectionSettings` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.getDetectionSettings` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                detection settings
-        
-        
-        """
-        ...
-    def getDetector(self) -> org.orekit.propagation.events.EventDetector:
-        """
-            Get the wrapped detector.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getDetector` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Returns:
-                wrapped detector
-        
-        
-        """
-        ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.EventHandler:
-        """
-            Get the handler.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getHandler` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.getHandler` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                event handler to call at event occurrences
-        
-        
-        """
-        ...
-    def getImpulseProvider(self) -> ImpulseProvider:
-        """
-            Getter for the impulse provider.
-        
-            Returns:
-                impulse provider
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
-    def getIsp(self) -> float:
-        """
-            Get the specific impulse.
-        
-            Returns:
-                specific impulse
-        
-        
-        """
-        ...
-    def getTrigger(self) -> org.orekit.propagation.events.EventDetector:
-        """
-            Get the triggering event.
-        
-            Returns:
-                triggering event
-        
-        
-        """
-        ...
-    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Initialize event detector at the start of a propagation.
-        
-            This method is called once at the start of the propagation. It may be used by the event handler to initialize some
-            internal data if needed.
-        
-            The default implementation initializes the handler.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.init` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.init` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Parameters:
-                s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
-                t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
-        
-        
-        """
-        ...
-    def withDetectionSettings(self, eventDetectionSettings: org.orekit.propagation.events.EventDetectionSettings) -> 'ImpulseManeuver':
-        """
-            Creates a copy with different event detection settings.
-        
-            Parameters:
-                eventDetectionSettings (:class:`~org.orekit.propagation.events.EventDetectionSettings`): new detection settings
-        
-            Returns:
-                a new detector with same properties except for the detection settings
-        
-        
-        """
-        ...
-
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.forces.maneuvers")``.
 
-    AbstractImpulseManeuver: typing.Type[AbstractImpulseManeuver]
+    ConfigurableLowThrustManeuver: typing.Type[ConfigurableLowThrustManeuver]
     ConstantThrustManeuver: typing.Type[ConstantThrustManeuver]
     Control3DVectorCostType: typing.Type[Control3DVectorCostType]
     FieldImpulseManeuver: typing.Type[FieldImpulseManeuver]
-    FieldImpulseProvider: typing.Type[FieldImpulseProvider]
     ImpulseManeuver: typing.Type[ImpulseManeuver]
-    ImpulseProvider: typing.Type[ImpulseProvider]
     Maneuver: typing.Type[Maneuver]
     SmallManeuverAnalyticalModel: typing.Type[SmallManeuverAnalyticalModel]
     jacobians: org.orekit.forces.maneuvers.jacobians.__module_protocol__

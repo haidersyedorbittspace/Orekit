@@ -29,6 +29,49 @@ import typing
 
 
 
+class AdaptableInterval:
+    """
+    :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface AdaptableInterval
+    
+        This interface represents an event checking interval that depends on state.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :class:`~org.orekit.propagation.events.EventDetector`
+    """
+    def currentInterval(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Get the current value of maximal time interval between events handler checks.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
+        
+            Returns:
+                current value of maximal time interval between events handler checks
+        
+        
+        """
+        ...
+    @staticmethod
+    def of(double: float) -> 'AdaptableInterval':
+        """
+            Method creating a constant interval provider.
+        
+            Parameters:
+                constantInterval (double): value of constant interval
+        
+            Returns:
+                adaptable interval ready to be added to an event detector
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
+
 class EnablingPredicate:
     """
     public interface EnablingPredicate
@@ -38,23 +81,6 @@ class EnablingPredicate:
         Since:
             7.1
     """
-    @staticmethod
-    def andCombine(*enablingPredicate: typing.Union['EnablingPredicate', typing.Callable]) -> 'EnablingPredicate':
-        """
-            Method combining predicated based on the AND logic operator.
-        
-            Parameters:
-                enablingPredicates (:class:`~org.orekit.propagation.events.EnablingPredicate`...): predicates
-        
-            Returns:
-                combined predicate
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
     def eventIsEnabled(self, spacecraftState: org.orekit.propagation.SpacecraftState, eventDetector: 'EventDetector', double: float) -> bool:
         """
             Compute an event enabling function of state.
@@ -66,23 +92,6 @@ class EnablingPredicate:
         
             Returns:
                 true if the event is enabled (i.e. it can be triggered), false if it should be ignored
-        
-        
-        """
-        ...
-    @staticmethod
-    def orCombine(*enablingPredicate: typing.Union['EnablingPredicate', typing.Callable]) -> 'EnablingPredicate':
-        """
-            Method combining predicated based on the OR logic operator.
-        
-            Parameters:
-                enablingPredicates (:class:`~org.orekit.propagation.events.EnablingPredicate`...): predicates
-        
-            Returns:
-                combined predicate
-        
-            Since:
-                13.1
         
         
         """
@@ -100,9 +109,9 @@ class EventDetectionSettings:
         Also see:
             :class:`~org.orekit.propagation.events.EventDetector`
     """
-    DEFAULT_MAX_CHECK: typing.ClassVar[float] = ...
+    DEFAULT_MAXCHECK: typing.ClassVar[float] = ...
     """
-    public static final double DEFAULT_MAX_CHECK
+    public static final double DEFAULT_MAXCHECK
     
         Default maximum checking interval (s).
     
@@ -136,7 +145,7 @@ class EventDetectionSettings:
     @typing.overload
     def __init__(self, double: float, double2: float, int: int): ...
     @typing.overload
-    def __init__(self, adaptableInterval: typing.Union[org.orekit.propagation.events.intervals.AdaptableInterval, typing.Callable], double: float, int: int): ...
+    def __init__(self, adaptableInterval: typing.Union[AdaptableInterval, typing.Callable], double: float, int: int): ...
     @staticmethod
     def getDefaultEventDetectionSettings() -> 'EventDetectionSettings':
         """
@@ -148,7 +157,7 @@ class EventDetectionSettings:
         
         """
         ...
-    def getMaxCheckInterval(self) -> org.orekit.propagation.events.intervals.AdaptableInterval:
+    def getMaxCheckInterval(self) -> AdaptableInterval:
         """
             Getter for adaptable interval.
         
@@ -174,54 +183,6 @@ class EventDetectionSettings:
         
             Returns:
                 threshold
-        
-        
-        """
-        ...
-    def withMaxCheckInterval(self, adaptableInterval: typing.Union[org.orekit.propagation.events.intervals.AdaptableInterval, typing.Callable]) -> 'EventDetectionSettings':
-        """
-            Builds a new instance with a new max. check interval.
-        
-            Parameters:
-                newMaxCheckInterval (:class:`~org.orekit.propagation.events.intervals.AdaptableInterval`): new max. check.
-        
-            Returns:
-                new object
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
-    def withMaxIter(self, int: int) -> 'EventDetectionSettings':
-        """
-            Builds a new instance with a new max. iteration count.
-        
-            Parameters:
-                newMaxIterationCount (int): new max iteration count.
-        
-            Returns:
-                new object
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
-    def withThreshold(self, double: float) -> 'EventDetectionSettings':
-        """
-            Builds a new instance with a new threshold value.
-        
-            Parameters:
-                newThreshold (double): detection threshold in seconds
-        
-            Returns:
-                new object
-        
-            Since:
-                13.0
         
         
         """
@@ -260,20 +221,6 @@ class EventDetector:
         (logging it, performing some processing, ignore it ...). The return value of the method will be used by the propagator
         to stop or resume propagation, possibly changing the state vector.
     """
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
     def finish(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             This method finalizes the event detector's job.
@@ -327,7 +274,7 @@ class EventDetector:
         
         """
         ...
-    def getMaxCheckInterval(self) -> org.orekit.propagation.events.intervals.AdaptableInterval:
+    def getMaxCheckInterval(self) -> AdaptableInterval:
         """
             Get maximal time interval between switching function checks.
         
@@ -359,32 +306,16 @@ class EventDetector:
         ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Initialize event detector at the start of a propagation.
+            Initialize event handler at the start of a propagation.
         
             This method is called once at the start of the propagation. It may be used by the event handler to initialize some
             internal data if needed.
         
-            The default implementation initializes the handler.
+            The default implementation does nothing
         
             Parameters:
                 s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
                 t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
-        
-        
-        """
-        ...
-    def reset(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Reset the event detector during propagation when the state is modified by an event or an additional data provider.
-        
-            The default implementation does nothing.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
-                target (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
-        
-            Since:
-                13.0
         
         
         """
@@ -413,44 +344,10 @@ class EventDetectorsProvider:
     
     
     """
-    def getDateDetector(self, *timeStamped: typing.Union[org.orekit.time.TimeStamped, typing.Callable]) -> 'DateDetector':
-        """
-            Method building dates' detector.
-        
-            Parameters:
-                timeStampeds (:class:`~org.orekit.time.TimeStamped`...): dates to detect
-        
-            Returns:
-                dates detector
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     @typing.overload
     def getEventDetectors(self) -> java.util.stream.Stream[EventDetector]: ...
     @typing.overload
     def getEventDetectors(self, list: java.util.List[org.orekit.utils.ParameterDriver]) -> java.util.stream.Stream[EventDetector]: ...
-    _getFieldDateDetector__T = typing.TypeVar('_getFieldDateDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    def getFieldDateDetector(self, field: org.hipparchus.Field[_getFieldDateDetector__T], *timeStamped: typing.Union[org.orekit.time.TimeStamped, typing.Callable]) -> 'FieldDateDetector'[_getFieldDateDetector__T]:
-        """
-            Method building dates' detector.
-        
-            Parameters:
-                field (:class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field
-                timeStampeds (:class:`~org.orekit.time.TimeStamped`...): dates to detect
-        
-            Returns:
-                dates detector
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     _getFieldEventDetectors_0__T = typing.TypeVar('_getFieldEventDetectors_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getFieldEventDetectors_1__T = typing.TypeVar('_getFieldEventDetectors_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -635,9 +532,41 @@ class EventsLogger:
     class LoggedEvent(org.orekit.time.TimeStamped):
         def getDate(self) -> org.orekit.time.AbsoluteDate: ...
         def getEventDetector(self) -> EventDetector: ...
-        def getResetState(self) -> org.orekit.propagation.SpacecraftState: ...
         def getState(self) -> org.orekit.propagation.SpacecraftState: ...
         def isIncreasing(self) -> bool: ...
+
+_FieldAdaptableInterval__T = typing.TypeVar('_FieldAdaptableInterval__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldAdaptableInterval(typing.Generic[_FieldAdaptableInterval__T]):
+    """
+    :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.FunctionalInterface?is` public interface FieldAdaptableInterval<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>>
+    
+        This interface represents an event checking interval that depends on state.
+    
+        Since:
+            12.0
+    
+        Also see:
+            :class:`~org.orekit.propagation.events.FieldEventDetector`
+    """
+    def currentInterval(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdaptableInterval__T]) -> float: ...
+    _of__T = typing.TypeVar('_of__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @staticmethod
+    def of(double: float) -> 'FieldAdaptableInterval'[_of__T]:
+        """
+            Method creating a constant interval provider.
+        
+            Parameters:
+                constantInterval (double): value of constant interval
+        
+            Returns:
+                adaptable interval ready to be added to an event detector
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
 
 _FieldEnablingPredicate__T = typing.TypeVar('_FieldEnablingPredicate__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEnablingPredicate(typing.Generic[_FieldEnablingPredicate__T]):
@@ -649,13 +578,7 @@ class FieldEnablingPredicate(typing.Generic[_FieldEnablingPredicate__T]):
         Since:
             12.0
     """
-    _andCombine__T = typing.TypeVar('_andCombine__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def andCombine(*fieldEnablingPredicate: typing.Union['FieldEnablingPredicate'[_andCombine__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], 'FieldEventDetector'[org.hipparchus.CalculusFieldElement], _andCombine__T], bool]]) -> 'FieldEnablingPredicate'[_andCombine__T]: ...
     def eventIsEnabled(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEnablingPredicate__T], fieldEventDetector: 'FieldEventDetector'[_FieldEnablingPredicate__T], t: _FieldEnablingPredicate__T) -> bool: ...
-    _orCombine__T = typing.TypeVar('_orCombine__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def orCombine(*fieldEnablingPredicate: typing.Union['FieldEnablingPredicate'[_orCombine__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], 'FieldEventDetector'[org.hipparchus.CalculusFieldElement], _orCombine__T], bool]]) -> 'FieldEnablingPredicate'[_orCombine__T]: ...
 
 _FieldEventDetectionSettings__T = typing.TypeVar('_FieldEventDetectionSettings__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEventDetectionSettings(typing.Generic[_FieldEventDetectionSettings__T]):
@@ -671,9 +594,9 @@ class FieldEventDetectionSettings(typing.Generic[_FieldEventDetectionSettings__T
             :class:`~org.orekit.propagation.events.EventDetectionSettings`,
             :class:`~org.orekit.propagation.events.FieldEventDetector`
     """
-    DEFAULT_MAX_CHECK: typing.ClassVar[float] = ...
+    DEFAULT_MAXCHECK: typing.ClassVar[float] = ...
     """
-    public static final double DEFAULT_MAX_CHECK
+    public static final double DEFAULT_MAXCHECK
     
         Default maximum checking interval (s).
     
@@ -709,26 +632,8 @@ class FieldEventDetectionSettings(typing.Generic[_FieldEventDetectionSettings__T
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldEventDetectionSettings__T], eventDetectionSettings: EventDetectionSettings): ...
     @typing.overload
-    def __init__(self, fieldAdaptableInterval: typing.Union[org.orekit.propagation.events.intervals.FieldAdaptableInterval[_FieldEventDetectionSettings__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], bool], float]], t: _FieldEventDetectionSettings__T, int: int): ...
-    _getDefaultEventDetectionSettings__T = typing.TypeVar('_getDefaultEventDetectionSettings__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @staticmethod
-    def getDefaultEventDetectionSettings(field: org.hipparchus.Field[_getDefaultEventDetectionSettings__T]) -> 'FieldEventDetectionSettings'[_getDefaultEventDetectionSettings__T]:
-        """
-            Returns default settings for event detections.
-        
-            Parameters:
-                field (:class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.Field?is`<T> field): field
-        
-            Returns:
-                default settings
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
-    def getMaxCheckInterval(self) -> org.orekit.propagation.events.intervals.FieldAdaptableInterval[_FieldEventDetectionSettings__T]: ...
+    def __init__(self, fieldAdaptableInterval: typing.Union[FieldAdaptableInterval[_FieldEventDetectionSettings__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement]], float]], t: _FieldEventDetectionSettings__T, int: int): ...
+    def getMaxCheckInterval(self) -> FieldAdaptableInterval[_FieldEventDetectionSettings__T]: ...
     def getMaxIterationCount(self) -> int:
         """
             Getter for max iter.
@@ -759,9 +664,6 @@ class FieldEventDetectionSettings(typing.Generic[_FieldEventDetectionSettings__T
         
         """
         ...
-    def withMaxCheckInterval(self, fieldAdaptableInterval: typing.Union[org.orekit.propagation.events.intervals.FieldAdaptableInterval[_FieldEventDetectionSettings__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], bool], float]]) -> 'FieldEventDetectionSettings'[_FieldEventDetectionSettings__T]: ...
-    def withMaxIter(self, int: int) -> 'FieldEventDetectionSettings'[_FieldEventDetectionSettings__T]: ...
-    def withThreshold(self, t: _FieldEventDetectionSettings__T) -> 'FieldEventDetectionSettings'[_FieldEventDetectionSettings__T]: ...
 
 _FieldEventDetector__T = typing.TypeVar('_FieldEventDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldEventDetector(typing.Generic[_FieldEventDetector__T]):
@@ -797,25 +699,11 @@ class FieldEventDetector(typing.Generic[_FieldEventDetector__T]):
         with the event (logging it, performing some processing, ignore it ...). The return value of the method will be used by
         the propagator to stop or resume propagation, possibly changing the state vector.
     """
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
     def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventDetector__T]) -> None: ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventDetector__T]) -> _FieldEventDetector__T: ...
     def getDetectionSettings(self) -> FieldEventDetectionSettings[_FieldEventDetector__T]: ...
     def getHandler(self) -> org.orekit.propagation.events.handlers.FieldEventHandler[_FieldEventDetector__T]: ...
-    def getMaxCheckInterval(self) -> org.orekit.propagation.events.intervals.FieldAdaptableInterval[_FieldEventDetector__T]: ...
+    def getMaxCheckInterval(self) -> FieldAdaptableInterval[_FieldEventDetector__T]: ...
     def getMaxIterationCount(self) -> int:
         """
             Get maximal number of iterations in the event time search.
@@ -837,7 +725,6 @@ class FieldEventDetector(typing.Generic[_FieldEventDetector__T]):
         """
         ...
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventDetector__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventDetector__T]) -> None: ...
-    def reset(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventDetector__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventDetector__T]) -> None: ...
 
 _FieldEventState__EventOccurrence__T = typing.TypeVar('_FieldEventState__EventOccurrence__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 _FieldEventState__D = typing.TypeVar('_FieldEventState__D', bound=FieldEventDetector)  # <D>
@@ -919,12 +806,12 @@ class FieldEventsLogger(typing.Generic[_FieldEventsLogger__T]):
         """
         ...
     def getLoggedEvents(self) -> java.util.List['FieldEventsLogger.FieldLoggedEvent'[_FieldEventsLogger__T]]: ...
-    def monitorDetector(self, fieldEventDetector: FieldEventDetector[_FieldEventsLogger__T]) -> FieldEventDetector[_FieldEventsLogger__T]: ...
+    def monitorDetector(self, fieldEventDetector: FieldEventDetector[_FieldEventsLogger__T]) -> 'FieldAbstractDetector'['FieldEventsLogger.FieldLoggingWrapper', _FieldEventsLogger__T]: ...
     class FieldLoggedEvent(typing.Generic[_FieldEventsLogger__FieldLoggedEvent__T]):
         def getEventDetector(self) -> FieldEventDetector[_FieldEventsLogger__FieldLoggedEvent__T]: ...
-        def getResetState(self) -> org.orekit.propagation.FieldSpacecraftState[_FieldEventsLogger__FieldLoggedEvent__T]: ...
         def getState(self) -> org.orekit.propagation.FieldSpacecraftState[_FieldEventsLogger__FieldLoggedEvent__T]: ...
         def isIncreasing(self) -> bool: ...
+    class FieldLoggingWrapper: ...
 
 class FilterType(java.lang.Enum['FilterType']):
     """
@@ -1066,9 +953,9 @@ class AbstractDetector(EventDetector, typing.Generic[_AbstractDetector__T]):
         Also see:
             :meth:`~org.orekit.propagation.Propagator.addEventDetector`
     """
-    DEFAULT_MAX_CHECK: typing.ClassVar[float] = ...
+    DEFAULT_MAXCHECK: typing.ClassVar[float] = ...
     """
-    public static final double DEFAULT_MAX_CHECK
+    public static final double DEFAULT_MAXCHECK
     
         Default maximum checking interval (s).
     
@@ -1099,24 +986,6 @@ class AbstractDetector(EventDetector, typing.Generic[_AbstractDetector__T]):
     
     
     """
-    @staticmethod
-    def checkIfForward(spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> bool:
-        """
-            Check if propagation is forward or not.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): initial state
-                targetDate (:class:`~org.orekit.time.AbsoluteDate`): target propagation date
-        
-            Returns:
-                forward flag
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def getDetectionSettings(self) -> EventDetectionSettings:
         """
             Getter for the settings.
@@ -1145,14 +1014,56 @@ class AbstractDetector(EventDetector, typing.Generic[_AbstractDetector__T]):
         
         """
         ...
+    def getMaxCheckInterval(self) -> AdaptableInterval:
+        """
+            Get maximal time interval between switching function checks.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.getMaxCheckInterval` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Returns:
+                maximal time interval (s) between switching function checks
+        
+        
+        """
+        ...
+    def getMaxIterationCount(self) -> int:
+        """
+            Get maximal number of iterations in the event time search.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.getMaxIterationCount` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Returns:
+                maximal number of iterations in the event time search
+        
+        
+        """
+        ...
+    def getThreshold(self) -> float:
+        """
+            Get the convergence threshold in the event time search.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.getThreshold` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Returns:
+                convergence threshold (s)
+        
+        
+        """
+        ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Initialize event detector at the start of a propagation.
+            Initialize event handler at the start of a propagation.
         
             This method is called once at the start of the propagation. It may be used by the event handler to initialize some
             internal data if needed.
         
-            The default implementation initializes the handler.
+            The default implementation does nothing
         
             This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
             method it should call :code:`super.init(s0, t)`.
@@ -1238,7 +1149,7 @@ class AbstractDetector(EventDetector, typing.Generic[_AbstractDetector__T]):
             This will override a maximum checking interval if it has been configured previously.
         
             Parameters:
-                newMaxCheck (:class:`~org.orekit.propagation.events.intervals.AdaptableInterval`): maximum checking interval (s)
+                newMaxCheck (:class:`~org.orekit.propagation.events.AdaptableInterval`): maximum checking interval (s)
         
             Returns:
                 a new detector with updated configuration (the instance is not changed)
@@ -1250,7 +1161,7 @@ class AbstractDetector(EventDetector, typing.Generic[_AbstractDetector__T]):
         """
         ...
     @typing.overload
-    def withMaxCheck(self, adaptableInterval: typing.Union[org.orekit.propagation.events.intervals.AdaptableInterval, typing.Callable]) -> _AbstractDetector__T: ...
+    def withMaxCheck(self, adaptableInterval: typing.Union[AdaptableInterval, typing.Callable]) -> _AbstractDetector__T: ...
     def withMaxIter(self, int: int) -> _AbstractDetector__T:
         """
             Set up the maximum number of iterations in the event time search.
@@ -1288,34 +1199,20 @@ class AbstractDetector(EventDetector, typing.Generic[_AbstractDetector__T]):
         """
         ...
 
-class DetectorModifier(EventDetector):
+class AdapterDetector(EventDetector):
     """
-    public interface DetectorModifier extends :class:`~org.orekit.propagation.events.EventDetector`
+    public class AdapterDetector extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.EventDetector`
     
-        Base class for modifying an existing detector.
+        Base class for adapting an existing detector.
     
         This class is intended to be a base class for changing behaviour of a wrapped existing detector. This base class
         delegates all its methods to the wrapped detector. Classes extending it can therefore override only the methods they
         want to change.
     
         Since:
-            13.0
+            9.3
     """
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.dependsOnTimeOnly` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
+    def __init__(self, eventDetector: EventDetector): ...
     def finish(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
             This method finalizes the event detector's job.
@@ -1386,14 +1283,56 @@ class DetectorModifier(EventDetector):
         
         """
         ...
+    def getMaxCheckInterval(self) -> AdaptableInterval:
+        """
+            Get maximal time interval between switching function checks.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.getMaxCheckInterval` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Returns:
+                maximal time interval (s) between switching function checks
+        
+        
+        """
+        ...
+    def getMaxIterationCount(self) -> int:
+        """
+            Get maximal number of iterations in the event time search.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.getMaxIterationCount` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Returns:
+                maximal number of iterations in the event time search
+        
+        
+        """
+        ...
+    def getThreshold(self) -> float:
+        """
+            Get the convergence threshold in the event time search.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.getThreshold` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Returns:
+                convergence threshold (s)
+        
+        
+        """
+        ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Initialize event detector at the start of a propagation.
+            Initialize event handler at the start of a propagation.
         
             This method is called once at the start of the propagation. It may be used by the event handler to initialize some
             internal data if needed.
         
-            The default implementation initializes the handler.
+            The default implementation does nothing
         
             Specified by:
                 :meth:`~org.orekit.propagation.events.EventDetector.init` in
@@ -1406,207 +1345,6 @@ class DetectorModifier(EventDetector):
         
         """
         ...
-    def reset(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Reset the event detector during propagation when the state is modified by an event or an additional data provider.
-        
-            The default implementation does nothing.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.reset` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
-                target (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
-        
-        
-        """
-        ...
-
-_EventSlopeFilter__T = typing.TypeVar('_EventSlopeFilter__T', bound=EventDetector)  # <T>
-class EventSlopeFilter(EventDetector, typing.Generic[_EventSlopeFilter__T]):
-    """
-    public class EventSlopeFilter<T extends :class:`~org.orekit.propagation.events.EventDetector`> extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.EventDetector`
-    
-        Wrapper used to detect only increasing or decreasing events.
-    
-        This class is heavily based on the class EventFilter from the Hipparchus library. The changes performed consist in
-        replacing raw types (double and double arrays) with space dynamics types (:class:`~org.orekit.time.AbsoluteDate`,
-        :class:`~org.orekit.propagation.SpacecraftState`).
-    
-        General :class:`~org.orekit.propagation.events.EventDetector` are defined implicitly by a
-        :meth:`~org.orekit.propagation.events.EventDetector.g` crossing zero. This function needs to be continuous in the event
-        neighborhood, and its sign must remain consistent between events. This implies that during an orbit propagation, events
-        triggered are alternately events for which the function increases from negative to positive values, and events for which
-        the function decreases from positive to negative values.
-    
-        Sometimes, users are only interested in one type of event (say increasing events for example) and not in the other type.
-        In these cases, looking precisely for all events location and triggering events that will later be ignored is a waste of
-        computing time.
-    
-        Users can wrap a regular :class:`~org.orekit.propagation.events.EventDetector` in an instance of this class and provide
-        this wrapping instance to a :class:`~org.orekit.propagation.Propagator` in order to avoid wasting time looking for
-        uninteresting events. The wrapper will intercept the calls to the :meth:`~org.orekit.propagation.events.EventDetector.g`
-        and to the :meth:`~org.orekit.propagation.events.handlers.EventHandler.eventOccurred` method in order to ignore
-        uninteresting events. The wrapped regular :class:`~org.orekit.propagation.events.EventDetector` will then see only the
-        interesting events, i.e. either only :code:`increasing` events or only :code:`decreasing` events. The number of calls to
-        the :meth:`~org.orekit.propagation.events.EventDetector.g` will also be reduced.
-    
-        Also see:
-            :class:`~org.orekit.propagation.events.EventEnablingPredicateFilter`
-    """
-    @typing.overload
-    def __init__(self, eventDetectionSettings: EventDetectionSettings, t: _EventSlopeFilter__T, filterType: FilterType): ...
-    @typing.overload
-    def __init__(self, t: _EventSlopeFilter__T, filterType: FilterType): ...
-    def finish(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
-        """
-            This method finalizes the event detector's job.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.finish` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): state at propagation end
-        
-        
-        """
-        ...
-    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
-        """
-            Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
-            the integrator will need to find its roots to locate the events.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.g` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
-        
-            Returns:
-                value of the switching function
-        
-        
-        """
-        ...
-    def getDetectionSettings(self) -> EventDetectionSettings:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.EventDetector.getDetectionSettings`
-            Getter for the settings.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.getDetectionSettings` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                detection settings
-        
-        
-        """
-        ...
-    def getDetector(self) -> _EventSlopeFilter__T:
-        """
-            Get the wrapped raw detector.
-        
-            Returns:
-                the wrapped raw detector
-        
-            Since:
-                11.1
-        
-        
-        """
-        ...
-    def getFilter(self) -> FilterType:
-        """
-            Deprecated.
-            since 13.0 (use getFilterType)
-            Get filter type.
-        
-            Returns:
-                filter type
-        
-        
-        """
-        ...
-    def getFilterType(self) -> FilterType:
-        """
-            Get filter type.
-        
-            Returns:
-                filter type
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.EventHandler:
-        """
-            Get the handler.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.getHandler` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                event handler to call at event occurrences
-        
-        
-        """
-        ...
-    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Initialize event detector at the start of a propagation.
-        
-            This method is called once at the start of the propagation. It may be used by the event handler to initialize some
-            internal data if needed.
-        
-            The default implementation initializes the handler.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.init` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Parameters:
-                s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
-                t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
-        
-        
-        """
-        ...
-    def isForward(self) -> bool:
-        """
-            Check if the current propagation is forward or backward.
-        
-            Returns:
-                true if the current propagation is forward
-        
-        
-        """
-        ...
-    def reset(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Reset the event detector during propagation when the state is modified by an event or an additional data provider.
-        
-            The default implementation does nothing.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.reset` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
-                target (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
-        
-        
-        """
-        ...
-    def withDetectionSettings(self, eventDetectionSettings: EventDetectionSettings) -> 'EventSlopeFilter'[_EventSlopeFilter__T]: ...
 
 _FieldAbstractDetector__D = typing.TypeVar('_FieldAbstractDetector__D', bound='FieldAbstractDetector')  # <D>
 _FieldAbstractDetector__T = typing.TypeVar('_FieldAbstractDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -1619,9 +1357,9 @@ class FieldAbstractDetector(FieldEventDetector[_FieldAbstractDetector__T], typin
         Also see:
             :meth:`~org.orekit.propagation.Propagator.addEventDetector`
     """
-    DEFAULT_MAX_CHECK: typing.ClassVar[float] = ...
+    DEFAULT_MAXCHECK: typing.ClassVar[float] = ...
     """
-    public static final double DEFAULT_MAX_CHECK
+    public static final double DEFAULT_MAXCHECK
     
         Default maximum checking interval (s).
     
@@ -1652,27 +1390,37 @@ class FieldAbstractDetector(FieldEventDetector[_FieldAbstractDetector__T], typin
     
     
     """
-    _checkIfForward__W = typing.TypeVar('_checkIfForward__W', bound=org.hipparchus.CalculusFieldElement)  # <W>
-    @staticmethod
-    def checkIfForward(fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_checkIfForward__W], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_checkIfForward__W]) -> bool:
+    def getDetectionSettings(self) -> FieldEventDetectionSettings[_FieldAbstractDetector__T]: ...
+    def getHandler(self) -> org.orekit.propagation.events.handlers.FieldEventHandler[_FieldAbstractDetector__T]: ...
+    def getMaxCheckInterval(self) -> FieldAdaptableInterval[_FieldAbstractDetector__T]: ...
+    def getMaxIterationCount(self) -> int:
         """
-            Check if propagation is forward or not.
+            Get maximal number of iterations in the event time search.
         
-            Parameters:
-                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<W> state): initial state
-                targetDate (:class:`~org.orekit.time.FieldAbsoluteDate`<W> targetDate): target propagation date
+            Specified by:
+                :meth:`~org.orekit.propagation.events.FieldEventDetector.getMaxIterationCount` in
+                interface :class:`~org.orekit.propagation.events.FieldEventDetector`
         
             Returns:
-                forward flag
-        
-            Since:
-                13.0
+                maximal number of iterations in the event time search
         
         
         """
         ...
-    def getDetectionSettings(self) -> FieldEventDetectionSettings[_FieldAbstractDetector__T]: ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.FieldEventHandler[_FieldAbstractDetector__T]: ...
+    def getThreshold(self) -> _FieldAbstractDetector__T:
+        """
+            Get the convergence threshold in the event time search.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.FieldEventDetector.getThreshold` in
+                interface :class:`~org.orekit.propagation.events.FieldEventDetector`
+        
+            Returns:
+                convergence threshold (s)
+        
+        
+        """
+        ...
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAbstractDetector__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbstractDetector__T]) -> None: ...
     def isForward(self) -> bool:
         """
@@ -1705,14 +1453,14 @@ class FieldAbstractDetector(FieldEventDetector[_FieldAbstractDetector__T], typin
             Since:
                 12.0
         
-        public :class:`~org.orekit.propagation.events.FieldAbstractDetector` withMaxCheck (:class:`~org.orekit.propagation.events.intervals.FieldAdaptableInterval`<:class:`~org.orekit.propagation.events.FieldAbstractDetector`> newMaxCheck)
+        public :class:`~org.orekit.propagation.events.FieldAbstractDetector` withMaxCheck (:class:`~org.orekit.propagation.events.FieldAdaptableInterval`<:class:`~org.orekit.propagation.events.FieldAbstractDetector`> newMaxCheck)
         
             Set up the maximum checking interval.
         
             This will override a maximum checking interval if it has been configured previously.
         
             Parameters:
-                newMaxCheck (:class:`~org.orekit.propagation.events.intervals.FieldAdaptableInterval`<:class:`~org.orekit.propagation.events.FieldAbstractDetector`> newMaxCheck): maximum checking interval (s)
+                newMaxCheck (:class:`~org.orekit.propagation.events.FieldAdaptableInterval`<:class:`~org.orekit.propagation.events.FieldAbstractDetector`> newMaxCheck): maximum checking interval (s)
         
             Returns:
                 a new detector with updated configuration (the instance is not changed)
@@ -1724,7 +1472,7 @@ class FieldAbstractDetector(FieldEventDetector[_FieldAbstractDetector__T], typin
         """
         ...
     @typing.overload
-    def withMaxCheck(self, fieldAdaptableInterval: typing.Union[org.orekit.propagation.events.intervals.FieldAdaptableInterval[_FieldAbstractDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], bool], float]]) -> _FieldAbstractDetector__D: ...
+    def withMaxCheck(self, fieldAdaptableInterval: typing.Union[FieldAdaptableInterval[_FieldAbstractDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement]], float]]) -> _FieldAbstractDetector__D: ...
     def withMaxIter(self, int: int) -> _FieldAbstractDetector__D:
         """
             Set up the maximum number of iterations in the event time search.
@@ -1762,152 +1510,11 @@ class FieldAbstractDetector(FieldEventDetector[_FieldAbstractDetector__T], typin
         """
         ...
 
-_FieldDetectorModifier__T = typing.TypeVar('_FieldDetectorModifier__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldDetectorModifier(FieldEventDetector[_FieldDetectorModifier__T], typing.Generic[_FieldDetectorModifier__T]):
+_FieldAdapterDetector__T = typing.TypeVar('_FieldAdapterDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldAdapterDetector(FieldEventDetector[_FieldAdapterDetector__T], typing.Generic[_FieldAdapterDetector__T]):
     """
-    public interface FieldDetectorModifier<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldEventDetector`<T>
+    public class FieldAdapterDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.FieldEventDetector`<T>
     
-        Base class for modifying an existing getDetector().
-    
-        This class is intended to be a base class for changing behaviour of a wrapped existing getDetector(). This base class
-        delegates all its methods to the wrapped getDetector(). Classes extending it can therefore override only the methods
-        they want to change.
-    
-        Since:
-            13.0
-    """
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.FieldEventDetector.dependsOnTimeOnly` in
-                interface :class:`~org.orekit.propagation.events.FieldEventDetector`
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
-    def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldDetectorModifier__T]) -> None: ...
-    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldDetectorModifier__T]) -> _FieldDetectorModifier__T: ...
-    def getDetectionSettings(self) -> FieldEventDetectionSettings[_FieldDetectorModifier__T]: ...
-    def getDetector(self) -> FieldEventDetector[_FieldDetectorModifier__T]: ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.FieldEventHandler[_FieldDetectorModifier__T]: ...
-    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldDetectorModifier__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldDetectorModifier__T]) -> None: ...
-    def reset(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldDetectorModifier__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldDetectorModifier__T]) -> None: ...
-
-_FieldEventSlopeFilter__D = typing.TypeVar('_FieldEventSlopeFilter__D', bound=FieldEventDetector)  # <D>
-_FieldEventSlopeFilter__T = typing.TypeVar('_FieldEventSlopeFilter__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldEventSlopeFilter(FieldEventDetector[_FieldEventSlopeFilter__T], typing.Generic[_FieldEventSlopeFilter__D, _FieldEventSlopeFilter__T]):
-    """
-    public class FieldEventSlopeFilter<D extends :class:`~org.orekit.propagation.events.FieldEventDetector`<T>, T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.FieldEventDetector`<T>
-    
-        Wrapper used to detect only increasing or decreasing events.
-    
-        This class is heavily based on the class EventFilter from the Hipparchus library. The changes performed consist in
-        replacing raw types (double and double arrays) with space dynamics types (:class:`~org.orekit.time.FieldAbsoluteDate`,
-        :class:`~org.orekit.propagation.FieldSpacecraftState`).
-    
-        General :class:`~org.orekit.propagation.events.FieldEventDetector` are defined implicitly by a
-        :meth:`~org.orekit.propagation.events.FieldEventDetector.g` crossing zero. This function needs to be continuous in the
-        event neighborhood, and its sign must remain consistent between events. This implies that during an orbit propagation,
-        events triggered are alternately events for which the function increases from negative to positive values, and events
-        for which the function decreases from positive to negative values.
-    
-        Sometimes, users are only interested in one type of event (say increasing events for example) and not in the other type.
-        In these cases, looking precisely for all events location and triggering events that will later be ignored is a waste of
-        computing time.
-    
-        Users can wrap a regular :class:`~org.orekit.propagation.events.FieldEventDetector` in an instance of this class and
-        provide this wrapping instance to a :class:`~org.orekit.propagation.FieldPropagator` in order to avoid wasting time
-        looking for uninteresting events. The wrapper will intercept the calls to the
-        :meth:`~org.orekit.propagation.events.FieldEventDetector.g` and to the
-        :meth:`~org.orekit.propagation.events.handlers.FieldEventHandler.eventOccurred` method in order to ignore uninteresting
-        events. The wrapped regular :class:`~org.orekit.propagation.events.FieldEventDetector` will then see only the
-        interesting events, i.e. either only :code:`increasing` events or only :code:`decreasing` events. The number of calls to
-        the :meth:`~org.orekit.propagation.events.FieldEventDetector.g` will also be reduced.
-    
-        Also see:
-            :class:`~org.orekit.propagation.events.FieldEventEnablingPredicateFilter`
-    """
-    @typing.overload
-    def __init__(self, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldEventSlopeFilter__T], d: _FieldEventSlopeFilter__D, filterType: FilterType): ...
-    @typing.overload
-    def __init__(self, d: _FieldEventSlopeFilter__D, filterType: FilterType): ...
-    def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventSlopeFilter__T]) -> None: ...
-    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventSlopeFilter__T]) -> _FieldEventSlopeFilter__T: ...
-    def getDetectionSettings(self) -> FieldEventDetectionSettings[_FieldEventSlopeFilter__T]: ...
-    def getDetector(self) -> _FieldEventSlopeFilter__D:
-        """
-            Get the wrapped raw detector.
-        
-            Returns:
-                the wrapped raw detector
-        
-        
-        """
-        ...
-    def getFilterType(self) -> FilterType:
-        """
-            Get filter type.
-        
-            Returns:
-                filter type
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.FieldEventHandler[_FieldEventSlopeFilter__T]: ...
-    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventSlopeFilter__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventSlopeFilter__T]) -> None: ...
-    def isForward(self) -> bool:
-        """
-            Check if the current propagation is forward or backward.
-        
-            Returns:
-                true if the current propagation is forward
-        
-        
-        """
-        ...
-    def reset(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventSlopeFilter__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventSlopeFilter__T]) -> None: ...
-    def withDetectionSettings(self, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldEventSlopeFilter__T]) -> 'FieldEventSlopeFilter'[_FieldEventSlopeFilter__D, _FieldEventSlopeFilter__T]: ...
-
-_AbstractTopocentricDetector__T = typing.TypeVar('_AbstractTopocentricDetector__T', bound=AbstractDetector)  # <T>
-class AbstractTopocentricDetector(AbstractDetector[_AbstractTopocentricDetector__T], typing.Generic[_AbstractTopocentricDetector__T]):
-    """
-    public abstract class AbstractTopocentricDetector<T extends :class:`~org.orekit.propagation.events.AbstractDetector`<T>> extends :class:`~org.orekit.propagation.events.AbstractDetector`<T>
-    
-        Abstract class for detectors using a topocentric frame.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :class:`~org.orekit.frames.TopocentricFrame`
-    """
-    def getTopocentricFrame(self) -> org.orekit.frames.TopocentricFrame:
-        """
-            Getter for the topocentric frame.
-        
-            Returns:
-                frame
-        
-        
-        """
-        ...
-
-class AdapterDetector(DetectorModifier):
-    """
-    :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class AdapterDetector extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.DetectorModifier`
-    
-        Deprecated.
-        since 13.0. Use :class:`~org.orekit.propagation.events.DetectorModifier` instead.
         Base class for adapting an existing detector.
     
         This class is intended to be a base class for changing behaviour of a wrapped existing detector. This base class
@@ -1915,24 +1522,44 @@ class AdapterDetector(DetectorModifier):
         want to change.
     
         Since:
-            9.3
+            12.0
     """
-    def __init__(self, eventDetector: EventDetector): ...
-    def getDetector(self) -> EventDetector:
+    def __init__(self, fieldEventDetector: FieldEventDetector[_FieldAdapterDetector__T]): ...
+    def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdapterDetector__T]) -> None: ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdapterDetector__T]) -> _FieldAdapterDetector__T: ...
+    def getDetectionSettings(self) -> FieldEventDetectionSettings[_FieldAdapterDetector__T]: ...
+    def getDetector(self) -> FieldEventDetector[_FieldAdapterDetector__T]: ...
+    def getHandler(self) -> org.orekit.propagation.events.handlers.FieldEventHandler[_FieldAdapterDetector__T]: ...
+    def getMaxCheckInterval(self) -> FieldAdaptableInterval[_FieldAdapterDetector__T]: ...
+    def getMaxIterationCount(self) -> int:
         """
-            Deprecated.
-            Get the wrapped detector.
+            Get maximal number of iterations in the event time search.
         
             Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getDetector` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
+                :meth:`~org.orekit.propagation.events.FieldEventDetector.getMaxIterationCount` in
+                interface :class:`~org.orekit.propagation.events.FieldEventDetector`
         
             Returns:
-                wrapped detector
+                maximal number of iterations in the event time search
         
         
         """
         ...
+    def getThreshold(self) -> _FieldAdapterDetector__T:
+        """
+            Get the convergence threshold in the event time search.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.FieldEventDetector.getThreshold` in
+                interface :class:`~org.orekit.propagation.events.FieldEventDetector`
+        
+            Returns:
+                convergence threshold (s)
+        
+        
+        """
+        ...
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAdapterDetector__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAdapterDetector__T]) -> None: ...
 
 class AlignmentDetector(AbstractDetector['AlignmentDetector']):
     """
@@ -1959,8 +1586,6 @@ class AlignmentDetector(AbstractDetector['AlignmentDetector']):
     def __init__(self, double: float, orbit: org.orekit.orbits.Orbit, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double2: float): ...
     @typing.overload
     def __init__(self, orbit: org.orekit.orbits.Orbit, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float): ...
-    @typing.overload
-    def __init__(self, eventDetectionSettings: EventDetectionSettings, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Compute the value of the switching function. This function measures the difference between the alignment angle and the
@@ -2076,13 +1701,6 @@ class AngularSeparationDetector(AbstractDetector['AngularSeparationDetector']):
     
         Also see:
             :meth:`~org.orekit.propagation.Propagator.addEventDetector`
-    """
-    DEFAULT_SETTINGS: typing.ClassVar[EventDetectionSettings] = ...
-    """
-    public static final :class:`~org.orekit.propagation.events.EventDetectionSettings` DEFAULT_SETTINGS
-    
-        Default detection settings.
-    
     """
     def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], pVCoordinatesProvider2: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
@@ -2242,7 +1860,7 @@ class ApsideDetector(AbstractDetector['ApsideDetector']):
     @typing.overload
     def __init__(self, orbit: org.orekit.orbits.Orbit): ...
     @typing.overload
-    def __init__(self, eventDetectionSettings: EventDetectionSettings, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable]): ...
+    def __init__(self, adaptableInterval: typing.Union[AdaptableInterval, typing.Callable], double: float, int: int, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable]): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Compute the value of the switching function. This function computes the dot product of the 2 vectors :
@@ -2496,29 +2114,6 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
     @typing.overload
     @staticmethod
     def andCombine(*eventDetector: EventDetector) -> 'BooleanDetector': ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.EventDetector.dependsOnTimeOnly`
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
-    def finish(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.EventDetector.finish`
-            This method finalizes the event detector's job.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): state at propagation end
-        
-        
-        """
-        ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Description copied from interface: :meth:`~org.orekit.propagation.events.EventDetector.g`
@@ -2538,12 +2133,12 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Description copied from class: :meth:`~org.orekit.propagation.events.AbstractDetector.init`
-            Initialize event detector at the start of a propagation.
+            Initialize event handler at the start of a propagation.
         
             This method is called once at the start of the propagation. It may be used by the event handler to initialize some
             internal data if needed.
         
-            The default implementation initializes the handler.
+            The default implementation does nothing
         
             This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
             method it should call :code:`super.init(s0, t)`.
@@ -2579,7 +2174,7 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
                 detector (:class:`~org.orekit.propagation.events.EventDetector`): to negate.
         
             Returns:
-                a new event detector whose g function is the same magnitude but opposite sign of :code:`detector`.
+                an new event detector whose g function is the same magnitude but opposite sign of :code:`detector`.
         
             Also see:
                 :meth:`~org.orekit.propagation.events.BooleanDetector.andCombine`,
@@ -2649,20 +2244,6 @@ class BooleanDetector(AbstractDetector['BooleanDetector']):
     @typing.overload
     @staticmethod
     def orCombine(*eventDetector: EventDetector) -> 'BooleanDetector': ...
-    def reset(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.EventDetector.reset`
-            Reset the event detector during propagation when the state is modified by an event or an additional data provider.
-        
-            The default implementation does nothing.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
-                target (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
-        
-        
-        """
-        ...
 
 class CylindricalShadowEclipseDetector(AbstractDetector['CylindricalShadowEclipseDetector']):
     """
@@ -2679,6 +2260,8 @@ class CylindricalShadowEclipseDetector(AbstractDetector['CylindricalShadowEclips
         Also see:
             :class:`~org.orekit.propagation.events.EclipseDetector`
     """
+    @typing.overload
+    def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, adaptableInterval: typing.Union[AdaptableInterval, typing.Callable], double2: float, int: int, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable]): ...
     @typing.overload
     def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, eventDetectionSettings: EventDetectionSettings, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable]): ...
     @typing.overload
@@ -2774,30 +2357,8 @@ class DateDetector(AbstractDetector['DateDetector'], org.orekit.time.TimeStamped
     
     
     """
-    @typing.overload
-    def __init__(self, double: float, absoluteDate: org.orekit.time.AbsoluteDate): ...
-    @typing.overload
-    def __init__(self, double: float, *timeStamped: typing.Union[org.orekit.time.TimeStamped, typing.Callable]): ...
-    @typing.overload
-    def __init__(self, absoluteDate: org.orekit.time.AbsoluteDate): ...
-    @typing.overload
     def __init__(self, *timeStamped: typing.Union[org.orekit.time.TimeStamped, typing.Callable]): ...
     def addEventDate(self, absoluteDate: org.orekit.time.AbsoluteDate) -> None: ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.dependsOnTimeOnly` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Compute the value of the switching function. This function measures the difference between the current and the target
@@ -2830,16 +2391,6 @@ class DateDetector(AbstractDetector['DateDetector'], org.orekit.time.TimeStamped
         """
         ...
     def getDates(self) -> java.util.List[org.orekit.time.TimeStamped]: ...
-    def getMinGap(self) -> float:
-        """
-            Get the minimum gap between added dates.
-        
-            Returns:
-                the minimum gap between added dates (s)
-        
-        
-        """
-        ...
     def withMinGap(self, double: float) -> 'DateDetector':
         """
             Setup minimum gap between added dates.
@@ -2899,7 +2450,7 @@ class EclipseDetector(AbstractDetector['EclipseDetector']):
             :meth:`~org.orekit.propagation.Propagator.addEventDetector`
     """
     @typing.overload
-    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
+    def __init__(self, extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
     @typing.overload
     def __init__(self, occultationEngine: org.orekit.utils.OccultationEngine): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
@@ -3008,9 +2559,220 @@ class EclipseDetector(AbstractDetector['EclipseDetector']):
         """
         ...
 
-class EventEnablingPredicateFilter(DetectorModifier):
+class ElevationDetector(AbstractDetector['ElevationDetector']):
     """
-    public class EventEnablingPredicateFilter extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.DetectorModifier`
+    public class ElevationDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.ElevationDetector`>
+    
+        Finder for satellite raising/setting events that allows for the setting of azimuth and/or elevation bounds or a ground
+        azimuth/elevation mask input. Each calculation be configured to use atmospheric refraction as well.
+    
+        The default implementation behavior is to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation at raising and to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation at setting. This can be changed by calling
+        :meth:`~org.orekit.propagation.events.AbstractDetector.withHandler` after construction.
+    
+        Since:
+            6.1
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    @typing.overload
+    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    @typing.overload
+    def __init__(self, adaptableInterval: typing.Union[AdaptableInterval, typing.Callable], double: float, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Compute the value of the switching function. This function measures the difference between the current elevation (and
+            azimuth if necessary) and the reference mask or minimum value.
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                value of the switching function
+        
+        
+        """
+        ...
+    def getElevationMask(self) -> org.orekit.utils.ElevationMask:
+        """
+            Returns the currently configured elevation mask.
+        
+            Returns:
+                elevation mask (null if instance has been configured with
+                :meth:`~org.orekit.propagation.events.ElevationDetector.withConstantElevation`
+        
+            Also see:
+                :meth:`~org.orekit.propagation.events.ElevationDetector.withElevationMask`
+        
+        
+        """
+        ...
+    def getMinElevation(self) -> float:
+        """
+            Returns the currently configured minimum valid elevation value.
+        
+            Returns:
+                minimum elevation value (:code:`Double.NaN` if instance has been configured with
+                :meth:`~org.orekit.propagation.events.ElevationDetector.withElevationMask`
+        
+            Also see:
+                :meth:`~org.orekit.propagation.events.ElevationDetector.withConstantElevation`
+        
+        
+        """
+        ...
+    def getRefractionModel(self) -> org.orekit.models.AtmosphericRefractionModel:
+        """
+            Returns the currently configured refraction model.
+        
+            Returns:
+                refraction model
+        
+            Also see:
+                :meth:`~org.orekit.propagation.events.ElevationDetector.withRefraction`
+        
+        
+        """
+        ...
+    def getTopocentricFrame(self) -> org.orekit.frames.TopocentricFrame:
+        """
+            Returns the currently configured topocentric frame definitions.
+        
+            Returns:
+                topocentric frame definition
+        
+        
+        """
+        ...
+    def withConstantElevation(self, double: float) -> 'ElevationDetector':
+        """
+            Setup the minimum elevation for detection.
+        
+            This will override an elevation mask if it has been configured as such previously.
+        
+            Parameters:
+                newMinElevation (double): minimum elevation for visibility in radians (rad)
+        
+            Returns:
+                a new detector with updated configuration (the instance is not changed)
+        
+            Since:
+                6.1
+        
+            Also see:
+                :meth:`~org.orekit.propagation.events.ElevationDetector.getMinElevation`
+        
+        
+        """
+        ...
+    def withElevationMask(self, elevationMask: org.orekit.utils.ElevationMask) -> 'ElevationDetector':
+        """
+            Setup the elevation mask for detection using the passed in mask object.
+        
+            Parameters:
+                newElevationMask (:class:`~org.orekit.utils.ElevationMask`): elevation mask to use for the computation
+        
+            Returns:
+                a new detector with updated configuration (the instance is not changed)
+        
+            Since:
+                6.1
+        
+            Also see:
+                :meth:`~org.orekit.propagation.events.ElevationDetector.getElevationMask`
+        
+        
+        """
+        ...
+    def withRefraction(self, atmosphericRefractionModel: typing.Union[org.orekit.models.AtmosphericRefractionModel, typing.Callable]) -> 'ElevationDetector':
+        """
+            Setup the elevation detector to use an atmospheric refraction model in its calculations.
+        
+            To disable the refraction when copying an existing elevation detector, call this method with a null argument.
+        
+            Parameters:
+                newRefractionModel (:class:`~org.orekit.models.AtmosphericRefractionModel`): refraction model to use for the computation
+        
+            Returns:
+                a new detector with updated configuration (the instance is not changed)
+        
+            Since:
+                6.1
+        
+            Also see:
+                :meth:`~org.orekit.propagation.events.ElevationDetector.getRefractionModel`
+        
+        
+        """
+        ...
+
+class ElevationExtremumDetector(AbstractDetector['ElevationExtremumDetector']):
+    """
+    public class ElevationExtremumDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.ElevationExtremumDetector`>
+    
+        Detector for elevation extremum with respect to a ground point.
+    
+        This detector identifies when a spacecraft reaches its extremum elevation with respect to a ground point.
+    
+        As in most cases only the elevation maximum is needed and the minimum is often irrelevant, this detector is often
+        wrapped into an :class:`~org.orekit.propagation.events.EventSlopeFilter` configured with
+        :meth:`~org.orekit.propagation.events.FilterType.TRIGGER_ONLY_DECREASING_EVENTS` (i.e. when the elevation derivative
+        decreases from positive values to negative values, which correspond to a maximum). Setting up this filter saves some
+        computation time as the elevation minimum occurrences are not even looked at. It is however still often necessary to do
+        an additional filtering
+    
+        Since:
+            7.1
+    """
+    @typing.overload
+    def __init__(self, double: float, double2: float, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    @typing.overload
+    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Compute the value of the detection function.
+        
+            The value is the spacecraft elevation first time derivative.
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                spacecraft elevation first time derivative
+        
+        
+        """
+        ...
+    def getElevation(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Get the elevation value.
+        
+            Parameters:
+                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                spacecraft elevation
+        
+        
+        """
+        ...
+    def getTopocentricFrame(self) -> org.orekit.frames.TopocentricFrame:
+        """
+            Returns the topocentric frame centered on ground point.
+        
+            Returns:
+                topocentric frame centered on ground point
+        
+        
+        """
+        ...
+
+class EventEnablingPredicateFilter(AbstractDetector['EventEnablingPredicateFilter']):
+    """
+    public class EventEnablingPredicateFilter extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.EventEnablingPredicateFilter`>
     
         Wrapper used to detect events only when enabled by an external predicated function.
     
@@ -3038,41 +2800,11 @@ class EventEnablingPredicateFilter(DetectorModifier):
         Also see:
             :class:`~org.orekit.propagation.events.EventSlopeFilter`
     """
-    @typing.overload
-    def __init__(self, eventDetectionSettings: EventDetectionSettings, eventDetector: EventDetector, enablingPredicate: typing.Union[EnablingPredicate, typing.Callable]): ...
-    @typing.overload
     def __init__(self, eventDetector: EventDetector, enablingPredicate: typing.Union[EnablingPredicate, typing.Callable]): ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.dependsOnTimeOnly` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.dependsOnTimeOnly` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
             the integrator will need to find its roots to locate the events.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.g` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.g` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
@@ -3083,31 +2815,9 @@ class EventEnablingPredicateFilter(DetectorModifier):
         
         """
         ...
-    def getDetectionSettings(self) -> EventDetectionSettings:
-        """
-            Getter for the settings.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getDetectionSettings` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.getDetectionSettings` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                detection settings
-        
-        
-        """
-        ...
     def getDetector(self) -> EventDetector:
         """
             Get the wrapped raw detector.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getDetector` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
         
             Returns:
                 the wrapped raw detector
@@ -3118,53 +2828,25 @@ class EventEnablingPredicateFilter(DetectorModifier):
         
         """
         ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.EventHandler:
-        """
-            Get the handler.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getHandler` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.getHandler` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                event handler to call at event occurrences
-        
-        
-        """
-        ...
-    def getPredicate(self) -> EnablingPredicate:
-        """
-            Getter for the enabling predicate.
-        
-            Returns:
-                predicate
-        
-            Since:
-                13.1
-        
-        
-        """
-        ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Initialize event detector at the start of a propagation.
+            Initialize event handler at the start of a propagation.
         
             This method is called once at the start of the propagation. It may be used by the event handler to initialize some
             internal data if needed.
         
-            The default implementation initializes the handler.
+            The default implementation does nothing
         
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.init` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
+            This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
+            method it should call :code:`super.init(s0, t)`.
         
             Specified by:
                 :meth:`~org.orekit.propagation.events.EventDetector.init` in
                 interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.init` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
         
             Parameters:
                 s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
@@ -3173,54 +2855,10 @@ class EventEnablingPredicateFilter(DetectorModifier):
         
         """
         ...
-    def isForward(self) -> bool:
-        """
-            Check if the current propagation is forward or backward.
-        
-            Returns:
-                true if the current propagation is forward
-        
-        
-        """
-        ...
-    def reset(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
-        """
-            Reset the event detector during propagation when the state is modified by an event or an additional data provider.
-        
-            The default implementation does nothing.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.reset` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.reset` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): current state
-                target (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
-        
-        
-        """
-        ...
-    def withDetectionSettings(self, eventDetectionSettings: EventDetectionSettings) -> 'EventEnablingPredicateFilter':
-        """
-            Builds a new instance from the input detection settings.
-        
-            Parameters:
-                settings (:class:`~org.orekit.propagation.events.EventDetectionSettings`): event detection settings to be used
-        
-            Returns:
-                a new detector
-        
-        
-        """
-        ...
 
-class EventShifter(DetectorModifier):
+class EventShifter(AbstractDetector['EventShifter']):
     """
-    public class EventShifter extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.DetectorModifier`
+    public class EventShifter extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.EventShifter`>
     
         Wrapper shifting events occurrences times.
     
@@ -3235,22 +2873,11 @@ class EventShifter(DetectorModifier):
         Also see:
             :meth:`~org.orekit.propagation.Propagator.addEventDetector`, :class:`~org.orekit.propagation.events.EventDetector`
     """
-    @typing.overload
-    def __init__(self, eventDetectionSettings: EventDetectionSettings, eventDetector: EventDetector, boolean: bool, double: float, double2: float): ...
-    @typing.overload
     def __init__(self, eventDetector: EventDetector, boolean: bool, double: float, double2: float): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
             the integrator will need to find its roots to locate the events.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.g` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.g` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
@@ -3271,55 +2898,15 @@ class EventShifter(DetectorModifier):
         
         """
         ...
-    def getDetectionSettings(self) -> EventDetectionSettings:
-        """
-            Getter for the settings.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getDetectionSettings` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.getDetectionSettings` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                detection settings
-        
-        
-        """
-        ...
     def getDetector(self) -> EventDetector:
         """
             Get the detector for the raw unshifted event.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getDetector` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
         
             Returns:
                 the detector for the raw unshifted event
         
             Since:
                 11.1
-        
-        
-        """
-        ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.EventHandler:
-        """
-            Get the handler.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getHandler` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.getHandler` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
-        
-            Returns:
-                event handler to call at event occurrences
         
         
         """
@@ -3334,36 +2921,69 @@ class EventShifter(DetectorModifier):
         
         """
         ...
-    def withDetectionSettings(self, eventDetectionSettings: EventDetectionSettings) -> 'EventShifter':
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Builds a new instance from the input detection settings.
+            Initialize event handler at the start of a propagation.
+        
+            This method is called once at the start of the propagation. It may be used by the event handler to initialize some
+            internal data if needed.
+        
+            The default implementation does nothing
+        
+            This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
+            method it should call :code:`super.init(s0, t)`.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.init` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.init` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
         
             Parameters:
-                settings (:class:`~org.orekit.propagation.events.EventDetectionSettings`): event detection settings to be used
-        
-            Returns:
-                a new detector
+                s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
+                t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
         
         
         """
         ...
 
-class ExtremumAngularSeparationDetector(AbstractDetector['ExtremumAngularSeparationDetector']):
+_EventSlopeFilter__T = typing.TypeVar('_EventSlopeFilter__T', bound=EventDetector)  # <T>
+class EventSlopeFilter(AbstractDetector['EventSlopeFilter'[_EventSlopeFilter__T]], typing.Generic[_EventSlopeFilter__T]):
     """
-    public class ExtremumAngularSeparationDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.ExtremumAngularSeparationDetector`>
+    public class EventSlopeFilter<T extends :class:`~org.orekit.propagation.events.EventDetector`> extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.EventSlopeFilter`<T>>
     
-        Detector of local extrema with angular separation.
+        Wrapper used to detect only increasing or decreasing events.
     
-        Since:
-            13.1
+        This class is heavily based on the class EventFilter from the Hipparchus library. The changes performed consist in
+        replacing raw types (double and double arrays) with space dynamics types (:class:`~org.orekit.time.AbsoluteDate`,
+        :class:`~org.orekit.propagation.SpacecraftState`).
+    
+        General :class:`~org.orekit.propagation.events.EventDetector` are defined implicitly by a
+        :meth:`~org.orekit.propagation.events.EventDetector.g` crossing zero. This function needs to be continuous in the event
+        neighborhood, and its sign must remain consistent between events. This implies that during an orbit propagation, events
+        triggered are alternately events for which the function increases from negative to positive values, and events for which
+        the function decreases from positive to negative values.
+    
+        Sometimes, users are only interested in one type of event (say increasing events for example) and not in the other type.
+        In these cases, looking precisely for all events location and triggering events that will later be ignored is a waste of
+        computing time.
+    
+        Users can wrap a regular :class:`~org.orekit.propagation.events.EventDetector` in an instance of this class and provide
+        this wrapping instance to a :class:`~org.orekit.propagation.Propagator` in order to avoid wasting time looking for
+        uninteresting events. The wrapper will intercept the calls to the :meth:`~org.orekit.propagation.events.EventDetector.g`
+        and to the :meth:`~org.orekit.propagation.events.handlers.EventHandler.eventOccurred` method in order to ignore
+        uninteresting events. The wrapped regular :class:`~org.orekit.propagation.events.EventDetector` will then see only the
+        interesting events, i.e. either only :code:`increasing` events or only :code:`decreasing` events. The number of calls to
+        the :meth:`~org.orekit.propagation.events.EventDetector.g` will also be reduced.
     
         Also see:
-            :class:`~org.orekit.propagation.events.AngularSeparationDetector`
+            :class:`~org.orekit.propagation.events.EventEnablingPredicateFilter`
     """
-    def __init__(self, eventDetectionSettings: EventDetectionSettings, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable], extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], extendedPositionProvider2: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable]): ...
+    def __init__(self, t: _EventSlopeFilter__T, filterType: FilterType): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.EventDetector.g`
             Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
             the integrator will need to find its roots to locate the events.
         
@@ -3376,22 +2996,52 @@ class ExtremumAngularSeparationDetector(AbstractDetector['ExtremumAngularSeparat
         
         """
         ...
-    def getBeacon(self) -> org.orekit.utils.ExtendedPositionProvider:
+    def getDetector(self) -> _EventSlopeFilter__T:
         """
-            Get the beacon at the center of the proximity zone.
+            Get the wrapped raw detector.
         
             Returns:
-                beacon at the center of the proximity zone
+                the wrapped raw detector
+        
+            Since:
+                11.1
         
         
         """
         ...
-    def getObserver(self) -> org.orekit.utils.ExtendedPositionProvider:
+    def getFilter(self) -> FilterType:
         """
-            Get the observer for the spacecraft.
+            Get filter type.
         
             Returns:
-                observer for the spacecraft
+                filter type
+        
+        
+        """
+        ...
+    def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
+        """
+            Initialize event handler at the start of a propagation.
+        
+            This method is called once at the start of the propagation. It may be used by the event handler to initialize some
+            internal data if needed.
+        
+            The default implementation does nothing
+        
+            This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
+            method it should call :code:`super.init(s0, t)`.
+        
+            Specified by:
+                :meth:`~org.orekit.propagation.events.EventDetector.init` in
+                interface :class:`~org.orekit.propagation.events.EventDetector`
+        
+            Overrides:
+                :meth:`~org.orekit.propagation.events.AbstractDetector.init` in
+                class :class:`~org.orekit.propagation.events.AbstractDetector`
+        
+            Parameters:
+                s0 (:class:`~org.orekit.propagation.SpacecraftState`): initial state
+                t (:class:`~org.orekit.time.AbsoluteDate`): target time for the integration
         
         
         """
@@ -3450,6 +3100,9 @@ class ExtremumApproachDetector(AbstractDetector['ExtremumApproachDetector']):
     def __init__(self, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable]): ...
     def computeDeltaPV(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.orekit.utils.PVCoordinates:
         """
+            Deprecated.
+            The output type of this method shall be modified in the future to improve code efficiency (though it will still give
+            access to the relative position and velocity)
             Compute the relative PV between primary and secondary objects.
         
             Parameters:
@@ -3485,50 +3138,6 @@ class ExtremumApproachDetector(AbstractDetector['ExtremumApproachDetector']):
         
         """
         ...
-
-_FieldAbstractTopocentricDetector__D = typing.TypeVar('_FieldAbstractTopocentricDetector__D', bound=FieldAbstractDetector)  # <D>
-_FieldAbstractTopocentricDetector__T = typing.TypeVar('_FieldAbstractTopocentricDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldAbstractTopocentricDetector(FieldAbstractDetector[_FieldAbstractTopocentricDetector__D, _FieldAbstractTopocentricDetector__T], typing.Generic[_FieldAbstractTopocentricDetector__D, _FieldAbstractTopocentricDetector__T]):
-    """
-    public abstract class FieldAbstractTopocentricDetector<D extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<D, T>, T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<D, T>
-    
-        Abstract class for detectors using a topocentric frame.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :class:`~org.orekit.propagation.events.AbstractTopocentricDetector`, :class:`~org.orekit.frames.TopocentricFrame`
-    """
-    def getTopocentricFrame(self) -> org.orekit.frames.TopocentricFrame:
-        """
-            Getter for the topocentric frame.
-        
-            Returns:
-                frame
-        
-        
-        """
-        ...
-
-_FieldAdapterDetector__T = typing.TypeVar('_FieldAdapterDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldAdapterDetector(FieldDetectorModifier[_FieldAdapterDetector__T], typing.Generic[_FieldAdapterDetector__T]):
-    """
-    :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class FieldAdapterDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.FieldDetectorModifier`<T>
-    
-        Deprecated.
-        since 13.0. Use :class:`~org.orekit.propagation.events.FieldDetectorModifier` instead.
-        Base class for adapting an existing detector.
-    
-        This class is intended to be a base class for changing behaviour of a wrapped existing detector. This base class
-        delegates all its methods to the wrapped detector. Classes extending it can therefore override only the methods they
-        want to change.
-    
-        Since:
-            12.0
-    """
-    def __init__(self, fieldEventDetector: FieldEventDetector[_FieldAdapterDetector__T]): ...
-    def getDetector(self) -> FieldEventDetector[_FieldAdapterDetector__T]: ...
 
 _FieldAltitudeDetector__T = typing.TypeVar('_FieldAltitudeDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldAltitudeDetector(FieldAbstractDetector['FieldAltitudeDetector'[_FieldAltitudeDetector__T], _FieldAltitudeDetector__T], typing.Generic[_FieldAltitudeDetector__T]):
@@ -3580,63 +3189,6 @@ class FieldAltitudeDetector(FieldAbstractDetector['FieldAltitudeDetector'[_Field
         """
         ...
 
-_FieldAngularSeparationDetector__T = typing.TypeVar('_FieldAngularSeparationDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldAngularSeparationDetector(FieldAbstractDetector['FieldAngularSeparationDetector'[_FieldAngularSeparationDetector__T], _FieldAngularSeparationDetector__T], typing.Generic[_FieldAngularSeparationDetector__T]):
-    """
-    public class FieldAngularSeparationDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldAngularSeparationDetector`<T>, T>
-    
-        Detects when spacecraft comes close to a moving beacon, as seen from a moving observer.
-    
-        The main use case for this detector is when the observer is in fact a ground station, modeled as a
-        :class:`~org.orekit.frames.TopocentricFrame` and when the beacon is the
-        :meth:`~org.orekit.bodies.CelestialBodies.getSun`, for computing interferences for the telemetry link. Another similar
-        case is when the beacon is another spacecraft, for interferences computation.
-    
-        The default handler behavior is to
-        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
-        propagation when spacecraft enters the proximity zone. This can be changed by calling :code:`#withHandler(EventHandler)`
-        after construction.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :meth:`~org.orekit.propagation.Propagator.addEventDetector`,
-            :class:`~org.orekit.propagation.events.AngularSeparationDetector`
-    """
-    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], extendedPositionProvider2: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], t: _FieldAngularSeparationDetector__T): ...
-    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAngularSeparationDetector__T]) -> _FieldAngularSeparationDetector__T: ...
-    def getBeacon(self) -> org.orekit.utils.ExtendedPositionProvider:
-        """
-            Get the beacon at the center of the proximity zone.
-        
-            Returns:
-                beacon at the center of the proximity zone
-        
-        
-        """
-        ...
-    def getObserver(self) -> org.orekit.utils.ExtendedPositionProvider:
-        """
-            Get the observer for the spacecraft.
-        
-            Returns:
-                observer for the spacecraft
-        
-        
-        """
-        ...
-    def getProximityAngle(self) -> _FieldAngularSeparationDetector__T:
-        """
-            Get the proximity angle (rad).
-        
-            Returns:
-                the proximity angle
-        
-        
-        """
-        ...
-
 _FieldApsideDetector__T = typing.TypeVar('_FieldApsideDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldApsideDetector(FieldAbstractDetector['FieldApsideDetector'[_FieldApsideDetector__T], _FieldApsideDetector__T], typing.Generic[_FieldApsideDetector__T]):
     """
@@ -3667,7 +3219,7 @@ class FieldApsideDetector(FieldAbstractDetector['FieldApsideDetector'[_FieldApsi
     @typing.overload
     def __init__(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldApsideDetector__T]): ...
     @typing.overload
-    def __init__(self, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldApsideDetector__T], fieldEventHandler: typing.Union[org.orekit.propagation.events.handlers.FieldEventHandler[_FieldApsideDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]): ...
+    def __init__(self, fieldAdaptableInterval: typing.Union[FieldAdaptableInterval[_FieldApsideDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement]], float]], t: _FieldApsideDetector__T, int: int, fieldEventHandler: typing.Union[org.orekit.propagation.events.handlers.FieldEventHandler[_FieldApsideDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]): ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldApsideDetector__T]) -> _FieldApsideDetector__T: ...
 
 _FieldBetaAngleDetector__T = typing.TypeVar('_FieldBetaAngleDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
@@ -3801,18 +3353,6 @@ class FieldBooleanDetector(FieldAbstractDetector['FieldBooleanDetector'[_FieldBo
     @typing.overload
     @staticmethod
     def andCombine(*fieldEventDetector: FieldEventDetector[_andCombine_1__T]) -> 'FieldBooleanDetector'[_andCombine_1__T]: ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
-    def finish(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldBooleanDetector__T]) -> None: ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldBooleanDetector__T]) -> _FieldBooleanDetector__T: ...
     def getDetectors(self) -> java.util.List[FieldEventDetector[_FieldBooleanDetector__T]]: ...
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldBooleanDetector__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldBooleanDetector__T]) -> None: ...
@@ -3851,7 +3391,6 @@ class FieldBooleanDetector(FieldAbstractDetector['FieldBooleanDetector'[_FieldBo
     @typing.overload
     @staticmethod
     def orCombine(*fieldEventDetector: FieldEventDetector[_orCombine_1__T]) -> 'FieldBooleanDetector'[_orCombine_1__T]: ...
-    def reset(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldBooleanDetector__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldBooleanDetector__T]) -> None: ...
 
 _FieldCylindricalShadowEclipseDetector__T = typing.TypeVar('_FieldCylindricalShadowEclipseDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldCylindricalShadowEclipseDetector(FieldAbstractDetector['FieldCylindricalShadowEclipseDetector'[_FieldCylindricalShadowEclipseDetector__T], _FieldCylindricalShadowEclipseDetector__T], typing.Generic[_FieldCylindricalShadowEclipseDetector__T]):
@@ -3870,6 +3409,8 @@ class FieldCylindricalShadowEclipseDetector(FieldAbstractDetector['FieldCylindri
             :class:`~org.orekit.propagation.events.FieldEclipseDetector`,
             :class:`~org.orekit.propagation.events.CylindricalShadowEclipseDetector`
     """
+    @typing.overload
+    def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], t: _FieldCylindricalShadowEclipseDetector__T, fieldAdaptableInterval: typing.Union[FieldAdaptableInterval[_FieldCylindricalShadowEclipseDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement]], float]], t2: _FieldCylindricalShadowEclipseDetector__T, int: int, fieldEventHandler: typing.Union[org.orekit.propagation.events.handlers.FieldEventHandler[_FieldCylindricalShadowEclipseDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]): ...
     @typing.overload
     def __init__(self, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], t: _FieldCylindricalShadowEclipseDetector__T, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldCylindricalShadowEclipseDetector__T], fieldEventHandler: typing.Union[org.orekit.propagation.events.handlers.FieldEventHandler[_FieldCylindricalShadowEclipseDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]]): ...
     @typing.overload
@@ -3953,26 +3494,8 @@ class FieldDateDetector(FieldAbstractDetector['FieldDateDetector'[_FieldDateDete
     
     
     """
-    @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldDateDetector__T], *fieldTimeStamped: typing.Union[org.orekit.time.FieldTimeStamped[_FieldDateDetector__T], typing.Callable[[], org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement]]]): ...
-    @typing.overload
-    def __init__(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldDateDetector__T]): ...
     def addEventDate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldDateDetector__T]) -> None: ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.FieldEventDetector.dependsOnTimeOnly` in
-                interface :class:`~org.orekit.propagation.events.FieldEventDetector`
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldDateDetector__T]) -> _FieldDateDetector__T: ...
     def getDate(self) -> org.orekit.time.FieldAbsoluteDate[_FieldDateDetector__T]: ...
     def getDates(self) -> java.util.List[org.orekit.time.FieldTimeStamped[_FieldDateDetector__T]]: ...
@@ -3998,7 +3521,7 @@ class FieldEclipseDetector(FieldAbstractDetector['FieldEclipseDetector'[_FieldEc
             :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`
     """
     @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldEclipseDetector__T], extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
+    def __init__(self, field: org.hipparchus.Field[_FieldEclipseDetector__T], extendedPVCoordinatesProvider: typing.Union[org.orekit.utils.ExtendedPVCoordinatesProvider, typing.Callable], double: float, oneAxisEllipsoid: org.orekit.bodies.OneAxisEllipsoid): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldEclipseDetector__T], occultationEngine: org.orekit.utils.OccultationEngine): ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEclipseDetector__T]) -> _FieldEclipseDetector__T: ...
@@ -4042,10 +3565,122 @@ class FieldEclipseDetector(FieldAbstractDetector['FieldEclipseDetector'[_FieldEc
     def withPenumbra(self) -> 'FieldEclipseDetector'[_FieldEclipseDetector__T]: ...
     def withUmbra(self) -> 'FieldEclipseDetector'[_FieldEclipseDetector__T]: ...
 
-_FieldEventEnablingPredicateFilter__T = typing.TypeVar('_FieldEventEnablingPredicateFilter__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldEventEnablingPredicateFilter(FieldDetectorModifier[_FieldEventEnablingPredicateFilter__T], typing.Generic[_FieldEventEnablingPredicateFilter__T]):
+_FieldElevationDetector__T = typing.TypeVar('_FieldElevationDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldElevationDetector(FieldAbstractDetector['FieldElevationDetector'[_FieldElevationDetector__T], _FieldElevationDetector__T], typing.Generic[_FieldElevationDetector__T]):
     """
-    public class FieldEventEnablingPredicateFilter<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.FieldDetectorModifier`<T>
+    public class FieldElevationDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldElevationDetector`<T>, T>
+    
+        Finder for satellite raising/setting events that allows for the setting of azimuth and/or elevation bounds or a ground
+        azimuth/elevation mask input. Each calculation be configured to use atmospheric refraction as well.
+    
+        The default implementation behavior is to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation at raising and to
+        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
+        propagation at setting. This can be changed by calling
+        :meth:`~org.orekit.propagation.events.FieldAbstractDetector.withHandler` after construction.
+    """
+    @typing.overload
+    def __init__(self, t: _FieldElevationDetector__T, t2: _FieldElevationDetector__T, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldElevationDetector__T], topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldElevationDetector__T]) -> _FieldElevationDetector__T: ...
+    def getElevationMask(self) -> org.orekit.utils.ElevationMask:
+        """
+            Returns the currently configured elevation mask.
+        
+            Returns:
+                elevation mask (null if instance has been configured with
+                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withConstantElevation`
+        
+            Also see:
+                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withElevationMask`
+        
+        
+        """
+        ...
+    def getMinElevation(self) -> float:
+        """
+            Returns the currently configured minimum valid elevation value.
+        
+            Returns:
+                minimum elevation value (:code:`Double.NaN` if instance has been configured with
+                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withElevationMask`
+        
+            Also see:
+                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withConstantElevation`
+        
+        
+        """
+        ...
+    def getRefractionModel(self) -> org.orekit.models.AtmosphericRefractionModel:
+        """
+            Returns the currently configured refraction model.
+        
+            Returns:
+                refraction model
+        
+            Also see:
+                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withRefraction`
+        
+        
+        """
+        ...
+    def getTopocentricFrame(self) -> org.orekit.frames.TopocentricFrame:
+        """
+            Returns the currently configured topocentric frame definitions.
+        
+            Returns:
+                topocentric frame definition
+        
+        
+        """
+        ...
+    def withConstantElevation(self, double: float) -> 'FieldElevationDetector'[_FieldElevationDetector__T]: ...
+    def withElevationMask(self, elevationMask: org.orekit.utils.ElevationMask) -> 'FieldElevationDetector'[_FieldElevationDetector__T]: ...
+    def withRefraction(self, atmosphericRefractionModel: typing.Union[org.orekit.models.AtmosphericRefractionModel, typing.Callable]) -> 'FieldElevationDetector'[_FieldElevationDetector__T]: ...
+
+_FieldElevationExtremumDetector__T = typing.TypeVar('_FieldElevationExtremumDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldElevationExtremumDetector(FieldAbstractDetector['FieldElevationExtremumDetector'[_FieldElevationExtremumDetector__T], _FieldElevationExtremumDetector__T], typing.Generic[_FieldElevationExtremumDetector__T]):
+    """
+    public class FieldElevationExtremumDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldElevationExtremumDetector`<T>, T>
+    
+        Detector for elevation extremum with respect to a ground point.
+    
+        This detector identifies when a spacecraft reaches its extremum elevation with respect to a ground point.
+    
+        As in most cases only the elevation maximum is needed and the minimum is often irrelevant, this detector is often
+        wrapped into an
+        :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.FieldEventSlopeFilter?is`
+        configured with :meth:`~org.orekit.propagation.events.FilterType.TRIGGER_ONLY_DECREASING_EVENTS` (i.e. when the
+        elevation derivative decreases from positive values to negative values, which correspond to a maximum). Setting up this
+        filter saves some computation time as the elevation minimum occurrences are not even looked at. It is however still
+        often necessary to do an additional filtering
+    
+        Since:
+            12.0
+    """
+    @typing.overload
+    def __init__(self, t: _FieldElevationExtremumDetector__T, t2: _FieldElevationExtremumDetector__T, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    @typing.overload
+    def __init__(self, field: org.hipparchus.Field[_FieldElevationExtremumDetector__T], topocentricFrame: org.orekit.frames.TopocentricFrame): ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldElevationExtremumDetector__T]) -> _FieldElevationExtremumDetector__T: ...
+    def getElevation(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldElevationExtremumDetector__T]) -> _FieldElevationExtremumDetector__T: ...
+    def getTopocentricFrame(self) -> org.orekit.frames.TopocentricFrame:
+        """
+            Returns the topocentric frame centered on ground point.
+        
+            Returns:
+                topocentric frame centered on ground point
+        
+        
+        """
+        ...
+
+_FieldEventEnablingPredicateFilter__T = typing.TypeVar('_FieldEventEnablingPredicateFilter__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldEventEnablingPredicateFilter(FieldAbstractDetector['FieldEventEnablingPredicateFilter'[_FieldEventEnablingPredicateFilter__T], _FieldEventEnablingPredicateFilter__T], typing.Generic[_FieldEventEnablingPredicateFilter__T]):
+    """
+    public class FieldEventEnablingPredicateFilter<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldEventEnablingPredicateFilter`<T>, T>
     
         Wrapper used to detect events only when enabled by an external predicated function.
     
@@ -4074,135 +3709,58 @@ class FieldEventEnablingPredicateFilter(FieldDetectorModifier[_FieldEventEnablin
         Also see:
             :class:`~org.orekit.propagation.events.FieldEventSlopeFilter`
     """
-    @typing.overload
-    def __init__(self, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldEventEnablingPredicateFilter__T], fieldEventDetector: FieldEventDetector[_FieldEventEnablingPredicateFilter__T], fieldEnablingPredicate: typing.Union[FieldEnablingPredicate[_FieldEventEnablingPredicateFilter__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], _FieldEventEnablingPredicateFilter__T], bool]]): ...
-    @typing.overload
     def __init__(self, fieldEventDetector: FieldEventDetector[_FieldEventEnablingPredicateFilter__T], fieldEnablingPredicate: typing.Union[FieldEnablingPredicate[_FieldEventEnablingPredicateFilter__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], _FieldEventEnablingPredicateFilter__T], bool]]): ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.FieldDetectorModifier.dependsOnTimeOnly` in
-                interface :class:`~org.orekit.propagation.events.FieldDetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.FieldEventDetector.dependsOnTimeOnly` in
-                interface :class:`~org.orekit.propagation.events.FieldEventDetector`
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventEnablingPredicateFilter__T]) -> _FieldEventEnablingPredicateFilter__T: ...
-    def getDetectionSettings(self) -> FieldEventDetectionSettings[_FieldEventEnablingPredicateFilter__T]: ...
     def getDetector(self) -> FieldEventDetector[_FieldEventEnablingPredicateFilter__T]: ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.FieldEventHandler[_FieldEventEnablingPredicateFilter__T]: ...
-    def getPredicate(self) -> FieldEnablingPredicate[_FieldEventEnablingPredicateFilter__T]: ...
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventEnablingPredicateFilter__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventEnablingPredicateFilter__T]) -> None: ...
-    def isForward(self) -> bool:
-        """
-            Check if the current propagation is forward or backward.
-        
-            Returns:
-                true if the current propagation is forward
-        
-        
-        """
-        ...
-    def reset(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventEnablingPredicateFilter__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventEnablingPredicateFilter__T]) -> None: ...
-    def withDetectionSettings(self, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldEventEnablingPredicateFilter__T]) -> 'FieldEventEnablingPredicateFilter'[_FieldEventEnablingPredicateFilter__T]: ...
 
-_FieldEventShifter__T = typing.TypeVar('_FieldEventShifter__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldEventShifter(FieldDetectorModifier[_FieldEventShifter__T], typing.Generic[_FieldEventShifter__T]):
+_FieldEventSlopeFilter__D = typing.TypeVar('_FieldEventSlopeFilter__D', bound=FieldEventDetector)  # <D>
+_FieldEventSlopeFilter__T = typing.TypeVar('_FieldEventSlopeFilter__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+class FieldEventSlopeFilter(FieldAbstractDetector['FieldEventSlopeFilter'[_FieldEventSlopeFilter__D, _FieldEventSlopeFilter__T], _FieldEventSlopeFilter__T], typing.Generic[_FieldEventSlopeFilter__D, _FieldEventSlopeFilter__T]):
     """
-    public class FieldEventShifter<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.propagation.events.FieldDetectorModifier`<T>
+    public class FieldEventSlopeFilter<D extends :class:`~org.orekit.propagation.events.FieldEventDetector`<T>, T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldEventSlopeFilter`<D, T>, T>
     
-        Wrapper shifting events occurrences times.
+        Wrapper used to detect only increasing or decreasing events.
     
-        This class wraps an :class:`~org.orekit.propagation.events.FieldEventDetector` to slightly shift the events occurrences
-        times. A typical use case is for handling operational delays before or after some physical event really occurs.
+        This class is heavily based on the class EventFilter from the Hipparchus library. The changes performed consist in
+        replacing raw types (double and double arrays) with space dynamics types (:class:`~org.orekit.time.FieldAbsoluteDate`,
+        :class:`~org.orekit.propagation.FieldSpacecraftState`).
     
-        For example, the satellite attitude mode may be switched from sun pointed to spin-stabilized a few minutes before
-        eclipse entry, and switched back to sun pointed a few minutes after eclipse exit. This behavior is handled by wrapping
-        an :class:`~org.orekit.propagation.events.FieldEclipseDetector` into an instance of this class with a positive times
-        shift for increasing events (eclipse exit) and a negative times shift for decreasing events (eclipse entry).
+        General :class:`~org.orekit.propagation.events.FieldEventDetector` are defined implicitly by a
+        :meth:`~org.orekit.propagation.events.FieldEventDetector.g` crossing zero. This function needs to be continuous in the
+        event neighborhood, and its sign must remain consistent between events. This implies that during an orbit propagation,
+        events triggered are alternately events for which the function increases from negative to positive values, and events
+        for which the function decreases from positive to negative values.
     
-        Since:
-            13.0
+        Sometimes, users are only interested in one type of event (say increasing events for example) and not in the other type.
+        In these cases, looking precisely for all events location and triggering events that will later be ignored is a waste of
+        computing time.
+    
+        Users can wrap a regular :class:`~org.orekit.propagation.events.FieldEventDetector` in an instance of this class and
+        provide this wrapping instance to a :class:`~org.orekit.propagation.FieldPropagator` in order to avoid wasting time
+        looking for uninteresting events. The wrapper will intercept the calls to the
+        :meth:`~org.orekit.propagation.events.FieldEventDetector.g` and to the
+        :meth:`~org.orekit.propagation.events.handlers.FieldEventHandler.eventOccurred` method in order to ignore uninteresting
+        events. The wrapped regular :class:`~org.orekit.propagation.events.FieldEventDetector` will then see only the
+        interesting events, i.e. either only :code:`increasing` events or only :code:`decreasing` events. The number of calls to
+        the :meth:`~org.orekit.propagation.events.FieldEventDetector.g` will also be reduced.
     
         Also see:
-            :meth:`~org.orekit.propagation.FieldPropagator.addEventDetector`,
-            :class:`~org.orekit.propagation.events.FieldEventDetector`, :class:`~org.orekit.propagation.events.EventShifter`
+            :class:`~org.orekit.propagation.events.FieldEventEnablingPredicateFilter`
     """
-    @typing.overload
-    def __init__(self, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldEventShifter__T], fieldEventDetector: FieldEventDetector[_FieldEventShifter__T], boolean: bool, t: _FieldEventShifter__T, t2: _FieldEventShifter__T): ...
-    @typing.overload
-    def __init__(self, fieldEventDetector: FieldEventDetector[_FieldEventShifter__T], boolean: bool, t: _FieldEventShifter__T, t2: _FieldEventShifter__T): ...
-    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventShifter__T]) -> _FieldEventShifter__T: ...
-    def getDecreasingTimeShift(self) -> _FieldEventShifter__T:
+    def __init__(self, d: _FieldEventSlopeFilter__D, filterType: FilterType): ...
+    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventSlopeFilter__T]) -> _FieldEventSlopeFilter__T: ...
+    def getDetector(self) -> _FieldEventSlopeFilter__D:
         """
-            Get the decreasing events time shift.
+            Get the wrapped raw detector.
         
             Returns:
-                decreasing events time shift
+                the wrapped raw detector
         
         
         """
         ...
-    def getDetectionSettings(self) -> FieldEventDetectionSettings[_FieldEventShifter__T]: ...
-    def getDetector(self) -> FieldEventDetector[_FieldEventShifter__T]: ...
-    def getHandler(self) -> org.orekit.propagation.events.handlers.FieldEventHandler[_FieldEventShifter__T]: ...
-    def getIncreasingTimeShift(self) -> _FieldEventShifter__T:
-        """
-            Get the increasing events time shift.
-        
-            Returns:
-                increasing events time shift
-        
-        
-        """
-        ...
-    def withDetectionSettings(self, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldEventShifter__T]) -> 'FieldEventShifter'[_FieldEventShifter__T]: ...
-
-_FieldExtremumAngularSeparationDetector__T = typing.TypeVar('_FieldExtremumAngularSeparationDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldExtremumAngularSeparationDetector(FieldAbstractDetector['FieldExtremumAngularSeparationDetector'[_FieldExtremumAngularSeparationDetector__T], _FieldExtremumAngularSeparationDetector__T], typing.Generic[_FieldExtremumAngularSeparationDetector__T]):
-    """
-    public class FieldExtremumAngularSeparationDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldExtremumAngularSeparationDetector`<T>, T>
-    
-        Detector of local extrema with angular separation.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :class:`~org.orekit.propagation.events.FieldAngularSeparationDetector`
-    """
-    def __init__(self, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldExtremumAngularSeparationDetector__T], fieldEventHandler: typing.Union[org.orekit.propagation.events.handlers.FieldEventHandler[_FieldExtremumAngularSeparationDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]], extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], extendedPositionProvider2: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable]): ...
-    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldExtremumAngularSeparationDetector__T]) -> _FieldExtremumAngularSeparationDetector__T: ...
-    def getBeacon(self) -> org.orekit.utils.ExtendedPositionProvider:
-        """
-            Get the beacon at the center of the proximity zone.
-        
-            Returns:
-                beacon at the center of the proximity zone
-        
-        
-        """
-        ...
-    def getObserver(self) -> org.orekit.utils.ExtendedPositionProvider:
-        """
-            Get the observer for the spacecraft.
-        
-            Returns:
-                observer for the spacecraft
-        
-        
-        """
-        ...
+    def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldEventSlopeFilter__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldEventSlopeFilter__T]) -> None: ...
 
 _FieldExtremumApproachDetector__T = typing.TypeVar('_FieldExtremumApproachDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldExtremumApproachDetector(FieldAbstractDetector['FieldExtremumApproachDetector'[_FieldExtremumApproachDetector__T], _FieldExtremumApproachDetector__T], typing.Generic[_FieldExtremumApproachDetector__T]):
@@ -4463,9 +4021,9 @@ class FieldLongitudeRangeCrossingDetector(FieldAbstractDetector['FieldLongitudeR
         ...
 
 _FieldNegateDetector__T = typing.TypeVar('_FieldNegateDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldNegateDetector(FieldAbstractDetector['FieldNegateDetector'[_FieldNegateDetector__T], _FieldNegateDetector__T], FieldDetectorModifier[_FieldNegateDetector__T], typing.Generic[_FieldNegateDetector__T]):
+class FieldNegateDetector(FieldAbstractDetector['FieldNegateDetector'[_FieldNegateDetector__T], _FieldNegateDetector__T], typing.Generic[_FieldNegateDetector__T]):
     """
-    public class FieldNegateDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldNegateDetector`<T>, T> implements :class:`~org.orekit.propagation.events.FieldDetectorModifier`<T>
+    public class FieldNegateDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldNegateDetector`<T>, T>
     
         An event detector that negates the sign on another event detector's
         :meth:`~org.orekit.propagation.events.FieldEventDetector.g` function.
@@ -4475,7 +4033,6 @@ class FieldNegateDetector(FieldAbstractDetector['FieldNegateDetector'[_FieldNega
     """
     def __init__(self, fieldEventDetector: FieldEventDetector[_FieldNegateDetector__T]): ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldNegateDetector__T]) -> _FieldNegateDetector__T: ...
-    def getDetector(self) -> FieldEventDetector[_FieldNegateDetector__T]: ...
     def getOriginal(self) -> FieldEventDetector[_FieldNegateDetector__T]: ...
     def init(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldNegateDetector__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldNegateDetector__T]) -> None: ...
 
@@ -4505,8 +4062,6 @@ class FieldNodeDetector(FieldAbstractDetector['FieldNodeDetector'[_FieldNodeDete
     """
     @typing.overload
     def __init__(self, t: _FieldNodeDetector__T, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldNodeDetector__T], frame: org.orekit.frames.Frame): ...
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldNodeDetector__T], frame: org.orekit.frames.Frame): ...
     @typing.overload
     def __init__(self, fieldOrbit: org.orekit.orbits.FieldOrbit[_FieldNodeDetector__T], frame: org.orekit.frames.Frame): ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldNodeDetector__T]) -> _FieldNodeDetector__T: ...
@@ -4668,17 +4223,6 @@ class FieldParameterDrivenDateIntervalDetector(FieldAbstractDetector['FieldParam
     def __init__(self, field: org.hipparchus.Field[_FieldParameterDrivenDateIntervalDetector__T], string: str, absoluteDate: org.orekit.time.AbsoluteDate, double: float): ...
     @typing.overload
     def __init__(self, field: org.hipparchus.Field[_FieldParameterDrivenDateIntervalDetector__T], string: str, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate): ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
     def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldParameterDrivenDateIntervalDetector__T]) -> _FieldParameterDrivenDateIntervalDetector__T: ...
     def getDurationDriver(self) -> org.orekit.utils.ParameterDriver:
         """
@@ -4781,46 +4325,6 @@ class FieldRelativeDistanceDetector(FieldAbstractDetector['FieldRelativeDistance
         """
         ...
     def getSecondaryPVProvider(self) -> org.orekit.utils.FieldPVCoordinatesProvider[_FieldRelativeDistanceDetector__T]: ...
-
-_FieldTimeIntervalDetector__T = typing.TypeVar('_FieldTimeIntervalDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldTimeIntervalDetector(FieldAbstractDetector['FieldTimeIntervalDetector'[_FieldTimeIntervalDetector__T], _FieldTimeIntervalDetector__T], typing.Generic[_FieldTimeIntervalDetector__T]):
-    """
-    public class FieldTimeIntervalDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractDetector`<:class:`~org.orekit.propagation.events.FieldTimeIntervalDetector`<T>, T>
-    
-        Detector for time intervals. Positive whenever the date is inside, negative otherwise.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :class:`~org.orekit.time.TimeInterval`, :class:`~org.orekit.propagation.events.TimeIntervalDetector`
-    """
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldTimeIntervalDetector__T], timeInterval: org.orekit.time.TimeInterval): ...
-    @typing.overload
-    def __init__(self, fieldEventDetectionSettings: FieldEventDetectionSettings[_FieldTimeIntervalDetector__T], fieldEventHandler: typing.Union[org.orekit.propagation.events.handlers.FieldEventHandler[_FieldTimeIntervalDetector__T], typing.Callable[[org.orekit.propagation.FieldSpacecraftState[org.hipparchus.CalculusFieldElement], FieldEventDetector[org.hipparchus.CalculusFieldElement], bool], org.hipparchus.ode.events.Action]], timeInterval: org.orekit.time.TimeInterval): ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
-    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldTimeIntervalDetector__T]) -> _FieldTimeIntervalDetector__T: ...
-    def getTimeInterval(self) -> org.orekit.time.TimeInterval:
-        """
-            Getter for the time interval.
-        
-            Returns:
-                interval
-        
-        
-        """
-        ...
 
 class FootprintOverlapDetector(AbstractDetector['FootprintOverlapDetector']):
     """
@@ -5026,6 +4530,63 @@ class GeographicZoneDetector(AbstractDetector['GeographicZoneDetector']):
         
             Returns:
                 a new detector with updated configuration (the instance is not changed)
+        
+        
+        """
+        ...
+
+class GroundAtNightDetector(AbstractDetector['GroundAtNightDetector']):
+    """
+    public class GroundAtNightDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.GroundAtNightDetector`>
+    
+        Detector for ground location being at night.
+    
+        This detector is mainly useful for scheduling optical measurements (either passive telescope observation of satellites
+        against the stars background or active satellite laser ranging).
+    
+        The :code:`g` function of this detector is positive when ground is at night (i.e. Sun is below dawn/dusk elevation
+        angle).
+    
+        Since:
+            9.3
+    """
+    CIVIL_DAWN_DUSK_ELEVATION: typing.ClassVar[float] = ...
+    """
+    public static final double CIVIL_DAWN_DUSK_ELEVATION
+    
+        Sun elevation at civil dawn/dusk (6° below horizon).
+    
+    """
+    NAUTICAL_DAWN_DUSK_ELEVATION: typing.ClassVar[float] = ...
+    """
+    public static final double NAUTICAL_DAWN_DUSK_ELEVATION
+    
+        Sun elevation at nautical dawn/dusk (12° below horizon).
+    
+    """
+    ASTRONOMICAL_DAWN_DUSK_ELEVATION: typing.ClassVar[float] = ...
+    """
+    public static final double ASTRONOMICAL_DAWN_DUSK_ELEVATION
+    
+        Sun elevation at astronomical dawn/dusk (18° below horizon).
+    
+    """
+    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, atmosphericRefractionModel: typing.Union[org.orekit.models.AtmosphericRefractionModel, typing.Callable]): ...
+    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+        """
+            Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
+            the integrator will need to find its roots to locate the events.
+        
+            The :code:`g` function of this detector is positive when ground is at night (i.e. Sun is below dawn/dusk elevation
+            angle).
+        
+            This function only depends on date, not on the actual position of the spacecraft.
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
+        
+            Returns:
+                value of the switching function
         
         
         """
@@ -5447,12 +5008,12 @@ class LongitudeCrossingDetector(AbstractDetector['LongitudeCrossingDetector']):
         ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Initialize event detector at the start of a propagation.
+            Initialize event handler at the start of a propagation.
         
             This method is called once at the start of the propagation. It may be used by the event handler to initialize some
             internal data if needed.
         
-            The default implementation initializes the handler.
+            The default implementation does nothing
         
             This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
             method it should call :code:`super.init(s0, t)`.
@@ -5614,12 +5175,12 @@ class MagneticFieldDetector(AbstractDetector['MagneticFieldDetector']):
         ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Initialize event detector at the start of a propagation.
+            Initialize event handler at the start of a propagation.
         
             This method is called once at the start of the propagation. It may be used by the event handler to initialize some
             internal data if needed.
         
-            The default implementation initializes the handler.
+            The default implementation does nothing
         
             This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
             method it should call :code:`super.init(s0, t)`.
@@ -5640,9 +5201,9 @@ class MagneticFieldDetector(AbstractDetector['MagneticFieldDetector']):
         """
         ...
 
-class NegateDetector(AbstractDetector['NegateDetector'], DetectorModifier):
+class NegateDetector(AbstractDetector['NegateDetector']):
     """
-    public class NegateDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.NegateDetector`> implements :class:`~org.orekit.propagation.events.DetectorModifier`
+    public class NegateDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.NegateDetector`>
     
         An event detector that negates the sign on another event detector's
         :meth:`~org.orekit.propagation.events.EventDetector.g` function.
@@ -5650,38 +5211,15 @@ class NegateDetector(AbstractDetector['NegateDetector'], DetectorModifier):
     def __init__(self, eventDetector: EventDetector): ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.DetectorModifier.g`
+            Description copied from interface: :meth:`~org.orekit.propagation.events.EventDetector.g`
             Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
             the integrator will need to find its roots to locate the events.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.g` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.EventDetector.g` in
-                interface :class:`~org.orekit.propagation.events.EventDetector`
         
             Parameters:
                 s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
         
             Returns:
                 value of the switching function
-        
-        
-        """
-        ...
-    def getDetector(self) -> EventDetector:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.DetectorModifier.getDetector`
-            Get the wrapped detector.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.getDetector` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
-        
-            Returns:
-                wrapped detector
         
         
         """
@@ -5702,19 +5240,15 @@ class NegateDetector(AbstractDetector['NegateDetector'], DetectorModifier):
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
             Description copied from class: :meth:`~org.orekit.propagation.events.AbstractDetector.init`
-            Initialize event detector at the start of a propagation.
+            Initialize event handler at the start of a propagation.
         
             This method is called once at the start of the propagation. It may be used by the event handler to initialize some
             internal data if needed.
         
-            The default implementation initializes the handler.
+            The default implementation does nothing
         
             This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
             method it should call :code:`super.init(s0, t)`.
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.events.DetectorModifier.init` in
-                interface :class:`~org.orekit.propagation.events.DetectorModifier`
         
             Specified by:
                 :meth:`~org.orekit.propagation.events.EventDetector.init` in
@@ -5856,17 +5390,6 @@ class ParameterDrivenDateIntervalDetector(AbstractDetector['ParameterDrivenDateI
     def __init__(self, string: str, absoluteDate: org.orekit.time.AbsoluteDate, double: float): ...
     @typing.overload
     def __init__(self, string: str, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate): ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
     def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
         """
             Compute the value of the switching function.
@@ -5880,24 +5403,6 @@ class ParameterDrivenDateIntervalDetector(AbstractDetector['ParameterDrivenDateI
         
             Returns:
                 value of the switching function
-        
-        
-        """
-        ...
-    @staticmethod
-    def getDefaultDetectionSettings(absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> EventDetectionSettings:
-        """
-            Get default detection settings.
-        
-            Parameters:
-                refStart (:class:`~org.orekit.time.AbsoluteDate`): reference interval start date
-                refStop (:class:`~org.orekit.time.AbsoluteDate`): reference interval stop date
-        
-            Returns:
-                default detection settings
-        
-            Since:
-                13.0
         
         
         """
@@ -6033,12 +5538,12 @@ class PositionAngleDetector(AbstractDetector['PositionAngleDetector']):
         ...
     def init(self, spacecraftState: org.orekit.propagation.SpacecraftState, absoluteDate: org.orekit.time.AbsoluteDate) -> None:
         """
-            Initialize event detector at the start of a propagation.
+            Initialize event handler at the start of a propagation.
         
             This method is called once at the start of the propagation. It may be used by the event handler to initialize some
             internal data if needed.
         
-            The default implementation initializes the handler.
+            The default implementation does nothing
         
             This implementation sets the direction of propagation and initializes the event handler. If a subclass overrides this
             method it should call :code:`super.init(s0, t)`.
@@ -6127,451 +5632,12 @@ class RelativeDistanceDetector(AbstractDetector['RelativeDistanceDetector']):
         """
         ...
 
-class TimeIntervalDetector(AbstractDetector['TimeIntervalDetector']):
-    """
-    public class TimeIntervalDetector extends :class:`~org.orekit.propagation.events.AbstractDetector`<:class:`~org.orekit.propagation.events.TimeIntervalDetector`>
-    
-        Detector for time intervals. Positive whenever the date is inside, negative otherwise.
-    
-        Since:
-            13.1
-    
-        Also see:
-            :class:`~org.orekit.time.TimeInterval`
-    """
-    @typing.overload
-    def __init__(self, eventDetectionSettings: EventDetectionSettings, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable], timeInterval: org.orekit.time.TimeInterval): ...
-    @typing.overload
-    def __init__(self, eventHandler: typing.Union[org.orekit.propagation.events.handlers.EventHandler, typing.Callable], timeInterval: org.orekit.time.TimeInterval): ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
-    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.EventDetector.g`
-            Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
-            the integrator will need to find its roots to locate the events.
-        
-            Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
-        
-            Returns:
-                value of the switching function
-        
-        
-        """
-        ...
-    def getTimeInterval(self) -> org.orekit.time.TimeInterval:
-        """
-            Getter for the time interval.
-        
-            Returns:
-                interval
-        
-        
-        """
-        ...
-
-class ElevationDetector(AbstractTopocentricDetector['ElevationDetector']):
-    """
-    public class ElevationDetector extends :class:`~org.orekit.propagation.events.AbstractTopocentricDetector`<:class:`~org.orekit.propagation.events.ElevationDetector`>
-    
-        Finder for satellite raising/setting events that allows for the setting of azimuth and/or elevation bounds or a ground
-        azimuth/elevation mask input. Each calculation be configured to use atmospheric refraction as well.
-    
-        The default implementation behavior is to
-        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
-        propagation at raising and to
-        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
-        propagation at setting. This can be changed by calling
-        :meth:`~org.orekit.propagation.events.AbstractDetector.withHandler` after construction.
-    
-        Since:
-            6.1
-    """
-    @typing.overload
-    def __init__(self, double: float, double2: float, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
-    @typing.overload
-    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
-    @typing.overload
-    def __init__(self, adaptableInterval: typing.Union[org.orekit.propagation.events.intervals.AdaptableInterval, typing.Callable], double: float, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
-    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
-        """
-            Compute the value of the switching function. This function measures the difference between the current elevation (and
-            azimuth if necessary) and the reference mask or minimum value.
-        
-            Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
-        
-            Returns:
-                value of the switching function
-        
-        
-        """
-        ...
-    def getElevationMask(self) -> org.orekit.utils.ElevationMask:
-        """
-            Returns the currently configured elevation mask.
-        
-            Returns:
-                elevation mask (null if instance has been configured with
-                :meth:`~org.orekit.propagation.events.ElevationDetector.withConstantElevation`
-        
-            Also see:
-                :meth:`~org.orekit.propagation.events.ElevationDetector.withElevationMask`
-        
-        
-        """
-        ...
-    def getMinElevation(self) -> float:
-        """
-            Returns the currently configured minimum valid elevation value.
-        
-            Returns:
-                minimum elevation value (:code:`Double.NaN` if instance has been configured with
-                :meth:`~org.orekit.propagation.events.ElevationDetector.withElevationMask`
-        
-            Also see:
-                :meth:`~org.orekit.propagation.events.ElevationDetector.withConstantElevation`
-        
-        
-        """
-        ...
-    def getRefractionModel(self) -> org.orekit.models.AtmosphericRefractionModel:
-        """
-            Returns the currently configured refraction model.
-        
-            Returns:
-                refraction model
-        
-            Also see:
-                :meth:`~org.orekit.propagation.events.ElevationDetector.withRefraction`
-        
-        
-        """
-        ...
-    def withConstantElevation(self, double: float) -> 'ElevationDetector':
-        """
-            Setup the minimum elevation for detection.
-        
-            This will override an elevation mask if it has been configured as such previously.
-        
-            Parameters:
-                newMinElevation (double): minimum elevation for visibility in radians (rad)
-        
-            Returns:
-                a new detector with updated configuration (the instance is not changed)
-        
-            Since:
-                6.1
-        
-            Also see:
-                :meth:`~org.orekit.propagation.events.ElevationDetector.getMinElevation`
-        
-        
-        """
-        ...
-    def withElevationMask(self, elevationMask: org.orekit.utils.ElevationMask) -> 'ElevationDetector':
-        """
-            Setup the elevation mask for detection using the passed in mask object.
-        
-            Parameters:
-                newElevationMask (:class:`~org.orekit.utils.ElevationMask`): elevation mask to use for the computation
-        
-            Returns:
-                a new detector with updated configuration (the instance is not changed)
-        
-            Since:
-                6.1
-        
-            Also see:
-                :meth:`~org.orekit.propagation.events.ElevationDetector.getElevationMask`
-        
-        
-        """
-        ...
-    def withRefraction(self, atmosphericRefractionModel: typing.Union[org.orekit.models.AtmosphericRefractionModel, typing.Callable]) -> 'ElevationDetector':
-        """
-            Setup the elevation detector to use an atmospheric refraction model in its calculations.
-        
-            To disable the refraction when copying an existing elevation detector, call this method with a null argument.
-        
-            Parameters:
-                newRefractionModel (:class:`~org.orekit.models.AtmosphericRefractionModel`): refraction model to use for the computation
-        
-            Returns:
-                a new detector with updated configuration (the instance is not changed)
-        
-            Since:
-                6.1
-        
-            Also see:
-                :meth:`~org.orekit.propagation.events.ElevationDetector.getRefractionModel`
-        
-        
-        """
-        ...
-
-class ElevationExtremumDetector(AbstractTopocentricDetector['ElevationExtremumDetector']):
-    """
-    public class ElevationExtremumDetector extends :class:`~org.orekit.propagation.events.AbstractTopocentricDetector`<:class:`~org.orekit.propagation.events.ElevationExtremumDetector`>
-    
-        Detector for elevation extremum with respect to a ground point.
-    
-        This detector identifies when a spacecraft reaches its extremum elevation with respect to a ground point.
-    
-        As in most cases only the elevation maximum is needed and the minimum is often irrelevant, this detector is often
-        wrapped into an :class:`~org.orekit.propagation.events.EventSlopeFilter` configured with
-        :meth:`~org.orekit.propagation.events.FilterType.TRIGGER_ONLY_DECREASING_EVENTS` (i.e. when the elevation derivative
-        decreases from positive values to negative values, which correspond to a maximum). Setting up this filter saves some
-        computation time as the elevation minimum occurrences are not even looked at. It is however still often necessary to do
-        an additional filtering
-    
-        Since:
-            7.1
-    """
-    @typing.overload
-    def __init__(self, double: float, double2: float, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
-    @typing.overload
-    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
-    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
-        """
-            Compute the value of the detection function.
-        
-            The value is the spacecraft elevation first time derivative.
-        
-            Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
-        
-            Returns:
-                spacecraft elevation first time derivative
-        
-        
-        """
-        ...
-    def getElevation(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
-        """
-            Get the elevation value.
-        
-            Parameters:
-                s (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
-        
-            Returns:
-                spacecraft elevation
-        
-        
-        """
-        ...
-
-_FieldElevationDetector__T = typing.TypeVar('_FieldElevationDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldElevationDetector(FieldAbstractTopocentricDetector['FieldElevationDetector'[_FieldElevationDetector__T], _FieldElevationDetector__T], typing.Generic[_FieldElevationDetector__T]):
-    """
-    public class FieldElevationDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractTopocentricDetector`<:class:`~org.orekit.propagation.events.FieldElevationDetector`<T>, T>
-    
-        Finder for satellite raising/setting events that allows for the setting of azimuth and/or elevation bounds or a ground
-        azimuth/elevation mask input. Each calculation be configured to use atmospheric refraction as well.
-    
-        The default implementation behavior is to
-        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
-        propagation at raising and to
-        :meth:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.Action.html?is`
-        propagation at setting. This can be changed by calling
-        :meth:`~org.orekit.propagation.events.FieldAbstractDetector.withHandler` after construction.
-    """
-    @typing.overload
-    def __init__(self, t: _FieldElevationDetector__T, t2: _FieldElevationDetector__T, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldElevationDetector__T], topocentricFrame: org.orekit.frames.TopocentricFrame): ...
-    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldElevationDetector__T]) -> _FieldElevationDetector__T: ...
-    def getElevationMask(self) -> org.orekit.utils.ElevationMask:
-        """
-            Returns the currently configured elevation mask.
-        
-            Returns:
-                elevation mask (null if instance has been configured with
-                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withConstantElevation`
-        
-            Also see:
-                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withElevationMask`
-        
-        
-        """
-        ...
-    def getMinElevation(self) -> float:
-        """
-            Returns the currently configured minimum valid elevation value.
-        
-            Returns:
-                minimum elevation value (:code:`Double.NaN` if instance has been configured with
-                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withElevationMask`
-        
-            Also see:
-                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withConstantElevation`
-        
-        
-        """
-        ...
-    def getRefractionModel(self) -> org.orekit.models.AtmosphericRefractionModel:
-        """
-            Returns the currently configured refraction model.
-        
-            Returns:
-                refraction model
-        
-            Also see:
-                :meth:`~org.orekit.propagation.events.FieldElevationDetector.withRefraction`
-        
-        
-        """
-        ...
-    def withConstantElevation(self, double: float) -> 'FieldElevationDetector'[_FieldElevationDetector__T]: ...
-    def withElevationMask(self, elevationMask: org.orekit.utils.ElevationMask) -> 'FieldElevationDetector'[_FieldElevationDetector__T]: ...
-    def withRefraction(self, atmosphericRefractionModel: typing.Union[org.orekit.models.AtmosphericRefractionModel, typing.Callable]) -> 'FieldElevationDetector'[_FieldElevationDetector__T]: ...
-
-_FieldElevationExtremumDetector__T = typing.TypeVar('_FieldElevationExtremumDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldElevationExtremumDetector(FieldAbstractTopocentricDetector['FieldElevationExtremumDetector'[_FieldElevationExtremumDetector__T], _FieldElevationExtremumDetector__T], typing.Generic[_FieldElevationExtremumDetector__T]):
-    """
-    public class FieldElevationExtremumDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractTopocentricDetector`<:class:`~org.orekit.propagation.events.FieldElevationExtremumDetector`<T>, T>
-    
-        Detector for elevation extremum with respect to a ground point.
-    
-        This detector identifies when a spacecraft reaches its extremum elevation with respect to a ground point.
-    
-        As in most cases only the elevation maximum is needed and the minimum is often irrelevant, this detector is often
-        wrapped into an
-        :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.ode.events.FieldEventSlopeFilter?is`
-        configured with :meth:`~org.orekit.propagation.events.FilterType.TRIGGER_ONLY_DECREASING_EVENTS` (i.e. when the
-        elevation derivative decreases from positive values to negative values, which correspond to a maximum). Setting up this
-        filter saves some computation time as the elevation minimum occurrences are not even looked at. It is however still
-        often necessary to do an additional filtering
-    
-        Since:
-            12.0
-    """
-    @typing.overload
-    def __init__(self, t: _FieldElevationExtremumDetector__T, t2: _FieldElevationExtremumDetector__T, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
-    @typing.overload
-    def __init__(self, field: org.hipparchus.Field[_FieldElevationExtremumDetector__T], topocentricFrame: org.orekit.frames.TopocentricFrame): ...
-    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldElevationExtremumDetector__T]) -> _FieldElevationExtremumDetector__T: ...
-    def getElevation(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldElevationExtremumDetector__T]) -> _FieldElevationExtremumDetector__T: ...
-
-_FieldGroundAtNightDetector__T = typing.TypeVar('_FieldGroundAtNightDetector__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-class FieldGroundAtNightDetector(FieldAbstractTopocentricDetector['FieldGroundAtNightDetector'[_FieldGroundAtNightDetector__T], _FieldGroundAtNightDetector__T], typing.Generic[_FieldGroundAtNightDetector__T]):
-    """
-    public class FieldGroundAtNightDetector<T extends :class:`~org.orekit.propagation.events.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> extends :class:`~org.orekit.propagation.events.FieldAbstractTopocentricDetector`<:class:`~org.orekit.propagation.events.FieldGroundAtNightDetector`<T>, T>
-    
-        Detector for ground location being at night.
-    
-        This detector is mainly useful for scheduling optical measurements (either passive telescope observation of satellites
-        against the stars background or active satellite laser ranging).
-    
-        The :code:`g` function of this detector is positive when ground is at night (i.e. Sun is below dawn/dusk elevation
-        angle).
-    
-        Since:
-            13.1
-    
-        Also see:
-            :class:`~org.orekit.propagation.events.GroundAtNightDetector`
-    """
-    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame, extendedPositionProvider: typing.Union[org.orekit.utils.ExtendedPositionProvider, typing.Callable], t2: _FieldGroundAtNightDetector__T, atmosphericRefractionModel: typing.Union[org.orekit.models.AtmosphericRefractionModel, typing.Callable]): ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.FieldEventDetector.dependsOnTimeOnly`
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
-    def g(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldGroundAtNightDetector__T]) -> _FieldGroundAtNightDetector__T: ...
-
-class GroundAtNightDetector(AbstractTopocentricDetector['GroundAtNightDetector']):
-    """
-    public class GroundAtNightDetector extends :class:`~org.orekit.propagation.events.AbstractTopocentricDetector`<:class:`~org.orekit.propagation.events.GroundAtNightDetector`>
-    
-        Detector for ground location being at night.
-    
-        This detector is mainly useful for scheduling optical measurements (either passive telescope observation of satellites
-        against the stars background or active satellite laser ranging).
-    
-        The :code:`g` function of this detector is positive when ground is at night (i.e. Sun is below dawn/dusk elevation
-        angle).
-    
-        Since:
-            9.3
-    """
-    CIVIL_DAWN_DUSK_ELEVATION: typing.ClassVar[float] = ...
-    """
-    public static final double CIVIL_DAWN_DUSK_ELEVATION
-    
-        Sun elevation at civil dawn/dusk (6° below horizon).
-    
-    """
-    NAUTICAL_DAWN_DUSK_ELEVATION: typing.ClassVar[float] = ...
-    """
-    public static final double NAUTICAL_DAWN_DUSK_ELEVATION
-    
-        Sun elevation at nautical dawn/dusk (12° below horizon).
-    
-    """
-    ASTRONOMICAL_DAWN_DUSK_ELEVATION: typing.ClassVar[float] = ...
-    """
-    public static final double ASTRONOMICAL_DAWN_DUSK_ELEVATION
-    
-        Sun elevation at astronomical dawn/dusk (18° below horizon).
-    
-    """
-    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], double: float, atmosphericRefractionModel: typing.Union[org.orekit.models.AtmosphericRefractionModel, typing.Callable]): ...
-    def dependsOnTimeOnly(self) -> bool:
-        """
-            Description copied from interface: :meth:`~org.orekit.propagation.events.EventDetector.dependsOnTimeOnly`
-            Method returning true if and only if the detection function g does not depend on dependent variables, just the
-            independent one i.e. time. This information is used for performance in propagation.
-        
-            Returns:
-                flag
-        
-        
-        """
-        ...
-    def g(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
-        """
-            Compute the value of the switching function. This function must be continuous (at least in its roots neighborhood), as
-            the integrator will need to find its roots to locate the events.
-        
-            The :code:`g` function of this detector is positive when ground is at night (i.e. Sun is below dawn/dusk elevation
-            angle).
-        
-            This function only depends on date, not on the actual position of the spacecraft.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): the current state information: date, kinematics, attitude
-        
-            Returns:
-                value of the switching function
-        
-        
-        """
-        ...
-
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.propagation.events")``.
 
     AbstractDetector: typing.Type[AbstractDetector]
-    AbstractTopocentricDetector: typing.Type[AbstractTopocentricDetector]
+    AdaptableInterval: typing.Type[AdaptableInterval]
     AdapterDetector: typing.Type[AdapterDetector]
     AlignmentDetector: typing.Type[AlignmentDetector]
     AltitudeDetector: typing.Type[AltitudeDetector]
@@ -6582,7 +5648,6 @@ class __module_protocol__(Protocol):
     BooleanDetector: typing.Type[BooleanDetector]
     CylindricalShadowEclipseDetector: typing.Type[CylindricalShadowEclipseDetector]
     DateDetector: typing.Type[DateDetector]
-    DetectorModifier: typing.Type[DetectorModifier]
     EclipseDetector: typing.Type[EclipseDetector]
     ElevationDetector: typing.Type[ElevationDetector]
     ElevationExtremumDetector: typing.Type[ElevationExtremumDetector]
@@ -6595,19 +5660,16 @@ class __module_protocol__(Protocol):
     EventSlopeFilter: typing.Type[EventSlopeFilter]
     EventState: typing.Type[EventState]
     EventsLogger: typing.Type[EventsLogger]
-    ExtremumAngularSeparationDetector: typing.Type[ExtremumAngularSeparationDetector]
     ExtremumApproachDetector: typing.Type[ExtremumApproachDetector]
     FieldAbstractDetector: typing.Type[FieldAbstractDetector]
-    FieldAbstractTopocentricDetector: typing.Type[FieldAbstractTopocentricDetector]
+    FieldAdaptableInterval: typing.Type[FieldAdaptableInterval]
     FieldAdapterDetector: typing.Type[FieldAdapterDetector]
     FieldAltitudeDetector: typing.Type[FieldAltitudeDetector]
-    FieldAngularSeparationDetector: typing.Type[FieldAngularSeparationDetector]
     FieldApsideDetector: typing.Type[FieldApsideDetector]
     FieldBetaAngleDetector: typing.Type[FieldBetaAngleDetector]
     FieldBooleanDetector: typing.Type[FieldBooleanDetector]
     FieldCylindricalShadowEclipseDetector: typing.Type[FieldCylindricalShadowEclipseDetector]
     FieldDateDetector: typing.Type[FieldDateDetector]
-    FieldDetectorModifier: typing.Type[FieldDetectorModifier]
     FieldEclipseDetector: typing.Type[FieldEclipseDetector]
     FieldElevationDetector: typing.Type[FieldElevationDetector]
     FieldElevationExtremumDetector: typing.Type[FieldElevationExtremumDetector]
@@ -6615,14 +5677,11 @@ class __module_protocol__(Protocol):
     FieldEventDetectionSettings: typing.Type[FieldEventDetectionSettings]
     FieldEventDetector: typing.Type[FieldEventDetector]
     FieldEventEnablingPredicateFilter: typing.Type[FieldEventEnablingPredicateFilter]
-    FieldEventShifter: typing.Type[FieldEventShifter]
     FieldEventSlopeFilter: typing.Type[FieldEventSlopeFilter]
     FieldEventState: typing.Type[FieldEventState]
     FieldEventsLogger: typing.Type[FieldEventsLogger]
-    FieldExtremumAngularSeparationDetector: typing.Type[FieldExtremumAngularSeparationDetector]
     FieldExtremumApproachDetector: typing.Type[FieldExtremumApproachDetector]
     FieldFunctionalDetector: typing.Type[FieldFunctionalDetector]
-    FieldGroundAtNightDetector: typing.Type[FieldGroundAtNightDetector]
     FieldLatitudeCrossingDetector: typing.Type[FieldLatitudeCrossingDetector]
     FieldLatitudeRangeCrossingDetector: typing.Type[FieldLatitudeRangeCrossingDetector]
     FieldLongitudeCrossingDetector: typing.Type[FieldLongitudeCrossingDetector]
@@ -6632,7 +5691,6 @@ class __module_protocol__(Protocol):
     FieldOfViewDetector: typing.Type[FieldOfViewDetector]
     FieldParameterDrivenDateIntervalDetector: typing.Type[FieldParameterDrivenDateIntervalDetector]
     FieldRelativeDistanceDetector: typing.Type[FieldRelativeDistanceDetector]
-    FieldTimeIntervalDetector: typing.Type[FieldTimeIntervalDetector]
     FilterType: typing.Type[FilterType]
     FootprintOverlapDetector: typing.Type[FootprintOverlapDetector]
     FunctionalDetector: typing.Type[FunctionalDetector]
@@ -6653,7 +5711,6 @@ class __module_protocol__(Protocol):
     ParameterDrivenDateIntervalDetector: typing.Type[ParameterDrivenDateIntervalDetector]
     PositionAngleDetector: typing.Type[PositionAngleDetector]
     RelativeDistanceDetector: typing.Type[RelativeDistanceDetector]
-    TimeIntervalDetector: typing.Type[TimeIntervalDetector]
     VisibilityTrigger: typing.Type[VisibilityTrigger]
     handlers: org.orekit.propagation.events.handlers.__module_protocol__
     intervals: org.orekit.propagation.events.intervals.__module_protocol__

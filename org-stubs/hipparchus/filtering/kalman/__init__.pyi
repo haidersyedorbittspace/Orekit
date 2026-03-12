@@ -5,7 +5,6 @@ if sys.version_info >= (3, 8):
 else:
     from typing_extensions import Protocol
 
-import java.util
 import org.hipparchus.filtering.kalman.extended
 import org.hipparchus.filtering.kalman.linear
 import org.hipparchus.filtering.kalman.unscented
@@ -14,15 +13,17 @@ import typing
 
 
 
-class KalmanEstimate:
+_KalmanFilter__T = typing.TypeVar('_KalmanFilter__T', bound='Measurement')  # <T>
+class KalmanFilter(typing.Generic[_KalmanFilter__T]):
     """
-    public interface KalmanEstimate
+    public interfaceKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`>
     
-        Interface representing a Kalman estimate.
+        Interface representing a Kalman filter.
     
         Since:
-            4.0
+            1.3
     """
+    def estimationStep(self, t: _KalmanFilter__T) -> 'ProcessEstimate': ...
     def getCorrected(self) -> 'ProcessEstimate':
         """
             Get the current corrected state.
@@ -43,51 +44,10 @@ class KalmanEstimate:
         
         """
         ...
-    def getStateCrossCovariance(self) -> org.hipparchus.linear.RealMatrix:
-        """
-            Get the cross-covariance between the previous state and the prediction. Not required for forward filtering, but required
-            for the smoother.
-        
-            Returns:
-                cross-covariance
-        
-        
-        """
-        ...
-
-class KalmanObserver:
-    """
-    public interface KalmanObserver
-    
-        Observer for Kalman filter recursions.
-    
-        This interface is intended to be implemented by users to monitor the progress of the Kalman filter estimator during
-        estimation.
-    """
-    def init(self, kalmanEstimate: KalmanEstimate) -> None:
-        """
-            Callback for initialisation of observer.
-        
-            Parameters:
-                estimate (:class:`~org.hipparchus.filtering.kalman.KalmanEstimate`): estimate calculated by a Kalman filter
-        
-        
-        """
-        ...
-    def updatePerformed(self, kalmanEstimate: KalmanEstimate) -> None:
-        """
-            Notification callback after each Kalman filter measurement update.
-        
-            Parameters:
-                estimate (:class:`~org.hipparchus.filtering.kalman.KalmanEstimate`): estimate calculated by a Kalman filter
-        
-        
-        """
-        ...
 
 class Measurement:
     """
-    public interface Measurement
+    public interfaceMeasurement
     
         Interface defining a measurement on process.
     
@@ -127,7 +87,7 @@ class Measurement:
 
 class ProcessEstimate:
     """
-    public class ProcessEstimate extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classProcessEstimate extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Holder for process state and covariance.
     
@@ -228,95 +188,11 @@ class ProcessEstimate:
         """
         ...
 
-_KalmanFilter__T = typing.TypeVar('_KalmanFilter__T', bound=Measurement)  # <T>
-class KalmanFilter(KalmanEstimate, typing.Generic[_KalmanFilter__T]):
-    """
-    public interface KalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
-    
-        Interface representing a Kalman filter.
-    
-        Since:
-            1.3
-    """
-    def estimationStep(self, t: _KalmanFilter__T) -> ProcessEstimate: ...
-    def setObserver(self, kalmanObserver: typing.Union[KalmanObserver, typing.Callable]) -> None:
-        """
-            Set the filter observer callback.
-        
-            Parameters:
-                observer (:class:`~org.hipparchus.filtering.kalman.KalmanObserver`): the observer
-        
-        
-        """
-        ...
-
-class KalmanSmoother(KalmanObserver):
-    """
-    public class KalmanSmoother extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.filtering.kalman.KalmanObserver`
-    
-        Kalman smoother for linear, extended or unscented filters.
-    
-        This implementation is attached to a filter using the observer mechanism. Once all measurements have been processed by
-        the filter, the smoothing method can be called.
-    
-        For example
-    
-        .. code-block: java
-        
-             // Kalman filter
-             final KalmanFilter<SimpleMeasurement> filter = new LinearKalmanFilter<>(decomposer, process, initialState);
-        
-             // Smoother observer
-             final KalmanSmoother smoother = new KalmanSmoother(decomposer);
-             filter.setObserver(smoother);
-        
-             // Process measurements with filter (forwards pass)
-             measurements.forEach(filter::estimationStep);
-        
-             // Smooth backwards
-             List<ProcessEstimate> smoothedStates = smoother.backwardsSmooth();
-         
-    
-        Also see:
-            "Särkkä, S. Bayesian Filtering and Smoothing. Cambridge 2013"
-    """
-    def __init__(self, matrixDecomposer: typing.Union[org.hipparchus.linear.MatrixDecomposer, typing.Callable]): ...
-    def backwardsSmooth(self) -> java.util.List[ProcessEstimate]: ...
-    def init(self, kalmanEstimate: KalmanEstimate) -> None:
-        """
-            Description copied from interface: :meth:`~org.hipparchus.filtering.kalman.KalmanObserver.init`
-            Callback for initialisation of observer.
-        
-            Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanObserver.init` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanObserver`
-        
-            Parameters:
-                estimate (:class:`~org.hipparchus.filtering.kalman.KalmanEstimate`): estimate calculated by a Kalman filter
-        
-        
-        """
-        ...
-    def updatePerformed(self, kalmanEstimate: KalmanEstimate) -> None:
-        """
-            Description copied from interface: :meth:`~org.hipparchus.filtering.kalman.KalmanObserver.updatePerformed`
-            Notification callback after each Kalman filter measurement update.
-        
-            Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanObserver.updatePerformed` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanObserver`
-        
-            Parameters:
-                estimate (:class:`~org.hipparchus.filtering.kalman.KalmanEstimate`): estimate calculated by a Kalman filter
-        
-        
-        """
-        ...
-
 _AbstractKalmanFilter__T = typing.TypeVar('_AbstractKalmanFilter__T', bound=Measurement)  # <T>
 class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generic[_AbstractKalmanFilter__T]):
     """
-    public abstract class AbstractKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.filtering.kalman.KalmanFilter`<T>
+    public abstract classAbstractKalmanFilter<T extends :class:`~org.hipparchus.filtering.kalman.Measurement`> extends :class:`~org.hipparchus.filtering.kalman.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.filtering.kalman.KalmanFilter`<T>
     
         Shared parts between linear and non-linear Kalman filters.
     
@@ -328,8 +204,8 @@ class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generi
             Get the corrected state.
         
             Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanEstimate.getCorrected` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
+                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.getCorrected` in
+                interface :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
         
             Returns:
                 corrected state
@@ -342,40 +218,11 @@ class AbstractKalmanFilter(KalmanFilter[_AbstractKalmanFilter__T], typing.Generi
             Get the predicted state.
         
             Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanEstimate.getPredicted` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
+                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.getPredicted` in
+                interface :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
         
             Returns:
                 predicted state
-        
-        
-        """
-        ...
-    def getStateCrossCovariance(self) -> org.hipparchus.linear.RealMatrix:
-        """
-            Get the cross-covariance between the previous state and the prediction. Not required for forward filtering, but required
-            for the smoother.
-        
-            Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanEstimate.getStateCrossCovariance` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanEstimate`
-        
-            Returns:
-                cross-covariance
-        
-        
-        """
-        ...
-    def setObserver(self, kalmanObserver: typing.Union[KalmanObserver, typing.Callable]) -> None:
-        """
-            Set the filter observer callback.
-        
-            Specified by:
-                :meth:`~org.hipparchus.filtering.kalman.KalmanFilter.setObserver` in
-                interface :class:`~org.hipparchus.filtering.kalman.KalmanFilter`
-        
-            Parameters:
-                kalmanObserver (:class:`~org.hipparchus.filtering.kalman.KalmanObserver`): the observer
         
         
         """
@@ -386,10 +233,7 @@ class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.hipparchus.filtering.kalman")``.
 
     AbstractKalmanFilter: typing.Type[AbstractKalmanFilter]
-    KalmanEstimate: typing.Type[KalmanEstimate]
     KalmanFilter: typing.Type[KalmanFilter]
-    KalmanObserver: typing.Type[KalmanObserver]
-    KalmanSmoother: typing.Type[KalmanSmoother]
     Measurement: typing.Type[Measurement]
     ProcessEstimate: typing.Type[ProcessEstimate]
     extended: org.hipparchus.filtering.kalman.extended.__module_protocol__

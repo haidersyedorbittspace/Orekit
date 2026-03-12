@@ -611,24 +611,8 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
         
         """
         ...
-    @typing.overload
     def createDataFields(self, boolean: bool, boolean2: bool, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, boolean3: bool, timeStampedAngularCoordinates: org.orekit.utils.TimeStampedAngularCoordinates) -> typing.MutableSequence[str]:
         """
-            Get the attitude data fields corresponding to the attitude type.
-        
-            This method returns the components in CCSDS units (i.e. degrees, degrees per seconds…).
-        
-            Parameters:
-                isFirst (boolean): if true the first quaternion component is the scalar component
-                isExternal2SpacecraftBody (boolean): true attitude is from external frame to spacecraft body frame
-                eulerRotSequence (:class:`~org.orekit.files.ccsds.ndm.adm.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.RotationOrder?is`): sequance of Euler angles
-                isSpacecraftBodyRate (boolean): if true Euler rates are specified in spacecraft body frame
-                attitude (:class:`~org.orekit.utils.TimeStampedAngularCoordinates`): angular coordinates, using :class:`~org.orekit.attitudes.Attitude` convention
-                formatter (:class:`~org.orekit.utils.Formatter`): used to format doubles and dates (i.e. from inertial frame to spacecraft frame)
-        
-            Returns:
-                the attitude data in CCSDS units
-        
             Get the attitude data fields corresponding to the attitude type.
         
             This method returns the components in CCSDS units (i.e. degrees, degrees per seconds…).
@@ -647,8 +631,6 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
         
         """
         ...
-    @typing.overload
-    def createDataFields(self, boolean: bool, boolean2: bool, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, boolean3: bool, timeStampedAngularCoordinates: org.orekit.utils.TimeStampedAngularCoordinates, formatter: org.orekit.utils.Formatter) -> typing.MutableSequence[str]: ...
     def generateData(self, boolean: bool, boolean2: bool, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, boolean3: bool, timeStampedAngularCoordinates: org.orekit.utils.TimeStampedAngularCoordinates) -> typing.MutableSequence[float]:
         """
             Generate the attitude data corresponding to the attitude type.

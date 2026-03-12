@@ -19,6 +19,7 @@ import org.orekit.estimation.measurements.gnss
 import org.orekit.estimation.measurements.modifiers
 import org.orekit.frames
 import org.orekit.models.earth.displacement
+import org.orekit.models.earth.weather
 import org.orekit.propagation
 import org.orekit.time
 import org.orekit.utils
@@ -133,19 +134,14 @@ class ComparableMeasurement(org.orekit.time.TimeStamped, java.lang.Comparable['C
         """
         
             Measurements comparison is primarily chronological, but measurements with the same date are sorted based on the observed
-            value. Even if they have the same value too, they will *likely* not be considered equal if they correspond to different
-            instances.
-        
-            Care should be taken before storing measurements in a
-            :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.SortedSet?is` as it may
-            lose redundant measurements if they, by chance, have the same identity hash code.
+            value. Even if they have the same value too, they will *not* be considered equal if they correspond to different
+            instances. This allows to store measurements in
+            :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.util.SortedSet?is` without
+            losing any measurements, even redundant ones.
         
             Specified by:
                 :meth:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable.html?is` in
                 interface :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Comparable?is`
-        
-            Also see:
-                :meth:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.System.html?is`
         
         
         """
@@ -158,21 +154,6 @@ class ComparableMeasurement(org.orekit.time.TimeStamped, java.lang.Comparable['C
         
             Returns:
                 observed value
-        
-        
-        """
-        ...
-    def setObservedValue(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
-        """
-            Set the observed value.
-        
-            The observed value is the value that was measured by the instrument.
-        
-            Parameters:
-                newObserved (double[]): observed value
-        
-            Since:
-                13.0
         
         
         """
@@ -205,6 +186,9 @@ class EstimatedEarthFrameProvider(org.orekit.frames.TransformProvider):
     
         Since:
             9.1
+    
+        Also see:
+            :meth:`~serialized`
     """
     EARTH_ANGULAR_VELOCITY: typing.ClassVar[float] = ...
     """
@@ -421,19 +405,6 @@ class EstimationModifier(org.orekit.utils.ParameterDriversProvider, typing.Gener
         Since:
             8.0
     """
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def modify(self, estimatedMeasurement: 'EstimatedMeasurement'[_EstimationModifier__T]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: 'EstimatedMeasurementBase'[_EstimationModifier__T]) -> None: ...
 
@@ -553,10 +524,25 @@ class GroundStation:
     
     
     """
+    INTERMEDIATE_SUFFIX: typing.ClassVar[str] = ...
+    """
+    public static final :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is` INTERMEDIATE_SUFFIX
+    
+        Suffix for ground station intermediate frame name.
+    
+        Also see:
+            :meth:`~constant`
+    
+    
+    """
     @typing.overload
     def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame): ...
     @typing.overload
     def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame, eOPHistory: org.orekit.frames.EOPHistory, *stationDisplacement: typing.Union[org.orekit.models.earth.displacement.StationDisplacement, typing.Callable]): ...
+    @typing.overload
+    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame, pressureTemperatureHumidityProvider: org.orekit.models.earth.weather.PressureTemperatureHumidityProvider): ...
+    @typing.overload
+    def __init__(self, topocentricFrame: org.orekit.frames.TopocentricFrame, pressureTemperatureHumidityProvider: org.orekit.models.earth.weather.PressureTemperatureHumidityProvider, eOPHistory: org.orekit.frames.EOPHistory, *stationDisplacement: typing.Union[org.orekit.models.earth.displacement.StationDisplacement, typing.Callable]): ...
     def getBaseFrame(self) -> org.orekit.frames.TopocentricFrame:
         """
             Get the base frame associated with the station.
@@ -832,6 +818,40 @@ class GroundStation:
         
         """
         ...
+    _getPressureTemperatureHumidity_0__T = typing.TypeVar('_getPressureTemperatureHumidity_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def getPressureTemperatureHumidity(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_getPressureTemperatureHumidity_0__T]) -> org.orekit.models.earth.weather.FieldPressureTemperatureHumidity[_getPressureTemperatureHumidity_0__T]:
+        """
+            Get the weather parameters.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): date at which weather parameters are requested
+        
+            Returns:
+                weather parameters
+        
+            Since:
+                12.1
+        
+        
+        """
+        ...
+    @typing.overload
+    def getPressureTemperatureHumidity(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.models.earth.weather.PressureTemperatureHumidity:
+        """
+            Get the weather parameters.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): date at which weather parameters are requested
+        
+            Returns:
+                weather parameters
+        
+            Since:
+                12.1
+        
+        """
+        ...
     def getPrimeMeridianDriftDriver(self) -> org.orekit.utils.ParameterDriver:
         """
             Get a driver allowing to add a prime meridian rotation rate.
@@ -915,10 +935,7 @@ class ObservableSatellite:
     
     
     """
-    @typing.overload
     def __init__(self, int: int): ...
-    @typing.overload
-    def __init__(self, int: int, string: str): ...
     def equals(self, object: typing.Any) -> bool:
         """
         
@@ -982,7 +999,7 @@ class ObservableSatellite:
             :meth:`~org.orekit.estimation.measurements.gnss.AmbiguityCache.getAmbiguity`
         
             Returns:
-                name for the satellite
+                name for the satellite (built from the propagator index)
         
             Since:
                 12.1
@@ -1127,7 +1144,7 @@ class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedM
             8.0
     """
     def __init__(self, t: _EstimatedMeasurementBase__T, int: int, int2: int, spacecraftStateArray: typing.Union[typing.List[org.orekit.propagation.SpacecraftState], jpype.JArray], timeStampedPVCoordinatesArray: typing.Union[typing.List[org.orekit.utils.TimeStampedPVCoordinates], jpype.JArray]): ...
-    def getAppliedEffects(self) -> java.util.Map[EstimationModifier[_EstimatedMeasurementBase__T], typing.MutableSequence[float]]: ...
+    def getAppliedEffects(self) -> java.util.IdentityHashMap[EstimationModifier[_EstimatedMeasurementBase__T], typing.MutableSequence[float]]: ...
     def getCount(self) -> int:
         """
             Get the evaluations counter.
@@ -1269,22 +1286,6 @@ class EstimatedMeasurementBase(ComparableMeasurement, typing.Generic[_EstimatedM
         
             Also see:
                 :meth:`~org.orekit.estimation.measurements.EstimatedMeasurementBase.modifyEstimatedValue`
-        
-        
-        """
-        ...
-    def setObservedValue(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
-        """
-            Set the observed value.
-        
-            The observed value is the value that was measured by the instrument.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.setObservedValue` in
-                interface :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
-        
-            Parameters:
-                observed (double[]): observed value
         
         
         """
@@ -1610,27 +1611,12 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
         
         """
         ...
-    def setObservedValue(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
-        """
-            Set the observed value.
-        
-            The observed value is the value that was measured by the instrument.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.ComparableMeasurement.setObservedValue` in
-                interface :class:`~org.orekit.estimation.measurements.ComparableMeasurement`
-        
-            Parameters:
-                newObserved (double[]): observed value
-        
-        
-        """
-        ...
-    _signalTimeOfFlightAdjustableEmitter_2__T = typing.TypeVar('_signalTimeOfFlightAdjustableEmitter_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _signalTimeOfFlightAdjustableEmitter_3__T = typing.TypeVar('_signalTimeOfFlightAdjustableEmitter_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _signalTimeOfFlight_3__T = typing.TypeVar('_signalTimeOfFlight_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _signalTimeOfFlight_4__T = typing.TypeVar('_signalTimeOfFlight_4__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _signalTimeOfFlight_5__T = typing.TypeVar('_signalTimeOfFlight_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def signalTimeOfFlightAdjustableEmitter(pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate2: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> float:
+    def signalTimeOfFlight(pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate: org.orekit.time.AbsoluteDate, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate2: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> float:
         """
             Compute propagation delay on a link leg (typically downlink or uplink).
         
@@ -1639,39 +1625,57 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
                 approxEmissionDate (:class:`~org.orekit.time.AbsoluteDate`): approximate emission date
                 receiverPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): fixed position of receiver at :code:`signalArrivalDate`
                 signalArrivalDate (:class:`~org.orekit.time.AbsoluteDate`): date at which the signal arrives to receiver
-                frame (:class:`~org.orekit.frames.Frame`): inertial frame in which receiver is defined
+                receiverFrame (:class:`~org.orekit.frames.Frame`): frame in which receiver is defined
         
             Returns:
                 *positive* delay between signal emission and signal reception dates
         
             Since:
-                13.0
+                12.1
+        
+        :class:`~org.orekit.estimation.measurements.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` :class:`~org.orekit.annotation.DefaultDataContext` public static <T extends :class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.CalculusFieldElement?is`<T>> T signalTimeOfFlight (:class:`~org.orekit.utils.TimeStampedFieldPVCoordinates`<T> adjustableEmitterPV, :class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> receiverPosition, :class:`~org.orekit.time.FieldAbsoluteDate`<T> signalArrivalDate)
+        
+            Deprecated.
+            as of 12.1, replaced by either :meth:`~org.orekit.estimation.measurements.AbstractMeasurement.signalTimeOfFlight` or
+            :meth:`~org.orekit.estimation.measurements.AbstractMeasurement.signalTimeOfFlight`
+            Compute propagation delay on a link leg (typically downlink or uplink).
+        
+            Parameters:
+                adjustableEmitterPV (:class:`~org.orekit.utils.TimeStampedFieldPVCoordinates`<T> adjustableEmitterPV): position/velocity of emitter that may be adjusted
+                receiverPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> receiverPosition): fixed position of receiver at :code:`signalArrivalDate`, in the same frame as :code:`adjustableEmitterPV`
+                signalArrivalDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> signalArrivalDate): date at which the signal arrives to receiver
+        
+            Returns:
+                *positive* delay between signal emission and signal reception dates
         
         """
         ...
     @typing.overload
     @staticmethod
-    def signalTimeOfFlightAdjustableEmitter(timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> float:
+    def signalTimeOfFlight(timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate) -> float:
         """
             Compute propagation delay on a link leg (typically downlink or uplink).
         
             Parameters:
                 adjustableEmitterPV (:class:`~org.orekit.utils.TimeStampedPVCoordinates`): position/velocity of emitter that may be adjusted
                 receiverPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): fixed position of receiver at :code:`signalArrivalDate`
-                frame (:class:`~org.orekit.time.AbsoluteDate`): inertial frame in which both :code:`adjustableEmitterPV` and :code:`receiverPosition` are defined
+                receiverFrame (:class:`~org.orekit.time.AbsoluteDate`): frame in which both :code:`adjustableEmitterPV` and :code:`receiver receiverPosition` are defined
                 signalArrivalDate (:class:`~org.orekit.frames.Frame`): date at which the signal arrives to receiver
         
             Returns:
                 *positive* delay between signal emission and signal reception dates
         
             Since:
-                13.0
+                12.1
         
         """
         ...
     @typing.overload
     @staticmethod
-    def signalTimeOfFlightAdjustableEmitter(fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_signalTimeOfFlightAdjustableEmitter_2__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlightAdjustableEmitter_2__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_signalTimeOfFlightAdjustableEmitter_2__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlightAdjustableEmitter_2__T], frame: org.orekit.frames.Frame) -> _signalTimeOfFlightAdjustableEmitter_2__T:
+    def signalTimeOfFlight(timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> float: ...
+    @typing.overload
+    @staticmethod
+    def signalTimeOfFlight(fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_signalTimeOfFlight_3__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlight_3__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_signalTimeOfFlight_3__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlight_3__T], frame: org.orekit.frames.Frame) -> _signalTimeOfFlight_3__T:
         """
             Compute propagation delay on a link leg (typically downlink or uplink).
         
@@ -1680,20 +1684,23 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
                 approxEmissionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> approxEmissionDate): approximate emission date
                 receiverPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> receiverPosition): fixed position of receiver at :code:`signalArrivalDate`, in the same frame as :code:`adjustableEmitterPV`
                 signalArrivalDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> signalArrivalDate): date at which the signal arrives to receiver
-                frame (:class:`~org.orekit.frames.Frame`): inertial frame in which receiver is defined
+                receiverFrame (:class:`~org.orekit.frames.Frame`): frame in which receiver is defined
         
             Returns:
                 *positive* delay between signal emission and signal reception dates
         
             Since:
-                13.0
+                12.1
         
         
         """
         ...
     @typing.overload
     @staticmethod
-    def signalTimeOfFlightAdjustableEmitter(timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_signalTimeOfFlightAdjustableEmitter_3__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_signalTimeOfFlightAdjustableEmitter_3__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlightAdjustableEmitter_3__T], frame: org.orekit.frames.Frame) -> _signalTimeOfFlightAdjustableEmitter_3__T:
+    def signalTimeOfFlight(timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_signalTimeOfFlight_4__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_signalTimeOfFlight_4__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlight_4__T]) -> _signalTimeOfFlight_4__T: ...
+    @typing.overload
+    @staticmethod
+    def signalTimeOfFlight(timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_signalTimeOfFlight_5__T], fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_signalTimeOfFlight_5__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlight_5__T], frame: org.orekit.frames.Frame) -> _signalTimeOfFlight_5__T:
         """
             Compute propagation delay on a link leg (typically downlink or uplink).
         
@@ -1701,97 +1708,16 @@ class AbstractMeasurement(ObservedMeasurement[_AbstractMeasurement__T], typing.G
                 adjustableEmitterPV (:class:`~org.orekit.utils.TimeStampedFieldPVCoordinates`<T> adjustableEmitterPV): position/velocity of emitter that may be adjusted
                 receiverPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> receiverPosition): fixed position of receiver at :code:`signalArrivalDate`, in the same frame as :code:`adjustableEmitterPV`
                 signalArrivalDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> signalArrivalDate): date at which the signal arrives to receiver
-                frame (:class:`~org.orekit.frames.Frame`): inertial frame in which both :code:`adjustableEmitterPV` and :code:`receiverPosition` are defined
+                receiverFrame (:class:`~org.orekit.frames.Frame`): frame in which receiver is defined
         
             Returns:
                 *positive* delay between signal emission and signal reception dates
         
             Since:
-                13.0
+                12.1
         
         """
         ...
-    _signalTimeOfFlightAdjustableReceiver_2__T = typing.TypeVar('_signalTimeOfFlightAdjustableReceiver_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _signalTimeOfFlightAdjustableReceiver_3__T = typing.TypeVar('_signalTimeOfFlightAdjustableReceiver_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    @staticmethod
-    def signalTimeOfFlightAdjustableReceiver(vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate, pVCoordinatesProvider: typing.Union[org.orekit.utils.PVCoordinatesProvider, typing.Callable], absoluteDate2: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> float:
-        """
-            Compute propagation delay on a link leg (typically downlink or uplink).
-        
-            Parameters:
-                emitterPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): fixed position of emitter
-                emissionDate (:class:`~org.orekit.time.AbsoluteDate`): emission date
-                adjustableReceiverPV (:class:`~org.orekit.utils.TimeStampedPVCoordinates`): position/velocity of receiver that may be adjusted
-                approxReceptionDate (:class:`~org.orekit.time.AbsoluteDate`): approximate reception date
-                frame (:class:`~org.orekit.frames.Frame`): inertial frame in which both :code:`emitterPosition` and :code:`adjustableReceiverPV` are defined
-        
-            Returns:
-                *positive* delay between signal emission and signal reception dates
-        
-            Since:
-                13.0
-        
-            Compute propagation delay on a link leg (typically downlink or uplink).
-        
-            Parameters:
-                emitterPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.Vector3D?is`): fixed position of emitter
-                emissionDate (:class:`~org.orekit.time.AbsoluteDate`): emission date
-                adjustableReceiver (:class:`~org.orekit.utils.PVCoordinatesProvider`): provider for adjusting receiver position
-                approxReceptionDate (:class:`~org.orekit.time.AbsoluteDate`): approximate reception date
-                frame (:class:`~org.orekit.frames.Frame`): inertial frame in which emitter is defined
-        
-            Returns:
-                *positive* delay between signal emission and signal reception dates
-        
-            Since:
-                13.0
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def signalTimeOfFlightAdjustableReceiver(vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, absoluteDate: org.orekit.time.AbsoluteDate, timeStampedPVCoordinates: org.orekit.utils.TimeStampedPVCoordinates, absoluteDate2: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame) -> float: ...
-    @typing.overload
-    @staticmethod
-    def signalTimeOfFlightAdjustableReceiver(fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_signalTimeOfFlightAdjustableReceiver_2__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlightAdjustableReceiver_2__T], fieldPVCoordinatesProvider: typing.Union[org.orekit.utils.FieldPVCoordinatesProvider[_signalTimeOfFlightAdjustableReceiver_2__T], typing.Callable[[org.orekit.time.FieldAbsoluteDate[org.hipparchus.CalculusFieldElement], org.orekit.frames.Frame], org.orekit.utils.TimeStampedFieldPVCoordinates[org.hipparchus.CalculusFieldElement]]], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlightAdjustableReceiver_2__T], frame: org.orekit.frames.Frame) -> _signalTimeOfFlightAdjustableReceiver_2__T:
-        """
-            Compute propagation delay on a link leg (typically downlink or uplink).
-        
-            Parameters:
-                emitterPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> emitterPosition): fixed position of emitter
-                emissionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> emissionDate): emission date
-                adjustableReceiverPV (:class:`~org.orekit.utils.TimeStampedFieldPVCoordinates`<T> adjustableReceiverPV): position/velocity of emitter that may be adjusted
-                approxReceptionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> approxReceptionDate): approximate reception date
-                frame (:class:`~org.orekit.frames.Frame`): inertial frame in which both :code:`emitterPosition` and :code:`adjustableReceiverPV` are defined
-        
-            Returns:
-                *positive* delay between signal emission and signal reception dates
-        
-            Since:
-                13.0
-        
-            Compute propagation delay on a link leg (typically downlink or uplink).
-        
-            Parameters:
-                emitterPosition (:class:`~org.orekit.estimation.measurements.https:.www.hipparchus.org.apidocs.org.hipparchus.geometry.euclidean.threed.FieldVector3D?is`<T> emitterPosition): fixed position of emitter
-                emissionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> emissionDate): emission date
-                adjustableReceiver (:class:`~org.orekit.utils.FieldPVCoordinatesProvider`<T> adjustableReceiver): provider for adjusting receiver position
-                approxReceptionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> approxReceptionDate): approximate reception date
-                frame (:class:`~org.orekit.frames.Frame`): inertial frame in which emitter is defined
-        
-            Returns:
-                *positive* delay between signal emission and signal reception dates
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
-    @typing.overload
-    @staticmethod
-    def signalTimeOfFlightAdjustableReceiver(fieldVector3D: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_signalTimeOfFlightAdjustableReceiver_3__T], fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlightAdjustableReceiver_3__T], timeStampedFieldPVCoordinates: org.orekit.utils.TimeStampedFieldPVCoordinates[_signalTimeOfFlightAdjustableReceiver_3__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_signalTimeOfFlightAdjustableReceiver_3__T], frame: org.orekit.frames.Frame) -> _signalTimeOfFlightAdjustableReceiver_3__T: ...
 
 _EstimatedMeasurement__T = typing.TypeVar('_EstimatedMeasurement__T', bound=ObservedMeasurement)  # <T>
 class EstimatedMeasurement(EstimatedMeasurementBase[_EstimatedMeasurement__T], typing.Generic[_EstimatedMeasurement__T]):
@@ -2021,40 +1947,6 @@ class MultiplexedMeasurement(AbstractMeasurement['MultiplexedMeasurement']):
     def getEstimatedMeasurements(self) -> java.util.List[EstimatedMeasurement[typing.Any]]: ...
     def getEstimatedMeasurementsWithoutDerivatives(self) -> java.util.List[EstimatedMeasurementBase[typing.Any]]: ...
     def getMeasurements(self) -> java.util.List[ObservedMeasurement[typing.Any]]: ...
-    def getMultiplexedStateIndex(self, int: int, int2: int) -> int:
-        """
-            Get the spacecraft state index in the multiplexed measurement.
-        
-            Parameters:
-                measurementIndex (int): index of the underlying measurement
-                underlyingStateIndex (int): index of the spacecraft state in the underlying array
-        
-            Returns:
-                spacecraft state index in the multiplexed measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
-    def getUnderlyingStateIndex(self, int: int, int2: int) -> int:
-        """
-            Get the spacecraft state index in the underlying measurement.
-        
-            Parameters:
-                measurementIndex (int): index of the underlying measurement
-                multiplexedStateIndex (int): index of the spacecraft state in the multiplexed array
-        
-            Returns:
-                spacecraft state index in the underlying measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
 
 class PV(AbstractMeasurement['PV']):
     """

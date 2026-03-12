@@ -6,7 +6,6 @@ else:
     from typing_extensions import Protocol
 
 import java.io
-import java.lang
 import java.util
 import jpype
 import org.hipparchus
@@ -14,74 +13,12 @@ import org.orekit.bodies
 import org.orekit.data
 import org.orekit.frames
 import org.orekit.gnss.metric.messages.ssr.subtype
-import org.orekit.models.earth.ionosphere.nequick
 import org.orekit.propagation
 import org.orekit.time
 import org.orekit.utils
 import typing
 
 
-
-class IonosphericDelayModel(org.orekit.utils.ParameterDriversProvider):
-    """
-    public interface IonosphericDelayModel extends :class:`~org.orekit.utils.ParameterDriversProvider`
-    
-        Defines a ionospheric model, used to calculate the path delay imposed to electro-magnetic signals between an orbital
-        satellite and a ground station.
-    
-        Since 10.0, this interface can be used for models that aspire to estimate ionospheric parameters.
-    
-        Since:
-            13.0.3
-    """
-    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, absoluteDate: org.orekit.time.AbsoluteDate, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
-        """
-            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
-        
-            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
-            path delay will be equal to zero.
-        
-            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
-            implemented to compute the path delay for any elevation angle.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.AbsoluteDate`): date at signal reception
-                frequency (double): frequency of the signal in Hz
-                parameters (double[]): ionospheric model parameters at state date
-        
-            Returns:
-                the path delay due to the ionosphere in m
-        
-        """
-        ...
-    @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_1__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_1__T], double: float, tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray]) -> _pathDelay_1__T:
-        """
-            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
-        
-            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
-            path delay will be equal to zero.
-        
-            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
-            implemented to compute the path delay for any elevation angle.
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): spacecraft state
-                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> receptionDate): date at signal reception
-                frequency (double): frequency of the signal in Hz
-                parameters (T[]): ionospheric model parameters at state date
-        
-            Returns:
-                the path delay due to the ionosphere in m
-        
-        
-        """
-        ...
 
 class IonosphericMappingFunction:
     """
@@ -318,9 +255,9 @@ class KlobucharIonoCoefficientsLoader(org.orekit.data.AbstractSelfFeedingLoader,
         """
         ...
 
-class EstimatedIonosphericModel(IonosphericModel, IonosphericDelayModel):
+class EstimatedIonosphericModel(IonosphericModel):
     """
-    public class EstimatedIonosphericModel extends :class:`~org.orekit.models.earth.ionosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`, :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
+    public class EstimatedIonosphericModel extends :class:`~org.orekit.models.earth.ionosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`
     
         An estimated ionospheric model. The ionospheric delay is computed according to the formula:
     
@@ -350,9 +287,8 @@ class EstimatedIonosphericModel(IonosphericModel, IonosphericDelayModel):
     """
     def __init__(self, ionosphericMappingFunction: IonosphericMappingFunction, double: float): ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _pathDelay_3__T = typing.TypeVar('_pathDelay_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _pathDelay_4__T = typing.TypeVar('_pathDelay_4__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _pathDelay_5__T = typing.TypeVar('_pathDelay_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def pathDelay(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
@@ -379,28 +315,6 @@ class EstimatedIonosphericModel(IonosphericModel, IonosphericDelayModel):
         
             Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
-            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
-            path delay will be equal to zero.
-        
-            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
-            implemented to compute the path delay for any elevation angle.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.AbsoluteDate`): date at signal reception
-                frequency (double): frequency of the signal in Hz
-                parameters (double[]): ionospheric model parameters at state date
-        
-            Returns:
-                the path delay due to the ionosphere in m
-        
-            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
-        
             The path delay is computed for any elevation angle.
         
             Parameters:
@@ -416,9 +330,7 @@ class EstimatedIonosphericModel(IonosphericModel, IonosphericDelayModel):
     @typing.overload
     def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, absoluteDate: org.orekit.time.AbsoluteDate, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
-    @typing.overload
-    def pathDelay(self, t: _pathDelay_3__T, double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T:
+    def pathDelay(self, t: _pathDelay_2__T, double: float, tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray]) -> _pathDelay_2__T:
         """
             Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -443,28 +355,6 @@ class EstimatedIonosphericModel(IonosphericModel, IonosphericDelayModel):
         
             Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
-            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
-            path delay will be equal to zero.
-        
-            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
-            implemented to compute the path delay for any elevation angle.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): spacecraft state
-                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> receptionDate): date at signal reception
-                frequency (double): frequency of the signal in Hz
-                parameters (T[]): ionospheric model parameters at state date
-        
-            Returns:
-                the path delay due to the ionosphere in m
-        
-            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
-        
             The path delay is computed for any elevation angle.
         
             Parameters:
@@ -479,13 +369,11 @@ class EstimatedIonosphericModel(IonosphericModel, IonosphericDelayModel):
         """
         ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_4__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_4__T], jpype.JArray]) -> _pathDelay_4__T: ...
-    @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_5__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_5__T], double: float, tArray: typing.Union[typing.List[_pathDelay_5__T], jpype.JArray]) -> _pathDelay_5__T: ...
+    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T: ...
 
-class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
+class GlobalIonosphereMapModel(IonosphericModel):
     """
-    public class GlobalIonosphereMapModel extends :class:`~org.orekit.models.earth.ionosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`, :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
+    public class GlobalIonosphereMapModel extends :class:`~org.orekit.models.earth.ionosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`
     
         Global Ionosphere Map (GIM) model. The ionospheric delay is computed according to the formulas:
     
@@ -502,16 +390,15 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
           - VTEC: The Vertical Total Electron Content in TECUnits.
           - F(elevation): A mapping function which depends on satellite elevation.
     
-        The VTEC is read from a IONEX file. A file contains, for a given day, VTEC maps corresponding to snapshots at some
-        sampling hours within the day. VTEC maps are TEC Values on regular latitude, longitude grids (typically global 2.5° x
-        5.0° grids).
+        The VTEC is read from a IONEX file. A stream contains, for a given day, the values of the TEC for each hour of the day.
+        Values are given on a global 2.5° x 5.0° (latitude x longitude) grid.
     
         A bilinear interpolation is performed the case of the user initialize the latitude and the longitude with values that
         are not contained in the stream.
     
         A temporal interpolation is also performed to compute the VTEC at the desired date.
     
-        IONEX files are obtained from :class:`~org.orekit.models.earth.ionosphere.https:.cddis.nasa.gov.gnss.products.ionex`.
+        IONEX files are obtained from :class:`~org.orekit.models.earth.ionosphere.ftp:.cddis.nasa.gov.gnss.products.ionex`.
     
         The files have to be extracted to UTF-8 text files before being read by this loader.
     
@@ -548,10 +435,6 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
             ...
          
     
-        Note that this model :meth:`~org.orekit.models.earth.ionosphere.GlobalIonosphereMapModel.pathDelay` methods *requires*
-        the :class:`~org.orekit.frames.TopocentricFrame` to lie on a :class:`~org.orekit.bodies.OneAxisEllipsoid` body shape,
-        because the single layer on which pierce point is computed must be an ellipsoidal shape at some altitude.
-    
         Also see:
             "Schaer, S., W. Gurtner, and J. Feltens, 1998, IONEX: The IONosphere Map EXchange Format Version 1, February 25, 1998,
             Proceedings of the IGS AC Workshop Darmstadt, Germany, February 9–11, 1998"
@@ -561,27 +444,9 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
     @typing.overload
     def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScale: org.orekit.time.TimeScale): ...
     @typing.overload
-    def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScale: org.orekit.time.TimeScale, timeInterpolator: 'GlobalIonosphereMapModel.TimeInterpolator'): ...
-    @typing.overload
     def __init__(self, timeScale: org.orekit.time.TimeScale, *dataSource: org.orekit.data.DataSource): ...
-    @typing.overload
-    def __init__(self, timeScale: org.orekit.time.TimeScale, timeInterpolator: 'GlobalIonosphereMapModel.TimeInterpolator', *dataSource: org.orekit.data.DataSource): ...
-    def getInterpolator(self) -> 'GlobalIonosphereMapModel.TimeInterpolator':
-        """
-            Get the time interpolator used.
-        
-            Returns:
-                time interpolator used
-        
-            Since:
-                13.1.1
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _pathDelay_3__T = typing.TypeVar('_pathDelay_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
@@ -607,35 +472,10 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
             Returns:
                 the path delay due to the ionosphere in m
         
-            Description copied from interface: :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay`
-            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
-        
-            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
-            path delay will be equal to zero.
-        
-            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
-            implemented to compute the path delay for any elevation angle.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.AbsoluteDate`): date at signal reception
-                frequency (double): frequency of the signal in Hz
-                parameters (double[]): ionospheric model parameters at state date
-        
-            Returns:
-                the path delay due to the ionosphere in m
-        
         """
         ...
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, absoluteDate: org.orekit.time.AbsoluteDate, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
-    @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_2__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray]) -> _pathDelay_2__T:
+    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_1__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray]) -> _pathDelay_1__T:
         """
             Description copied from interface: :meth:`~org.orekit.models.earth.ionosphere.IonosphericModel.pathDelay`
             Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
@@ -659,51 +499,13 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
             Returns:
                 the path delay due to the ionosphere in m
         
-            Description copied from interface: :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay`
-            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
-        
-            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
-            path delay will be equal to zero.
-        
-            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
-            implemented to compute the path delay for any elevation angle.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): spacecraft state
-                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> receptionDate): date at signal reception
-                frequency (double): frequency of the signal in Hz
-                parameters (T[]): ionospheric model parameters at state date
-        
-            Returns:
-                the path delay due to the ionosphere in m
-        
         
         """
         ...
-    @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_3__T], double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T: ...
-    class TimeInterpolator(java.lang.Enum['GlobalIonosphereMapModel.TimeInterpolator']):
-        NEAREST_MAP: typing.ClassVar['GlobalIonosphereMapModel.TimeInterpolator'] = ...
-        SIMPLE_LINEAR: typing.ClassVar['GlobalIonosphereMapModel.TimeInterpolator'] = ...
-        ROTATED_LINEAR: typing.ClassVar['GlobalIonosphereMapModel.TimeInterpolator'] = ...
-        _valueOf_0__T = typing.TypeVar('_valueOf_0__T', bound=java.lang.Enum)  # <T>
-        @typing.overload
-        @staticmethod
-        def valueOf(class_: typing.Type[_valueOf_0__T], string: str) -> _valueOf_0__T: ...
-        @typing.overload
-        @staticmethod
-        def valueOf(string: str) -> 'GlobalIonosphereMapModel.TimeInterpolator': ...
-        @staticmethod
-        def values() -> typing.MutableSequence['GlobalIonosphereMapModel.TimeInterpolator']: ...
 
-class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
+class KlobucharIonoModel(IonosphericModel):
     """
-    public class KlobucharIonoModel extends :class:`~org.orekit.models.earth.ionosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`, :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
+    public class KlobucharIonoModel extends :class:`~org.orekit.models.earth.ionosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`
     
         Klobuchar ionospheric delay model. Klobuchar ionospheric delay model is designed as a GNSS correction model. The
         parameters for the model are provided by the GPS satellites in their broadcast messsage. This model is based on the
@@ -723,9 +525,8 @@ class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
     @typing.overload
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], timeScale: org.orekit.time.TimeScale): ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _pathDelay_3__T = typing.TypeVar('_pathDelay_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _pathDelay_4__T = typing.TypeVar('_pathDelay_4__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _pathDelay_5__T = typing.TypeVar('_pathDelay_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
@@ -765,36 +566,12 @@ class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
             Returns:
                 the path delay due to the ionosphere in m
         
-            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
-        
-            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
-            path delay will be equal to zero.
-        
-            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
-            implemented to compute the path delay for any elevation angle.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.AbsoluteDate`): date at signal reception
-                frequency (double): frequency of the signal in Hz
-                parameters (double[]): ionospheric model parameters at state date
-        
-            Returns:
-                the path delay due to the ionosphere in m
-        
         """
         ...
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, absoluteDate: org.orekit.time.AbsoluteDate, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
-    @typing.overload
     def pathDelay(self, absoluteDate: org.orekit.time.AbsoluteDate, geodeticPoint: org.orekit.bodies.GeodeticPoint, double: float, double2: float, double3: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T:
+    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_2__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray]) -> _pathDelay_2__T:
         """
             Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -832,6 +609,35 @@ class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
             Returns:
                 the path delay due to the ionosphere in m
         
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_3__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_3__T], t: _pathDelay_3__T, t2: _pathDelay_3__T, double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T: ...
+
+class NeQuickModel(IonosphericModel):
+    """
+    public class NeQuickModel extends :class:`~org.orekit.models.earth.ionosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`
+    
+        NeQuick ionospheric delay model.
+    
+        Since:
+            10.1
+    
+        Also see:
+            "European Union (2016). European GNSS (Galileo) Open Service-Ionospheric Correction Algorithm for Galileo Single
+            Frequency Users. 1.2."
+    """
+    @typing.overload
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
+    @typing.overload
+    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], timeScale: org.orekit.time.TimeScale): ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    @typing.overload
+    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
+        """
+            Description copied from interface: :meth:`~org.orekit.models.earth.ionosphere.IonosphericModel.pathDelay`
             Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
             This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
@@ -841,13 +647,39 @@ class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
             implemented to compute the path delay for any elevation angle.
         
             Specified by:
-                :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
+                :meth:`~org.orekit.models.earth.ionosphere.IonosphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`
+        
+            Parameters:
+                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
+                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
+                frequency (double): frequency of the signal in Hz
+                parameters (double[]): ionospheric model parameters at state date
+        
+            Returns:
+                the path delay due to the ionosphere in m
+        
+        """
+        ...
+    @typing.overload
+    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_1__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray]) -> _pathDelay_1__T:
+        """
+            Description copied from interface: :meth:`~org.orekit.models.earth.ionosphere.IonosphericModel.pathDelay`
+            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
+        
+            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
+            path delay will be equal to zero.
+        
+            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
+            implemented to compute the path delay for any elevation angle.
+        
+            Specified by:
+                :meth:`~org.orekit.models.earth.ionosphere.IonosphericModel.pathDelay` in
+                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`
         
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): spacecraft state
                 baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> receptionDate): date at signal reception
                 frequency (double): frequency of the signal in Hz
                 parameters (T[]): ionospheric model parameters at state date
         
@@ -857,10 +689,42 @@ class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
         
         """
         ...
+    _stec_1__T = typing.TypeVar('_stec_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_4__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_4__T], double: float, tArray: typing.Union[typing.List[_pathDelay_4__T], jpype.JArray]) -> _pathDelay_4__T: ...
+    def stec(self, absoluteDate: org.orekit.time.AbsoluteDate, geodeticPoint: org.orekit.bodies.GeodeticPoint, geodeticPoint2: org.orekit.bodies.GeodeticPoint) -> float:
+        """
+            This method allows the computation of the Stant Total Electron Content (STEC).
+        
+            This method follows the Gauss algorithm exposed in section 2.5.8.2.8 of the reference document.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.AbsoluteDate`): current date
+                recP (:class:`~org.orekit.bodies.GeodeticPoint`): receiver position
+                satP (:class:`~org.orekit.bodies.GeodeticPoint`): satellite position
+        
+            Returns:
+                the STEC in TECUnits
+        
+        """
+        ...
     @typing.overload
-    def pathDelay(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_5__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_5__T], t: _pathDelay_5__T, t2: _pathDelay_5__T, double: float, tArray: typing.Union[typing.List[_pathDelay_5__T], jpype.JArray]) -> _pathDelay_5__T: ...
+    def stec(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_stec_1__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_stec_1__T], fieldGeodeticPoint2: org.orekit.bodies.FieldGeodeticPoint[_stec_1__T]) -> _stec_1__T:
+        """
+            This method allows the computation of the Stant Total Electron Content (STEC).
+        
+            This method follows the Gauss algorithm exposed in section 2.5.8.2.8 of the reference document.
+        
+            Parameters:
+                date (:class:`~org.orekit.time.FieldAbsoluteDate`<T> date): current date
+                recP (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> recP): receiver position
+                satP (:class:`~org.orekit.bodies.FieldGeodeticPoint`<T> satP): satellite position
+        
+            Returns:
+                the STEC in TECUnits
+        
+        
+        """
+        ...
 
 class SingleLayerModelMappingFunction(IonosphericMappingFunction):
     """
@@ -920,9 +784,9 @@ class SingleLayerModelMappingFunction(IonosphericMappingFunction):
         """
         ...
 
-class SsrVtecIonosphericModel(IonosphericModel, IonosphericDelayModel):
+class SsrVtecIonosphericModel(IonosphericModel):
     """
-    public class SsrVtecIonosphericModel extends :class:`~org.orekit.models.earth.ionosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`, :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
+    public class SsrVtecIonosphericModel extends :class:`~org.orekit.models.earth.ionosphere.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.models.earth.ionosphere.IonosphericModel`
     
         Ionospheric model based on SSR IM201 message.
     
@@ -938,8 +802,7 @@ class SsrVtecIonosphericModel(IonosphericModel, IonosphericDelayModel):
     """
     def __init__(self, ssrIm201: org.orekit.gnss.metric.messages.ssr.subtype.SsrIm201): ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
-    _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
-    _pathDelay_3__T = typing.TypeVar('_pathDelay_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
+    _pathDelay_1__T = typing.TypeVar('_pathDelay_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
@@ -964,34 +827,10 @@ class SsrVtecIonosphericModel(IonosphericModel, IonosphericDelayModel):
             Returns:
                 the path delay due to the ionosphere in m
         
-            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
-        
-            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
-            path delay will be equal to zero.
-        
-            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
-            implemented to compute the path delay for any elevation angle.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
-                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.AbsoluteDate`): date at signal reception
-                frequency (double): frequency of the signal in Hz
-                parameters (double[]): ionospheric model parameters at state date
-        
-            Returns:
-                the path delay due to the ionosphere in m
-        
         """
         ...
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, absoluteDate: org.orekit.time.AbsoluteDate, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
-    @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_2__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray]) -> _pathDelay_2__T:
+    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_1__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_1__T], jpype.JArray]) -> _pathDelay_1__T:
         """
             Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -1014,33 +853,9 @@ class SsrVtecIonosphericModel(IonosphericModel, IonosphericDelayModel):
             Returns:
                 the path delay due to the ionosphere in m
         
-            Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
-        
-            This method is intended to be used for orbit determination issues. In that respect, if the elevation is below 0° the
-            path delay will be equal to zero.
-        
-            For individual use of the ionospheric model (i.e. not for orbit determination), another method signature can be
-            implemented to compute the path delay for any elevation angle.
-        
-            Specified by:
-                :meth:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel.pathDelay` in
-                interface :class:`~org.orekit.models.earth.ionosphere.IonosphericDelayModel`
-        
-            Parameters:
-                state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): spacecraft state
-                baseFrame (:class:`~org.orekit.frames.TopocentricFrame`): base frame associated with the station
-                receptionDate (:class:`~org.orekit.time.FieldAbsoluteDate`<T> receptionDate): date at signal reception
-                frequency (double): frequency of the signal in Hz
-                parameters (T[]): ionospheric model parameters at state date
-        
-            Returns:
-                the path delay due to the ionosphere in m
-        
         
         """
         ...
-    @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_3__T], double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T: ...
 
 
 class __module_protocol__(Protocol):
@@ -1048,11 +863,10 @@ class __module_protocol__(Protocol):
 
     EstimatedIonosphericModel: typing.Type[EstimatedIonosphericModel]
     GlobalIonosphereMapModel: typing.Type[GlobalIonosphereMapModel]
-    IonosphericDelayModel: typing.Type[IonosphericDelayModel]
     IonosphericMappingFunction: typing.Type[IonosphericMappingFunction]
     IonosphericModel: typing.Type[IonosphericModel]
     KlobucharIonoCoefficientsLoader: typing.Type[KlobucharIonoCoefficientsLoader]
     KlobucharIonoModel: typing.Type[KlobucharIonoModel]
+    NeQuickModel: typing.Type[NeQuickModel]
     SingleLayerModelMappingFunction: typing.Type[SingleLayerModelMappingFunction]
     SsrVtecIonosphericModel: typing.Type[SsrVtecIonosphericModel]
-    nequick: org.orekit.models.earth.ionosphere.nequick.__module_protocol__

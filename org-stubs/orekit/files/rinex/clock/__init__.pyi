@@ -31,7 +31,7 @@ class RinexClock:
         Some fields might be null after parsing. It is expected because of the numerous kind of data that can be stored in clock
         data file.
     
-        Caution, files with missing information in header can lead to wrong data dates and station positions. It is advised to
+        Caution, files with missing information in header can lead to wrong data dates and station positions. It is adviced to
         check the correctness and format compliance of the clock file to be parsed. Some values such as file time scale still
         can be set by user.
     
@@ -39,9 +39,9 @@ class RinexClock:
             11.0
     
         Also see:
-            :class:`~org.orekit.files.rinex.clock.https:.files.igs.org.pub.data.format.rinex_clock300.txt`,
-            :class:`~org.orekit.files.rinex.clock.https:.files.igs.org.pub.data.format.rinex_clock302.txt`,
-            :class:`~org.orekit.files.rinex.clock.https:.files.igs.org.pub.data.format.rinex_clock304.txt`
+            :class:`~org.orekit.files.rinex.clock.ftp:.igs.org.pub.data.format.rinex_clock300.txt`,
+            :class:`~org.orekit.files.rinex.clock.ftp:.igs.org.pub.data.format.rinex_clock302.txt`,
+            :class:`~org.orekit.files.rinex.clock.ftp:.igs.org.pub.data.format.rinex_clock304.txt`
     """
     def __init__(self, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]]): ...
     def addAppliedDCBS(self, appliedDCBS: org.orekit.files.rinex.AppliedDCBS) -> None:
@@ -691,7 +691,7 @@ class RinexClockParser:
     @typing.overload
     def __init__(self, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]]): ...
     @typing.overload
-    def __init__(self, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]], function2: typing.Union[java.util.function.Function[str, org.orekit.gnss.ObservationType], typing.Callable[[str], org.orekit.gnss.ObservationType]], timeScales: org.orekit.time.TimeScales): ...
+    def __init__(self, function: typing.Union[java.util.function.Function[str, org.orekit.frames.Frame], typing.Callable[[str], org.orekit.frames.Frame]], timeScales: org.orekit.time.TimeScales): ...
     @typing.overload
     def parse(self, bufferedReader: java.io.BufferedReader, string: str) -> RinexClock:
         """

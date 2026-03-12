@@ -13,23 +13,12 @@ import typing
 
 
 
-_BSPTree__InteriorPoint__S = typing.TypeVar('_BSPTree__InteriorPoint__S', bound=org.hipparchus.geometry.Space)  # <S>
-_BSPTree__InteriorPoint__P = typing.TypeVar('_BSPTree__InteriorPoint__P', bound=org.hipparchus.geometry.Point)  # <P>
 _BSPTree__LeafMerger__S = typing.TypeVar('_BSPTree__LeafMerger__S', bound=org.hipparchus.geometry.Space)  # <S>
-_BSPTree__LeafMerger__P = typing.TypeVar('_BSPTree__LeafMerger__P', bound=org.hipparchus.geometry.Point)  # <P>
-_BSPTree__LeafMerger__H = typing.TypeVar('_BSPTree__LeafMerger__H', bound='Hyperplane')  # <H>
-_BSPTree__LeafMerger__I = typing.TypeVar('_BSPTree__LeafMerger__I', bound='SubHyperplane')  # <I>
 _BSPTree__VanishingCutHandler__S = typing.TypeVar('_BSPTree__VanishingCutHandler__S', bound=org.hipparchus.geometry.Space)  # <S>
-_BSPTree__VanishingCutHandler__P = typing.TypeVar('_BSPTree__VanishingCutHandler__P', bound=org.hipparchus.geometry.Point)  # <P>
-_BSPTree__VanishingCutHandler__H = typing.TypeVar('_BSPTree__VanishingCutHandler__H', bound='Hyperplane')  # <H>
-_BSPTree__VanishingCutHandler__I = typing.TypeVar('_BSPTree__VanishingCutHandler__I', bound='SubHyperplane')  # <I>
 _BSPTree__S = typing.TypeVar('_BSPTree__S', bound=org.hipparchus.geometry.Space)  # <S>
-_BSPTree__P = typing.TypeVar('_BSPTree__P', bound=org.hipparchus.geometry.Point)  # <P>
-_BSPTree__H = typing.TypeVar('_BSPTree__H', bound='Hyperplane')  # <H>
-_BSPTree__I = typing.TypeVar('_BSPTree__I', bound='SubHyperplane')  # <I>
-class BSPTree(typing.Generic[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]):
+class BSPTree(typing.Generic[_BSPTree__S]):
     """
-    public class BSPTree<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classBSPTree<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         This class represent a Binary Space Partition tree.
     
@@ -59,8 +48,8 @@ class BSPTree(typing.Generic[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]
     @typing.overload
     def __init__(self, object: typing.Any): ...
     @typing.overload
-    def __init__(self, i: _BSPTree__I, bSPTree: 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], bSPTree2: 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], object: typing.Any): ...
-    def copySelf(self) -> 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]: ...
+    def __init__(self, subHyperplane: 'SubHyperplane'[_BSPTree__S], bSPTree: 'BSPTree'[_BSPTree__S], bSPTree2: 'BSPTree'[_BSPTree__S], object: typing.Any): ...
+    def copySelf(self) -> 'BSPTree'[_BSPTree__S]: ...
     def getAttribute(self) -> typing.Any:
         """
             Get the attribute associated with the instance.
@@ -70,86 +59,49 @@ class BSPTree(typing.Generic[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]
                 :meth:`~org.hipparchus.geometry.partitioning.BSPTree.setAttribute` method
         
             Also see:
-                :meth:`~org.hipparchus.geometry.partitioning.BSPTree.setAttribute`
         
+                  - :meth:`~org.hipparchus.geometry.partitioning.BSPTree.setAttribute`
         
-        """
-        ...
-    def getCell(self, p: _BSPTree__P, double: float) -> 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]: ...
-    def getCut(self) -> _BSPTree__I:
-        """
-            Get the cut sub-hyperplane.
-        
-            Returns:
-                cut sub-hyperplane, null if this is a leaf tree
         
         
         """
         ...
-    def getInteriorPoint(self, p: _BSPTree__P) -> 'BSPTree.InteriorPoint'[_BSPTree__S, _BSPTree__P]: ...
-    def getMinus(self) -> 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]: ...
-    def getParent(self) -> 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]: ...
-    def getPlus(self) -> 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]: ...
-    def insertCut(self, h: _BSPTree__H) -> bool:
-        """
-            Insert a cut sub-hyperplane in a node.
-        
-            The sub-tree starting at this node will be completely overwritten. The new cut sub-hyperplane will be built from the
-            intersection of the provided hyperplane with the cell. If the hyperplane does intersect the cell, the cell will have two
-            children cells with :code:`null` attributes on each side of the inserted cut sub-hyperplane. If the hyperplane does not
-            intersect the cell then *no* cut hyperplane will be inserted and the cell will be changed to a leaf cell. The attribute
-            of the node is never changed.
-        
-            This method is mainly useful when called on leaf nodes (i.e. nodes for which
-            :meth:`~org.hipparchus.geometry.partitioning.BSPTree.getCut` returns :code:`null`), in this case it provides a way to
-            build a tree top-down (whereas the :meth:`~org.hipparchus.geometry.partitioning.BSPTree.%3Cinit%3E` is devoted to build
-            trees bottom-up).
-        
-            Parameters:
-                hyperplane (:class:`~org.hipparchus.geometry.partitioning.BSPTree`): hyperplane to insert, it will be chopped in order to fit in the cell defined by the parent nodes of the instance
-        
-            Returns:
-                true if a cut sub-hyperplane has been inserted (i.e. if the cell now has two leaf child nodes)
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.partitioning.BSPTree.%3Cinit%3E`
-        
-        
-        """
-        ...
-    def insertInTree(self, bSPTree: 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], boolean: bool, vanishingCutHandler: typing.Union['BSPTree.VanishingCutHandler'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], typing.Callable[['BSPTree'[org.hipparchus.geometry.Space, org.hipparchus.geometry.Point, 'Hyperplane', 'SubHyperplane']], 'BSPTree'[org.hipparchus.geometry.Space, org.hipparchus.geometry.Point, 'Hyperplane', 'SubHyperplane']]]) -> None: ...
-    def merge(self, bSPTree: 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], leafMerger: typing.Union['BSPTree.LeafMerger'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], typing.Callable[['BSPTree'[org.hipparchus.geometry.Space, org.hipparchus.geometry.Point, 'Hyperplane', 'SubHyperplane'], 'BSPTree'[org.hipparchus.geometry.Space, org.hipparchus.geometry.Point, 'Hyperplane', 'SubHyperplane'], 'BSPTree'[org.hipparchus.geometry.Space, org.hipparchus.geometry.Point, 'Hyperplane', 'SubHyperplane'], bool, bool], 'BSPTree'[org.hipparchus.geometry.Space, org.hipparchus.geometry.Point, 'Hyperplane', 'SubHyperplane']]]) -> 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]: ...
-    def pruneAroundConvexCell(self, object: typing.Any, object2: typing.Any, object3: typing.Any) -> 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]: ...
+    def getCell(self, point: org.hipparchus.geometry.Point[_BSPTree__S], double: float) -> 'BSPTree'[_BSPTree__S]: ...
+    def getCloseCuts(self, point: org.hipparchus.geometry.Point[_BSPTree__S], double: float) -> java.util.List['BSPTree'[_BSPTree__S]]: ...
+    def getCut(self) -> 'SubHyperplane'[_BSPTree__S]: ...
+    def getMinus(self) -> 'BSPTree'[_BSPTree__S]: ...
+    def getParent(self) -> 'BSPTree'[_BSPTree__S]: ...
+    def getPlus(self) -> 'BSPTree'[_BSPTree__S]: ...
+    def insertCut(self, hyperplane: 'Hyperplane'[_BSPTree__S]) -> bool: ...
+    def insertInTree(self, bSPTree: 'BSPTree'[_BSPTree__S], boolean: bool, vanishingCutHandler: typing.Union['BSPTree.VanishingCutHandler'[_BSPTree__S], typing.Callable[['BSPTree'[org.hipparchus.geometry.Space]], 'BSPTree'[org.hipparchus.geometry.Space]]]) -> None: ...
+    def merge(self, bSPTree: 'BSPTree'[_BSPTree__S], leafMerger: typing.Union['BSPTree.LeafMerger'[_BSPTree__S], typing.Callable[['BSPTree'[org.hipparchus.geometry.Space], 'BSPTree'[org.hipparchus.geometry.Space], 'BSPTree'[org.hipparchus.geometry.Space], bool, bool], 'BSPTree'[org.hipparchus.geometry.Space]]]) -> 'BSPTree'[_BSPTree__S]: ...
+    def pruneAroundConvexCell(self, object: typing.Any, object2: typing.Any, object3: typing.Any) -> 'BSPTree'[_BSPTree__S]: ...
     def setAttribute(self, object: typing.Any) -> None:
         """
             Associate an attribute with the instance.
         
             Parameters:
-                attribute (:class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): attribute to associate with the node
+                attribute (:class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): attribute to associate with the node
         
             Also see:
-                :meth:`~org.hipparchus.geometry.partitioning.BSPTree.getAttribute`
+        
+                  - :meth:`~org.hipparchus.geometry.partitioning.BSPTree.getAttribute`
+        
         
         
         """
         ...
-    def split(self, i: _BSPTree__I) -> 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]: ...
-    def visit(self, bSPTreeVisitor: 'BSPTreeVisitor'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]) -> None: ...
-    class InteriorPoint(typing.Generic[_BSPTree__InteriorPoint__S, _BSPTree__InteriorPoint__P]):
-        def getDistance(self) -> float: ...
-        def getPoint(self) -> _BSPTree__InteriorPoint__P: ...
-    class LeafMerger(typing.Generic[_BSPTree__LeafMerger__S, _BSPTree__LeafMerger__P, _BSPTree__LeafMerger__H, _BSPTree__LeafMerger__I]):
-        def merge(self, bSPTree: 'BSPTree'[_BSPTree__LeafMerger__S, _BSPTree__LeafMerger__P, _BSPTree__LeafMerger__H, _BSPTree__LeafMerger__I], bSPTree2: 'BSPTree'[_BSPTree__LeafMerger__S, _BSPTree__LeafMerger__P, _BSPTree__LeafMerger__H, _BSPTree__LeafMerger__I], bSPTree3: 'BSPTree'[_BSPTree__LeafMerger__S, _BSPTree__LeafMerger__P, _BSPTree__LeafMerger__H, _BSPTree__LeafMerger__I], boolean: bool, boolean2: bool) -> 'BSPTree'[_BSPTree__LeafMerger__S, _BSPTree__LeafMerger__P, _BSPTree__LeafMerger__H, _BSPTree__LeafMerger__I]: ...
-    class VanishingCutHandler(typing.Generic[_BSPTree__VanishingCutHandler__S, _BSPTree__VanishingCutHandler__P, _BSPTree__VanishingCutHandler__H, _BSPTree__VanishingCutHandler__I]):
-        def fixNode(self, bSPTree: 'BSPTree'[_BSPTree__VanishingCutHandler__S, _BSPTree__VanishingCutHandler__P, _BSPTree__VanishingCutHandler__H, _BSPTree__VanishingCutHandler__I]) -> 'BSPTree'[_BSPTree__VanishingCutHandler__S, _BSPTree__VanishingCutHandler__P, _BSPTree__VanishingCutHandler__H, _BSPTree__VanishingCutHandler__I]: ...
+    def split(self, subHyperplane: 'SubHyperplane'[_BSPTree__S]) -> 'BSPTree'[_BSPTree__S]: ...
+    def visit(self, bSPTreeVisitor: 'BSPTreeVisitor'[_BSPTree__S]) -> None: ...
+    class LeafMerger(typing.Generic[_BSPTree__LeafMerger__S]):
+        def merge(self, bSPTree: 'BSPTree'[_BSPTree__LeafMerger__S], bSPTree2: 'BSPTree'[_BSPTree__LeafMerger__S], bSPTree3: 'BSPTree'[_BSPTree__LeafMerger__S], boolean: bool, boolean2: bool) -> 'BSPTree'[_BSPTree__LeafMerger__S]: ...
+    class VanishingCutHandler(typing.Generic[_BSPTree__VanishingCutHandler__S]):
+        def fixNode(self, bSPTree: 'BSPTree'[_BSPTree__VanishingCutHandler__S]) -> 'BSPTree'[_BSPTree__VanishingCutHandler__S]: ...
 
 _BSPTreeVisitor__S = typing.TypeVar('_BSPTreeVisitor__S', bound=org.hipparchus.geometry.Space)  # <S>
-_BSPTreeVisitor__P = typing.TypeVar('_BSPTreeVisitor__P', bound=org.hipparchus.geometry.Point)  # <P>
-_BSPTreeVisitor__H = typing.TypeVar('_BSPTreeVisitor__H', bound='Hyperplane')  # <H>
-_BSPTreeVisitor__I = typing.TypeVar('_BSPTreeVisitor__I', bound='SubHyperplane')  # <I>
-class BSPTreeVisitor(typing.Generic[_BSPTreeVisitor__S, _BSPTreeVisitor__P, _BSPTreeVisitor__H, _BSPTreeVisitor__I]):
+class BSPTreeVisitor(typing.Generic[_BSPTreeVisitor__S]):
     """
-    public interface BSPTreeVisitor<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>>
+    public interfaceBSPTreeVisitor<S extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface is used to visit :class:`~org.hipparchus.geometry.partitioning.BSPTree` nodes.
     
@@ -167,11 +119,13 @@ class BSPTreeVisitor(typing.Generic[_BSPTreeVisitor__S, _BSPTreeVisitor__P, _BSP
     
     
         Also see:
-            :class:`~org.hipparchus.geometry.partitioning.BSPTree`, :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`
+    
+              - :class:`~org.hipparchus.geometry.partitioning.BSPTree`
+              - :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`
     """
-    def visitInternalNode(self, bSPTree: BSPTree[_BSPTreeVisitor__S, _BSPTreeVisitor__P, _BSPTreeVisitor__H, _BSPTreeVisitor__I]) -> None: ...
-    def visitLeafNode(self, bSPTree: BSPTree[_BSPTreeVisitor__S, _BSPTreeVisitor__P, _BSPTreeVisitor__H, _BSPTreeVisitor__I]) -> None: ...
-    def visitOrder(self, bSPTree: BSPTree[_BSPTreeVisitor__S, _BSPTreeVisitor__P, _BSPTreeVisitor__H, _BSPTreeVisitor__I]) -> 'BSPTreeVisitor.Order': ...
+    def visitInternalNode(self, bSPTree: BSPTree[_BSPTreeVisitor__S]) -> None: ...
+    def visitLeafNode(self, bSPTree: BSPTree[_BSPTreeVisitor__S]) -> None: ...
+    def visitOrder(self, bSPTree: BSPTree[_BSPTreeVisitor__S]) -> 'BSPTreeVisitor.Order': ...
     class Order(java.lang.Enum['BSPTreeVisitor.Order']):
         PLUS_MINUS_SUB: typing.ClassVar['BSPTreeVisitor.Order'] = ...
         PLUS_SUB_MINUS: typing.ClassVar['BSPTreeVisitor.Order'] = ...
@@ -190,12 +144,9 @@ class BSPTreeVisitor(typing.Generic[_BSPTreeVisitor__S, _BSPTreeVisitor__P, _BSP
         def values() -> typing.MutableSequence['BSPTreeVisitor.Order']: ...
 
 _BoundaryAttribute__S = typing.TypeVar('_BoundaryAttribute__S', bound=org.hipparchus.geometry.Space)  # <S>
-_BoundaryAttribute__P = typing.TypeVar('_BoundaryAttribute__P', bound=org.hipparchus.geometry.Point)  # <P>
-_BoundaryAttribute__H = typing.TypeVar('_BoundaryAttribute__H', bound='Hyperplane')  # <H>
-_BoundaryAttribute__I = typing.TypeVar('_BoundaryAttribute__I', bound='SubHyperplane')  # <I>
-class BoundaryAttribute(typing.Generic[_BoundaryAttribute__S, _BoundaryAttribute__P, _BoundaryAttribute__H, _BoundaryAttribute__I]):
+class BoundaryAttribute(typing.Generic[_BoundaryAttribute__S]):
     """
-    public class BoundaryAttribute<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classBoundaryAttribute<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Class holding boundary attributes.
     
@@ -206,39 +157,17 @@ class BoundaryAttribute(typing.Generic[_BoundaryAttribute__S, _BoundaryAttribute
         This class is a simple placeholder, it does not provide any processing methods.
     
         Also see:
-            :meth:`~org.hipparchus.geometry.partitioning.Region.getTree`
+    
+              - :meth:`~org.hipparchus.geometry.partitioning.Region.getTree`
     """
-    def getPlusInside(self) -> _BoundaryAttribute__I:
-        """
-            Get the part of the node cut sub-hyperplane that belongs to the boundary and has the inside of the region on the plus
-            side of its underlying hyperplane.
-        
-            Returns:
-                part of the node cut sub-hyperplane that belongs to the boundary and has the inside of the region on the plus side of
-                its underlying hyperplane
-        
-        
-        """
-        ...
-    def getPlusOutside(self) -> _BoundaryAttribute__I:
-        """
-            Get the part of the node cut sub-hyperplane that belongs to the boundary and has the outside of the region on the plus
-            side of its underlying hyperplane.
-        
-            Returns:
-                part of the node cut sub-hyperplane that belongs to the boundary and has the outside of the region on the plus side of
-                its underlying hyperplane
-        
-        
-        """
-        ...
-    def getSplitters(self) -> 'NodesSet'[_BoundaryAttribute__S, _BoundaryAttribute__P, _BoundaryAttribute__H, _BoundaryAttribute__I]: ...
+    def getPlusInside(self) -> 'SubHyperplane'[_BoundaryAttribute__S]: ...
+    def getPlusOutside(self) -> 'SubHyperplane'[_BoundaryAttribute__S]: ...
+    def getSplitters(self) -> 'NodesSet'[_BoundaryAttribute__S]: ...
 
 _BoundaryProjection__S = typing.TypeVar('_BoundaryProjection__S', bound=org.hipparchus.geometry.Space)  # <S>
-_BoundaryProjection__P = typing.TypeVar('_BoundaryProjection__P', bound=org.hipparchus.geometry.Point)  # <P>
-class BoundaryProjection(typing.Generic[_BoundaryProjection__S, _BoundaryProjection__P]):
+class BoundaryProjection(typing.Generic[_BoundaryProjection__S]):
     """
-    public class BoundaryProjection<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classBoundaryProjection<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         Class holding the result of point projection on region boundary.
     
@@ -247,9 +176,10 @@ class BoundaryProjection(typing.Generic[_BoundaryProjection__S, _BoundaryProject
         Instances of this class are guaranteed to be immutable
     
         Also see:
-            :meth:`~org.hipparchus.geometry.partitioning.AbstractRegion.projectToBoundary`
+    
+              - :meth:`~org.hipparchus.geometry.partitioning.AbstractRegion.projectToBoundary`
     """
-    def __init__(self, p: _BoundaryProjection__P, p2: _BoundaryProjection__P, double: float): ...
+    def __init__(self, point: org.hipparchus.geometry.Point[_BoundaryProjection__S], point2: org.hipparchus.geometry.Point[_BoundaryProjection__S], double: float): ...
     def getOffset(self) -> float:
         """
             Offset of the point with respect to the boundary it is projected on.
@@ -268,34 +198,14 @@ class BoundaryProjection(typing.Generic[_BoundaryProjection__S, _BoundaryProject
         
         """
         ...
-    def getOriginal(self) -> _BoundaryProjection__P:
-        """
-            Get the original point.
-        
-            Returns:
-                original point
-        
-        
-        """
-        ...
-    def getProjected(self) -> _BoundaryProjection__P:
-        """
-            Projected point.
-        
-            Returns:
-                projected point, or null if there are no boundary
-        
-        
-        """
-        ...
+    def getOriginal(self) -> org.hipparchus.geometry.Point[_BoundaryProjection__S]: ...
+    def getProjected(self) -> org.hipparchus.geometry.Point[_BoundaryProjection__S]: ...
 
 _Embedding__S = typing.TypeVar('_Embedding__S', bound=org.hipparchus.geometry.Space)  # <S>
-_Embedding__P = typing.TypeVar('_Embedding__P', bound=org.hipparchus.geometry.Point)  # <P>
 _Embedding__T = typing.TypeVar('_Embedding__T', bound=org.hipparchus.geometry.Space)  # <T>
-_Embedding__Q = typing.TypeVar('_Embedding__Q', bound=org.hipparchus.geometry.Point)  # <Q>
-class Embedding(typing.Generic[_Embedding__S, _Embedding__P, _Embedding__T, _Embedding__Q]):
+class Embedding(typing.Generic[_Embedding__S, _Embedding__T]):
     """
-    public interface Embedding<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, T extends :class:`~org.hipparchus.geometry.Space`, Q extends :class:`~org.hipparchus.geometry.Point`<T, Q>>
+    public interfaceEmbedding<S extends :class:`~org.hipparchus.geometry.Space`,T extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface defines mappers between a space and one of its sub-spaces.
     
@@ -312,48 +222,16 @@ class Embedding(typing.Generic[_Embedding__S, _Embedding__P, _Embedding__T, _Emb
         implementations.
     
         Also see:
-            :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
+    
+              - :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
     """
-    def toSpace(self, q: _Embedding__Q) -> _Embedding__P:
-        """
-            Transform a sub-space point into a space point.
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.partitioning.Embedding`): (n-1)-dimension point of the sub-space
-        
-            Returns:
-                n-dimension point of the space corresponding to the specified sub-space point
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSubSpace`
-        
-        
-        """
-        ...
-    def toSubSpace(self, p: _Embedding__P) -> _Embedding__Q:
-        """
-            Transform a space point into a sub-space point.
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.partitioning.Embedding`): n-dimension point of the space
-        
-            Returns:
-                (n-1)-dimension point of the sub-space corresponding to the specified space point
-        
-            Also see:
-                :meth:`~org.hipparchus.geometry.partitioning.Embedding.toSpace`
-        
-        
-        """
-        ...
+    def toSpace(self, point: org.hipparchus.geometry.Point[_Embedding__T]) -> org.hipparchus.geometry.Point[_Embedding__S]: ...
+    def toSubSpace(self, point: org.hipparchus.geometry.Point[_Embedding__S]) -> org.hipparchus.geometry.Point[_Embedding__T]: ...
 
 _Hyperplane__S = typing.TypeVar('_Hyperplane__S', bound=org.hipparchus.geometry.Space)  # <S>
-_Hyperplane__P = typing.TypeVar('_Hyperplane__P', bound=org.hipparchus.geometry.Point)  # <P>
-_Hyperplane__H = typing.TypeVar('_Hyperplane__H', bound='Hyperplane')  # <H>
-_Hyperplane__I = typing.TypeVar('_Hyperplane__I', bound='SubHyperplane')  # <I>
-class Hyperplane(typing.Generic[_Hyperplane__S, _Hyperplane__P, _Hyperplane__H, _Hyperplane__I]):
+class Hyperplane(typing.Generic[_Hyperplane__S]):
     """
-    public interface Hyperplane<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends Hyperplane<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>>
+    public interfaceHyperplane<S extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface represents an hyperplane of a space.
     
@@ -368,61 +246,9 @@ class Hyperplane(typing.Generic[_Hyperplane__S, _Hyperplane__P, _Hyperplane__H, 
         within the library itself. New methods may be added even for minor versions, which breaks compatibility for external
         implementations.
     """
-    def arbitraryPoint(self) -> _Hyperplane__P:
-        """
-            Get an arbitrary point in the hyperplane.
-        
-            Returns:
-                arbirary point in the hyperplane
-        
-            Since:
-                4.0
-        
-        
-        """
-        ...
-    def copySelf(self) -> _Hyperplane__H:
-        """
-            Copy the instance.
-        
-            The instance created is completely independent of the original one. A deep copy is used, none of the underlying objects
-            are shared (except for immutable objects).
-        
-            Returns:
-                a new hyperplane, copy of the instance
-        
-        
-        """
-        ...
-    def emptyHyperplane(self) -> _Hyperplane__I:
-        """
-            Build a sub-hyperplane covering nothing.
-        
-            Returns:
-                a sub-hyperplane covering nothing
-        
-            Since:
-                1.4
-        
-        
-        """
-        ...
-    def getOffset(self, p: _Hyperplane__P) -> float:
-        """
-            Get the offset (oriented distance) of a point.
-        
-            The offset is 0 if the point is on the underlying hyperplane, it is positive if the point is on one particular side of
-            the hyperplane, and it is negative if the point is on the other side, according to the hyperplane natural orientation.
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.partitioning.Hyperplane`): point to check
-        
-            Returns:
-                offset of the point
-        
-        
-        """
-        ...
+    def copySelf(self) -> 'Hyperplane'[_Hyperplane__S]: ...
+    def emptyHyperplane(self) -> 'SubHyperplane'[_Hyperplane__S]: ...
+    def getOffset(self, point: org.hipparchus.geometry.Point[_Hyperplane__S]) -> float: ...
     def getTolerance(self) -> float:
         """
             Get the tolerance below which points are considered to belong to the hyperplane.
@@ -433,91 +259,32 @@ class Hyperplane(typing.Generic[_Hyperplane__S, _Hyperplane__P, _Hyperplane__H, 
         
         """
         ...
-    def moveToOffset(self, p: _Hyperplane__P, double: float) -> _Hyperplane__P:
-        """
-            Move point up to specified offset.
-        
-            Motion is *orthogonal* to the hyperplane
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.partitioning.Hyperplane`): point to move
-                offset (double): desired offset
-        
-            Returns:
-                moved point at desired offset
-        
-            Since:
-                4.0
-        
-        
-        """
-        ...
-    def project(self, p: _Hyperplane__P) -> _Hyperplane__P:
-        """
-            Project a point to the hyperplane.
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.partitioning.Hyperplane`): point to project
-        
-            Returns:
-                projected point
-        
-        
-        """
-        ...
-    def sameOrientationAs(self, h: _Hyperplane__H) -> bool:
-        """
-            Check if the instance has the same orientation as another hyperplane.
-        
-            This method is expected to be called on parallel hyperplanes. The method should *not* re-check for parallelism, only for
-            orientation, typically by testing something like the sign of the dot-products of normals.
-        
-            Parameters:
-                other (:class:`~org.hipparchus.geometry.partitioning.Hyperplane`): other hyperplane to check against the instance
-        
-            Returns:
-                true if the instance and the other hyperplane have the same orientation
-        
-        
-        """
-        ...
-    def wholeHyperplane(self) -> _Hyperplane__I:
-        """
-            Build a sub-hyperplane covering the whole hyperplane.
-        
-            Returns:
-                a sub-hyperplane covering the whole hyperplane
-        
-        
-        """
-        ...
-    def wholeSpace(self) -> 'Region'[_Hyperplane__S, _Hyperplane__P, _Hyperplane__H, _Hyperplane__I]: ...
+    def project(self, point: org.hipparchus.geometry.Point[_Hyperplane__S]) -> org.hipparchus.geometry.Point[_Hyperplane__S]: ...
+    def sameOrientationAs(self, hyperplane: 'Hyperplane'[_Hyperplane__S]) -> bool: ...
+    def wholeHyperplane(self) -> 'SubHyperplane'[_Hyperplane__S]: ...
+    def wholeSpace(self) -> 'Region'[_Hyperplane__S]: ...
 
 _NodesSet__S = typing.TypeVar('_NodesSet__S', bound=org.hipparchus.geometry.Space)  # <S>
-_NodesSet__P = typing.TypeVar('_NodesSet__P', bound=org.hipparchus.geometry.Point)  # <P>
-_NodesSet__H = typing.TypeVar('_NodesSet__H', bound=Hyperplane)  # <H>
-_NodesSet__I = typing.TypeVar('_NodesSet__I', bound='SubHyperplane')  # <I>
-class NodesSet(java.lang.Iterable[BSPTree[_NodesSet__S, _NodesSet__P, _NodesSet__H, _NodesSet__I]], typing.Generic[_NodesSet__S, _NodesSet__P, _NodesSet__H, _NodesSet__I]):
+class NodesSet(java.lang.Iterable[BSPTree[_NodesSet__S]], typing.Generic[_NodesSet__S]):
     """
-    public class NodesSet<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<:class:`~org.hipparchus.geometry.partitioning.BSPTree`<S, P, H, I>>
+    public classNodesSet<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<:class:`~org.hipparchus.geometry.partitioning.BSPTree`<S>>
     
         Set of :class:`~org.hipparchus.geometry.partitioning.BSPTree` nodes.
     
         Also see:
-            :class:`~org.hipparchus.geometry.partitioning.BoundaryAttribute`
+    
+              - :class:`~org.hipparchus.geometry.partitioning.BoundaryAttribute`
     """
     def __init__(self): ...
-    def add(self, bSPTree: BSPTree[_NodesSet__S, _NodesSet__P, _NodesSet__H, _NodesSet__I]) -> None: ...
-    def addAll(self, iterable: typing.Union[java.lang.Iterable[BSPTree[_NodesSet__S, _NodesSet__P, _NodesSet__H, _NodesSet__I]], typing.Sequence[BSPTree[_NodesSet__S, _NodesSet__P, _NodesSet__H, _NodesSet__I]], typing.Set[BSPTree[_NodesSet__S, _NodesSet__P, _NodesSet__H, _NodesSet__I]], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> None: ...
-    def iterator(self) -> java.util.Iterator[BSPTree[_NodesSet__S, _NodesSet__P, _NodesSet__H, _NodesSet__I]]: ...
+    def add(self, bSPTree: BSPTree[_NodesSet__S]) -> None: ...
+    def addAll(self, iterable: typing.Union[java.lang.Iterable[BSPTree[_NodesSet__S]], typing.Sequence[BSPTree[_NodesSet__S]], typing.Set[BSPTree[_NodesSet__S]], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> None: ...
+    def iterator(self) -> java.util.Iterator[BSPTree[_NodesSet__S]]: ...
 
 _Region__S = typing.TypeVar('_Region__S', bound=org.hipparchus.geometry.Space)  # <S>
-_Region__P = typing.TypeVar('_Region__P', bound=org.hipparchus.geometry.Point)  # <P>
-_Region__H = typing.TypeVar('_Region__H', bound=Hyperplane)  # <H>
-_Region__I = typing.TypeVar('_Region__I', bound='SubHyperplane')  # <I>
-class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
+class Region(typing.Generic[_Region__S]):
     """
-    public interface Region<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>>
+    public interfaceRegion<S extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface represents a region of a space as a partition.
     
@@ -536,53 +303,17 @@ class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
         within the library itself. New methods may be added even for minor versions, which breaks compatibility for external
         implementations.
     """
-    def buildNew(self, bSPTree: BSPTree[_Region__S, _Region__P, _Region__H, _Region__I]) -> 'Region'[_Region__S, _Region__P, _Region__H, _Region__I]: ...
-    def checkPoint(self, p: _Region__P) -> 'Region.Location':
-        """
-            Check a point with respect to the region.
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.partitioning.Region`): point to check
-        
-            Returns:
-                a code representing the point status: either :meth:`~org.hipparchus.geometry.partitioning.Region.Location.INSIDE`,
-                :meth:`~org.hipparchus.geometry.partitioning.Region.Location.OUTSIDE` or
-                :meth:`~org.hipparchus.geometry.partitioning.Region.Location.BOUNDARY`
-        
-        
-        """
-        ...
-    def contains(self, region: 'Region'[_Region__S, _Region__P, _Region__H, _Region__I]) -> bool: ...
-    def copySelf(self) -> 'Region'[_Region__S, _Region__P, _Region__H, _Region__I]: ...
-    def getBarycenter(self) -> _Region__P:
-        """
-            Get the barycenter of the instance.
-        
-            Returns:
-                an object representing the barycenter
-        
-        
-        """
-        ...
+    def buildNew(self, bSPTree: BSPTree[_Region__S]) -> 'Region'[_Region__S]: ...
+    def checkPoint(self, point: org.hipparchus.geometry.Point[_Region__S]) -> 'Region.Location': ...
+    def contains(self, region: 'Region'[_Region__S]) -> bool: ...
+    def copySelf(self) -> 'Region'[_Region__S]: ...
+    def getBarycenter(self) -> org.hipparchus.geometry.Point[_Region__S]: ...
     def getBoundarySize(self) -> float:
         """
             Get the size of the boundary.
         
             Returns:
                 the size of the boundary (this is 0 in 1D, a length in 2D, an area in 3D ...)
-        
-        
-        """
-        ...
-    def getInteriorPoint(self) -> _Region__P:
-        """
-            Get an interior point.
-        
-            Returns:
-                an arbitrary interior point, or null if region is empty
-        
-            Since:
-                4.0
         
         
         """
@@ -597,22 +328,8 @@ class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
         
         """
         ...
-    def getTree(self, boolean: bool) -> BSPTree[_Region__S, _Region__P, _Region__H, _Region__I]: ...
-    def intersection(self, i: _Region__I) -> _Region__I:
-        """
-            Get the parts of a sub-hyperplane that are contained in the region.
-        
-            The parts of the sub-hyperplane that belong to the boundary are *not* included in the resulting parts.
-        
-            Parameters:
-                sub (:class:`~org.hipparchus.geometry.partitioning.Region`): sub-hyperplane traversing the region
-        
-            Returns:
-                filtered sub-hyperplane
-        
-        
-        """
-        ...
+    def getTree(self, boolean: bool) -> BSPTree[_Region__S]: ...
+    def intersection(self, subHyperplane: 'SubHyperplane'[_Region__S]) -> 'SubHyperplane'[_Region__S]: ...
     @typing.overload
     def isEmpty(self) -> bool:
         """
@@ -621,12 +338,12 @@ class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
             Returns:
                 true if the instance is empty
         
-        boolean isEmpty (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`> node)
+        boolean isEmpty(:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`> node)
         
             Check if the sub-tree starting at a given node is empty.
         
             Parameters:
-                node (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`> node): root node of the sub-tree (*must* have :class:`~org.hipparchus.geometry.partitioning.Region` tree semantics, i.e. the
+                node (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`> node): root node of the sub-tree (*must* have :class:`~org.hipparchus.geometry.partitioning.Region` tree semantics, i.e. the
                     leaf nodes must have :code:`Boolean` attributes representing an inside/outside property)
         
             Returns:
@@ -636,7 +353,7 @@ class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
         """
         ...
     @typing.overload
-    def isEmpty(self, bSPTree: BSPTree[_Region__S, _Region__P, _Region__H, _Region__I]) -> bool: ...
+    def isEmpty(self, bSPTree: BSPTree[_Region__S]) -> bool: ...
     @typing.overload
     def isFull(self) -> bool:
         """
@@ -645,12 +362,12 @@ class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
             Returns:
                 true if the instance covers the full space
         
-        boolean isFull (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`> node)
+        boolean isFull(:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`> node)
         
             Check if the sub-tree starting at a given node covers the full space.
         
             Parameters:
-                node (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`, :class:`~org.hipparchus.geometry.partitioning.Region`> node): root node of the sub-tree (*must* have :class:`~org.hipparchus.geometry.partitioning.Region` tree semantics, i.e. the
+                node (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.Region`> node): root node of the sub-tree (*must* have :class:`~org.hipparchus.geometry.partitioning.Region` tree semantics, i.e. the
                     leaf nodes must have :code:`Boolean` attributes representing an inside/outside property)
         
             Returns:
@@ -660,8 +377,8 @@ class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
         """
         ...
     @typing.overload
-    def isFull(self, bSPTree: BSPTree[_Region__S, _Region__P, _Region__H, _Region__I]) -> bool: ...
-    def projectToBoundary(self, p: _Region__P) -> BoundaryProjection[_Region__S, _Region__P]: ...
+    def isFull(self, bSPTree: BSPTree[_Region__S]) -> bool: ...
+    def projectToBoundary(self, point: org.hipparchus.geometry.Point[_Region__S]) -> BoundaryProjection[_Region__S]: ...
     class Location(java.lang.Enum['Region.Location']):
         INSIDE: typing.ClassVar['Region.Location'] = ...
         OUTSIDE: typing.ClassVar['Region.Location'] = ...
@@ -677,26 +394,23 @@ class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
         def values() -> typing.MutableSequence['Region.Location']: ...
 
 _RegionFactory__S = typing.TypeVar('_RegionFactory__S', bound=org.hipparchus.geometry.Space)  # <S>
-_RegionFactory__P = typing.TypeVar('_RegionFactory__P', bound=org.hipparchus.geometry.Point)  # <P>
-_RegionFactory__H = typing.TypeVar('_RegionFactory__H', bound=Hyperplane)  # <H>
-_RegionFactory__I = typing.TypeVar('_RegionFactory__I', bound='SubHyperplane')  # <I>
-class RegionFactory(typing.Generic[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]):
+class RegionFactory(typing.Generic[_RegionFactory__S]):
     """
-    public class RegionFactory<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classRegionFactory<S extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         This class is a factory for :class:`~org.hipparchus.geometry.partitioning.Region`.
     """
     def __init__(self): ...
-    def buildConvex(self, *h: _RegionFactory__H) -> Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]: ...
-    def difference(self, region: Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I], region2: Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]) -> Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]: ...
-    def getComplement(self, region: Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]) -> Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]: ...
-    def intersection(self, region: Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I], region2: Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]) -> Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]: ...
-    def union(self, region: Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I], region2: Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]) -> Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]: ...
-    def xor(self, region: Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I], region2: Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]) -> Region[_RegionFactory__S, _RegionFactory__P, _RegionFactory__H, _RegionFactory__I]: ...
+    def buildConvex(self, *hyperplane: Hyperplane[_RegionFactory__S]) -> Region[_RegionFactory__S]: ...
+    def difference(self, region: Region[_RegionFactory__S], region2: Region[_RegionFactory__S]) -> Region[_RegionFactory__S]: ...
+    def getComplement(self, region: Region[_RegionFactory__S]) -> Region[_RegionFactory__S]: ...
+    def intersection(self, region: Region[_RegionFactory__S], region2: Region[_RegionFactory__S]) -> Region[_RegionFactory__S]: ...
+    def union(self, region: Region[_RegionFactory__S], region2: Region[_RegionFactory__S]) -> Region[_RegionFactory__S]: ...
+    def xor(self, region: Region[_RegionFactory__S], region2: Region[_RegionFactory__S]) -> Region[_RegionFactory__S]: ...
 
 class Side(java.lang.Enum['Side']):
     """
-    public enum Side extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum?is`<:class:`~org.hipparchus.geometry.partitioning.Side`>
+    public enumSide extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Enum`<:class:`~org.hipparchus.geometry.partitioning.Side`>
     
         Enumerate representing the location of an element with respect to an
         :class:`~org.hipparchus.geometry.partitioning.Hyperplane` of a space.
@@ -717,14 +431,14 @@ class Side(java.lang.Enum['Side']):
             declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)
         
             Parameters:
-                name (:class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the name of the enum constant to be returned.
+                name (:class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the name of the enum constant to be returned.
         
             Returns:
                 the enum constant with the specified name
         
             Raises:
-                :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException?is`: if this enum type has no constant with the specified name
-                :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the argument is null
+                :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.IllegalArgumentException`: if this enum type has no constant with the specified name
+                :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the argument is null
         
         
         """
@@ -732,14 +446,7 @@ class Side(java.lang.Enum['Side']):
     @staticmethod
     def values() -> typing.MutableSequence['Side']:
         """
-            Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to
-            iterate over the constants as follows:
-        
-            .. code-block: java
-            
-            for (Side c : Side.values())
-                System.out.println(c);
-            
+            Returns an array containing the constants of this enum type, in the order they are declared.
         
             Returns:
                 an array containing the constants of this enum type, in the order they are declared
@@ -749,16 +456,10 @@ class Side(java.lang.Enum['Side']):
         ...
 
 _SubHyperplane__SplitSubHyperplane__U = typing.TypeVar('_SubHyperplane__SplitSubHyperplane__U', bound=org.hipparchus.geometry.Space)  # <U>
-_SubHyperplane__SplitSubHyperplane__R = typing.TypeVar('_SubHyperplane__SplitSubHyperplane__R', bound=org.hipparchus.geometry.Point)  # <R>
-_SubHyperplane__SplitSubHyperplane__F = typing.TypeVar('_SubHyperplane__SplitSubHyperplane__F', bound=Hyperplane)  # <F>
-_SubHyperplane__SplitSubHyperplane__J = typing.TypeVar('_SubHyperplane__SplitSubHyperplane__J', bound='SubHyperplane')  # <J>
 _SubHyperplane__S = typing.TypeVar('_SubHyperplane__S', bound=org.hipparchus.geometry.Space)  # <S>
-_SubHyperplane__P = typing.TypeVar('_SubHyperplane__P', bound=org.hipparchus.geometry.Point)  # <P>
-_SubHyperplane__H = typing.TypeVar('_SubHyperplane__H', bound=Hyperplane)  # <H>
-_SubHyperplane__I = typing.TypeVar('_SubHyperplane__I', bound='SubHyperplane')  # <I>
-class SubHyperplane(typing.Generic[_SubHyperplane__S, _SubHyperplane__P, _SubHyperplane__H, _SubHyperplane__I]):
+class SubHyperplane(typing.Generic[_SubHyperplane__S]):
     """
-    public interface SubHyperplane<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends SubHyperplane<S, P, H, I>>
+    public interfaceSubHyperplane<S extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface represents the remaining parts of an hyperplane after other parts have been chopped off.
     
@@ -771,42 +472,8 @@ class SubHyperplane(typing.Generic[_SubHyperplane__S, _SubHyperplane__P, _SubHyp
         within the library itself. New methods may be added even for minor versions, which breaks compatibility for external
         implementations.
     """
-    def copySelf(self) -> _SubHyperplane__I:
-        """
-            Copy the instance.
-        
-            The instance created is completely independent from the original one. A deep copy is used, none of the underlying
-            objects are shared (except for the nodes attributes and immutable objects).
-        
-            Returns:
-                a new sub-hyperplane, copy of the instance
-        
-        
-        """
-        ...
-    def getHyperplane(self) -> _SubHyperplane__H:
-        """
-            Get the underlying hyperplane.
-        
-            Returns:
-                underlying hyperplane
-        
-        
-        """
-        ...
-    def getInteriorPoint(self) -> _SubHyperplane__P:
-        """
-            Get an interior point.
-        
-            Returns:
-                an arbitrary interior point, or null if sub-hyperplane is empty
-        
-            Since:
-                4.0
-        
-        
-        """
-        ...
+    def copySelf(self) -> 'SubHyperplane'[_SubHyperplane__S]: ...
+    def getHyperplane(self) -> Hyperplane[_SubHyperplane__S]: ...
     def getSize(self) -> float:
         """
             Get the size of the instance.
@@ -827,37 +494,19 @@ class SubHyperplane(typing.Generic[_SubHyperplane__S, _SubHyperplane__P, _SubHyp
         
         """
         ...
-    def reunite(self, i: _SubHyperplane__I) -> _SubHyperplane__I:
-        """
-            Compute the union of the instance and another sub-hyperplane.
-        
-            Parameters:
-                other (:class:`~org.hipparchus.geometry.partitioning.SubHyperplane`): other sub-hyperplane to union (*must* be in the same hyperplane as the instance)
-        
-            Returns:
-                a new sub-hyperplane, union of the instance and other
-        
-        
-        """
-        ...
-    def split(self, h: _SubHyperplane__H) -> 'SubHyperplane.SplitSubHyperplane'[_SubHyperplane__S, _SubHyperplane__P, _SubHyperplane__H, _SubHyperplane__I]: ...
-    class SplitSubHyperplane(typing.Generic[_SubHyperplane__SplitSubHyperplane__U, _SubHyperplane__SplitSubHyperplane__R, _SubHyperplane__SplitSubHyperplane__F, _SubHyperplane__SplitSubHyperplane__J]):
-        def __init__(self, j: _SubHyperplane__SplitSubHyperplane__J, j2: _SubHyperplane__SplitSubHyperplane__J): ...
-        def getMinus(self) -> _SubHyperplane__SplitSubHyperplane__J: ...
-        def getPlus(self) -> _SubHyperplane__SplitSubHyperplane__J: ...
+    def reunite(self, subHyperplane: 'SubHyperplane'[_SubHyperplane__S]) -> 'SubHyperplane'[_SubHyperplane__S]: ...
+    def split(self, hyperplane: Hyperplane[_SubHyperplane__S]) -> 'SubHyperplane.SplitSubHyperplane'[_SubHyperplane__S]: ...
+    class SplitSubHyperplane(typing.Generic[_SubHyperplane__SplitSubHyperplane__U]):
+        def __init__(self, subHyperplane: 'SubHyperplane'[_SubHyperplane__SplitSubHyperplane__U], subHyperplane2: 'SubHyperplane'[_SubHyperplane__SplitSubHyperplane__U]): ...
+        def getMinus(self) -> 'SubHyperplane'[_SubHyperplane__SplitSubHyperplane__U]: ...
+        def getPlus(self) -> 'SubHyperplane'[_SubHyperplane__SplitSubHyperplane__U]: ...
         def getSide(self) -> Side: ...
 
 _Transform__S = typing.TypeVar('_Transform__S', bound=org.hipparchus.geometry.Space)  # <S>
-_Transform__P = typing.TypeVar('_Transform__P', bound=org.hipparchus.geometry.Point)  # <P>
-_Transform__H = typing.TypeVar('_Transform__H', bound=Hyperplane)  # <H>
-_Transform__I = typing.TypeVar('_Transform__I', bound=SubHyperplane)  # <I>
 _Transform__T = typing.TypeVar('_Transform__T', bound=org.hipparchus.geometry.Space)  # <T>
-_Transform__Q = typing.TypeVar('_Transform__Q', bound=org.hipparchus.geometry.Point)  # <Q>
-_Transform__F = typing.TypeVar('_Transform__F', bound=Hyperplane)  # <F>
-_Transform__J = typing.TypeVar('_Transform__J', bound=SubHyperplane)  # <J>
-class Transform(typing.Generic[_Transform__S, _Transform__P, _Transform__H, _Transform__I, _Transform__T, _Transform__Q, _Transform__F, _Transform__J]):
+class Transform(typing.Generic[_Transform__S, _Transform__T]):
     """
-    public interface Transform<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>, T extends :class:`~org.hipparchus.geometry.Space`, Q extends :class:`~org.hipparchus.geometry.Point`<T, Q>, F extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<T, Q, F, J>, J extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<T, Q, F, J>>
+    public interfaceTransform<S extends :class:`~org.hipparchus.geometry.Space`,T extends :class:`~org.hipparchus.geometry.Space`>
     
         This interface represents an inversible affine transform in a space.
     
@@ -874,109 +523,32 @@ class Transform(typing.Generic[_Transform__S, _Transform__P, _Transform__H, _Tra
             :meth:`~org.hipparchus.geometry.partitioning.Transform.apply` method
     """
     @typing.overload
-    def apply(self, p: _Transform__P) -> _Transform__P:
-        """
-            Transform a point of a space.
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.partitioning.Transform`): point to transform
-        
-            Returns:
-                a new object representing the transformed point
-        
-            Transform an hyperplane of a space.
-        
-            Parameters:
-                hyperplane (:class:`~org.hipparchus.geometry.partitioning.Transform`): hyperplane to transform
-        
-            Returns:
-                a new object representing the transformed hyperplane
-        
-            Transform a sub-hyperplane embedded in an hyperplane.
-        
-            Parameters:
-                sub (:class:`~org.hipparchus.geometry.partitioning.Transform`): sub-hyperplane to transform
-                original (:class:`~org.hipparchus.geometry.partitioning.Transform`): hyperplane in which the sub-hyperplane is defined (this is the original hyperplane, the transform has *not* been applied
-                    to it)
-                transformed (:class:`~org.hipparchus.geometry.partitioning.Transform`): hyperplane in which the sub-hyperplane is defined (this is the transformed hyperplane, the transform *has* been applied
-                    to it)
-        
-            Returns:
-                a new object representing the transformed sub-hyperplane
-        
-        
-        """
-        ...
+    def apply(self, point: org.hipparchus.geometry.Point[_Transform__S]) -> org.hipparchus.geometry.Point[_Transform__S]: ...
     @typing.overload
-    def apply(self, h: _Transform__H) -> _Transform__H: ...
+    def apply(self, hyperplane: Hyperplane[_Transform__S]) -> Hyperplane[_Transform__S]: ...
     @typing.overload
-    def apply(self, j: _Transform__J, h: _Transform__H, h2: _Transform__H) -> _Transform__J: ...
+    def apply(self, subHyperplane: SubHyperplane[_Transform__T], hyperplane: Hyperplane[_Transform__S], hyperplane2: Hyperplane[_Transform__S]) -> SubHyperplane[_Transform__T]: ...
 
 _AbstractRegion__S = typing.TypeVar('_AbstractRegion__S', bound=org.hipparchus.geometry.Space)  # <S>
-_AbstractRegion__P = typing.TypeVar('_AbstractRegion__P', bound=org.hipparchus.geometry.Point)  # <P>
-_AbstractRegion__H = typing.TypeVar('_AbstractRegion__H', bound=Hyperplane)  # <H>
-_AbstractRegion__I = typing.TypeVar('_AbstractRegion__I', bound=SubHyperplane)  # <I>
 _AbstractRegion__T = typing.TypeVar('_AbstractRegion__T', bound=org.hipparchus.geometry.Space)  # <T>
-_AbstractRegion__Q = typing.TypeVar('_AbstractRegion__Q', bound=org.hipparchus.geometry.Point)  # <Q>
-_AbstractRegion__F = typing.TypeVar('_AbstractRegion__F', bound=Hyperplane)  # <F>
-_AbstractRegion__J = typing.TypeVar('_AbstractRegion__J', bound=SubHyperplane)  # <J>
-class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I], typing.Generic[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I, _AbstractRegion__T, _AbstractRegion__Q, _AbstractRegion__F, _AbstractRegion__J]):
+class AbstractRegion(Region[_AbstractRegion__S], typing.Generic[_AbstractRegion__S, _AbstractRegion__T]):
     """
-    public abstract class AbstractRegion<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>, T extends :class:`~org.hipparchus.geometry.Space`, Q extends :class:`~org.hipparchus.geometry.Point`<T, Q>, F extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<T, Q, F, J>, J extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<T, Q, F, J>> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.Region`<S, P, H, I>
+    public abstract classAbstractRegion<S extends :class:`~org.hipparchus.geometry.Space`,T extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.Region`<S>
     
         Abstract class for all regions, independently of geometry type or dimension.
     """
-    def __init__(self, hArray: typing.Union[typing.List[_AbstractRegion__H], jpype.JArray], double: float): ...
-    def applyTransform(self, transform: Transform[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I, _AbstractRegion__T, _AbstractRegion__Q, _AbstractRegion__F, _AbstractRegion__J]) -> 'AbstractRegion'[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I, _AbstractRegion__T, _AbstractRegion__Q, _AbstractRegion__F, _AbstractRegion__J]: ...
-    def buildNew(self, bSPTree: BSPTree[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I]) -> 'AbstractRegion'[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I, _AbstractRegion__T, _AbstractRegion__Q, _AbstractRegion__F, _AbstractRegion__J]: ...
-    def checkPoint(self, p: _AbstractRegion__P) -> Region.Location:
-        """
-            Check a point with respect to the region.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Region.checkPoint` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Region`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`): point to check
-        
-            Returns:
-                a code representing the point status: either :meth:`~org.hipparchus.geometry.partitioning.Region.Location.INSIDE`,
-                :meth:`~org.hipparchus.geometry.partitioning.Region.Location.OUTSIDE` or
-                :meth:`~org.hipparchus.geometry.partitioning.Region.Location.BOUNDARY`
-        
-        protected :class:`~org.hipparchus.geometry.partitioning.Region.Location` checkPoint (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion` point)
-        
-            Check a point with respect to the region starting at a given node.
-        
-            Parameters:
-                node (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node): root node of the region
-                point (:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`): point to check
-        
-            Returns:
-                a code representing the point status: either :meth:`~org.hipparchus.geometry.partitioning.Region.Location.INSIDE`,
-                :meth:`~org.hipparchus.geometry.partitioning.Region.Location.OUTSIDE` or
-                :meth:`~org.hipparchus.geometry.partitioning.Region.Location.BOUNDARY`
-        
-        
-        """
-        ...
-    def contains(self, region: Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I]) -> bool: ...
-    def copySelf(self) -> 'AbstractRegion'[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I, _AbstractRegion__T, _AbstractRegion__Q, _AbstractRegion__F, _AbstractRegion__J]: ...
-    def getBarycenter(self) -> _AbstractRegion__P:
-        """
-            Get the barycenter of the instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Region.getBarycenter` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Region`
-        
-            Returns:
-                an object representing the barycenter
-        
-        
-        """
-        ...
+    def __init__(self, hyperplaneArray: typing.Union[typing.List[Hyperplane[_AbstractRegion__S]], jpype.JArray], double: float): ...
+    def applyTransform(self, transform: Transform[_AbstractRegion__S, _AbstractRegion__T]) -> 'AbstractRegion'[_AbstractRegion__S, _AbstractRegion__T]: ...
+    def buildNew(self, bSPTree: BSPTree[_AbstractRegion__S]) -> 'AbstractRegion'[_AbstractRegion__S, _AbstractRegion__T]: ...
+    _checkPoint_1__V = typing.TypeVar('_checkPoint_1__V', bound=org.hipparchus.geometry.Vector)  # <V>
+    @typing.overload
+    def checkPoint(self, point: org.hipparchus.geometry.Point[_AbstractRegion__S]) -> Region.Location: ...
+    @typing.overload
+    def checkPoint(self, vector: org.hipparchus.geometry.Vector[_AbstractRegion__S, _checkPoint_1__V]) -> Region.Location: ...
+    def contains(self, region: Region[_AbstractRegion__S]) -> bool: ...
+    def copySelf(self) -> 'AbstractRegion'[_AbstractRegion__S, _AbstractRegion__T]: ...
+    def getBarycenter(self) -> org.hipparchus.geometry.Point[_AbstractRegion__S]: ...
     def getBoundarySize(self) -> float:
         """
             Get the size of the boundary.
@@ -1015,26 +587,8 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
         
         """
         ...
-    def getTree(self, boolean: bool) -> BSPTree[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I]: ...
-    def intersection(self, i: _AbstractRegion__I) -> _AbstractRegion__I:
-        """
-            Get the parts of a sub-hyperplane that are contained in the region.
-        
-            The parts of the sub-hyperplane that belong to the boundary are *not* included in the resulting parts.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Region.intersection` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Region`
-        
-            Parameters:
-                sub (:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`): sub-hyperplane traversing the region
-        
-            Returns:
-                filtered sub-hyperplane
-        
-        
-        """
-        ...
+    def getTree(self, boolean: bool) -> BSPTree[_AbstractRegion__S]: ...
+    def intersection(self, subHyperplane: SubHyperplane[_AbstractRegion__S]) -> SubHyperplane[_AbstractRegion__S]: ...
     @typing.overload
     def isEmpty(self) -> bool:
         """
@@ -1047,7 +601,7 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
             Returns:
                 true if the instance is empty
         
-        public boolean isEmpty (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node)
+        public boolean isEmpty(:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node)
         
             Check if the sub-tree starting at a given node is empty.
         
@@ -1056,7 +610,7 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
                 interface :class:`~org.hipparchus.geometry.partitioning.Region`
         
             Parameters:
-                node (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node): root node of the sub-tree (*must* have :class:`~org.hipparchus.geometry.partitioning.Region` tree semantics, i.e. the
+                node (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node): root node of the sub-tree (*must* have :class:`~org.hipparchus.geometry.partitioning.Region` tree semantics, i.e. the
                     leaf nodes must have :code:`Boolean` attributes representing an inside/outside property)
         
             Returns:
@@ -1066,7 +620,7 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
         """
         ...
     @typing.overload
-    def isEmpty(self, bSPTree: BSPTree[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I]) -> bool: ...
+    def isEmpty(self, bSPTree: BSPTree[_AbstractRegion__S]) -> bool: ...
     @typing.overload
     def isFull(self) -> bool:
         """
@@ -1079,7 +633,7 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
             Returns:
                 true if the instance covers the full space
         
-        public boolean isFull (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node)
+        public boolean isFull(:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node)
         
             Check if the sub-tree starting at a given node covers the full space.
         
@@ -1088,7 +642,7 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
                 interface :class:`~org.hipparchus.geometry.partitioning.Region`
         
             Parameters:
-                node (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`, :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node): root node of the sub-tree (*must* have :class:`~org.hipparchus.geometry.partitioning.Region` tree semantics, i.e. the
+                node (:class:`~org.hipparchus.geometry.partitioning.BSPTree`<:class:`~org.hipparchus.geometry.partitioning.AbstractRegion`> node): root node of the sub-tree (*must* have :class:`~org.hipparchus.geometry.partitioning.Region` tree semantics, i.e. the
                     leaf nodes must have :code:`Boolean` attributes representing an inside/outside property)
         
             Returns:
@@ -1098,20 +652,15 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
         """
         ...
     @typing.overload
-    def isFull(self, bSPTree: BSPTree[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I]) -> bool: ...
-    def projectToBoundary(self, p: _AbstractRegion__P) -> BoundaryProjection[_AbstractRegion__S, _AbstractRegion__P]: ...
+    def isFull(self, bSPTree: BSPTree[_AbstractRegion__S]) -> bool: ...
+    def projectToBoundary(self, point: org.hipparchus.geometry.Point[_AbstractRegion__S]) -> BoundaryProjection[_AbstractRegion__S]: ...
 
 _AbstractSubHyperplane__S = typing.TypeVar('_AbstractSubHyperplane__S', bound=org.hipparchus.geometry.Space)  # <S>
-_AbstractSubHyperplane__P = typing.TypeVar('_AbstractSubHyperplane__P', bound=org.hipparchus.geometry.Point)  # <P>
-_AbstractSubHyperplane__H = typing.TypeVar('_AbstractSubHyperplane__H', bound=Hyperplane)  # <H>
-_AbstractSubHyperplane__I = typing.TypeVar('_AbstractSubHyperplane__I', bound=SubHyperplane)  # <I>
 _AbstractSubHyperplane__T = typing.TypeVar('_AbstractSubHyperplane__T', bound=org.hipparchus.geometry.Space)  # <T>
-_AbstractSubHyperplane__Q = typing.TypeVar('_AbstractSubHyperplane__Q', bound=org.hipparchus.geometry.Point)  # <Q>
-_AbstractSubHyperplane__F = typing.TypeVar('_AbstractSubHyperplane__F', bound=Hyperplane)  # <F>
-_AbstractSubHyperplane__J = typing.TypeVar('_AbstractSubHyperplane__J', bound=SubHyperplane)  # <J>
-class AbstractSubHyperplane(SubHyperplane[_AbstractSubHyperplane__S, _AbstractSubHyperplane__P, _AbstractSubHyperplane__H, _AbstractSubHyperplane__I], typing.Generic[_AbstractSubHyperplane__S, _AbstractSubHyperplane__P, _AbstractSubHyperplane__H, _AbstractSubHyperplane__I, _AbstractSubHyperplane__T, _AbstractSubHyperplane__Q, _AbstractSubHyperplane__F, _AbstractSubHyperplane__J]):
+class AbstractSubHyperplane(SubHyperplane[_AbstractSubHyperplane__S], typing.Generic[_AbstractSubHyperplane__S, _AbstractSubHyperplane__T]):
     """
-    public abstract class AbstractSubHyperplane<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>, T extends :class:`~org.hipparchus.geometry.Space`, Q extends :class:`~org.hipparchus.geometry.Point`<T, Q>, F extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<T, Q, F, J>, J extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<T, Q, F, J>> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>
+    public abstract classAbstractSubHyperplane<S extends :class:`~org.hipparchus.geometry.Space`,T extends :class:`~org.hipparchus.geometry.Space`> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S>
     
         This class implements the dimension-independent parts of :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`.
     
@@ -1120,39 +669,10 @@ class AbstractSubHyperplane(SubHyperplane[_AbstractSubHyperplane__S, _AbstractSu
         :class:`~org.hipparchus.geometry.partitioning.BSPTree` as the intersection of a cut hyperplane with the convex region
         which it splits, the chopping hyperplanes are the cut hyperplanes closer to the tree root.
     """
-    def applyTransform(self, transform: Transform[_AbstractSubHyperplane__S, _AbstractSubHyperplane__P, _AbstractSubHyperplane__H, _AbstractSubHyperplane__I, _AbstractSubHyperplane__T, _AbstractSubHyperplane__Q, _AbstractSubHyperplane__F, _AbstractSubHyperplane__J]) -> _AbstractSubHyperplane__I: ...
-    def copySelf(self) -> _AbstractSubHyperplane__I:
-        """
-            Copy the instance.
-        
-            The instance created is completely independent from the original one. A deep copy is used, none of the underlying
-            objects are shared (except for the nodes attributes and immutable objects).
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.SubHyperplane.copySelf` in
-                interface :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`
-        
-            Returns:
-                a new sub-hyperplane, copy of the instance
-        
-        
-        """
-        ...
-    def getHyperplane(self) -> _AbstractSubHyperplane__H:
-        """
-            Get the underlying hyperplane.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.SubHyperplane.getHyperplane` in
-                interface :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`
-        
-            Returns:
-                underlying hyperplane
-        
-        
-        """
-        ...
-    def getRemainingRegion(self) -> Region[_AbstractSubHyperplane__T, _AbstractSubHyperplane__Q, _AbstractSubHyperplane__F, _AbstractSubHyperplane__J]: ...
+    def applyTransform(self, transform: Transform[_AbstractSubHyperplane__S, _AbstractSubHyperplane__T]) -> 'AbstractSubHyperplane'[_AbstractSubHyperplane__S, _AbstractSubHyperplane__T]: ...
+    def copySelf(self) -> 'AbstractSubHyperplane'[_AbstractSubHyperplane__S, _AbstractSubHyperplane__T]: ...
+    def getHyperplane(self) -> Hyperplane[_AbstractSubHyperplane__S]: ...
+    def getRemainingRegion(self) -> Region[_AbstractSubHyperplane__T]: ...
     def getSize(self) -> float:
         """
             Get the size of the instance.
@@ -1181,43 +701,8 @@ class AbstractSubHyperplane(SubHyperplane[_AbstractSubHyperplane__S, _AbstractSu
         
         """
         ...
-    def reunite(self, i: _AbstractSubHyperplane__I) -> _AbstractSubHyperplane__I:
-        """
-            Compute the union of the instance and another sub-hyperplane.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.SubHyperplane.reunite` in
-                interface :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`): other sub-hyperplane to union (*must* be in the same hyperplane as the instance)
-        
-            Returns:
-                a new sub-hyperplane, union of the instance and other
-        
-        
-        """
-        ...
-    def split(self, h: _AbstractSubHyperplane__H) -> SubHyperplane.SplitSubHyperplane[_AbstractSubHyperplane__S, _AbstractSubHyperplane__P, _AbstractSubHyperplane__H, _AbstractSubHyperplane__I]: ...
-
-_InteriorPointFinder__S = typing.TypeVar('_InteriorPointFinder__S', bound=org.hipparchus.geometry.Space)  # <S>
-_InteriorPointFinder__P = typing.TypeVar('_InteriorPointFinder__P', bound=org.hipparchus.geometry.Point)  # <P>
-_InteriorPointFinder__H = typing.TypeVar('_InteriorPointFinder__H', bound=Hyperplane)  # <H>
-_InteriorPointFinder__I = typing.TypeVar('_InteriorPointFinder__I', bound=SubHyperplane)  # <I>
-class InteriorPointFinder(BSPTreeVisitor[_InteriorPointFinder__S, _InteriorPointFinder__P, _InteriorPointFinder__H, _InteriorPointFinder__I], typing.Generic[_InteriorPointFinder__S, _InteriorPointFinder__P, _InteriorPointFinder__H, _InteriorPointFinder__I]):
-    """
-    public class InteriorPointFinder<S extends :class:`~org.hipparchus.geometry.Space`, P extends :class:`~org.hipparchus.geometry.Point`<S, P>, H extends :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<S, P, H, I>, I extends :class:`~org.hipparchus.geometry.partitioning.SubHyperplane`<S, P, H, I>> extends :class:`~org.hipparchus.geometry.partitioning.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.BSPTreeVisitor`<S, P, H, I>
-    
-        Finder for interior points.
-    
-        Since:
-            4.0
-    """
-    def __init__(self, p: _InteriorPointFinder__P): ...
-    def getPoint(self) -> BSPTree.InteriorPoint[_InteriorPointFinder__S, _InteriorPointFinder__P]: ...
-    def visitInternalNode(self, bSPTree: BSPTree[_InteriorPointFinder__S, _InteriorPointFinder__P, _InteriorPointFinder__H, _InteriorPointFinder__I]) -> None: ...
-    def visitLeafNode(self, bSPTree: BSPTree[_InteriorPointFinder__S, _InteriorPointFinder__P, _InteriorPointFinder__H, _InteriorPointFinder__I]) -> None: ...
-    def visitOrder(self, bSPTree: BSPTree[_InteriorPointFinder__S, _InteriorPointFinder__P, _InteriorPointFinder__H, _InteriorPointFinder__I]) -> BSPTreeVisitor.Order: ...
+    def reunite(self, subHyperplane: SubHyperplane[_AbstractSubHyperplane__S]) -> 'AbstractSubHyperplane'[_AbstractSubHyperplane__S, _AbstractSubHyperplane__T]: ...
+    def split(self, hyperplane: Hyperplane[_AbstractSubHyperplane__S]) -> SubHyperplane.SplitSubHyperplane[_AbstractSubHyperplane__S]: ...
 
 
 class __module_protocol__(Protocol):
@@ -1231,7 +716,6 @@ class __module_protocol__(Protocol):
     BoundaryProjection: typing.Type[BoundaryProjection]
     Embedding: typing.Type[Embedding]
     Hyperplane: typing.Type[Hyperplane]
-    InteriorPointFinder: typing.Type[InteriorPointFinder]
     NodesSet: typing.Type[NodesSet]
     Region: typing.Type[Region]
     RegionFactory: typing.Type[RegionFactory]

@@ -51,20 +51,6 @@ class AberrationModifier(org.orekit.estimation.measurements.EstimationModifier[o
     @typing.overload
     @staticmethod
     def fieldProperToNatural(gradientArray: typing.Union[typing.List[org.hipparchus.analysis.differentiation.Gradient], jpype.JArray], fieldTransform: org.orekit.frames.FieldTransform[org.hipparchus.analysis.differentiation.Gradient], frame: org.orekit.frames.Frame, dataContext: org.orekit.data.DataContext) -> typing.MutableSequence[org.hipparchus.analysis.differentiation.Gradient]: ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.AngularRaDec]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.AngularRaDec]) -> None: ...
@@ -119,6 +105,21 @@ class AberrationModifier(org.orekit.estimation.measurements.EstimationModifier[o
     @staticmethod
     def properToNatural(doubleArray: typing.Union[typing.List[float], jpype.JArray], groundStation: org.orekit.estimation.measurements.GroundStation, absoluteDate: org.orekit.time.AbsoluteDate, frame: org.orekit.frames.Frame, dataContext: org.orekit.data.DataContext) -> typing.MutableSequence[float]: ...
 
+class AbstractAmbiguityModifier:
+    """
+    :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class AbstractAmbiguityModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    
+        Deprecated.
+        as of 12.1 ambiguity is managed directly by raw measurements :class:`~org.orekit.estimation.measurements.gnss.Phase`,
+        :class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSPhase` and
+        :class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase`
+        Base class for phase ambiguity modifier.
+    
+        Since:
+            10.3
+    """
+    def __init__(self, int: int, double: float): ...
+
 class AbstractRelativisticClockModifier:
     """
     public class AbstractRelativisticClockModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
@@ -136,19 +137,6 @@ class AbstractRelativisticClockModifier:
             Springer, 2017."
     """
     def __init__(self): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
 
 class AbstractRelativisticJ2ClockModifier:
     """
@@ -168,19 +156,6 @@ class AbstractRelativisticJ2ClockModifier:
             Equation 19.18 Springer, 2017."
     """
     def __init__(self, double: float, double2: float, double3: float): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
 
 class AbstractShapiroBaseModifier:
     """
@@ -194,19 +169,6 @@ class AbstractShapiroBaseModifier:
             10.0
     """
     def __init__(self, double: float): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
 
 class AngularIonosphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.AngularAzEl]):
     """
@@ -227,20 +189,6 @@ class AngularIonosphericDelayModifier(org.orekit.estimation.measurements.Estimat
             8.0
     """
     def __init__(self, ionosphericModel: org.orekit.models.earth.ionosphere.IonosphericModel, double: float): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.AngularAzEl]) -> None: ...
 
@@ -258,20 +206,32 @@ class AngularRadioRefractionModifier(org.orekit.estimation.measurements.Estimati
             8.0
     """
     def __init__(self, atmosphericRefractionModel: typing.Union[org.orekit.models.AtmosphericRefractionModel, typing.Callable]): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.AngularAzEl]) -> None: ...
+
+class AngularTroposphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.AngularAzEl]):
+    """
+    :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class AngularTroposphericDelayModifier extends :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.AngularAzEl`>
+    
+        Deprecated.
+        as of 12.1, :class:`~org.orekit.estimation.measurements.modifiers.AngularRadioRefractionModifier` shall be used to
+        handle tropospheric effect on angular measurements
+        Class modifying theoretical angular measurement with tropospheric delay.
+    
+        The effect of tropospheric correction on the angular is computed through the computation of the tropospheric delay.The
+        spacecraft state is shifted by the computed delay time and elevation and azimuth are computed again with the new
+        spacecraft state.
+    
+        In general, for GNSS, VLBI, ... there is hardly any frequency dependence in the delay. For SLR techniques however, the
+        frequency dependence is sensitive.
+    
+        Since:
+            8.0
+    """
+    @typing.overload
+    def __init__(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel): ...
+    @typing.overload
+    def __init__(self, troposphericModel: org.orekit.models.earth.troposphere.TroposphericModel): ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.AngularAzEl]) -> None: ...
 
@@ -289,19 +249,6 @@ class BaseRangeIonosphericDelayModifier:
         Since:
             11.2
     """
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
 
 class BaseRangeRateIonosphericDelayModifier:
@@ -318,19 +265,6 @@ class BaseRangeRateIonosphericDelayModifier:
         Since:
             11.2
     """
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
 
 class BaseRangeRateTroposphericDelayModifier:
@@ -345,19 +279,6 @@ class BaseRangeRateTroposphericDelayModifier:
         Since:
             11.2
     """
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _rangeRateErrorTroposphericModel_1__T = typing.TypeVar('_rangeRateErrorTroposphericModel_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -402,19 +323,6 @@ class BaseRangeTroposphericDelayModifier:
         Since:
             11.2
     """
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     _rangeErrorTroposphericModel_1__T = typing.TypeVar('_rangeErrorTroposphericModel_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -459,20 +367,6 @@ class Bias(org.orekit.estimation.measurements.EstimationModifier[_Bias__T], typi
             8.0
     """
     def __init__(self, stringArray: typing.Union[typing.List[str], jpype.JArray], doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], doubleArray3: typing.Union[typing.List[float], jpype.JArray], doubleArray4: typing.Union[typing.List[float], jpype.JArray]): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[_Bias__T]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_Bias__T]) -> None: ...
@@ -498,20 +392,6 @@ class OnBoardAntennaTurnAroundRangeModifier(org.orekit.estimation.measurements.E
             9.0
     """
     def __init__(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.TurnAroundRange]) -> None: ...
 
@@ -526,20 +406,6 @@ class OutlierFilter(org.orekit.estimation.measurements.EstimationModifier[_Outli
             8.0
     """
     def __init__(self, int: int, double: float): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_OutlierFilter__T]) -> None: ...
 
@@ -589,19 +455,6 @@ class PhaseCentersGroundReceiverBaseModifier(typing.Generic[_PhaseCentersGroundR
             12.0
     """
     def __init__(self, frequencyPattern: org.orekit.gnss.antenna.FrequencyPattern, frequencyPattern2: org.orekit.gnss.antenna.FrequencyPattern): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def oneWayDistanceModification(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_PhaseCentersGroundReceiverBaseModifier__T]) -> float: ...
     def twoWayDistanceModification(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_PhaseCentersGroundReceiverBaseModifier__T]) -> float: ...
 
@@ -616,19 +469,6 @@ class PhaseCentersInterSatellitesBaseModifier(typing.Generic[_PhaseCentersInterS
             12.1
     """
     def __init__(self, frequencyPattern: org.orekit.gnss.antenna.FrequencyPattern, frequencyPattern2: org.orekit.gnss.antenna.FrequencyPattern): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def oneWayDistanceModification(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_PhaseCentersInterSatellitesBaseModifier__T]) -> float: ...
     def twoWayDistanceModification(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.InterSatellitesRange]) -> float: ...
 
@@ -668,19 +508,6 @@ class PhaseCentersOneWayGNSSBaseModifier(typing.Generic[_PhaseCentersOneWayGNSSB
             12.1
     """
     def __init__(self, frequencyPattern: org.orekit.gnss.antenna.FrequencyPattern, frequencyPattern2: org.orekit.gnss.antenna.FrequencyPattern, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-            Since:
-                13.0
-        
-        
-        """
-        ...
     def oneWayDistanceModification(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_PhaseCentersOneWayGNSSBaseModifier__T]) -> float: ...
 
 class PhaseIonosphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.Phase]):
@@ -694,20 +521,6 @@ class PhaseIonosphericDelayModifier(org.orekit.estimation.measurements.Estimatio
             10.2
     """
     def __init__(self, ionosphericModel: org.orekit.models.earth.ionosphere.IonosphericModel, double: float): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.gnss.Phase]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.gnss.Phase]) -> None: ...
@@ -722,21 +535,10 @@ class PhaseTroposphericDelayModifier(org.orekit.estimation.measurements.Estimati
         Since:
             10.2
     """
+    @typing.overload
+    def __init__(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel): ...
+    @typing.overload
     def __init__(self, troposphericModel: org.orekit.models.earth.troposphere.TroposphericModel): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.gnss.Phase]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.gnss.Phase]) -> None: ...
@@ -750,9 +552,11 @@ class RangeModifierUtil:
         Since:
             11.2
     """
-    _modify__T = typing.TypeVar('_modify__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    _modify_0__T = typing.TypeVar('_modify_0__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    _modify_1__T = typing.TypeVar('_modify_1__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    @typing.overload
     @staticmethod
-    def modify(estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[_modify__T], parameterDriversProvider: typing.Union[org.orekit.utils.ParameterDriversProvider, typing.Callable], abstractGradientConverter: org.orekit.propagation.integration.AbstractGradientConverter, groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], parametricModelEffectGradient: typing.Union[ParametricModelEffectGradient, typing.Callable], estimationModifier: org.orekit.estimation.measurements.EstimationModifier[_modify__T]) -> None:
+    def modify(estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[_modify_0__T], parameterDriversProvider: typing.Union[org.orekit.utils.ParameterDriversProvider, typing.Callable], abstractGradientConverter: org.orekit.propagation.integration.AbstractGradientConverter, groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], parametricModelEffectGradient: typing.Union[ParametricModelEffectGradient, typing.Callable]) -> None:
         """
             Apply a modifier to an estimated measurement.
         
@@ -768,9 +572,14 @@ class RangeModifierUtil:
         
         """
         ...
-    _modifyWithoutDerivatives__T = typing.TypeVar('_modifyWithoutDerivatives__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    @typing.overload
     @staticmethod
-    def modifyWithoutDerivatives(estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_modifyWithoutDerivatives__T], groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], estimationModifier: org.orekit.estimation.measurements.EstimationModifier[_modifyWithoutDerivatives__T]) -> None:
+    def modify(estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[_modify_1__T], parameterDriversProvider: typing.Union[org.orekit.utils.ParameterDriversProvider, typing.Callable], abstractGradientConverter: org.orekit.propagation.integration.AbstractGradientConverter, groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], parametricModelEffectGradient: typing.Union[ParametricModelEffectGradient, typing.Callable], estimationModifier: org.orekit.estimation.measurements.EstimationModifier[_modify_1__T]) -> None: ...
+    _modifyWithoutDerivatives_0__T = typing.TypeVar('_modifyWithoutDerivatives_0__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    _modifyWithoutDerivatives_1__T = typing.TypeVar('_modifyWithoutDerivatives_1__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    @typing.overload
+    @staticmethod
+    def modifyWithoutDerivatives(estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_modifyWithoutDerivatives_0__T], groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable]) -> None:
         """
             Apply a modifier to an estimated measurement.
         
@@ -786,6 +595,9 @@ class RangeModifierUtil:
         
         """
         ...
+    @typing.overload
+    @staticmethod
+    def modifyWithoutDerivatives(estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_modifyWithoutDerivatives_1__T], groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], estimationModifier: org.orekit.estimation.measurements.EstimationModifier[_modifyWithoutDerivatives_1__T]) -> None: ...
 
 class RangeRateModifierUtil:
     """
@@ -796,9 +608,11 @@ class RangeRateModifierUtil:
         Since:
             11.2
     """
-    _modify__T = typing.TypeVar('_modify__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    _modify_0__T = typing.TypeVar('_modify_0__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    _modify_1__T = typing.TypeVar('_modify_1__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    @typing.overload
     @staticmethod
-    def modify(estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[_modify__T], parameterDriversProvider: typing.Union[org.orekit.utils.ParameterDriversProvider, typing.Callable], abstractGradientConverter: org.orekit.propagation.integration.AbstractGradientConverter, groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], parametricModelEffectGradient: typing.Union[ParametricModelEffectGradient, typing.Callable], estimationModifier: org.orekit.estimation.measurements.EstimationModifier[_modify__T]) -> None:
+    def modify(estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[_modify_0__T], parameterDriversProvider: typing.Union[org.orekit.utils.ParameterDriversProvider, typing.Callable], abstractGradientConverter: org.orekit.propagation.integration.AbstractGradientConverter, groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], parametricModelEffectGradient: typing.Union[ParametricModelEffectGradient, typing.Callable]) -> None:
         """
             Apply a modifier to an estimated measurement.
         
@@ -817,9 +631,14 @@ class RangeRateModifierUtil:
         
         """
         ...
-    _modifyWithoutDerivatives__T = typing.TypeVar('_modifyWithoutDerivatives__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    @typing.overload
     @staticmethod
-    def modifyWithoutDerivatives(estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_modifyWithoutDerivatives__T], groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], estimationModifier: org.orekit.estimation.measurements.EstimationModifier[_modifyWithoutDerivatives__T]) -> None:
+    def modify(estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[_modify_1__T], parameterDriversProvider: typing.Union[org.orekit.utils.ParameterDriversProvider, typing.Callable], abstractGradientConverter: org.orekit.propagation.integration.AbstractGradientConverter, groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], parametricModelEffectGradient: typing.Union[ParametricModelEffectGradient, typing.Callable], estimationModifier: org.orekit.estimation.measurements.EstimationModifier[_modify_1__T]) -> None: ...
+    _modifyWithoutDerivatives_0__T = typing.TypeVar('_modifyWithoutDerivatives_0__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    _modifyWithoutDerivatives_1__T = typing.TypeVar('_modifyWithoutDerivatives_1__T', bound=org.orekit.estimation.measurements.ObservedMeasurement)  # <T>
+    @typing.overload
+    @staticmethod
+    def modifyWithoutDerivatives(estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_modifyWithoutDerivatives_0__T], groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable]) -> None:
         """
             Apply a modifier to an estimated measurement.
         
@@ -835,6 +654,9 @@ class RangeRateModifierUtil:
         
         """
         ...
+    @typing.overload
+    @staticmethod
+    def modifyWithoutDerivatives(estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_modifyWithoutDerivatives_1__T], groundStation: org.orekit.estimation.measurements.GroundStation, parametricModelEffect: typing.Union[ParametricModelEffect, typing.Callable], estimationModifier: org.orekit.estimation.measurements.EstimationModifier[_modifyWithoutDerivatives_1__T]) -> None: ...
 
 class TDOAIonosphericDelayModifier(org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.TDOA]):
     """
@@ -851,20 +673,6 @@ class TDOAIonosphericDelayModifier(org.orekit.estimation.measurements.Estimation
             11.2
     """
     def __init__(self, ionosphericModel: org.orekit.models.earth.ionosphere.IonosphericModel, double: float): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.TDOA]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.TDOA]) -> None: ...
@@ -883,21 +691,10 @@ class TDOATroposphericDelayModifier(org.orekit.estimation.measurements.Estimatio
         Since:
             11.2
     """
+    @typing.overload
+    def __init__(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel): ...
+    @typing.overload
     def __init__(self, troposphericModel: org.orekit.models.earth.troposphere.TroposphericModel): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.TDOA]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.TDOA]) -> None: ...
@@ -920,20 +717,6 @@ class TurnAroundRangeIonosphericDelayModifier(org.orekit.estimation.measurements
             9.0
     """
     def __init__(self, ionosphericModel: org.orekit.models.earth.ionosphere.IonosphericModel, double: float): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.TurnAroundRange]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.TurnAroundRange]) -> None: ...
@@ -953,21 +736,10 @@ class TurnAroundRangeTroposphericDelayModifier(org.orekit.estimation.measurement
         Since:
             9.0
     """
+    @typing.overload
+    def __init__(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel): ...
+    @typing.overload
     def __init__(self, troposphericModel: org.orekit.models.earth.troposphere.TroposphericModel): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.TurnAroundRange]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.TurnAroundRange]) -> None: ...
@@ -990,24 +762,6 @@ class AbstractRelativisticClockOnBoardRangeRateModifier(AbstractRelativisticCloc
             Springer, 2017."
     """
     def __init__(self, double: float): ...
-    def getEffectName(self) -> str:
-        """
-            Get the name of the effect modifying the measurement.
-        
-            Specified by:
-                :meth:`~org.orekit.estimation.measurements.EstimationModifier.getEffectName` in
-                interface :class:`~org.orekit.estimation.measurements.EstimationModifier`
-        
-            Overrides:
-                :meth:`~org.orekit.estimation.measurements.modifiers.AbstractRelativisticClockModifier.getEffectName` in
-                class :class:`~org.orekit.estimation.measurements.modifiers.AbstractRelativisticClockModifier`
-        
-            Returns:
-                name of the effect modifying the measurement
-        
-        
-        """
-        ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
 
 class BistaticRangeIonosphericDelayModifier(BaseRangeIonosphericDelayModifier, org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.BistaticRange]):
@@ -1061,6 +815,9 @@ class BistaticRangeRateTroposphericDelayModifier(BaseRangeRateTroposphericDelayM
         Since:
             11.2
     """
+    @typing.overload
+    def __init__(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel): ...
+    @typing.overload
     def __init__(self, troposphericModel: org.orekit.models.earth.troposphere.TroposphericModel): ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.BistaticRangeRate]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.BistaticRangeRate]) -> None: ...
@@ -1080,6 +837,9 @@ class BistaticRangeTroposphericDelayModifier(BaseRangeTroposphericDelayModifier,
         Since:
             11.2
     """
+    @typing.overload
+    def __init__(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel): ...
+    @typing.overload
     def __init__(self, troposphericModel: org.orekit.models.earth.troposphere.TroposphericModel): ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.BistaticRange]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.BistaticRange]) -> None: ...
@@ -1110,7 +870,6 @@ class DynamicOutlierFilter(OutlierFilter[_DynamicOutlierFilter__T], typing.Gener
         """
         ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[_DynamicOutlierFilter__T]) -> None: ...
-    def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[_DynamicOutlierFilter__T]) -> None: ...
     def setSigma(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
             Set the current value of sigma.
@@ -1121,6 +880,23 @@ class DynamicOutlierFilter(OutlierFilter[_DynamicOutlierFilter__T], typing.Gener
         
         """
         ...
+
+class InterSatellitesPhaseAmbiguityModifier(AbstractAmbiguityModifier, org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.InterSatellitesPhase]):
+    """
+    :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class InterSatellitesPhaseAmbiguityModifier extends :class:`~org.orekit.estimation.measurements.modifiers.AbstractAmbiguityModifier` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase`>
+    
+        Deprecated.
+        as of 12.1 ambiguity is managed directly by raw measurements
+        :class:`~org.orekit.estimation.measurements.gnss.InterSatellitesPhase`
+        Class modifying theoretical inter-satellites phase measurement with ambiguity.
+    
+        Since:
+            10.3
+    """
+    def __init__(self, int: int, double: float): ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.gnss.InterSatellitesPhase]) -> None: ...
+    def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.gnss.InterSatellitesPhase]) -> None: ...
 
 class OnBoardAntennaInterSatellitesPhaseModifier(PhaseCentersInterSatellitesBaseModifier[org.orekit.estimation.measurements.gnss.InterSatellitesPhase], org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.InterSatellitesPhase]):
     """
@@ -1185,6 +961,39 @@ class OnBoardAntennaOneWayGNSSRangeModifier(PhaseCentersOneWayGNSSBaseModifier[o
     def __init__(self, frequencyPattern: org.orekit.gnss.antenna.FrequencyPattern, frequencyPattern2: org.orekit.gnss.antenna.FrequencyPattern, attitudeProvider: org.orekit.attitudes.AttitudeProvider): ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.gnss.OneWayGNSSRange]) -> None: ...
+
+class OneWayGNSSPhaseAmbiguityModifier(AbstractAmbiguityModifier, org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.OneWayGNSSPhase]):
+    """
+    :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class OneWayGNSSPhaseAmbiguityModifier extends :class:`~org.orekit.estimation.measurements.modifiers.AbstractAmbiguityModifier` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSPhase`>
+    
+        Deprecated.
+        as of 12.1 ambiguity is managed directly by raw measurements
+        :class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSPhase`
+        Class modifying theoretical one-way GNSS phase measurement with ambiguity.
+    
+        Since:
+            10.3
+    """
+    def __init__(self, int: int, double: float): ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.gnss.OneWayGNSSPhase]) -> None: ...
+    def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.gnss.OneWayGNSSPhase]) -> None: ...
+
+class PhaseAmbiguityModifier(AbstractAmbiguityModifier, org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.Phase]):
+    """
+    :class:`~org.orekit.estimation.measurements.modifiers.https:.docs.oracle.com.javase.8.docs.api.java.lang.Deprecated?is` public class PhaseAmbiguityModifier extends :class:`~org.orekit.estimation.measurements.modifiers.AbstractAmbiguityModifier` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.gnss.Phase`>
+    
+        Deprecated.
+        as of 12.1 ambiguity is managed directly by raw measurements :class:`~org.orekit.estimation.measurements.gnss.Phase`
+        Class modifying theoretical phase measurement with ambiguity.
+    
+        Since:
+            9.2
+    """
+    def __init__(self, int: int, double: float): ...
+    def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
+    def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.gnss.Phase]) -> None: ...
+    def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.gnss.Phase]) -> None: ...
 
 class PhaseCentersPhaseModifier(PhaseCentersGroundReceiverBaseModifier[org.orekit.estimation.measurements.gnss.Phase], org.orekit.estimation.measurements.EstimationModifier[org.orekit.estimation.measurements.gnss.Phase]):
     """
@@ -1268,6 +1077,9 @@ class RangeRateTroposphericDelayModifier(BaseRangeRateTroposphericDelayModifier,
         Since:
             8.0
     """
+    @typing.overload
+    def __init__(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel, boolean: bool): ...
+    @typing.overload
     def __init__(self, troposphericModel: org.orekit.models.earth.troposphere.TroposphericModel, boolean: bool): ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.RangeRate]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.RangeRate]) -> None: ...
@@ -1328,6 +1140,9 @@ class RangeTroposphericDelayModifier(BaseRangeTroposphericDelayModifier, org.ore
         Since:
             8.0
     """
+    @typing.overload
+    def __init__(self, discreteTroposphericModel: org.orekit.models.earth.troposphere.DiscreteTroposphericModel): ...
+    @typing.overload
     def __init__(self, troposphericModel: org.orekit.models.earth.troposphere.TroposphericModel): ...
     def modify(self, estimatedMeasurement: org.orekit.estimation.measurements.EstimatedMeasurement[org.orekit.estimation.measurements.Range]) -> None: ...
     def modifyWithoutDerivatives(self, estimatedMeasurementBase: org.orekit.estimation.measurements.EstimatedMeasurementBase[org.orekit.estimation.measurements.Range]) -> None: ...
@@ -1456,8 +1271,7 @@ class RelativisticClockRangeRateModifier(AbstractRelativisticClockModifier, org.
     """
     public class RelativisticClockRangeRateModifier extends :class:`~org.orekit.estimation.measurements.modifiers.AbstractRelativisticClockModifier` implements :class:`~org.orekit.estimation.measurements.EstimationModifier`<:class:`~org.orekit.estimation.measurements.RangeRate`>
     
-        Class modifying theoretical range-rate measurement with relativistic frequency deviation. It works only with orbit-based
-        states.
+        Class modifying theoretical range-rate measurement with relativistic frequency deviation.
     
         Relativistic clock correction is caused by the motion of the satellite as well as the change in the gravitational
         potential
@@ -1712,8 +1526,7 @@ class RelativisticClockOneWayGNSSRangeRateModifier(AbstractRelativisticClockOnBo
     """
     public class RelativisticClockOneWayGNSSRangeRateModifier extends :class:`~org.orekit.estimation.measurements.modifiers.AbstractRelativisticClockOnBoardRangeRateModifier`<:class:`~org.orekit.estimation.measurements.gnss.OneWayGNSSRangeRate`>
     
-        Class modifying theoretical range-rate measurement with relativistic frequency deviation. It works only with orbit-based
-        states.
+        Class modifying theoretical range-rate measurement with relativistic frequency deviation.
     
         Relativistic clock correction is caused by the motion of the satellite as well as the change in the gravitational
         potential
@@ -1733,12 +1546,14 @@ class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("org.orekit.estimation.measurements.modifiers")``.
 
     AberrationModifier: typing.Type[AberrationModifier]
+    AbstractAmbiguityModifier: typing.Type[AbstractAmbiguityModifier]
     AbstractRelativisticClockModifier: typing.Type[AbstractRelativisticClockModifier]
     AbstractRelativisticClockOnBoardRangeRateModifier: typing.Type[AbstractRelativisticClockOnBoardRangeRateModifier]
     AbstractRelativisticJ2ClockModifier: typing.Type[AbstractRelativisticJ2ClockModifier]
     AbstractShapiroBaseModifier: typing.Type[AbstractShapiroBaseModifier]
     AngularIonosphericDelayModifier: typing.Type[AngularIonosphericDelayModifier]
     AngularRadioRefractionModifier: typing.Type[AngularRadioRefractionModifier]
+    AngularTroposphericDelayModifier: typing.Type[AngularTroposphericDelayModifier]
     BaseRangeIonosphericDelayModifier: typing.Type[BaseRangeIonosphericDelayModifier]
     BaseRangeRateIonosphericDelayModifier: typing.Type[BaseRangeRateIonosphericDelayModifier]
     BaseRangeRateTroposphericDelayModifier: typing.Type[BaseRangeRateTroposphericDelayModifier]
@@ -1749,15 +1564,18 @@ class __module_protocol__(Protocol):
     BistaticRangeRateTroposphericDelayModifier: typing.Type[BistaticRangeRateTroposphericDelayModifier]
     BistaticRangeTroposphericDelayModifier: typing.Type[BistaticRangeTroposphericDelayModifier]
     DynamicOutlierFilter: typing.Type[DynamicOutlierFilter]
+    InterSatellitesPhaseAmbiguityModifier: typing.Type[InterSatellitesPhaseAmbiguityModifier]
     ModifierGradientConverter: typing.Type[ModifierGradientConverter]
     OnBoardAntennaInterSatellitesPhaseModifier: typing.Type[OnBoardAntennaInterSatellitesPhaseModifier]
     OnBoardAntennaInterSatellitesRangeModifier: typing.Type[OnBoardAntennaInterSatellitesRangeModifier]
     OnBoardAntennaOneWayGNSSPhaseModifier: typing.Type[OnBoardAntennaOneWayGNSSPhaseModifier]
     OnBoardAntennaOneWayGNSSRangeModifier: typing.Type[OnBoardAntennaOneWayGNSSRangeModifier]
     OnBoardAntennaTurnAroundRangeModifier: typing.Type[OnBoardAntennaTurnAroundRangeModifier]
+    OneWayGNSSPhaseAmbiguityModifier: typing.Type[OneWayGNSSPhaseAmbiguityModifier]
     OutlierFilter: typing.Type[OutlierFilter]
     ParametricModelEffect: typing.Type[ParametricModelEffect]
     ParametricModelEffectGradient: typing.Type[ParametricModelEffectGradient]
+    PhaseAmbiguityModifier: typing.Type[PhaseAmbiguityModifier]
     PhaseCentersGroundReceiverBaseModifier: typing.Type[PhaseCentersGroundReceiverBaseModifier]
     PhaseCentersInterSatellitesBaseModifier: typing.Type[PhaseCentersInterSatellitesBaseModifier]
     PhaseCentersOffsetComputer: typing.Type[PhaseCentersOffsetComputer]

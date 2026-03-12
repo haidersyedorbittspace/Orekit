@@ -18,12 +18,14 @@ import typing
 
 class Euclidean1D(java.io.Serializable, org.hipparchus.geometry.Space):
     """
-    public class Euclidean1D extends :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.hipparchus.geometry.Space`
+    public classEuclidean1D extends :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`, :class:`~org.hipparchus.geometry.Space`
     
         This class implements a one-dimensional space.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def getDimension(self) -> int:
         """
@@ -55,12 +57,13 @@ class Euclidean1D(java.io.Serializable, org.hipparchus.geometry.Space):
 
 class Interval:
     """
-    public class Interval extends :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+    public classInterval extends :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
     
         This class represents a 1D interval.
     
         Also see:
-            :class:`~org.hipparchus.geometry.euclidean.oned.IntervalsSet`
+    
+              - :class:`~org.hipparchus.geometry.euclidean.oned.IntervalsSet`
     """
     def __init__(self, double: float, double2: float): ...
     def checkPoint(self, double: float, double2: float) -> org.hipparchus.geometry.partitioning.Region.Location:
@@ -120,9 +123,10 @@ class Interval:
         """
         ...
 
-class IntervalsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean1D, 'Vector1D', 'OrientedPoint', 'SubOrientedPoint', Euclidean1D, 'Vector1D', 'OrientedPoint', 'SubOrientedPoint'], java.lang.Iterable[typing.MutableSequence[float]]):
+class IntervalsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean1D, Euclidean1D], java.lang.Iterable[typing.MutableSequence[float]]):
     """
-    public class IntervalsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`, :class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`, :class:`~org.hipparchus.geometry.euclidean.oned.OrientedPoint`, :class:`~org.hipparchus.geometry.euclidean.oned.SubOrientedPoint`, :class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`, :class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`, :class:`~org.hipparchus.geometry.euclidean.oned.OrientedPoint`, :class:`~org.hipparchus.geometry.euclidean.oned.SubOrientedPoint`> implements :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`<double[]>
+    public classIntervalsSet extends :class:`~org.hipparchus.geometry.partitioning.AbstractRegion`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`,:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
+    implements :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`<double[]>
     
         This class represents a 1D region: a set of intervals.
     """
@@ -131,11 +135,11 @@ class IntervalsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean
     @typing.overload
     def __init__(self, double: float, double2: float, double3: float): ...
     @typing.overload
-    def __init__(self, collection: typing.Union[java.util.Collection['SubOrientedPoint'], typing.Sequence['SubOrientedPoint'], typing.Set['SubOrientedPoint']], double: float): ...
+    def __init__(self, collection: typing.Union[java.util.Collection[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean1D]], typing.Sequence[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean1D]], typing.Set[org.hipparchus.geometry.partitioning.SubHyperplane[Euclidean1D]]], double: float): ...
     @typing.overload
-    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean1D, 'Vector1D', 'OrientedPoint', 'SubOrientedPoint'], double: float): ...
+    def __init__(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean1D], double: float): ...
     def asList(self) -> java.util.List[Interval]: ...
-    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean1D, 'Vector1D', 'OrientedPoint', 'SubOrientedPoint']) -> 'IntervalsSet': ...
+    def buildNew(self, bSPTree: org.hipparchus.geometry.partitioning.BSPTree[Euclidean1D]) -> 'IntervalsSet': ...
     def getInf(self) -> float:
         """
             Get the lowest value belonging to the instance.
@@ -143,20 +147,6 @@ class IntervalsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean
             Returns:
                 lowest value belonging to the instance (:code:`Double.NEGATIVE_INFINITY` if the instance doesn't have any low bound,
                 :code:`Double.POSITIVE_INFINITY` if the instance is empty)
-        
-        
-        """
-        ...
-    def getInteriorPoint(self) -> 'Vector1D':
-        """
-            Get an interior point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Region.getInteriorPoint` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Region`
-        
-            Returns:
-                an arbitrary interior point, or null if region is empty
         
         
         """
@@ -180,17 +170,18 @@ class IntervalsSet(org.hipparchus.geometry.partitioning.AbstractRegion[Euclidean
             The iterator does *not* support the optional :code:`remove` operation.
         
             Specified by:
-                :meth:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable.html?is` in
-                interface :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable?is`
+                :meth:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable.iterator` in
+                interface :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Iterable`
         
         
         """
         ...
-    def projectToBoundary(self, vector1D: 'Vector1D') -> org.hipparchus.geometry.partitioning.BoundaryProjection[Euclidean1D, 'Vector1D']: ...
+    def projectToBoundary(self, point: org.hipparchus.geometry.Point[Euclidean1D]) -> org.hipparchus.geometry.partitioning.BoundaryProjection[Euclidean1D]: ...
 
-class OrientedPoint(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean1D, 'Vector1D', 'OrientedPoint', 'SubOrientedPoint']):
+class OrientedPoint(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean1D]):
     """
-    public class OrientedPoint extends :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`, :class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`, :class:`~org.hipparchus.geometry.euclidean.oned.OrientedPoint`, :class:`~org.hipparchus.geometry.euclidean.oned.SubOrientedPoint`>
+    public classOrientedPoint extends :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.partitioning.Hyperplane`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
     
         This class represents a 1D oriented hyperplane.
     
@@ -199,20 +190,6 @@ class OrientedPoint(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean1D,
         Instances of this class are guaranteed to be immutable.
     """
     def __init__(self, vector1D: 'Vector1D', boolean: bool, double: float): ...
-    def arbitraryPoint(self) -> 'Vector1D':
-        """
-            Get an arbitrary point in the hyperplane.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.arbitraryPoint` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Returns:
-                arbirary point in the hyperplane
-        
-        
-        """
-        ...
     def copySelf(self) -> 'OrientedPoint':
         """
             Copy the instance.
@@ -258,26 +235,10 @@ class OrientedPoint(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean1D,
         
         """
         ...
-    def getOffset(self, vector1D: 'Vector1D') -> float:
-        """
-            Get the offset (oriented distance) of a point.
-        
-            The offset is 0 if the point is on the underlying hyperplane, it is positive if the point is on one particular side of
-            the hyperplane, and it is negative if the point is on the other side, according to the hyperplane natural orientation.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.getOffset` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): point to check
-        
-            Returns:
-                offset of the point
-        
-        
-        """
-        ...
+    @typing.overload
+    def getOffset(self, point: org.hipparchus.geometry.Point[Euclidean1D]) -> float: ...
+    @typing.overload
+    def getOffset(self, vector: org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']) -> float: ...
     def getTolerance(self) -> float:
         """
             Get the tolerance below which points are considered to belong to the hyperplane.
@@ -302,69 +263,14 @@ class OrientedPoint(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean1D,
         
         """
         ...
-    def moveToOffset(self, vector1D: 'Vector1D', double: float) -> 'Vector1D':
-        """
-            Move point up to specified offset.
-        
-            Motion is *orthogonal* to the hyperplane
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.moveToOffset` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): point to move
-                offset (double): desired offset
-        
-            Returns:
-                moved point at desired offset
-        
-        
-        """
-        ...
-    def project(self, vector1D: 'Vector1D') -> 'Vector1D':
-        """
-            Project a point to the hyperplane.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.project` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                point (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): point to project
-        
-            Returns:
-                projected point
-        
-        
-        """
-        ...
+    def project(self, point: org.hipparchus.geometry.Point[Euclidean1D]) -> org.hipparchus.geometry.Point[Euclidean1D]: ...
     def revertSelf(self) -> None:
         """
             Revert the instance.
         
         """
         ...
-    def sameOrientationAs(self, orientedPoint: 'OrientedPoint') -> bool:
-        """
-            Check if the instance has the same orientation as another hyperplane.
-        
-            This method is expected to be called on parallel hyperplanes. The method should *not* re-check for parallelism, only for
-            orientation, typically by testing something like the sign of the dot-products of normals.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.partitioning.Hyperplane.sameOrientationAs` in
-                interface :class:`~org.hipparchus.geometry.partitioning.Hyperplane`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.geometry.euclidean.oned.OrientedPoint`): other hyperplane to check against the instance
-        
-            Returns:
-                true if the instance and the other hyperplane have the same orientation
-        
-        
-        """
-        ...
+    def sameOrientationAs(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean1D]) -> bool: ...
     def wholeHyperplane(self) -> 'SubOrientedPoint':
         """
             Build a region covering the whole hyperplane.
@@ -399,25 +305,17 @@ class OrientedPoint(org.hipparchus.geometry.partitioning.Hyperplane[Euclidean1D,
         """
         ...
 
-class SubOrientedPoint(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Euclidean1D, 'Vector1D', OrientedPoint, 'SubOrientedPoint', Euclidean1D, 'Vector1D', OrientedPoint, 'SubOrientedPoint']):
+class SubOrientedPoint(org.hipparchus.geometry.partitioning.AbstractSubHyperplane[Euclidean1D, Euclidean1D]):
     """
-    public class SubOrientedPoint extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`, :class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`, :class:`~org.hipparchus.geometry.euclidean.oned.OrientedPoint`, :class:`~org.hipparchus.geometry.euclidean.oned.SubOrientedPoint`, :class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`, :class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`, :class:`~org.hipparchus.geometry.euclidean.oned.OrientedPoint`, :class:`~org.hipparchus.geometry.euclidean.oned.SubOrientedPoint`>
+    public classSubOrientedPoint extends :class:`~org.hipparchus.geometry.partitioning.AbstractSubHyperplane`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`,:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`>
     
         This class represents sub-hyperplane for :class:`~org.hipparchus.geometry.euclidean.oned.OrientedPoint`.
     
         An hyperplane in 1D is a simple point, its orientation being a boolean.
+    
+        Instances of this class are guaranteed to be immutable.
     """
-    def __init__(self, orientedPoint: OrientedPoint, region: org.hipparchus.geometry.partitioning.Region[Euclidean1D, 'Vector1D', OrientedPoint, 'SubOrientedPoint']): ...
-    def getInteriorPoint(self) -> 'Vector1D':
-        """
-            Get an interior point.
-        
-            Returns:
-                an arbitrary interior point, or null if sub-hyperplane is empty
-        
-        
-        """
-        ...
+    def __init__(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean1D], region: org.hipparchus.geometry.partitioning.Region[Euclidean1D]): ...
     def getSize(self) -> float:
         """
             Get the size of the instance.
@@ -454,18 +352,20 @@ class SubOrientedPoint(org.hipparchus.geometry.partitioning.AbstractSubHyperplan
         
         """
         ...
-    def split(self, orientedPoint: OrientedPoint) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Euclidean1D, 'Vector1D', OrientedPoint, 'SubOrientedPoint']: ...
+    def split(self, hyperplane: org.hipparchus.geometry.partitioning.Hyperplane[Euclidean1D]) -> org.hipparchus.geometry.partitioning.SubHyperplane.SplitSubHyperplane[Euclidean1D]: ...
 
 class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
     """
-    public class Vector1D extends :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`, :class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`>
+    public classVector1D extends :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.geometry.Vector`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`,:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`>
     
         This class represents a 1D vector.
     
         Instances of this class are guaranteed to be immutable.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     ZERO: typing.ClassVar['Vector1D'] = ...
     """
@@ -513,53 +413,12 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
     @typing.overload
     def __init__(self, double: float, vector1D: 'Vector1D', double2: float, vector1D2: 'Vector1D', double3: float, vector1D3: 'Vector1D', double4: float, vector1D4: 'Vector1D'): ...
     @typing.overload
-    def add(self, double: float, vector1D: 'Vector1D') -> 'Vector1D':
-        """
-            Add a scaled vector to the instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.add` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                factor (double): scale factor to apply to v before adding it
-                v (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): vector to add
-        
-            Returns:
-                a new vector
-        
-        
-        """
-        ...
+    def add(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']) -> 'Vector1D': ...
     @typing.overload
-    def add(self, vector1D: 'Vector1D') -> 'Vector1D':
-        """
-            Add a vector to the instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.add` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): vector to add
-        
-            Returns:
-                a new vector
-        
-        """
-        ...
+    def add(self, vector: org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']) -> 'Vector1D': ...
     @typing.overload
-    def distance(self, vector1D: 'Vector1D') -> float:
+    def distance(self, point: org.hipparchus.geometry.Point[Euclidean1D]) -> float:
         """
-            Compute the distance between the instance and another point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Point.distance` in interface :class:`~org.hipparchus.geometry.Point`
-        
-            Parameters:
-                p (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): second point
-        
-            Returns:
-                the distance between the instance and p
-        
             Compute the distance between two vectors according to the L :sub:`2` norm.
         
             Calling this method is equivalent to calling: :code:`p1.subtract(p2).getNorm()` except that no intermediate vector is
@@ -578,42 +437,10 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
     @typing.overload
     @staticmethod
     def distance(vector1D: 'Vector1D', vector1D2: 'Vector1D') -> float: ...
-    def distance1(self, vector1D: 'Vector1D') -> float:
-        """
-            Compute the distance between the instance and another vector according to the L :sub:`1` norm.
-        
-            Calling this method is equivalent to calling: :code:`q.subtract(p).getNorm1()` except that no intermediate vector is
-            built
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.distance1` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                p (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): second vector
-        
-            Returns:
-                the distance between the instance and p according to the L :sub:`1` norm
-        
-        
-        """
-        ...
+    def distance1(self, vector: org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']) -> float: ...
     @typing.overload
-    def distanceInf(self, vector1D: 'Vector1D') -> float:
+    def distanceInf(self, vector: org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']) -> float:
         """
-            Compute the distance between the instance and another vector according to the L :sub:`∞` norm.
-        
-            Calling this method is equivalent to calling: :code:`q.subtract(p).getNormInf()` except that no intermediate vector is
-            built
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.distanceInf` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                p (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): second vector
-        
-            Returns:
-                the distance between the instance and p according to the L :sub:`∞` norm
-        
             Compute the distance between two vectors according to the L :sub:`∞` norm.
         
             Calling this method is equivalent to calling: :code:`p1.subtract(p2).getNormInf()` except that no intermediate vector is
@@ -633,22 +460,8 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
     @staticmethod
     def distanceInf(vector1D: 'Vector1D', vector1D2: 'Vector1D') -> float: ...
     @typing.overload
-    def distanceSq(self, vector1D: 'Vector1D') -> float:
+    def distanceSq(self, vector: org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']) -> float:
         """
-            Compute the square of the distance between the instance and another vector.
-        
-            Calling this method is equivalent to calling: :code:`q.subtract(p).getNormSq()` except that no intermediate vector is
-            built
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.distanceSq` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                p (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): second vector
-        
-            Returns:
-                the square of the distance between the instance and p
-        
             Compute the square of the distance between two vectors.
         
             Calling this method is equivalent to calling: :code:`p1.subtract(p2).getNormSq()` except that no intermediate vector is
@@ -667,22 +480,7 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
     @typing.overload
     @staticmethod
     def distanceSq(vector1D: 'Vector1D', vector1D2: 'Vector1D') -> float: ...
-    def dotProduct(self, vector1D: 'Vector1D') -> float:
-        """
-            Compute the dot-product of the instance and another vector.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.dotProduct` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                v (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): second vector
-        
-            Returns:
-                the dot product this.v
-        
-        
-        """
-        ...
+    def dotProduct(self, vector: org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']) -> float: ...
     def equals(self, object: typing.Any) -> bool:
         """
             Test for the equality of two 1D vectors.
@@ -695,11 +493,11 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
             :meth:`~org.hipparchus.geometry.euclidean.oned.Vector1D.NaN`.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.equals` in
+                class :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Parameters:
-                other (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two 1D vector objects are equal, false if object is null, not an instance of Vector1D, or not equal to this
@@ -721,7 +519,7 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
             returns :code:`false` despite the instance is checked against itself.
         
             Parameters:
-                other (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`): Object to test for equality to this
+                other (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`): Object to test for equality to this
         
             Returns:
                 true if two 1D vector objects are equal, false if object is null, not an instance of Vector1D, or not equal to this
@@ -806,7 +604,9 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
                 abscissa of the vector
         
             Also see:
-                :meth:`~org.hipparchus.geometry.euclidean.oned.Vector1D.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.geometry.euclidean.oned.Vector1D.%3Cinit%3E`
+        
         
         
         """
@@ -831,8 +631,8 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
             All NaN values have the same hash code.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.hashCode` in
+                class :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a hash code value for this object
@@ -862,26 +662,6 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
         
             Returns:
                 true if any coordinate of this point is NaN; false otherwise
-        
-        
-        """
-        ...
-    def moveTowards(self, vector1D: 'Vector1D', double: float) -> 'Vector1D':
-        """
-            Move towards another point.
-        
-            Motion is linear (along space curvature) and based on a ratio where 0.0 stands for not moving at all, 0.5 stands for
-            moving halfway towards other point, and 1.0 stands for moving fully to the other point.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Point.moveTowards` in interface :class:`~org.hipparchus.geometry.Point`
-        
-            Parameters:
-                other (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): other point
-                ratio (double): motion ratio,
-        
-            Returns:
-                moved point
         
         
         """
@@ -916,47 +696,17 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
         """
         ...
     @typing.overload
-    def subtract(self, double: float, vector1D: 'Vector1D') -> 'Vector1D':
-        """
-            Subtract a scaled vector from the instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.subtract` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                factor (double): scale factor to apply to v before subtracting it
-                v (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): vector to subtract
-        
-            Returns:
-                a new vector
-        
-        
-        """
-        ...
+    def subtract(self, double: float, vector: org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']) -> 'Vector1D': ...
     @typing.overload
-    def subtract(self, vector1D: 'Vector1D') -> 'Vector1D':
-        """
-            Subtract a vector from the instance.
-        
-            Specified by:
-                :meth:`~org.hipparchus.geometry.Vector.subtract` in interface :class:`~org.hipparchus.geometry.Vector`
-        
-            Parameters:
-                p (:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`): vector to subtract
-        
-            Returns:
-                a new vector
-        
-        """
-        ...
+    def subtract(self, vector: org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']) -> 'Vector1D': ...
     @typing.overload
     def toString(self) -> str:
         """
             Get a string representation of this vector.
         
             Overrides:
-                :meth:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.html?is` in
-                class :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is`
+                :meth:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object.toString` in
+                class :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
         
             Returns:
                 a string representation of this vector
@@ -972,7 +722,7 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
                 :meth:`~org.hipparchus.geometry.Vector.toString` in interface :class:`~org.hipparchus.geometry.Vector`
         
             Parameters:
-                format (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`): the custom format for components
+                format (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`): the custom format for components
         
             Returns:
                 a string representation of this vector
@@ -983,7 +733,7 @@ class Vector1D(org.hipparchus.geometry.Vector[Euclidean1D, 'Vector1D']):
 
 class Vector1DFormat(org.hipparchus.geometry.VectorFormat[Euclidean1D, Vector1D]):
     """
-    public class Vector1DFormat extends :class:`~org.hipparchus.geometry.VectorFormat`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`, :class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`>
+    public classVector1DFormat extends :class:`~org.hipparchus.geometry.VectorFormat`<:class:`~org.hipparchus.geometry.euclidean.oned.Euclidean1D`,:class:`~org.hipparchus.geometry.euclidean.oned.Vector1D`>
     
         Formats a 1D vector in components list format "{x}".
     
@@ -996,9 +746,9 @@ class Vector1DFormat(org.hipparchus.geometry.VectorFormat[Euclidean1D, Vector1D]
         parsing will be just after the closing curly brace, i.e. just before the trailing space.
     
         **Note:** using "," as a separator may interfere with the grouping separator of the default
-        :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is` for
-        the current locale. Thus it is advised to use a
-        :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat?is`
+        :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat` for the
+        current locale. Thus it is advised to use a
+        :class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.text.NumberFormat`
         instance with disabled grouping in such a case.
     """
     @typing.overload
@@ -1034,7 +784,7 @@ class Vector1DFormat(org.hipparchus.geometry.VectorFormat[Euclidean1D, Vector1D]
             Returns the default 1D vector format for the given locale.
         
             Parameters:
-                locale (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale?is`): the specific locale used by the format.
+                locale (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.util.Locale`): the specific locale used by the format.
         
             Returns:
                 the 1D vector format specific to the given locale.
@@ -1054,8 +804,8 @@ class Vector1DFormat(org.hipparchus.geometry.VectorFormat[Euclidean1D, Vector1D]
                 :meth:`~org.hipparchus.geometry.VectorFormat.parse` in class :class:`~org.hipparchus.geometry.VectorFormat`
         
             Parameters:
-                source (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.String?is`): the string to parse
-                pos (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition?is`): input/output parsing parameter.
+                source (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.lang.String`): the string to parse
+                pos (:class:`~org.hipparchus.geometry.euclidean.oned.https:.docs.oracle.com.javase.8.docs.api.java.text.ParsePosition`): input/output parsing parameter.
         
             Returns:
                 the parsed :class:`~org.hipparchus.geometry.Vector` object.

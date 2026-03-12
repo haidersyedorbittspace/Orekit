@@ -14,7 +14,7 @@ import typing
 
 class MultipleLinearRegression:
     """
-    public interface MultipleLinearRegression
+    public interfaceMultipleLinearRegression
     
         The multiple linear regression can be represented in matrix-notation.
     
@@ -80,12 +80,14 @@ class MultipleLinearRegression:
 
 class RegressionResults(java.io.Serializable):
     """
-    public class RegressionResults extends :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    public classRegressionResults extends :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`
     
         Results of a Multiple Linear Regression model fit.
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], boolean: bool, long: int, int: int, double3: float, double4: float, double5: float, boolean2: bool, boolean3: bool): ...
     def getAdjustedRSquared(self) -> float:
@@ -264,7 +266,7 @@ class RegressionResults(java.io.Serializable):
 
 class UpdatingMultipleLinearRegression:
     """
-    public interface UpdatingMultipleLinearRegression
+    public interfaceUpdatingMultipleLinearRegression
     
         An interface for regression models allowing for dynamic updating of the data. That is, the entire data set need not be
         loaded into memory. As observations become available, they can be added to the regression model and an updated estimate
@@ -305,10 +307,12 @@ class UpdatingMultipleLinearRegression:
 
 class AbstractMultipleLinearRegression(MultipleLinearRegression):
     """
-    public abstract class AbstractMultipleLinearRegression extends :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.regression.MultipleLinearRegression`
+    public abstract classAbstractMultipleLinearRegression extends :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.stat.regression.MultipleLinearRegression`
     
         Abstract base class for implementations of MultipleLinearRegression.
     """
+    def __init__(self): ...
     def estimateErrorVariance(self) -> float:
         """
             Estimates the variance of the error.
@@ -464,7 +468,8 @@ class AbstractMultipleLinearRegression(MultipleLinearRegression):
 
 class MillerUpdatingRegression(UpdatingMultipleLinearRegression):
     """
-    public class MillerUpdatingRegression extends :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.regression.UpdatingMultipleLinearRegression`
+    public classMillerUpdatingRegression extends :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.stat.regression.UpdatingMultipleLinearRegression`
     
         This class is a concrete implementation of the :class:`~org.hipparchus.stat.regression.UpdatingMultipleLinearRegression`
         interface.
@@ -601,7 +606,8 @@ class MillerUpdatingRegression(UpdatingMultipleLinearRegression):
 
 class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
     """
-    public class SimpleRegression extends :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object?is` implements :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`, :class:`~org.hipparchus.stat.regression.UpdatingMultipleLinearRegression`
+    public classSimpleRegression extends :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.Object`
+    implements :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable`, :class:`~org.hipparchus.stat.regression.UpdatingMultipleLinearRegression`
     
         Estimates an ordinary least squares regression model with one independent variable.
     
@@ -629,7 +635,8 @@ class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
     
     
         Also see:
-            :meth:`~serialized`
+    
+              - :meth:`~serialized`
     """
     @typing.overload
     def __init__(self): ...
@@ -648,7 +655,7 @@ class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
                 x (double): independent variable value
                 y (double): dependent variable value
         
-        public void addData (double[][] data) throws :class:`~org.hipparchus.stat.regression.https:.www.hipparchus.org.hipparchus`
+        public void addData(double[][] data) throws :class:`~org.hipparchus.stat.regression.https:.www.hipparchus.org.hipparchus`
         
             Adds the observations represented by the elements in :code:`data`.
         
@@ -716,7 +723,9 @@ class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
                 the intercept of the regression line if the model includes an intercept; 0 otherwise
         
             Also see:
-                :meth:`~org.hipparchus.stat.regression.SimpleRegression.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.stat.regression.SimpleRegression.%3Cinit%3E`
+        
         
         
         """
@@ -954,7 +963,9 @@ class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
                 true if the regression includes an intercept; false otherwise
         
             Also see:
-                :meth:`~org.hipparchus.stat.regression.SimpleRegression.%3Cinit%3E`
+        
+                  - :meth:`~org.hipparchus.stat.regression.SimpleRegression.%3Cinit%3E`
+        
         
         
         """
@@ -1021,7 +1032,7 @@ class SimpleRegression(java.io.Serializable, UpdatingMultipleLinearRegression):
 
 class GLSMultipleLinearRegression(AbstractMultipleLinearRegression):
     """
-    public class GLSMultipleLinearRegression extends :class:`~org.hipparchus.stat.regression.AbstractMultipleLinearRegression`
+    public classGLSMultipleLinearRegression extends :class:`~org.hipparchus.stat.regression.AbstractMultipleLinearRegression`
     
         The GLS implementation of multiple linear regression. GLS assumes a general covariance matrix Omega of the error
     
@@ -1060,7 +1071,7 @@ class GLSMultipleLinearRegression(AbstractMultipleLinearRegression):
 
 class OLSMultipleLinearRegression(AbstractMultipleLinearRegression):
     """
-    public class OLSMultipleLinearRegression extends :class:`~org.hipparchus.stat.regression.AbstractMultipleLinearRegression`
+    public classOLSMultipleLinearRegression extends :class:`~org.hipparchus.stat.regression.AbstractMultipleLinearRegression`
     
     
         Implements ordinary least squares (OLS) to estimate the parameters of a multiple linear regression model.
@@ -1115,11 +1126,13 @@ class OLSMultipleLinearRegression(AbstractMultipleLinearRegression):
                 adjusted R-Squared statistic
         
             Raises:
-                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the sample has not been set
+                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the sample has not been set
                 :class:`~org.hipparchus.stat.regression.https:.www.hipparchus.org.hipparchus`: if the design matrix is singular
         
             Also see:
-                :meth:`~org.hipparchus.stat.regression.AbstractMultipleLinearRegression.isNoIntercept`
+        
+                  - :meth:`~org.hipparchus.stat.regression.AbstractMultipleLinearRegression.isNoIntercept`
+        
         
         
         """
@@ -1142,7 +1155,7 @@ class OLSMultipleLinearRegression(AbstractMultipleLinearRegression):
                 the hat matrix
         
             Raises:
-                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: unless method :code:`newSampleData` has been called beforehand.
+                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: unless method :code:`newSampleData` has been called beforehand.
         
         
         """
@@ -1159,7 +1172,7 @@ class OLSMultipleLinearRegression(AbstractMultipleLinearRegression):
                 R-square statistic
         
             Raises:
-                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the sample has not been set
+                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the sample has not been set
                 :class:`~org.hipparchus.stat.regression.https:.www.hipparchus.org.hipparchus`: if the design matrix is singular
         
         
@@ -1174,7 +1187,7 @@ class OLSMultipleLinearRegression(AbstractMultipleLinearRegression):
         
             Raises:
                 :class:`~org.hipparchus.stat.regression.https:.www.hipparchus.org.hipparchus`: if the design matrix is singular
-                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the data for the model have not been loaded
+                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the data for the model have not been loaded
         
         
         """
@@ -1194,10 +1207,12 @@ class OLSMultipleLinearRegression(AbstractMultipleLinearRegression):
                 SSTO - the total sum of squares
         
             Raises:
-                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException?is`: if the sample has not been set
+                :class:`~org.hipparchus.stat.regression.https:.docs.oracle.com.javase.8.docs.api.java.lang.NullPointerException`: if the sample has not been set
         
             Also see:
-                :meth:`~org.hipparchus.stat.regression.AbstractMultipleLinearRegression.isNoIntercept`
+        
+                  - :meth:`~org.hipparchus.stat.regression.AbstractMultipleLinearRegression.isNoIntercept`
+        
         
         
         """

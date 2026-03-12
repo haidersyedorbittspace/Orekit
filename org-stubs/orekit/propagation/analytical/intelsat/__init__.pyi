@@ -6,12 +6,10 @@ else:
     from typing_extensions import Protocol
 
 import java.util
-import jpype
 import org.hipparchus
 import org.hipparchus.analysis.differentiation
 import org.orekit.attitudes
 import org.orekit.frames
-import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.analytical
 import org.orekit.time
@@ -193,7 +191,6 @@ class FieldIntelsatElevenElementsPropagator(org.orekit.propagation.analytical.Fi
     def getOrbitRadius(self) -> org.hipparchus.analysis.differentiation.FieldUnivariateDerivative2[_FieldIntelsatElevenElementsPropagator__T]: ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]: ...
     def propagateInEcef(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntelsatElevenElementsPropagator__T]) -> org.orekit.utils.FieldPVCoordinates[_FieldIntelsatElevenElementsPropagator__T]: ...
-    def propagateOrbit(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldIntelsatElevenElementsPropagator__T], tArray: typing.Union[typing.List[_FieldIntelsatElevenElementsPropagator__T], jpype.JArray]) -> org.orekit.orbits.FieldOrbit[_FieldIntelsatElevenElementsPropagator__T]: ...
     def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldIntelsatElevenElementsPropagator__T]) -> None: ...
 
 class IntelsatElevenElements:
@@ -452,23 +449,6 @@ class IntelsatElevenElementsPropagator(org.orekit.propagation.analytical.Abstrac
         
             Returns:
                 Position/Velocity coordinates in ECEF
-        
-        
-        """
-        ...
-    def propagateOrbit(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.orbits.Orbit:
-        """
-            Extrapolate an orbit up to a specific target date..
-        
-            Specified by:
-                :meth:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator.propagateOrbit` in
-                class :class:`~org.orekit.propagation.analytical.AbstractAnalyticalPropagator`
-        
-            Parameters:
-                date (:class:`~org.orekit.time.AbsoluteDate`): target date for the orbit
-        
-            Returns:
-                extrapolated parameters
         
         
         """

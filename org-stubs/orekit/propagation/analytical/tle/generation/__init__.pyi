@@ -10,7 +10,6 @@ import org.orekit.frames
 import org.orekit.orbits
 import org.orekit.propagation
 import org.orekit.propagation.analytical.tle
-import org.orekit.propagation.conversion.osc2mean
 import org.orekit.time
 import typing
 
@@ -32,7 +31,7 @@ class TleGenerationAlgorithm:
             Generate a TLE from a given spacecraft state and a template TLE.
         
             The template TLE is only used to get identifiers like satellite number, launch year, etc. In other words, the keplerian
-            elements contained in the generated TLE are based on the provided state and not the template TLE.
+            elements contained in the generate TLE a based on the provided state and not the template TLE.
         
             Parameters:
                 state (:class:`~org.orekit.propagation.FieldSpacecraftState`<T> state): spacecraft state
@@ -50,7 +49,7 @@ class TleGenerationAlgorithm:
             Generate a TLE from a given spacecraft state and a template TLE.
         
             The template TLE is only used to get identifiers like satellite number, launch year, etc. In other words, the keplerian
-            elements contained in the generated TLE are based on the provided state and not the template TLE.
+            elements contained in the generate TLE a based on the provided state and not the template TLE.
         
             Parameters:
                 state (:class:`~org.orekit.propagation.SpacecraftState`): spacecraft state
@@ -163,7 +162,7 @@ class FixedPointTleGenerationAlgorithm(TleGenerationAlgorithm):
             Generate a TLE from a given spacecraft state and a template TLE.
         
             The template TLE is only used to get identifiers like satellite number, launch year, etc. In other words, the keplerian
-            elements contained in the generated TLE are based on the provided state and not the template TLE.
+            elements contained in the generate TLE a based on the provided state and not the template TLE.
         
             Specified by:
                 :meth:`~org.orekit.propagation.analytical.tle.generation.TleGenerationAlgorithm.generate` in
@@ -185,7 +184,7 @@ class FixedPointTleGenerationAlgorithm(TleGenerationAlgorithm):
             Generate a TLE from a given spacecraft state and a template TLE.
         
             The template TLE is only used to get identifiers like satellite number, launch year, etc. In other words, the keplerian
-            elements contained in the generated TLE are based on the provided state and not the template TLE.
+            elements contained in the generate TLE a based on the provided state and not the template TLE.
         
             Specified by:
                 :meth:`~org.orekit.propagation.analytical.tle.generation.TleGenerationAlgorithm.generate` in
@@ -227,8 +226,6 @@ class LeastSquaresTleGenerationAlgorithm(TleGenerationAlgorithm):
     def __init__(self, int: int): ...
     @typing.overload
     def __init__(self, int: int, timeScale: org.orekit.time.TimeScale, frame: org.orekit.frames.Frame): ...
-    @typing.overload
-    def __init__(self, timeScale: org.orekit.time.TimeScale, frame: org.orekit.frames.Frame, leastSquaresConverter: org.orekit.propagation.conversion.osc2mean.LeastSquaresConverter): ...
     _generate_0__T = typing.TypeVar('_generate_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def generate(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_generate_0__T], fieldTLE: org.orekit.propagation.analytical.tle.FieldTLE[_generate_0__T]) -> org.orekit.propagation.analytical.tle.FieldTLE[_generate_0__T]:
@@ -236,7 +233,7 @@ class LeastSquaresTleGenerationAlgorithm(TleGenerationAlgorithm):
             Generate a TLE from a given spacecraft state and a template TLE.
         
             The template TLE is only used to get identifiers like satellite number, launch year, etc. In other words, the keplerian
-            elements contained in the generated TLE are based on the provided state and not the template TLE.
+            elements contained in the generate TLE a based on the provided state and not the template TLE.
         
             Specified by:
                 :meth:`~org.orekit.propagation.analytical.tle.generation.TleGenerationAlgorithm.generate` in
@@ -258,7 +255,7 @@ class LeastSquaresTleGenerationAlgorithm(TleGenerationAlgorithm):
             Generate a TLE from a given spacecraft state and a template TLE.
         
             The template TLE is only used to get identifiers like satellite number, launch year, etc. In other words, the keplerian
-            elements contained in the generated TLE are based on the provided state and not the template TLE.
+            elements contained in the generate TLE a based on the provided state and not the template TLE.
         
             Specified by:
                 :meth:`~org.orekit.propagation.analytical.tle.generation.TleGenerationAlgorithm.generate` in
