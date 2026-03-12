@@ -28,7 +28,7 @@ classifiers = [
 ]
 
 dependencies = [
-    'Jpype1==1.5.0',
+    'Jpype1==1.6.0',
     'numpy'
 ]
 
