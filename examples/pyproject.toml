@@ -12,7 +12,8 @@ dependencies = [
     "numpy>=2.1.0",
     "matplotlib>=3.9.2",
     "cartopy>=0.23.0",
-    "orekit_jpype"
+    "orekit_jpype",
+    "jdk4py",
 ]
 
 [tool.uv.sources]
