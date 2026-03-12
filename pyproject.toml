@@ -50,8 +50,7 @@ dev = [
     "orekit_jpype[tests,jdk4py]",
     "stubgenj",
     "build",
-    "flake8",
-    "flake8-gl-codeclimate"
+    "ruff",
 ]
 
 [pytest]
