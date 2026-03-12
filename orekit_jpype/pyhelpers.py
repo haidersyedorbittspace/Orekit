@@ -17,7 +17,7 @@
 # library in Python.
 
 import shutil
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 
 import math
 import os
@@ -30,13 +30,12 @@ from jpype.types import JArray, JDouble
 
 from java.io import File
 from org.orekit.data import ZipJarCrawler, DirectoryCrawler, DataContext, LazyLoadedDataContext
-from org.orekit.time import TimeScalesFactory, AbsoluteDate, TimeOffset
+from org.orekit.time import TimeScalesFactory, AbsoluteDate
 from org.orekit.frames import FramesFactory
 from org.orekit.utils import ElevationMask
 from org.orekit.bodies import CelestialBodyFactory
 from java.lang.reflect import Modifier
 from java.util import Map
-from java.util.concurrent import TimeUnit
 
 try:
     import urllib.request as urlrequest
@@ -146,13 +145,13 @@ s
             raise FileNotFoundError(datafile.getAbsolutePath())
 
 
-    logging.debug(f"Loading Orekit data from: {datafile.getAbsolutePath()}")
+    logging.debug('Loading Orekit data from:', datafile.getAbsolutePath())
     if os.path.isdir(filename):
         crawler = DirectoryCrawler(datafile)
     elif os.path.isfile(filename):
         crawler = ZipJarCrawler(datafile)
     else:
-        logging.warning(f'Could not load orekit data from filename: {filename}')
+        logging.warning('Could not load orekit data from filename: ', filename)
         raise FileNotFoundError(filename)
 
     DM.clearProviders()
@@ -175,53 +174,41 @@ def setup_orekit_data(filenames: Union[str, List[str], None] = 'orekit-data.zip'
     setup_orekit_curdir(filename=filenames, from_pip_library=from_pip_library)
 
 
-MICROSECOND_MULTIPLIER = 1000000
-def absolutedate_to_datetime(orekit_absolutedate: AbsoluteDate, tz_aware=False) -> datetime:
+def absolutedate_to_datetime(orekit_absolutedate: AbsoluteDate) -> datetime:
     """ Converts from orekit.AbsoluteDate objects
-    to python datetime objects (utc).
-
-    Args:
-        orekit_absolutedate (AbsoluteDate): orekit AbsoluteDate object to convert
-        tz_aware (bool): If True, the returned datetime will be timezone-aware (UTC). Default is False.
-    Returns:
-        datetime: time in python datetime format (UTC)
-    """
+    to python datetime objects (utc)"""
 
     utc = TimeScalesFactory.getUTC()
     or_comp = orekit_absolutedate.getComponents(utc)
     or_date = or_comp.getDate()
     or_time = or_comp.getTime()
-    us = or_time.getSplitSecond().getRoundedTime(TimeUnit.MICROSECONDS)
-    dt = datetime(or_date.getYear(),
+    seconds = or_time.getSecond()
+    return datetime(or_date.getYear(),
                     or_date.getMonth(),
                     or_date.getDay(),
                     or_time.getHour(),
-                    or_time.getMinute()) + timedelta(microseconds=us)
-    if tz_aware:
-        dt = dt.replace(tzinfo=timezone.utc)
-    return dt
+                    or_time.getMinute(),
+                    int(math.floor(seconds)),
+                    int(1000000.0 * (seconds - math.floor(seconds))))
+
 
 def datetime_to_absolutedate(dt_date: datetime) -> AbsoluteDate:
-    """
-    Converts from python datetime objects to orekit AbsoluteDate objects.
+    """ Converts from python datetime objects (utc)
+    to orekit.AbsoluteDate objects.
 
     Args:
-        dt_date (datetime): datetime object to convert
+        dt_date (datetime): python datetime object to convert
+
     Returns:
-        AbsoluteDate: time in orekit AbsoluteDate format
-    """
-    if dt_date.tzinfo is not None and dt_date.tzinfo.utcoffset(dt_date) is not None:
-        # If the datetime is timezone-aware, convert it to UTC
-        dt_date = dt_date.astimezone(timezone.utc)
+        AbsoluteDate: time in orekit format"""
 
     utc = TimeScalesFactory.getUTC()
-
     return AbsoluteDate(dt_date.year,
                         dt_date.month,
                         dt_date.day,
                         dt_date.hour,
                         dt_date.minute,
-                        TimeOffset(dt_date.second*MICROSECOND_MULTIPLIER+dt_date.microsecond, TimeOffset.MICROSECOND),
+                        dt_date.second + dt_date.microsecond / 1000000.,
                         utc)
 
 
