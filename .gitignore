@@ -131,3 +131,5 @@ orekit_jpype/javadoc-jars/
 
 .vscode/
 .idea/
+
+.gitlab-ci-local/
