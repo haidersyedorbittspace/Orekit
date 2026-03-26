@@ -125,7 +125,12 @@ Python test coverage of the Java originals is tracked in `COVERAGE.md`. Currentl
 
 **Java interface default methods in `@JImplements`:**
 
-JPype cannot invoke default methods on proxies via `invokespecial`; you must explicitly override every default method you want to call. Known required overrides:
+JPype cannot invoke default methods on proxies via `invokespecial`; you must explicitly override every default method you want to call. This is a known JPype limitation planned to be fixed in a future release — see [JPype issue tracker](https://github.com/jpype-project/jpype/issues). Until then:
+
+- If a default method is a lifecycle hook you need to *implement* (e.g. `init`, `finish`), add a `@JOverride` that provides the desired body (usually a no-op or return-self pattern).
+- If a default method provides *logic you want to call from Python* (e.g. `compareTo` on a `@JImplements` proxy), this is not possible through the proxy. Either skip the test (`@unittest.skip`) or restructure the test to call the method via a real Java object instead.
+
+Known required overrides:
 
 ```python
 # EventHandler (org.orekit.propagation.events.handlers)
