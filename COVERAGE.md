@@ -8,25 +8,25 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 
 | Package | Translated | In Progress | Total | Progress |
 |---------|-----------|-------------|-------|----------|
-| propagation | 15 | 1 | 271 | ░░░░░░░░░░ 5% |
+| propagation | 20 | 1 | 271 | ░░░░░░░░░░ 7% |
 | estimation | 2 | 0 | 140 | ░░░░░░░░░░ 1% |
 | forces | 3 | 0 | 76 | ░░░░░░░░░░ 4% |
 | files | 1 | 0 | 77 | ░░░░░░░░░░ 1% |
 | models | 1 | 0 | 75 | ░░░░░░░░░░ 1% |
-| frames | 9 | 0 | 54 | █░░░░░░░░░ 17% |
+| frames | 11 | 0 | 54 | ██░░░░░░░░ 20% |
 | gnss | 2 | 0 | 59 | ░░░░░░░░░░ 3% |
-| time | 11 | 0 | 50 | ██░░░░░░░░ 22% |
+| time | 13 | 0 | 50 | ██░░░░░░░░ 26% |
 | utils | 9 | 0 | 61 | █░░░░░░░░░ 15% |
 | orbits | 7 | 0 | 25 | ██░░░░░░░░ 28% |
 | attitudes | 2 | 1 | 29 | ░░░░░░░░░░ 7% |
 | control | 0 | 0 | 42 | ░░░░░░░░░░ 0% |
-| bodies | 5 | 0 | 17 | ███░░░░░░░ 29% |
+| bodies | 6 | 0 | 17 | ███░░░░░░░ 35% |
 | data | 0 | 0 | 17 | ░░░░░░░░░░ 0% |
 | errors | 8 | 0 | 8 | ██████████ 100% |
 | ssa | 0 | 0 | 11 | ░░░░░░░░░░ 0% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **76** | **2** | **1018** | ░░░░░░░░░░ 7% |
+| **TOTAL** | **86** | **2** | **1018** | ░░░░░░░░░░ 8% |
 
 ## Translation Workflow
 
@@ -43,7 +43,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - All Java imports must come *after* `orekit_jpype.initVM()`
 - `Utils.setLoaders()` / `Utils.buildEOPList()` are Java-test-only — skip those test methods
 
-## `propagation` (15/271 translated)
+## `propagation` (20/271 translated)
 
 - ⬜ AbstractMatricesHarvesterTest.java
 - ⬜ AdditionalDataProviderTest.java
@@ -167,7 +167,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ events/CloseEventsNumericalDP853Test.java
 - ⬜ events/CloseEventsNumericalGBSTest.java
 - ⬜ events/CylindricalShadowEclipseDetectorTest.java
-- ⬜ events/DateDetectorTest.java
+- ✅ events/DateDetectorTest.java
 - ⬜ events/DetectorModifierTest.java
 - ⬜ events/EclipseDetectorTest.java
 - ⬜ events/ElevationDetectorTest.java
@@ -227,16 +227,16 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ events/GroundAtNightDetectorTest.java
 - ✅ events/GroundFieldOfViewDetectorTest.java
 - ✅ events/InterSatDirectViewDetectorTest.java
-- ⬜ events/LatitudeCrossingDetectorTest.java
+- ✅ events/LatitudeCrossingDetectorTest.java
 - ⬜ events/LatitudeExtremumDetectorTest.java
 - ⬜ events/LatitudeRangeCrossingDetectorTest.java
-- ⬜ events/LongitudeCrossingDetectorTest.java
+- ✅ events/LongitudeCrossingDetectorTest.java
 - ⬜ events/LongitudeExtremumDetectorTest.java
 - ⬜ events/LongitudeRangeCrossingDetectorTest.java
 - ⬜ events/MagneticFieldDetectorTest.java
-- ⬜ events/NegateDetectorTest.java
+- ✅ events/NegateDetectorTest.java
 - ✅ events/NodeDetectorTest.java
-- ⬜ events/OrDetectorTest.java
+- ✅ events/OrDetectorTest.java
 - ⬜ events/ParameterDrivenDateIntervalDetectorTest.java
 - ⬜ events/PositionAngleDetectorTest.java
 - ⬜ events/RelativeDistanceDetectorTest.java
@@ -697,7 +697,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ earth/weather/water/NbsNrcSteamTableTest.java
 - ⬜ earth/weather/water/Wang1988Test.java
 
-## `frames` (9/54 translated)
+## `frames` (11/54 translated)
 
 - ⬜ BulletinAFilesLoaderTest.java
 - ⬜ BulletinBFilesLoaderTest.java
@@ -705,8 +705,8 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ CR3BPRotatingTransformProviderTest.java
 - ⬜ CachedTransformProviderTest.java
 - ⬜ EME2000ProviderTest.java
-- ⬜ EOPHistoryTest.java
-- ⬜ EclipticProviderTest.java
+- ✅ EOPHistoryTest.java
+- ✅ EclipticProviderTest.java
 - ⬜ EopC04FilesLoaderTest.java
 - ⬜ EopCsvFilesLoaderTest.java
 - ⬜ EopXmlLoaderTest.java
@@ -816,7 +816,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ metric/parser/RtcmMessageTypeTest.java
 - ⬜ rflink/gps/SubFramesTest.java
 
-## `time` (11/50 translated)
+## `time` (13/50 translated)
 
 - ⬜ AGILeapSecondFilesLoaderTest.java
 - ⬜ AbsoluteDateInitializationTest.java
@@ -826,7 +826,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ ClockOffsetHermiteInterpolatorTest.java
 - ⬜ ClockTimeScaleTest.java
 - ⬜ DateComponentsTest.java
-- ⬜ DateTimeComponentsTest.java
+- ✅ DateTimeComponentsTest.java
 - ⬜ FieldAbsoluteDateTest.java
 - ⬜ FieldClockOffsetHermiteInterpolatorTest.java
 - ⬜ FieldTimeStampedPairTest.java
@@ -861,7 +861,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ TimeStampedDoubleTest.java
 - ⬜ TimeStampedFieldHermiteInterpolatorTest.java
 - ✅ TimeStampedFieldTest.java
-- ⬜ TimeStampedPairTest.java
+- ✅ TimeStampedPairTest.java
 - ⬜ UT1ScaleTest.java
 - ⬜ UTCScaleTest.java
 - ⬜ UTCTAIBulletinAFilesLoaderTest.java
@@ -1038,9 +1038,9 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ indirect/shooting/propagation/CartesianAdjointDynamicsProviderFactoryTest.java
 - ⬜ indirect/shooting/propagation/ShootingIntegrationSettingsFactoryTest.java
 
-## `bodies` (4/17 translated)
+## `bodies` (6/17 translated)
 
-- ⬜ AnalyticalSolarPositionProviderTest.java
+- ✅ AnalyticalSolarPositionProviderTest.java
 - ✅ CR3BPFactoryTest.java
 - ⬜ CR3BPSystemTest.java
 - ⬜ CelestialBodyFactoryTest.java
