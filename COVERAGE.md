@@ -8,16 +8,16 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 
 | Package | Translated | In Progress | Total | Progress |
 |---------|-----------|-------------|-------|----------|
-| propagation | 30 | 1 | 271 | █░░░░░░░░░ 11% |
+| propagation | 33 | 1 | 271 | █░░░░░░░░░ 12% |
 | estimation | 6 | 0 | 140 | ░░░░░░░░░░ 4% |
 | forces | 3 | 0 | 76 | ░░░░░░░░░░ 4% |
 | files | 1 | 0 | 77 | ░░░░░░░░░░ 1% |
-| models | 2 | 0 | 75 | ░░░░░░░░░░ 3% |
-| frames | 12 | 0 | 54 | ██░░░░░░░░ 22% |
+| models | 3 | 0 | 75 | ░░░░░░░░░░ 4% |
+| frames | 13 | 0 | 54 | ██░░░░░░░░ 24% |
 | gnss | 2 | 0 | 59 | ░░░░░░░░░░ 3% |
 | time | 15 | 0 | 50 | ███░░░░░░░ 30% |
-| utils | 12 | 0 | 61 | ██░░░░░░░░ 20% |
-| orbits | 8 | 0 | 25 | ███░░░░░░░ 32% |
+| utils | 16 | 0 | 61 | ██░░░░░░░░ 26% |
+| orbits | 9 | 0 | 25 | ███░░░░░░░ 36% |
 | attitudes | 2 | 1 | 29 | ░░░░░░░░░░ 7% |
 | control | 0 | 0 | 42 | ░░░░░░░░░░ 0% |
 | bodies | 8 | 0 | 17 | ████░░░░░░ 47% |
@@ -26,7 +26,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | ssa | 0 | 0 | 11 | ░░░░░░░░░░ 0% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **110** | **2** | **1018** | █░░░░░░░░░ 11% |
+| **TOTAL** | **120** | **2** | **1018** | █░░░░░░░░░ 12% |
 
 ## Translation Workflow
 
@@ -157,7 +157,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ events/AngularSeparationFromSatelliteDetectorTest.java
 - ✅ events/ApsideDetectorTest.java
 - ✅ events/BackAndForthDetectorTest.java
-- ⬜ events/BetaAngleDetectorTest.java
+- ✅ events/BetaAngleDetectorTest.java
 - ⬜ events/BooleanDetectorTest.java
 - ⬜ events/CloseEventsAbstractTest.java
 - ⬜ events/CloseEventsAnalyticalKeplerianTest.java
@@ -168,10 +168,10 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ events/CloseEventsNumericalGBSTest.java
 - ⬜ events/CylindricalShadowEclipseDetectorTest.java
 - ✅ events/DateDetectorTest.java
-- ⬜ events/DetectorModifierTest.java
+- ✅ events/DetectorModifierTest.java
 - ✅ events/EclipseDetectorTest.java
 - ⬜ events/ElevationDetectorTest.java
-- ⬜ events/ElevationExtremumDetectorTest.java
+- ✅ events/ElevationExtremumDetectorTest.java
 - ⬜ events/EnablingPredicateTest.java
 - ✅ events/EventDetectionSettingsTest.java
 - ✅ events/EventDetectorTest.java
@@ -625,7 +625,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ earth/EarthStandardAtmosphereTest.java
 - ⬜ earth/GeoMagneticFieldTest.java
 - ⬜ earth/GeoidTest.java
-- ⬜ earth/ReferenceEllipsoidTest.java
+- ✅ earth/ReferenceEllipsoidTest.java
 - ⬜ earth/atmosphere/AbstractSunInfluencedAtmosphereTest.java
 - ⬜ earth/atmosphere/AtmosphereTest.java
 - ⬜ earth/atmosphere/DTM2000Test.java
@@ -738,7 +738,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ RapidDataAndPredictionColumnsLoaderTest.java
 - ⬜ ShiftingTransformProviderTest.java
 - ✅ StaticTransformTest.java
-- ⬜ TEMEProviderTest.java
+- ✅ TEMEProviderTest.java
 - ⬜ TIRFProviderTest.java
 - ⬜ TODProviderTest.java
 - ⬜ TopocentricFrameTest.java
@@ -877,19 +877,19 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ AggregatedPVCoordinatesProviderTest.java
 - ⬜ AngularCoordinatesTest.java
 - ✅ AngularDerivativesFilterTest.java
-- ⬜ BoundedPVCoordinatesProviderTest.java
+- ✅ BoundedPVCoordinatesProviderTest.java
 - ✅ CartesianCovarianceUtilsTest.java
 - ✅ CartesianDerivativesFilterTest.java
 - ✅ ConstantPVCoordinatesProviderTest.java
 - ✅ DataDictionaryTest.java
-- ⬜ DateDriverTest.java
+- ✅ DateDriverTest.java
 - ⬜ DerivativeStateUtilsTest.java
 - ⬜ DifferentiationTest.java
 - ✅ DoubleArrayDictionaryTest.java
 - ✅ ElevationMaskTest.java
 - ⬜ ExtendedPVCoordinatesTest.java
-- ⬜ ExtendedPositionProviderAdapterTest.java
-- ⬜ ExtendedPositionProviderTest.java
+- ✅ ExtendedPositionProviderAdapterTest.java
+- ✅ ExtendedPositionProviderTest.java
 - ⬜ FieldAbsolutePVCoordinatesHermiteInterpolatorTest.java
 - ⬜ FieldAbsolutePVCoordinatesTest.java
 - ⬜ FieldAngularCoordinatesTest.java
@@ -937,7 +937,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 
 - ✅ CartesianOrbitTest.java
 - ✅ CircularLatitudeArgumentUtilityTest.java
-- ⬜ CircularOrbitTest.java
+- ✅ CircularOrbitTest.java
 - ✅ EquinoctialLongitudeArgumentUtilityTest.java
 - ⬜ EquinoctialOrbitTest.java
 - ⬜ FieldCartesianOrbitTest.java
