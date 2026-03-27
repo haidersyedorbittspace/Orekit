@@ -14,7 +14,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | files | 1 | 0 | 77 | ░░░░░░░░░░ 1% |
 | models | 3 | 0 | 75 | ░░░░░░░░░░ 4% |
 | frames | 13 | 0 | 54 | ██░░░░░░░░ 24% |
-| gnss | 2 | 0 | 59 | ░░░░░░░░░░ 3% |
+| gnss | 5 | 0 | 59 | █░░░░░░░░░ 8% |
 | time | 15 | 0 | 50 | ███░░░░░░░ 30% |
 | utils | 16 | 0 | 61 | ██░░░░░░░░ 26% |
 | orbits | 9 | 0 | 25 | ███░░░░░░░ 36% |
@@ -26,7 +26,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | ssa | 0 | 0 | 11 | ░░░░░░░░░░ 0% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **120** | **2** | **1018** | █░░░░░░░░░ 12% |
+| **TOTAL** | **123** | **2** | **1018** | █░░░░░░░░░ 12% |
 
 ## Translation Workflow
 
@@ -754,14 +754,14 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ encounter/EncounterLOFTypeTest.java
 - ⬜ encounter/ValsecchiEncounterFrameTest.java
 
-## `gnss` (2/59 translated)
+## `gnss` (5/59 translated)
 
 - ⬜ DOPComputerTest.java
-- ⬜ IGSUtilsTest.java
-- ⬜ SEMParserTest.java
+- ✅ IGSUtilsTest.java
+- ✅ SEMParserTest.java
 - ✅ SatInSystemTest.java
 - ✅ SatelliteSystemParserTest.java
-- ⬜ YUMAParserTest.java
+- ✅ YUMAParserTest.java
 - ⬜ antenna/AntexLoaderTest.java
 - ⬜ antenna/SatelliteTypeTest.java
 - ⬜ attitude/AbstractGNSSAttitudeProviderTest.java
