@@ -28,11 +28,15 @@ import orekit_jpype as orekit
 
 orekit.initVM()
 
+import math
+
+from jpype import JImplements, JOverride
 from orekit_jpype import JArray_double
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
-from java.util import Arrays, HashMap
+from java.util import Arrays, HashMap, Collections
 from java.io import File
 
+from org.hipparchus.geometry.euclidean.threed import FieldVector3D, FieldRotation, Rotation, RotationConvention, Vector3D
 from org.hipparchus.util import FastMath
 from org.orekit.bodies import CelestialBodyFactory
 from org.orekit.bodies import OneAxisEllipsoid
@@ -44,14 +48,14 @@ from org.orekit.forces.gravity.potential import GRGSFormatReader
 from org.orekit.forces.gravity.potential import GravityFieldFactory;
 from org.orekit.forces.gravity.potential import OceanLoadDeformationCoefficients
 from org.orekit.forces.radiation import IsotropicRadiationClassicalConvention
-from org.orekit.frames import FramesFactory
+from org.orekit.frames import FieldTransform, Frame, FramesFactory, Transform, TransformProvider
 from org.orekit.models.earth.displacement import StationDisplacement
 from org.orekit.models.earth.displacement import TidalDisplacement;
 from org.orekit.orbits import KeplerianOrbit
 from org.orekit.orbits import PositionAngleType
 from org.orekit.time import AbsoluteDate
 from org.orekit.time import TimeScalesFactory
-from org.orekit.utils import Constants
+from org.orekit.utils import Constants, PVCoordinates
 from org.orekit.utils import IERSConventions
 from org.orekit.propagation import Propagator
 
@@ -59,19 +63,34 @@ from Context import Context
 
 
 class EstimationTestUtils():
-    def eccentricContext(self, dataRoot: list):
+
+    @staticmethod
+    def eccentricContext(dataRoot):
+        """Set up an eccentric orbit estimation context.
+
+        dataRoot may be:
+          - a colon-separated string like "regular-data:potential:tides"
+          - a list of directory path strings
+        Relative paths are resolved under "resources/".
+        """
+        if isinstance(dataRoot, str):
+            parts = dataRoot.split(":")
+        else:
+            parts = list(dataRoot)
+
         DM = DataContext.getDefault().getDataProvidersManager()
         GravityFieldFactory.clearPotentialCoefficientsReaders()
         GravityFieldFactory.clearOceanTidesReaders()
-        for i in dataRoot:
-            datafile = File(i)
+        for part in parts:
+            # support both raw path and relative "name" (resolved under resources/)
+            datafile = File(part)
             if not datafile.exists():
-                print('File :', datafile.absolutePath, ' not found')
-
+                datafile = File("resources/" + part)
+            if not datafile.exists():
+                print('Warning: data directory not found:', part)
             crawler = DirectoryCrawler(datafile)
             DM.addProvider(crawler)
 
-        #DataProvidersManager.OREKIT_DATA_PATH = dataRoot
         context = Context()
 
         context.conventions = IERSConventions.IERS_2010
@@ -81,13 +100,11 @@ class EstimationTestUtils():
         context.sun = CelestialBodyFactory.getSun()
         context.moon = CelestialBodyFactory.getMoon()
         context.radiationSensitive = IsotropicRadiationClassicalConvention(2.0, 0.2, 0.8)
-
         context.dragSensitive = IsotropicDrag(2.0, 1.2)
         eopHistory = FramesFactory.getEOPHistory(context.conventions, True)
         context.utc = TimeScalesFactory.getUTC()
         context.ut1 = TimeScalesFactory.getUT1(eopHistory)
         context.displacements = [TidalDisplacement(Constants.EIGEN5C_EARTH_EQUATORIAL_RADIUS,
-                                                   # StationDisplacement[] {  #NOT UNDERSTOOD, WHAT DOES THIS DO??
                                                    Constants.JPL_SSD_SUN_EARTH_PLUS_MOON_MASS_RATIO,
                                                    Constants.JPL_SSD_EARTH_MOON_MASS_RATIO,
                                                    context.sun, context.moon,
@@ -95,7 +112,6 @@ class EstimationTestUtils():
 
         GravityFieldFactory.addPotentialCoefficientsReader(GRGSFormatReader("grim4s4_gr", True))
         aaReader = AstronomicalAmplitudeReader("hf-fes2004.dat", 5, 2, 3, 1.0)
-
         DataContext.getDefault().getDataProvidersManager().feed(aaReader.getSupportedNames(), aaReader)
         map = aaReader.getAstronomicalAmplitudesMap()
         GravityFieldFactory.addOceanTidesReader(FESCHatEpsilonReader("fes2004-7x7.dat",
@@ -110,34 +126,151 @@ class EstimationTestUtils():
                                               context.gravity.getMu())
 
         context.stations = Arrays.asList([context.createStation(-53.05388, -75.01551, 1750.0, "Isla Desolación"),
-                                         context.createStation(62.29639, -7.01250, 880.0, "Slættaratindur")])
+                                          context.createStation(62.29639, -7.01250, 880.0, "Slættaratindur")])
 
-        # Turn-around range stations
-        # Map entry = master station
-        # Map value = slave station associated
-        context.TARstations = HashMap() #.of_(GroundStation, GroundStation)
+        # Turn-around range stations (master -> slave)
+        context.TARstations = HashMap()
+        context.TARstations.put(context.createStation(-53.05388, -75.01551, 1750.0, "Isla Desolación"),
+                                context.createStation(-54.815833, -68.317778, 6.0, "Ushuaïa"))
+        context.TARstations.put(context.createStation(62.29639, -7.01250, 880.0, "Slættaratindur"),
+                                context.createStation(61.405833, -6.705278, 470.0, "Sumba"))
 
-        context.TARstations.put(context.createStation(-53.05388,  -75.01551, 1750.0, "Isla Desolación"),
-                                context.createStation(-54.815833,  -68.317778, 6.0, "Ushuaïa"))
+        # Bistatic range stations: (emitter, receiver)
+        context.BRRstations = (context.createStation(40.0, 0.0, 0.0, "Emitter"),
+                               context.createStation(45.0, 0.0, 0.0, "Receiver"))
 
-        context.TARstations.put(context.createStation( 62.29639,   -7.01250,  880.0, "Slættaratindur"),
-                                context.createStation( 61.405833,   -6.705278,  470.0, "Sumba"))
+        # TDOA / FDOA stations: (primary, secondary)
+        context.TDOAstations = (context.createStation(40.0, 0.0, 0.0, "TDOA_Prime"),
+                                context.createStation(45.0, 0.0, 0.0, "TDOA_Second"))
+        context.FDOAstations = context.TDOAstations
 
         return context
 
-    def createPropagator(self, initialOrbit, propagatorBuilder):
+    @staticmethod
+    def geoStationnaryContext(dataRoot):
+        """Set up a geostationary orbit estimation context."""
+        if isinstance(dataRoot, str):
+            parts = dataRoot.split(":")
+        else:
+            parts = list(dataRoot)
 
-        # override orbital parameters
+        DM = DataContext.getDefault().getDataProvidersManager()
+        GravityFieldFactory.clearPotentialCoefficientsReaders()
+        GravityFieldFactory.clearOceanTidesReaders()
+        for part in parts:
+            datafile = File(part)
+            if not datafile.exists():
+                datafile = File("resources/" + part)
+            crawler = DirectoryCrawler(datafile)
+            DM.addProvider(crawler)
+
+        context = Context()
+        context.conventions = IERSConventions.IERS_2010
+        context.utc = TimeScalesFactory.getUTC()
+        context.ut1 = TimeScalesFactory.getUT1(context.conventions, True)
+        context.displacements = []
+
+        datedef = AbsoluteDate(2000, 1, 1, 12, 0, 0.0, context.utc)
+        omega = Constants.WGS84_EARTH_ANGULAR_VELOCITY
+        rotation_rate = Vector3D(0.0, 0.0, omega)
+
+        @JImplements(TransformProvider)
+        class MyEarthFrameProvider:
+            @JOverride
+            def getTransform(self_inner, date):
+                from org.orekit.time import AbsoluteDate as AD
+                if isinstance(date, AD):
+                    rotation_duration = date.durationFrom(datedef)
+                    alpha_z = rotation_duration * omega
+                    rotation = Rotation(Vector3D.PLUS_K, -alpha_z, RotationConvention.VECTOR_OPERATOR)
+                    return Transform(date, rotation, rotation_rate)
+                else:
+                    # FieldAbsoluteDate
+                    field = date.getField()
+                    rotation_duration = date.durationFrom(datedef)
+                    alpharot = FieldVector3D(rotation_duration, rotation_rate)
+                    field_rotation_rate = FieldVector3D(field, rotation_rate)
+                    frotation = FieldRotation(FieldVector3D.getPlusK(field),
+                                             alpharot.getZ().negate(),
+                                             RotationConvention.VECTOR_OPERATOR)
+                    return FieldTransform(date, frotation, field_rotation_rate)
+
+            @JOverride
+            def getStaticTransform(self_inner, date):
+                return self_inner.getTransform(date)
+
+            @JOverride
+            def getKinematicTransform(self_inner, date):
+                return self_inner.getTransform(date)
+
+        frame_test = Frame(FramesFactory.getEME2000(), MyEarthFrameProvider(), "MyEarthFrame", True)
+
+        context.earth = OneAxisEllipsoid(Constants.WGS84_EARTH_EQUATORIAL_RADIUS, 0.0, frame_test)
+        context.sun = CelestialBodyFactory.getSun()
+        context.moon = CelestialBodyFactory.getMoon()
+        context.radiationSensitive = IsotropicRadiationClassicalConvention(2.0, 0.2, 0.8)
+        context.dragSensitive = IsotropicDrag(2.0, 1.2)
+
+        GravityFieldFactory.addPotentialCoefficientsReader(GRGSFormatReader("grim4s4_gr", True))
+        aaReader = AstronomicalAmplitudeReader("hf-fes2004.dat", 5, 2, 3, 1.0)
+        DataContext.getDefault().getDataProvidersManager().feed(aaReader.getSupportedNames(), aaReader)
+        aa_map = aaReader.getAstronomicalAmplitudesMap()
+        GravityFieldFactory.addOceanTidesReader(FESCHatEpsilonReader("fes2004-7x7.dat",
+                                                                     0.01, FastMath.toRadians(1.0),
+                                                                     OceanLoadDeformationCoefficients.IERS_2010,
+                                                                     aa_map))
+        context.gravity = GravityFieldFactory.getNormalizedProvider(20, 20)
+
+        # Semimajor axis for a geostationary satellite
+        da = math.cbrt(context.gravity.getMu() / (omega * omega))
+
+        context.stations = Collections.singletonList(context.createStation(0.0, 0.0, 0.0, "Lat0_Long0"))
+
+        # Station position in EME2000
+        topo_to_eme = context.stations.get(0).getBaseFrame().getTransformTo(
+            FramesFactory.getEME2000(), AbsoluteDate(2000, 1, 1, 12, 0, 0.0, context.utc))
+        station_position_eme = topo_to_eme.transformPosition(Vector3D.ZERO)
+
+        # Satellite position in station frame: directly above at geostationary distance
+        sat_pos = Vector3D(0.0, 0.0, da - station_position_eme.getNorm())
+        acceleration = Vector3D(-context.gravity.getMu() / (sat_pos.getNorm() ** 3), sat_pos)
+        pv_sat_topo = PVCoordinates(sat_pos, Vector3D.ZERO, acceleration)
+        pv_sat_iner = topo_to_eme.transformPVCoordinates(pv_sat_topo)
+
+        context.initialOrbit = KeplerianOrbit(pv_sat_iner,
+                                              FramesFactory.getEME2000(),
+                                              AbsoluteDate(2000, 1, 1, 12, 0, 0.0, context.utc),
+                                              context.gravity.getMu())
+
+        # Replace stations with the actual measurement station (not the reference one used for orbit)
+        context.stations = Collections.singletonList(context.createStation(10.0, 45.0, 0.0, "Lat10_Long45"))
+
+        context.TARstations = HashMap()
+        context.TARstations.put(context.createStation(41.977, 13.600, 671.354, "Fucino"),
+                                context.createStation(43.604,  1.444, 263.0,   "Toulouse"))
+        context.TARstations.put(context.createStation(49.867,  8.65,  144.0,   "Darmstadt"),
+                                context.createStation(-25.885, 27.707, 1566.633, "Pretoria"))
+
+        context.BRRstations = (context.createStation(40.0, 0.0, 0.0, "Emitter"),
+                               context.createStation(45.0, 0.0, 0.0, "Receiver"))
+        context.TDOAstations = (context.createStation(40.0, 0.0, 0.0, "TDOA_Prime"),
+                                context.createStation(45.0, 0.0, 0.0, "TDOA_Second"))
+        context.FDOAstations = context.TDOAstations
+
+        return context
+
+    @staticmethod
+    def createPropagator(initialOrbit, propagatorBuilder):
         orbitArray = JArray_double(6)
         propagatorBuilder.getOrbitType().mapOrbitToArray(initialOrbit,
                                                          propagatorBuilder.getPositionAngleType(),
-                                                         orbitArray, None);
-        for i in range(0, len(orbitArray)-1):
+                                                         orbitArray, None)
+        for i in range(len(orbitArray)):
             propagatorBuilder.getOrbitalParametersDrivers().getDrivers().get(i).setValue(orbitArray[i])
-
         return propagatorBuilder.buildPropagator(propagatorBuilder.getSelectedNormalizedParameters())
 
-    def createMeasurements(propagator, creator, startPeriod,  endPeriod, step):
+    @staticmethod
+    def createMeasurements(propagator, creator, startPeriod, endPeriod, step):
         propagator.setStepHandler(step, creator)
         period = propagator.getInitialState().getOrbit().getKeplerianPeriod()
         start  = propagator.getInitialState().getDate().shiftedBy(startPeriod * period)
@@ -145,12 +278,10 @@ class EstimationTestUtils():
         propagator.propagate(start, end)
 
         measurements = creator.getMeasurements()
-
         for measurement in measurements:
             for driver in measurement.getParametersDrivers():
-                if driver.getReferenceDate is None:
+                if driver.getReferenceDate() is None:
                     driver.setReferenceDate(propagator.getInitialState().getDate())
-
         return measurements
 
 """

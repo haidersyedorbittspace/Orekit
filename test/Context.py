@@ -112,6 +112,9 @@ class Context():
         return propagatorBuilder
 
 
+    def getStations(self):
+        return self.stations
+
     def createStation(self, latitudeInDegrees, longitudeInDegrees, altitude, name):
         gp = GeodeticPoint(FastMath.toRadians(latitudeInDegrees),
                                                    FastMath.toRadians(longitudeInDegrees),

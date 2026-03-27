@@ -9,7 +9,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | Package | Translated | In Progress | Total | Progress |
 |---------|-----------|-------------|-------|----------|
 | propagation | 33 | 1 | 271 | █░░░░░░░░░ 12% |
-| estimation | 6 | 0 | 140 | ░░░░░░░░░░ 4% |
+| estimation | 14 | 0 | 140 | █░░░░░░░░░ 10% |
 | forces | 3 | 0 | 76 | ░░░░░░░░░░ 4% |
 | files | 1 | 0 | 77 | ░░░░░░░░░░ 1% |
 | models | 3 | 0 | 75 | ░░░░░░░░░░ 4% |
@@ -17,7 +17,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | gnss | 5 | 0 | 59 | █░░░░░░░░░ 8% |
 | time | 15 | 0 | 50 | ███░░░░░░░ 30% |
 | utils | 16 | 0 | 61 | ██░░░░░░░░ 26% |
-| orbits | 9 | 0 | 25 | ███░░░░░░░ 36% |
+| orbits | 12 | 0 | 25 | █████░░░░░ 48% |
 | attitudes | 2 | 1 | 29 | ░░░░░░░░░░ 7% |
 | control | 0 | 0 | 42 | ░░░░░░░░░░ 0% |
 | bodies | 8 | 0 | 17 | ████░░░░░░ 47% |
@@ -26,7 +26,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | ssa | 0 | 0 | 11 | ░░░░░░░░░░ 0% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **123** | **2** | **1018** | █░░░░░░░░░ 12% |
+| **TOTAL** | **134** | **2** | **1018** | █░░░░░░░░░ 13% |
 
 ## Translation Workflow
 
@@ -340,26 +340,26 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ leastsquares/TLEBatchLSEstimatorTest.java
 - ⬜ leastsquares/TLEOrbitDeterminationTest.java
 - ⬜ measurements/AbstractMeasurementTest.java
-- ⬜ measurements/AngularAzElTest.java
+- ✅ measurements/AngularAzElTest.java
 - ⬜ measurements/AngularRaDecTest.java
 - ⬜ measurements/BistaticRangeRateTest.java
-- ⬜ measurements/BistaticRangeTest.java
+- ✅ measurements/BistaticRangeTest.java
 - ✅ measurements/ComparableMeasurementTest.java
 - ⬜ measurements/DSSTPVTest.java
 - ✅ measurements/EstimatedMeasurementTest.java
-- ⬜ measurements/FDOATest.java
+- ✅ measurements/FDOATest.java
 - ⬜ measurements/GroundStationTest.java
 - ⬜ measurements/InterSatellitesRangeTest.java
 - ✅ measurements/ObservableSatelliteTest.java
-- ⬜ measurements/PVTest.java
-- ⬜ measurements/PositionTest.java
-- ⬜ measurements/QuadraticClockModelTest.java
-- ⬜ measurements/QuadraticFieldClockModelTest.java
+- ✅ measurements/PVTest.java
+- ✅ measurements/PositionTest.java
+- ✅ measurements/QuadraticClockModelTest.java
+- ✅ measurements/QuadraticFieldClockModelTest.java
 - ⬜ measurements/Range2Test.java
 - ⬜ measurements/RangeAnalyticTest.java
 - ⬜ measurements/RangeRateTest.java
 - ⬜ measurements/RangeTest.java
-- ⬜ measurements/TDOATest.java
+- ✅ measurements/TDOATest.java
 - ⬜ measurements/TLEPVTest.java
 - ⬜ measurements/TurnAroundRangeAnalyticTest.java
 - ⬜ measurements/TurnAroundRangeTest.java
@@ -933,7 +933,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ units/UnitTest.java
 - ⬜ units/UnitsConverterTest.java
 
-## `orbits` (7/25 translated)
+## `orbits` (12/25 translated)
 
 - ✅ CartesianOrbitTest.java
 - ✅ CircularLatitudeArgumentUtilityTest.java
@@ -941,11 +941,11 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ EquinoctialLongitudeArgumentUtilityTest.java
 - ⬜ EquinoctialOrbitTest.java
 - ⬜ FieldCartesianOrbitTest.java
-- ⬜ FieldCircularLatitudeArgumentUtilityTest.java
+- ✅ FieldCircularLatitudeArgumentUtilityTest.java
 - ⬜ FieldCircularOrbitTest.java
-- ⬜ FieldEquinoctialLongitudeArgumentUtilityTest.java
+- ✅ FieldEquinoctialLongitudeArgumentUtilityTest.java
 - ⬜ FieldEquinoctialOrbitTest.java
-- ⬜ FieldKeplerianAnomalyUtilityTest.java
+- ✅ FieldKeplerianAnomalyUtilityTest.java
 - ⬜ FieldKeplerianOrbitTest.java
 - ⬜ FieldOrbitBlenderTest.java
 - ⬜ FieldOrbitHermiteInterpolatorTest.java
