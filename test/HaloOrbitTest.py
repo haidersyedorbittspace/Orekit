@@ -48,6 +48,12 @@ from org.orekit.orbits import CR3BPDifferentialCorrection, HaloOrbit, LibrationO
 
 class HaloOrbitTest(unittest.TestCase):
 
+    def setUp(self):
+        # Java original uses Utils.setDataRoot("cr3bp:regular-data")
+        # cr3bp/ has lnxp1990.430 covering 1996, regular-data has EOP/timescales
+        from orekit_jpype.pyhelpers import setup_orekit_data
+        setup_orekit_data(filenames=["resources/cr3bp", "resources/regular-data"], from_pip_library=False)
+
     def test_halo_orbit(self):
         # Python version of the testHaloOrbit method
         # Initialize objects and perform the test

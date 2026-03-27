@@ -89,7 +89,8 @@ class Result():
 class IodLaplaceTest(unittest.TestCase):
 
     def setUp(self):
-        setup_orekit_curdir("resources")
+        # Use eop-prediction which has 2018-2024 EOP without gaps (matches test dates ~2019-2020)
+        setup_orekit_curdir("resources/eop-prediction")
         self.gcrf = FramesFactory.getGCRF()
         self.itrf = FramesFactory.getITRF(IERSConventions.IERS_2010, False)
 

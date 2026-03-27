@@ -79,6 +79,8 @@ class EstimationTestUtils():
             parts = list(dataRoot)
 
         DM = DataContext.getDefault().getDataProvidersManager()
+        DM.clearProviders()
+        DM.clearLoadedDataNames()
         GravityFieldFactory.clearPotentialCoefficientsReaders()
         GravityFieldFactory.clearOceanTidesReaders()
         for part in parts:
@@ -155,6 +157,8 @@ class EstimationTestUtils():
             parts = list(dataRoot)
 
         DM = DataContext.getDefault().getDataProvidersManager()
+        DM.clearProviders()
+        DM.clearLoadedDataNames()
         GravityFieldFactory.clearPotentialCoefficientsReaders()
         GravityFieldFactory.clearOceanTidesReaders()
         for part in parts:

@@ -18,6 +18,10 @@ from org.orekit.utils import Constants, IERSConventions  # noqa: E402
 
 class EOPHistoryTest(unittest.TestCase):
 
+    def setUp(self):
+        # Java original uses Utils.setDataRoot("regular-data")
+        setup_orekit_curdir("resources/regular-data")
+
     def testRegular(self):
         date = AbsoluteDate(2004, 1, 4, TimeScalesFactory.getUTC())
         dt = FramesFactory.getEOPHistory(IERSConventions.IERS_2010, True).getUT1MinusUTC(date)

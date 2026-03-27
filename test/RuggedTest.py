@@ -2,7 +2,7 @@ from orekit_jpype import initVM
 initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir, datetime_to_absolutedate
-setup_orekit_curdir("resources")
+setup_orekit_curdir("resources/regular-data")
 
 import unittest
 import pytest
@@ -29,8 +29,8 @@ from org.orekit.bodies import GeodeticPoint
 
 
 class RuggedTest(unittest.TestCase):
-    def __init__(self, *args, **kwargs):
-        super(RuggedTest, self).__init__(*args, **kwargs)
+    def setUp(self):
+        setup_orekit_curdir("resources/regular-data")
 
         self.fov_x = 0.0572 # half angle, deg
         self.fov_y = 0.0761 # half angle, deg

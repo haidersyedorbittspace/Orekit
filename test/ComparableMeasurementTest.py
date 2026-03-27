@@ -44,6 +44,10 @@ class BadHashCode:
 
 class ComparableMeasurementTest(unittest.TestCase):
 
+    def setUp(self):
+        # Java original uses Utils.setDataRoot("regular-data")
+        setup_orekit_curdir("resources/regular-data")
+
     def testDefaultCompareToIssue538(self):
         earth = OneAxisEllipsoid(Constants.WGS84_EARTH_EQUATORIAL_RADIUS,
                                  Constants.WGS84_EARTH_FLATTENING,

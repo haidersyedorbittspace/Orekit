@@ -19,6 +19,9 @@ from java.io import FileInputStream  # noqa: E402
 
 class SEMParserTest(unittest.TestCase):
 
+    def setUp(self):
+        setup_orekit_curdir("resources/gnss")
+
     def test_no_file(self):
         reader = SEMParser(".*\\.sem$")
         with self.assertRaises(Exception):

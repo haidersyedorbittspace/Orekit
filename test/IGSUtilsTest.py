@@ -20,6 +20,10 @@ from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
 
 class IGSUtilsTest(unittest.TestCase):
 
+    def setUp(self):
+        # Java original uses Utils.setDataRoot("gnss")
+        setup_orekit_curdir("resources/gnss")
+
     def _get_itrf_version(self, key):
         return jpype.JObject(IGSUtils.guessFrame(key), VersionedITRF).getITRFVersion()
 

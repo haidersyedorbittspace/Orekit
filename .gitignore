@@ -48,6 +48,9 @@ nosetests.xml
 coverage.xml
 *.cover
 *.py,cover
+
+# macOS
+.DS_Store
 .hypothesis/
 .pytest_cache/
 

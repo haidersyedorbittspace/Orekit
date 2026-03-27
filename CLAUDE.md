@@ -115,7 +115,8 @@ Python test coverage of the Java originals is tracked in `COVERAGE.md`. Currentl
 **Workflow:** pick a Java test from `tests-in-development/java-original-tests/java/org/orekit/`, translate to Python in `test-in-development/`, move to `test/` once passing, update `COVERAGE.md`.
 
 **Java → Python test mapping:**
-- `@BeforeEach` + `Utils.setDataRoot()` → `setup_orekit_curdir("resources")` at module level after `initVM()`
+
+- `@BeforeEach` + `Utils.setDataRoot("some-dir")` → `setUp(self)` method calling `setup_orekit_curdir("resources/some-dir")`. **Do NOT use a module-level call** — it only runs once at collection time and gets cleared by subsequent tests. Each test class must have a `setUp()` that re-establishes its data providers.
 - `@Test` → `def test*(self)` in a `unittest.TestCase` subclass
 - `Assertions.assertEquals(a, b, delta)` → `self.assertAlmostEqual(a, b, delta=delta)`
 - `Assertions.assertTrue` / `assertFalse` → `self.assertTrue` / `self.assertFalse`
@@ -162,6 +163,25 @@ Classes that are not `public` (e.g. `org.orekit.frames.MODProvider`) cannot be i
 ```python
 self.assertIn('MODProvider', provider.getClass().getName())
 ```
+
+**Data root per test — critical rule:**
+
+Java's `Utils.setDataRoot()` always calls `DM.clearProviders()` first. Python's `setup_orekit_curdir` does the same. Every test class **must** have a `setUp()` that calls `setup_orekit_curdir` matching the Java `@BeforeEach` data root — otherwise providers accumulate across tests, causing EOP gaps or missing-file errors in later tests.
+
+The `test/resources/` subdirectories mirror the Java test data roots:
+
+| Java `setDataRoot(...)`  | Python equivalent                                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `"regular-data"`         | `setup_orekit_curdir("resources/regular-data")`                                                      |
+| `"gnss"`                 | `setup_orekit_curdir("resources/gnss")`                                                              |
+| `"cr3bp:regular-data"`   | `setup_orekit_data(filenames=["resources/cr3bp", "resources/regular-data"], from_pip_library=False)` |
+| `"eop-prediction"`       | `setup_orekit_curdir("resources/eop-prediction")`                                                    |
+
+For colon-separated roots (multiple directories), `setup_orekit_curdir` does **not** split on colons — use `setup_orekit_data(filenames=[...], from_pip_library=False)` with a list instead.
+
+**EOP gap in `resources/` root:**
+
+`test/resources/` contains `eop-xml/eopc04_20.2022-now.xml` (starts 2022-01-01) and `eop-xml/finals2000A.daily.xml` (ends 2020-06-07), creating a 2020-2022 EOP gap. Tests that call `setup_orekit_curdir("resources")` will fail with `missing Earth Orientation Parameters` for dates in that range. Always use the specific subdirectory matching the Java data root instead of `"resources"` directly.
 
 **EOP / numerical tolerances in tests:**
 

@@ -76,7 +76,11 @@ class myReader(object):
     def openOnce(self):
         return ByteArrayInputStream(list(self.data.encode()))
 
-class OpmParserTest(unittest.TestCase): 
+class OpmParserTest(unittest.TestCase):
+
+    def setUp(self):
+        # Java original uses Utils.setDataRoot("regular-data")
+        setup_orekit_curdir("resources/regular-data") 
 
     def checkPVEntry(self, expected, actual) -> None:
         """
