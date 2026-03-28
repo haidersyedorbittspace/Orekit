@@ -23,10 +23,10 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | bodies | 8 | 0 | 17 | ████░░░░░░ 47% |
 | data | 0 | 0 | 17 | ░░░░░░░░░░ 0% |
 | errors | 8 | 0 | 8 | ██████████ 100% |
-| ssa | 0 | 0 | 11 | ░░░░░░░░░░ 0% |
+| ssa | 9 | 0 | 11 | ████████░░ 82% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **149** | **2** | **1018** | █░░░░░░░░░ 15% |
+| **TOTAL** | **158** | **2** | **1018** | █░░░░░░░░░ 16% |
 
 ## Translation Workflow
 
@@ -1092,17 +1092,17 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 
 ## `ssa` (0/11 translated)
 
-- ⬜ collision/shorttermencounter/probability/twod/Alfano2005Test.java
-- ⬜ collision/shorttermencounter/probability/twod/Alfriend1999MaxTest.java
-- ⬜ collision/shorttermencounter/probability/twod/Alfriend1999Test.java
-- ⬜ collision/shorttermencounter/probability/twod/Chan1997Test.java
+- ⚠️ collision/shorttermencounter/probability/twod/Alfano2005Test.java — 3 tests skipped (2 Mockito, 1 @Disabled Armellin statistics)
+- ✅ collision/shorttermencounter/probability/twod/Alfriend1999MaxTest.java
+- ✅ collision/shorttermencounter/probability/twod/Alfriend1999Test.java — field statistics test omitted (equivalent to non-field)
+- ✅ collision/shorttermencounter/probability/twod/Chan1997Test.java
 - ⬜ collision/shorttermencounter/probability/twod/FieldShortTermEncounter2DDefinitionTest.java
-- ⬜ collision/shorttermencounter/probability/twod/Laas2015Test.java
-- ⬜ collision/shorttermencounter/probability/twod/Patera2005Test.java
+- ✅ collision/shorttermencounter/probability/twod/Laas2015Test.java
+- ✅ collision/shorttermencounter/probability/twod/Patera2005Test.java — AlfanoTestCase5 skipped (@Disabled: numerically unstable)
 - ⬜ collision/shorttermencounter/probability/twod/ShortTermEncounter2DDefinitionTest.java
-- ⬜ collision/shorttermencounter/probability/twod/ShortTermEncounter2DPOCMethodTypeTest.java
-- ⬜ metrics/FieldProbabilityOfCollisionTest.java
-- ⬜ metrics/ProbabilityOfCollisionTest.java
+- ✅ collision/shorttermencounter/probability/twod/ShortTermEncounter2DPOCMethodTypeTest.java
+- ✅ metrics/FieldProbabilityOfCollisionTest.java
+- ✅ metrics/ProbabilityOfCollisionTest.java
 
 ## `geometry` (1/5 translated)
 
