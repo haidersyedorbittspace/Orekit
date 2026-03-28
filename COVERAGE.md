@@ -9,7 +9,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | Package | Translated | In Progress | Total | Progress |
 |---------|-----------|-------------|-------|----------|
 | propagation | 33 | 1 | 271 | █░░░░░░░░░ 12% |
-| estimation | 14 | 0 | 140 | █░░░░░░░░░ 10% |
+| estimation | 19 | 0 | 140 | █░░░░░░░░░ 14% |
 | forces | 3 | 0 | 76 | ░░░░░░░░░░ 4% |
 | files | 1 | 0 | 77 | ░░░░░░░░░░ 1% |
 | models | 3 | 0 | 75 | ░░░░░░░░░░ 4% |
@@ -26,7 +26,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | ssa | 0 | 0 | 11 | ░░░░░░░░░░ 0% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **134** | **2** | **1018** | █░░░░░░░░░ 13% |
+| **TOTAL** | **139** | **2** | **1018** | █░░░░░░░░░ 14% |
 
 ## Translation Workflow
 
@@ -317,14 +317,14 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ semianalytical/dsst/utilities/hansen/FieldHansenThirdBodyLinearTest.java
 - ⬜ semianalytical/dsst/utilities/hansen/HansenThirdBodyLinearTest.java
 
-## `estimation` (6/140 translated)
+## `estimation` (19/140 translated)
 
 - ⬜ iod/AbstractIodTest.java
-- ⬜ iod/IodGaussTest.java
+- ✅ iod/IodGaussTest.java
 - ✅ iod/IodGibbsTest.java
-- ⬜ iod/IodGoodingTest.java
+- ✅ iod/IodGoodingTest.java
 - ✅ iod/IodHerrickGibbsTest.java
-- ⬜ iod/IodLambertTest.java
+- ✅ iod/IodLambertTest.java
 - ✅ iod/IodLaplaceTest.java
 - ⬜ leastsquares/BatchLSEstimatorTest.java
 - ⬜ leastsquares/BatchLSModelTest.java
@@ -341,8 +341,8 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ leastsquares/TLEOrbitDeterminationTest.java
 - ⬜ measurements/AbstractMeasurementTest.java
 - ✅ measurements/AngularAzElTest.java
-- ⬜ measurements/AngularRaDecTest.java
-- ⬜ measurements/BistaticRangeRateTest.java
+- ✅ measurements/AngularRaDecTest.java
+- ✅ measurements/BistaticRangeRateTest.java
 - ✅ measurements/BistaticRangeTest.java
 - ✅ measurements/ComparableMeasurementTest.java
 - ⬜ measurements/DSSTPVTest.java
