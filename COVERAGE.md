@@ -2,20 +2,20 @@
 
 Tracks translation progress from Java tests (`tests-in-development/java-original-tests/`) to Python (`test/`).
 
-**Legend:** ✅ Translated · 🔄 In progress · ⬜ Not started
+**Legend:** ✅ Translated · 🔄 In progress · ⬜ Not started · ⚠️ Partial (see note)
 
 ## Summary
 
 | Package | Translated | In Progress | Total | Progress |
 |---------|-----------|-------------|-------|----------|
-| propagation | 33 | 1 | 271 | █░░░░░░░░░ 12% |
+| propagation | 35 | 1 | 271 | █░░░░░░░░░ 13% |
 | estimation | 19 | 0 | 140 | █░░░░░░░░░ 14% |
 | forces | 3 | 0 | 76 | ░░░░░░░░░░ 4% |
 | files | 1 | 0 | 77 | ░░░░░░░░░░ 1% |
 | models | 3 | 0 | 75 | ░░░░░░░░░░ 4% |
 | frames | 13 | 0 | 54 | ██░░░░░░░░ 24% |
 | gnss | 5 | 0 | 59 | █░░░░░░░░░ 8% |
-| time | 15 | 0 | 50 | ███░░░░░░░ 30% |
+| time | 19 | 0 | 50 | ████░░░░░░ 38% |
 | utils | 16 | 0 | 61 | ██░░░░░░░░ 26% |
 | orbits | 12 | 0 | 25 | █████░░░░░ 48% |
 | attitudes | 2 | 1 | 29 | ░░░░░░░░░░ 7% |
@@ -26,13 +26,14 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | ssa | 0 | 0 | 11 | ░░░░░░░░░░ 0% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **139** | **2** | **1018** | █░░░░░░░░░ 14% |
+| **TOTAL** | **149** | **2** | **1018** | █░░░░░░░░░ 15% |
 
 ## Translation Workflow
 
 1. Pick a Java test from `tests-in-development/java-original-tests/java/org/orekit/`
 2. Create a Python translation in `test-in-development/` while working on it
 3. Once all test methods pass, move the file to `test/` and update this document
+4. If some test methods are structurally untranslatable (Mockito, Java reflection, `Utils.buildEOPList`, etc.), mark the entry ⚠️ with a brief explanation of what was omitted and why
 
 **Key translation patterns:**
 - Java `@BeforeEach` / `Utils.setDataRoot()` → `setup_orekit_curdir('resources')` at module level after `initVM()`
@@ -43,7 +44,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - All Java imports must come *after* `orekit_jpype.initVM()`
 - `Utils.setLoaders()` / `Utils.buildEOPList()` are Java-test-only — skip those test methods
 
-## `propagation` (29/271 translated)
+## `propagation` (35/271 translated)
 
 - ⬜ AbstractMatricesHarvesterTest.java
 - ⬜ AdditionalDataProviderTest.java
@@ -236,7 +237,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ events/MagneticFieldDetectorTest.java
 - ✅ events/NegateDetectorTest.java
 - ✅ events/NodeDetectorTest.java
-- ✅ events/OrDetectorTest.java
+- ⚠️ events/OrDetectorTest.java — testInit omitted (requires Mockito-style call verification)
 - ⬜ events/ParameterDrivenDateIntervalDetectorTest.java
 - ⬜ events/PositionAngleDetectorTest.java
 - ⬜ events/RelativeDistanceDetectorTest.java
@@ -301,19 +302,19 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ semianalytical/dsst/FieldDSSTZonalTest.java
 - ⬜ semianalytical/dsst/forces/AbstractGaussianContributionTest.java
 - ⬜ semianalytical/dsst/forces/DSSTAtmosphericDragTest.java
-- ⬜ semianalytical/dsst/forces/DSSTNewtonianAttractionTest.java
+- ✅ semianalytical/dsst/forces/DSSTNewtonianAttractionTest.java
 - ⬜ semianalytical/dsst/forces/DSSTSolarRadiationPressureTest.java
 - ⬜ semianalytical/dsst/forces/DSSTTesseralTest.java
 - ⬜ semianalytical/dsst/forces/DSSTThirdBodyTest.java
 - ⬜ semianalytical/dsst/forces/DSSTZonalTest.java
 - ⬜ semianalytical/dsst/forces/FieldDSSTNewtonianAttractionTest.java
-- ⬜ semianalytical/dsst/utilities/CoefficientFactoryTest.java
+- ✅ semianalytical/dsst/utilities/CoefficientFactoryTest.java
 - ⬜ semianalytical/dsst/utilities/FieldGHmjTest.java
 - ⬜ semianalytical/dsst/utilities/FieldGammaMnsFunctionTest.java
-- ⬜ semianalytical/dsst/utilities/GHmsjTest.java
-- ⬜ semianalytical/dsst/utilities/GammaMnsFunctionTest.java
-- ⬜ semianalytical/dsst/utilities/JacobiPolynomialsTest.java
-- ⬜ semianalytical/dsst/utilities/NewcombOperatorTest.java
+- ✅ semianalytical/dsst/utilities/GHmsjTest.java
+- ⚠️ semianalytical/dsst/utilities/GammaMnsFunctionTest.java — reflection-based tests (testIndex, testPrecomputedRatios, testReallocate) skipped; private Java fields/methods not accessible from Python
+- ✅ semianalytical/dsst/utilities/JacobiPolynomialsTest.java
+- ✅ semianalytical/dsst/utilities/NewcombOperatorTest.java
 - ⬜ semianalytical/dsst/utilities/hansen/FieldHansenThirdBodyLinearTest.java
 - ⬜ semianalytical/dsst/utilities/hansen/HansenThirdBodyLinearTest.java
 
@@ -344,7 +345,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ measurements/AngularRaDecTest.java
 - ✅ measurements/BistaticRangeRateTest.java
 - ✅ measurements/BistaticRangeTest.java
-- ✅ measurements/ComparableMeasurementTest.java
+- ⚠️ measurements/ComparableMeasurementTest.java — testCompareTo skipped; JPype cannot invoke default interface methods on @JImplements proxies
 - ⬜ measurements/DSSTPVTest.java
 - ✅ measurements/EstimatedMeasurementTest.java
 - ✅ measurements/FDOATest.java
@@ -724,7 +725,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ ITRFProviderTest.java
 - ⬜ ITRFProviderWithoutTidalEffectsTest.java
 - ⬜ ITRFVersionLoaderTest.java
-- ✅ ITRFVersionTest.java
+- ⚠️ ITRFVersionTest.java — 3 Mockito tests omitted (testConverterGetKinematicTransform and variants)
 - ⬜ InterpolatingTransformProviderTest.java
 - ✅ KinematicTransformTest.java
 - ⬜ L1TransformProviderTest.java
@@ -848,10 +849,10 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ SatelliteClockScaleTest.java
 - ✅ TAIScaleTest.java
 - ⬜ TAIUTCDatAFilesLoaderTest.java
-- ⬜ TCBScaleTest.java
-- ⬜ TCGScaleTest.java
-- ⬜ TDBScaleTest.java
-- ⬜ TTScaleTest.java
+- ✅ TCBScaleTest.java
+- ✅ TCGScaleTest.java
+- ✅ TDBScaleTest.java
+- ✅ TTScaleTest.java
 - ⬜ TimeComponentsTest.java
 - ✅ TimeIntervalTest.java
 - ⬜ TimeOffsetTest.java
@@ -958,7 +959,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ OrbitBlenderTest.java
 - ⬜ OrbitHermiteInterpolatorTest.java
 - ⬜ OrbitTest.java
-- ✅ OrbitTypeTest.java
+- ⚠️ OrbitTypeTest.java — Field-based tests (ComplexField/FieldCartesianOrbit variants) omitted
 - ✅ WalkerConstellationTest.java
 
 ## `attitudes` (2/29 translated)
@@ -1043,7 +1044,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ AnalyticalSolarPositionProviderTest.java
 - ✅ CR3BPFactoryTest.java
 - ⬜ CR3BPSystemTest.java
-- ✅ CelestialBodyFactoryTest.java
+- ⚠️ CelestialBodyFactoryTest.java — one test skipped (EOP-data sensitive: expected rotation depends on specific EOP file version)
 - ✅ EllipseTest.java
 - ✅ EllipsoidTest.java
 - ⬜ FieldEllipseTest.java
@@ -1086,7 +1087,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ OrekitInternalErrorTest.java
 - ✅ OrekitMessagesTest.java
 - ✅ OrekitParseExceptionTest.java
-- ✅ TimeStampedCacheExceptionTest.java
+- ⚠️ TimeStampedCacheExceptionTest.java — one test skipped (JPype overload resolution cannot match ArrayIndexOutOfBoundsException → Throwable)
 - ✅ UnsupportedParameterExceptionTest.java
 
 ## `ssa` (0/11 translated)

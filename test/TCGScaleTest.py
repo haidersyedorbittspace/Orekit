@@ -1,10 +1,8 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.time.TCGScaleTest
-#
-# Note: testAAS06134 is omitted — it uses Utils.setLoaders() / Utils.buildEOPList()
-# which are Java-test-only utilities with no Python equivalent.
 
 import math
+import sys
 import unittest
 
 import jpype
@@ -13,14 +11,34 @@ from orekit_jpype import initVM
 initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
-setup_orekit_curdir("resources")
+setup_orekit_curdir("resources/regular-data")
 
-from org.orekit.time import (TimeScalesFactory, AbsoluteDate, DateComponents,
+from org.orekit.frames import ITRFVersion  # noqa: E402
+from org.orekit.time import (TimeScalesFactory, AbsoluteDate, DateComponents,  # noqa: E402
                               TimeComponents, DateTimeComponents, TimeOffset)
-from org.orekit.utils import Constants
+from org.orekit.utils import Constants, IERSConventions  # noqa: E402
+
+sys.path.insert(0, '.')
+from OrekitTestUtils import build_eop_list, set_loaders  # noqa: E402
+
+NAN = float('nan')
+
+EOP_DATA = [
+    [53098, -0.439962, 0.0015563, -0.140682, 0.333309, -0.052195, -0.003875, NAN, NAN],
+    [53099, -0.439962, 0.0015563, -0.140682, 0.333309, -0.052195, -0.003875, NAN, NAN],
+    [53100, -0.439962, 0.0015563, -0.140682, 0.333309, -0.052195, -0.003875, NAN, NAN],
+    [53101, -0.439962, 0.0015563, -0.140682, 0.333309, -0.052195, -0.003875, NAN, NAN],
+    [53102, -0.439962, 0.0015563, -0.140682, 0.333309, -0.052195, -0.003875, NAN, NAN],
+    [53103, -0.439962, 0.0015563, -0.140682, 0.333309, -0.052195, -0.003875, NAN, NAN],
+    [53104, -0.439962, 0.0015563, -0.140682, 0.333309, -0.052195, -0.003875, NAN, NAN],
+    [53105, -0.439962, 0.0015563, -0.140682, 0.333309, -0.052195, -0.003875, NAN, NAN],
+]
 
 
 class TCGScaleTest(unittest.TestCase):
+
+    def setUp(self):
+        setup_orekit_curdir("resources/regular-data")
 
     def testRatio(self):
         scale = TimeScalesFactory.getTCG()
@@ -71,6 +89,20 @@ class TCGScaleTest(unittest.TestCase):
         delta = TimeScalesFactory.getTCG().offsetFromTAI(date).subtract(tt.offsetFromTAI(date))
         self.assertAlmostEqual(Constants.JULIAN_DAY * (0.8924900312508587113 - 0.892482639),
                                delta.toDouble(), delta=5.0e-10)
+
+    def test_aas06134(self):
+        # Reference: Vallado et al., AAS-06-134
+        set_loaders(IERSConventions.IERS_1996,
+                    build_eop_list(IERSConventions.IERS_1996, ITRFVersion.ITRF_2008, EOP_DATA))
+        setup_orekit_curdir("resources/regular-data")
+        date = AbsoluteDate(2004, 4, 6, 7, 51, 28.386009, TimeScalesFactory.getUTC())
+        components = date.getComponents(TimeScalesFactory.getTCG())
+        self.assertEqual(2004, components.getDate().getYear())
+        self.assertEqual(   4, components.getDate().getMonth())
+        self.assertEqual(   6, components.getDate().getDay())
+        self.assertEqual(   7, components.getTime().getHour())
+        self.assertEqual(  52, components.getTime().getMinute())
+        self.assertAlmostEqual(33.1695861742, components.getTime().getSecond(), delta=1.0e-10)
 
 
 if __name__ == '__main__':
