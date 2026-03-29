@@ -9,7 +9,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | Package | Translated | In Progress | Total | Progress |
 |---------|-----------|-------------|-------|----------|
 | propagation | 35 | 1 | 271 | █░░░░░░░░░ 13% |
-| estimation | 27 | 0 | 140 | ██░░░░░░░░ 19% |
+| estimation | 47 | 0 | 140 | ███░░░░░░░ 34% |
 | forces | 3 | 0 | 76 | ░░░░░░░░░░ 4% |
 | files | 17 | 0 | 77 | ██░░░░░░░░ 22% |
 | models | 3 | 0 | 75 | ░░░░░░░░░░ 4% |
@@ -26,7 +26,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | ssa | 9 | 0 | 11 | ████████░░ 82% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **182** | **2** | **1018** | ██░░░░░░░░ 18% |
+| **TOTAL** | **202** | **2** | **1018** | ██░░░░░░░░ 20% |
 
 ## Translation Workflow
 
@@ -367,26 +367,26 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ measurements/filtering/ElevationFilteringTest.java
 - ⬜ measurements/filtering/PseudoRangeFilteringTest.java
 - ⬜ measurements/filtering/ResidualsFilteringTest.java
-- ⬜ measurements/generation/AbstractGroundMeasurementBuilderTest.java
-- ⬜ measurements/generation/AngularAzElBuilderTest.java
-- ⬜ measurements/generation/AngularRaDecBuilderTest.java
-- ⬜ measurements/generation/BistaticRangeBuilderTest.java
-- ⬜ measurements/generation/BistaticRangeRateBuilderTest.java
-- ⬜ measurements/generation/FDOABuilderTest.java
-- ⬜ measurements/generation/GeneratorTest.java
-- ⬜ measurements/generation/InterSatellitesOneWayRangeRateBuilderTest.java
-- ⬜ measurements/generation/InterSatellitesPhaseBuilderTest.java
-- ⬜ measurements/generation/InterSatellitesRangeBuilderTest.java
-- ⬜ measurements/generation/MultiplexedMeasurementBuilderTest.java
-- ⬜ measurements/generation/OneWayGNSSPhaseBuilderTest.java
-- ⬜ measurements/generation/OneWayGNSSRangeBuilderTest.java
-- ⬜ measurements/generation/OneWayGNSSRangeRateBuilderTest.java
-- ⬜ measurements/generation/PVBuilderTest.java
-- ⬜ measurements/generation/PositionBuilderTest.java
-- ⬜ measurements/generation/RangeBuilderTest.java
-- ⬜ measurements/generation/RangeRateBuilderTest.java
-- ⬜ measurements/generation/TDOABuilderTest.java
-- ⬜ measurements/generation/TurnAroundRangeBuilderTest.java
+- ✅ measurements/generation/AbstractGroundMeasurementBuilderTest.java
+- ✅ measurements/generation/AngularAzElBuilderTest.java
+- ✅ measurements/generation/AngularRaDecBuilderTest.java
+- ✅ measurements/generation/BistaticRangeBuilderTest.java
+- ✅ measurements/generation/BistaticRangeRateBuilderTest.java
+- ✅ measurements/generation/FDOABuilderTest.java
+- ✅ measurements/generation/GeneratorTest.java
+- ✅ measurements/generation/InterSatellitesOneWayRangeRateBuilderTest.java
+- ✅ measurements/generation/InterSatellitesPhaseBuilderTest.java
+- ✅ measurements/generation/InterSatellitesRangeBuilderTest.java
+- ✅ measurements/generation/MultiplexedMeasurementBuilderTest.java
+- ✅ measurements/generation/OneWayGNSSPhaseBuilderTest.java
+- ✅ measurements/generation/OneWayGNSSRangeBuilderTest.java
+- ✅ measurements/generation/OneWayGNSSRangeRateBuilderTest.java
+- ✅ measurements/generation/PVBuilderTest.java
+- ✅ measurements/generation/PositionBuilderTest.java
+- ✅ measurements/generation/RangeBuilderTest.java
+- ✅ measurements/generation/RangeRateBuilderTest.java
+- ✅ measurements/generation/TDOABuilderTest.java
+- ✅ measurements/generation/TurnAroundRangeBuilderTest.java
 - ⬜ measurements/gnss/AbstractLambdaMethodTest.java
 - ⚠️ measurements/gnss/AlternatingSamplerTest.java — AlternatingSampler is not public, cannot be imported via JPype
 - ✅ measurements/gnss/AmbiguityCacheTest.java
