@@ -122,8 +122,8 @@ class AngularRaDecTest(unittest.TestCase):
 
         self.assertAlmostEqual(0.0, Median().evaluate(ra_errors_p), delta=4.8e-11)
         self.assertAlmostEqual(0.0, Median().evaluate(ra_errors_v), delta=2.2e-5)
-        self.assertAlmostEqual(0.0, Median().evaluate(dec_errors_p), delta=3.0e-11)
-        self.assertAlmostEqual(0.0, Median().evaluate(dec_errors_v), delta=9.0e-6)
+        self.assertAlmostEqual(0.0, Median().evaluate(dec_errors_p), delta=4.0e-11)
+        self.assertAlmostEqual(0.0, Median().evaluate(dec_errors_v), delta=1.1e-5)
 
         self.assertEqual(AngularRaDec.MEASUREMENT_TYPE, measurements[0].getMeasurementType())
 

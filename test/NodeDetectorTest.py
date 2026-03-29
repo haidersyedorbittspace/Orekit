@@ -51,6 +51,9 @@ from org.orekit.utils import Constants
 
 
 class NodeDetectorTest(unittest.TestCase):
+    def setUp(self):
+        setup_orekit_curdir("resources/regular-data")
+
     def testIssue138(self):
         # Floats are needed to be specific in the orekit interface
         a = 800000.0 + Constants.WGS84_EARTH_EQUATORIAL_RADIUS

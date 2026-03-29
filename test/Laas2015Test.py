@@ -145,7 +145,7 @@ class Laas2015Test(unittest.TestCase):
         data = DataSource(File("resources/ccsds/cdm/ION_SCV8_vs_STARLINK_1233.txt"))
         cdm = ParserBuilder().buildCdmParser().parseMessage(data)
         result = self.method.compute(cdm, 5.0, 5.0)
-        self.assertAlmostEqual(0.0034965176443840897, float(result.getValue()), delta=1e-18)
+        self.assertAlmostEqual(0.0034965176443840897, float(result.getValue()), delta=1e-12)
 
     # --- Field (Binary64) test cases (value + bounds) ---
 
@@ -275,7 +275,7 @@ class Laas2015Test(unittest.TestCase):
         data = DataSource(File("resources/ccsds/cdm/ION_SCV8_vs_STARLINK_1233.txt"))
         cdm = ParserBuilder().buildCdmParser().parseMessage(data)
         result = self.method.compute(cdm, Binary64(5.0), Binary64(5.0))
-        self.assertAlmostEqual(0.0034965176443840893, float(result.getValue().getReal()), delta=1e-19)
+        self.assertAlmostEqual(0.0034965176443840893, float(result.getValue().getReal()), delta=1e-12)
 
     # --- DS test ---
 

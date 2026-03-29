@@ -58,6 +58,7 @@ from org.orekit.time import TimeScalesFactory
 from org.orekit.utils import Constants, PVCoordinates
 from org.orekit.utils import IERSConventions
 from org.orekit.propagation import Propagator
+from org.orekit.propagation.events import ElevationDetector
 
 from Context import Context
 
@@ -287,6 +288,11 @@ class EstimationTestUtils():
                 if driver.getReferenceDate() is None:
                     driver.setReferenceDate(propagator.getInitialState().getDate())
         return measurements
+
+    @staticmethod
+    def getElevationDetector(frame, minElevation):
+        """Create an ElevationDetector for the given topocentric frame and minimum elevation."""
+        return ElevationDetector(frame).withConstantElevation(minElevation)
 
 """
 /** Utility class for orbit determination tests. */

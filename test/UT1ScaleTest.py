@@ -24,6 +24,7 @@ from org.orekit.utils import Constants, IERSConventions
 class UT1ScaleTest(unittest.TestCase):
 
     def setUp(self):
+        setup_orekit_curdir("resources/regular-data")
         self.ut1 = TimeScalesFactory.getUT1(IERSConventions.IERS_2010, True)
 
     def testLeap2006(self):
