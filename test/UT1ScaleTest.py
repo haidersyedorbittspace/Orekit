@@ -13,7 +13,7 @@ import jpype
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir
+from orekit_jpype.pyhelpers import setup_orekit_curdir, clear_factories
 setup_orekit_curdir("resources")
 
 from org.orekit.time import (TimeScalesFactory, AbsoluteDate, DateComponents,
@@ -24,6 +24,7 @@ from org.orekit.utils import Constants, IERSConventions
 class UT1ScaleTest(unittest.TestCase):
 
     def setUp(self):
+        clear_factories()
         setup_orekit_curdir("resources/regular-data")
         self.ut1 = TimeScalesFactory.getUT1(IERSConventions.IERS_2010, True)
 
