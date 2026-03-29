@@ -9,9 +9,9 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | Package | Translated | In Progress | Total | Progress |
 |---------|-----------|-------------|-------|----------|
 | propagation | 35 | 1 | 271 | █░░░░░░░░░ 13% |
-| estimation | 19 | 0 | 140 | █░░░░░░░░░ 14% |
+| estimation | 27 | 0 | 140 | ██░░░░░░░░ 19% |
 | forces | 3 | 0 | 76 | ░░░░░░░░░░ 4% |
-| files | 1 | 0 | 77 | ░░░░░░░░░░ 1% |
+| files | 17 | 0 | 77 | ██░░░░░░░░ 22% |
 | models | 3 | 0 | 75 | ░░░░░░░░░░ 4% |
 | frames | 13 | 0 | 54 | ██░░░░░░░░ 24% |
 | gnss | 5 | 0 | 59 | █░░░░░░░░░ 8% |
@@ -26,7 +26,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | ssa | 9 | 0 | 11 | ████████░░ 82% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **158** | **2** | **1018** | █░░░░░░░░░ 16% |
+| **TOTAL** | **182** | **2** | **1018** | ██░░░░░░░░ 18% |
 
 ## Translation Workflow
 
@@ -388,15 +388,15 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ measurements/generation/TDOABuilderTest.java
 - ⬜ measurements/generation/TurnAroundRangeBuilderTest.java
 - ⬜ measurements/gnss/AbstractLambdaMethodTest.java
-- ⬜ measurements/gnss/AlternatingSamplerTest.java
-- ⬜ measurements/gnss/AmbiguityCacheTest.java
-- ⬜ measurements/gnss/AmbiguitySolverTest.java
+- ⚠️ measurements/gnss/AlternatingSamplerTest.java — AlternatingSampler is not public, cannot be imported via JPype
+- ✅ measurements/gnss/AmbiguityCacheTest.java
+- ✅ measurements/gnss/AmbiguitySolverTest.java
 - ⬜ measurements/gnss/GeometryFreeCycleSlipDetectorTest.java
-- ⬜ measurements/gnss/IntegerBootstrappingTest.java
-- ⬜ measurements/gnss/IntegerLeastSquareComparatorTest.java
+- ✅ measurements/gnss/IntegerBootstrappingTest.java
+- ✅ measurements/gnss/IntegerLeastSquareComparatorTest.java
 - ⬜ measurements/gnss/InterSatellitesOneWayRangeRateTest.java
 - ⬜ measurements/gnss/InterSatellitesPhaseTest.java
-- ⬜ measurements/gnss/InterSatellitesWindUpFactoryTest.java
+- ✅ measurements/gnss/InterSatellitesWindUpFactoryTest.java
 - ⬜ measurements/gnss/InterSatellitesWindUpTest.java
 - ⬜ measurements/gnss/LambdaMethodTest.java
 - ⬜ measurements/gnss/MeasurementCombinationFactoryTest.java
@@ -406,7 +406,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ measurements/gnss/OneWayGNSSRangeTest.java
 - ⬜ measurements/gnss/PhaseMinusCodeCycleSlipDetectorTest.java
 - ⬜ measurements/gnss/PhaseTest.java
-- ⬜ measurements/gnss/WindUpFactoryTest.java
+- ✅ measurements/gnss/WindUpFactoryTest.java
 - ⬜ measurements/gnss/WindUpTest.java
 - ⬜ measurements/modifiers/AberrationModifierTest.java
 - ⬜ measurements/modifiers/BiasTest.java
@@ -416,7 +416,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ measurements/modifiers/OnBoardAntennaOneWayGNSSPhaseModifierTest.java
 - ⬜ measurements/modifiers/OnBoardAntennaOneWayGNSSRangeModifierTest.java
 - ⬜ measurements/modifiers/OnBoardAntennaTurnAroundRangeModifierTest.java
-- ⬜ measurements/modifiers/PhaseCentersOffsetComputerTest.java
+- ✅ measurements/modifiers/PhaseCentersOffsetComputerTest.java
 - ⬜ measurements/modifiers/PhaseCentersPhaseModifierTest.java
 - ⬜ measurements/modifiers/PhaseCentersRangeModifierTest.java
 - ⬜ measurements/modifiers/RelativisticClockInterSatellitesOneWayRangeRateModifierTest.java
@@ -445,7 +445,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ sequential/EphemerisKalmanEstimatorTest.java
 - ⬜ sequential/ExtendedSemiAnalyticalKalmanFilterTest.java
 - ⬜ sequential/KalmanEstimatorTest.java
-- ⬜ sequential/KalmanEstimatorUtilTest.java
+- ✅ sequential/KalmanEstimatorUtilTest.java
 - ⬜ sequential/KalmanModelTest.java
 - ⬜ sequential/RtsSmootherTest.java
 - ⬜ sequential/SemiAnalyticalKalmanEstimatorTest.java
@@ -540,14 +540,14 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ radiation/RadiationPressureModelTest.java
 - ⬜ radiation/SolarRadiationPressureTest.java
 
-## `files` (1/77 translated)
+## `files` (17/77 translated)
 
-- ⬜ ccsds/definitions/BodyFacadeTest.java
-- ⬜ ccsds/definitions/CelestialBodyFrameTest.java
-- ⬜ ccsds/definitions/CenterNameTest.java
-- ⬜ ccsds/definitions/FrameFacadeTest.java
-- ⬜ ccsds/definitions/OrbitRelativeFrameTest.java
-- ⬜ ccsds/definitions/PocMethodTypeTest.java
+- ✅ ccsds/definitions/BodyFacadeTest.java
+- ✅ ccsds/definitions/CelestialBodyFrameTest.java
+- ✅ ccsds/definitions/CenterNameTest.java
+- ✅ ccsds/definitions/FrameFacadeTest.java
+- ✅ ccsds/definitions/OrbitRelativeFrameTest.java
+- ✅ ccsds/definitions/PocMethodTypeTest.java
 - ⬜ ccsds/ndm/AbstractWriterTest.java
 - ⬜ ccsds/ndm/NdmParserTest.java
 - ⬜ ccsds/ndm/NdmWriterTest.java
@@ -561,17 +561,17 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ ccsds/ndm/adm/aem/StreamingAemWriterTest.java
 - ⬜ ccsds/ndm/adm/apm/APMParserTest.java
 - ⬜ ccsds/ndm/adm/apm/ApmWriterTest.java
-- ⬜ ccsds/ndm/adm/apm/EulerTest.java
-- ⬜ ccsds/ndm/cdm/CdmMetaDataTest.java
+- ✅ ccsds/ndm/adm/apm/EulerTest.java
+- ✅ ccsds/ndm/cdm/CdmMetaDataTest.java
 - ⬜ ccsds/ndm/cdm/CdmParserTest.java
-- ⬜ ccsds/ndm/cdm/CdmRelativeMetaDataTest.java
+- ✅ ccsds/ndm/cdm/CdmRelativeMetaDataTest.java
 - ⬜ ccsds/ndm/cdm/CdmWriterTest.java
-- ⬜ ccsds/ndm/cdm/SigmaEigenvectorsCovarianceTest.java
+- ✅ ccsds/ndm/cdm/SigmaEigenvectorsCovarianceTest.java
 - ⬜ ccsds/ndm/odm/ocm/EphemerisOcmWriterTest.java
 - ⬜ ccsds/ndm/odm/ocm/OcmParserTest.java
 - ⬜ ccsds/ndm/odm/ocm/OcmWriterTest.java
-- ⬜ ccsds/ndm/odm/ocm/OrbitElementsTypeTest.java
-- ⬜ ccsds/ndm/odm/ocm/OrderingTest.java
+- ✅ ccsds/ndm/odm/ocm/OrbitElementsTypeTest.java
+- ⚠️ ccsds/ndm/odm/ocm/OrderingTest.java — `CovarianceIndexer` is package-private; cannot be instantiated via JPype
 - ⬜ ccsds/ndm/odm/ocm/StreamingOcmWriterTest.java
 - ⬜ ccsds/ndm/odm/oem/EphemerisOemWriterTest.java
 - ⬜ ccsds/ndm/odm/oem/OemParserTest.java
@@ -583,7 +583,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ ccsds/ndm/odm/opm/OpmWriterTest.java
 - ⬜ ccsds/ndm/tdm/TdmParserTest.java
 - ⬜ ccsds/ndm/tdm/TdmWriterTest.java
-- ⬜ ccsds/section/CommentsContainerTest.java
+- ✅ ccsds/section/CommentsContainerTest.java
 - ⬜ ccsds/utils/generation/KvnGeneratorTest.java
 - ⬜ ccsds/utils/generation/XmlGeneratorTest.java
 - ⬜ ccsds/utils/lexical/LexicalAnalyzerSelectorTest.java
@@ -594,8 +594,8 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ iirv/IIRVBuilderTest.java
 - ⬜ iirv/IIRVEphemerisTest.java
 - ⬜ iirv/IIRVMessageTest.java
-- ⬜ iirv/IIRVTermTest.java
-- ⬜ iirv/IIRVTimeTest.java
+- ✅ iirv/IIRVTermTest.java
+- ✅ iirv/IIRVTimeTest.java
 - ⬜ iirv/IIRVVectorTest.java
 - ⬜ iirv/IIRVWriterParserTest.java
 - ⬜ ilrs/CPFParserTest.java
@@ -605,11 +605,11 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ rinex/HatanakaCompressFilterTest.java
 - ⬜ rinex/clock/ClockFileParserTest.java
 - ⬜ rinex/navigation/NavigationFileParserTest.java
-- ⬜ rinex/observation/PredefinedObservationTypeTest.java
+- ✅ rinex/observation/PredefinedObservationTypeTest.java
 - ⬜ rinex/observation/RinexObservationParserTest.java
 - ⬜ rinex/observation/RinexObservationTest.java
 - ⬜ rinex/observation/RinexObservationWriterTest.java
-- ⬜ sinex/AntennaKeyTest.java
+- ✅ sinex/AntennaKeyTest.java
 - ⬜ sinex/SinexBiasParserTest.java
 - ⬜ sinex/SinexParserEopTest.java
 - ⬜ sinex/SinexParserTest.java
