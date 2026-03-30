@@ -50,8 +50,7 @@ dev = [
     "orekit_jpype[tests,jdk4py]",
     "stubgenj",
     "build",
-    "flake8",
-    "flake8-gl-codeclimate"
+    "ruff",
 ]
 
 [pytest]
@@ -80,3 +79,6 @@ members = ["examples"]
 [tool.uv.sources]
 orekit-jpype = { workspace = true }
 
+[tool.ruff.lint]
+# Ignore imports not at the top of file, because with jpype, java classes can be imported only after the initVM() call
+ignore = ["E402"]
