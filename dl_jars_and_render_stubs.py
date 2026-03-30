@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
-#     "stubgenj",
+#     "stubgenj @ git+https://github.com/petrushy/stubgenj",
 # ]
 # ///
 
