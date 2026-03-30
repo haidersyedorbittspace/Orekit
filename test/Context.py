@@ -96,7 +96,7 @@ class Context():
             # orbit estimation will start from a wrong point
             initialPosition = self.initialOrbit.getPVCoordinates().getPosition()
             initialVelocity = self.initialOrbit.getPVCoordinates().getVelocity()
-            wrongPosition   = self.initialPosition.add(Vector3D(1000.0, 0.0, 0.0))
+            wrongPosition   = initialPosition.add(Vector3D(1000.0, 0.0, 0.0))
             wrongVelocity   = initialVelocity.add(Vector3D(0.0, 0.0, 0.01))
             startOrbit  = CartesianOrbit(PVCoordinates(wrongPosition, wrongVelocity),
                                                                 self.initialOrbit.getFrame(),

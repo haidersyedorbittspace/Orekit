@@ -38,14 +38,13 @@ def test_setup_orekit_data_from_invalid_folder():
 
 def test_setup_orekit_data_default_args():
     """
-    This test case has two different behaviours depending if the§ orekitdata library is installed or not
+    This test case has two different behaviours depending if the orekitdata library is installed or not
     """
     try:
         import orekitdata
         setup_orekit_data()
         assert check_orekit_data_valid()
     except ModuleNotFoundError:
-        assert True
         with pytest.raises(OrekitException) as exc_info:
             with pytest.raises(FileNotFoundError) as e:
                 setup_orekit_data()
@@ -64,7 +63,6 @@ def test_setup_orekit_data_from_library():
         setup_orekit_data(filenames=None, from_pip_library=True)
         assert check_orekit_data_valid()
     except ModuleNotFoundError:
-        assert True
         with pytest.raises(OrekitException) as exc_info:
             with pytest.raises(FileNotFoundError) as e:
                 setup_orekit_data(filenames=None, from_pip_library=True)
