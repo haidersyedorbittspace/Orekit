@@ -13,23 +13,20 @@ import typing
 
 class AtmosphericRefractionModel(java.io.Serializable):
     """
-    public interface AtmosphericRefractionModel extends :class:`~org.orekit.models.https:.docs.oracle.com.javase.8.docs.api.java.io.Serializable?is`
+    Defines an refraction model that can be used to correct for the apparent position of an object due to atmospheric effects.
     
-        Defines an refraction model that can be used to correct for the apparent position of an object due to atmospheric
-        effects.
-    
-        Since:
-            6.1
+    Since:
+        6.1
     """
-    def getRefraction(self, double: float) -> float:
+    def getRefraction(self, trueElevation: float) -> float:
         """
-            Compute the refraction angle from the true (geometrical) elevation.
+        Compute the refraction angle from the true (geometrical) elevation.
         
-            Parameters:
-                trueElevation (double): true elevation (rad)
+        Parameters:
+            trueElevation (double): true elevation (rad)
         
-            Returns:
-                refraction angle (rad)
+        Returns:
+            refraction angle (rad)
         
         
         """
