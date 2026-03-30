@@ -28,8 +28,6 @@ import orekit_jpype as orekit
 
 orekit.initVM()
 
-import math
-
 from jpype import JImplements, JOverride
 from orekit_jpype import JArray_double
 from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
@@ -227,7 +225,7 @@ class EstimationTestUtils():
         context.gravity = GravityFieldFactory.getNormalizedProvider(20, 20)
 
         # Semimajor axis for a geostationary satellite
-        da = math.cbrt(context.gravity.getMu() / (omega * omega))
+        da = FastMath.cbrt(context.gravity.getMu() / (omega * omega))
 
         context.stations = Collections.singletonList(context.createStation(0.0, 0.0, 0.0, "Lat0_Long0"))
 
