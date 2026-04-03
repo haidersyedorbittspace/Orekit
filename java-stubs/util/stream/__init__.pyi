@@ -5,7 +5,6 @@ if sys.version_info >= (3, 8):
 else:
     from typing_extensions import Protocol
 
-import java
 import java.lang
 import java.util
 import java.util.concurrent
@@ -265,26 +264,6 @@ class Collectors:
     _toUnmodifiableSet__T = typing.TypeVar('_toUnmodifiableSet__T')  # <T>
     @staticmethod
     def toUnmodifiableSet() -> Collector[_toUnmodifiableSet__T, typing.Any, java.util.Set[_toUnmodifiableSet__T]]: ...
-
-class Gatherers:
-    _fold__T = typing.TypeVar('_fold__T')  # <T>
-    _fold__R = typing.TypeVar('_fold__R')  # <R>
-    @staticmethod
-    def fold(supplier: typing.Union[java.util.function.Supplier[_fold__R], typing.Callable[[], _fold__R]], biFunction: typing.Union[java.util.function.BiFunction[_fold__R, _fold__T, _fold__R], typing.Callable[[_fold__R, _fold__T], _fold__R]]) -> 'Gatherer'[_fold__T, typing.Any, _fold__R]: ...
-    _mapConcurrent__T = typing.TypeVar('_mapConcurrent__T')  # <T>
-    _mapConcurrent__R = typing.TypeVar('_mapConcurrent__R')  # <R>
-    @staticmethod
-    def mapConcurrent(int: int, function: typing.Union[java.util.function.Function[_mapConcurrent__T, _mapConcurrent__R], typing.Callable[[_mapConcurrent__T], _mapConcurrent__R]]) -> 'Gatherer'[_mapConcurrent__T, typing.Any, _mapConcurrent__R]: ...
-    _scan__T = typing.TypeVar('_scan__T')  # <T>
-    _scan__R = typing.TypeVar('_scan__R')  # <R>
-    @staticmethod
-    def scan(supplier: typing.Union[java.util.function.Supplier[_scan__R], typing.Callable[[], _scan__R]], biFunction: typing.Union[java.util.function.BiFunction[_scan__R, _scan__T, _scan__R], typing.Callable[[_scan__R, _scan__T], _scan__R]]) -> 'Gatherer'[_scan__T, typing.Any, _scan__R]: ...
-    _windowFixed__TR = typing.TypeVar('_windowFixed__TR')  # <TR>
-    @staticmethod
-    def windowFixed(int: int) -> 'Gatherer'[_windowFixed__TR, typing.Any, java.util.List[_windowFixed__TR]]: ...
-    _windowSliding__TR = typing.TypeVar('_windowSliding__TR')  # <TR>
-    @staticmethod
-    def windowSliding(int: int) -> 'Gatherer'[_windowSliding__TR, typing.Any, java.util.List[_windowSliding__TR]]: ...
 
 class StreamSupport:
     @typing.overload
@@ -563,8 +542,6 @@ class Stream(BaseStream[_Stream__T, 'Stream'[_Stream__T]], typing.Generic[_Strea
     def flatMapToLong(self, function: typing.Union[java.util.function.Function[_Stream__T, LongStream], typing.Callable[[_Stream__T], LongStream]]) -> LongStream: ...
     def forEach(self, consumer: typing.Union[java.util.function.Consumer[_Stream__T], typing.Callable[[_Stream__T], None]]) -> None: ...
     def forEachOrdered(self, consumer: typing.Union[java.util.function.Consumer[_Stream__T], typing.Callable[[_Stream__T], None]]) -> None: ...
-    _gather__R = typing.TypeVar('_gather__R')  # <R>
-    def gather(self, gatherer: typing.Union['Gatherer'[_Stream__T, typing.Any, _gather__R], typing.Callable[[], 'Gatherer.Integrator'[typing.Any, typing.Any, typing.Any]]]) -> 'Stream'[_gather__R]: ...
     _generate__T = typing.TypeVar('_generate__T')  # <T>
     @staticmethod
     def generate(supplier: typing.Union[java.util.function.Supplier[_generate__T], typing.Callable[[], _generate__T]]) -> 'Stream'[_generate__T]: ...
@@ -626,88 +603,6 @@ class Stream(BaseStream[_Stream__T, 'Stream'[_Stream__T]], typing.Generic[_Strea
         def add(self, t: _Stream__Builder__T) -> 'Stream.Builder'[_Stream__Builder__T]: ...
         def build(self) -> 'Stream'[_Stream__Builder__T]: ...
 
-_Gatherer__Downstream__T = typing.TypeVar('_Gatherer__Downstream__T')  # <T>
-_Gatherer__Integrator__Greedy__A = typing.TypeVar('_Gatherer__Integrator__Greedy__A')  # <A>
-_Gatherer__Integrator__Greedy__T = typing.TypeVar('_Gatherer__Integrator__Greedy__T')  # <T>
-_Gatherer__Integrator__Greedy__R = typing.TypeVar('_Gatherer__Integrator__Greedy__R')  # <R>
-_Gatherer__Integrator__A = typing.TypeVar('_Gatherer__Integrator__A')  # <A>
-_Gatherer__Integrator__T = typing.TypeVar('_Gatherer__Integrator__T')  # <T>
-_Gatherer__Integrator__R = typing.TypeVar('_Gatherer__Integrator__R')  # <R>
-_Gatherer__T = typing.TypeVar('_Gatherer__T')  # <T>
-_Gatherer__A = typing.TypeVar('_Gatherer__A')  # <A>
-_Gatherer__R = typing.TypeVar('_Gatherer__R')  # <R>
-class Gatherer(typing.Generic[_Gatherer__T, _Gatherer__A, _Gatherer__R]):
-    _andThen__RR = typing.TypeVar('_andThen__RR')  # <RR>
-    def andThen(self, gatherer: typing.Union['Gatherer'[_Gatherer__R, typing.Any, _andThen__RR], typing.Callable[[], 'Gatherer.Integrator'[typing.Any, typing.Any, typing.Any]]]) -> 'Gatherer'[_Gatherer__T, typing.Any, _andThen__RR]: ...
-    def combiner(self) -> java.util.function.BinaryOperator[_Gatherer__A]: ...
-    _defaultCombiner__A = typing.TypeVar('_defaultCombiner__A')  # <A>
-    @staticmethod
-    def defaultCombiner() -> java.util.function.BinaryOperator[_defaultCombiner__A]: ...
-    _defaultFinisher__A = typing.TypeVar('_defaultFinisher__A')  # <A>
-    _defaultFinisher__R = typing.TypeVar('_defaultFinisher__R')  # <R>
-    @staticmethod
-    def defaultFinisher() -> java.util.function.BiConsumer[_defaultFinisher__A, 'Gatherer.Downstream'[_defaultFinisher__R]]: ...
-    _defaultInitializer__A = typing.TypeVar('_defaultInitializer__A')  # <A>
-    @staticmethod
-    def defaultInitializer() -> java.util.function.Supplier[_defaultInitializer__A]: ...
-    def finisher(self) -> java.util.function.BiConsumer[_Gatherer__A, 'Gatherer.Downstream'[_Gatherer__R]]: ...
-    def initializer(self) -> java.util.function.Supplier[_Gatherer__A]: ...
-    def integrator(self) -> 'Gatherer.Integrator'[_Gatherer__A, _Gatherer__T, _Gatherer__R]: ...
-    _of_0__T = typing.TypeVar('_of_0__T')  # <T>
-    _of_0__A = typing.TypeVar('_of_0__A')  # <A>
-    _of_0__R = typing.TypeVar('_of_0__R')  # <R>
-    _of_1__T = typing.TypeVar('_of_1__T')  # <T>
-    _of_1__R = typing.TypeVar('_of_1__R')  # <R>
-    _of_2__T = typing.TypeVar('_of_2__T')  # <T>
-    _of_2__R = typing.TypeVar('_of_2__R')  # <R>
-    @typing.overload
-    @staticmethod
-    def of(supplier: typing.Union[java.util.function.Supplier[_of_0__A], typing.Callable[[], _of_0__A]], integrator: typing.Union['Gatherer.Integrator'[_of_0__A, _of_0__T, _of_0__R], typing.Callable[[_of_0__A, _of_0__T, 'Gatherer.Downstream'[typing.Any]], bool]], binaryOperator: typing.Union[java.util.function.BinaryOperator[_of_0__A], typing.Callable], biConsumer: typing.Union[java.util.function.BiConsumer[_of_0__A, typing.Union['Gatherer.Downstream'[_of_0__R], typing.Callable[[_of_0__R], bool]]], typing.Callable[[_of_0__A, typing.Union['Gatherer.Downstream'[_of_0__R], typing.Callable[[_of_0__R], bool]]], None]]) -> 'Gatherer'[_of_0__T, _of_0__A, _of_0__R]: ...
-    @typing.overload
-    @staticmethod
-    def of(integrator: typing.Union['Gatherer.Integrator'[None, _of_1__T, _of_1__R], typing.Callable[[None, _of_1__T, 'Gatherer.Downstream'[typing.Any]], bool]]) -> 'Gatherer'[_of_1__T, None, _of_1__R]: ...
-    @typing.overload
-    @staticmethod
-    def of(integrator: typing.Union['Gatherer.Integrator'[None, _of_2__T, _of_2__R], typing.Callable[[None, _of_2__T, 'Gatherer.Downstream'[typing.Any]], bool]], biConsumer: typing.Union[java.util.function.BiConsumer[None, typing.Union['Gatherer.Downstream'[_of_2__R], typing.Callable[[_of_2__R], bool]]], typing.Callable[[None, typing.Union['Gatherer.Downstream'[_of_2__R], typing.Callable[[_of_2__R], bool]]], None]]) -> 'Gatherer'[_of_2__T, None, _of_2__R]: ...
-    _ofSequential_0__T = typing.TypeVar('_ofSequential_0__T')  # <T>
-    _ofSequential_0__A = typing.TypeVar('_ofSequential_0__A')  # <A>
-    _ofSequential_0__R = typing.TypeVar('_ofSequential_0__R')  # <R>
-    _ofSequential_1__T = typing.TypeVar('_ofSequential_1__T')  # <T>
-    _ofSequential_1__A = typing.TypeVar('_ofSequential_1__A')  # <A>
-    _ofSequential_1__R = typing.TypeVar('_ofSequential_1__R')  # <R>
-    _ofSequential_2__T = typing.TypeVar('_ofSequential_2__T')  # <T>
-    _ofSequential_2__R = typing.TypeVar('_ofSequential_2__R')  # <R>
-    _ofSequential_3__T = typing.TypeVar('_ofSequential_3__T')  # <T>
-    _ofSequential_3__R = typing.TypeVar('_ofSequential_3__R')  # <R>
-    @typing.overload
-    @staticmethod
-    def ofSequential(supplier: typing.Union[java.util.function.Supplier[_ofSequential_0__A], typing.Callable[[], _ofSequential_0__A]], integrator: typing.Union['Gatherer.Integrator'[_ofSequential_0__A, _ofSequential_0__T, _ofSequential_0__R], typing.Callable[[_ofSequential_0__A, _ofSequential_0__T, 'Gatherer.Downstream'[typing.Any]], bool]]) -> 'Gatherer'[_ofSequential_0__T, _ofSequential_0__A, _ofSequential_0__R]: ...
-    @typing.overload
-    @staticmethod
-    def ofSequential(supplier: typing.Union[java.util.function.Supplier[_ofSequential_1__A], typing.Callable[[], _ofSequential_1__A]], integrator: typing.Union['Gatherer.Integrator'[_ofSequential_1__A, _ofSequential_1__T, _ofSequential_1__R], typing.Callable[[_ofSequential_1__A, _ofSequential_1__T, 'Gatherer.Downstream'[typing.Any]], bool]], biConsumer: typing.Union[java.util.function.BiConsumer[_ofSequential_1__A, typing.Union['Gatherer.Downstream'[_ofSequential_1__R], typing.Callable[[_ofSequential_1__R], bool]]], typing.Callable[[_ofSequential_1__A, typing.Union['Gatherer.Downstream'[_ofSequential_1__R], typing.Callable[[_ofSequential_1__R], bool]]], None]]) -> 'Gatherer'[_ofSequential_1__T, _ofSequential_1__A, _ofSequential_1__R]: ...
-    @typing.overload
-    @staticmethod
-    def ofSequential(integrator: typing.Union['Gatherer.Integrator'[None, _ofSequential_2__T, _ofSequential_2__R], typing.Callable[[None, _ofSequential_2__T, 'Gatherer.Downstream'[typing.Any]], bool]]) -> 'Gatherer'[_ofSequential_2__T, None, _ofSequential_2__R]: ...
-    @typing.overload
-    @staticmethod
-    def ofSequential(integrator: typing.Union['Gatherer.Integrator'[None, _ofSequential_3__T, _ofSequential_3__R], typing.Callable[[None, _ofSequential_3__T, 'Gatherer.Downstream'[typing.Any]], bool]], biConsumer: typing.Union[java.util.function.BiConsumer[None, typing.Union['Gatherer.Downstream'[_ofSequential_3__R], typing.Callable[[_ofSequential_3__R], bool]]], typing.Callable[[None, typing.Union['Gatherer.Downstream'[_ofSequential_3__R], typing.Callable[[_ofSequential_3__R], bool]]], None]]) -> 'Gatherer'[_ofSequential_3__T, None, _ofSequential_3__R]: ...
-    class Downstream(typing.Generic[_Gatherer__Downstream__T]):
-        def isRejecting(self) -> bool: ...
-        def push(self, t: _Gatherer__Downstream__T) -> bool: ...
-    class Integrator(typing.Generic[_Gatherer__Integrator__A, _Gatherer__Integrator__T, _Gatherer__Integrator__R]):
-        def integrate(self, a: _Gatherer__Integrator__A, t: _Gatherer__Integrator__T, downstream: typing.Union['Gatherer.Downstream'[_Gatherer__Integrator__R], typing.Callable[[_Gatherer__Integrator__R], bool]]) -> bool: ...
-        _of__A = typing.TypeVar('_of__A')  # <A>
-        _of__T = typing.TypeVar('_of__T')  # <T>
-        _of__R = typing.TypeVar('_of__R')  # <R>
-        @staticmethod
-        def of(integrator: typing.Union['Gatherer.Integrator'[_of__A, _of__T, _of__R], typing.Callable[[_of__A, _of__T, 'Gatherer.Downstream'[typing.Any]], bool]]) -> 'Gatherer.Integrator'[_of__A, _of__T, _of__R]: ...
-        _ofGreedy__A = typing.TypeVar('_ofGreedy__A')  # <A>
-        _ofGreedy__T = typing.TypeVar('_ofGreedy__T')  # <T>
-        _ofGreedy__R = typing.TypeVar('_ofGreedy__R')  # <R>
-        @staticmethod
-        def ofGreedy(greedy: typing.Union['Gatherer.Integrator.Greedy'[_ofGreedy__A, _ofGreedy__T, _ofGreedy__R], typing.Callable]) -> 'Gatherer.Integrator.Greedy'[_ofGreedy__A, _ofGreedy__T, _ofGreedy__R]: ...
-        class Greedy(java.util.stream.Gatherer.Integrator[_Gatherer__Integrator__Greedy__A, _Gatherer__Integrator__Greedy__T, _Gatherer__Integrator__Greedy__R], typing.Generic[_Gatherer__Integrator__Greedy__A, _Gatherer__Integrator__Greedy__T, _Gatherer__Integrator__Greedy__R]): ...
-
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("java.util.stream")``.
@@ -716,8 +611,6 @@ class __module_protocol__(Protocol):
     Collector: typing.Type[Collector]
     Collectors: typing.Type[Collectors]
     DoubleStream: typing.Type[DoubleStream]
-    Gatherer: typing.Type[Gatherer]
-    Gatherers: typing.Type[Gatherers]
     IntStream: typing.Type[IntStream]
     LongStream: typing.Type[LongStream]
     Stream: typing.Type[Stream]
