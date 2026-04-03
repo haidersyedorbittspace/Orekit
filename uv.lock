@@ -1781,7 +1781,7 @@ wheels = [
 
 [[package]]
 name = "orekit-jpype"
-version = "13.1.4.0"
+version = "13.1.4.1"
 source = { editable = "." }
 dependencies = [
     { name = "jpype1" },
