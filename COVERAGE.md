@@ -10,23 +10,23 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 |---------|-----------|-------------|-------|----------|
 | propagation | 35 | 1 | 271 | █░░░░░░░░░ 13% |
 | estimation | 47 | 0 | 140 | ███░░░░░░░ 34% |
-| forces | 3 | 0 | 76 | ░░░░░░░░░░ 4% |
+| forces | 4 | 0 | 76 | █░░░░░░░░░ 5% |
 | files | 17 | 0 | 77 | ██░░░░░░░░ 22% |
 | models | 3 | 0 | 75 | ░░░░░░░░░░ 4% |
-| frames | 13 | 0 | 54 | ██░░░░░░░░ 24% |
-| gnss | 5 | 0 | 59 | █░░░░░░░░░ 8% |
-| time | 19 | 0 | 50 | ████░░░░░░ 38% |
-| utils | 16 | 0 | 61 | ██░░░░░░░░ 26% |
-| orbits | 12 | 0 | 25 | █████░░░░░ 48% |
-| attitudes | 2 | 1 | 29 | ░░░░░░░░░░ 7% |
+| frames | 14 | 0 | 54 | ██░░░░░░░░ 26% |
+| gnss | 6 | 0 | 59 | █░░░░░░░░░ 10% |
+| time | 30 | 0 | 50 | ██████░░░░ 60% |
+| utils | 17 | 0 | 61 | ██░░░░░░░░ 28% |
+| orbits | 13 | 0 | 25 | █████░░░░░ 52% |
+| attitudes | 7 | 1 | 29 | ██░░░░░░░░ 24% |
 | control | 0 | 0 | 42 | ░░░░░░░░░░ 0% |
-| bodies | 8 | 0 | 17 | ████░░░░░░ 47% |
+| bodies | 11 | 0 | 17 | ██████░░░░ 64% |
 | data | 0 | 0 | 17 | ░░░░░░░░░░ 0% |
 | errors | 8 | 0 | 8 | ██████████ 100% |
 | ssa | 9 | 0 | 11 | ████████░░ 82% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **202** | **2** | **1018** | ██░░░░░░░░ 20% |
+| **TOTAL** | **225** | **2** | **1018** | ██░░░░░░░░ 22% |
 
 ## Translation Workflow
 
@@ -461,7 +461,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ sequential/UnscentedKalmanOrbitDeterminationTest.java
 - ⬜ sequential/UnscentedSemiAnalyticalKalmanOrbitDeterminationTest.java
 
-## `forces` (3/76 translated)
+## `forces` (4/76 translated)
 
 - ⬜ AbstractForceModelTest.java
 - ⬜ AbstractLegacyForceModelTest.java
@@ -480,7 +480,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ gravity/AbstractBodyAttractionTest.java
 - ⬜ gravity/DeSitterRelativityTest.java
 - ⬜ gravity/HolmesFeatherstoneAttractionModelTest.java
-- ⬜ gravity/J2OnlyPerturbationTest.java
+- ⚠️ gravity/J2OnlyPerturbationTest.java — testGetJ2 omitted (requires implementing TimeScalarFunction with generic `value(FieldAbsoluteDate<T>)` method)
 - ⬜ gravity/LenseThirringRelativityTest.java
 - ⬜ gravity/OceanTidesFieldTest.java
 - ⬜ gravity/OceanTidesTest.java
@@ -698,7 +698,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ earth/weather/water/NbsNrcSteamTableTest.java
 - ⬜ earth/weather/water/Wang1988Test.java
 
-## `frames` (11/54 translated)
+## `frames` (14/54 translated)
 
 - ⬜ BulletinAFilesLoaderTest.java
 - ⬜ BulletinBFilesLoaderTest.java
@@ -712,7 +712,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ EopCsvFilesLoaderTest.java
 - ⬜ EopXmlLoaderTest.java
 - ⬜ FieldCachedTransformProviderTest.java
-- ⬜ FieldKinematicTransformTest.java
+- ✅ FieldKinematicTransformTest.java
 - ⬜ FieldStaticTransformTest.java
 - ⬜ FieldTransformTest.java
 - ✅ FixedTransformProviderTest.java
@@ -755,9 +755,9 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ encounter/EncounterLOFTypeTest.java
 - ⬜ encounter/ValsecchiEncounterFrameTest.java
 
-## `gnss` (5/59 translated)
+## `gnss` (6/59 translated)
 
-- ⬜ DOPComputerTest.java
+- ✅ DOPComputerTest.java
 - ✅ IGSUtilsTest.java
 - ✅ SEMParserTest.java
 - ✅ SatInSystemTest.java
@@ -817,19 +817,19 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ metric/parser/RtcmMessageTypeTest.java
 - ⬜ rflink/gps/SubFramesTest.java
 
-## `time` (14/50 translated)
+## `time` (30/50 translated)
 
 - ⬜ AGILeapSecondFilesLoaderTest.java
-- ⬜ AbsoluteDateInitializationTest.java
+- ✅ AbsoluteDateInitializationTest.java
 - ⬜ AbsoluteDateTest.java
 - ⬜ BDSScaleTest.java
 - ⬜ BurstSelectorStepTest.java
-- ⬜ ClockOffsetHermiteInterpolatorTest.java
-- ⬜ ClockTimeScaleTest.java
+- ✅ ClockOffsetHermiteInterpolatorTest.java
+- ✅ ClockTimeScaleTest.java
 - ⬜ DateComponentsTest.java
 - ✅ DateTimeComponentsTest.java
 - ⬜ FieldAbsoluteDateTest.java
-- ⬜ FieldClockOffsetHermiteInterpolatorTest.java
+- ✅ FieldClockOffsetHermiteInterpolatorTest.java
 - ⬜ FieldTimeStampedPairTest.java
 - ✅ FieldTimeStampedTest.java
 - ⬜ FixedStepSelectorTest.java
@@ -845,8 +845,8 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ PerfectClockModelTest.java
 - ⬜ PreloadedTimeScalesTest.java
 - ✅ QZSSScaleTest.java
-- ⬜ SampledClockModelTest.java
-- ⬜ SatelliteClockScaleTest.java
+- ✅ SampledClockModelTest.java
+- ✅ SatelliteClockScaleTest.java
 - ✅ TAIScaleTest.java
 - ⬜ TAIUTCDatAFilesLoaderTest.java
 - ✅ TCBScaleTest.java
@@ -856,21 +856,21 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ TimeComponentsTest.java
 - ✅ TimeIntervalTest.java
 - ⬜ TimeOffsetTest.java
-- ⬜ TimeStampedDoubleAndDerivativeHermiteInterpolatorTest.java
+- ✅ TimeStampedDoubleAndDerivativeHermiteInterpolatorTest.java
 - ✅ TimeStampedDoubleAndDerivativeTest.java
-- ⬜ TimeStampedDoubleHermiteInterpolatorTest.java
+- ✅ TimeStampedDoubleHermiteInterpolatorTest.java
 - ✅ TimeStampedDoubleTest.java
-- ⬜ TimeStampedFieldHermiteInterpolatorTest.java
+- ✅ TimeStampedFieldHermiteInterpolatorTest.java
 - ✅ TimeStampedFieldTest.java
 - ✅ TimeStampedPairTest.java
 - ⬜ UT1ScaleTest.java
 - ✅ UTCScaleTest.java
 - ⬜ UTCTAIBulletinAFilesLoaderTest.java
 - ⬜ UTCTAIHistoryFilesLoaderCompressedDataTest.java
-- ⬜ UTCTAIHistoryFilesLoaderNoDataTest.java
+- ✅ UTCTAIHistoryFilesLoaderNoDataTest.java
 - ⬜ UTCTAIHistoryFilesLoaderRegularDataTest.java
 
-## `utils` (3/61 translated)
+## `utils` (17/61 translated)
 
 - ⬜ AbsolutePVCoordinatesHermiteInterpolatorTest.java
 - ⬜ AbsolutePVCoordinatesTest.java
@@ -923,7 +923,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ TimeStampedFieldPVCoordinatesHermiteInterpolatorTest.java
 - ⬜ TimeStampedFieldPVCoordinatesTest.java
 - ✅ TimeStampedGeodeticPointTest.java
-- ⬜ TimeStampedPVCoordinatesHermiteInterpolatorTest.java
+- ✅ TimeStampedPVCoordinatesHermiteInterpolatorTest.java
 - ⬜ TimeStampedPVCoordinatesTest.java
 - ⬜ TruncatedCcsdsFormatterTest.java
 - ⬜ WaypointPVBuilderTest.java
@@ -934,7 +934,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ units/UnitTest.java
 - ⬜ units/UnitsConverterTest.java
 
-## `orbits` (12/25 translated)
+## `orbits` (13/25 translated)
 
 - ✅ CartesianOrbitTest.java
 - ✅ CircularLatitudeArgumentUtilityTest.java
@@ -955,14 +955,14 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ KeplerianAnomalyUtilityTest.java
 - ✅ KeplerianMotionCartesianUtilityTest.java
 - ⬜ KeplerianOrbitTest.java
-- ⬜ LyapunovOrbitTest.java
+- ✅ LyapunovOrbitTest.java
 - ⬜ OrbitBlenderTest.java
 - ⬜ OrbitHermiteInterpolatorTest.java
 - ⬜ OrbitTest.java
 - ⚠️ OrbitTypeTest.java — Field-based tests (ComplexField/FieldCartesianOrbit variants) omitted
 - ✅ WalkerConstellationTest.java
 
-## `attitudes` (2/29 translated)
+## `attitudes` (7/29 translated)
 
 - ⬜ AbstractSwitchingAttitudeProviderTest.java
 - ⬜ AggregateBoundedAttitudeProviderTest.java
@@ -974,12 +974,12 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ AttitudesSequenceTest.java
 - ⬜ AttitudesSwitcherTest.java
 - ⬜ BodyCenterPointingTest.java
-- ⬜ BoundedAttitudeProviderTest.java
-- ⬜ CelestialBodyPointedTest.java
+- ✅ BoundedAttitudeProviderTest.java
+- ✅ CelestialBodyPointedTest.java
 - ⬜ FieldAttitudeInterpolatorTest.java
 - ⬜ FieldAttitudeTest.java
-- ⬜ FixedRateTest.java
-- ⬜ FrameAlignedProviderTest.java
+- ✅ FixedRateTest.java
+- ✅ FrameAlignedProviderTest.java
 - ⬜ GroundPointingAttitudeModifierTest.java
 - 🔄 GroundPointingTest.java
 - ⬜ LofOffsetPointingTest.java
@@ -992,7 +992,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ TargetProviderTest.java
 - ⬜ TorqueFreeTest.java
 - ⬜ YawCompensationTest.java
-- ⬜ YawSteeringTest.java
+- ✅ YawSteeringTest.java
 
 ## `control` (0/42 translated)
 
@@ -1039,17 +1039,17 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ indirect/shooting/propagation/CartesianAdjointDynamicsProviderFactoryTest.java
 - ⬜ indirect/shooting/propagation/ShootingIntegrationSettingsFactoryTest.java
 
-## `bodies` (6/17 translated)
+## `bodies` (11/17 translated)
 
 - ✅ AnalyticalSolarPositionProviderTest.java
 - ✅ CR3BPFactoryTest.java
-- ⬜ CR3BPSystemTest.java
+- ✅ CR3BPSystemTest.java
 - ⚠️ CelestialBodyFactoryTest.java — one test skipped (EOP-data sensitive: expected rotation depends on specific EOP file version)
 - ✅ EllipseTest.java
 - ✅ EllipsoidTest.java
 - ⬜ FieldEllipseTest.java
-- ⬜ FieldGeodeticPointTest.java
-- ⬜ FieldTimeStampedGeodeticPointTest.java
+- ✅ FieldGeodeticPointTest.java
+- ✅ FieldTimeStampedGeodeticPointTest.java
 - ✅ GeodeticPointTest.java
 - ⬜ JPLEphemeridesLoaderTest.java
 - ✅ LoxodromeTest.java
