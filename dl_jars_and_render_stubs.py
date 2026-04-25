@@ -1,22 +1,29 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
-#     "stubgenj",
+#     "stubgenj @ git+https://github.com/petrushy/stubgenj",
+#     "jdk4py",
 # ]
 # ///
 
 from pathlib import Path
+import jdk4py
 import jpype
+import os
 import stubgenj
 import shutil
 import sys
 from subprocess import PIPE, run
 
+os.environ["JAVA_HOME"] = str(jdk4py.JAVA_HOME)
+
 jar_folder = Path("orekit_jpype") / "jars"
 javadoc_jar_folder = Path("orekit_jpype") / "javadoc-jars"
 stubs_folders = ["java-stubs", "jpype-stubs", "org-stubs"]
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+    print("Using JVM from path ", jpype.getDefaultJVMPath())
+
     # First removing all old JARs to avoid multiple versions of the same JAR
     if jar_folder.exists() and jar_folder.is_dir():
         shutil.rmtree(jar_folder)

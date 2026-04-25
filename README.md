@@ -242,9 +242,10 @@ Downloading JARs requires having `maven` installed on your system.
 And to generate stub files, the `stubgenj` package is required, it should be installed via pip together with the other dependencies of `orekit_jpype` (https://gitlab.cern.ch/scripting-tools/stubgenj)
 
 * change the version of the corresponding artifact in `pom.xml`
-* The following Python script will download new JARs and re-generate the stubs:
+* The following Python script will download new JARs and re-generate the stubs.
+
 ```bash
-python3 dl_jars_and_render_stubs.py
+uv run --no-project dl_jars_and_render_stubs.py
 ```
 
 ## Checklist before uploading a new package version
