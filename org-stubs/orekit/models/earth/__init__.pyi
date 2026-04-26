@@ -111,7 +111,7 @@ class EarthStandardAtmosphereRefraction(org.orekit.models.AtmosphericRefractionM
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, double: float, double2: float): ...
+    def __init__(self, pressure: float, temperature: float): ...
     def getPressure(self) -> float:
         """
         Get the local pressure at the evaluation location.
@@ -319,7 +319,7 @@ class GeoMagneticField:
         """
         ...
     @typing.overload
-    def transformModel(self, double: float) -> 'GeoMagneticField':
+    def transformModel(self, year: float) -> 'GeoMagneticField':
         """
         Time transform the model coefficients from the base year of the model using secular variation coefficients.
         
@@ -342,7 +342,7 @@ class GeoMagneticField:
         """
         ...
     @typing.overload
-    def transformModel(self, geoMagneticField: 'GeoMagneticField', double: float) -> 'GeoMagneticField': ...
+    def transformModel(self, otherModel: 'GeoMagneticField', year: float) -> 'GeoMagneticField': ...
     def validFrom(self) -> float:
         """
         Returns the start of the validity period for this model.
@@ -914,7 +914,7 @@ class Geoid(EarthShape):
         """
         ...
     @typing.overload
-    def transform(self, geodeticPoint: org.orekit.bodies.GeodeticPoint) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def transform(self, point: org.orekit.bodies.GeodeticPoint) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
         Transform a Cartesian point to a surface-relative point.
         
@@ -952,7 +952,7 @@ class Geoid(EarthShape):
         """
         ...
     @typing.overload
-    def transform(self, date: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_transform_2__T], point: org.orekit.frames.Frame, frame: org.orekit.time.FieldAbsoluteDate[_transform_2__T]) -> org.orekit.bodies.FieldGeodeticPoint[_transform_2__T]:
+    def transform(self, point: org.hipparchus.geometry.euclidean.threed.FieldVector3D[_transform_2__T], frame: org.orekit.frames.Frame, date: org.orekit.time.FieldAbsoluteDate[_transform_2__T]) -> org.orekit.bodies.FieldGeodeticPoint[_transform_2__T]:
         """
         Transform a Cartesian point to a surface-relative point.
         
@@ -975,7 +975,7 @@ class Geoid(EarthShape):
         """
         ...
     @typing.overload
-    def transform(self, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.bodies.GeodeticPoint: ...
+    def transform(self, point: org.hipparchus.geometry.euclidean.threed.Vector3D, frame: org.orekit.frames.Frame, date: org.orekit.time.AbsoluteDate) -> org.orekit.bodies.GeodeticPoint: ...
 
 class LazyLoadedGeoMagneticFields(GeoMagneticFields):
     """

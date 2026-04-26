@@ -304,7 +304,7 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         """
         ...
     @typing.overload
-    def propagate(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.propagation.SpacecraftState:
+    def propagate(self, target: org.orekit.time.AbsoluteDate) -> org.orekit.propagation.SpacecraftState:
         """
         Propagate towards a target date.
         
@@ -335,7 +335,7 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         """
         ...
     @typing.overload
-    def propagate(self, absoluteDate: org.orekit.time.AbsoluteDate, absoluteDate2: org.orekit.time.AbsoluteDate) -> org.orekit.propagation.SpacecraftState: ...
+    def propagate(self, tStart: org.orekit.time.AbsoluteDate, tEnd: org.orekit.time.AbsoluteDate) -> org.orekit.propagation.SpacecraftState: ...
     @typing.overload
     def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> None:
         """
@@ -356,7 +356,7 @@ class AbstractIntegratedPropagator(org.orekit.propagation.AbstractPropagator):
         """
         ...
     @typing.overload
-    def resetInitialState(self, spacecraftState: org.orekit.propagation.SpacecraftState, propagationType: org.orekit.propagation.PropagationType) -> None: ...
+    def resetInitialState(self, state: org.orekit.propagation.SpacecraftState, stateType: org.orekit.propagation.PropagationType) -> None: ...
     def setAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
         Set attitude provider.
@@ -749,13 +749,13 @@ class FieldAbstractIntegratedPropagator(org.orekit.propagation.FieldAbstractProp
         """
         ...
     @typing.overload
-    def propagate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T]: ...
+    def propagate(self, target: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T]: ...
     @typing.overload
-    def propagate(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__T], fieldAbsoluteDate2: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T]: ...
+    def propagate(self, tStart: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__T], tEnd: org.orekit.time.FieldAbsoluteDate[_FieldAbstractIntegratedPropagator__T]) -> org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T]: ...
     @typing.overload
     def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T]) -> None: ...
     @typing.overload
-    def resetInitialState(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T], propagationType: org.orekit.propagation.PropagationType) -> None: ...
+    def resetInitialState(self, state: org.orekit.propagation.FieldSpacecraftState[_FieldAbstractIntegratedPropagator__T], stateType: org.orekit.propagation.PropagationType) -> None: ...
     def setAttitudeProvider(self, attitudeProvider: org.orekit.attitudes.AttitudeProvider) -> None:
         """
         Set attitude provider.
@@ -1192,7 +1192,7 @@ class FieldStateMapper(typing.Generic[_FieldStateMapper__T]):
     @typing.overload
     def mapDoubleToDate(self, t: _FieldStateMapper__T) -> org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]: ...
     @typing.overload
-    def mapDoubleToDate(self, t: _FieldStateMapper__T, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]) -> org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]: ...
+    def mapDoubleToDate(self, t: _FieldStateMapper__T, date: org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]) -> org.orekit.time.FieldAbsoluteDate[_FieldStateMapper__T]: ...
     def mapStateToArray(self, state: org.orekit.propagation.FieldSpacecraftState[_FieldStateMapper__T], y: typing.Union[typing.List[_FieldStateMapper__T], jpype.JArray], yDot: typing.Union[typing.List[_FieldStateMapper__T], jpype.JArray]) -> None:
         """
         Map a spacecraft state to raw double components.
@@ -1465,7 +1465,7 @@ class StateMapper:
         """
         ...
     @typing.overload
-    def mapArrayToState(self, absoluteDate: org.orekit.time.AbsoluteDate, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], propagationType: org.orekit.propagation.PropagationType) -> org.orekit.propagation.SpacecraftState:
+    def mapArrayToState(self, t: org.orekit.time.AbsoluteDate, y: typing.Union[typing.List[float], jpype.JArray], yDot: typing.Union[typing.List[float], jpype.JArray], type: org.orekit.propagation.PropagationType) -> org.orekit.propagation.SpacecraftState:
         """
         Map the raw double components to a spacecraft state.
         
@@ -1508,7 +1508,7 @@ class StateMapper:
         """
         ...
     @typing.overload
-    def mapDoubleToDate(self, double: float) -> org.orekit.time.AbsoluteDate:
+    def mapDoubleToDate(self, t: float) -> org.orekit.time.AbsoluteDate:
         """
         Map the raw double time offset to a date.
         
@@ -1532,7 +1532,7 @@ class StateMapper:
         """
         ...
     @typing.overload
-    def mapDoubleToDate(self, double: float, absoluteDate: org.orekit.time.AbsoluteDate) -> org.orekit.time.AbsoluteDate: ...
+    def mapDoubleToDate(self, t: float, date: org.orekit.time.AbsoluteDate) -> org.orekit.time.AbsoluteDate: ...
     def mapStateToArray(self, state: org.orekit.propagation.SpacecraftState, y: typing.Union[typing.List[float], jpype.JArray], yDot: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
         Map a spacecraft state to raw double components.

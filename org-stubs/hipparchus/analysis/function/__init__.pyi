@@ -851,12 +851,12 @@ class Gaussian(org.hipparchus.analysis.differentiation.UnivariateDifferentiableF
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, double: float, double2: float): ...
+    def __init__(self, mean: float, sigma: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, double3: float): ...
+    def __init__(self, norm: float, mean: float, sigma: float): ...
     _value_1__T = typing.TypeVar('_value_1__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
     @typing.overload
-    def value(self, double: float) -> float:
+    def value(self, x: float) -> float:
         """
         Compute the value of the function.
         
@@ -912,7 +912,7 @@ class HarmonicOscillator(org.hipparchus.analysis.differentiation.UnivariateDiffe
         ...
     _value_1__T = typing.TypeVar('_value_1__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
     @typing.overload
-    def value(self, double: float) -> float:
+    def value(self, x: float) -> float:
         """
         Compute the value of the function.
         
@@ -1263,7 +1263,7 @@ class Logit(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunc
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, double: float, double2: float): ...
+    def __init__(self, lo: float, hi: float): ...
     _value_1__T = typing.TypeVar('_value_1__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
     @typing.overload
     def value(self, double: float) -> float: ...
@@ -1558,10 +1558,10 @@ class Sigmoid(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFu
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, double: float, double2: float): ...
+    def __init__(self, lo: float, hi: float): ...
     _value_1__T = typing.TypeVar('_value_1__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
     @typing.overload
-    def value(self, double: float) -> float:
+    def value(self, x: float) -> float:
         """
         Compute the value of the function.
         
@@ -1657,10 +1657,10 @@ class Sinc(org.hipparchus.analysis.differentiation.UnivariateDifferentiableFunct
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, boolean: bool): ...
+    def __init__(self, normalized: bool): ...
     _value_1__T = typing.TypeVar('_value_1__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
     @typing.overload
-    def value(self, double: float) -> float:
+    def value(self, x: float) -> float:
         """
         Compute the value of the function.
         

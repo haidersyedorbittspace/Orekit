@@ -77,7 +77,7 @@ class Arc:
         """
         ...
     @typing.overload
-    def getOffset(self, double: float) -> float:
+    def getOffset(self, point: float) -> float:
         """
         This method does not use getTolerance.
         
@@ -105,7 +105,7 @@ class Arc:
         """
         ...
     @typing.overload
-    def getOffset(self, s1Point: 'S1Point') -> float: ...
+    def getOffset(self, point: 'S1Point') -> float: ...
     def getSize(self) -> float:
         """
         Get the angular size of the arc.
@@ -145,9 +145,9 @@ class ArcsSet(org.hipparchus.geometry.partitioning.AbstractRegion['Sphere1D', 'S
     Note that due to the wrapping around \(2 \pi\), barycenter is ill-defined here. It was defined only in order to fulfill the requirements of the Region interface, but its use is discouraged.
     """
     @typing.overload
-    def __init__(self, double: float): ...
+    def __init__(self, tolerance: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, double3: float): ...
+    def __init__(self, lower: float, upper: float, tolerance: float): ...
     @typing.overload
     def __init__(self, collection: typing.Union[java.util.Collection['SubLimitAngle'], typing.Sequence['SubLimitAngle'], typing.Set['SubLimitAngle']], double: float): ...
     @typing.overload
@@ -474,7 +474,7 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D', 'S1Point']):
         """
         ...
     @typing.overload
-    def distance(self, s1Point: 'S1Point') -> float:
+    def distance(self, point: 'S1Point') -> float:
         """
         Compute the distance between the instance and another point.
         
@@ -500,7 +500,7 @@ class S1Point(org.hipparchus.geometry.Point['Sphere1D', 'S1Point']):
         ...
     @typing.overload
     @staticmethod
-    def distance(s1Point: 'S1Point', s1Point2: 'S1Point') -> float: ...
+    def distance(p1: 'S1Point', p2: 'S1Point') -> float: ...
     def equals(self, other: typing.Any) -> bool:
         """
         Test for the equality of two points on the 1-sphere.

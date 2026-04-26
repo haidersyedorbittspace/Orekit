@@ -107,7 +107,7 @@ class WeightedObservedPoints(java.io.Serializable):
         """
         ...
     @typing.overload
-    def add(self, double: float, double2: float) -> None:
+    def add(self, x: float, y: float) -> None:
         """
         Adds a point to the sample. Calling this method is equivalent to calling 0, x, y).
         
@@ -133,7 +133,7 @@ class WeightedObservedPoints(java.io.Serializable):
         """
         ...
     @typing.overload
-    def add(self, double: float, double2: float, double3: float) -> None: ...
+    def add(self, weight: float, x: float, y: float) -> None: ...
     @typing.overload
     def add(self, observed: WeightedObservedPoint) -> None:
         """
