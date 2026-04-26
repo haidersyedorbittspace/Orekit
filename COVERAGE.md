@@ -16,9 +16,9 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | frames | 15 | 0 | 54 | ██░░░░░░░░ 28% |
 | gnss | 7 | 0 | 59 | █░░░░░░░░░ 12% |
 | time | 30 | 0 | 50 | ██████░░░░ 60% |
-| utils | 23 | 0 | 61 | ████░░░░░░ 38% |
+| utils | 25 | 0 | 61 | ████░░░░░░ 41% |
 | orbits | 13 | 0 | 25 | █████░░░░░ 52% |
-| attitudes | 9 | 1 | 29 | ███░░░░░░░ 31% |
+| attitudes | 12 | 1 | 29 | ████░░░░░░ 41% |
 | control | 0 | 0 | 42 | ░░░░░░░░░░ 0% |
 | bodies | 13 | 0 | 17 | ████████░░ 76% |
 | data | 5 | 0 | 17 | ███░░░░░░░ 29% |
@@ -26,7 +26,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 | ssa | 9 | 0 | 11 | ████████░░ 82% |
 | geometry | 1 | 0 | 5 | ██░░░░░░░░ 20% |
 | compiler | 0 | 0 | 1 | ░░░░░░░░░░ 0% |
-| **TOTAL** | **245** | **2** | **1018** | ██░░░░░░░░ 24% |
+| **TOTAL** | **250** | **2** | **1018** | ██░░░░░░░░ 25% |
 
 ## Translation Workflow
 
@@ -876,7 +876,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ AbsolutePVCoordinatesTest.java
 - ✅ AccurateFormatterTest.java
 - ⬜ AggregatedPVCoordinatesProviderTest.java
-- ⬜ AngularCoordinatesTest.java
+- ⚠️ AngularCoordinatesTest.java — 3 inverseCrossProducts reflection tests omitted (Java private field reflection not possible via JPype)
 - ✅ AngularDerivativesFilterTest.java
 - ✅ BoundedPVCoordinatesProviderTest.java
 - ✅ CartesianCovarianceUtilsTest.java
@@ -908,7 +908,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ ImmutableTimeStampedCacheTest.java
 - ⬜ MultipleShooterTest.java
 - ✅ OrekitConfigurationTest.java
-- ⬜ PVCoordinatesTest.java
+- ✅ PVCoordinatesTest.java
 - ⬜ ParameterDriverTest.java
 - ⬜ ParameterDriversListTest.java
 - ⬜ ParameterDriversProviderTest.java
@@ -973,7 +973,7 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ✅ AttitudeTest.java
 - ⬜ AttitudesSequenceTest.java
 - ⬜ AttitudesSwitcherTest.java
-- ⬜ BodyCenterPointingTest.java
+- ⚠️ BodyCenterPointingTest.java — getPosition/getPositionField omitted (API not present in bundled JAR version)
 - ✅ BoundedAttitudeProviderTest.java
 - ✅ CelestialBodyPointedTest.java
 - ⬜ FieldAttitudeInterpolatorTest.java
@@ -983,8 +983,8 @@ Tracks translation progress from Java tests (`tests-in-development/java-original
 - ⬜ GroundPointingAttitudeModifierTest.java
 - 🔄 GroundPointingTest.java
 - ⬜ LofOffsetPointingTest.java
-- ⬜ LofOffsetTest.java
-- ⬜ NadirPointingTest.java
+- ✅ LofOffsetTest.java
+- ⚠️ NadirPointingTest.java — getTargetPosition/getTargetPositionField omitted (API not present in bundled JAR version)
 - ✅ SpinStabilizedTest.java
 - ⬜ TabulatedLofOffsetTest.java
 - ⬜ TabulatedProviderTest.java
