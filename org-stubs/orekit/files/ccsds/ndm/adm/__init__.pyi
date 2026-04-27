@@ -612,7 +612,7 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
         """
         ...
     @typing.overload
-    def createDataFields(self, boolean: bool, boolean2: bool, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, boolean3: bool, timeStampedAngularCoordinates: org.orekit.utils.TimeStampedAngularCoordinates) -> typing.MutableSequence[str]:
+    def createDataFields(self, isFirst: bool, isExternal2SpacecraftBody: bool, eulerRotSequence: org.hipparchus.geometry.euclidean.threed.RotationOrder, isSpacecraftBodyRate: bool, attitude: org.orekit.utils.TimeStampedAngularCoordinates) -> typing.MutableSequence[str]:
         """
         Get the attitude data fields corresponding to the attitude type.
         
@@ -648,7 +648,7 @@ class AttitudeType(java.lang.Enum['AttitudeType']):
         """
         ...
     @typing.overload
-    def createDataFields(self, boolean: bool, boolean2: bool, rotationOrder: org.hipparchus.geometry.euclidean.threed.RotationOrder, boolean3: bool, timeStampedAngularCoordinates: org.orekit.utils.TimeStampedAngularCoordinates, formatter: org.orekit.utils.Formatter) -> typing.MutableSequence[str]: ...
+    def createDataFields(self, isFirst: bool, isExternal2SpacecraftBody: bool, eulerRotSequence: org.hipparchus.geometry.euclidean.threed.RotationOrder, isSpacecraftBodyRate: bool, attitude: org.orekit.utils.TimeStampedAngularCoordinates, formatter: org.orekit.utils.Formatter) -> typing.MutableSequence[str]: ...
     def generateData(self, isFirst: bool, isExternal2SpacecraftBody: bool, eulerRotSequence: org.hipparchus.geometry.euclidean.threed.RotationOrder, isSpacecraftBodyRate: bool, attitude: org.orekit.utils.TimeStampedAngularCoordinates) -> typing.MutableSequence[float]:
         """
         Generate the attitude data corresponding to the attitude type.

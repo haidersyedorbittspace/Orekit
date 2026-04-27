@@ -200,9 +200,9 @@ class KlobucharIonoCoefficientsLoader(org.orekit.data.AbstractSelfFeedingLoader,
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, string: str): ...
+    def __init__(self, supportedNames: str): ...
     @typing.overload
-    def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager): ...
+    def __init__(self, supportedNames: str, dataProvidersManager: org.orekit.data.DataProvidersManager): ...
     def getAlpha(self) -> typing.MutableSequence[float]:
         """
         Returns the alpha coefficients array.
@@ -339,7 +339,7 @@ class EstimatedIonosphericModel(IonosphericModel, IonosphericDelayModel):
     _pathDelay_4__T = typing.TypeVar('_pathDelay_4__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _pathDelay_5__T = typing.TypeVar('_pathDelay_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def pathDelay(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
+    def pathDelay(self, elevation: float, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
         Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -391,11 +391,11 @@ class EstimatedIonosphericModel(IonosphericModel, IonosphericDelayModel):
         """
         ...
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def pathDelay(self, state: org.orekit.propagation.SpacecraftState, baseFrame: org.orekit.frames.TopocentricFrame, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, absoluteDate: org.orekit.time.AbsoluteDate, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def pathDelay(self, state: org.orekit.propagation.SpacecraftState, baseFrame: org.orekit.frames.TopocentricFrame, receptionDate: org.orekit.time.AbsoluteDate, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
-    def pathDelay(self, t: _pathDelay_3__T, double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T:
+    def pathDelay(self, elevation: _pathDelay_3__T, frequency: float, parameters: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T:
         """
         Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -448,9 +448,9 @@ class EstimatedIonosphericModel(IonosphericModel, IonosphericDelayModel):
         """
         ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_4__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_4__T], jpype.JArray]) -> _pathDelay_4__T: ...
+    def pathDelay(self, state: org.orekit.propagation.FieldSpacecraftState[_pathDelay_4__T], baseFrame: org.orekit.frames.TopocentricFrame, frequency: float, parameters: typing.Union[typing.List[_pathDelay_4__T], jpype.JArray]) -> _pathDelay_4__T: ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_5__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_5__T], double: float, tArray: typing.Union[typing.List[_pathDelay_5__T], jpype.JArray]) -> _pathDelay_5__T: ...
+    def pathDelay(self, state: org.orekit.propagation.FieldSpacecraftState[_pathDelay_5__T], baseFrame: org.orekit.frames.TopocentricFrame, receptionDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_5__T], frequency: float, parameters: typing.Union[typing.List[_pathDelay_5__T], jpype.JArray]) -> _pathDelay_5__T: ...
 
 class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
     """
@@ -484,13 +484,13 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
         Proceedings of the IGS AC Workshop Darmstadt, Germany, February 9–11, 1998"
     """
     @typing.overload
-    def __init__(self, string: str): ...
+    def __init__(self, supportedNames: str): ...
     @typing.overload
     def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScale: org.orekit.time.TimeScale): ...
     @typing.overload
-    def __init__(self, string: str, dataProvidersManager: org.orekit.data.DataProvidersManager, timeScale: org.orekit.time.TimeScale, timeInterpolator: 'GlobalIonosphereMapModel.TimeInterpolator'): ...
+    def __init__(self, supportedNames: str, dataProvidersManager: org.orekit.data.DataProvidersManager, utc: org.orekit.time.TimeScale, interpolator: 'GlobalIonosphereMapModel.TimeInterpolator'): ...
     @typing.overload
-    def __init__(self, timeScale: org.orekit.time.TimeScale, *dataSource: org.orekit.data.DataSource): ...
+    def __init__(self, utc: org.orekit.time.TimeScale, *ionex: org.orekit.data.DataSource): ...
     @typing.overload
     def __init__(self, timeScale: org.orekit.time.TimeScale, timeInterpolator: 'GlobalIonosphereMapModel.TimeInterpolator', *dataSource: org.orekit.data.DataSource): ...
     def getInterpolator(self) -> 'GlobalIonosphereMapModel.TimeInterpolator':
@@ -521,7 +521,7 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
     _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _pathDelay_3__T = typing.TypeVar('_pathDelay_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
+    def pathDelay(self, state: org.orekit.propagation.SpacecraftState, baseFrame: org.orekit.frames.TopocentricFrame, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
         Description copied from interface: pathDelay Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -561,9 +561,9 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
         """
         ...
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, absoluteDate: org.orekit.time.AbsoluteDate, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def pathDelay(self, state: org.orekit.propagation.SpacecraftState, baseFrame: org.orekit.frames.TopocentricFrame, receptionDate: org.orekit.time.AbsoluteDate, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_2__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray]) -> _pathDelay_2__T:
+    def pathDelay(self, state: org.orekit.propagation.FieldSpacecraftState[_pathDelay_2__T], baseFrame: org.orekit.frames.TopocentricFrame, frequency: float, parameters: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray]) -> _pathDelay_2__T:
         """
         Description copied from interface: pathDelay Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -604,7 +604,7 @@ class GlobalIonosphereMapModel(IonosphericModel, IonosphericDelayModel):
         """
         ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_3__T], double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T: ...
+    def pathDelay(self, state: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], baseFrame: org.orekit.frames.TopocentricFrame, receptionDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_3__T], frequency: float, parameters: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T: ...
     class TimeInterpolator(java.lang.Enum['GlobalIonosphereMapModel.TimeInterpolator']):
         NEAREST_MAP: typing.ClassVar['GlobalIonosphereMapModel.TimeInterpolator'] = ...
         SIMPLE_LINEAR: typing.ClassVar['GlobalIonosphereMapModel.TimeInterpolator'] = ...
@@ -627,9 +627,9 @@ class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
         7.1
     """
     @typing.overload
-    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
+    def __init__(self, alpha: typing.Union[typing.List[float], jpype.JArray], beta: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], timeScale: org.orekit.time.TimeScale): ...
+    def __init__(self, alpha: typing.Union[typing.List[float], jpype.JArray], beta: typing.Union[typing.List[float], jpype.JArray], gps: org.orekit.time.TimeScale): ...
     def getParametersDrivers(self) -> java.util.List[org.orekit.utils.ParameterDriver]:
         """
         Description copied from interface: getParametersDrivers Get the drivers for parameters.
@@ -646,7 +646,7 @@ class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
     _pathDelay_4__T = typing.TypeVar('_pathDelay_4__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _pathDelay_5__T = typing.TypeVar('_pathDelay_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
+    def pathDelay(self, state: org.orekit.propagation.SpacecraftState, baseFrame: org.orekit.frames.TopocentricFrame, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
         Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -701,11 +701,11 @@ class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
         """
         ...
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, absoluteDate: org.orekit.time.AbsoluteDate, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def pathDelay(self, state: org.orekit.propagation.SpacecraftState, baseFrame: org.orekit.frames.TopocentricFrame, receptionDate: org.orekit.time.AbsoluteDate, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
-    def pathDelay(self, absoluteDate: org.orekit.time.AbsoluteDate, geodeticPoint: org.orekit.bodies.GeodeticPoint, double: float, double2: float, double3: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def pathDelay(self, date: org.orekit.time.AbsoluteDate, geo: org.orekit.bodies.GeodeticPoint, elevation: float, azimuth: float, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T:
+    def pathDelay(self, state: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], baseFrame: org.orekit.frames.TopocentricFrame, frequency: float, parameters: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T:
         """
         Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -761,9 +761,9 @@ class KlobucharIonoModel(IonosphericModel, IonosphericDelayModel):
         """
         ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_4__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_4__T], double: float, tArray: typing.Union[typing.List[_pathDelay_4__T], jpype.JArray]) -> _pathDelay_4__T: ...
+    def pathDelay(self, state: org.orekit.propagation.FieldSpacecraftState[_pathDelay_4__T], baseFrame: org.orekit.frames.TopocentricFrame, receptionDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_4__T], frequency: float, parameters: typing.Union[typing.List[_pathDelay_4__T], jpype.JArray]) -> _pathDelay_4__T: ...
     @typing.overload
-    def pathDelay(self, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_5__T], fieldGeodeticPoint: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_5__T], t: _pathDelay_5__T, t2: _pathDelay_5__T, double: float, tArray: typing.Union[typing.List[_pathDelay_5__T], jpype.JArray]) -> _pathDelay_5__T: ...
+    def pathDelay(self, date: org.orekit.time.FieldAbsoluteDate[_pathDelay_5__T], geo: org.orekit.bodies.FieldGeodeticPoint[_pathDelay_5__T], elevation: _pathDelay_5__T, azimuth: _pathDelay_5__T, frequency: float, parameters: typing.Union[typing.List[_pathDelay_5__T], jpype.JArray]) -> _pathDelay_5__T: ...
 
 class SingleLayerModelMappingFunction(IonosphericMappingFunction):
     """
@@ -782,7 +782,7 @@ class SingleLayerModelMappingFunction(IonosphericMappingFunction):
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, double: float): ...
+    def __init__(self, hIon: float): ...
     _mappingFactor_1__T = typing.TypeVar('_mappingFactor_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     def mappingFactor(self, elevation: float) -> float:
@@ -853,7 +853,7 @@ class SsrVtecIonosphericModel(IonosphericModel, IonosphericDelayModel):
     _pathDelay_2__T = typing.TypeVar('_pathDelay_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _pathDelay_3__T = typing.TypeVar('_pathDelay_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
+    def pathDelay(self, state: org.orekit.propagation.SpacecraftState, baseFrame: org.orekit.frames.TopocentricFrame, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
         Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -893,9 +893,9 @@ class SsrVtecIonosphericModel(IonosphericModel, IonosphericDelayModel):
         """
         ...
     @typing.overload
-    def pathDelay(self, spacecraftState: org.orekit.propagation.SpacecraftState, topocentricFrame: org.orekit.frames.TopocentricFrame, absoluteDate: org.orekit.time.AbsoluteDate, double: float, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def pathDelay(self, state: org.orekit.propagation.SpacecraftState, baseFrame: org.orekit.frames.TopocentricFrame, receptionDate: org.orekit.time.AbsoluteDate, frequency: float, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_2__T], topocentricFrame: org.orekit.frames.TopocentricFrame, double: float, tArray: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray]) -> _pathDelay_2__T:
+    def pathDelay(self, state: org.orekit.propagation.FieldSpacecraftState[_pathDelay_2__T], baseFrame: org.orekit.frames.TopocentricFrame, frequency: float, parameters: typing.Union[typing.List[_pathDelay_2__T], jpype.JArray]) -> _pathDelay_2__T:
         """
         Calculates the ionospheric path delay for the signal path from a ground station to a satellite.
         
@@ -936,7 +936,7 @@ class SsrVtecIonosphericModel(IonosphericModel, IonosphericDelayModel):
         """
         ...
     @typing.overload
-    def pathDelay(self, fieldSpacecraftState: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], topocentricFrame: org.orekit.frames.TopocentricFrame, fieldAbsoluteDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_3__T], double: float, tArray: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T: ...
+    def pathDelay(self, state: org.orekit.propagation.FieldSpacecraftState[_pathDelay_3__T], baseFrame: org.orekit.frames.TopocentricFrame, receptionDate: org.orekit.time.FieldAbsoluteDate[_pathDelay_3__T], frequency: float, parameters: typing.Union[typing.List[_pathDelay_3__T], jpype.JArray]) -> _pathDelay_3__T: ...
 
 
 class __module_protocol__(Protocol):

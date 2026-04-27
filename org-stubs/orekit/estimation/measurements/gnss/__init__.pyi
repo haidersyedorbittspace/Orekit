@@ -684,7 +684,7 @@ class IntegerLeastSquareComparator(java.util.Comparator['IntegerLeastSquareSolut
         Simple constructor.
         """
         ...
-    def compare(self, integerLeastSquareSolution: 'IntegerLeastSquareSolution', integerLeastSquareSolution2: 'IntegerLeastSquareSolution') -> int:
+    def compare(self, ilss1: 'IntegerLeastSquareSolution', ilss2: 'IntegerLeastSquareSolution') -> int:
         """
         The comparison is based on the squared distance to the float solution.
         

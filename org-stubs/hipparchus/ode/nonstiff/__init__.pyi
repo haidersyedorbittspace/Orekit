@@ -20,9 +20,9 @@ class AdamsFieldIntegrator(org.hipparchus.ode.MultistepFieldIntegrator[_AdamsFie
     Base class for AdamsBashforthFieldIntegrator and AdamsMoultonFieldIntegrator integrators.
     """
     @typing.overload
-    def integrate(self, fieldOrdinaryDifferentialEquation: org.hipparchus.ode.FieldOrdinaryDifferentialEquation[_AdamsFieldIntegrator__T], fieldODEState: org.hipparchus.ode.FieldODEState[_AdamsFieldIntegrator__T], t: _AdamsFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_AdamsFieldIntegrator__T]: ...
+    def integrate(self, equations: org.hipparchus.ode.FieldOrdinaryDifferentialEquation[_AdamsFieldIntegrator__T], initialState: org.hipparchus.ode.FieldODEState[_AdamsFieldIntegrator__T], finalTime: _AdamsFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_AdamsFieldIntegrator__T]: ...
     @typing.overload
-    def integrate(self, fieldExpandableODE: org.hipparchus.ode.FieldExpandableODE[_AdamsFieldIntegrator__T], fieldODEState: org.hipparchus.ode.FieldODEState[_AdamsFieldIntegrator__T], t: _AdamsFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_AdamsFieldIntegrator__T]: ...
+    def integrate(self, equations: org.hipparchus.ode.FieldExpandableODE[_AdamsFieldIntegrator__T], initialState: org.hipparchus.ode.FieldODEState[_AdamsFieldIntegrator__T], finalTime: _AdamsFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_AdamsFieldIntegrator__T]: ...
     def updateHighOrderDerivativesPhase1(self, highOrder: org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsFieldIntegrator__T]) -> org.hipparchus.linear.Array2DRowFieldMatrix[_AdamsFieldIntegrator__T]:
         """
         Update the high order scaled derivatives for Adams integrators (phase 1).
@@ -66,9 +66,9 @@ class AdamsIntegrator(org.hipparchus.ode.MultistepIntegrator):
     Base class for AdamsBashforthIntegrator and AdamsMoultonIntegrator integrators.
     """
     @typing.overload
-    def integrate(self, ordinaryDifferentialEquation: org.hipparchus.ode.OrdinaryDifferentialEquation, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
+    def integrate(self, equations: org.hipparchus.ode.OrdinaryDifferentialEquation, initialState: org.hipparchus.ode.ODEState, finalTime: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     @typing.overload
-    def integrate(self, expandableODE: org.hipparchus.ode.ExpandableODE, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
+    def integrate(self, equations: org.hipparchus.ode.ExpandableODE, initialState: org.hipparchus.ode.ODEState, finalTime: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     def updateHighOrderDerivativesPhase1(self, highOrder: org.hipparchus.linear.Array2DRowRealMatrix) -> org.hipparchus.linear.Array2DRowRealMatrix:
         """
         Update the high order scaled derivatives for Adams integrators (phase 1).
@@ -405,7 +405,7 @@ class AdaptiveStepsizeFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegrator
         """
         ...
     @typing.overload
-    def setStepSizeControl(self, double: float, double2: float, double3: float, double4: float) -> None:
+    def setStepSizeControl(self, minimalStep: float, maximalStep: float, absoluteTolerance: float, relativeTolerance: float) -> None:
         """
         Set the adaptive step size control parameters.
         
@@ -431,7 +431,7 @@ class AdaptiveStepsizeFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegrator
         """
         ...
     @typing.overload
-    def setStepSizeControl(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
+    def setStepSizeControl(self, minimalStep: float, maximalStep: float, absoluteTolerance: typing.Union[typing.List[float], jpype.JArray], relativeTolerance: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
 
 class AdaptiveStepsizeIntegrator(org.hipparchus.ode.AbstractIntegrator):
     """
@@ -505,7 +505,7 @@ class AdaptiveStepsizeIntegrator(org.hipparchus.ode.AbstractIntegrator):
         """
         ...
     @typing.overload
-    def setStepSizeControl(self, double: float, double2: float, double3: float, double4: float) -> None:
+    def setStepSizeControl(self, minimalStep: float, maximalStep: float, absoluteTolerance: float, relativeTolerance: float) -> None:
         """
         Set the adaptive step size control parameters.
         
@@ -531,7 +531,7 @@ class AdaptiveStepsizeIntegrator(org.hipparchus.ode.AbstractIntegrator):
         """
         ...
     @typing.overload
-    def setStepSizeControl(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
+    def setStepSizeControl(self, minimalStep: float, maximalStep: float, absoluteTolerance: typing.Union[typing.List[float], jpype.JArray], relativeTolerance: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
 
 class ButcherArrayProvider:
     """
@@ -625,9 +625,9 @@ class StepsizeHelper:
     def __init__(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     _filterStep_1__T = typing.TypeVar('_filterStep_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def filterStep(self, double: float, boolean: bool, boolean2: bool) -> float: ...
+    def filterStep(self, h: float, forward: bool, acceptSmall: bool) -> float: ...
     @typing.overload
-    def filterStep(self, t: _filterStep_1__T, boolean: bool, boolean2: bool) -> _filterStep_1__T: ...
+    def filterStep(self, h: _filterStep_1__T, forward: bool, acceptSmall: bool) -> _filterStep_1__T: ...
     def getDummyStepsize(self) -> float:
         """
         Get a dummy step size.
@@ -1011,7 +1011,7 @@ class ExplicitRungeKuttaIntegrator(ButcherArrayProvider, org.hipparchus.ode.ODEI
         EmbeddedRungeKuttaIntegrator
     """
     @staticmethod
-    def applyExternalButcherWeights(yDotK: typing.Union[typing.List[float], jpype.JArray], y0: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], h: float, b: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
+    def applyExternalButcherWeights(y0: typing.Union[typing.List[float], jpype.JArray], yDotK: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], h: float, b: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[float]:
         """
         Apply external weights of Butcher array, assuming internal ones have been applied.
         
@@ -1098,7 +1098,7 @@ class FieldExplicitRungeKuttaIntegrator(FieldButcherArrayProvider[_FieldExplicit
     _applyExternalButcherWeights_1__T = typing.TypeVar('_applyExternalButcherWeights_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def applyExternalButcherWeights(tArray: typing.Union[typing.List[_applyExternalButcherWeights_0__T], jpype.JArray], tArray2: typing.Union[typing.List[typing.MutableSequence[_applyExternalButcherWeights_0__T]], jpype.JArray], t3: _applyExternalButcherWeights_0__T, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[_applyExternalButcherWeights_0__T]:
+    def applyExternalButcherWeights(y0: typing.Union[typing.List[_applyExternalButcherWeights_0__T], jpype.JArray], yDotK: typing.Union[typing.List[typing.MutableSequence[_applyExternalButcherWeights_0__T]], jpype.JArray], h: _applyExternalButcherWeights_0__T, b: typing.Union[typing.List[float], jpype.JArray]) -> typing.MutableSequence[_applyExternalButcherWeights_0__T]:
         """
         Apply external weights of Butcher array, assuming internal ones have been applied.
         
@@ -1127,12 +1127,12 @@ class FieldExplicitRungeKuttaIntegrator(FieldButcherArrayProvider[_FieldExplicit
         ...
     @typing.overload
     @staticmethod
-    def applyExternalButcherWeights(tArray: typing.Union[typing.List[_applyExternalButcherWeights_1__T], jpype.JArray], tArray2: typing.Union[typing.List[typing.MutableSequence[_applyExternalButcherWeights_1__T]], jpype.JArray], t3: _applyExternalButcherWeights_1__T, tArray3: typing.Union[typing.List[_applyExternalButcherWeights_1__T], jpype.JArray]) -> typing.MutableSequence[_applyExternalButcherWeights_1__T]: ...
+    def applyExternalButcherWeights(y0: typing.Union[typing.List[_applyExternalButcherWeights_1__T], jpype.JArray], yDotK: typing.Union[typing.List[typing.MutableSequence[_applyExternalButcherWeights_1__T]], jpype.JArray], h: _applyExternalButcherWeights_1__T, b: typing.Union[typing.List[_applyExternalButcherWeights_1__T], jpype.JArray]) -> typing.MutableSequence[_applyExternalButcherWeights_1__T]: ...
     _applyInternalButcherWeights_0__T = typing.TypeVar('_applyInternalButcherWeights_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _applyInternalButcherWeights_1__T = typing.TypeVar('_applyInternalButcherWeights_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def applyInternalButcherWeights(fieldExpandableODE: org.hipparchus.ode.FieldExpandableODE[_applyInternalButcherWeights_0__T], t: _applyInternalButcherWeights_0__T, tArray: typing.Union[typing.List[_applyInternalButcherWeights_0__T], jpype.JArray], t3: _applyInternalButcherWeights_0__T, doubleArray: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], tArray2: typing.Union[typing.List[typing.MutableSequence[_applyInternalButcherWeights_0__T]], jpype.JArray]) -> None:
+    def applyInternalButcherWeights(equations: org.hipparchus.ode.FieldExpandableODE[_applyInternalButcherWeights_0__T], t0: _applyInternalButcherWeights_0__T, y0: typing.Union[typing.List[_applyInternalButcherWeights_0__T], jpype.JArray], h: _applyInternalButcherWeights_0__T, a: typing.Union[typing.List[typing.MutableSequence[float]], jpype.JArray], c: typing.Union[typing.List[float], jpype.JArray], yDotK: typing.Union[typing.List[typing.MutableSequence[_applyInternalButcherWeights_0__T]], jpype.JArray]) -> None:
         """
         Apply internal weights of Butcher array, with corresponding times.
         
@@ -1161,12 +1161,12 @@ class FieldExplicitRungeKuttaIntegrator(FieldButcherArrayProvider[_FieldExplicit
         ...
     @typing.overload
     @staticmethod
-    def applyInternalButcherWeights(fieldExpandableODE: org.hipparchus.ode.FieldExpandableODE[_applyInternalButcherWeights_1__T], t: _applyInternalButcherWeights_1__T, tArray: typing.Union[typing.List[_applyInternalButcherWeights_1__T], jpype.JArray], t3: _applyInternalButcherWeights_1__T, tArray2: typing.Union[typing.List[typing.MutableSequence[_applyInternalButcherWeights_1__T]], jpype.JArray], tArray3: typing.Union[typing.List[_applyInternalButcherWeights_1__T], jpype.JArray], tArray4: typing.Union[typing.List[typing.MutableSequence[_applyInternalButcherWeights_1__T]], jpype.JArray]) -> None: ...
+    def applyInternalButcherWeights(equations: org.hipparchus.ode.FieldExpandableODE[_applyInternalButcherWeights_1__T], t0: _applyInternalButcherWeights_1__T, y0: typing.Union[typing.List[_applyInternalButcherWeights_1__T], jpype.JArray], h: _applyInternalButcherWeights_1__T, a: typing.Union[typing.List[typing.MutableSequence[_applyInternalButcherWeights_1__T]], jpype.JArray], c: typing.Union[typing.List[_applyInternalButcherWeights_1__T], jpype.JArray], yDotK: typing.Union[typing.List[typing.MutableSequence[_applyInternalButcherWeights_1__T]], jpype.JArray]) -> None: ...
     _fraction_0__T = typing.TypeVar('_fraction_0__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _fraction_1__T = typing.TypeVar('_fraction_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
     @staticmethod
-    def fraction(field: org.hipparchus.Field[_fraction_0__T], double: float, double2: float) -> _fraction_0__T:
+    def fraction(field: org.hipparchus.Field[_fraction_0__T], p: float, q: float) -> _fraction_0__T:
         """
         Create a fraction from integers.
         
@@ -1193,7 +1193,7 @@ class FieldExplicitRungeKuttaIntegrator(FieldButcherArrayProvider[_FieldExplicit
         ...
     @typing.overload
     @staticmethod
-    def fraction(field: org.hipparchus.Field[_fraction_1__T], int: int, int2: int) -> _fraction_1__T: ...
+    def fraction(field: org.hipparchus.Field[_fraction_1__T], p: int, q: int) -> _fraction_1__T: ...
     def getNumberOfStages(self) -> int:
         """
         Getter for the number of stages corresponding to the Butcher array.
@@ -1302,9 +1302,9 @@ class GraggBulirschStoerIntegrator(AdaptiveStepsizeIntegrator):
     @typing.overload
     def __init__(self, double: float, double2: float, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
-    def integrate(self, ordinaryDifferentialEquation: org.hipparchus.ode.OrdinaryDifferentialEquation, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
+    def integrate(self, equations: org.hipparchus.ode.OrdinaryDifferentialEquation, initialState: org.hipparchus.ode.ODEState, finalTime: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     @typing.overload
-    def integrate(self, expandableODE: org.hipparchus.ode.ExpandableODE, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
+    def integrate(self, equations: org.hipparchus.ode.ExpandableODE, initialState: org.hipparchus.ode.ODEState, finalTime: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     def setControlFactors(self, control1: float, control2: float, control3: float, control4: float) -> None:
         """
         Set the step size control factors.
@@ -1447,9 +1447,9 @@ class EmbeddedRungeKuttaFieldIntegrator(AdaptiveStepsizeFieldIntegrator[_Embedde
         """
         ...
     @typing.overload
-    def integrate(self, fieldOrdinaryDifferentialEquation: org.hipparchus.ode.FieldOrdinaryDifferentialEquation[_EmbeddedRungeKuttaFieldIntegrator__T], fieldODEState: org.hipparchus.ode.FieldODEState[_EmbeddedRungeKuttaFieldIntegrator__T], t: _EmbeddedRungeKuttaFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_EmbeddedRungeKuttaFieldIntegrator__T]: ...
+    def integrate(self, equations: org.hipparchus.ode.FieldOrdinaryDifferentialEquation[_EmbeddedRungeKuttaFieldIntegrator__T], initialState: org.hipparchus.ode.FieldODEState[_EmbeddedRungeKuttaFieldIntegrator__T], finalTime: _EmbeddedRungeKuttaFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_EmbeddedRungeKuttaFieldIntegrator__T]: ...
     @typing.overload
-    def integrate(self, fieldExpandableODE: org.hipparchus.ode.FieldExpandableODE[_EmbeddedRungeKuttaFieldIntegrator__T], fieldODEState: org.hipparchus.ode.FieldODEState[_EmbeddedRungeKuttaFieldIntegrator__T], t: _EmbeddedRungeKuttaFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_EmbeddedRungeKuttaFieldIntegrator__T]: ...
+    def integrate(self, equations: org.hipparchus.ode.FieldExpandableODE[_EmbeddedRungeKuttaFieldIntegrator__T], initialState: org.hipparchus.ode.FieldODEState[_EmbeddedRungeKuttaFieldIntegrator__T], finalTime: _EmbeddedRungeKuttaFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_EmbeddedRungeKuttaFieldIntegrator__T]: ...
     def isUsingFieldCoefficients(self) -> bool:
         """
         Getter for the flag between real or Field coefficients in the Butcher array.
@@ -1556,9 +1556,9 @@ class EmbeddedRungeKuttaIntegrator(AdaptiveStepsizeIntegrator, ExplicitRungeKutt
         """
         ...
     @typing.overload
-    def integrate(self, ordinaryDifferentialEquation: org.hipparchus.ode.OrdinaryDifferentialEquation, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
+    def integrate(self, equations: org.hipparchus.ode.OrdinaryDifferentialEquation, initialState: org.hipparchus.ode.ODEState, finalTime: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     @typing.overload
-    def integrate(self, expandableODE: org.hipparchus.ode.ExpandableODE, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
+    def integrate(self, equations: org.hipparchus.ode.ExpandableODE, initialState: org.hipparchus.ode.ODEState, finalTime: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     def setMaxGrowth(self, maxGrowth: float) -> None:
         """
         Set the maximal growth factor for stepsize control.
@@ -1627,9 +1627,9 @@ class FixedStepRungeKuttaFieldIntegrator(org.hipparchus.ode.AbstractFieldIntegra
         """
         ...
     @typing.overload
-    def integrate(self, fieldOrdinaryDifferentialEquation: org.hipparchus.ode.FieldOrdinaryDifferentialEquation[_FixedStepRungeKuttaFieldIntegrator__T], fieldODEState: org.hipparchus.ode.FieldODEState[_FixedStepRungeKuttaFieldIntegrator__T], t: _FixedStepRungeKuttaFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_FixedStepRungeKuttaFieldIntegrator__T]: ...
+    def integrate(self, equations: org.hipparchus.ode.FieldOrdinaryDifferentialEquation[_FixedStepRungeKuttaFieldIntegrator__T], initialState: org.hipparchus.ode.FieldODEState[_FixedStepRungeKuttaFieldIntegrator__T], finalTime: _FixedStepRungeKuttaFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_FixedStepRungeKuttaFieldIntegrator__T]: ...
     @typing.overload
-    def integrate(self, fieldExpandableODE: org.hipparchus.ode.FieldExpandableODE[_FixedStepRungeKuttaFieldIntegrator__T], fieldODEState: org.hipparchus.ode.FieldODEState[_FixedStepRungeKuttaFieldIntegrator__T], t: _FixedStepRungeKuttaFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_FixedStepRungeKuttaFieldIntegrator__T]: ...
+    def integrate(self, equations: org.hipparchus.ode.FieldExpandableODE[_FixedStepRungeKuttaFieldIntegrator__T], initialState: org.hipparchus.ode.FieldODEState[_FixedStepRungeKuttaFieldIntegrator__T], finalTime: _FixedStepRungeKuttaFieldIntegrator__T) -> org.hipparchus.ode.FieldODEStateAndDerivative[_FixedStepRungeKuttaFieldIntegrator__T]: ...
     def isUsingFieldCoefficients(self) -> bool:
         """
         Getter for the flag between real or Field coefficients in the Butcher array.
@@ -1677,9 +1677,9 @@ class FixedStepRungeKuttaIntegrator(org.hipparchus.ode.AbstractIntegrator, Expli
         """
         ...
     @typing.overload
-    def integrate(self, ordinaryDifferentialEquation: org.hipparchus.ode.OrdinaryDifferentialEquation, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
+    def integrate(self, equations: org.hipparchus.ode.OrdinaryDifferentialEquation, initialState: org.hipparchus.ode.ODEState, finalTime: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
     @typing.overload
-    def integrate(self, expandableODE: org.hipparchus.ode.ExpandableODE, oDEState: org.hipparchus.ode.ODEState, double: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
+    def integrate(self, equations: org.hipparchus.ode.ExpandableODE, initialState: org.hipparchus.ode.ODEState, finalTime: float) -> org.hipparchus.ode.ODEStateAndDerivative: ...
 
 _ClassicalRungeKuttaFieldIntegrator__T = typing.TypeVar('_ClassicalRungeKuttaFieldIntegrator__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class ClassicalRungeKuttaFieldIntegrator(FixedStepRungeKuttaFieldIntegrator[_ClassicalRungeKuttaFieldIntegrator__T], typing.Generic[_ClassicalRungeKuttaFieldIntegrator__T]):

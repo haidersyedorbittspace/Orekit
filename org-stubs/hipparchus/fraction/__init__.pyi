@@ -84,7 +84,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
     @typing.overload
     def __init__(self, double: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, int: int): ...
+    def __init__(self, value: float, epsilon: float, maxIterations: int): ...
     @typing.overload
     def __init__(self, double: float, long: int): ...
     @typing.overload
@@ -110,7 +110,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
         """
         ...
     @typing.overload
-    def add(self, int: int) -> 'BigFraction':
+    def add(self, i: int) -> 'BigFraction':
         """
         Adds the value of this fraction to the passed integer, returning the result in reduced form.
         
@@ -262,7 +262,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
         """
         ...
     @typing.overload
-    def divide(self, int: int) -> 'BigFraction':
+    def divide(self, bg: int) -> 'BigFraction':
         """
         Divide the value of this fraction by the passed BigInteger, ie this * 1 / bg, returning the result in reduced form.
         
@@ -562,7 +562,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
         """
         ...
     @typing.overload
-    def multiply(self, int: int) -> 'BigFraction':
+    def multiply(self, bg: int) -> 'BigFraction':
         """
         Multiplies the value of this fraction by the passed BigInteger, returning the result in reduced form.
         
@@ -638,7 +638,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
         """
         ...
     @typing.overload
-    def pow(self, double: float) -> float:
+    def pow(self, exponent: float) -> float:
         """
         Parameters:
             exponent (int): exponent to which this BigFraction is to be raised.
@@ -674,11 +674,11 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
         """
         ...
     @typing.overload
-    def pow(self, int: int) -> 'BigFraction': ...
+    def pow(self, exponent: int) -> 'BigFraction': ...
     @typing.overload
-    def pow(self, bigInteger: java.math.BigInteger) -> 'BigFraction': ...
+    def pow(self, exponent: java.math.BigInteger) -> 'BigFraction': ...
     @typing.overload
-    def pow(self, long: int) -> 'BigFraction': ...
+    def pow(self, exponent: int) -> 'BigFraction': ...
     def reciprocal(self) -> 'BigFraction':
         """
         Return the multiplicative inverse of this fraction.
@@ -717,7 +717,7 @@ class BigFraction(java.lang.Number, org.hipparchus.FieldElement['BigFraction'], 
         """
         ...
     @typing.overload
-    def subtract(self, int: int) -> 'BigFraction':
+    def subtract(self, bg: int) -> 'BigFraction':
         """
         Subtracts the value of an BigInteger from the value of this BigFraction, returning the result in reduced form.
         
@@ -797,7 +797,7 @@ class BigFractionField(org.hipparchus.Field[BigFraction], java.io.Serializable):
     Also see:
         Fraction, serialized
     """
-    def equals(self, object: typing.Any) -> bool:
+    def equals(self, other: typing.Any) -> bool:
         """
         Overrides: Object in class Object
         
@@ -929,7 +929,7 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
     @typing.overload
     def __init__(self, double: float): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, int: int): ...
+    def __init__(self, value: float, epsilon: float, maxIterations: int): ...
     @typing.overload
     def __init__(self, double: float, int: int): ...
     @typing.overload
@@ -947,7 +947,7 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
         """
         ...
     @typing.overload
-    def add(self, int: int) -> 'Fraction':
+    def add(self, fraction: int) -> 'Fraction':
         """
         Adds the value of this fraction to another, returning the result in reduced form. The algorithm follows Knuth, 4.5.1.
         
@@ -1029,7 +1029,7 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
         """
         ...
     @typing.overload
-    def divide(self, int: int) -> 'Fraction':
+    def divide(self, fraction: int) -> 'Fraction':
         """
         Divide the value of this fraction by another.
         
@@ -1242,7 +1242,7 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
         """
         ...
     @typing.overload
-    def multiply(self, int: int) -> 'Fraction':
+    def multiply(self, fraction: int) -> 'Fraction':
         """
         Multiplies the value of this fraction by another, returning the result in reduced form.
         
@@ -1323,7 +1323,7 @@ class Fraction(java.lang.Number, org.hipparchus.FieldElement['Fraction'], java.l
         """
         ...
     @typing.overload
-    def subtract(self, int: int) -> 'Fraction':
+    def subtract(self, fraction: int) -> 'Fraction':
         """
         Subtracts the value of another fraction from the value of this one, returning the result in reduced form.
         
@@ -1379,7 +1379,7 @@ class FractionField(org.hipparchus.Field[Fraction], java.io.Serializable):
     Also see:
         Fraction, serialized
     """
-    def equals(self, object: typing.Any) -> bool:
+    def equals(self, other: typing.Any) -> bool:
         """
         Overrides: Object in class Object
         
@@ -1457,9 +1457,9 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, numberFormat: java.text.NumberFormat): ...
+    def __init__(self, format: java.text.NumberFormat): ...
     @typing.overload
-    def __init__(self, numberFormat: java.text.NumberFormat, numberFormat2: java.text.NumberFormat): ...
+    def __init__(self, numeratorFormat: java.text.NumberFormat, denominatorFormat: java.text.NumberFormat): ...
     @typing.overload
     def format(self, object: typing.Any) -> str:
         """
@@ -1602,7 +1602,7 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
         """
         ...
     @typing.overload
-    def parse(self, string: str) -> BigFraction:
+    def parse(self, source: str) -> BigFraction:
         """
         Parses a string to produce a BigFraction object. This method expects the string to be formatted as an improper BigFraction.
         
@@ -1619,7 +1619,7 @@ class BigFractionFormat(org.hipparchus.fraction.AbstractFormat, java.io.Serializ
         """
         ...
     @typing.overload
-    def parse(self, string: str, parsePosition: java.text.ParsePosition) -> BigFraction: ...
+    def parse(self, source: str, pos: java.text.ParsePosition) -> BigFraction: ...
 
 class FractionFormat(org.hipparchus.fraction.AbstractFormat):
     """
@@ -1633,9 +1633,9 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, numberFormat: java.text.NumberFormat): ...
+    def __init__(self, format: java.text.NumberFormat): ...
     @typing.overload
-    def __init__(self, numberFormat: java.text.NumberFormat, numberFormat2: java.text.NumberFormat): ...
+    def __init__(self, numeratorFormat: java.text.NumberFormat, denominatorFormat: java.text.NumberFormat): ...
     @typing.overload
     def format(self, object: typing.Any) -> str:
         """
@@ -1781,7 +1781,7 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
         """
         ...
     @typing.overload
-    def parse(self, string: str) -> Fraction:
+    def parse(self, source: str) -> Fraction:
         """
         Parses a string to produce a Fraction object. This method expects the string to be formatted as an improper fraction.
         
@@ -1798,7 +1798,7 @@ class FractionFormat(org.hipparchus.fraction.AbstractFormat):
         """
         ...
     @typing.overload
-    def parse(self, string: str, parsePosition: java.text.ParsePosition) -> Fraction: ...
+    def parse(self, source: str, pos: java.text.ParsePosition) -> Fraction: ...
 
 class ProperBigFractionFormat(BigFractionFormat):
     """
@@ -1812,9 +1812,9 @@ class ProperBigFractionFormat(BigFractionFormat):
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, numberFormat: java.text.NumberFormat): ...
+    def __init__(self, format: java.text.NumberFormat): ...
     @typing.overload
-    def __init__(self, numberFormat: java.text.NumberFormat, numberFormat2: java.text.NumberFormat, numberFormat3: java.text.NumberFormat): ...
+    def __init__(self, wholeFormat: java.text.NumberFormat, numeratorFormat: java.text.NumberFormat, denominatorFormat: java.text.NumberFormat): ...
     @typing.overload
     def format(self, object: typing.Any) -> str:
         """
@@ -1901,7 +1901,7 @@ class ProperBigFractionFormat(BigFractionFormat):
         """
         ...
     @typing.overload
-    def parse(self, string: str, parsePosition: java.text.ParsePosition) -> BigFraction: ...
+    def parse(self, source: str, pos: java.text.ParsePosition) -> BigFraction: ...
 
 class ProperFractionFormat(FractionFormat):
     """
@@ -1915,9 +1915,9 @@ class ProperFractionFormat(FractionFormat):
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, numberFormat: java.text.NumberFormat): ...
+    def __init__(self, format: java.text.NumberFormat): ...
     @typing.overload
-    def __init__(self, numberFormat: java.text.NumberFormat, numberFormat2: java.text.NumberFormat, numberFormat3: java.text.NumberFormat): ...
+    def __init__(self, wholeFormat: java.text.NumberFormat, numeratorFormat: java.text.NumberFormat, denominatorFormat: java.text.NumberFormat): ...
     @typing.overload
     def format(self, object: typing.Any) -> str:
         """
@@ -2004,7 +2004,7 @@ class ProperFractionFormat(FractionFormat):
         """
         ...
     @typing.overload
-    def parse(self, string: str, parsePosition: java.text.ParsePosition) -> Fraction: ...
+    def parse(self, source: str, pos: java.text.ParsePosition) -> Fraction: ...
 
 class AbstractFormat: ...
 

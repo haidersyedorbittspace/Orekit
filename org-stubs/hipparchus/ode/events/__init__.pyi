@@ -1111,7 +1111,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
         """
         ...
     @typing.overload
-    def withMaxCheck(self, e: _AbstractFieldODEDetector__E) -> _AbstractFieldODEDetector__T:
+    def withMaxCheck(self, newMaxCheck: _AbstractFieldODEDetector__E) -> _AbstractFieldODEDetector__T:
         """
         Setup the maximum checking interval.
         
@@ -1142,7 +1142,7 @@ class AbstractFieldODEDetector(FieldODEEventDetector[_AbstractFieldODEDetector__
         """
         ...
     @typing.overload
-    def withMaxCheck(self, fieldAdaptableInterval: typing.Union[FieldAdaptableInterval[_AbstractFieldODEDetector__E], typing.Callable[[org.hipparchus.ode.FieldODEStateAndDerivative[org.hipparchus.CalculusFieldElement], bool], float]]) -> _AbstractFieldODEDetector__T: ...
+    def withMaxCheck(self, newMaxCheck: typing.Union[FieldAdaptableInterval[_AbstractFieldODEDetector__E], typing.Callable[[org.hipparchus.ode.FieldODEStateAndDerivative[org.hipparchus.CalculusFieldElement], bool], float]]) -> _AbstractFieldODEDetector__T: ...
     def withMaxIter(self, newMaxIter: int) -> _AbstractFieldODEDetector__T:
         """
         Setup the maximum number of iterations in the event time search.
@@ -1323,7 +1323,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
         """
         ...
     @typing.overload
-    def withMaxCheck(self, double: float) -> _AbstractODEDetector__T:
+    def withMaxCheck(self, newMaxCheck: float) -> _AbstractODEDetector__T:
         """
         Setup the maximum checking interval.
         
@@ -1352,7 +1352,7 @@ class AbstractODEDetector(ODEEventDetector, typing.Generic[_AbstractODEDetector_
         """
         ...
     @typing.overload
-    def withMaxCheck(self, adaptableInterval: typing.Union[AdaptableInterval, typing.Callable]) -> _AbstractODEDetector__T: ...
+    def withMaxCheck(self, newMaxCheck: typing.Union[AdaptableInterval, typing.Callable]) -> _AbstractODEDetector__T: ...
     def withMaxIter(self, newMaxIter: int) -> _AbstractODEDetector__T:
         """
         Setup the maximum number of iterations in the event time search.

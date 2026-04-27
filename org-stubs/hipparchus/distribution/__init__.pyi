@@ -194,7 +194,7 @@ class IntegerDistribution:
         """
         ...
     @typing.overload
-    def probability(self, int: int) -> float:
+    def probability(self, x: int) -> float:
         """
         For a random variable X whose values are distributed according to this distribution, this method returns P(X = x). In other words, this method represents the probability mass function (PMF) for the distribution.
         
@@ -223,7 +223,7 @@ class IntegerDistribution:
         """
         ...
     @typing.overload
-    def probability(self, int: int, int2: int) -> float: ...
+    def probability(self, x0: int, x1: int) -> float: ...
 
 class MultivariateRealDistribution:
     """
@@ -292,7 +292,7 @@ class MultivariateRealDistribution:
         """
         ...
     @typing.overload
-    def sample(self, int: int) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
+    def sample(self, sampleSize: int) -> typing.MutableSequence[typing.MutableSequence[float]]: ...
 
 class RealDistribution:
     """

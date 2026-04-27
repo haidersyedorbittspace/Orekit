@@ -335,9 +335,9 @@ class VectorFormat(typing.Generic[_VectorFormat__S, _VectorFormat__V]):
         """
         ...
     @typing.overload
-    def parse(self, string: str) -> 'Vector'[_VectorFormat__S, _VectorFormat__V]: ...
+    def parse(self, source: str) -> 'Vector'[_VectorFormat__S, _VectorFormat__V]: ...
     @typing.overload
-    def parse(self, string: str, parsePosition: java.text.ParsePosition) -> 'Vector'[_VectorFormat__S, _VectorFormat__V]: ...
+    def parse(self, source: str, pos: java.text.ParsePosition) -> 'Vector'[_VectorFormat__S, _VectorFormat__V]: ...
 
 _Vector__S = typing.TypeVar('_Vector__S', bound=Space)  # <S>
 _Vector__V = typing.TypeVar('_Vector__V', bound='Vector')  # <V>
@@ -376,7 +376,7 @@ class Vector(Point[_Vector__S, _Vector__V], org.hipparchus.util.Blendable[_Vecto
         
         """
         ...
-    def blendArithmeticallyWith(self, v: _Vector__V, double: float) -> _Vector__V:
+    def blendArithmeticallyWith(self, other: _Vector__V, blendingValue: float) -> _Vector__V:
         """
         Specified by: hipparchus in interface hipparchus
         
