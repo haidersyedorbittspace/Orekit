@@ -44,9 +44,9 @@ class JacobiPolynomialsTest(unittest.TestCase):
                 v = abs(m - s)
                 w = abs(m + s)
                 for n in range(n_min, max_m + 1):
-                    l = min(n - m, n - abs(s))
+                    l_val = min(n - m, n - abs(s))
                     x = gen.nextNormalizedDouble() / sqrt3
-                    self._do_test_one_point(l, v, w, x)
+                    self._do_test_one_point(l_val, v, w, x)
                     n_test += 1
 
         self.assertEqual(668, n_test)
