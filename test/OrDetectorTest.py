@@ -64,41 +64,56 @@ class OrDetectorTest(unittest.TestCase):
 
     def testG(self):
         # zero cases
-        self.state_a['g'] = 0.0; self.state_b['g'] = 0.0
+        self.state_a['g'] = 0.0
+        self.state_b['g'] = 0.0
         self.assertAlmostEqual(0.0, self.or_detector.g(None), delta=0)
-        self.state_a['g'] = -1.0; self.state_b['g'] = 0.0
+        self.state_a['g'] = -1.0
+        self.state_b['g'] = 0.0
         self.assertAlmostEqual(0.0, self.or_detector.g(None), delta=0)
-        self.state_a['g'] = 0.0; self.state_b['g'] = -1.0
+        self.state_a['g'] = 0.0
+        self.state_b['g'] = -1.0
         self.assertAlmostEqual(0.0, self.or_detector.g(None), delta=0)
 
         # negative case
-        self.state_a['g'] = -1.0; self.state_b['g'] = -1.0
+        self.state_a['g'] = -1.0
+        self.state_b['g'] = -1.0
         self.assertLess(self.or_detector.g(None), 0)
 
         # positive cases
-        self.state_a['g'] = 0.0; self.state_b['g'] = 1.0
+        self.state_a['g'] = 0.0
+        self.state_b['g'] = 1.0
         self.assertGreater(self.or_detector.g(None), 0)
-        self.state_a['g'] = 1.0; self.state_b['g'] = -1.0
+        self.state_a['g'] = 1.0
+        self.state_b['g'] = -1.0
         self.assertGreater(self.or_detector.g(None), 0)
-        self.state_a['g'] = 1.0; self.state_b['g'] = 0.0
+        self.state_a['g'] = 1.0
+        self.state_b['g'] = 0.0
         self.assertGreater(self.or_detector.g(None), 0)
-        self.state_a['g'] = -1.0; self.state_b['g'] = 1.0
+        self.state_a['g'] = -1.0
+        self.state_b['g'] = 1.0
         self.assertGreater(self.or_detector.g(None), 0)
-        self.state_a['g'] = 1.0; self.state_b['g'] = 1.0
+        self.state_a['g'] = 1.0
+        self.state_b['g'] = 1.0
         self.assertGreater(self.or_detector.g(None), 0)
 
     def testCancellation(self):
-        self.state_a['g'] = -1e-10; self.state_b['g'] = -1e10
+        self.state_a['g'] = -1e-10
+        self.state_b['g'] = -1e10
         self.assertLess(self.or_detector.g(None), 0)
-        self.state_a['g'] = -1e10; self.state_b['g'] = -1e-10
+        self.state_a['g'] = -1e10
+        self.state_b['g'] = -1e-10
         self.assertLess(self.or_detector.g(None), 0)
-        self.state_a['g'] = -1e10; self.state_b['g'] = 1e-10
+        self.state_a['g'] = -1e10
+        self.state_b['g'] = 1e-10
         self.assertGreater(self.or_detector.g(None), 0)
-        self.state_a['g'] = 1e-10; self.state_b['g'] = -1e10
+        self.state_a['g'] = 1e-10
+        self.state_b['g'] = -1e10
         self.assertGreater(self.or_detector.g(None), 0)
-        self.state_a['g'] = 1e10; self.state_b['g'] = -1e-10
+        self.state_a['g'] = 1e10
+        self.state_b['g'] = -1e-10
         self.assertGreater(self.or_detector.g(None), 0)
-        self.state_a['g'] = -1e-10; self.state_b['g'] = 1e10
+        self.state_a['g'] = -1e-10
+        self.state_b['g'] = 1e10
         self.assertGreater(self.or_detector.g(None), 0)
 
     def testZeroDetectors(self):

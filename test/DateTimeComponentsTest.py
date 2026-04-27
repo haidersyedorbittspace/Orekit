@@ -13,7 +13,6 @@ setup_orekit_curdir("resources")
 from java.util.concurrent import TimeUnit
 from org.orekit.time import DateTimeComponents, DateComponents, TimeComponents, Month
 from org.orekit.utils import Constants
-from org.hipparchus.util import FastMath
 
 
 class DateTimeComponentsTest(unittest.TestCase):

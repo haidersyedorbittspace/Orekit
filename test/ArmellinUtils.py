@@ -21,7 +21,7 @@ def load_armellin_data(csv_path):
     rows = []
     with open(csv_path, newline='') as f:
         reader = csv.reader(f)
-        header = next(reader)  # skip header
+        _ = next(reader)  # skip header
         for line in reader:
             row = {
                 'id': int(line[0]),

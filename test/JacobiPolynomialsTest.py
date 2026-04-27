@@ -51,9 +51,9 @@ class JacobiPolynomialsTest(unittest.TestCase):
 
         self.assertEqual(668, n_test)
 
-    def _do_test_one_point(self, l, v, w, x):
-        test = JacobiPolynomials.getValueAndDerivative(l, v, w, x)
-        ref = JacobiPolynomials.getValue(l, v, w, Gradient.variable(1, 0, x))
+    def _do_test_one_point(self, l_val, v, w, x):
+        test = JacobiPolynomials.getValueAndDerivative(l_val, v, w, x)
+        ref = JacobiPolynomials.getValue(l_val, v, w, Gradient.variable(1, 0, x))
 
         ref_value = ref.getValue()
         test_value = float(test[0])

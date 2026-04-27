@@ -359,7 +359,8 @@ class PVCoordinatesTest(unittest.TestCase):
         self.assertAlmostEqual(-100.0, fv.getAcceleration().getZ().getReal(), delta=1.0e-10)
 
     def _assert_field_pv_first_derivatives(self, fv, method):
-        derivative = lambda x, order: getattr(x, method)(order)
+        def derivative(x, order):
+            return getattr(x, method)(order)
         self.assertAlmostEqual(fv.getVelocity().getX().getReal(), derivative(fv.getPosition().getX(), 1), delta=1.0e-10)
         self.assertAlmostEqual(fv.getVelocity().getY().getReal(), derivative(fv.getPosition().getY(), 1), delta=1.0e-10)
         self.assertAlmostEqual(fv.getVelocity().getZ().getReal(), derivative(fv.getPosition().getZ(), 1), delta=1.0e-10)
@@ -368,7 +369,8 @@ class PVCoordinatesTest(unittest.TestCase):
         self.assertAlmostEqual(fv.getAcceleration().getZ().getReal(), derivative(fv.getVelocity().getZ(), 1), delta=1.0e-10)
 
     def _assert_field_pv_second_derivatives(self, fv, method):
-        derivative = lambda x, order: getattr(x, method)(order)
+        def derivative(x, order):
+            return getattr(x, method)(order)
         self._assert_field_pv_first_derivatives(fv, method)
         self.assertAlmostEqual(fv.getAcceleration().getX().getReal(), derivative(fv.getPosition().getX(), 2), delta=1.0e-10)
         self.assertAlmostEqual(fv.getAcceleration().getY().getReal(), derivative(fv.getPosition().getY(), 2), delta=1.0e-10)

@@ -91,7 +91,6 @@ class BodyCenterPointingTest(unittest.TestCase):
 
     def test_target_field(self):
         field = Binary64Field.getInstance()
-        zero = field.getZero()
         date, circ, earth, law = self._build_field_context(field)
         target = law.getTargetPV(circ, date, circ.getFrame())
         gp = earth.transform(target.getPosition().toVector3D(), circ.getFrame(), date.toAbsoluteDate())

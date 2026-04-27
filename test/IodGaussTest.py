@@ -13,7 +13,6 @@ setup_orekit_curdir("resources/regular-data")
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
-from org.orekit.frames import TopocentricFrame
 from org.orekit.estimation.iod import IodGauss
 from org.orekit.estimation.measurements import AngularRaDec, AngularAzEl, ObservableSatellite, GroundStation
 from org.orekit.frames import FramesFactory, TopocentricFrame

@@ -42,12 +42,14 @@ class TimeStampedCacheExceptionTest(unittest.TestCase):
             " données requises pour 1858-11-16T23:59:27.8159999999999999Z qui est 1,0E-16 s avant",
             e.getMessage(Locale.FRENCH))
 
-    @unittest.skip("JPype overload resolution cannot match ArrayIndexOutOfBoundsException -> Throwable")
+    @unittest.skip("JPype cannot cast Java exception objects to Throwable in overload resolution")
     def test_cause(self):
-        # Java: new TimeStampedCacheException(new ArrayIndexOutOfBoundsException(),
-        #                                     OrekitMessages..., AbsoluteDate...)
-        # JPype cannot resolve ArrayIndexOutOfBoundsException as Throwable in overload selection
-        pass
+        from java.lang import ArrayIndexOutOfBoundsException
+        cause = ArrayIndexOutOfBoundsException()
+        e = TimeStampedCacheException(cause,
+                                      OrekitMessages.UNABLE_TO_GENERATE_NEW_DATA_BEFORE,
+                                      AbsoluteDate.MODIFIED_JULIAN_EPOCH)
+        self.assertIsInstance(e.getCause(), ArrayIndexOutOfBoundsException)
         self.assertEqual(OrekitMessages.UNABLE_TO_GENERATE_NEW_DATA_BEFORE, e.getSpecifier())
         self.assertEqual(1, e.getParts().length)
         self.assertAlmostEqual(0,
