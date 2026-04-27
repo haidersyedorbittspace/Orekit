@@ -1,11 +1,9 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.time.TDBScaleTest
 
-import math
 import sys
 import unittest
 
-import jpype
 
 from orekit_jpype import initVM
 initVM()
@@ -15,7 +13,7 @@ setup_orekit_curdir("resources/regular-data")
 
 from org.orekit.frames import ITRFVersion
 from org.orekit.time import (TimeScalesFactory, AbsoluteDate, DateComponents,
-                              TimeComponents, DateTimeComponents)
+                              TimeComponents)
 from org.orekit.utils import IERSConventions
 
 sys.path.insert(0, '.')

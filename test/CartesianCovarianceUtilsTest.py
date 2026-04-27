@@ -8,7 +8,7 @@ setup_orekit_curdir("resources")
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.hipparchus.linear import MatrixUtils
 from org.orekit.frames import FramesFactory, LOFType
-from org.orekit.orbits import CartesianOrbit, OrbitType, PositionAngleType
+from org.orekit.orbits import CartesianOrbit, OrbitType
 from org.orekit.propagation import StateCovariance
 from org.orekit.time import AbsoluteDate
 from org.orekit.utils import CartesianCovarianceUtils, PVCoordinates

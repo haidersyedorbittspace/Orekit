@@ -11,7 +11,7 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir, setup_orekit_data
 setup_orekit_curdir("resources")
 
 from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
-from org.orekit.frames import FramesFactory, HelmertTransformation, StaticTransform
+from org.orekit.frames import FramesFactory, HelmertTransformation
 from org.orekit.time import AbsoluteDate, TimeScalesFactory
 from org.orekit.utils import Constants, IERSConventions
 

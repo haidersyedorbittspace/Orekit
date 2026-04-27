@@ -20,42 +20,37 @@ Python version translated from Java by Petrus Hyvönen, SSC 2018
 
 """
 
-import unittest
-import sys
 
 # Python orekit specifics
 import orekit_jpype as orekit
+import math
 
 orekit.initVM()
 
 from jpype import JImplements, JOverride
 from orekit_jpype import JArray_double
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
+from org.orekit.data import DataContext, DirectoryCrawler
 from java.util import Arrays, HashMap, Collections
 from java.io import File
 
 from org.hipparchus.geometry.euclidean.threed import FieldVector3D, FieldRotation, Rotation, RotationConvention, Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import CelestialBodyFactory
 from org.orekit.bodies import OneAxisEllipsoid
-from org.orekit.estimation.measurements import GroundStation
 from org.orekit.forces.drag import IsotropicDrag
 from org.orekit.forces.gravity.potential import AstronomicalAmplitudeReader
 from org.orekit.forces.gravity.potential import FESCHatEpsilonReader
 from org.orekit.forces.gravity.potential import GRGSFormatReader
-from org.orekit.forces.gravity.potential import GravityFieldFactory;
+from org.orekit.forces.gravity.potential import GravityFieldFactory
 from org.orekit.forces.gravity.potential import OceanLoadDeformationCoefficients
 from org.orekit.forces.radiation import IsotropicRadiationClassicalConvention
 from org.orekit.frames import FieldTransform, Frame, FramesFactory, Transform, TransformProvider
-from org.orekit.models.earth.displacement import StationDisplacement
-from org.orekit.models.earth.displacement import TidalDisplacement;
+from org.orekit.models.earth.displacement import TidalDisplacement
 from org.orekit.orbits import KeplerianOrbit
 from org.orekit.orbits import PositionAngleType
 from org.orekit.time import AbsoluteDate
 from org.orekit.time import TimeScalesFactory
 from org.orekit.utils import Constants, PVCoordinates
 from org.orekit.utils import IERSConventions
-from org.orekit.propagation import Propagator
 from org.orekit.propagation.events import ElevationDetector
 
 from Context import Context
@@ -116,7 +111,7 @@ class EstimationTestUtils():
         DataContext.getDefault().getDataProvidersManager().feed(aaReader.getSupportedNames(), aaReader)
         map = aaReader.getAstronomicalAmplitudesMap()
         GravityFieldFactory.addOceanTidesReader(FESCHatEpsilonReader("fes2004-7x7.dat",
-                                                                     0.01, FastMath.toRadians(1.0),
+                                                                     0.01, math.radians(1.0),
                                                                      OceanLoadDeformationCoefficients.IERS_2010,
                                                                      map))
         context.gravity = GravityFieldFactory.getNormalizedProvider(20, 20)
@@ -219,13 +214,13 @@ class EstimationTestUtils():
         DataContext.getDefault().getDataProvidersManager().feed(aaReader.getSupportedNames(), aaReader)
         aa_map = aaReader.getAstronomicalAmplitudesMap()
         GravityFieldFactory.addOceanTidesReader(FESCHatEpsilonReader("fes2004-7x7.dat",
-                                                                     0.01, FastMath.toRadians(1.0),
+                                                                     0.01, math.radians(1.0),
                                                                      OceanLoadDeformationCoefficients.IERS_2010,
                                                                      aa_map))
         context.gravity = GravityFieldFactory.getNormalizedProvider(20, 20)
 
         # Semimajor axis for a geostationary satellite
-        da = FastMath.cbrt(context.gravity.getMu() / (omega * omega))
+        da = math.pow(context.gravity.getMu() / (omega * omega), 1/3)
 
         context.stations = Collections.singletonList(context.createStation(0.0, 0.0, 0.0, "Lat0_Long0"))
 
@@ -324,7 +319,7 @@ public class EstimationTestUtils {
         DataProvidersManager.getInstance().feed(aaReader.getSupportedNames(), aaReader);
         Map<Integer, Double> map = aaReader.getAstronomicalAmplitudesMap();
         GravityFieldFactory.addOceanTidesReader(new FESCHatEpsilonReader("fes2004-7x7.dat",
-                                                                         0.01, FastMath.toRadians(1.0),
+                                                                         0.01, math.radians(1.0),
                                                                          OceanLoadDeformationCoefficients.IERS_2010,
                                                                          map));
         context.gravity = GravityFieldFactory.getNormalizedProvider(20, 20);
@@ -400,13 +395,13 @@ public class EstimationTestUtils {
         DataProvidersManager.getInstance().feed(aaReader.getSupportedNames(), aaReader);
         Map<Integer, Double> map = aaReader.getAstronomicalAmplitudesMap();
         GravityFieldFactory.addOceanTidesReader(new FESCHatEpsilonReader("fes2004-7x7.dat",
-                                                                         0.01, FastMath.toRadians(1.0),
+                                                                         0.01, math.radians(1.0),
                                                                          OceanLoadDeformationCoefficients.IERS_2010,
                                                                          map));
         context.gravity = GravityFieldFactory.getNormalizedProvider(20, 20);
 
         // semimajor axis for a geostationnary satellite
-        double da = FastMath.cbrt(context.gravity.getMu() / (omega * omega));
+        double da = math.pow(context.gravity.getMu() / (omega * omega), 1/3);
 
         //context.stations = Arrays.asList(context.createStation(  0.0,  0.0, 0.0, "Lat0_Long0"),
         //                                 context.createStation( 62.29639,   -7.01250,  880.0, "Slættaratindur")
@@ -545,11 +540,11 @@ public class EstimationTestUtils {
                 final double weightedResidual = weight[i] * (theoretical[i] - observed[i]) / sigma[i];
                 ++k;
                 sum += weightedResidual * weightedResidual;
-                max = FastMath.max(max, FastMath.abs(weightedResidual));
+                max = max(max, abs(weightedResidual));
             }
         }
 
-        final double rms = FastMath.sqrt(sum / k);
+        final double rms = math.sqrt(sum / k);
         final double deltaPos = Vector3D.distance(context.initialOrbit.getPVCoordinates().getPosition(), estimatedPosition);
         final double deltaVel = Vector3D.distance(context.initialOrbit.getPVCoordinates().getVelocity(), estimatedVelocity);
         Assert.assertEquals(expectedRMS,
@@ -651,7 +646,7 @@ public class EstimationTestUtils {
             // Get the final sigmas (ie.sqrt of the diagonal of the Cartesian orbital covariance matrix)
             final double[] sigmas = new double[6];
             for (int i = 0; i < 6; i++) {
-                sigmas[i] = FastMath.sqrt(estimatedCartesianP.getEntry(i, i));
+                sigmas[i] = math.sqrt(estimatedCartesianP.getEntry(i, i));
             }
 //          // FIXME: debug print values
 //          final double dPos = Vector3D.distance(refOrbit[k].getPVCoordinates().getPosition(), estimatedPosition);

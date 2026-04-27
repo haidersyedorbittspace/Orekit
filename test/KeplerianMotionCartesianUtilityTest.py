@@ -1,7 +1,6 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.orbits.KeplerianMotionCartesianUtilityTest
 
-import math
 import unittest
 
 from orekit_jpype import initVM

@@ -2,6 +2,7 @@
 
 import random
 import unittest
+import math
 
 from orekit_jpype import initVM
 initVM()
@@ -11,7 +12,6 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 from jpype import JArray, JDouble
 from org.hipparchus.analysis.polynomials import PolynomialFunction
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.time import AbsoluteDate, AbstractTimeInterpolator
 from org.orekit.utils import (
     CartesianDerivativesFilter,
@@ -150,9 +150,9 @@ class TimeStampedPVCoordinatesHermiteInterpolatorTest(unittest.TestCase):
         t0 = AbsoluteDate.J2000_EPOCH
         sample = []
         for dt in [0.0, 0.5, 1.0]:
-            position = Vector3D(FastMath.cos(dt), FastMath.sin(dt), 0.0)
-            velocity = Vector3D(-FastMath.sin(dt), FastMath.cos(dt), 0.0)
-            acceleration = Vector3D(-FastMath.cos(dt), -FastMath.sin(dt), 0.0)
+            position = Vector3D(math.cos(dt), math.sin(dt), 0.0)
+            velocity = Vector3D(-math.sin(dt), math.cos(dt), 0.0)
+            acceleration = Vector3D(-math.cos(dt), -math.sin(dt), 0.0)
             sample.append(TimeStampedPVCoordinates(t0.shiftedBy(dt), position, velocity, acceleration))
 
         interpolator = TimeStampedPVCoordinatesHermiteInterpolator(len(sample), CartesianDerivativesFilter.USE_PVA)
@@ -162,14 +162,14 @@ class TimeStampedPVCoordinatesHermiteInterpolatorTest(unittest.TestCase):
             p = interpolated.getPosition()
             v = interpolated.getVelocity()
             a = interpolated.getAcceleration()
-            self.assertAlmostEqual(FastMath.cos(dt), p.getX(), delta=3.0e-10 * p.getNorm())
-            self.assertAlmostEqual(FastMath.sin(dt), p.getY(), delta=3.0e-10 * p.getNorm())
+            self.assertAlmostEqual(math.cos(dt), p.getX(), delta=3.0e-10 * p.getNorm())
+            self.assertAlmostEqual(math.sin(dt), p.getY(), delta=3.0e-10 * p.getNorm())
             self.assertAlmostEqual(0.0, p.getZ(), delta=3.0e-10 * p.getNorm())
-            self.assertAlmostEqual(-FastMath.sin(dt), v.getX(), delta=3.0e-9 * v.getNorm())
-            self.assertAlmostEqual(FastMath.cos(dt), v.getY(), delta=3.0e-9 * v.getNorm())
+            self.assertAlmostEqual(-math.sin(dt), v.getX(), delta=3.0e-9 * v.getNorm())
+            self.assertAlmostEqual(math.cos(dt), v.getY(), delta=3.0e-9 * v.getNorm())
             self.assertAlmostEqual(0.0, v.getZ(), delta=3.0e-9 * v.getNorm())
-            self.assertAlmostEqual(-FastMath.cos(dt), a.getX(), delta=4.0e-8 * a.getNorm())
-            self.assertAlmostEqual(-FastMath.sin(dt), a.getY(), delta=4.0e-8 * a.getNorm())
+            self.assertAlmostEqual(-math.cos(dt), a.getX(), delta=4.0e-8 * a.getNorm())
+            self.assertAlmostEqual(-math.sin(dt), a.getY(), delta=4.0e-8 * a.getNorm())
             self.assertAlmostEqual(0.0, a.getZ(), delta=4.0e-8 * a.getNorm())
             dt += 0.01
 

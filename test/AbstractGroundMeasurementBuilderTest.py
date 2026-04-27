@@ -2,15 +2,14 @@
 # Not a unittest.TestCase itself — concrete subclasses mix this in with TestCase.
 
 import ctypes
+import math
 from jpype.types import JLong
 import sys
-import math
 
 import orekit_jpype as orekit
 orekit.initVM()
 
 from org.hipparchus.random import Well19937a
-from org.hipparchus.util import FastMath
 from org.orekit.estimation.measurements.generation import (
     EventBasedScheduler, Generator, GatheringSubscriber, SignSemantic,
 )
@@ -49,7 +48,7 @@ class AbstractGroundMeasurementBuilderTestBase:
             generator.getPropagator(satellite),
             EstimationTestUtils.getElevationDetector(
                 self.context.stations.get(0).getBaseFrame(),
-                FastMath.toRadians(5.0)
+                math.radians(5.0)
             ).withHandler(ContinueOnEvent()),
             SignSemantic.FEASIBLE_MEASUREMENT_WHEN_POSITIVE
         ))
@@ -83,7 +82,6 @@ class AbstractGroundMeasurementBuilderTestBase:
                     self.assertTrue(previous.durationFrom(date) >= 0.999999 * step)
             previous = date
 
-            from org.orekit.propagation import SpacecraftState
             state = propagator.propagate(date)
             e = (measurement.getObservedMeasurement()
                  .estimateWithoutDerivatives([state])

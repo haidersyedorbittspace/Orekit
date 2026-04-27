@@ -1,7 +1,7 @@
 """Python translation of org.orekit.attitudes.YawSteeringTest by Codex."""
 
-import math
 import unittest
+import math
 
 from orekit_jpype import initVM
 initVM()
@@ -9,7 +9,7 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
 from org.hipparchus.geometry.euclidean.threed import Rotation, RotationConvention, Vector3D
-from org.hipparchus.util import Binary64Field, FastMath
+from org.hipparchus.util import Binary64Field
 from org.orekit.attitudes import NadirPointing, YawSteering
 from org.orekit.bodies import CelestialBodyFactory, OneAxisEllipsoid
 from org.orekit.frames import FramesFactory
@@ -22,7 +22,6 @@ from org.orekit.utils import (
     CartesianDerivativesFilter,
     PVCoordinates,
     IERSConventions,
-    TimeStampedPVCoordinates,
     TimeStampedPVCoordinatesHermiteInterpolator,
 )
 
@@ -35,7 +34,7 @@ class YawSteeringTest(unittest.TestCase):
         self.itrf = FramesFactory.getITRF(IERSConventions.IERS_2010, True)
         self.circ_orbit = CircularOrbit(
             7178000.0, 0.5e-4, -0.5e-4,
-            FastMath.toRadians(50.0), FastMath.toRadians(270.0), FastMath.toRadians(5.300),
+            math.radians(50.0), math.radians(270.0), math.radians(5.300),
             PositionAngleType.MEAN, FramesFactory.getEME2000(), self.date, 3.9860047e14,
         )
         self.earth_shape = OneAxisEllipsoid(6378136.460, 1 / 298.257222101, self.itrf)
@@ -68,7 +67,7 @@ class YawSteeringTest(unittest.TestCase):
         sun_eme2000 = sun.getPosition(self.date, FramesFactory.getEME2000())
         sun_sat = rot_yaw.applyTo(sun_eme2000)
 
-        self.assertAlmostEqual(0.0, FastMath.sin(sun_sat.getAlpha()), delta=1.0e-7)
+        self.assertAlmostEqual(0.0, math.sin(sun_sat.getAlpha()), delta=1.0e-7)
 
     def test_compens_axis(self):
         nadir_law = NadirPointing(self.circ_orbit.getFrame(), self.earth_shape)
@@ -115,8 +114,8 @@ class YawSteeringTest(unittest.TestCase):
         law = YawSteering(self.circ_orbit.getFrame(), nadir_law, CelestialBodyFactory.getSun(), Vector3D.MINUS_I)
         orbit = KeplerianOrbit(
             7178000.0, 1.0e-4,
-            FastMath.toRadians(50.0), FastMath.toRadians(10.0),
-            FastMath.toRadians(20.0), FastMath.toRadians(30.0),
+            math.radians(50.0), math.radians(10.0),
+            math.radians(20.0), math.radians(30.0),
             PositionAngleType.MEAN,
             FramesFactory.getEME2000(),
             self.date.shiftedBy(-300.0),

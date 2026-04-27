@@ -1,18 +1,17 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.estimation.iod.IodLambertTest
 
-import math
 import sys
 import unittest
 
 import orekit_jpype as orekit
+import math
 orekit.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.errors import OrekitException, OrekitMessages
 from org.orekit.estimation.iod import IodLambert
 from org.orekit.frames import FramesFactory
@@ -122,13 +121,13 @@ class IodLambertTest(unittest.TestCase):
 
         k0 = lambert.estimate(teme, True, 0, p1, t1, p2, t2)
         self.assertAlmostEqual(6.08e-4, k0.getE(), delta=1.0e-6)
-        self.assertAlmostEqual(8.55, FastMath.toDegrees(k0.getI()), delta=0.01)
+        self.assertAlmostEqual(8.55, math.degrees(k0.getI()), delta=0.01)
         self.assertAlmostEqual(0.0, Vector3D.distance(p1, k0.getPosition(t1, teme)), delta=2.0e-8)
         self.assertAlmostEqual(0.0, Vector3D.distance(p2, k0.getPosition(t2, teme)), delta=2.0e-7)
 
         k1 = lambert.estimate(teme, True, 1, p1, t1, p3, t3)
         self.assertAlmostEqual(5.97e-4, k1.getE(), delta=1.0e-6)
-        self.assertAlmostEqual(8.55, FastMath.toDegrees(k1.getI()), delta=0.01)
+        self.assertAlmostEqual(8.55, math.degrees(k1.getI()), delta=0.01)
         self.assertAlmostEqual(0.0, Vector3D.distance(p1, k1.getPosition(t1, teme)), delta=1.4e-8)
         self.assertAlmostEqual(0.0, Vector3D.distance(p3, k1.getPosition(t3, teme)), delta=3.0e-7)
 

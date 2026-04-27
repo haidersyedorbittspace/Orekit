@@ -5,8 +5,8 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.hipparchus.complex import Complex, ComplexField
-from org.hipparchus.geometry.euclidean.threed import FieldVector3D, Vector3D
+from org.hipparchus.complex import ComplexField
+from org.hipparchus.geometry.euclidean.threed import FieldVector3D
 from org.orekit.time import AbsoluteDate
 from org.orekit.utils import PVCoordinates, TimeStampedFieldPVCoordinates, TimeStampedPVCoordinates
 

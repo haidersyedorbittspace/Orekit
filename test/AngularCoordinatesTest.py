@@ -12,7 +12,6 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
 from org.hipparchus.analysis.differentiation import UnivariateDerivative2
-from org.hipparchus.exception import MathIllegalArgumentException
 from org.hipparchus.geometry.euclidean.threed import FieldRotation, Rotation, RotationConvention, Vector3D
 from org.hipparchus.ode import ODEState
 from org.hipparchus.ode.nonstiff import DormandPrince853Integrator

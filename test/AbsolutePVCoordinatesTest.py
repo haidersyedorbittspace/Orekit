@@ -8,7 +8,6 @@ initVM()
 from java.lang import System
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.analysis.differentiation import DerivativeStructure, UnivariateDerivative1, UnivariateDerivative2
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.errors import OrekitIllegalArgumentException
 from org.orekit.frames import Frame, FramesFactory, Transform

@@ -21,7 +21,7 @@ from org.orekit.propagation.events import AbstractDetector, EclipseDetector
 from org.orekit.propagation.events.handlers import StopOnDecreasing
 from org.orekit.propagation.numerical import NumericalPropagator
 from org.orekit.time import AbsoluteDate, TimeScalesFactory
-from org.orekit.utils import Constants, IERSConventions, PVCoordinates, TimeStampedPVCoordinates
+from org.orekit.utils import IERSConventions, PVCoordinates, TimeStampedPVCoordinates
 
 
 class EclipseDetectorTest(unittest.TestCase):

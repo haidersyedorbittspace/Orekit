@@ -10,7 +10,6 @@ from orekit_jpype.pyhelpers import setup_orekit_data
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
 from org.orekit.bodies import CR3BPFactory
-from org.orekit.errors import OrekitException
 from org.orekit.orbits import (HaloOrbit, LyapunovOrbit, LibrationOrbitFamily,
                                 RichardsonExpansion, CR3BPDifferentialCorrection,
                                 LibrationOrbitType)

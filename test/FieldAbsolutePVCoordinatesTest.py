@@ -6,13 +6,13 @@ from orekit_jpype import initVM
 initVM()
 
 from java.lang import System
-from org.hipparchus.geometry.euclidean.threed import FieldVector3D, Vector3D
+from org.hipparchus.geometry.euclidean.threed import FieldVector3D
 from org.hipparchus.util import Binary64Field
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 from org.orekit.errors import OrekitIllegalArgumentException
 from org.orekit.frames import Frame, FramesFactory, Transform
 from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
-from org.orekit.utils import FieldAbsolutePVCoordinates, FieldPVCoordinates, PVCoordinates
+from org.orekit.utils import FieldAbsolutePVCoordinates, FieldPVCoordinates
 
 
 def _velocity_of(pv):

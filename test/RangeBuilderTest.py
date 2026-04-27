@@ -8,7 +8,6 @@ from org.hipparchus.linear import MatrixUtils
 from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator
 from org.orekit.estimation.measurements.generation import RangeBuilder
 from org.orekit.estimation.measurements.modifiers import Bias
-from org.orekit.utils import Constants
 
 sys.path.insert(0, '.')
 from AbstractGroundMeasurementBuilderTest import AbstractGroundMeasurementBuilderTestBase

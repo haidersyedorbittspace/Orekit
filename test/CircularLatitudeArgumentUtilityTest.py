@@ -1,7 +1,6 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.orbits.CircularLatitudeArgumentUtilityTest
 
-import math
 import unittest
 
 from orekit_jpype import initVM

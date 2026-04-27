@@ -17,7 +17,7 @@ from org.orekit.frames import FramesFactory
 from org.orekit.models.earth import ReferenceEllipsoid
 from org.orekit.time import AbsoluteDate, DateTimeComponents, TimeScalesFactory
 from org.orekit.utils import (ConstantPVCoordinatesProvider, IERSConventions,
-                               PVCoordinates, TimeStampedPVCoordinates)
+                               PVCoordinates)
 
 
 class ConstantPVCoordinatesProviderTest(unittest.TestCase):

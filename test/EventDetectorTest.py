@@ -34,7 +34,7 @@ from org.orekit.orbits import KeplerianOrbit
 from org.orekit.utils import Constants
 from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.utils import PVCoordinates, IERSConventions
-from org.orekit.propagation.events.handlers import EventHandler, ContinueOnEvent
+from org.orekit.propagation.events.handlers import EventHandler
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.propagation.events import EventDetector
 from org.orekit.propagation.events.intervals import AdaptableInterval
@@ -53,7 +53,7 @@ logging.basicConfig(level=logging.DEBUG)
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
 setup_orekit_curdir("resources")
-from jpype import JImplements, JOverride, JFloat, JDouble
+from jpype import JImplements, JOverride
 
 @JImplements(EventHandler)
 class MyEventCounter():

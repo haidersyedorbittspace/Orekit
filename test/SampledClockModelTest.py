@@ -1,6 +1,7 @@
 """Python translation of org.orekit.time.SampledClockModelTest by Codex."""
 
 import unittest
+import math
 
 from orekit_jpype import initVM
 initVM()
@@ -10,7 +11,7 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 from java.util import ArrayList
 from jpype import JArray, JDouble
 from org.hipparchus.analysis.polynomials import PolynomialFunction
-from org.hipparchus.util import Binary64Field, FastMath
+from org.hipparchus.util import Binary64Field
 from org.orekit.time import AbsoluteDate, ClockOffset, FieldAbsoluteDate, SampledClockModel, TimeScalesFactory
 
 
@@ -21,10 +22,10 @@ class SampledClockModelTest(unittest.TestCase):
 
     def test_cubic_no_rate(self):
         c = PolynomialFunction(JArray(JDouble)([
-            FastMath.scalb(1.0, -6),
-            FastMath.scalb(1.0, -7),
-            FastMath.scalb(1.0, -8),
-            FastMath.scalb(1.0, -9),
+            math.ldexp(1.0, -6),
+            math.ldexp(1.0, -7),
+            math.ldexp(1.0, -8),
+            math.ldexp(1.0, -9),
         ]))
         c_dot = c.polynomialDerivative()
         c_dot_dot = c_dot.polynomialDerivative()
@@ -33,7 +34,7 @@ class SampledClockModelTest(unittest.TestCase):
         dt = 0.0
         while dt < 10:
             sample.add(ClockOffset(t0.shiftedBy(dt), c.value(dt), float('nan'), float('nan')))
-            dt += FastMath.scalb(1, -4)
+            dt += math.ldexp(1, -4)
         clock_model = SampledClockModel(sample, 4)
         dt = 0.02
         while dt < 0.98:
@@ -51,10 +52,10 @@ class SampledClockModelTest(unittest.TestCase):
 
     def test_cubic_no_acceleration(self):
         c = PolynomialFunction(JArray(JDouble)([
-            FastMath.scalb(1.0, -6),
-            FastMath.scalb(1.0, -7),
-            FastMath.scalb(1.0, -8),
-            FastMath.scalb(1.0, -9),
+            math.ldexp(1.0, -6),
+            math.ldexp(1.0, -7),
+            math.ldexp(1.0, -8),
+            math.ldexp(1.0, -9),
         ]))
         c_dot = c.polynomialDerivative()
         c_dot_dot = c_dot.polynomialDerivative()
@@ -63,7 +64,7 @@ class SampledClockModelTest(unittest.TestCase):
         dt = 0.0
         while dt < 10:
             sample.add(ClockOffset(t0.shiftedBy(dt), c.value(dt), c_dot.value(dt), float('nan')))
-            dt += FastMath.scalb(1, -4)
+            dt += math.ldexp(1, -4)
         clock_model = SampledClockModel(sample, 2)
         dt = 0.02
         while dt < 0.98:
@@ -79,10 +80,10 @@ class SampledClockModelTest(unittest.TestCase):
 
     def _do_test_cubic_no_rate(self, field):
         c = PolynomialFunction(JArray(JDouble)([
-            FastMath.scalb(1.0, -6),
-            FastMath.scalb(1.0, -7),
-            FastMath.scalb(1.0, -8),
-            FastMath.scalb(1.0, -9),
+            math.ldexp(1.0, -6),
+            math.ldexp(1.0, -7),
+            math.ldexp(1.0, -8),
+            math.ldexp(1.0, -9),
         ]))
         c_dot = c.polynomialDerivative()
         c_dot_dot = c_dot.polynomialDerivative()
@@ -92,7 +93,7 @@ class SampledClockModelTest(unittest.TestCase):
         dt = 0.0
         while dt < 10:
             sample.add(ClockOffset(t0.shiftedBy(dt), c.value(dt), float('nan'), float('nan')))
-            dt += FastMath.scalb(1, -4)
+            dt += math.ldexp(1, -4)
         clock_model = SampledClockModel(sample, 4)
         dt = 0.02
         while dt < 0.98:
@@ -109,10 +110,10 @@ class SampledClockModelTest(unittest.TestCase):
 
     def _do_test_cubic_no_acceleration(self, field):
         c = PolynomialFunction(JArray(JDouble)([
-            FastMath.scalb(1.0, -6),
-            FastMath.scalb(1.0, -7),
-            FastMath.scalb(1.0, -8),
-            FastMath.scalb(1.0, -9),
+            math.ldexp(1.0, -6),
+            math.ldexp(1.0, -7),
+            math.ldexp(1.0, -8),
+            math.ldexp(1.0, -9),
         ]))
         c_dot = c.polynomialDerivative()
         c_dot_dot = c_dot.polynomialDerivative()
@@ -122,7 +123,7 @@ class SampledClockModelTest(unittest.TestCase):
         dt = 0.0
         while dt < 10:
             sample.add(ClockOffset(t0.shiftedBy(dt), c.value(dt), c_dot.value(dt), float('nan')))
-            dt += FastMath.scalb(1, -4)
+            dt += math.ldexp(1, -4)
         clock_model = SampledClockModel(sample, 2)
         dt = 0.02
         while dt < 0.98:

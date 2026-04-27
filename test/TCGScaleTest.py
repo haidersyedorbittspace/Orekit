@@ -1,7 +1,6 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.time.TCGScaleTest
 
-import math
 import sys
 import unittest
 
@@ -15,7 +14,7 @@ setup_orekit_curdir("resources/regular-data")
 
 from org.orekit.frames import ITRFVersion
 from org.orekit.time import (TimeScalesFactory, AbsoluteDate, DateComponents,
-                              TimeComponents, DateTimeComponents, TimeOffset)
+                              TimeComponents, TimeOffset)
 from org.orekit.utils import Constants, IERSConventions
 
 sys.path.insert(0, '.')

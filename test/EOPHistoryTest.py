@@ -9,9 +9,9 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.util import Binary64, Binary64Field
-from org.orekit.errors import OrekitException, OrekitMessages
-from org.orekit.frames import FramesFactory, EOPHistory
+from org.hipparchus.util import Binary64Field
+from org.orekit.errors import OrekitMessages
+from org.orekit.frames import FramesFactory
 from org.orekit.time import AbsoluteDate, FieldAbsoluteDate, TimeScalesFactory
 from org.orekit.utils import Constants, IERSConventions
 

@@ -16,8 +16,7 @@ from org.orekit.estimation.measurements import BistaticRange
 from org.orekit.estimation.measurements.modifiers import BistaticRangeTroposphericDelayModifier
 from org.orekit.models.earth.troposphere import ModifiedSaastamoinenModel
 from org.orekit.orbits import OrbitType, PositionAngleType
-from org.orekit.time import AbsoluteDate
-from org.orekit.utils import Constants, Differentiation, ParameterDriver, ParameterFunction
+from org.orekit.utils import Constants, Differentiation, ParameterFunction
 
 sys.path.insert(0, '.')
 from EstimationTestUtils import EstimationTestUtils

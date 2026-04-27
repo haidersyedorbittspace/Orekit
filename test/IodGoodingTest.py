@@ -13,10 +13,9 @@ setup_orekit_curdir("resources/regular-data")
 
 from jpype import JArray, JDouble
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
 from org.orekit.estimation.iod import IodGooding
-from org.orekit.estimation.measurements import AngularAzEl, AngularRaDec, GroundStation, ObservableSatellite
+from org.orekit.estimation.measurements import AngularRaDec, GroundStation, ObservableSatellite
 from org.orekit.frames import FramesFactory, TopocentricFrame
 from org.orekit.orbits import KeplerianOrbit, OrbitType, PositionAngleType
 from org.orekit.time import AbsoluteDate, Month, TimeScalesFactory

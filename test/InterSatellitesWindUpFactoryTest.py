@@ -4,7 +4,7 @@ from orekit_jpype import initVM
 initVM()
 
 from org.orekit.estimation.measurements.gnss import (
-    Dipole, InterSatellitesWindUp, InterSatellitesWindUpFactory)
+    Dipole, InterSatellitesWindUpFactory)
 from org.orekit.gnss import SatelliteSystem
 
 

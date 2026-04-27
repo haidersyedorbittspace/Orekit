@@ -1,4 +1,3 @@
-import math
 import unittest
 from orekit_jpype import initVM
 initVM()

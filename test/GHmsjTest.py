@@ -11,7 +11,6 @@ setup_orekit_curdir("resources/regular-data")
 
 from org.hipparchus.complex import Complex
 from org.hipparchus.random import MersenneTwister
-from org.hipparchus.util import FastMath
 from org.orekit.propagation.semianalytical.dsst.utilities import GHmsjPolynomials
 
 EPS = 1e-10

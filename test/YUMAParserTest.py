@@ -11,7 +11,6 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/gnss")
 
 from org.orekit.gnss import YUMAParser, SatelliteSystem
-from org.orekit.errors import OrekitException
 from org.orekit.time import GNSSDate
 from java.io import FileInputStream
 

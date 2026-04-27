@@ -14,7 +14,6 @@ setup_orekit_curdir("resources")
 from jpype import JArray, JDouble, JImplements, JOverride
 from org.hipparchus.stat.descriptive import StreamingStatistics
 from org.hipparchus.stat.descriptive.rank import Median
-from org.hipparchus.util import FastMath
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
 from org.orekit.estimation.measurements import AbstractMeasurement, AngularRaDec, GroundStation, ObservableSatellite
@@ -23,7 +22,7 @@ from org.orekit.frames import FramesFactory, ITRFVersion, TopocentricFrame
 from org.orekit.orbits import CartesianOrbit, OrbitType, PositionAngleType
 from org.orekit.propagation import SpacecraftState
 from org.orekit.time import AbsoluteDate, DateComponents, TimeScalesFactory
-from org.orekit.utils import Constants, Differentiation, IERSConventions, ParameterDriver, ParameterFunction, PVCoordinates
+from org.orekit.utils import Constants, Differentiation, IERSConventions, ParameterFunction, PVCoordinates
 
 sys.path.insert(0, '.')
 from EstimationTestUtils import EstimationTestUtils
@@ -221,8 +220,8 @@ class AngularRaDecTest(unittest.TestCase):
             transform = frame.getStaticTransformTo(orbit.getFrame(), epoch)
             transformed_los = transform.transformVector(Vector3D(more_ra_dec[0], more_ra_dec[1]))
             ra_dec_list.append([
-                FastMath.toDegrees(transformed_los.getAlpha()),
-                FastMath.toDegrees(transformed_los.getDelta())
+                math.degrees(transformed_los.getAlpha()),
+                math.degrees(transformed_los.getDelta())
             ])
 
         tol_angle_deg = 1e-2 / 3600.0  # 0.01 arcsecond

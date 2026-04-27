@@ -5,6 +5,7 @@ Tests the compareTo default method of interface ComparableMeasurement (issue #53
 import unittest
 
 import orekit_jpype
+import math
 orekit_jpype.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
@@ -12,10 +13,9 @@ setup_orekit_curdir("resources")
 
 from jpype import JArray, JDouble, JImplements, JOverride
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
 from org.orekit.estimation.measurements import (
-    AngularAzEl, ComparableMeasurement, GroundStation, ObservableSatellite, PV, Range
+    AngularAzEl, GroundStation, ObservableSatellite, PV, Range
 )
 from org.orekit.frames import FramesFactory, TopocentricFrame
 from org.orekit.time import AbsoluteDate
@@ -54,7 +54,7 @@ class ComparableMeasurementTest(unittest.TestCase):
                                  FramesFactory.getITRF(IERSConventions.IERS_2010, False))
         station_frame = TopocentricFrame(
             earth,
-            GeodeticPoint(FastMath.toRadians(45.0), FastMath.toRadians(0.0), 0.0),
+            GeodeticPoint(math.radians(45.0), math.radians(0.0), 0.0),
             "station")
         station = GroundStation(station_frame)
         date = AbsoluteDate.J2000_EPOCH

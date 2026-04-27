@@ -2,11 +2,11 @@ import sys
 import unittest
 
 import orekit_jpype as orekit
+import math
 orekit.initVM()
 
 from org.hipparchus.linear import MatrixUtils
 from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator
-from org.hipparchus.util import FastMath
 from org.orekit.estimation.measurements.generation import (
     AngularAzElBuilder, MultiplexedMeasurementBuilder, RangeBuilder,
 )
@@ -44,8 +44,8 @@ class MultiplexedMeasurementBuilderTest(AbstractGroundMeasurementBuilderTestBase
             ["rBias", "aBias", "eBias"],
             [RANGE_BIAS, AZEL_BIAS, AZEL_BIAS],
             [1.0, 1.0, 1.0],
-            [float('-inf'), -FastMath.PI, -0.5 * FastMath.PI],
-            [float('inf'),  +FastMath.PI, +0.5 * FastMath.PI]
+            [float('-inf'), -math.pi, -0.5 * math.pi],
+            [float('inf'),  +math.pi, +0.5 * math.pi]
         ))
         return mb
 

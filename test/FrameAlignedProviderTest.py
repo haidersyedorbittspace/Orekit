@@ -12,14 +12,14 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 from org.hipparchus.analysis.differentiation import GradientField
 from org.hipparchus.complex import ComplexField
 from org.hipparchus.geometry.euclidean.threed import Rotation, RotationConvention, Vector3D
-from org.hipparchus.util import Binary64, Binary64Field
+from org.hipparchus.util import Binary64
 from org.orekit.attitudes import Attitude, FrameAlignedProvider
 from org.orekit.frames import Frame, FramesFactory, Transform
 from org.orekit.orbits import FieldCartesianOrbit, KeplerianOrbit, PositionAngleType
 from org.orekit.propagation import FieldSpacecraftState, SpacecraftState
 from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.time import AbsoluteDate, DateComponents, FieldAbsoluteDate, TimeComponents, TimeScalesFactory
-from org.orekit.utils import AngularCoordinates, FieldPVCoordinates, PVCoordinates
+from org.orekit.utils import AngularCoordinates, FieldPVCoordinates
 
 
 class FrameAlignedProviderTest(unittest.TestCase):

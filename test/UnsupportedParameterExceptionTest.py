@@ -9,7 +9,7 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.errors import OrekitException, UnsupportedParameterException
+from org.orekit.errors import UnsupportedParameterException
 from org.orekit.time import AbsoluteDate
 from org.orekit.utils import Constants, ParameterDriver
 

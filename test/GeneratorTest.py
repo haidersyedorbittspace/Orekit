@@ -2,9 +2,9 @@ import sys
 import unittest
 
 import orekit_jpype as orekit
+import math
 orekit.initVM()
 
-from org.hipparchus.util import FastMath
 from org.orekit.estimation.measurements import AngularAzEl, ObservableSatellite, Range
 from org.orekit.estimation.measurements.generation import (
     AngularAzElBuilder, EventBasedScheduler, Generator, GatheringSubscriber,
@@ -24,10 +24,10 @@ class GeneratorTest(unittest.TestCase):
     def test_issue557(self):
         detector = EstimationTestUtils.getElevationDetector(
             self.context.stations.get(0).getBaseFrame(),
-            FastMath.toRadians(0.0)
+            math.radians(0.0)
         )
 
-        az_el_error = [FastMath.toRadians(0.015), FastMath.toRadians(0.015)]
+        az_el_error = [math.radians(0.015), math.radians(0.015)]
         baseweight = [1.0, 1.0]
         range_sigma = 40.0
         range_bw = 1.0

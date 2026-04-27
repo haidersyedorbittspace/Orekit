@@ -39,7 +39,6 @@ from org.orekit.orbits import FieldKeplerianOrbit
 from org.orekit.orbits import PositionAngleType
 from org.orekit.utils import Constants
 from org.orekit.propagation.events.handlers import FieldStopOnDecreasing
-from org.orekit.propagation.events.handlers import FieldEventHandler
 from org.hipparchus.ode.events import Action
 
 

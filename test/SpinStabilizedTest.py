@@ -30,13 +30,12 @@ import unittest
 import orekit_jpype
 orekit_jpype.initVM()
 
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
+from org.orekit.data import DataContext, DirectoryCrawler
 from java.io import File
 
 from org.hipparchus.geometry.euclidean.threed import Rotation
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.hipparchus.util import Binary64Field
-from org.hipparchus.util import FastMath
 
 from org.orekit.bodies import CelestialBodyFactory
 
@@ -53,7 +52,6 @@ from org.orekit.time import TimeComponents
 from org.orekit.time import TimeScalesFactory
 from org.orekit.utils import AngularCoordinates
 from org.orekit.utils import PVCoordinates
-from org.orekit.utils import PVCoordinatesProvider
 from org.orekit.attitudes import CelestialBodyPointed, SpinStabilized, FrameAlignedProvider
 
 
@@ -94,7 +92,7 @@ class SpinStabilizedTest(unittest.TestCase):
         xDirection = attitude.getRotation().applyInverseTo(Vector3D.PLUS_I)
         sunpos = sun.getPVCoordinates(date, FramesFactory.getEME2000()).getPosition()
         angle = Vector3D.angle(xDirection, sunpos)
-        self.assertAlmostEqual(FastMath.atan(1.0 / 5000.0), angle, delta=2.0e-15)
+        self.assertAlmostEqual(math.atan(1.0 / 5000.0), angle, delta=2.0e-15)
         self.assertAlmostEqual(rate, attitude.getSpin().getNorm(), delta=1.0e-6)
         self.assertEqual(cbp.hashCode(), bbq.getUnderlyingAttitudeProvider().hashCode()) # The wrapped object seems to  thus hash is used
 
@@ -109,9 +107,9 @@ class SpinStabilizedTest(unittest.TestCase):
 
         law = SpinStabilized(FrameAlignedProvider(Rotation.IDENTITY), date, Vector3D.PLUS_K, rate)
 
-        orbit = KeplerianOrbit(7178000.0, 1.e-4, FastMath.toRadians(50.),
-                              FastMath.toRadians(10.), FastMath.toRadians(20.),
-                              FastMath.toRadians(30.), PositionAngleType.MEAN,
+        orbit = KeplerianOrbit(7178000.0, 1.e-4, math.radians(50.),
+                              math.radians(10.), math.radians(20.),
+                              math.radians(30.), PositionAngleType.MEAN,
                               FramesFactory.getEME2000(), date, 3.986004415e14)
 
         propagator = KeplerianPropagator(orbit, law)
@@ -140,9 +138,9 @@ class SpinStabilizedTest(unittest.TestCase):
         rP = sPlus.getAttitude().getRotation()
         reference = AngularCoordinates.estimateRate(rM, rP, 2 * h)
 
-        self.assertAlmostEqual(2 * FastMath.PI / reference.getNorm(), 2 * FastMath.PI / spin0.getNorm(), delta=0.05)
-        self.assertAlmostEqual(0.0, FastMath.toDegrees(Vector3D.angle(reference, spin0)), delta=1.0e-10)
-        self.assertAlmostEqual(0.0, FastMath.toDegrees(Vector3D.angle(Vector3D.PLUS_K, spin0)), delta=1.0e-10)
+        self.assertAlmostEqual(2 * math.pi / reference.getNorm(), 2 * math.pi / spin0.getNorm(), delta=0.05)
+        self.assertAlmostEqual(0.0, math.degrees(Vector3D.angle(reference, spin0)), delta=1.0e-10)
+        self.assertAlmostEqual(0.0, math.degrees(Vector3D.angle(Vector3D.PLUS_K, spin0)), delta=1.0e-10)
 
     def checkField(self, field, provider, orbit, date, frame):
         attitudeD = provider.getAttitude(orbit, date, frame)

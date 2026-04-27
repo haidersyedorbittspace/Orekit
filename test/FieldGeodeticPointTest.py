@@ -1,6 +1,7 @@
 """Python translation of org.orekit.bodies.FieldGeodeticPointTest by Codex."""
 
 import unittest
+import math
 
 from orekit_jpype import initVM
 initVM()
@@ -15,23 +16,23 @@ class FieldGeodeticPointTest(unittest.TestCase):
 
     def test_geodetic_point_angle_normalization(self):
         point = FieldGeodeticPoint(
-            Binary64(FastMath.toRadians(135)),
-            Binary64(FastMath.toRadians(90 - 360)),
+            Binary64(math.radians(135)),
+            Binary64(math.radians(90 - 360)),
             Binary64(0),
         )
 
-        self.assertAlmostEqual(FastMath.toRadians(45), point.getLatitude().getReal(), delta=1.0e-15)
-        self.assertAlmostEqual(FastMath.toRadians(-90), point.getLongitude().getReal(), delta=1.0e-15)
+        self.assertAlmostEqual(math.radians(45), point.getLatitude().getReal(), delta=1.0e-15)
+        self.assertAlmostEqual(math.radians(-90), point.getLongitude().getReal(), delta=1.0e-15)
 
         self.assertAlmostEqual(0.0, Vector3D.distance(point.getEast().toVector3D(), Vector3D.PLUS_I), delta=1.0e-15)
-        self.assertAlmostEqual(0.0, Vector3D.distance(point.getNorth().toVector3D(), Vector3D(0.50 * FastMath.PI, 0.25 * FastMath.PI)), delta=1.0e-15)
+        self.assertAlmostEqual(0.0, Vector3D.distance(point.getNorth().toVector3D(), Vector3D(0.50 * math.pi, 0.25 * math.pi)), delta=1.0e-15)
         self.assertAlmostEqual(0.0, Vector3D.distance(point.getWest().toVector3D(), Vector3D.MINUS_I), delta=1.0e-15)
-        self.assertAlmostEqual(0.0, Vector3D.distance(point.getSouth().toVector3D(), Vector3D(-0.50 * FastMath.PI, -0.25 * FastMath.PI)), delta=1.0e-15)
-        self.assertAlmostEqual(0.0, Vector3D.distance(point.getZenith().toVector3D(), Vector3D(-0.50 * FastMath.PI, 0.25 * FastMath.PI)), delta=1.0e-15)
-        self.assertAlmostEqual(0.0, Vector3D.distance(point.getNadir().toVector3D(), Vector3D(0.50 * FastMath.PI, -0.25 * FastMath.PI)), delta=1.0e-15)
+        self.assertAlmostEqual(0.0, Vector3D.distance(point.getSouth().toVector3D(), Vector3D(-0.50 * math.pi, -0.25 * math.pi)), delta=1.0e-15)
+        self.assertAlmostEqual(0.0, Vector3D.distance(point.getZenith().toVector3D(), Vector3D(-0.50 * math.pi, 0.25 * math.pi)), delta=1.0e-15)
+        self.assertAlmostEqual(0.0, Vector3D.distance(point.getNadir().toVector3D(), Vector3D(0.50 * math.pi, -0.25 * math.pi)), delta=1.0e-15)
 
     def test_geodetic_point(self):
-        pi = FastMath.PI
+        pi = math.pi
         points = [
             [pi / 6, pi / 6, pi / 6, pi / 6],
             [4 * pi / 6, 4 * pi / 6, pi / 3, -pi / 3],
@@ -49,8 +50,8 @@ class FieldGeodeticPointTest(unittest.TestCase):
             self.assertAlmostEqual(0.0, gp.getEast().crossProduct(gp.getSouth()).distance(gp.getNadir()).getReal(), delta=1.0e-15)
             self.assertAlmostEqual(0.0, gp.getZenith().crossProduct(gp.getSouth()).distance(gp.getEast()).getReal(), delta=1.0e-15)
             self.assertAlmostEqual(0.0, gp.getNadir().crossProduct(gp.getWest()).distance(gp.getNorth()).getReal(), delta=1.0e-15)
-            self.assertAlmostEqual(point[2], gp.getLatitude().getReal(), delta=5 * FastMath.ulp(point[2]))
-            self.assertAlmostEqual(point[3], gp.getLongitude().getReal(), delta=5 * FastMath.ulp(point[3]))
+            self.assertAlmostEqual(point[2], gp.getLatitude().getReal(), delta=5 * math.ulp(point[2]))
+            self.assertAlmostEqual(point[3], gp.getLongitude().getReal(), delta=5 * math.ulp(point[3]))
 
     def test_equals(self):
         point = FieldGeodeticPoint(Binary64(1), Binary64(2), Binary64(3))
@@ -65,8 +66,8 @@ class FieldGeodeticPointTest(unittest.TestCase):
 
     def test_to_string(self):
         point = FieldGeodeticPoint(
-            Binary64(FastMath.toRadians(30)),
-            Binary64(FastMath.toRadians(60)),
+            Binary64(math.radians(30)),
+            Binary64(math.radians(60)),
             Binary64(90),
         )
         self.assertEqual("{lat: 30 deg, lon: 60 deg, alt: 90}", point.toString())

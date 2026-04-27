@@ -4,13 +4,13 @@ Translated from Java LatitudeExtremumDetectorTest.java
 import unittest
 
 import orekit_jpype
+import math
 orekit_jpype.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import OneAxisEllipsoid
 from org.orekit.frames import FramesFactory
 from org.orekit.orbits import EquinoctialOrbit
@@ -65,9 +65,9 @@ class LatitudeExtremumDetectorTest(unittest.TestCase):
             latitude = earth.transform(state.getPosition(earth.getBodyFrame()),
                                        earth.getBodyFrame(), None).getLatitude()
             if e.isIncreasing():
-                self.assertAlmostEqual(-81.863, FastMath.toDegrees(latitude), delta=0.001)
+                self.assertAlmostEqual(-81.863, math.degrees(latitude), delta=0.001)
             else:
-                self.assertAlmostEqual(+81.863, FastMath.toDegrees(latitude), delta=0.001)
+                self.assertAlmostEqual(+81.863, math.degrees(latitude), delta=0.001)
 
         self.assertEqual(29, logger.getLoggedEvents().size())
 

@@ -9,7 +9,7 @@ setup_orekit_curdir("resources")
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.hipparchus.util import MathUtils
 from org.orekit.frames import FramesFactory
-from org.orekit.orbits import (CartesianOrbit, EquinoctialOrbit, KeplerianOrbit,
+from org.orekit.orbits import (CartesianOrbit, KeplerianOrbit,
                                 OrbitType, PositionAngleType)
 from org.orekit.time import AbsoluteDate, TimeScalesFactory
 from org.orekit.utils import Constants, PVCoordinates

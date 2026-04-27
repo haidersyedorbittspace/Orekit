@@ -3,7 +3,6 @@
 
 import unittest
 
-import jpype
 
 from orekit_jpype import initVM
 initVM()

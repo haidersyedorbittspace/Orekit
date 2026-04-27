@@ -14,7 +14,7 @@ from org.orekit.attitudes import NadirPointing, YawCompensation
 from org.orekit.bodies import OneAxisEllipsoid
 from org.orekit.frames import FramesFactory, Transform
 from org.orekit.orbits import CircularOrbit, KeplerianOrbit, PositionAngleType
-from org.orekit.propagation import FieldSpacecraftState, Propagator, SpacecraftState
+from org.orekit.propagation import FieldSpacecraftState, SpacecraftState
 from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.time import AbsoluteDate, DateComponents, FieldAbsoluteDate, TimeComponents, TimeScalesFactory
 from org.orekit.utils import (

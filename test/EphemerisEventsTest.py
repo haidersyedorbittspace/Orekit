@@ -22,7 +22,7 @@ original copyright:
 
 """
 import unittest
-import jpype
+import math
 from jpype import JImplements, JOverride
 
 from orekit_jpype import initVM
@@ -34,15 +34,13 @@ setup_orekit_curdir("resources")
 
 from org.orekit.propagation.analytical import EcksteinHechlerPropagator, Ephemeris
 from org.hipparchus.ode.events import Action
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import CelestialBodyFactory, OneAxisEllipsoid
-from org.orekit.errors import OrekitException
-from org.orekit.frames import Frame, FramesFactory
-from org.orekit.orbits import KeplerianOrbit, Orbit, OrbitType, PositionAngleType
-from org.orekit.propagation import BoundedPropagator, Propagator, SpacecraftState, SpacecraftStateInterpolator
-from org.orekit.propagation.events import EclipseDetector, EventDetector
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import KeplerianOrbit, OrbitType, PositionAngleType
+from org.orekit.propagation import SpacecraftState, SpacecraftStateInterpolator
+from org.orekit.propagation.events import EclipseDetector
 from org.orekit.propagation.events.handlers import EventHandler
-from org.orekit.time import AbsoluteDate, DateComponents, TimeComponents, TimeInterpolator, TimeScalesFactory
+from org.orekit.time import AbsoluteDate, DateComponents, TimeComponents, TimeScalesFactory
 from org.orekit.utils import IERSConventions
 from java.util import ArrayList
 
@@ -97,7 +95,7 @@ class EphemerisEventsTest(unittest.TestCase):
         e = 0.5e-4
         i = 1.7105407051081795
         omega = 1.9674147913622104
-        OMEGA = FastMath.toRadians(261)
+        OMEGA = math.radians(261)
         lv = 0
         mu  = 3.9860047e14
         ae  = 6.378137e6

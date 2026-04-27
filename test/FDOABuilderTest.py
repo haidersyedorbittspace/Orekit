@@ -1,4 +1,5 @@
 import ctypes
+import math
 from jpype.types import JLong
 import sys
 import unittest
@@ -8,7 +9,6 @@ orekit.initVM()
 
 from org.hipparchus.linear import MatrixUtils
 from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator, Well19937a
-from org.hipparchus.util import FastMath
 from org.orekit.estimation.measurements.generation import (
     EventBasedScheduler, FDOABuilder, Generator, GatheringSubscriber, SignSemantic,
 )
@@ -60,8 +60,8 @@ class FDOABuilderTest(unittest.TestCase):
             FixedStepSelector(step, TimeScalesFactory.getUTC()),
             generator.getPropagator(satellite),
             BooleanDetector.andCombine(
-                EstimationTestUtils.getElevationDetector(emitter.getBaseFrame(),  FastMath.toRadians(5.0)),
-                EstimationTestUtils.getElevationDetector(receiver.getBaseFrame(), FastMath.toRadians(5.0))
+                EstimationTestUtils.getElevationDetector(emitter.getBaseFrame(),  math.radians(5.0)),
+                EstimationTestUtils.getElevationDetector(receiver.getBaseFrame(), math.radians(5.0))
             ),
             SignSemantic.FEASIBLE_MEASUREMENT_WHEN_POSITIVE
         ))

@@ -4,6 +4,7 @@
 import unittest
 
 import orekit_jpype as orekit
+import math
 orekit.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
@@ -12,7 +13,7 @@ setup_orekit_curdir("resources/regular-data")
 from jpype import JLong
 from org.hipparchus.analysis.differentiation import Gradient
 from org.hipparchus.random import UniformRandomGenerator, Well1024a
-from org.hipparchus.util import FastMath, Precision
+from org.hipparchus.util import Precision
 from org.orekit.propagation.semianalytical.dsst.utilities import JacobiPolynomials
 
 EPS_VALUE = 1.0e-20
@@ -34,7 +35,7 @@ class JacobiPolynomialsTest(unittest.TestCase):
         max_ecc_pow = 4
 
         gen = UniformRandomGenerator(Well1024a(JLong(0x366a26b94e520f41)))
-        sqrt3 = FastMath.sqrt(3.0)
+        sqrt3 = math.sqrt(3.0)
 
         n_test = 0
         for m in range(1, max_m + 1):

@@ -30,6 +30,7 @@ orekit_jpype.initVM()
 
 import sys
 import unittest
+import math
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
@@ -38,7 +39,6 @@ setup_orekit_curdir("resources")
 from org.orekit.propagation.events import EventsLogger
 from org.orekit.propagation.events import NodeDetector
 from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
-from org.hipparchus.util import FastMath
 from org.orekit.frames import FramesFactory
 from org.orekit.orbits import KeplerianOrbit
 from org.orekit.orbits import PositionAngleType
@@ -58,7 +58,7 @@ class NodeDetectorTest(unittest.TestCase):
         # Floats are needed to be specific in the orekit interface
         a = 800000.0 + Constants.WGS84_EARTH_EQUATORIAL_RADIUS
         e = 0.0001
-        i = FastMath.toRadians(98.0)
+        i = math.radians(98.0)
         w = -90.0
         raan = 0.0
         v = 0.0

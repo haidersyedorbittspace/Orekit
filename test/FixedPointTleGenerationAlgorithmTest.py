@@ -22,7 +22,6 @@ original copyright:
 
 """
 import unittest
-import jpype
 
 from orekit_jpype import initVM
 initVM()
@@ -31,15 +30,12 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 # all orekit imports needs to come after the JVM is initialized
-from org.hipparchus import CalculusFieldElement, Field
-from org.hipparchus.analysis.differentiation import DSFactory, DerivativeStructure
-from org.hipparchus.util import Binary64Field, FastMath
-from org.orekit.frames import Frame, FramesFactory
-from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit
-from org.orekit.propagation import FieldPropagator, FieldSpacecraftState, Propagator, SpacecraftState
+from org.hipparchus.analysis.differentiation import DSFactory
+from org.hipparchus.util import Binary64Field
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CartesianOrbit
+from org.orekit.propagation import SpacecraftState
 from org.orekit.propagation.analytical.tle import FieldTLE, FieldTLEPropagator, TLE, TLEPropagator
-from org.orekit.time import AbsoluteDate
-from org.orekit.utils import TimeStampedFieldPVCoordinates, TimeStampedPVCoordinates
 from org.orekit.propagation.analytical.tle.generation import FixedPointTleGenerationAlgorithm
 import math
 import unittest

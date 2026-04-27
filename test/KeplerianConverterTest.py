@@ -32,7 +32,6 @@ from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.time import AbsoluteDate
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.orbits import EquinoctialOrbit
-from org.orekit.orbits import Orbit
 from org.orekit.orbits import OrbitType
 from org.orekit.orbits import PositionAngleType
 from org.orekit.utils import PVCoordinates

@@ -1,7 +1,6 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.orbits.FieldCircularLatitudeArgumentUtilityTest
 
-import math
 import unittest
 
 from orekit_jpype import initVM
@@ -11,13 +10,12 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.hipparchus.complex import Complex
-from org.hipparchus.util import Binary64, Binary64Field
+from org.hipparchus.util import Binary64Field
 from org.orekit.orbits import (
     CircularLatitudeArgumentUtility,
     FieldCircularLatitudeArgumentUtility,
     PositionAngleType,
 )
-from org.orekit.errors import OrekitException, OrekitMessages
 
 EX = Complex(0.1, 0.0)
 EY = Complex(0.66, 0.0)

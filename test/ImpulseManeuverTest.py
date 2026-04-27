@@ -30,7 +30,6 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.attitudes import LofOffset
 from org.orekit.frames import FramesFactory
 from org.orekit.frames import LOFType
@@ -53,7 +52,7 @@ class ImpulseManeuverTest(unittest.TestCase):
         initialOrbit = KeplerianOrbit(24532000.0,
                                       0.72,
                                       0.3,
-                                      FastMath.PI,
+                                      math.pi,
                                       0.4,
                                       2.0,
                                    PositionAngleType.MEAN,

@@ -4,13 +4,13 @@ Translated from Java LongitudeExtremumDetectorTest.java
 import unittest
 
 import orekit_jpype
+import math
 orekit_jpype.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import OneAxisEllipsoid
 from org.orekit.frames import FramesFactory
 from org.orekit.orbits import EquinoctialOrbit, KeplerianOrbit, PositionAngleType
@@ -96,9 +96,9 @@ class LongitudeExtremumDetectorTest(unittest.TestCase):
             gp = earth.transform(state.getPosition(earth.getBodyFrame()),
                                  earth.getBodyFrame(), None)
             self.assertAlmostEqual(expected_longitudes[i],
-                                   FastMath.toDegrees(gp.getLongitude()), delta=angular_tolerance)
+                                   math.degrees(gp.getLongitude()), delta=angular_tolerance)
             self.assertAlmostEqual(expected_latitudes[i],
-                                   FastMath.toDegrees(gp.getLatitude()), delta=angular_tolerance)
+                                   math.degrees(gp.getLatitude()), delta=angular_tolerance)
 
 
 if __name__ == '__main__':

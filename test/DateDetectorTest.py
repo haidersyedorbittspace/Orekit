@@ -22,7 +22,7 @@ from org.orekit.propagation import SpacecraftState
 from org.orekit.propagation.analytical.tle import TLE, TLEPropagator
 from org.orekit.propagation.events import DateDetector, NodeDetector
 from org.orekit.propagation.events.handlers import StopOnEvent
-from org.orekit.propagation.integration import AdditionalDerivativesProvider, CombinedDerivatives
+from org.orekit.propagation.integration import CombinedDerivatives
 from org.orekit.propagation.numerical import NumericalPropagator
 from org.orekit.time import AbsoluteDate, TimeScalesFactory
 from org.orekit.utils import PVCoordinates

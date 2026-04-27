@@ -24,31 +24,24 @@ Python version translated from Java by Petrus Hyvönen, SSC 2019
 import sys
 import unittest
 from collections import deque
-import threading
-import time
 
 import orekit_jpype
+import math
 
 jcc = orekit_jpype.initVM()
 
 from jpype import JImplements, JOverride
 
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
+from org.orekit.data import DataContext, DirectoryCrawler
 from java.io import File
 
-from java.util import Arrays
-from java.util import Queue
 
 from org.hipparchus.ode.nonstiff import ClassicalRungeKuttaIntegrator
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import CelestialBodyFactory
-from org.orekit.frames import FactoryManagedFrame
-from org.orekit.frames import Frame
 from org.orekit.frames import FramesFactory
 from org.orekit.orbits import KeplerianOrbit
 from org.orekit.orbits import OrbitType
 from org.orekit.orbits import PositionAngleType
-from org.orekit.propagation import Propagator
 from org.orekit.propagation import SpacecraftState
 from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.propagation.events import DateDetector
@@ -74,10 +67,10 @@ class OrekitStepHandlerTest(unittest.TestCase):
 
         semimajorAxis = 8000e3  # meters
         eccentricity = 0.001  # unitless
-        inclination = FastMath.toRadians(15.0)
-        argPerigee = FastMath.toRadians(10.0)
-        raan = FastMath.toRadians(45.0)
-        trueAnomaly = FastMath.toRadians(10.0)
+        inclination = math.radians(15.0)
+        argPerigee = math.radians(10.0)
+        raan = math.radians(45.0)
+        trueAnomaly = math.radians(10.0)
 
         initialOrbit = KeplerianOrbit(semimajorAxis,
                                       eccentricity,

@@ -14,7 +14,7 @@ from java.util import ArrayList
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
 from org.hipparchus.geometry.euclidean.threed import Rotation
-from org.orekit.attitudes import AttitudeProvider, FrameAlignedProvider
+from org.orekit.attitudes import FrameAlignedProvider
 from org.orekit.bodies import CelestialBodyFactory
 from org.orekit.data import DataSource
 from org.orekit.errors import OrekitIllegalArgumentException, OrekitMessages

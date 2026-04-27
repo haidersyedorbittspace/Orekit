@@ -4,12 +4,12 @@
 import unittest
 
 import orekit_jpype as orekit
+import math
 orekit.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
-from org.hipparchus.util import FastMath
 from org.orekit.frames import FramesFactory
 from org.orekit.orbits import EquinoctialOrbit, PositionAngleType
 from org.orekit.propagation import SpacecraftState
@@ -35,7 +35,7 @@ class DSSTNewtonianAttractionTest(unittest.TestCase):
                                  0.0041543085910249414,
                                  -0.3412974060023717,
                                  0.3960084733107685,
-                                 FastMath.toRadians(44.2377),
+                                 math.radians(44.2377),
                                  PositionAngleType.MEAN,
                                  earth_frame,
                                  date,

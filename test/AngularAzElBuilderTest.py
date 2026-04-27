@@ -1,13 +1,12 @@
 import sys
-import math
 import unittest
 
 import orekit_jpype as orekit
+import math
 orekit.initVM()
 
 from org.hipparchus.linear import MatrixUtils
 from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator
-from org.hipparchus.util import FastMath
 from org.orekit.estimation.measurements.generation import AngularAzElBuilder
 from org.orekit.estimation.measurements.modifiers import Bias
 
@@ -31,8 +30,8 @@ class AngularAzElBuilderTest(AbstractGroundMeasurementBuilderTestBase, unittest.
             ["aBias", "eBias"],
             [BIAS_VAL, BIAS_VAL],
             [1.0, 1.0],
-            [-FastMath.PI, -0.5 * FastMath.PI],
-            [FastMath.PI,  +0.5 * FastMath.PI]
+            [-math.pi, -0.5 * math.pi],
+            [math.pi,  +0.5 * math.pi]
         ))
         return ab
 

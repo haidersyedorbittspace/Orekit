@@ -1,6 +1,7 @@
 """Python translation of org.orekit.bodies.CR3BPSystemTest by Codex."""
 
 import unittest
+import math
 
 from orekit_jpype import initVM
 initVM()
@@ -8,7 +9,6 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_data
 
 from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import CR3BPFactory
 from org.orekit.time import AbsoluteDate, TimeScalesFactory
 from org.orekit.utils import AbsolutePVCoordinates, LagrangianPoints, PVCoordinates
@@ -104,7 +104,7 @@ class CR3BPSystemTest(unittest.TestCase):
         pv21 = secondary_body.getPVCoordinates(initial_date, primary_inertial_frame)
 
         dist12 = pv21.getPosition().getNorm()
-        v_circular = FastMath.sqrt(secondary_body.getGM() / dist12)
+        v_circular = math.sqrt(secondary_body.getGM() / dist12)
 
         pv_dim = PVCoordinates(
             pv0.getPosition().add(Vector3D(syst.getMassRatio(), 0, 0)).scalarMultiply(dist12),

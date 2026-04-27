@@ -15,7 +15,7 @@ from org.hipparchus.stat.descriptive import StreamingStatistics
 from org.orekit.estimation.measurements import FDOA
 from org.orekit.orbits import OrbitType, PositionAngleType
 from org.orekit.time import AbsoluteDate
-from org.orekit.utils import Differentiation, ParameterDriver, ParameterFunction
+from org.orekit.utils import Differentiation, ParameterFunction
 
 sys.path.insert(0, '.')
 from EstimationTestUtils import EstimationTestUtils

@@ -4,13 +4,13 @@ Translated from Java LongitudeCrossingDetectorTest.java
 import unittest
 
 import orekit_jpype
+import math
 orekit_jpype.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.attitudes import NadirPointing
 from org.orekit.bodies import OneAxisEllipsoid
 from org.orekit.frames import FramesFactory
@@ -31,14 +31,14 @@ class LongitudeCrossingDetectorTest(unittest.TestCase):
                                  Constants.WGS84_EARTH_FLATTENING,
                                  FramesFactory.getITRF(IERSConventions.IERS_2010, True))
 
-        d = (LongitudeCrossingDetector(earth, FastMath.toRadians(10.0))
+        d = (LongitudeCrossingDetector(earth, math.radians(10.0))
              .withMaxCheck(60.0)
              .withThreshold(1.e-6)
              .withHandler(ContinueOnEvent()))
 
         self.assertAlmostEqual(60.0, d.getMaxCheckInterval().currentInterval(None, True), delta=1.0e-15)
         self.assertAlmostEqual(1.0e-6, d.getThreshold(), delta=1.0e-15)
-        self.assertAlmostEqual(10.0, FastMath.toDegrees(d.getLongitude()), delta=1.0e-14)
+        self.assertAlmostEqual(10.0, math.degrees(d.getLongitude()), delta=1.0e-14)
         self.assertEqual(AbstractDetector.DEFAULT_MAX_ITER, d.getMaxIterationCount())
         self.assertEqual(earth, d.getBody())
 
@@ -69,7 +69,7 @@ class LongitudeCrossingDetectorTest(unittest.TestCase):
             state = e.getState()
             longitude = earth.transform(state.getPosition(earth.getBodyFrame()),
                                         earth.getBodyFrame(), None).getLongitude()
-            self.assertAlmostEqual(10.0, FastMath.toDegrees(longitude), delta=3.5e-7)
+            self.assertAlmostEqual(10.0, math.degrees(longitude), delta=3.5e-7)
             if previous is not None:
                 self.assertAlmostEqual(4954.70, state.getDate().durationFrom(previous), delta=1e10)
             previous = state.getDate()
@@ -81,12 +81,12 @@ class LongitudeCrossingDetectorTest(unittest.TestCase):
                                  Constants.WGS84_EARTH_FLATTENING,
                                  FramesFactory.getITRF(IERSConventions.IERS_2010, True))
 
-        d = (LongitudeCrossingDetector(600.0, 1.e-6, earth, FastMath.toRadians(-100.0))
+        d = (LongitudeCrossingDetector(600.0, 1.e-6, earth, math.radians(-100.0))
              .withHandler(ContinueOnEvent()))
 
         self.assertAlmostEqual(600.0, d.getMaxCheckInterval().currentInterval(None, True), delta=1.0e-15)
         self.assertAlmostEqual(1.0e-6, d.getThreshold(), delta=1.0e-15)
-        self.assertAlmostEqual(-100.0, FastMath.toDegrees(d.getLongitude()), delta=1.0e-14)
+        self.assertAlmostEqual(-100.0, math.degrees(d.getLongitude()), delta=1.0e-14)
         self.assertEqual(AbstractDetector.DEFAULT_MAX_ITER, d.getMaxIterationCount())
 
         orbit = KeplerianOrbit(24464560.0, 0.7311, 0.122138, 3.10686, 1.00681,
@@ -106,8 +106,8 @@ class LongitudeCrossingDetectorTest(unittest.TestCase):
             state = logger.getLoggedEvents().get(i).getState()
             gp = earth.transform(state.getPosition(earth.getBodyFrame()),
                                   earth.getBodyFrame(), None)
-            self.assertAlmostEqual(expected_latitudes[i], FastMath.toDegrees(gp.getLatitude()),  delta=1.0e-3)
-            self.assertAlmostEqual(-100.0,                FastMath.toDegrees(gp.getLongitude()), delta=1.2e-9)
+            self.assertAlmostEqual(expected_latitudes[i], math.degrees(gp.getLatitude()),  delta=1.0e-3)
+            self.assertAlmostEqual(-100.0,                math.degrees(gp.getLongitude()), delta=1.2e-9)
 
     def testIssue997(self):
         earth = OneAxisEllipsoid(Constants.WGS84_EARTH_EQUATORIAL_RADIUS,
@@ -119,10 +119,10 @@ class LongitudeCrossingDetectorTest(unittest.TestCase):
         attitude_provider = NadirPointing(FramesFactory.getTEME(), earth)
         sgp4 = TLEPropagator.selectExtrapolator(orekit_tle, attitude_provider, 466615.0)
 
-        start_lon = FastMath.toRadians(0.0)
+        start_lon = math.radians(0.0)
         lon_entry_detector = (LongitudeCrossingDetector(earth, start_lon)
                               .withHandler(ContinueOnEvent()))
-        end_lon = FastMath.toRadians(10.0)
+        end_lon = math.radians(10.0)
         lon_exit_detector = (LongitudeCrossingDetector(earth, end_lon)
                              .withHandler(ContinueOnEvent()))
 

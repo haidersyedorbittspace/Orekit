@@ -13,7 +13,7 @@ setup_orekit_curdir("resources")
 from org.hipparchus.analysis.differentiation import GradientField
 from org.hipparchus.util import Binary64Field
 from org.orekit.errors import OrekitException, OrekitMessages
-from org.orekit.estimation.measurements import QuadraticClockModel, QuadraticFieldClockModel
+from org.orekit.estimation.measurements import QuadraticClockModel
 from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
 from org.orekit.utils import ParameterDriver
 

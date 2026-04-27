@@ -4,10 +4,8 @@
 # This test loads from 'compressed-data' subfolder rather than the default resources.
 # setUp/tearDown reload/reset Orekit state around each test.
 
-import math
 import unittest
 
-import jpype
 
 from orekit_jpype import initVM
 initVM()
@@ -27,7 +25,6 @@ class UTCTAIHistoryFilesLoaderCompressedDataTest(unittest.TestCase):
         setup_orekit_data(filenames='resources/compressed-data', from_pip_library=False)
 
     def tearDown(self):
-        from org.orekit.data import DataProvidersManager
         DataContext.getDefault().getDataProvidersManager().clearLoadedDataNames()
 
     def testCompressed(self):

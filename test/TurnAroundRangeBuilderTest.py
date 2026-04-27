@@ -1,4 +1,5 @@
 import ctypes
+import math
 from jpype.types import JLong
 import sys
 import unittest
@@ -8,7 +9,6 @@ orekit.initVM()
 
 from org.hipparchus.linear import MatrixUtils
 from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator, Well19937a
-from org.hipparchus.util import FastMath
 from org.orekit.estimation.measurements.generation import (
     EventBasedScheduler, Generator, GatheringSubscriber, SignSemantic, TurnAroundRangeBuilder,
 )
@@ -61,8 +61,8 @@ class TurnAroundRangeBuilderTest(unittest.TestCase):
             FixedStepSelector(step, TimeScalesFactory.getUTC()),
             generator.getPropagator(satellite),
             BooleanDetector.andCombine(
-                EstimationTestUtils.getElevationDetector(primary.getBaseFrame(), FastMath.toRadians(5.0)),
-                EstimationTestUtils.getElevationDetector(secondary.getBaseFrame(), FastMath.toRadians(5.0))
+                EstimationTestUtils.getElevationDetector(primary.getBaseFrame(), math.radians(5.0)),
+                EstimationTestUtils.getElevationDetector(secondary.getBaseFrame(), math.radians(5.0))
             ),
             SignSemantic.FEASIBLE_MEASUREMENT_WHEN_POSITIVE
         ))

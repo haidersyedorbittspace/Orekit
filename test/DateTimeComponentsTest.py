@@ -1,10 +1,10 @@
 """
 Translated from Java DateTimeComponentsTest.java
 """
-import math
 import unittest
 
 import orekit_jpype
+import math
 orekit_jpype.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
@@ -76,7 +76,7 @@ class DateTimeComponentsTest(unittest.TestCase):
 
     def testToStringRfc3339(self):
         m = 779  # 12 hours, 59 minutes
-        sixty_one = FastMath.nextDown(61.0)
+        sixty_one = math.nextafter(61.0, float("-inf"))
 
         self._check_rfc(2009, 1, 1, 12, 0, 0.0, m, "2009-01-01T12:00:00+12:59")
         self._check_rfc(2009, 1, 1, 12, 0, 0.0, -m, "2009-01-01T12:00:00-12:59")
@@ -165,10 +165,10 @@ class DateTimeComponentsTest(unittest.TestCase):
                 plus  = DateTimeComponents(reference,  ns, TimeUnit.NANOSECONDS)
 
                 delta_in_time_unit = ns / float(time_unit.toNanos(1))
-                self.assertEqual(FastMath.round(delta_in_time_unit),
+                self.assertEqual(round(delta_in_time_unit),
                                  reference.offsetFrom(minus, time_unit),
                                  msg="TimeUnit: {}, ns: {}".format(time_unit, ns))
-                self.assertEqual(FastMath.round(-delta_in_time_unit),
+                self.assertEqual(round(-delta_in_time_unit),
                                  reference.offsetFrom(plus,  time_unit),
                                  msg="TimeUnit: {}, ns: {}".format(time_unit, ns))
                 ns += 1_000_000

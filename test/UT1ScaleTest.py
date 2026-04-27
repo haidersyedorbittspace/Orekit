@@ -5,10 +5,8 @@
 # - testAAS06134 is omitted — uses Utils.setLoaders()/Utils.buildEOPList()
 # - testConcurrent is omitted — uses Java thread pool (Executors), no direct Python equivalent
 
-import math
 import unittest
 
-import jpype
 
 from orekit_jpype import initVM
 initVM()
@@ -17,7 +15,7 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir, clear_factories
 setup_orekit_curdir("resources")
 
 from org.orekit.time import (TimeScalesFactory, AbsoluteDate, DateComponents,
-                              TimeComponents, DateTimeComponents)
+                              TimeComponents)
 from org.orekit.utils import Constants, IERSConventions
 
 

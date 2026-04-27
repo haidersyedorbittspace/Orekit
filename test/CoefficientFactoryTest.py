@@ -1,10 +1,10 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.propagation.semianalytical.dsst.utilities.CoefficientFactoryTest
 
-import math
 import unittest
 
 import orekit_jpype as orekit
+import math
 orekit.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
@@ -13,8 +13,7 @@ setup_orekit_curdir("resources/regular-data")
 from org.hipparchus.analysis.polynomials import PolynomialsUtils
 from org.hipparchus.complex import Complex
 from org.hipparchus.random import MersenneTwister
-from org.hipparchus.util import CombinatoricsUtils, FastMath
-from org.orekit.errors import OrekitException
+from org.hipparchus.util import CombinatoricsUtils
 from org.orekit.propagation.semianalytical.dsst.utilities import CoefficientsFactory
 
 NSKey = CoefficientsFactory.NSKey
@@ -53,10 +52,10 @@ def _get_vmns2(m, n, s):
         return 0.0
     coef = 1 if (s > 0 or s % 2 == 0) else -1
     ss = abs(s)
-    num = (FastMath.pow(-1, (n - ss) // 2) *
+    num = (math.pow(-1, (n - ss) // 2) *
            CombinatoricsUtils.factorialDouble(n + ss) *
            CombinatoricsUtils.factorialDouble(n - ss))
-    den = (FastMath.pow(2, n) *
+    den = (math.pow(2, n) *
            CombinatoricsUtils.factorialDouble(n - m) *
            CombinatoricsUtils.factorialDouble((n + ss) // 2) *
            CombinatoricsUtils.factorialDouble((n - ss) // 2))

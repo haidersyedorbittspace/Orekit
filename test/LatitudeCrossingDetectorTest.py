@@ -4,13 +4,13 @@ Translated from Java LatitudeCrossingDetectorTest.java
 import unittest
 
 import orekit_jpype
+import math
 orekit_jpype.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import OneAxisEllipsoid
 from org.orekit.frames import FramesFactory
 from org.orekit.orbits import EquinoctialOrbit
@@ -28,12 +28,12 @@ class LatitudeCrossingDetectorTest(unittest.TestCase):
                                  Constants.WGS84_EARTH_FLATTENING,
                                  FramesFactory.getITRF(IERSConventions.IERS_2010, True))
 
-        d = (LatitudeCrossingDetector(60.0, 1.e-6, earth, FastMath.toRadians(60.0))
+        d = (LatitudeCrossingDetector(60.0, 1.e-6, earth, math.radians(60.0))
              .withHandler(ContinueOnEvent()))
 
         self.assertAlmostEqual(60.0, d.getMaxCheckInterval().currentInterval(None, True), delta=1.0e-15)
         self.assertAlmostEqual(1.0e-6, d.getThreshold(), delta=1.0e-15)
-        self.assertAlmostEqual(60.0, FastMath.toDegrees(d.getLatitude()), delta=1.0e-14)
+        self.assertAlmostEqual(60.0, math.degrees(d.getLatitude()), delta=1.0e-14)
         self.assertEqual(AbstractDetector.DEFAULT_MAX_ITER, d.getMaxIterationCount())
 
         utc = TimeScalesFactory.getUTC()
@@ -63,7 +63,7 @@ class LatitudeCrossingDetectorTest(unittest.TestCase):
             state = e.getState()
             latitude = earth.transform(state.getPosition(earth.getBodyFrame()),
                                        earth.getBodyFrame(), None).getLatitude()
-            self.assertAlmostEqual(60.0, FastMath.toDegrees(latitude), delta=3.0e-10)
+            self.assertAlmostEqual(60.0, math.degrees(latitude), delta=3.0e-10)
             if previous is not None:
                 if e.isIncreasing():
                     self.assertTrue(state.getVelocity().getZ() > 3611.0)
@@ -80,12 +80,12 @@ class LatitudeCrossingDetectorTest(unittest.TestCase):
                                  Constants.WGS84_EARTH_FLATTENING,
                                  FramesFactory.getITRF(IERSConventions.IERS_2010, True))
 
-        d = (LatitudeCrossingDetector(10.0, 1.e-6, earth, FastMath.toRadians(82.0))
+        d = (LatitudeCrossingDetector(10.0, 1.e-6, earth, math.radians(82.0))
              .withHandler(ContinueOnEvent()))
 
         self.assertAlmostEqual(10.0, d.getMaxCheckInterval().currentInterval(None, True), delta=1.0e-15)
         self.assertAlmostEqual(1.0e-6, d.getThreshold(), delta=1.0e-15)
-        self.assertAlmostEqual(82.0, FastMath.toDegrees(d.getLatitude()), delta=1.0e-14)
+        self.assertAlmostEqual(82.0, math.degrees(d.getLatitude()), delta=1.0e-14)
         self.assertEqual(AbstractDetector.DEFAULT_MAX_ITER, d.getMaxIterationCount())
 
         utc = TimeScalesFactory.getUTC()

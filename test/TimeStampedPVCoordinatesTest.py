@@ -7,7 +7,6 @@ initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.analysis.differentiation import DerivativeStructure, UnivariateDerivative1, UnivariateDerivative2
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.time import AbsoluteDate
 from org.orekit.utils import PVCoordinates, TimeStampedPVCoordinates

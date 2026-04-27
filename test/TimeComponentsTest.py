@@ -19,7 +19,6 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.orekit.time import TimeComponents, TimeOffset
-from org.hipparchus.util import FastMath
 
 
 class TimeComponentsTest(unittest.TestCase):

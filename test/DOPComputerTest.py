@@ -9,7 +9,6 @@ initVM()
 from jpype import JArray, JDouble
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.util import FastMath
 from java.util import ArrayList
 from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
 from org.orekit.errors import OrekitException
@@ -30,7 +29,7 @@ class DOPComputerTest(unittest.TestCase):
             Constants.WGS84_EARTH_FLATTENING,
             FramesFactory.getITRF(IERSConventions.IERS_2010, True),
         )
-        self.location = GeodeticPoint(FastMath.toRadians(43.6), FastMath.toRadians(1.45), 0.0)
+        self.location = GeodeticPoint(math.radians(43.6), math.radians(1.45), 0.0)
         self.utc = TimeScalesFactory.getUTC()
 
     def tearDown(self):
@@ -56,8 +55,8 @@ class DOPComputerTest(unittest.TestCase):
         self.assertAlmostEqual(1.06, dop.getVdop(), delta=0.01)
 
     def test_compute_with_min_elevation(self):
-        computer = DOPComputer.create(self.earth, self.location).withMinElevation(FastMath.toRadians(10.0))
-        self.assertAlmostEqual(FastMath.toRadians(10.0), computer.getMinElevation(), delta=0.0)
+        computer = DOPComputer.create(self.earth, self.location).withMinElevation(math.radians(10.0))
+        self.assertAlmostEqual(math.radians(10.0), computer.getMinElevation(), delta=0.0)
         self.assertIsNone(computer.getElevationMask())
 
         date = AbsoluteDate(2016, 3, 31, 13, 0, 0.0, self.utc)
@@ -180,14 +179,14 @@ class DOPComputerTest(unittest.TestCase):
 
     def _get_mask(self):
         mask = [
-            [FastMath.toRadians(0.0), FastMath.toRadians(5.00)],
-            [FastMath.toRadians(45.0), FastMath.toRadians(50.00)],
-            [FastMath.toRadians(90.0), FastMath.toRadians(5.00)],
-            [FastMath.toRadians(135.0), FastMath.toRadians(50.00)],
-            [FastMath.toRadians(180.0), FastMath.toRadians(5.00)],
-            [FastMath.toRadians(225.0), FastMath.toRadians(50.00)],
-            [FastMath.toRadians(270.0), FastMath.toRadians(5.00)],
-            [FastMath.toRadians(315.0), FastMath.toRadians(50.00)],
+            [math.radians(0.0), math.radians(5.00)],
+            [math.radians(45.0), math.radians(50.00)],
+            [math.radians(90.0), math.radians(5.00)],
+            [math.radians(135.0), math.radians(50.00)],
+            [math.radians(180.0), math.radians(5.00)],
+            [math.radians(225.0), math.radians(50.00)],
+            [math.radians(270.0), math.radians(5.00)],
+            [math.radians(315.0), math.radians(50.00)],
         ]
         return ElevationMask(JArray(JDouble, 2)(mask))
 

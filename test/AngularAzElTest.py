@@ -14,12 +14,10 @@ setup_orekit_curdir("resources")
 from jpype import JImplements, JOverride
 from org.hipparchus.stat.descriptive import StreamingStatistics
 from org.hipparchus.stat.descriptive.rank import Median
-from org.hipparchus.util import FastMath
 from org.orekit.estimation.measurements import AbstractMeasurement, AngularAzEl
 from org.orekit.orbits import OrbitType, PositionAngleType
-from org.orekit.time import AbsoluteDate
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.orekit.utils import Differentiation, ParameterDriver, ParameterFunction
+from org.orekit.utils import Differentiation, ParameterFunction
 
 sys.path.insert(0, '.')
 from EstimationTestUtils import EstimationTestUtils

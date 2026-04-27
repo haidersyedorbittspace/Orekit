@@ -24,6 +24,7 @@ Python version translated from Java by Petrus Hyvönen, SSC 2019
  """
 
 import orekit_jpype
+import math
 
 orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir, datetime_to_absolutedate
@@ -39,7 +40,6 @@ from java.util import ArrayList
 from org.hipparchus.geometry.euclidean.threed import Rotation;
 from org.hipparchus.geometry.euclidean.threed import RotationConvention;
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import FastMath
 from org.orekit.utils import CartesianDerivativesFilter
 from org.orekit.utils import PVCoordinates
 from org.orekit.utils import TimeStampedPVCoordinates, TimeStampedPVCoordinatesHermiteInterpolator
@@ -74,15 +74,15 @@ class TransformTest(unittest.TestCase):
         # with its x axis always pointing to the reference frame center
         omega = 0.2
         date = t0.shiftedBy(dt)
-        cos = FastMath.cos(omega * dt)
-        sin = FastMath.sin(omega * dt)
+        cos = math.cos(omega * dt)
+        sin = math.sin(omega * dt)
         return Transform(date,
                          Transform(date,
                                    Vector3D(-cos, -sin, 0.0),
                                    Vector3D(omega * sin, -omega * cos, 0.0),
                                    Vector3D(omega * omega * cos, omega * omega * sin, 0.0)),
                          Transform(date,
-                                   Rotation(Vector3D.PLUS_K, FastMath.PI - omega * dt,
+                                   Rotation(Vector3D.PLUS_K, math.pi - omega * dt,
                                             RotationConvention.VECTOR_OPERATOR),
                                    Vector3D(omega, Vector3D.PLUS_K)));
 
@@ -90,12 +90,12 @@ class TransformTest(unittest.TestCase):
 
         refNorm = reference.getNorm()
         resNorm = result.getNorm()
-        tolerance = relativeTolerance * (1 + FastMath.max(refNorm, resNorm))
+        tolerance = relativeTolerance * (1 + max(refNorm, resNorm))
 
         assert -tolerance < Vector3D.distance(reference, result) < tolerance
 
         # uassertEquals("ref = " + reference + ", res = " + result + " -> " +
-        #                    (Vector3D.distance(reference, result) / (1 + FastMath.max(refNorm, resNorm))),
+        #                    (Vector3D.distance(reference, result) / (1 + max(refNorm, resNorm))),
         #                    0, Vector3D.distance(reference, result), tolerance);
 
     def testAcceleration(self):

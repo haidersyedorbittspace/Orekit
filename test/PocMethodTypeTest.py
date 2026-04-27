@@ -3,7 +3,6 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir
 
 from org.orekit.files.ccsds.definitions import PocMethodType
 from org.orekit.ssa.collision.shorttermencounter.probability.twod import ShortTermEncounter2DPOCMethodType

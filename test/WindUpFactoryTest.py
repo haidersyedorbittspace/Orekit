@@ -3,7 +3,7 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.orekit.estimation.measurements.gnss import Dipole, WindUp, WindUpFactory
+from org.orekit.estimation.measurements.gnss import Dipole, WindUpFactory
 from org.orekit.gnss import SatelliteSystem
 
 

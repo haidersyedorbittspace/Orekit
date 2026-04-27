@@ -8,14 +8,13 @@ import unittest
 import pytest
 import datetime
 import numpy as np
-from typing import Tuple
 
 from java.util import ArrayList
 from org.hipparchus.geometry.euclidean.threed import Vector3D, Rotation
 from org.orekit.rugged.los import LOSBuilder
 from org.orekit.rugged.linesensor import LinearLineDatation, LineSensor
 from org.orekit.frames import FramesFactory
-from org.orekit.utils import IERSConventions, TimeStampedPVCoordinates, CartesianDerivativesFilter, AngularDerivativesFilter, AbsolutePVCoordinates
+from org.orekit.utils import IERSConventions, TimeStampedPVCoordinates, CartesianDerivativesFilter, AngularDerivativesFilter
 from org.orekit.rugged.api import RuggedBuilder, AlgorithmId, Rugged
 from org.orekit.models.earth import ReferenceEllipsoid
 from org.orekit.attitudes import AttitudeProvider, FrameAlignedProvider

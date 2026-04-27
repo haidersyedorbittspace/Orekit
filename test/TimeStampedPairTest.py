@@ -11,8 +11,7 @@ from jpype import JImplements, JOverride
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.time import AbsoluteDate, TimeStamped, TimeStampedPair
-from org.orekit.errors import OrekitIllegalArgumentException
+from org.orekit.time import AbsoluteDate, TimeStampedPair
 
 
 def make_time_stamped(date):

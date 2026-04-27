@@ -1,10 +1,8 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.time.GLONASSScaleTest
 
-import math
 import unittest
 
-import jpype
 
 from orekit_jpype import initVM
 initVM()
@@ -13,7 +11,7 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.orekit.time import (TimeScalesFactory, AbsoluteDate, DateComponents,
-                              TimeComponents, DateTimeComponents)
+                              TimeComponents)
 from org.orekit.utils import Constants
 
 

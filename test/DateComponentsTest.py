@@ -1,10 +1,8 @@
 # Python version translated from Java by Claude
 # Original: org.orekit.time.DateComponentsTest
 
-import math
 import unittest
 
-import jpype
 
 from orekit_jpype import initVM
 initVM()

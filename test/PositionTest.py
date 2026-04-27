@@ -16,8 +16,6 @@ from org.hipparchus.stat.descriptive.rank import Median
 from org.orekit.errors import OrekitException
 from org.orekit.estimation.measurements import ObservableSatellite, Position
 from org.orekit.orbits import OrbitType, PositionAngleType
-from org.orekit.propagation import SpacecraftState
-from org.orekit.time import AbsoluteDate
 from org.orekit.utils import Differentiation
 
 sys.path.insert(0, '.')

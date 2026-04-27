@@ -1,5 +1,4 @@
 import unittest
-import jpype
 from jpype import JImplements, JOverride
 from orekit_jpype import initVM
 initVM()

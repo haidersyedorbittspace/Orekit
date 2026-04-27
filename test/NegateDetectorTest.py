@@ -13,9 +13,7 @@ from jpype import JImplements, JOverride
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.propagation import SpacecraftState
 from org.orekit.propagation.events import DateDetector, NegateDetector, EventDetectionSettings
-from org.orekit.propagation.events.handlers import EventHandler
 from org.hipparchus.ode.events import Action
 
 

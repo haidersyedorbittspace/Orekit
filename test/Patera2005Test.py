@@ -26,7 +26,7 @@ from org.orekit.frames import FramesFactory, LOFType
 from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit
 from org.orekit.propagation import StateCovariance, FieldStateCovariance
 from org.orekit.ssa.collision.shorttermencounter.probability.twod import (
-    Patera2005, AbstractShortTermEncounter1DNumerical2DPOCMethod
+    Patera2005
 )
 from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
 from org.orekit.utils import Constants, PVCoordinates, FieldPVCoordinates

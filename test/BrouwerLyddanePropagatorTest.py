@@ -7,37 +7,27 @@ Python version translated from Java orekit 11.1 by Petrus Hyvönen, SSC 2022
  """
 
 import  orekit_jpype as orekit
+import math
 orekit.initVM()
 from orekit_jpype.pyhelpers import  setup_orekit_curdir
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
-from org.orekit.bodies import GeodeticPoint
-from org.orekit.bodies import OneAxisEllipsoid
-from org.orekit.frames import TopocentricFrame
 from org.orekit.orbits import KeplerianOrbit
 from org.orekit.frames import FramesFactory
 from org.orekit.orbits import PositionAngleType, EquinoctialOrbit, OrbitType
-from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.propagation import SpacecraftState
 from org.orekit.propagation.numerical import NumericalPropagator
-from org.orekit.propagation.events.handlers import EventHandler
 from org.orekit.time import AbsoluteDate
-from org.orekit.time import TimeScalesFactory
-from org.orekit.utils import Constants
 from org.orekit.utils import IERSConventions, PVCoordinates
-from org.orekit.propagation.events import ElevationDetector
-from org.hipparchus.ode.events import Action
 from org.orekit.forces.gravity.potential import GravityFieldFactory
 from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel
 from org.orekit.propagation.analytical import BrouwerLyddanePropagator
-from org.hipparchus.util import FastMath, MathUtils
+from org.hipparchus.util import MathUtils
 
-from orekit_jpype import JArray_double
 
 import unittest
 import sys
-import math
 
 
 class BrouwerLyddanePropagatorTest(unittest.TestCase):
@@ -82,9 +72,9 @@ class BrouwerLyddanePropagatorTest(unittest.TestCase):
         # Initial orbit
         a = 24396159.0 # semi major axis in meters
         e = 0.01 # eccentricity
-        i = FastMath.toRadians(7.0) # inclination
-        omega = FastMath.toRadians(180.0)  # perigee argument
-        raan = FastMath.toRadians(261.0)  # right ascention of ascending node
+        i = math.radians(7.0) # inclination
+        omega = math.radians(180.0)  # perigee argument
+        raan = math.radians(261.0)  # right ascention of ascending node
         lM = 0.0 # mean anomaly
         initialOrbit =  KeplerianOrbit(a, e, i, omega, raan, lM, PositionAngleType.TRUE,
                                        inertialFrame, initDate, self.provider.getMu())
@@ -130,12 +120,12 @@ class BrouwerLyddanePropagatorTest(unittest.TestCase):
         self.assertAlmostEqual(NumOrbit.getA(), BLOrbit.getA(), delta=0.18)
         self.assertAlmostEqual(NumOrbit.getE(), BLOrbit.getE(), delta=3.2e-6)
         self.assertAlmostEqual(NumOrbit.getI(), BLOrbit.getI(), delta=6.9e-8)
-        self.assertAlmostEqual(MathUtils.normalizeAngle(NumOrbit.getPerigeeArgument(), FastMath.PI),
-                                MathUtils.normalizeAngle(BLOrbit.getPerigeeArgument(), FastMath.PI), delta=0.0053)
-        self.assertAlmostEqual(MathUtils.normalizeAngle(NumOrbit.getRightAscensionOfAscendingNode(), FastMath.PI),
-                                MathUtils.normalizeAngle(BLOrbit.getRightAscensionOfAscendingNode(), FastMath.PI), delta=1.2e-6)
-        self.assertAlmostEqual(MathUtils.normalizeAngle(NumOrbit.getTrueAnomaly(), FastMath.PI),
-                                MathUtils.normalizeAngle(BLOrbit.getTrueAnomaly(), FastMath.PI), delta=0.0052)
+        self.assertAlmostEqual(MathUtils.normalizeAngle(NumOrbit.getPerigeeArgument(), math.pi),
+                                MathUtils.normalizeAngle(BLOrbit.getPerigeeArgument(), math.pi), delta=0.0053)
+        self.assertAlmostEqual(MathUtils.normalizeAngle(NumOrbit.getRightAscensionOfAscendingNode(), math.pi),
+                                MathUtils.normalizeAngle(BLOrbit.getRightAscensionOfAscendingNode(), math.pi), delta=1.2e-6)
+        self.assertAlmostEqual(MathUtils.normalizeAngle(NumOrbit.getTrueAnomaly(), math.pi),
+                                MathUtils.normalizeAngle(BLOrbit.getTrueAnomaly(), math.pi), delta=0.0052)
 
 
 if __name__ == '__main__':

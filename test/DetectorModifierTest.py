@@ -12,7 +12,7 @@ from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.frames import FramesFactory
 from org.orekit.orbits import EquinoctialOrbit
 from org.orekit.propagation import SpacecraftState
-from org.orekit.propagation.events import AdapterDetector, DateDetector, DetectorModifier
+from org.orekit.propagation.events import AdapterDetector, DateDetector
 from org.orekit.propagation.numerical import NumericalPropagator
 from org.orekit.time import AbsoluteDate, TimeScalesFactory
 from org.orekit.utils import PVCoordinates

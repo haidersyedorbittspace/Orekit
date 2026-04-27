@@ -9,7 +9,7 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
 from org.hipparchus.geometry.euclidean.threed import FieldRotation, Rotation, Vector3D
-from org.hipparchus.util import Binary64, Binary64Field
+from org.hipparchus.util import Binary64Field
 from org.orekit.attitudes import Attitude, FixedRate
 from org.orekit.frames import FramesFactory
 from org.orekit.orbits import (CartesianOrbit, FieldCartesianOrbit,

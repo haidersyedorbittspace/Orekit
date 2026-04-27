@@ -43,7 +43,6 @@ from math import radians
 import math
 import unittest
 import sys
-import jpype
 
 #%% Setup Orekit
 from orekit_jpype.pyhelpers import setup_orekit_curdir

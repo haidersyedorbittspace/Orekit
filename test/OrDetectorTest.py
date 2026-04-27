@@ -14,7 +14,6 @@ setup_orekit_curdir("resources")
 
 from org.hipparchus.ode.events import Action
 from org.orekit.propagation.events import BooleanDetector, EventDetectionSettings
-from org.orekit.propagation.events.handlers import EventHandler
 
 
 def make_mock_detector(state):

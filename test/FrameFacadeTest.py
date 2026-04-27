@@ -6,7 +6,6 @@ initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from java.util import Arrays
 from org.hipparchus.linear import MatrixUtils
 from org.orekit.data import DataContext
 from org.orekit.errors import OrekitException

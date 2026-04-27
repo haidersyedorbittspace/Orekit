@@ -11,7 +11,6 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 
 from org.orekit.ssa.collision.shorttermencounter.probability.twod import (
     ShortTermEncounter2DPOCMethodType,
-    Alfano2005, Laas2015, Alfriend1999, Alfriend1999Max, Chan1997, Patera2005,
 )
 from org.orekit.files.ccsds.definitions import PocMethodType
 

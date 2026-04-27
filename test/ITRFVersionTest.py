@@ -12,7 +12,7 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir, setup_orekit_data
 setup_orekit_curdir("resources")
 
 from org.hipparchus.geometry.euclidean.threed import Rotation
-from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.errors import OrekitMessages
 from org.orekit.frames import (FramesFactory, HelmertTransformation, ITRFVersion,
                                 StaticTransform, Transform)
 from org.orekit.time import AbsoluteDate, TimeScalesFactory

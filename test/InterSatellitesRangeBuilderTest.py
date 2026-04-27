@@ -8,7 +8,6 @@ orekit.initVM()
 
 from org.hipparchus.linear import MatrixUtils
 from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator, Well19937a
-from org.hipparchus.util import FastMath
 from org.orekit.estimation.measurements.generation import (
     EventBasedScheduler, Generator, GatheringSubscriber, InterSatellitesRangeBuilder, SignSemantic,
 )

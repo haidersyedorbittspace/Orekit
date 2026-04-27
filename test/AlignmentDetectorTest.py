@@ -39,7 +39,6 @@ class AlignmentDetectorTest(unittest.TestCase):
         self.propagator.setInitialState(self.initial_state)
 
     def testAlignment(self):
-        import math
         align_angle = 0.0
         sun = CelestialBodyFactory.getSun()
         align_detector = (AlignmentDetector(self.initial_state.getOrbit(), sun, align_angle)
