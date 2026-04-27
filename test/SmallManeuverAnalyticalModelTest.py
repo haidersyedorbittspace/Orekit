@@ -23,6 +23,7 @@ Python version translated from Java by Petrus Hyvönen, SSC 2015
 
  """
 import orekit_jpype
+import math
 orekit_jpype.initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir
@@ -32,7 +33,6 @@ from org.orekit.forces.maneuvers import SmallManeuverAnalyticalModel, ConstantTh
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
-from org.hipparchus.util import FastMath
 from org.orekit.utils import Constants
 from org.orekit.attitudes import LofOffset
 
@@ -144,7 +144,7 @@ class SmallManeuverAnalyticalModelTest(unittest.TestCase):
     @unittest.expectedFailure  # to be investigated, very likely the resource files
     def testEccentricOrbit(self):
 
-        heo = KeplerianOrbit(90000000.0, 0.92, FastMath.toRadians(98.0),
+        heo = KeplerianOrbit(90000000.0, 0.92, math.radians(98.0),
                              radians(12.3456),
                              radians(123.456),
                              radians(1.23456), PositionAngleType.MEAN,
@@ -206,7 +206,7 @@ class SmallManeuverAnalyticalModelTest(unittest.TestCase):
         if dV.getNorm() > 1.0e-6:
             # set up maneuver
             vExhaust = Constants.G0_STANDARD_GRAVITY * isp
-            dt = -(mass * vExhaust / f) * FastMath.expm1(-dV.getNorm() / vExhaust)
+            dt = -(mass * vExhaust / f) * math.expm1(-dV.getNorm() / vExhaust)
             maneuver = ConstantThrustManeuver(t0, dt, f, isp, dV.normalize())
             propagator.addForceModel(maneuver)
 

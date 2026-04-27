@@ -2,20 +2,19 @@ from orekit_jpype import initVM
 initVM()
 
 from orekit_jpype.pyhelpers import setup_orekit_curdir, datetime_to_absolutedate
-setup_orekit_curdir("resources")
+setup_orekit_curdir("resources/regular-data")
 
 import unittest
 import pytest
 import datetime
 import numpy as np
-from typing import Tuple
 
 from java.util import ArrayList
 from org.hipparchus.geometry.euclidean.threed import Vector3D, Rotation
 from org.orekit.rugged.los import LOSBuilder
 from org.orekit.rugged.linesensor import LinearLineDatation, LineSensor
 from org.orekit.frames import FramesFactory
-from org.orekit.utils import IERSConventions, TimeStampedPVCoordinates, CartesianDerivativesFilter, AngularDerivativesFilter, AbsolutePVCoordinates
+from org.orekit.utils import IERSConventions, TimeStampedPVCoordinates, CartesianDerivativesFilter, AngularDerivativesFilter
 from org.orekit.rugged.api import RuggedBuilder, AlgorithmId, Rugged
 from org.orekit.models.earth import ReferenceEllipsoid
 from org.orekit.attitudes import AttitudeProvider, FrameAlignedProvider
@@ -29,8 +28,8 @@ from org.orekit.bodies import GeodeticPoint
 
 
 class RuggedTest(unittest.TestCase):
-    def __init__(self, *args, **kwargs):
-        super(RuggedTest, self).__init__(*args, **kwargs)
+    def setUp(self):
+        setup_orekit_curdir("resources/regular-data")
 
         self.fov_x = 0.0572 # half angle, deg
         self.fov_y = 0.0761 # half angle, deg

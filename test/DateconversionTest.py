@@ -1,7 +1,7 @@
 import orekit_jpype
 orekit_jpype.initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_data, absolutedate_to_datetime, datetime_to_absolutedate
+from orekit_jpype.pyhelpers import absolutedate_to_datetime, datetime_to_absolutedate
 
 from org.orekit.time import TimeScalesFactory, AbsoluteDate
 from java.util.concurrent import TimeUnit
@@ -9,9 +9,6 @@ from java.util.concurrent import TimeUnit
 
 from datetime import datetime, timezone, timedelta
 
-import os
-import numpy as np
-import pytest
 
 # This test tests the AbsoluteDate to datetime conversion and vice versa
 # The routines are in pyhelpers.py
@@ -64,7 +61,7 @@ def test_datetime_weakness():
     # Datetime objects in Python do not support leap seconds
     # This test is more an example of the limitation rather than a failure
 
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
 
     start = datetime(2016, 12, 31, 23, 59, 30)
     delta = timedelta(seconds=35)

@@ -30,10 +30,9 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.ode.nonstiff import AdaptiveStepsizeIntegrator, DormandPrince853Integrator
+from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
 from org.orekit.bodies import CR3BPFactory
 from org.orekit.errors import OrekitException
-from org.orekit.frames import Frame
 from org.orekit.propagation import SpacecraftState
 from org.orekit.propagation.numerical import NumericalPropagator
 from org.orekit.propagation.numerical.cr3bp import CR3BPForceModel
@@ -47,6 +46,12 @@ from org.orekit.orbits import CR3BPDifferentialCorrection, HaloOrbit, LibrationO
 # Import Python classes
 
 class HaloOrbitTest(unittest.TestCase):
+
+    def setUp(self):
+        # Java original uses Utils.setDataRoot("cr3bp:regular-data")
+        # cr3bp/ has lnxp1990.430 covering 1996, regular-data has EOP/timescales
+        from orekit_jpype.pyhelpers import setup_orekit_data
+        setup_orekit_data(filenames=["resources/cr3bp", "resources/regular-data"], from_pip_library=False)
 
     def test_halo_orbit(self):
         # Python version of the testHaloOrbit method

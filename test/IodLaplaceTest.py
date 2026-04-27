@@ -22,19 +22,17 @@
 
 """
 
-import math
 import sys
 import unittest
 
 # Python orekit specifics
 import orekit_jpype as orekit
+import math
 orekit.initVM()
 
 from orekit_jpype.pyhelpers import  setup_orekit_curdir
 
 
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
-from java.io import File
 
 # import java.util.List;
 #
@@ -42,7 +40,6 @@ from org.hipparchus.geometry.euclidean.threed import Vector3D
 # import org.junit.Assert;
 # import org.junit.Test;
 # import org.orekit.estimation.Context;
-from org.hipparchus.util import FastMath
 
 # from org.orekit.estimation import EstimationTestUtils
 # import org.orekit.estimation.measurements.ObservedMeasurement;
@@ -51,7 +48,7 @@ from org.hipparchus.util import FastMath
 # import org.orekit.frames.Frame;
 from org.orekit.frames import FramesFactory, TopocentricFrame
 # import org.orekit.orbits.KeplerianOrbit;
-from org.orekit.orbits import OrbitType, KeplerianOrbit
+from org.orekit.orbits import KeplerianOrbit
 from org.orekit.orbits import PositionAngleType
 # import org.orekit.propagation.Propagator;
 from org.orekit.propagation.analytical import KeplerianPropagator
@@ -60,8 +57,7 @@ from org.orekit.propagation import SpacecraftState
 # import org.orekit.propagation.conversion.NumericalPropagatorBuilder;
 from org.orekit.time import AbsoluteDate, TimeScalesFactory
 # import org.orekit.time.TimeScalesFactory;
-from org.orekit.estimation.measurements import ObservableSatellite, PV, GroundStation, AngularRaDec
-from PVMeasurementCreator import PVMeasurementCreator
+from org.orekit.estimation.measurements import ObservableSatellite, GroundStation, AngularRaDec
 from org.orekit.estimation.iod import IodLaplace
 from org.orekit.utils import IERSConventions, Constants, AbsolutePVCoordinates
 from org.orekit.bodies import OneAxisEllipsoid, GeodeticPoint
@@ -89,7 +85,8 @@ class Result():
 class IodLaplaceTest(unittest.TestCase):
 
     def setUp(self):
-        setup_orekit_curdir("resources")
+        # Use eop-prediction which has 2018-2024 EOP without gaps (matches test dates ~2019-2020)
+        setup_orekit_curdir("resources/eop-prediction")
         self.gcrf = FramesFactory.getGCRF()
         self.itrf = FramesFactory.getITRF(IERSConventions.IERS_2010, False)
 
@@ -119,8 +116,8 @@ class IodLaplaceTest(unittest.TestCase):
         ra = angular[0]
         dec = angular[1]
 
-        return Vector3D(FastMath.cos(dec)*FastMath.cos(ra),
-    			    FastMath.cos(dec)*FastMath.sin(ra), FastMath.sin(dec))
+        return Vector3D(math.cos(dec)*math.cos(ra),
+    			    math.cos(dec)*math.sin(ra), math.sin(dec))
 
 
     def estimateOrbit(self, prop, obsDate1, t2, t3):

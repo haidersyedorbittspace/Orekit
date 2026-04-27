@@ -22,12 +22,10 @@
 
 """
 
-import math
-import sys
-import unittest
 
 # Python orekit specifics
 import orekit_jpype as orekit
+import math
 orekit.initVM()
 
 
@@ -36,7 +34,6 @@ orekit.initVM()
 
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.util import Binary64Field
 from org.hipparchus.util import FastMath
 
 
@@ -63,7 +60,6 @@ from org.orekit.propagation.conversion import DormandPrince853IntegratorBuilder
 from org.orekit.propagation.conversion import NumericalPropagatorBuilder
 # import org.orekit.time.TimeScale;
 # import org.orekit.time.UT1Scale;
-from org.orekit.utils import IERSConventions
 from org.orekit.utils import PVCoordinates
 
 class Context():
@@ -112,9 +108,12 @@ class Context():
         return propagatorBuilder
 
 
+    def getStations(self):
+        return self.stations
+
     def createStation(self, latitudeInDegrees, longitudeInDegrees, altitude, name):
-        gp = GeodeticPoint(FastMath.toRadians(latitudeInDegrees),
-                                                   FastMath.toRadians(longitudeInDegrees),
+        gp = GeodeticPoint(math.radians(latitudeInDegrees),
+                                                   math.radians(longitudeInDegrees),
                                                    altitude)
         return GroundStation(TopocentricFrame(self.earth, gp, name),
                                  self.ut1.getEOPHistory(), self.displacements)

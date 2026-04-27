@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 def check_orekit_data_valid():
-    from org.orekit.time import TimeScalesFactory  # noqa: E402
+    from org.orekit.time import TimeScalesFactory
     utc = TimeScalesFactory.getUTC()
     last_leap_second = utc.getLastKnownLeapSecond()
     return last_leap_second.getComponents(utc).getDate().getYear() >= 2016

@@ -35,7 +35,6 @@ from org.orekit.utils import Constants
 from org.orekit.propagation.analytical import KeplerianPropagator
 from org.orekit.utils import IERSConventions
 from org.orekit.propagation.events import ElevationDetector, EventsLogger, GroundFieldOfViewDetector
-from org.orekit.geometry.fov import FieldOfView
 from org.orekit.geometry.fov import PolygonalFieldOfView
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 

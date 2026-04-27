@@ -18,9 +18,6 @@
   Python version translated from Java by Petrus Hyvönen, SSC 2022
  """
 
-import math
-import sys
-import unittest
 
 # Python orekit specifics
 import orekit_jpype as orekit

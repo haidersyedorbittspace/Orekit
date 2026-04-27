@@ -22,7 +22,6 @@ original copyright:
 
 """
 import unittest
-import jpype
 
 from orekit_jpype import initVM
 initVM()
@@ -31,7 +30,6 @@ from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
 # all orekit imports needs to come after the JVM is initialized
-from org.orekit.propagation import Propagator, SpacecraftState
 from org.orekit.propagation.analytical.tle import TLE, TLEPropagator
 from org.orekit.propagation.analytical.tle.generation import LeastSquaresTleGenerationAlgorithm
 

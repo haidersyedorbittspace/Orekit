@@ -28,24 +28,13 @@ import orekit_jpype
 orekit_jpype.initVM()
 
 
-from org.orekit.models.earth.ionosphere import KlobucharIonoModel, IonosphericModel
-from org.hipparchus.util import MathArrays, Binary64Field, FastMath, Precision
+from org.orekit.models.earth.ionosphere import KlobucharIonoModel
+from org.hipparchus.util import Binary64Field, Precision
 from org.orekit.bodies import GeodeticPoint, FieldGeodeticPoint
-from org.orekit.utils import PVCoordinates
 from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
-from org.orekit.propagation.semianalytical.dsst import DSSTPropagator
-from org.orekit.propagation import SpacecraftState, FieldSpacecraftState
-from org.orekit.orbits import EquinoctialOrbit
-from org.orekit.frames import FramesFactory
-from org.hipparchus.ode.nonstiff import DormandPrince853FieldIntegrator
-from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D
-from java.lang import System
 from java.io import File
-from org.orekit.forces.gravity.potential import SHMFormatReader
-from org.orekit.forces.gravity.potential import GravityFieldFactory
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext, DirectoryCrawler
+from org.orekit.data import DataContext, DirectoryCrawler
 import unittest
 import sys
 import math
@@ -104,11 +93,11 @@ class KlobucharModelTest(unittest.TestCase):
     def doTestFieldDelay(self, field):
         zero = field.getZero()
 
-        latitude = zero.add(FastMath.toRadians(45.0))
-        longitude = zero.add(FastMath.toRadians(2.0))
+        latitude = zero.add(math.radians(45.0))
+        longitude = zero.add(math.radians(2.0))
         altitude = zero.add(500.0)
-        elevation = zero.add(FastMath.toRadians(70.))
-        azimuth = zero.add(FastMath.toRadians(10.))
+        elevation = zero.add(math.radians(70.))
+        azimuth = zero.add(math.radians(10.))
 
         date = FieldAbsoluteDate(field)
 

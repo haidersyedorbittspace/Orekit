@@ -23,9 +23,6 @@ original copyright:
 """
 import math
 import unittest
-from jpype import JImplements, JOverride, JByte
-import jpype
-import numpy as np
 
 from orekit_jpype import initVM
 
@@ -38,46 +35,19 @@ setup_orekit_curdir("resources")
 # all orekit imports needs to come after the JVM is initialized
 from org.orekit.attitudes import BodyCenterPointing
 from org.orekit.propagation.analytical import EcksteinHechlerPropagator
-from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
-from org.hipparchus.linear import Array2DRowRealMatrix
-from org.hipparchus.util import FastMath
-from org.orekit.bodies import CelestialBody, CelestialBodyFactory, OneAxisEllipsoid
-from org.orekit.data import DataSource
-from org.orekit.errors import OrekitException, OrekitIllegalArgumentException, OrekitMessages
-from org.orekit.files.ccsds.definitions import CelestialBodyFrame
-from org.orekit.files.ccsds.ndm import ParsedUnitsBehavior, ParserBuilder, WriterBuilder
-from org.orekit.files.ccsds.ndm.odm import CartesianCovariance, KeplerianElements, SpacecraftParameters
-from org.orekit.files.ccsds.utils.generation import Generator, KvnGenerator
-from org.orekit.frames import FactoryManagedFrame, Frame, FramesFactory, LOFType
+from org.hipparchus.geometry.euclidean.threed import Rotation
+from org.orekit.bodies import CelestialBodyFactory, OneAxisEllipsoid
+from org.orekit.errors import OrekitException
+from org.orekit.frames import FactoryManagedFrame, FramesFactory
 from org.orekit.orbits import KeplerianOrbit, PositionAngleType
 from org.orekit.time import AbsoluteDate, AbstractTimeInterpolator, DateComponents, TimeComponents, TimeScalesFactory
-from org.orekit.utils import AbsolutePVCoordinates, AngularDerivativesFilter, CartesianDerivativesFilter, Constants, IERSConventions, PVCoordinates, TimeStampedPVCoordinates
-from java.nio.charset import StandardCharsets
-from org.orekit.files.ccsds.ndm.odm.opm import OpmWriter
-from java.io import ByteArrayInputStream, CharArrayWriter, IOException
-from java.net import URISyntaxException
-from java.util import ArrayList, HashMap
-from java.io import File
-from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.hipparchus.linear import Array2DRowRealMatrix
-from org.hipparchus.util import FastMath
-from org.orekit.bodies import CelestialBody, CelestialBodyFactory
-from org.orekit.data import DataSource
-from org.orekit.errors import OrekitException, OrekitIllegalArgumentException, OrekitMessages
-from org.orekit.files.ccsds.definitions import CelestialBodyFrame
-from org.orekit.files.ccsds.ndm import ParsedUnitsBehavior, ParserBuilder, WriterBuilder
-from org.orekit.files.ccsds.ndm.odm import CartesianCovariance, KeplerianElements, SpacecraftParameters
-from org.orekit.files.ccsds.utils.generation import Generator, KvnGenerator
-from org.orekit.frames import Frame, FramesFactory, LOFType
+from org.orekit.utils import AbsolutePVCoordinates, AngularDerivativesFilter, CartesianDerivativesFilter, Constants, IERSConventions, PVCoordinates
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.errors import OrekitException
+from org.orekit.frames import FramesFactory
 from org.orekit.orbits import PositionAngleType
 from org.orekit.time import AbsoluteDate, TimeScalesFactory
-from org.orekit.utils import Constants, IERSConventions, PVCoordinates, TimeStampedPVCoordinates
-from java.nio.charset import StandardCharsets
-from org.orekit.files.ccsds.ndm.odm.opm import OpmWriter
-from java.io import ByteArrayInputStream, CharArrayWriter, IOException
-from java.net import URISyntaxException
-from java.util import ArrayList, HashMap
-from java.io import File
+from org.orekit.utils import Constants, IERSConventions, PVCoordinates
 from org.orekit.propagation import SpacecraftState, SpacecraftStateInterpolator
 from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel, SingleBodyAbsoluteAttraction
 from org.orekit.forces.gravity.potential import GravityFieldFactory, NormalizedSphericalHarmonicsProvider
@@ -101,7 +71,7 @@ class SpacecraftStateInterpolatorTest(unittest.TestCase):
             e = 0.5e-4
             i = 1.7105407051081795
             omega = 1.9674147913622104
-            OMEGA = FastMath.toRadians(261)
+            OMEGA = math.radians(261)
             lv = 0
 
             date = AbsoluteDate(DateComponents(2004, 1, 1),

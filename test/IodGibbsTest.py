@@ -22,7 +22,6 @@
 
 """
 
-import math
 import sys
 import unittest
 
@@ -30,8 +29,6 @@ import unittest
 import orekit_jpype as orekit
 orekit.initVM()
 
-from org.orekit.data import DataProvidersManager, ZipJarCrawler, DataContext
-from java.io import File
 
 from org.hipparchus.geometry.euclidean.threed import Vector3D
 from org.orekit.frames import FramesFactory

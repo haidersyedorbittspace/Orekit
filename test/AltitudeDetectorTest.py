@@ -25,6 +25,7 @@ Python version translated from Java by Petrus Hyvönen, SSC 2014
 
 #Python orekit specifics
 import orekit_jpype
+import math
 orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir('resources')
@@ -32,7 +33,6 @@ import unittest
 import sys
 
 
-from org.hipparchus.util import FastMath
 from org.orekit.bodies import CelestialBodyFactory
 from org.orekit.bodies import OneAxisEllipsoid
 from org.orekit.frames import FramesFactory
@@ -59,7 +59,7 @@ class AltitudeDetectorTest(unittest.TestCase):
         alt = apogee - earthRadius - 500
 
         #// initial state is at apogee
-        initialOrbit = KeplerianOrbit(a,e,0.0,0.0,0.0,FastMath.PI,PositionAngleType.MEAN,EME2000,
+        initialOrbit = KeplerianOrbit(a,e,0.0,0.0,0.0,math.pi,PositionAngleType.MEAN,EME2000,
                                                               initialDate,CelestialBodyFactory.getEarth().getGM())
         initialState = SpacecraftState(initialOrbit)
         kepPropagator = KeplerianPropagator(initialOrbit)
