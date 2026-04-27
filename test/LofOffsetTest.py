@@ -6,31 +6,31 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.analysis.differentiation import GradientField  # noqa: E402
-from org.hipparchus.complex import ComplexField  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import (  # noqa: E402
+from org.hipparchus.analysis.differentiation import GradientField
+from org.hipparchus.complex import ComplexField
+from org.hipparchus.geometry.euclidean.threed import (
     Rotation,
     RotationConvention,
     RotationOrder,
     Vector3D,
 )
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.attitudes import LofOffset, LofOffsetPointing, TargetPointing  # noqa: E402
-from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.frames import FramesFactory, LOFType  # noqa: E402
-from org.orekit.orbits import CircularOrbit, KeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.propagation import FieldSpacecraftState, SpacecraftState  # noqa: E402
-from org.orekit.propagation.analytical import KeplerianPropagator  # noqa: E402
-from org.orekit.time import (  # noqa: E402
+from org.hipparchus.util import Binary64Field
+from org.orekit.attitudes import LofOffset, LofOffsetPointing, TargetPointing
+from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
+from org.orekit.frames import FramesFactory, LOFType
+from org.orekit.orbits import CircularOrbit, KeplerianOrbit, PositionAngleType
+from org.orekit.propagation import FieldSpacecraftState, SpacecraftState
+from org.orekit.propagation.analytical import KeplerianPropagator
+from org.orekit.time import (
     AbsoluteDate,
     DateComponents,
     FieldAbsoluteDate,
     TimeComponents,
     TimeScalesFactory,
 )
-from org.orekit.utils import AngularCoordinates, IERSConventions  # noqa: E402
+from org.orekit.utils import AngularCoordinates, IERSConventions
 
 
 EPSILON_ANGLE = 1.0e-10

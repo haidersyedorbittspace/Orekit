@@ -10,11 +10,11 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir, setup_orekit_data
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.frames import FramesFactory, ITRFVersion  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
+from org.orekit.frames import FramesFactory, ITRFVersion
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, IERSConventions
 
 
 class VersionedITRFFrameTest(unittest.TestCase):

@@ -9,10 +9,10 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
-from org.hipparchus.complex import Complex  # noqa: E402
-from org.hipparchus.random import MersenneTwister  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.propagation.semianalytical.dsst.utilities import GHmsjPolynomials  # noqa: E402
+from org.hipparchus.complex import Complex
+from org.hipparchus.random import MersenneTwister
+from org.hipparchus.util import FastMath
+from org.orekit.propagation.semianalytical.dsst.utilities import GHmsjPolynomials
 
 EPS = 1e-10
 

@@ -6,10 +6,10 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.bodies import Ellipsoid  # noqa: E402
-from org.orekit.frames import FramesFactory, Predefined  # noqa: E402
-from org.orekit.models.earth import ReferenceEllipsoid  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.bodies import Ellipsoid
+from org.orekit.frames import FramesFactory, Predefined
+from org.orekit.models.earth import ReferenceEllipsoid
 
 
 def check_principal_axes(test_case, ps, expected_u, expected_v):

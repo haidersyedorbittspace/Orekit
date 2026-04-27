@@ -9,8 +9,8 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.bodies import CR3BPFactory  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
+from org.orekit.bodies import CR3BPFactory
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
 
 
 class CR3BPFactoryTest(unittest.TestCase):

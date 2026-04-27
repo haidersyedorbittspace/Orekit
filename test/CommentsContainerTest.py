@@ -3,12 +3,12 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from java.io import File  # noqa: E402
-from java.util import ArrayList  # noqa: E402
-from org.orekit.data import DataSource  # noqa: E402
-from org.orekit.files.ccsds.ndm import ParsedUnitsBehavior, ParserBuilder  # noqa: E402
+from java.io import File
+from java.util import ArrayList
+from org.orekit.data import DataSource
+from org.orekit.files.ccsds.ndm import ParsedUnitsBehavior, ParserBuilder
 
 
 class CommentsContainerTest(unittest.TestCase):

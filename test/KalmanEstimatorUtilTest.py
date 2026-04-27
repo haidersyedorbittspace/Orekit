@@ -3,14 +3,14 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JArray, JDouble  # noqa: E402
+from jpype import JArray, JDouble
 
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.estimation.measurements import EstimatedMeasurement  # noqa: E402
-from org.orekit.estimation.measurements.EstimatedMeasurementBase import Status  # noqa: E402
-from org.orekit.estimation.sequential import KalmanEstimatorUtil  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.utils import ParameterDriver, ParameterDriversList, TimeStampedPVCoordinates  # noqa: E402
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.estimation.measurements import EstimatedMeasurement
+from org.orekit.estimation.measurements.EstimatedMeasurementBase import Status
+from org.orekit.estimation.sequential import KalmanEstimatorUtil
+from org.orekit.propagation import SpacecraftState
+from org.orekit.utils import ParameterDriver, ParameterDriversList, TimeStampedPVCoordinates
 
 
 class KalmanEstimatorUtilTest(unittest.TestCase):

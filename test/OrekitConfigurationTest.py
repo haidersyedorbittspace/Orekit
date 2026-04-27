@@ -10,8 +10,8 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.util import MathUtils  # noqa: E402
-from org.orekit.utils import OrekitConfiguration  # noqa: E402
+from org.hipparchus.util import MathUtils
+from org.orekit.utils import OrekitConfiguration
 
 
 class OrekitConfigurationTest(unittest.TestCase):

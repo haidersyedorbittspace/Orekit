@@ -5,9 +5,9 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JImplements, JOverride  # noqa: E402
-from java.io import BufferedReader, FileInputStream  # noqa: E402
-from org.orekit.data import DataSource, TruncatingFilter  # noqa: E402
+from jpype import JImplements, JOverride
+from java.io import BufferedReader, FileInputStream
+from org.orekit.data import DataSource, TruncatingFilter
 
 _STREAM_OPENER = DataSource.StreamOpener
 

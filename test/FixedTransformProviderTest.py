@@ -9,9 +9,9 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.frames import FixedTransformProvider, FramesFactory, Transform  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
+from org.orekit.frames import FixedTransformProvider, FramesFactory, Transform
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Constants
 
 
 class FixedTransformProviderTest(unittest.TestCase):

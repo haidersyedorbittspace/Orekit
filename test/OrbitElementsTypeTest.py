@@ -6,18 +6,18 @@ from jpype import JArray, JDouble
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.bodies import OneAxisEllipsoid  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.files.ccsds.definitions import Units  # noqa: E402
-from org.orekit.files.ccsds.ndm.odm.ocm import OrbitElementsType  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import KeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions  # noqa: E402
-from org.orekit.utils.units import Unit  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.bodies import OneAxisEllipsoid
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.files.ccsds.definitions import Units
+from org.orekit.files.ccsds.ndm.odm.ocm import OrbitElementsType
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import KeplerianOrbit, PositionAngleType
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Constants, IERSConventions
+from org.orekit.utils.units import Unit
 
 EPSILON_TEST = 1.0e-12
 

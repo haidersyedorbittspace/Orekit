@@ -5,11 +5,11 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D  # noqa: E402
-from org.orekit.bodies import CelestialBodyFactory  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions, TimeStampedPVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.frames import FramesFactory
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, IERSConventions, TimeStampedPVCoordinates
 
 
 def create_pv(year, month, day, x_km, y_km, z_km, vx_km_s, vy_km_s, vz_km_s):

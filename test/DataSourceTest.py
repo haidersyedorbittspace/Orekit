@@ -5,11 +5,11 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JImplements, JOverride  # noqa: E402
-from java.io import File, FileInputStream, InputStreamReader, BufferedReader  # noqa: E402
-from java.nio.charset import StandardCharsets  # noqa: E402
-from java.nio.file import Paths  # noqa: E402
-from org.orekit.data import DataSource  # noqa: E402
+from jpype import JImplements, JOverride
+from java.io import File, FileInputStream, InputStreamReader, BufferedReader
+from java.nio.charset import StandardCharsets
+from java.nio.file import Paths
+from org.orekit.data import DataSource
 
 _STREAM_OPENER = DataSource.StreamOpener
 _READER_OPENER = DataSource.ReaderOpener

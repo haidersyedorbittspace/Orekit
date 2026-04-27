@@ -3,12 +3,12 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from java.time import Duration  # noqa: E402
-from org.orekit.errors import OrekitIllegalArgumentException  # noqa: E402
-from org.orekit.files.iirv.terms import DayOfYearTerm, VectorEpochTerm  # noqa: E402
-from org.orekit.time import (  # noqa: E402
+from java.time import Duration
+from org.orekit.errors import OrekitIllegalArgumentException
+from org.orekit.files.iirv.terms import DayOfYearTerm, VectorEpochTerm
+from org.orekit.time import (
     AbsoluteDate, DateComponents, TimeComponents, TimeScalesFactory)
 
 

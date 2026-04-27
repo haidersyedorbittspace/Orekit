@@ -8,28 +8,28 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from java.io import BufferedWriter, FileOutputStream, OutputStreamWriter  # noqa: E402
-from java.nio.charset import StandardCharsets  # noqa: E402
-from java.util import ArrayList  # noqa: E402
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from java.io import BufferedWriter, FileOutputStream, OutputStreamWriter
+from java.nio.charset import StandardCharsets
+from java.util import ArrayList
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.geometry.euclidean.threed import Rotation  # noqa: E402
-from org.orekit.attitudes import AttitudeProvider, FrameAlignedProvider  # noqa: E402
-from org.orekit.bodies import CelestialBodyFactory  # noqa: E402
-from org.orekit.data import DataSource  # noqa: E402
-from org.orekit.errors import OrekitIllegalArgumentException, OrekitMessages  # noqa: E402
-from org.orekit.files.ccsds.definitions import CelestialBodyFrame, FrameFacade, SpacecraftBodyFrame, TimeSystem  # noqa: E402
-from org.orekit.files.ccsds.ndm import ParserBuilder, WriterBuilder  # noqa: E402
-from org.orekit.files.ccsds.ndm.adm import AdmHeader, AttitudeType  # noqa: E402
-from org.orekit.files.ccsds.ndm.adm.aem import AemMetadata, AttitudeWriter  # noqa: E402
-from org.orekit.files.ccsds.utils import FileFormat  # noqa: E402
-from org.orekit.files.general import OrekitAttitudeEphemerisFile  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import KeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.propagation.analytical import KeplerianPropagator  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import AngularDerivativesFilter, Constants  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Rotation
+from org.orekit.attitudes import AttitudeProvider, FrameAlignedProvider
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.data import DataSource
+from org.orekit.errors import OrekitIllegalArgumentException, OrekitMessages
+from org.orekit.files.ccsds.definitions import CelestialBodyFrame, FrameFacade, SpacecraftBodyFrame, TimeSystem
+from org.orekit.files.ccsds.ndm import ParserBuilder, WriterBuilder
+from org.orekit.files.ccsds.ndm.adm import AdmHeader, AttitudeType
+from org.orekit.files.ccsds.ndm.adm.aem import AemMetadata, AttitudeWriter
+from org.orekit.files.ccsds.utils import FileFormat
+from org.orekit.files.general import OrekitAttitudeEphemerisFile
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import KeplerianOrbit, PositionAngleType
+from org.orekit.propagation import SpacecraftState
+from org.orekit.propagation.analytical import KeplerianPropagator
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import AngularDerivativesFilter, Constants
 
 
 class OrekitAttitudeEphemerisFileTest(unittest.TestCase):

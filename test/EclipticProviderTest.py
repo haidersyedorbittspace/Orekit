@@ -9,11 +9,11 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.bodies import CelestialBodyFactory  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.frames import FramesFactory
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, IERSConventions
+from org.hipparchus.geometry.euclidean.threed import Vector3D
 
 
 class EclipticProviderTest(unittest.TestCase):

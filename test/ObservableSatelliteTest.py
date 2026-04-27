@@ -9,7 +9,7 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.estimation.measurements import ObservableSatellite  # noqa: E402
+from org.orekit.estimation.measurements import ObservableSatellite
 
 
 class ObservableSatelliteTest(unittest.TestCase):

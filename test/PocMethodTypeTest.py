@@ -3,10 +3,10 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.orekit.files.ccsds.definitions import PocMethodType  # noqa: E402
-from org.orekit.ssa.collision.shorttermencounter.probability.twod import ShortTermEncounter2DPOCMethodType  # noqa: E402
+from org.orekit.files.ccsds.definitions import PocMethodType
+from org.orekit.ssa.collision.shorttermencounter.probability.twod import ShortTermEncounter2DPOCMethodType
 
 
 class PocMethodTypeTest(unittest.TestCase):

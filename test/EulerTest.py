@@ -3,9 +3,9 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.hipparchus.geometry.euclidean.threed import RotationOrder  # noqa: E402
-from org.orekit.errors import OrekitException  # noqa: E402
-from org.orekit.files.ccsds.ndm.adm.apm import Euler  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import RotationOrder
+from org.orekit.errors import OrekitException
+from org.orekit.files.ccsds.ndm.adm.apm import Euler
 
 
 class EulerTest(unittest.TestCase):

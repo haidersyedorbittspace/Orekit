@@ -5,14 +5,14 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.geometry.euclidean.threed import FieldVector3D, Vector3D  # noqa: E402
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.bodies import CelestialBodyFactory  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, FrameAdapter  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import FieldVector3D, Vector3D
+from org.hipparchus.util import Binary64Field
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.frames import FramesFactory
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, FrameAdapter
 
 
 class FrameAdapterTest(unittest.TestCase):

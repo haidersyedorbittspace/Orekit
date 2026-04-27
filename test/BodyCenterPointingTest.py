@@ -6,20 +6,20 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from java.util import ArrayList  # noqa: E402
-from org.hipparchus.complex import ComplexField  # noqa: E402
-from org.hipparchus.fitting import PolynomialCurveFitter, WeightedObservedPoint  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import FieldRotation, FieldVector3D, Line, Rotation, Vector3D  # noqa: E402
-from org.hipparchus.util import Binary64Field, MathArrays  # noqa: E402
-from org.orekit.attitudes import BodyCenterPointing  # noqa: E402
-from org.orekit.bodies import OneAxisEllipsoid  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import CircularOrbit, FieldCircularOrbit, FieldKeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.propagation.analytical import EcksteinHechlerPropagator, FieldEcksteinHechlerPropagator  # noqa: E402
-from org.orekit.time import AbsoluteDate, DateComponents, FieldAbsoluteDate, TimeComponents, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import AngularCoordinates, Constants, FieldAngularCoordinates, FieldPVCoordinates, IERSConventions, PVCoordinates  # noqa: E402
+from java.util import ArrayList
+from org.hipparchus.complex import ComplexField
+from org.hipparchus.fitting import PolynomialCurveFitter, WeightedObservedPoint
+from org.hipparchus.geometry.euclidean.threed import FieldRotation, FieldVector3D, Line, Rotation, Vector3D
+from org.hipparchus.util import Binary64Field, MathArrays
+from org.orekit.attitudes import BodyCenterPointing
+from org.orekit.bodies import OneAxisEllipsoid
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CircularOrbit, FieldCircularOrbit, FieldKeplerianOrbit, PositionAngleType
+from org.orekit.propagation.analytical import EcksteinHechlerPropagator, FieldEcksteinHechlerPropagator
+from org.orekit.time import AbsoluteDate, DateComponents, FieldAbsoluteDate, TimeComponents, TimeScalesFactory
+from org.orekit.utils import AngularCoordinates, Constants, FieldAngularCoordinates, FieldPVCoordinates, IERSConventions, PVCoordinates
 
 
 class BodyCenterPointingTest(unittest.TestCase):

@@ -5,15 +5,15 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D  # noqa: E402
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.attitudes import BoundedAttitudeProvider, FrameAlignedProvider  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeInterval  # noqa: E402
-from org.orekit.utils import PVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
+from org.hipparchus.util import Binary64Field
+from org.orekit.attitudes import BoundedAttitudeProvider, FrameAlignedProvider
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit
+from org.orekit.time import AbsoluteDate, TimeInterval
+from org.orekit.utils import PVCoordinates
 
 
 def _get_default_orbit(date):

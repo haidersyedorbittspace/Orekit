@@ -3,12 +3,12 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from java.lang import IllegalArgumentException  # noqa: E402
-from org.orekit.bodies import CelestialBodyFactory  # noqa: E402
-from org.orekit.files.ccsds.definitions import CelestialBodyFrame, CenterName, ModifiedFrame  # noqa: E402
-from org.orekit.frames import Frame, FramesFactory, L2Frame  # noqa: E402
+from java.lang import IllegalArgumentException
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.files.ccsds.definitions import CelestialBodyFrame, CenterName, ModifiedFrame
+from org.orekit.frames import Frame, FramesFactory, L2Frame
 
 
 class CenterNameTest(unittest.TestCase):

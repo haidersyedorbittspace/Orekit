@@ -5,10 +5,10 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.hipparchus.complex import ComplexField  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.util import Binary64, Binary64Field, FastMath  # noqa: E402
-from org.orekit.bodies import FieldGeodeticPoint, GeodeticPoint  # noqa: E402
+from org.hipparchus.complex import ComplexField
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.util import Binary64, Binary64Field, FastMath
+from org.orekit.bodies import FieldGeodeticPoint, GeodeticPoint
 
 
 class FieldGeodeticPointTest(unittest.TestCase):

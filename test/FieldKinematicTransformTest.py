@@ -5,16 +5,16 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.hipparchus.complex import ComplexField  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import (  # noqa: E402
+from org.hipparchus.complex import ComplexField
+from org.hipparchus.geometry.euclidean.threed import (
     FieldRotation,
     FieldVector3D,
     Rotation,
     Vector3D,
 )
-from org.orekit.frames import FieldKinematicTransform, KinematicTransform  # noqa: E402
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate  # noqa: E402
-from org.orekit.utils import FieldPVCoordinates, PVCoordinates, TimeStampedFieldPVCoordinates  # noqa: E402
+from org.orekit.frames import FieldKinematicTransform, KinematicTransform
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
+from org.orekit.utils import FieldPVCoordinates, PVCoordinates, TimeStampedFieldPVCoordinates
 
 
 class FieldKinematicTransformTest(unittest.TestCase):

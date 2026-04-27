@@ -10,14 +10,14 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.geometry.euclidean.twod import Vector2D  # noqa: E402
-from org.orekit.bodies import Ellipse, OneAxisEllipsoid  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import (CartesianDerivativesFilter, Constants, IERSConventions,  # noqa: E402
-                               TimeStampedPVCoordinates,  # noqa: E402
-                               TimeStampedPVCoordinatesHermiteInterpolator)  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.geometry.euclidean.twod import Vector2D
+from org.orekit.bodies import Ellipse, OneAxisEllipsoid
+from org.orekit.frames import FramesFactory
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import (CartesianDerivativesFilter, Constants, IERSConventions,
+                               TimeStampedPVCoordinates,
+                               TimeStampedPVCoordinatesHermiteInterpolator)
 
 
 class EllipseTest(unittest.TestCase):

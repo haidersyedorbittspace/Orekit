@@ -6,7 +6,7 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.orekit.time import (  # noqa: E402
+from org.orekit.time import (
     AbsoluteDate,
     AbstractTimeInterpolator,
     TimeStampedDouble,

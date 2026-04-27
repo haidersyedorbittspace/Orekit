@@ -9,7 +9,7 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.utils import CartesianDerivativesFilter  # noqa: E402
+from org.orekit.utils import CartesianDerivativesFilter
 
 
 class CartesianDerivativesFilterTest(unittest.TestCase):

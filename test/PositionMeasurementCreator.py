@@ -4,9 +4,9 @@
 import orekit_jpype as orekit
 orekit.initVM()
 
-from MeasurementCreator import MeasurementCreator  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.estimation.measurements import ObservableSatellite, Position  # noqa: E402
+from MeasurementCreator import MeasurementCreator
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.estimation.measurements import ObservableSatellite, Position
 
 
 class PositionMeasurementCreator(MeasurementCreator):

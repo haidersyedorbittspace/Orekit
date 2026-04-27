@@ -3,9 +3,9 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.orekit.estimation.measurements.gnss import (  # noqa: E402
+from org.orekit.estimation.measurements.gnss import (
     Dipole, InterSatellitesWindUp, InterSatellitesWindUpFactory)
-from org.orekit.gnss import SatelliteSystem  # noqa: E402
+from org.orekit.gnss import SatelliteSystem
 
 
 class InterSatellitesWindUpFactoryTest(unittest.TestCase):

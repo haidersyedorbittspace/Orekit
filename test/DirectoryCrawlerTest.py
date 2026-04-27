@@ -5,12 +5,12 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JImplements, JOverride  # noqa: E402
-from java.io import File, IOException  # noqa: E402
-from java.text import ParseException  # noqa: E402
-from java.util.regex import Pattern  # noqa: E402
-from org.orekit.data import DataContext, DataLoader, DirectoryCrawler  # noqa: E402
-from org.orekit.errors import OrekitException  # noqa: E402
+from jpype import JImplements, JOverride
+from java.io import File, IOException
+from java.text import ParseException
+from java.util.regex import Pattern
+from org.orekit.data import DataContext, DataLoader, DirectoryCrawler
+from org.orekit.errors import OrekitException
 
 
 @JImplements(DataLoader)

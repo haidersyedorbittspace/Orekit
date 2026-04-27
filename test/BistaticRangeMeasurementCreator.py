@@ -6,14 +6,14 @@ import math
 import orekit_jpype as orekit
 orekit.initVM()
 
-from jpype import JImplements, JOverride  # noqa: E402
-from org.hipparchus.analysis import UnivariateFunction  # noqa: E402
-from org.hipparchus.analysis.solvers import BracketingNthOrderBrentSolver  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.estimation.measurements import BistaticRange, ObservableSatellite  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
+from jpype import JImplements, JOverride
+from org.hipparchus.analysis import UnivariateFunction
+from org.hipparchus.analysis.solvers import BracketingNthOrderBrentSolver
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.estimation.measurements import BistaticRange, ObservableSatellite
+from org.orekit.utils import Constants
 
-from MeasurementCreator import MeasurementCreator  # noqa: E402
+from MeasurementCreator import MeasurementCreator
 
 
 class BistaticRangeMeasurementCreator(MeasurementCreator):

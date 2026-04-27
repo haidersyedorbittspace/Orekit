@@ -6,10 +6,10 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.forces.gravity.potential import GravityFieldFactory  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.models.earth import ReferenceEllipsoid  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
+from org.orekit.forces.gravity.potential import GravityFieldFactory
+from org.orekit.frames import FramesFactory
+from org.orekit.models.earth import ReferenceEllipsoid
+from org.orekit.utils import Constants
 
 
 def _wgs84():

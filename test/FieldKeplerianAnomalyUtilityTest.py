@@ -10,9 +10,9 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.complex import Complex  # noqa: E402
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.orbits import (  # noqa: E402
+from org.hipparchus.complex import Complex
+from org.hipparchus.util import Binary64Field
+from org.orekit.orbits import (
     FieldKeplerianAnomalyUtility,
     KeplerianAnomalyUtility,
     PositionAngleType,

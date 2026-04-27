@@ -3,12 +3,12 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JArray, JInt, JLong  # noqa: E402
+from jpype import JArray, JInt, JLong
 
-from org.hipparchus.linear import MatrixUtils  # noqa: E402
-from org.hipparchus.random import Well19937a  # noqa: E402
-from org.hipparchus.util import MathArrays  # noqa: E402
-from org.orekit.estimation.measurements.gnss import (  # noqa: E402
+from org.hipparchus.linear import MatrixUtils
+from org.hipparchus.random import Well19937a
+from org.hipparchus.util import MathArrays
+from org.orekit.estimation.measurements.gnss import (
     IntegerBootstrapping, IntegerLeastSquareSolution, IntegerLeastSquareComparator)
 
 

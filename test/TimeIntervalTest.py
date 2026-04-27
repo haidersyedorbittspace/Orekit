@@ -5,7 +5,7 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.time import AbsoluteDate, TimeInterval  # noqa: E402
+from org.orekit.time import AbsoluteDate, TimeInterval
 
 
 class TimeIntervalTest(unittest.TestCase):

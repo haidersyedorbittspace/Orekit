@@ -12,9 +12,9 @@ from jpype import JImplements, JOverride
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.ode.events import Action  # noqa: E402
-from org.orekit.propagation.events import BooleanDetector, EventDetectionSettings  # noqa: E402
-from org.orekit.propagation.events.handlers import EventHandler  # noqa: E402
+from org.hipparchus.ode.events import Action
+from org.orekit.propagation.events import BooleanDetector, EventDetectionSettings
+from org.orekit.propagation.events.handlers import EventHandler
 
 
 def make_mock_detector(state):

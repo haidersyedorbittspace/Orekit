@@ -13,10 +13,10 @@ from jpype import JImplements, JOverride
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.propagation.events import DateDetector, NegateDetector, EventDetectionSettings  # noqa: E402
-from org.orekit.propagation.events.handlers import EventHandler  # noqa: E402
-from org.hipparchus.ode.events import Action  # noqa: E402
+from org.orekit.propagation import SpacecraftState
+from org.orekit.propagation.events import DateDetector, NegateDetector, EventDetectionSettings
+from org.orekit.propagation.events.handlers import EventHandler
+from org.hipparchus.ode.events import Action
 
 
 def make_mock_event_detector(g_value):

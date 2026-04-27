@@ -7,14 +7,14 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JArray, JDouble  # noqa: E402
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from jpype import JArray, JDouble
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.analysis.polynomials import PolynomialFunction  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.time import AbsoluteDate, AbstractTimeInterpolator  # noqa: E402
-from org.orekit.utils import AbsolutePVCoordinates, AbsolutePVCoordinatesHermiteInterpolator, CartesianDerivativesFilter  # noqa: E402
+from org.hipparchus.analysis.polynomials import PolynomialFunction
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.frames import FramesFactory
+from org.orekit.time import AbsoluteDate, AbstractTimeInterpolator
+from org.orekit.utils import AbsolutePVCoordinates, AbsolutePVCoordinatesHermiteInterpolator, CartesianDerivativesFilter
 
 
 def _random_polynomial(degree, rng):

@@ -8,25 +8,25 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from java.util import ArrayList  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.attitudes import FrameAlignedProvider  # noqa: E402
-from org.orekit.bodies import CelestialBodyFactory, GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.data import DataSource  # noqa: E402
-from org.orekit.files.ccsds.definitions import BodyFacade, FrameFacade, TimeSystem  # noqa: E402
-from org.orekit.files.ccsds.ndm import ParserBuilder, WriterBuilder  # noqa: E402
-from org.orekit.files.ccsds.ndm.odm.oem import EphemerisOemWriter, OemMetadata  # noqa: E402
-from org.orekit.files.ccsds.utils import FileFormat  # noqa: E402
-from org.orekit.files.general import EphemerisSegmentPropagator, OrekitEphemerisFile  # noqa: E402
-from org.orekit.frames import FramesFactory, TopocentricFrame  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, KeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.propagation import SpacecraftState, SpacecraftStateInterpolator  # noqa: E402
-from org.orekit.propagation.analytical import Ephemeris, KeplerianPropagator  # noqa: E402
-from org.orekit.propagation.events import ElevationDetector, EventsLogger  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import CartesianDerivativesFilter, Constants, IERSConventions  # noqa: E402
+from java.util import ArrayList
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.attitudes import FrameAlignedProvider
+from org.orekit.bodies import CelestialBodyFactory, GeodeticPoint, OneAxisEllipsoid
+from org.orekit.data import DataSource
+from org.orekit.files.ccsds.definitions import BodyFacade, FrameFacade, TimeSystem
+from org.orekit.files.ccsds.ndm import ParserBuilder, WriterBuilder
+from org.orekit.files.ccsds.ndm.odm.oem import EphemerisOemWriter, OemMetadata
+from org.orekit.files.ccsds.utils import FileFormat
+from org.orekit.files.general import EphemerisSegmentPropagator, OrekitEphemerisFile
+from org.orekit.frames import FramesFactory, TopocentricFrame
+from org.orekit.orbits import CartesianOrbit, KeplerianOrbit, PositionAngleType
+from org.orekit.propagation import SpacecraftState, SpacecraftStateInterpolator
+from org.orekit.propagation.analytical import Ephemeris, KeplerianPropagator
+from org.orekit.propagation.events import ElevationDetector, EventsLogger
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import CartesianDerivativesFilter, Constants, IERSConventions
 
 
 class OrekitEphemerisFileTest(unittest.TestCase):

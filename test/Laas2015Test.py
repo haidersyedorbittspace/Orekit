@@ -8,14 +8,14 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
-from java.io import File  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
+from java.io import File
 
-from org.hipparchus.analysis.differentiation import DSFactory  # noqa: E402
-from org.hipparchus.util import Binary64  # noqa: E402
-from org.orekit.data import DataSource  # noqa: E402
-from org.orekit.files.ccsds.ndm import ParserBuilder  # noqa: E402
-from org.orekit.ssa.collision.shorttermencounter.probability.twod import Laas2015  # noqa: E402
+from org.hipparchus.analysis.differentiation import DSFactory
+from org.hipparchus.util import Binary64
+from org.orekit.data import DataSource
+from org.orekit.files.ccsds.ndm import ParserBuilder
+from org.orekit.ssa.collision.shorttermencounter.probability.twod import Laas2015
 
 
 class Laas2015Test(unittest.TestCase):

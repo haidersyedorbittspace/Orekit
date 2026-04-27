@@ -4,18 +4,18 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from java.util import Arrays  # noqa: E402
-from org.hipparchus.linear import MatrixUtils  # noqa: E402
-from org.orekit.data import DataContext  # noqa: E402
-from org.orekit.errors import OrekitException  # noqa: E402
-from org.orekit.files.ccsds.definitions import (  # noqa: E402
+from java.util import Arrays
+from org.hipparchus.linear import MatrixUtils
+from org.orekit.data import DataContext
+from org.orekit.errors import OrekitException
+from org.orekit.files.ccsds.definitions import (
     CelestialBodyFrame, FrameFacade, OrbitRelativeFrame, SpacecraftBodyFrame)
-from org.orekit.frames import FramesFactory, Transform  # noqa: E402
-from org.orekit.orbits import KeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions  # noqa: E402
+from org.orekit.frames import FramesFactory, Transform
+from org.orekit.orbits import KeplerianOrbit, PositionAngleType
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, IERSConventions
 
 
 class FrameFacadeTest(unittest.TestCase):

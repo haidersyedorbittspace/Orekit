@@ -5,13 +5,13 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_data  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_data
 
-from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.bodies import CR3BPFactory  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import AbsolutePVCoordinates, LagrangianPoints, PVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
+from org.hipparchus.util import FastMath
+from org.orekit.bodies import CR3BPFactory
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import AbsolutePVCoordinates, LagrangianPoints, PVCoordinates
 
 
 class CR3BPSystemTest(unittest.TestCase):

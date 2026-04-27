@@ -13,21 +13,21 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
-from java.io import File  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
+from java.io import File
 
-from org.hipparchus.analysis.differentiation import DSFactory  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D, FieldVector3D  # noqa: E402
-from org.hipparchus.linear import BlockRealMatrix, BlockFieldMatrix  # noqa: E402
-from org.hipparchus.util import Binary64, Binary64Field  # noqa: E402
-from org.orekit.data import DataSource  # noqa: E402
-from org.orekit.files.ccsds.ndm import ParserBuilder  # noqa: E402
-from org.orekit.frames import FramesFactory, LOFType  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit  # noqa: E402
-from org.orekit.propagation import StateCovariance, FieldStateCovariance  # noqa: E402
-from org.orekit.ssa.collision.shorttermencounter.probability.twod import Alfano2005  # noqa: E402
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants, PVCoordinates, FieldPVCoordinates  # noqa: E402
+from org.hipparchus.analysis.differentiation import DSFactory
+from org.hipparchus.geometry.euclidean.threed import Vector3D, FieldVector3D
+from org.hipparchus.linear import BlockRealMatrix, BlockFieldMatrix
+from org.hipparchus.util import Binary64, Binary64Field
+from org.orekit.data import DataSource
+from org.orekit.files.ccsds.ndm import ParserBuilder
+from org.orekit.frames import FramesFactory, LOFType
+from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit
+from org.orekit.propagation import StateCovariance, FieldStateCovariance
+from org.orekit.ssa.collision.shorttermencounter.probability.twod import Alfano2005
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
+from org.orekit.utils import Constants, PVCoordinates, FieldPVCoordinates
 
 
 class Alfano2005Test(unittest.TestCase):

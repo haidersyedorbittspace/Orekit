@@ -6,13 +6,13 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype.types import JLong  # noqa: E402
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from jpype.types import JLong
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D  # noqa: E402
-from org.hipparchus.random import Well1024a  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import PVCoordinates, TimeStampedAngularCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
+from org.hipparchus.random import Well1024a
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import PVCoordinates, TimeStampedAngularCoordinates
 
 
 class TimeStampedAngularCoordinatesTest(unittest.TestCase):

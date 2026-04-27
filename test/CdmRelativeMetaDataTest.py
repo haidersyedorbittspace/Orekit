@@ -4,10 +4,10 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.files.ccsds.ndm.cdm import (  # noqa: E402
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.files.ccsds.ndm.cdm import (
     CdmRelativeMetadata, CdmRelativeMetadataKey, ScreenType, ScreenVolumeFrame, ScreenVolumeShape)
-from org.orekit.time import AbsoluteDate  # noqa: E402
+from org.orekit.time import AbsoluteDate
 
 
 class CdmRelativeMetaDataTest(unittest.TestCase):

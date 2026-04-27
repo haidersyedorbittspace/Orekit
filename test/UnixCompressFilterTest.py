@@ -5,10 +5,10 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JArray, JByte, JImplements, JOverride  # noqa: E402
-from java.io import BufferedReader, ByteArrayInputStream, FileInputStream, IOException  # noqa: E402
-from org.orekit.data import DataSource, UnixCompressFilter  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitIOException, OrekitMessages  # noqa: E402
+from jpype import JArray, JByte, JImplements, JOverride
+from java.io import BufferedReader, ByteArrayInputStream, FileInputStream, IOException
+from org.orekit.data import DataSource, UnixCompressFilter
+from org.orekit.errors import OrekitException, OrekitIOException, OrekitMessages
 
 _STREAM_OPENER = DataSource.StreamOpener
 

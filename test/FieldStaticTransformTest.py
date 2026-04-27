@@ -6,8 +6,8 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.hipparchus.complex import Complex, ComplexField  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import (  # noqa: E402
+from org.hipparchus.complex import Complex, ComplexField
+from org.hipparchus.geometry.euclidean.threed import (
     FieldLine,
     FieldRotation,
     FieldVector3D,
@@ -15,9 +15,9 @@ from org.hipparchus.geometry.euclidean.threed import (  # noqa: E402
     RotationConvention,
     Vector3D,
 )
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.frames import FieldStaticTransform, StaticTransform  # noqa: E402
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate  # noqa: E402
+from org.hipparchus.util import Binary64Field
+from org.orekit.frames import FieldStaticTransform, StaticTransform
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
 
 
 class FieldStaticTransformTest(unittest.TestCase):

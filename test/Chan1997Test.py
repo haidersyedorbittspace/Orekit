@@ -7,11 +7,11 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.analysis.differentiation import DSFactory  # noqa: E402
-from org.hipparchus.util import Binary64  # noqa: E402
-from org.orekit.ssa.collision.shorttermencounter.probability.twod import Chan1997  # noqa: E402
+from org.hipparchus.analysis.differentiation import DSFactory
+from org.hipparchus.util import Binary64
+from org.orekit.ssa.collision.shorttermencounter.probability.twod import Chan1997
 
 
 class Chan1997Test(unittest.TestCase):

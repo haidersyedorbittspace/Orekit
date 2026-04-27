@@ -5,7 +5,7 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.utils import DataDictionary, DoubleArrayDictionary  # noqa: E402
+from org.orekit.utils import DataDictionary, DoubleArrayDictionary
 
 
 class DataDictionaryTest(unittest.TestCase):
@@ -15,7 +15,7 @@ class DataDictionaryTest(unittest.TestCase):
 
     def test_put_get(self):
         dictionary = DataDictionary()
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         dictionary.put("a", JArray(JDouble)([1.0, 2.0, 3.0]))
         dictionary.put("string", "Lorem Ipsum")
         dictionary.put("int", 9)
@@ -38,7 +38,7 @@ class DataDictionaryTest(unittest.TestCase):
         self.assertEqual("Lorem Ipsum", str(copy.get("string")))
 
     def test_arrays_are_copied(self):
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         dictionary = DataDictionary()
         original = JArray(JDouble)([1.0, 2.0, 3.0])
         dictionary.put("a", original)
@@ -48,7 +48,7 @@ class DataDictionaryTest(unittest.TestCase):
         self.assertAlmostEqual(3.0, float(retrieved[2]), delta=1e-15)
 
     def test_increment(self):
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         dictionary = DataDictionary()
         dictionary.put("a", JArray(JDouble)([1.0, 2.0, 3.0]))
         dictionary.getEntry("a").increment(JArray(JDouble)([2.0, 4.0, 8.0]))
@@ -58,7 +58,7 @@ class DataDictionaryTest(unittest.TestCase):
         self.assertAlmostEqual(11.0, float(result[2]), delta=1e-15)
 
     def test_scaled_increment(self):
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         dictionary = DataDictionary()
         dictionary.put("a", JArray(JDouble)([1.0, 2.0, 3.0]))
         other = DoubleArrayDictionary()
@@ -70,7 +70,7 @@ class DataDictionaryTest(unittest.TestCase):
         self.assertAlmostEqual(5.0, float(result[2]), delta=1e-15)
 
     def test_zero(self):
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         dictionary = DataDictionary()
         dictionary.put("a", JArray(JDouble)([1.0, 2.0, 3.0]))
         dictionary.getEntry("a").zero()
@@ -80,7 +80,7 @@ class DataDictionaryTest(unittest.TestCase):
         self.assertAlmostEqual(0.0, float(result[2]), delta=1e-15)
 
     def test_data_management(self):
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         dictionary = DataDictionary()
         dictionary.put("a", JArray(JDouble)([1.0, 2.0, 3.0]))
         dictionary.put("b", JArray(JDouble)([4.0]))
@@ -101,7 +101,7 @@ class DataDictionaryTest(unittest.TestCase):
         self.assertTrue(dictionary.getData().isEmpty())
 
     def test_replace(self):
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         dictionary = DataDictionary()
         dictionary.put("a", JArray(JDouble)([1.0, 2.0, 3.0]))
         dictionary.put("toreplace", "Lorem Ipsum")
@@ -117,7 +117,7 @@ class DataDictionaryTest(unittest.TestCase):
         self.assertEqual(9, int(dictionary.get("b")))
 
     def test_to_map(self):
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         dictionary = DataDictionary()
         dictionary.put("a", JArray(JDouble)([1.0, 2.0, 3.0]))
         dictionary.put("d", "Lorem Ipsum")

@@ -11,22 +11,22 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir, setup_orekit_data
 setup_orekit_curdir("resources/regular-data")
 
-from jpype import JArray, JDouble  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.estimation.iod import IodGooding  # noqa: E402
-from org.orekit.estimation.measurements import AngularAzEl, AngularRaDec, GroundStation, ObservableSatellite  # noqa: E402
-from org.orekit.frames import FramesFactory, TopocentricFrame  # noqa: E402
-from org.orekit.orbits import KeplerianOrbit, OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.time import AbsoluteDate, Month, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions  # noqa: E402
+from jpype import JArray, JDouble
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.util import FastMath
+from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
+from org.orekit.estimation.iod import IodGooding
+from org.orekit.estimation.measurements import AngularAzEl, AngularRaDec, GroundStation, ObservableSatellite
+from org.orekit.frames import FramesFactory, TopocentricFrame
+from org.orekit.orbits import KeplerianOrbit, OrbitType, PositionAngleType
+from org.orekit.time import AbsoluteDate, Month, TimeScalesFactory
+from org.orekit.utils import Constants, IERSConventions
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from AngularAzElMeasurementCreator import AngularAzElMeasurementCreator  # noqa: E402
-from AngularRaDecMeasurementCreator import AngularRaDecMeasurementCreator  # noqa: E402
-from PVMeasurementCreator import PVMeasurementCreator  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from AngularAzElMeasurementCreator import AngularAzElMeasurementCreator
+from AngularRaDecMeasurementCreator import AngularRaDecMeasurementCreator
+from PVMeasurementCreator import PVMeasurementCreator
 
 
 class IodGoodingTest(unittest.TestCase):

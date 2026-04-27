@@ -11,19 +11,19 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from jpype import JImplements, JOverride  # noqa: E402
-from org.hipparchus.stat.descriptive import StreamingStatistics  # noqa: E402
-from org.hipparchus.stat.descriptive.rank import Median  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.estimation.measurements import AbstractMeasurement, AngularAzEl  # noqa: E402
-from org.orekit.orbits import OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.utils import Differentiation, ParameterDriver, ParameterFunction  # noqa: E402
+from jpype import JImplements, JOverride
+from org.hipparchus.stat.descriptive import StreamingStatistics
+from org.hipparchus.stat.descriptive.rank import Median
+from org.hipparchus.util import FastMath
+from org.orekit.estimation.measurements import AbstractMeasurement, AngularAzEl
+from org.orekit.orbits import OrbitType, PositionAngleType
+from org.orekit.time import AbsoluteDate
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.utils import Differentiation, ParameterDriver, ParameterFunction
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from AngularAzElMeasurementCreator import AngularAzElMeasurementCreator  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from AngularAzElMeasurementCreator import AngularAzElMeasurementCreator
 
 
 class AngularAzElTest(unittest.TestCase):

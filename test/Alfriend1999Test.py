@@ -9,22 +9,22 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-import ArmellinUtils  # noqa: E402
+import ArmellinUtils
 
-from org.hipparchus.analysis.differentiation import DSFactory  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D, FieldVector3D  # noqa: E402
-from org.hipparchus.linear import BlockRealMatrix, BlockFieldMatrix  # noqa: E402
-from org.hipparchus.util import Binary64, Binary64Field  # noqa: E402
-from org.orekit.frames import FramesFactory, LOFType  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit  # noqa: E402
-from org.orekit.propagation import StateCovariance, FieldStateCovariance  # noqa: E402
-from org.orekit.ssa.collision.shorttermencounter.probability.twod import (  # noqa: E402
+from org.hipparchus.analysis.differentiation import DSFactory
+from org.hipparchus.geometry.euclidean.threed import Vector3D, FieldVector3D
+from org.hipparchus.linear import BlockRealMatrix, BlockFieldMatrix
+from org.hipparchus.util import Binary64, Binary64Field
+from org.orekit.frames import FramesFactory, LOFType
+from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit
+from org.orekit.propagation import StateCovariance, FieldStateCovariance
+from org.orekit.ssa.collision.shorttermencounter.probability.twod import (
     Alfriend1999, ShortTermEncounter2DDefinition, FieldShortTermEncounter2DDefinition
 )
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants, PVCoordinates, FieldPVCoordinates  # noqa: E402
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
+from org.orekit.utils import Constants, PVCoordinates, FieldPVCoordinates
 
 
 class Alfriend1999Test(unittest.TestCase):

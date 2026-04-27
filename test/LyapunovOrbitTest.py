@@ -5,21 +5,21 @@ import unittest
 import orekit_jpype
 orekit_jpype.initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_data  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_data
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.ode.nonstiff import DormandPrince853Integrator  # noqa: E402
-from org.orekit.bodies import CR3BPFactory  # noqa: E402
-from org.orekit.errors import OrekitException  # noqa: E402
-from org.orekit.orbits import (HaloOrbit, LyapunovOrbit, LibrationOrbitFamily,  # noqa: E402
-                                RichardsonExpansion, CR3BPDifferentialCorrection,  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
+from org.orekit.bodies import CR3BPFactory
+from org.orekit.errors import OrekitException
+from org.orekit.orbits import (HaloOrbit, LyapunovOrbit, LibrationOrbitFamily,
+                                RichardsonExpansion, CR3BPDifferentialCorrection,
                                 LibrationOrbitType)
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.propagation.numerical import NumericalPropagator  # noqa: E402
-from org.orekit.propagation.numerical.cr3bp import CR3BPForceModel, STMEquations  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import AbsolutePVCoordinates, LagrangianPoints, PVCoordinates  # noqa: E402
-from jpype import JArray, JDouble  # noqa: E402
+from org.orekit.propagation import SpacecraftState
+from org.orekit.propagation.numerical import NumericalPropagator
+from org.orekit.propagation.numerical.cr3bp import CR3BPForceModel, STMEquations
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import AbsolutePVCoordinates, LagrangianPoints, PVCoordinates
+from jpype import JArray, JDouble
 
 
 class LyapunovOrbitTest(unittest.TestCase):

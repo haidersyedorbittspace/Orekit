@@ -10,7 +10,7 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.orbits import KeplerianAnomalyUtility, PositionAngleType  # noqa: E402
+from org.orekit.orbits import KeplerianAnomalyUtility, PositionAngleType
 
 
 class KeplerianAnomalyUtilityTest(unittest.TestCase):

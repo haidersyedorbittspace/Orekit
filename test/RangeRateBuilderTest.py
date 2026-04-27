@@ -4,13 +4,13 @@ import unittest
 import orekit_jpype as orekit
 orekit.initVM()
 
-from org.hipparchus.linear import MatrixUtils  # noqa: E402
-from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator  # noqa: E402
-from org.orekit.estimation.measurements.generation import RangeRateBuilder  # noqa: E402
-from org.orekit.estimation.measurements.modifiers import Bias  # noqa: E402
+from org.hipparchus.linear import MatrixUtils
+from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator
+from org.orekit.estimation.measurements.generation import RangeRateBuilder
+from org.orekit.estimation.measurements.modifiers import Bias
 
 sys.path.insert(0, '.')
-from AbstractGroundMeasurementBuilderTest import AbstractGroundMeasurementBuilderTestBase  # noqa: E402
+from AbstractGroundMeasurementBuilderTest import AbstractGroundMeasurementBuilderTestBase
 
 SIGMA = 0.01
 BIAS_VAL = 0.002

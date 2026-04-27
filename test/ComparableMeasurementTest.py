@@ -10,16 +10,16 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from jpype import JArray, JDouble, JImplements, JOverride  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.estimation.measurements import (  # noqa: E402
+from jpype import JArray, JDouble, JImplements, JOverride
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.util import FastMath
+from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
+from org.orekit.estimation.measurements import (
     AngularAzEl, ComparableMeasurement, GroundStation, ObservableSatellite, PV, Range
 )
-from org.orekit.frames import FramesFactory, TopocentricFrame  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions  # noqa: E402
+from org.orekit.frames import FramesFactory, TopocentricFrame
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Constants, IERSConventions
 
 
 @JImplements('org.orekit.estimation.measurements.ComparableMeasurement')

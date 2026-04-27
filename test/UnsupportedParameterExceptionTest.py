@@ -9,11 +9,11 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.errors import OrekitException, UnsupportedParameterException  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants, ParameterDriver  # noqa: E402
+from org.orekit.errors import OrekitException, UnsupportedParameterException
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Constants, ParameterDriver
 
-from java.util import ArrayList  # noqa: E402
+from java.util import ArrayList
 
 
 class UnsupportedParameterExceptionTest(unittest.TestCase):

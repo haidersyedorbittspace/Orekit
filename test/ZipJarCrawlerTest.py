@@ -5,10 +5,10 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JImplements, JOverride  # noqa: E402
-from java.io import File  # noqa: E402
-from java.util.regex import Pattern  # noqa: E402
-from org.orekit.data import DataContext, DataLoader, ZipJarCrawler  # noqa: E402
+from jpype import JImplements, JOverride
+from java.io import File
+from java.util.regex import Pattern
+from org.orekit.data import DataContext, DataLoader, ZipJarCrawler
 
 
 @JImplements(DataLoader)

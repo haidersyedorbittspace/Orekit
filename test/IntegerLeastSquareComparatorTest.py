@@ -3,9 +3,9 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JArray, JLong  # noqa: E402
+from jpype import JArray, JLong
 
-from org.orekit.estimation.measurements.gnss import (  # noqa: E402
+from org.orekit.estimation.measurements.gnss import (
     IntegerLeastSquareComparator, IntegerLeastSquareSolution)
 
 

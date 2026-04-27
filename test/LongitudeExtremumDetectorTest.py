@@ -9,16 +9,16 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.bodies import OneAxisEllipsoid  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import EquinoctialOrbit, KeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.propagation.analytical import EcksteinHechlerPropagator, KeplerianPropagator  # noqa: E402
-from org.orekit.propagation.events import AbstractDetector, LongitudeExtremumDetector, EventsLogger  # noqa: E402
-from org.orekit.propagation.events.handlers import ContinueOnEvent  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions, PVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.util import FastMath
+from org.orekit.bodies import OneAxisEllipsoid
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import EquinoctialOrbit, KeplerianOrbit, PositionAngleType
+from org.orekit.propagation.analytical import EcksteinHechlerPropagator, KeplerianPropagator
+from org.orekit.propagation.events import AbstractDetector, LongitudeExtremumDetector, EventsLogger
+from org.orekit.propagation.events.handlers import ContinueOnEvent
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, IERSConventions, PVCoordinates
 
 
 class LongitudeExtremumDetectorTest(unittest.TestCase):

@@ -3,11 +3,11 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.orekit.errors import OrekitException  # noqa: E402
-from org.orekit.files.ccsds.definitions import OrbitRelativeFrame  # noqa: E402
-from org.orekit.frames import LOFType  # noqa: E402
+from org.orekit.errors import OrekitException
+from org.orekit.files.ccsds.definitions import OrbitRelativeFrame
+from org.orekit.frames import LOFType
 
 
 class OrbitRelativeFrameTest(unittest.TestCase):

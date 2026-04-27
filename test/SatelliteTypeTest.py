@@ -5,12 +5,12 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.orekit.bodies import CelestialBodyFactory  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.gnss.antenna import SatelliteType  # noqa: E402
-from org.orekit.gnss.attitude import (  # noqa: E402
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.frames import FramesFactory
+from org.orekit.gnss.antenna import SatelliteType
+from org.orekit.gnss.attitude import (
     BeidouGeo,
     BeidouIGSO,
     BeidouMeo,
@@ -21,7 +21,7 @@ from org.orekit.gnss.attitude import (  # noqa: E402
     GenericGNSS,
     Glonass,
 )
-from org.orekit.time import AbsoluteDate  # noqa: E402
+from org.orekit.time import AbsoluteDate
 
 
 class SatelliteTypeTest(unittest.TestCase):

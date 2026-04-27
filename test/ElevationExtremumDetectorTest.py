@@ -6,17 +6,17 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.frames import TopocentricFrame  # noqa: E402
-from org.orekit.orbits import EquinoctialOrbit  # noqa: E402
-from org.orekit.propagation.analytical import EcksteinHechlerPropagator  # noqa: E402
-from org.orekit.propagation.events import (ElevationExtremumDetector,  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
+from org.orekit.frames import FramesFactory
+from org.orekit.frames import TopocentricFrame
+from org.orekit.orbits import EquinoctialOrbit
+from org.orekit.propagation.analytical import EcksteinHechlerPropagator
+from org.orekit.propagation.events import (ElevationExtremumDetector,
                                             EventSlopeFilter, EventsLogger, FilterType)
-from org.orekit.propagation.events.handlers import ContinueOnEvent  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions, PVCoordinates  # noqa: E402
+from org.orekit.propagation.events.handlers import ContinueOnEvent
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, IERSConventions, PVCoordinates
 
 
 class ElevationExtremumDetectorTest(unittest.TestCase):

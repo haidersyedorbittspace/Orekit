@@ -4,19 +4,19 @@ import unittest
 import orekit_jpype as orekit
 orekit.initVM()
 
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.estimation.measurements import AngularAzEl, ObservableSatellite, Range  # noqa: E402
-from org.orekit.estimation.measurements.generation import (  # noqa: E402
-    AngularAzElBuilder, EventBasedScheduler, Generator, GatheringSubscriber,  # noqa: E402
+from org.hipparchus.util import FastMath
+from org.orekit.estimation.measurements import AngularAzEl, ObservableSatellite, Range
+from org.orekit.estimation.measurements.generation import (
+    AngularAzElBuilder, EventBasedScheduler, Generator, GatheringSubscriber,
     RangeBuilder, SignSemantic,
 )
-from org.orekit.orbits import OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.time import FixedStepSelector, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
+from org.orekit.orbits import OrbitType, PositionAngleType
+from org.orekit.time import FixedStepSelector, TimeScalesFactory
+from org.orekit.utils import Constants
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from Force import POTENTIAL, THIRD_BODY_SUN, THIRD_BODY_MOON  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from Force import POTENTIAL, THIRD_BODY_SUN, THIRD_BODY_MOON
 
 
 class GeneratorTest(unittest.TestCase):

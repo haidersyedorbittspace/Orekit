@@ -11,19 +11,19 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.estimation.iod import IodLambert  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import KeplerianOrbit, OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.propagation.analytical.tle import TLE, TLEPropagator  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.util import FastMath
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.estimation.iod import IodLambert
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import KeplerianOrbit, OrbitType, PositionAngleType
+from org.orekit.propagation.analytical.tle import TLE, TLEPropagator
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from PVMeasurementCreator import PVMeasurementCreator  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from PVMeasurementCreator import PVMeasurementCreator
 
 
 class IodLambertTest(unittest.TestCase):

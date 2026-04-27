@@ -10,11 +10,11 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid, Loxodrome, LoxodromeArc  # noqa: E402
-from org.orekit.frames import FramesFactory, TopocentricFrame  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import IERSConventions  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid, Loxodrome, LoxodromeArc
+from org.orekit.frames import FramesFactory, TopocentricFrame
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import IERSConventions
 
 
 class LoxodromeTest(unittest.TestCase):

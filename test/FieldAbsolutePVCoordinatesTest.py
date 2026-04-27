@@ -5,14 +5,14 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from java.lang import System  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import FieldVector3D, Vector3D  # noqa: E402
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
-from org.orekit.errors import OrekitIllegalArgumentException  # noqa: E402
-from org.orekit.frames import Frame, FramesFactory, Transform  # noqa: E402
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate  # noqa: E402
-from org.orekit.utils import FieldAbsolutePVCoordinates, FieldPVCoordinates, PVCoordinates  # noqa: E402
+from java.lang import System
+from org.hipparchus.geometry.euclidean.threed import FieldVector3D, Vector3D
+from org.hipparchus.util import Binary64Field
+from orekit_jpype.pyhelpers import setup_orekit_curdir
+from org.orekit.errors import OrekitIllegalArgumentException
+from org.orekit.frames import Frame, FramesFactory, Transform
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
+from org.orekit.utils import FieldAbsolutePVCoordinates, FieldPVCoordinates, PVCoordinates
 
 
 def _velocity_of(pv):

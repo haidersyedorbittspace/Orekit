@@ -3,14 +3,14 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.orekit.bodies import CelestialBodyFactory  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.files.ccsds.definitions import BodyFacade, CenterName, FrameFacade  # noqa: E402
-from org.orekit.files.ccsds.ndm.cdm import AltCovarianceType, CdmMetadata, CdmMetadataKey  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.utils import IERSConventions  # noqa: E402
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.files.ccsds.definitions import BodyFacade, CenterName, FrameFacade
+from org.orekit.files.ccsds.ndm.cdm import AltCovarianceType, CdmMetadata, CdmMetadataKey
+from org.orekit.frames import FramesFactory
+from org.orekit.utils import IERSConventions
 
 
 class CdmMetaDataTest(unittest.TestCase):

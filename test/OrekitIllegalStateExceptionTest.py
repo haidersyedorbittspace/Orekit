@@ -9,8 +9,8 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from java.util import Locale  # noqa: E402
-from org.orekit.errors import OrekitIllegalStateException, OrekitMessages  # noqa: E402
+from java.util import Locale
+from org.orekit.errors import OrekitIllegalStateException, OrekitMessages
 
 
 class OrekitIllegalStateExceptionTest(unittest.TestCase):

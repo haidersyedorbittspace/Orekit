@@ -6,18 +6,18 @@ import unittest
 import orekit_jpype as orekit
 orekit.initVM()
 
-from org.hipparchus.linear import MatrixUtils  # noqa: E402
-from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator, Well19937a  # noqa: E402
-from org.orekit.estimation.measurements.generation import (  # noqa: E402
+from org.hipparchus.linear import MatrixUtils
+from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator, Well19937a
+from org.orekit.estimation.measurements.generation import (
     ContinuousScheduler, Generator, GatheringSubscriber, PVBuilder,
 )
-from org.orekit.estimation.measurements.modifiers import Bias  # noqa: E402
-from org.orekit.orbits import OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.time import BurstSelector, TimeScalesFactory  # noqa: E402
+from org.orekit.estimation.measurements.modifiers import Bias
+from org.orekit.orbits import OrbitType, PositionAngleType
+from org.orekit.time import BurstSelector, TimeScalesFactory
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from Force import POTENTIAL, THIRD_BODY_SUN, THIRD_BODY_MOON  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from Force import POTENTIAL, THIRD_BODY_SUN, THIRD_BODY_MOON
 
 SIGMA_P = 10.0
 SIGMA_V = 0.01

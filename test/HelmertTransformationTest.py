@@ -10,10 +10,10 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir, setup_orekit_data
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D  # noqa: E402
-from org.orekit.frames import FramesFactory, HelmertTransformation, StaticTransform  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
+from org.orekit.frames import FramesFactory, HelmertTransformation, StaticTransform
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, IERSConventions
 
 
 def _compute_offset_linearly(t1, t2, t3, r1, r2, r3,

@@ -6,8 +6,8 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import DateDriver  # noqa: E402
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import DateDriver
 
 
 class DateDriverTest(unittest.TestCase):

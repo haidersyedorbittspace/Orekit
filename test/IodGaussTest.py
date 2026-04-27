@@ -11,24 +11,24 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.frames import TopocentricFrame  # noqa: E402
-from org.orekit.estimation.iod import IodGauss, IodGibbs, IodLaplace, IodLambert  # noqa: E402
-from org.orekit.estimation.measurements import AngularRaDec, AngularAzEl, ObservableSatellite, GroundStation  # noqa: E402
-from org.orekit.frames import FramesFactory, TopocentricFrame  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, KeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.propagation.analytical import KeplerianPropagator  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.time import AbsoluteDate, DateComponents, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import AbsolutePVCoordinates, Constants, IERSConventions, PVCoordinates, TimeStampedPVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.util import FastMath
+from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
+from org.orekit.frames import TopocentricFrame
+from org.orekit.estimation.iod import IodGauss, IodGibbs, IodLaplace, IodLambert
+from org.orekit.estimation.measurements import AngularRaDec, AngularAzEl, ObservableSatellite, GroundStation
+from org.orekit.frames import FramesFactory, TopocentricFrame
+from org.orekit.orbits import CartesianOrbit, KeplerianOrbit, PositionAngleType
+from org.orekit.propagation.analytical import KeplerianPropagator
+from org.orekit.propagation import SpacecraftState
+from org.orekit.time import AbsoluteDate, DateComponents, TimeScalesFactory
+from org.orekit.utils import AbsolutePVCoordinates, Constants, IERSConventions, PVCoordinates, TimeStampedPVCoordinates
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from PVMeasurementCreator import PVMeasurementCreator  # noqa: E402
-from AngularAzElMeasurementCreator import AngularAzElMeasurementCreator  # noqa: E402
-from AngularRaDecMeasurementCreator import AngularRaDecMeasurementCreator  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from PVMeasurementCreator import PVMeasurementCreator
+from AngularAzElMeasurementCreator import AngularAzElMeasurementCreator
+from AngularRaDecMeasurementCreator import AngularRaDecMeasurementCreator
 
 
 def _setup_iod_observer():

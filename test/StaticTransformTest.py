@@ -10,10 +10,10 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import (  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import (
     Line, Rotation, RotationConvention, Vector3D)
-from org.orekit.frames import StaticTransform  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
+from org.orekit.frames import StaticTransform
+from org.orekit.time import AbsoluteDate
 
 
 def _assert_vector_close(test_case, actual, expected, tol):

@@ -11,12 +11,12 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir, setup_orekit_data
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Rotation  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.frames import (FramesFactory, HelmertTransformation, ITRFVersion,  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Rotation
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.frames import (FramesFactory, HelmertTransformation, ITRFVersion,
                                 StaticTransform, Transform)
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import IERSConventions  # noqa: E402
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import IERSConventions
 
 
 class ITRFVersionTest(unittest.TestCase):

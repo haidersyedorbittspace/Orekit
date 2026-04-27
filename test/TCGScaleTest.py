@@ -13,13 +13,13 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
-from org.orekit.frames import ITRFVersion  # noqa: E402
-from org.orekit.time import (TimeScalesFactory, AbsoluteDate, DateComponents,  # noqa: E402
+from org.orekit.frames import ITRFVersion
+from org.orekit.time import (TimeScalesFactory, AbsoluteDate, DateComponents,
                               TimeComponents, DateTimeComponents, TimeOffset)
-from org.orekit.utils import Constants, IERSConventions  # noqa: E402
+from org.orekit.utils import Constants, IERSConventions
 
 sys.path.insert(0, '.')
-from OrekitTestUtils import build_eop_list, set_loaders  # noqa: E402
+from OrekitTestUtils import build_eop_list, set_loaders
 
 NAN = float('nan')
 

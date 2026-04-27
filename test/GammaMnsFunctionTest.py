@@ -12,8 +12,8 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
-from org.hipparchus.util import CombinatoricsUtils, FastMath  # noqa: E402
-from org.orekit.propagation.semianalytical.dsst.utilities import GammaMnsFunction  # noqa: E402
+from org.hipparchus.util import CombinatoricsUtils, FastMath
+from org.orekit.propagation.semianalytical.dsst.utilities import GammaMnsFunction
 
 
 def _naive_ratio(m, n, s):

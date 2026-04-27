@@ -10,12 +10,12 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
-from org.hipparchus.analysis.polynomials import PolynomialsUtils  # noqa: E402
-from org.hipparchus.complex import Complex  # noqa: E402
-from org.hipparchus.random import MersenneTwister  # noqa: E402
-from org.hipparchus.util import CombinatoricsUtils, FastMath  # noqa: E402
-from org.orekit.errors import OrekitException  # noqa: E402
-from org.orekit.propagation.semianalytical.dsst.utilities import CoefficientsFactory  # noqa: E402
+from org.hipparchus.analysis.polynomials import PolynomialsUtils
+from org.hipparchus.complex import Complex
+from org.hipparchus.random import MersenneTwister
+from org.hipparchus.util import CombinatoricsUtils, FastMath
+from org.orekit.errors import OrekitException
+from org.orekit.propagation.semianalytical.dsst.utilities import CoefficientsFactory
 
 NSKey = CoefficientsFactory.NSKey
 

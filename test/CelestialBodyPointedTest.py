@@ -7,18 +7,18 @@ import unittest
 import orekit_jpype
 orekit_jpype.initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.complex import ComplexField  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D  # noqa: E402
+from org.hipparchus.complex import ComplexField
+from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
 
-from org.orekit.attitudes import CelestialBodyPointed  # noqa: E402
-from org.orekit.bodies import CelestialBodyFactory  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit, KeplerianOrbit  # noqa: E402
-from org.orekit.propagation import FieldSpacecraftState, SpacecraftState  # noqa: E402
-from org.orekit.time import AbsoluteDate, DateComponents, FieldAbsoluteDate, TimeComponents, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, PVCoordinates  # noqa: E402
+from org.orekit.attitudes import CelestialBodyPointed
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CartesianOrbit, FieldCartesianOrbit, KeplerianOrbit
+from org.orekit.propagation import FieldSpacecraftState, SpacecraftState
+from org.orekit.time import AbsoluteDate, DateComponents, FieldAbsoluteDate, TimeComponents, TimeScalesFactory
+from org.orekit.utils import Constants, PVCoordinates
 
 
 class CelestialBodyPointedTest(unittest.TestCase):

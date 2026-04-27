@@ -10,19 +10,19 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.linear import MatrixUtils  # noqa: E402
-from org.hipparchus.stat.descriptive import StreamingStatistics  # noqa: E402
-from org.hipparchus.stat.descriptive.rank import Median  # noqa: E402
-from org.orekit.errors import OrekitException  # noqa: E402
-from org.orekit.estimation.measurements import ObservableSatellite, Position  # noqa: E402
-from org.orekit.orbits import OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Differentiation  # noqa: E402
+from org.hipparchus.linear import MatrixUtils
+from org.hipparchus.stat.descriptive import StreamingStatistics
+from org.hipparchus.stat.descriptive.rank import Median
+from org.orekit.errors import OrekitException
+from org.orekit.estimation.measurements import ObservableSatellite, Position
+from org.orekit.orbits import OrbitType, PositionAngleType
+from org.orekit.propagation import SpacecraftState
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Differentiation
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from PositionMeasurementCreator import PositionMeasurementCreator  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from PositionMeasurementCreator import PositionMeasurementCreator
 
 
 class PositionTest(unittest.TestCase):
@@ -141,7 +141,7 @@ class PositionTest(unittest.TestCase):
 
         sats = [ObservableSatellite(0), ObservableSatellite(2)]
 
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         sigma_java = JArray(JDouble)(sigma_p)
 
         ps = [
@@ -182,7 +182,7 @@ class PositionTest(unittest.TestCase):
         sats = [ObservableSatellite(0), ObservableSatellite(2)]
         sigma_p = [10.0, 20.0, 30.0]
 
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         pos_p_java = JArray(JArray(JDouble))([[JDouble(position_p[i][j]) for j in range(3)] for i in range(3)])
 
         ps = [
@@ -215,7 +215,7 @@ class PositionTest(unittest.TestCase):
         date = context.initialOrbit.getDate()
         weight = 1.0
 
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
 
         try:
             bad_sigma = JArray(JDouble)([1.0])

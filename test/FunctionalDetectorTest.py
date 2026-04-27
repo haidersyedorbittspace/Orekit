@@ -9,15 +9,15 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.ode.events import Action  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import CartesianOrbit  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.propagation.events import FunctionalDetector  # noqa: E402
-from org.orekit.propagation.events.handlers import StopOnEvent  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import PVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.ode.events import Action
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CartesianOrbit
+from org.orekit.propagation import SpacecraftState
+from org.orekit.propagation.events import FunctionalDetector
+from org.orekit.propagation.events.handlers import StopOnEvent
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import PVCoordinates
 
 
 class FunctionalDetectorTest(unittest.TestCase):

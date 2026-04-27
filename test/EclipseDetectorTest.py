@@ -10,18 +10,18 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.ode.nonstiff import DormandPrince853Integrator  # noqa: E402
-from org.orekit.bodies import CelestialBodyFactory, OneAxisEllipsoid  # noqa: E402
-from org.orekit.errors import OrekitMessages  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, EquinoctialOrbit  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.propagation.events import AbstractDetector, EclipseDetector  # noqa: E402
-from org.orekit.propagation.events.handlers import StopOnDecreasing  # noqa: E402
-from org.orekit.propagation.numerical import NumericalPropagator  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions, PVCoordinates, TimeStampedPVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
+from org.orekit.bodies import CelestialBodyFactory, OneAxisEllipsoid
+from org.orekit.errors import OrekitMessages
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CartesianOrbit, EquinoctialOrbit
+from org.orekit.propagation import SpacecraftState
+from org.orekit.propagation.events import AbstractDetector, EclipseDetector
+from org.orekit.propagation.events.handlers import StopOnDecreasing
+from org.orekit.propagation.numerical import NumericalPropagator
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, IERSConventions, PVCoordinates, TimeStampedPVCoordinates
 
 
 class EclipseDetectorTest(unittest.TestCase):

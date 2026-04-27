@@ -6,18 +6,18 @@ import unittest
 import orekit_jpype
 orekit_jpype.initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.geometry.euclidean.threed import FieldRotation, Rotation, Vector3D  # noqa: E402
-from org.hipparchus.util import Binary64, Binary64Field  # noqa: E402
-from org.orekit.attitudes import Attitude, FixedRate  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import (CartesianOrbit, FieldCartesianOrbit,  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import FieldRotation, Rotation, Vector3D
+from org.hipparchus.util import Binary64, Binary64Field
+from org.orekit.attitudes import Attitude, FixedRate
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import (CartesianOrbit, FieldCartesianOrbit,
                                 FieldKeplerianOrbit, KeplerianOrbit, PositionAngleType)
-from org.orekit.propagation.analytical import FieldKeplerianPropagator, KeplerianPropagator  # noqa: E402
-from org.orekit.time import (AbsoluteDate, DateComponents,  # noqa: E402
+from org.orekit.propagation.analytical import FieldKeplerianPropagator, KeplerianPropagator
+from org.orekit.time import (AbsoluteDate, DateComponents,
                               FieldAbsoluteDate, TimeComponents, TimeScalesFactory)
-from org.orekit.utils import (AngularCoordinates, FieldAngularCoordinates,  # noqa: E402
+from org.orekit.utils import (AngularCoordinates, FieldAngularCoordinates,
                                FieldPVCoordinates, PVCoordinates)
 
 

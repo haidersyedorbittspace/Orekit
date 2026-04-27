@@ -10,11 +10,11 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, OrbitType  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants, TimeStampedPVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CartesianOrbit, OrbitType
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Constants, TimeStampedPVCoordinates
 
 
 class OrbitTypeTest(unittest.TestCase):

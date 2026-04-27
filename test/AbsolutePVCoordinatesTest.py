@@ -5,15 +5,15 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from java.lang import System  # noqa: E402
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from java.lang import System
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.analysis.differentiation import DerivativeStructure, UnivariateDerivative1, UnivariateDerivative2  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.errors import OrekitIllegalArgumentException  # noqa: E402
-from org.orekit.frames import Frame, FramesFactory, Transform  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import AbsolutePVCoordinates, PVCoordinates  # noqa: E402
+from org.hipparchus.analysis.differentiation import DerivativeStructure, UnivariateDerivative1, UnivariateDerivative2
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.errors import OrekitIllegalArgumentException
+from org.orekit.frames import Frame, FramesFactory, Transform
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import AbsolutePVCoordinates, PVCoordinates
 
 
 def _velocity_of(pv):

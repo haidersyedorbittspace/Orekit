@@ -10,12 +10,12 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.analysis.differentiation import GradientField  # noqa: E402
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.estimation.measurements import QuadraticClockModel, QuadraticFieldClockModel  # noqa: E402
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate  # noqa: E402
-from org.orekit.utils import ParameterDriver  # noqa: E402
+from org.hipparchus.analysis.differentiation import GradientField
+from org.hipparchus.util import Binary64Field
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.estimation.measurements import QuadraticClockModel, QuadraticFieldClockModel
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
+from org.orekit.utils import ParameterDriver
 
 
 class QuadraticClockModelTest(unittest.TestCase):
@@ -140,8 +140,8 @@ class QuadraticClockModelTest(unittest.TestCase):
             nb_params += 1
             span = span.next()
 
-        from java.util import HashMap  # noqa: E402
-        from java.lang import Integer  # noqa: E402
+        from java.util import HashMap
+        from java.lang import Integer
         java_indices = HashMap()
         for k, v in indices.items():
             java_indices.put(k, Integer(v))

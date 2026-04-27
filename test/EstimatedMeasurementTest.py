@@ -9,14 +9,14 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from jpype import JArray  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.estimation.measurements import (  # noqa: E402
+from jpype import JArray
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.estimation.measurements import (
     EstimatedMeasurement, EstimatedMeasurementBase, ObservableSatellite, Position
 )
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import TimeStampedPVCoordinates  # noqa: E402
+from org.orekit.propagation import SpacecraftState
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import TimeStampedPVCoordinates
 
 
 class EstimatedMeasurementTest(unittest.TestCase):

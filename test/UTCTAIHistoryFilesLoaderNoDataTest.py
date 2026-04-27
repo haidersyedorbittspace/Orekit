@@ -5,10 +5,10 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import clear_factories, setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import clear_factories, setup_orekit_curdir
 
-from org.orekit.errors import OrekitException  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
+from org.orekit.errors import OrekitException
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
 
 
 class UTCTAIHistoryFilesLoaderNoDataTest(unittest.TestCase):

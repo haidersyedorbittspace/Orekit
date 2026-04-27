@@ -7,12 +7,12 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import CartesianOrbit  # noqa: E402
-from org.orekit.propagation import CartesianToleranceProvider  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import AbsolutePVCoordinates, PVCoordinates, TimeStampedPVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CartesianOrbit
+from org.orekit.propagation import CartesianToleranceProvider
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import AbsolutePVCoordinates, PVCoordinates, TimeStampedPVCoordinates
 
 
 @JImplements('org.orekit.propagation.CartesianToleranceProvider')
@@ -23,7 +23,7 @@ class TestProvider:
 
     @JOverride
     def getTolerances(self, position, velocity):
-        from jpype import JArray, JDouble  # noqa: E402
+        from jpype import JArray, JDouble
         abs_arr = JArray(JDouble)(self._abs)
         rel_arr = JArray(JDouble)(self._rel)
         return JArray(JArray(JDouble))([abs_arr, rel_arr])

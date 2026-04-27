@@ -11,11 +11,11 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/gnss")
 
-from org.orekit.gnss import IGSUtils  # noqa: E402
-from org.orekit.frames import FramesFactory, ITRFVersion, Predefined  # noqa: E402
-from org.orekit.frames import FactoryManagedFrame, VersionedITRF, EOPBasedTransformProvider  # noqa: E402
-from org.orekit.utils import IERSConventions  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
+from org.orekit.gnss import IGSUtils
+from org.orekit.frames import FramesFactory, ITRFVersion, Predefined
+from org.orekit.frames import FactoryManagedFrame, VersionedITRF, EOPBasedTransformProvider
+from org.orekit.utils import IERSConventions
+from org.orekit.errors import OrekitException, OrekitMessages
 
 
 class IGSUtilsTest(unittest.TestCase):

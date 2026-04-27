@@ -9,7 +9,7 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.utils import DoubleArrayDictionary  # noqa: E402
+from org.orekit.utils import DoubleArrayDictionary
 
 
 def to_list(java_double_array):
@@ -52,7 +52,7 @@ class DoubleArrayDictionaryTest(unittest.TestCase):
         self.assertIsNone(copy.get("not-a-key"))
 
     def test_from_map(self):
-        from java.util import HashMap  # noqa: E402
+        from java.util import HashMap
         map_ = HashMap()
         map_.put("a",       JArray(JDouble)([1.0, 2.0, 3.0]))
         map_.put("b",       JArray(JDouble)([4.0]))
@@ -144,7 +144,7 @@ class DoubleArrayDictionaryTest(unittest.TestCase):
         dictionary.put("another", [17.0])
         self.assertEqual(3, dictionary.size())
 
-        from java.util import HashMap  # noqa: E402
+        from java.util import HashMap
         map_ = HashMap()
         map_.put("f", JArray(JDouble)([12.0]))
         map_.put("g", JArray(JDouble)([-12.0]))

@@ -6,11 +6,11 @@ from jpype.types import JLong
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.random import Well19937a  # noqa: E402
-from org.hipparchus.util import Binary64  # noqa: E402
-from org.orekit.time import (  # noqa: E402
+from org.hipparchus.random import Well19937a
+from org.hipparchus.util import Binary64
+from org.orekit.time import (
     AbsoluteDate,
     DateTimeComponents,
     FieldAbsoluteDate,

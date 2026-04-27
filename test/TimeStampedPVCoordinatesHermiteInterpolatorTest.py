@@ -6,14 +6,14 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from jpype import JArray, JDouble  # noqa: E402
-from org.hipparchus.analysis.polynomials import PolynomialFunction  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.time import AbsoluteDate, AbstractTimeInterpolator  # noqa: E402
-from org.orekit.utils import (  # noqa: E402
+from jpype import JArray, JDouble
+from org.hipparchus.analysis.polynomials import PolynomialFunction
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.util import FastMath
+from org.orekit.time import AbsoluteDate, AbstractTimeInterpolator
+from org.orekit.utils import (
     CartesianDerivativesFilter,
     TimeStampedPVCoordinates,
     TimeStampedPVCoordinatesHermiteInterpolator,

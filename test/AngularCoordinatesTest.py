@@ -9,18 +9,18 @@ from jpype.types import JLong
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.analysis.differentiation import UnivariateDerivative2  # noqa: E402
-from org.hipparchus.exception import MathIllegalArgumentException  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import FieldRotation, Rotation, RotationConvention, Vector3D  # noqa: E402
-from org.hipparchus.ode import ODEState  # noqa: E402
-from org.hipparchus.ode.nonstiff import DormandPrince853Integrator  # noqa: E402
-from org.hipparchus.ode.sampling import StepNormalizer  # noqa: E402
-from org.hipparchus.random import Well1024a  # noqa: E402
-from org.hipparchus.util import Precision  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.utils import AngularCoordinates, PVCoordinates  # noqa: E402
+from org.hipparchus.analysis.differentiation import UnivariateDerivative2
+from org.hipparchus.exception import MathIllegalArgumentException
+from org.hipparchus.geometry.euclidean.threed import FieldRotation, Rotation, RotationConvention, Vector3D
+from org.hipparchus.ode import ODEState
+from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
+from org.hipparchus.ode.sampling import StepNormalizer
+from org.hipparchus.random import Well1024a
+from org.hipparchus.util import Precision
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.utils import AngularCoordinates, PVCoordinates
 
 
 def _jlong(value):

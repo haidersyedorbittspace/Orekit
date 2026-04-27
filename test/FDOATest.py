@@ -10,16 +10,16 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from jpype import JImplements, JOverride  # noqa: E402
-from org.hipparchus.stat.descriptive import StreamingStatistics  # noqa: E402
-from org.orekit.estimation.measurements import FDOA  # noqa: E402
-from org.orekit.orbits import OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Differentiation, ParameterDriver, ParameterFunction  # noqa: E402
+from jpype import JImplements, JOverride
+from org.hipparchus.stat.descriptive import StreamingStatistics
+from org.orekit.estimation.measurements import FDOA
+from org.orekit.orbits import OrbitType, PositionAngleType
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Differentiation, ParameterDriver, ParameterFunction
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from FDOAMeasurementCreator import FDOAMeasurementCreator  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from FDOAMeasurementCreator import FDOAMeasurementCreator
 
 CENTRE_FREQUENCY = 2.3e9
 

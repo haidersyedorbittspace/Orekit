@@ -9,10 +9,10 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D  # noqa: E402
-from org.orekit.frames import KinematicTransform  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import PVCoordinates, TimeStampedPVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
+from org.orekit.frames import KinematicTransform
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import PVCoordinates, TimeStampedPVCoordinates
 
 
 def _create_arbitrary_kinematic_transform():

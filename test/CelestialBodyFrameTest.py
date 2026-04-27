@@ -3,17 +3,17 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.geometry.euclidean.threed import FieldVector3D  # noqa: E402
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.bodies import CelestialBodyFactory, GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.data import DataContext  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.files.ccsds.definitions import CelestialBodyFrame, ModifiedFrame  # noqa: E402
-from org.orekit.frames import Frame, FramesFactory, ITRFVersion, TopocentricFrame, Transform  # noqa: E402
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants, IERSConventions  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import FieldVector3D
+from org.hipparchus.util import Binary64Field
+from org.orekit.bodies import CelestialBodyFactory, GeodeticPoint, OneAxisEllipsoid
+from org.orekit.data import DataContext
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.files.ccsds.definitions import CelestialBodyFrame, ModifiedFrame
+from org.orekit.frames import Frame, FramesFactory, ITRFVersion, TopocentricFrame, Transform
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
+from org.orekit.utils import Constants, IERSConventions
 
 
 class CelestialBodyFrameTest(unittest.TestCase):

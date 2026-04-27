@@ -12,12 +12,12 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.random import UnitSphereRandomVectorGenerator, Well1024a  # noqa: E402
-from org.orekit.geometry.fov import (DoubleDihedraFieldOfView,  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.random import UnitSphereRandomVectorGenerator, Well1024a
+from org.orekit.geometry.fov import (DoubleDihedraFieldOfView,
                                       PolygonalFieldOfView)
-from org.orekit.geometry.fov.PolygonalFieldOfView import DefiningConeType  # noqa: E402
-from org.orekit.propagation.events import VisibilityTrigger  # noqa: E402
+from org.orekit.geometry.fov.PolygonalFieldOfView import DefiningConeType
+from org.orekit.propagation.events import VisibilityTrigger
 
 
 class DoubleDihedraFieldOfViewTest(unittest.TestCase):

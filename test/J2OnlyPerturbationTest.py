@@ -7,19 +7,19 @@ import unittest
 import orekit_jpype
 orekit_jpype.initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_data  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_data
 
-from org.hipparchus.complex import ComplexField  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.util import MathArrays  # noqa: E402
-from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel, J2OnlyPerturbation  # noqa: E402
-from org.orekit.forces.gravity.potential import GravityFieldFactory  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import CartesianOrbit  # noqa: E402
-from org.orekit.propagation import FieldSpacecraftState, SpacecraftState  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants, PVCoordinates  # noqa: E402
-from jpype import JArray, JDouble  # noqa: E402
+from org.hipparchus.complex import ComplexField
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.util import MathArrays
+from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel, J2OnlyPerturbation
+from org.orekit.forces.gravity.potential import GravityFieldFactory
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CartesianOrbit
+from org.orekit.propagation import FieldSpacecraftState, SpacecraftState
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Constants, PVCoordinates
+from jpype import JArray, JDouble
 
 
 class J2OnlyPerturbationTest(unittest.TestCase):

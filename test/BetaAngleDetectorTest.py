@@ -6,19 +6,19 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from jpype import JArray, JDouble  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.ode.nonstiff import DormandPrince853Integrator  # noqa: E402
-from org.hipparchus.util import MathUtils  # noqa: E402
-from org.orekit.bodies import CelestialBodyFactory  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import EquinoctialOrbit  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.propagation.events import BetaAngleDetector  # noqa: E402
-from org.orekit.propagation.events.handlers import RecordAndContinue  # noqa: E402
-from org.orekit.propagation.numerical import NumericalPropagator  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import PVCoordinates  # noqa: E402
+from jpype import JArray, JDouble
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.ode.nonstiff import DormandPrince853Integrator
+from org.hipparchus.util import MathUtils
+from org.orekit.bodies import CelestialBodyFactory
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import EquinoctialOrbit
+from org.orekit.propagation import SpacecraftState
+from org.orekit.propagation.events import BetaAngleDetector
+from org.orekit.propagation.events.handlers import RecordAndContinue
+from org.orekit.propagation.numerical import NumericalPropagator
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import PVCoordinates
 
 
 def _make_propagator():

@@ -6,21 +6,21 @@ import unittest
 import orekit_jpype as orekit
 orekit.initVM()
 
-from org.hipparchus.linear import MatrixUtils  # noqa: E402
-from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator, Well19937a  # noqa: E402
-from org.orekit.estimation.measurements.generation import (  # noqa: E402
+from org.hipparchus.linear import MatrixUtils
+from org.hipparchus.random import CorrelatedRandomVectorGenerator, GaussianRandomGenerator, Well19937a
+from org.orekit.estimation.measurements.generation import (
     EventBasedScheduler, Generator, GatheringSubscriber, OneWayGNSSRangeBuilder, SignSemantic,
 )
-from org.orekit.estimation.measurements.modifiers import Bias  # noqa: E402
-from org.orekit.orbits import KeplerianOrbit, OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.propagation.analytical import KeplerianPropagator  # noqa: E402
-from org.orekit.propagation.events import InterSatDirectViewDetector  # noqa: E402
-from org.orekit.time import AbsoluteDate, FixedStepSelector, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import PVCoordinates  # noqa: E402
+from org.orekit.estimation.measurements.modifiers import Bias
+from org.orekit.orbits import KeplerianOrbit, OrbitType, PositionAngleType
+from org.orekit.propagation.analytical import KeplerianPropagator
+from org.orekit.propagation.events import InterSatDirectViewDetector
+from org.orekit.time import AbsoluteDate, FixedStepSelector, TimeScalesFactory
+from org.orekit.utils import PVCoordinates
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from Force import POTENTIAL, THIRD_BODY_SUN, THIRD_BODY_MOON  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from Force import POTENTIAL, THIRD_BODY_SUN, THIRD_BODY_MOON
 
 SIGMA = 0.5
 BIAS_VAL = -0.01

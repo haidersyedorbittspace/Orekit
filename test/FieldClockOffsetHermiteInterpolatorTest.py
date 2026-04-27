@@ -5,9 +5,9 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from java.util import Arrays  # noqa: E402
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.time import (  # noqa: E402
+from java.util import Arrays
+from org.hipparchus.util import Binary64Field
+from org.orekit.time import (
     FieldAbsoluteDate,
     FieldClockOffset,
     FieldClockOffsetHermiteInterpolator,

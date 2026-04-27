@@ -5,13 +5,13 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from java.util import ArrayList  # noqa: E402
-from jpype import JArray, JDouble  # noqa: E402
-from org.hipparchus.analysis.polynomials import PolynomialFunction  # noqa: E402
-from org.hipparchus.util import Binary64Field, FastMath  # noqa: E402
-from org.orekit.time import AbsoluteDate, ClockOffset, FieldAbsoluteDate, SampledClockModel, TimeScalesFactory  # noqa: E402
+from java.util import ArrayList
+from jpype import JArray, JDouble
+from org.hipparchus.analysis.polynomials import PolynomialFunction
+from org.hipparchus.util import Binary64Field, FastMath
+from org.orekit.time import AbsoluteDate, ClockOffset, FieldAbsoluteDate, SampledClockModel, TimeScalesFactory
 
 
 class SampledClockModelTest(unittest.TestCase):

@@ -5,14 +5,14 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.bodies import (  # noqa: E402
+from org.hipparchus.util import Binary64Field
+from org.orekit.bodies import (
     FieldGeodeticPoint,
     FieldTimeStampedGeodeticPoint,
     GeodeticPoint,
     TimeStampedGeodeticPoint,
 )
-from org.orekit.time import AbsoluteDate, FieldAbsoluteDate  # noqa: E402
+from org.orekit.time import AbsoluteDate, FieldAbsoluteDate
 
 
 class FieldTimeStampedGeodeticPointTest(unittest.TestCase):

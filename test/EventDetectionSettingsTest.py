@@ -9,8 +9,8 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.propagation.events import EventDetectionSettings, FieldEventDetectionSettings  # noqa: E402
-from org.orekit.propagation.events.intervals import AdaptableInterval  # noqa: E402
+from org.orekit.propagation.events import EventDetectionSettings, FieldEventDetectionSettings
+from org.orekit.propagation.events.intervals import AdaptableInterval
 
 
 class EventDetectionSettingsTest(unittest.TestCase):

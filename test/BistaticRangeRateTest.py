@@ -10,18 +10,18 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from jpype import JImplements, JOverride  # noqa: E402
-from org.hipparchus.stat.descriptive import StreamingStatistics  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.estimation.measurements import BistaticRangeRate  # noqa: E402
-from org.orekit.estimation.measurements.modifiers import BistaticRangeRateTroposphericDelayModifier  # noqa: E402
-from org.orekit.models.earth.troposphere import ModifiedSaastamoinenModel  # noqa: E402
-from org.orekit.orbits import OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.utils import Differentiation, ParameterDriver, ParameterFunction  # noqa: E402
+from jpype import JImplements, JOverride
+from org.hipparchus.stat.descriptive import StreamingStatistics
+from org.hipparchus.util import FastMath
+from org.orekit.estimation.measurements import BistaticRangeRate
+from org.orekit.estimation.measurements.modifiers import BistaticRangeRateTroposphericDelayModifier
+from org.orekit.models.earth.troposphere import ModifiedSaastamoinenModel
+from org.orekit.orbits import OrbitType, PositionAngleType
+from org.orekit.utils import Differentiation, ParameterDriver, ParameterFunction
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from BistaticRangeRateMeasurementCreator import BistaticRangeRateMeasurementCreator  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from BistaticRangeRateMeasurementCreator import BistaticRangeRateMeasurementCreator
 
 
 class BistaticRangeRateTest(unittest.TestCase):

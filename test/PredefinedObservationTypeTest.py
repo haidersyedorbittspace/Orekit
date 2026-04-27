@@ -3,7 +3,7 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.orekit.gnss import MeasurementType, PredefinedObservationType  # noqa: E402
+from org.orekit.gnss import MeasurementType, PredefinedObservationType
 
 
 class PredefinedObservationTypeTest(unittest.TestCase):

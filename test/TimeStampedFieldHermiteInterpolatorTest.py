@@ -6,8 +6,8 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.hipparchus.util import Binary64, Binary64Field  # noqa: E402
-from org.orekit.time import (  # noqa: E402
+from org.hipparchus.util import Binary64, Binary64Field
+from org.orekit.time import (
     AbstractTimeInterpolator,
     FieldAbsoluteDate,
     TimeStampedField,

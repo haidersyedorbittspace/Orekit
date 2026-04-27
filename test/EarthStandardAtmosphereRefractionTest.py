@@ -6,7 +6,7 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.models.earth import EarthStandardAtmosphereRefraction  # noqa: E402
+from org.orekit.models.earth import EarthStandardAtmosphereRefraction
 
 
 class EarthStandardAtmosphereRefractionTest(unittest.TestCase):

@@ -3,10 +3,10 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.orekit.data import DataContext  # noqa: E402
-from org.orekit.files.ccsds.definitions import BodyFacade, CenterName  # noqa: E402
+from org.orekit.data import DataContext
+from org.orekit.files.ccsds.definitions import BodyFacade, CenterName
 
 
 class BodyFacadeTest(unittest.TestCase):

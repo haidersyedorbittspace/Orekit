@@ -3,10 +3,10 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.orekit.errors import OrekitException, OrekitIllegalArgumentException  # noqa: E402
-from org.orekit.files.iirv.terms import (  # noqa: E402
+from org.orekit.errors import OrekitException, OrekitIllegalArgumentException
+from org.orekit.files.iirv.terms import (
     CheckSumTerm, CoordinateSystemTerm, CrossSectionalAreaTerm, DataSourceTerm,
     DayOfYearTerm, DragCoefficientTerm, IIRVTermUtils, MassTerm, MessageClassTerm,
     MessageEndConstantTerm, MessageIDTerm, MessageSourceTerm, MessageStartConstantTerm,
@@ -14,7 +14,7 @@ from org.orekit.files.iirv.terms import (  # noqa: E402
     PositionVectorComponentTerm, RoutingIndicatorTerm, SequenceNumberTerm,
     SolarReflectivityCoefficientTerm, SpareConstantTerm, SupportIdCodeTerm,
     TransferTypeConstantTerm, VectorTypeTerm, VehicleIdCodeTerm, VelocityVectorComponentTerm)
-from org.orekit.files.iirv.terms.base import DoubleValuedIIRVTerm  # noqa: E402
+from org.orekit.files.iirv.terms.base import DoubleValuedIIRVTerm
 
 
 class IIRVTermTest(unittest.TestCase):

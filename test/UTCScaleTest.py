@@ -9,8 +9,8 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.time import AbsoluteDate, DateComponents, DateTimeComponents, TimeComponents, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
+from org.orekit.time import AbsoluteDate, DateComponents, DateTimeComponents, TimeComponents, TimeScalesFactory
+from org.orekit.utils import Constants
 
 
 class UTCScaleTest(unittest.TestCase):

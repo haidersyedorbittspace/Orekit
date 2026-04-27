@@ -5,13 +5,13 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.linear import MatrixUtils  # noqa: E402
-from org.orekit.frames import FramesFactory, LOFType  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.propagation import StateCovariance  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import CartesianCovarianceUtils, PVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.linear import MatrixUtils
+from org.orekit.frames import FramesFactory, LOFType
+from org.orekit.orbits import CartesianOrbit, OrbitType, PositionAngleType
+from org.orekit.propagation import StateCovariance
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import CartesianCovarianceUtils, PVCoordinates
 
 
 def build_some_matrix():

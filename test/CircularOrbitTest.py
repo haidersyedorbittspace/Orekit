@@ -6,14 +6,14 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.hipparchus.util import MathUtils  # noqa: E402
-from org.orekit.errors import OrekitIllegalArgumentException, OrekitMessages  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import (CartesianOrbit, CircularOrbit, EquinoctialOrbit,  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.hipparchus.util import MathUtils
+from org.orekit.errors import OrekitIllegalArgumentException, OrekitMessages
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import (CartesianOrbit, CircularOrbit, EquinoctialOrbit,
                                 KeplerianOrbit, OrbitType, PositionAngleType)
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import PVCoordinates  # noqa: E402
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import PVCoordinates
 
 
 EPSILON_TEST = 1.0e-12

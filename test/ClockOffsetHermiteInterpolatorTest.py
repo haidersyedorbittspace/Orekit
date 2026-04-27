@@ -5,9 +5,9 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from java.lang import Double  # noqa: E402
-from java.util import Arrays  # noqa: E402
-from org.orekit.time import AbsoluteDate, ClockOffset, ClockOffsetHermiteInterpolator  # noqa: E402
+from java.lang import Double
+from java.util import Arrays
+from org.orekit.time import AbsoluteDate, ClockOffset, ClockOffsetHermiteInterpolator
 
 
 class ClockOffsetHermiteInterpolatorTest(unittest.TestCase):

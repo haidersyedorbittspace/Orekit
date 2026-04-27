@@ -8,24 +8,24 @@ from jpype import JImplements, JOverride
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.complex import ComplexField  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import (  # noqa: E402
+from org.hipparchus.complex import ComplexField
+from org.hipparchus.geometry.euclidean.threed import (
     FieldVector3D,
     Rotation,
     RotationConvention,
     Vector3D,
 )
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.attitudes import BodyCenterPointing, NadirPointing  # noqa: E402
-from org.orekit.bodies import OneAxisEllipsoid  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import CircularOrbit, FieldCircularOrbit, KeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.propagation import FieldSpacecraftState, SpacecraftState  # noqa: E402
-from org.orekit.propagation.analytical import KeplerianPropagator  # noqa: E402
-from org.orekit.time import AbsoluteDate, DateComponents, FieldAbsoluteDate, TimeComponents, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import (  # noqa: E402
+from org.hipparchus.util import Binary64Field
+from org.orekit.attitudes import BodyCenterPointing, NadirPointing
+from org.orekit.bodies import OneAxisEllipsoid
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import CircularOrbit, FieldCircularOrbit, KeplerianOrbit, PositionAngleType
+from org.orekit.propagation import FieldSpacecraftState, SpacecraftState
+from org.orekit.propagation.analytical import KeplerianPropagator
+from org.orekit.time import AbsoluteDate, DateComponents, FieldAbsoluteDate, TimeComponents, TimeScalesFactory
+from org.orekit.utils import (
     AngularCoordinates,
     CartesianDerivativesFilter,
     IERSConventions,

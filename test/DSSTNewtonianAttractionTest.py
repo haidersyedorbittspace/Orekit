@@ -9,13 +9,13 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import EquinoctialOrbit, PositionAngleType  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.propagation.semianalytical.dsst.forces import DSSTNewtonianAttraction  # noqa: E402
-from org.orekit.propagation.semianalytical.dsst.utilities import AuxiliaryElements  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
+from org.hipparchus.util import FastMath
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import EquinoctialOrbit, PositionAngleType
+from org.orekit.propagation import SpacecraftState
+from org.orekit.propagation.semianalytical.dsst.forces import DSSTNewtonianAttraction
+from org.orekit.propagation.semianalytical.dsst.utilities import AuxiliaryElements
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
 
 EPS = 1.0e-19
 

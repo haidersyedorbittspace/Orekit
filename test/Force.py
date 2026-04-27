@@ -4,10 +4,10 @@
 import orekit_jpype as orekit
 orekit.initVM()
 
-from org.orekit.forces.drag import DragForce  # noqa: E402
-from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel, OceanTides, Relativity, SolidTides, ThirdBodyAttraction  # noqa: E402
-from org.orekit.forces.radiation import SolarRadiationPressure  # noqa: E402
-from org.orekit.models.earth.atmosphere import HarrisPriester  # noqa: E402
+from org.orekit.forces.drag import DragForce
+from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel, OceanTides, Relativity, SolidTides, ThirdBodyAttraction
+from org.orekit.forces.radiation import SolarRadiationPressure
+from org.orekit.models.earth.atmosphere import HarrisPriester
 
 
 class _Force:

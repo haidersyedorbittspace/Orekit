@@ -9,7 +9,7 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir, clear_factories
 setup_orekit_curdir("resources/regular-data")
 
-from org.orekit.propagation.semianalytical.dsst.utilities import NewcombOperators  # noqa: E402
+from org.orekit.propagation.semianalytical.dsst.utilities import NewcombOperators
 
 
 class NewcombOperatorTest(unittest.TestCase):

@@ -10,20 +10,20 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from jpype import JArray, JDouble  # noqa: E402
-from org.hipparchus.linear import MatrixUtils  # noqa: E402
-from org.hipparchus.stat.descriptive import StreamingStatistics  # noqa: E402
-from org.hipparchus.stat.descriptive.rank import Median  # noqa: E402
-from org.orekit.errors import OrekitException  # noqa: E402
-from org.orekit.estimation.measurements import ObservableSatellite, PV  # noqa: E402
-from org.orekit.orbits import OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Differentiation  # noqa: E402
+from jpype import JArray, JDouble
+from org.hipparchus.linear import MatrixUtils
+from org.hipparchus.stat.descriptive import StreamingStatistics
+from org.hipparchus.stat.descriptive.rank import Median
+from org.orekit.errors import OrekitException
+from org.orekit.estimation.measurements import ObservableSatellite, PV
+from org.orekit.orbits import OrbitType, PositionAngleType
+from org.orekit.propagation import SpacecraftState
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Differentiation
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from PVMeasurementCreator import PVMeasurementCreator  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from PVMeasurementCreator import PVMeasurementCreator
 
 
 class PVTest(unittest.TestCase):

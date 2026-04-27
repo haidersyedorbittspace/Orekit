@@ -11,23 +11,23 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from jpype import JArray, JDouble, JImplements, JOverride  # noqa: E402
-from org.hipparchus.stat.descriptive import StreamingStatistics  # noqa: E402
-from org.hipparchus.stat.descriptive.rank import Median  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.estimation.measurements import AbstractMeasurement, AngularRaDec, GroundStation, ObservableSatellite  # noqa: E402
-from org.orekit.estimation.measurements.generation import AngularRaDecBuilder  # noqa: E402
-from org.orekit.frames import FramesFactory, ITRFVersion, TopocentricFrame  # noqa: E402
-from org.orekit.orbits import CartesianOrbit, OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.time import AbsoluteDate, DateComponents, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, Differentiation, IERSConventions, ParameterDriver, ParameterFunction, PVCoordinates  # noqa: E402
+from jpype import JArray, JDouble, JImplements, JOverride
+from org.hipparchus.stat.descriptive import StreamingStatistics
+from org.hipparchus.stat.descriptive.rank import Median
+from org.hipparchus.util import FastMath
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
+from org.orekit.estimation.measurements import AbstractMeasurement, AngularRaDec, GroundStation, ObservableSatellite
+from org.orekit.estimation.measurements.generation import AngularRaDecBuilder
+from org.orekit.frames import FramesFactory, ITRFVersion, TopocentricFrame
+from org.orekit.orbits import CartesianOrbit, OrbitType, PositionAngleType
+from org.orekit.propagation import SpacecraftState
+from org.orekit.time import AbsoluteDate, DateComponents, TimeScalesFactory
+from org.orekit.utils import Constants, Differentiation, IERSConventions, ParameterDriver, ParameterFunction, PVCoordinates
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from AngularRaDecMeasurementCreator import AngularRaDecMeasurementCreator  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from AngularRaDecMeasurementCreator import AngularRaDecMeasurementCreator
 
 
 class AngularRaDecTest(unittest.TestCase):

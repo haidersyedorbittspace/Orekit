@@ -4,14 +4,14 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D  # noqa: E402
-from jpype import JLong  # noqa: E402
-from org.hipparchus.random import Well1024a  # noqa: E402
-from org.orekit.estimation.measurements.modifiers import PhaseCentersOffsetComputer  # noqa: E402
-from org.orekit.frames import Transform  # noqa: E402
-from org.orekit.gnss.antenna import FrequencyPattern, OneDVariation  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import AngularCoordinates, PVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Rotation, Vector3D
+from jpype import JLong
+from org.hipparchus.random import Well1024a
+from org.orekit.estimation.measurements.modifiers import PhaseCentersOffsetComputer
+from org.orekit.frames import Transform
+from org.orekit.gnss.antenna import FrequencyPattern, OneDVariation
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import AngularCoordinates, PVCoordinates
 
 
 class PhaseCentersOffsetComputerTest(unittest.TestCase):

@@ -6,12 +6,12 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.util import Binary64Field  # noqa: E402
-from org.orekit.estimation.measurements import QuadraticClockModel  # noqa: E402
-from org.orekit.gnss import TimeSystem  # noqa: E402
-from org.orekit.time import AbsoluteDate, ClockTimeScale, FieldAbsoluteDate, TimeScalesFactory  # noqa: E402
+from org.hipparchus.util import Binary64Field
+from org.orekit.estimation.measurements import QuadraticClockModel
+from org.orekit.gnss import TimeSystem
+from org.orekit.time import AbsoluteDate, ClockTimeScale, FieldAbsoluteDate, TimeScalesFactory
 
 
 class ClockTimeScaleTest(unittest.TestCase):

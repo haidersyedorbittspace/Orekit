@@ -3,8 +3,8 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.files.ccsds.ndm.cdm import CdmMetadataKey, SigmaEigenvectorsCovariance  # noqa: E402
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.files.ccsds.ndm.cdm import CdmMetadataKey, SigmaEigenvectorsCovariance
 
 
 class SigmaEigenvectorsCovarianceTest(unittest.TestCase):

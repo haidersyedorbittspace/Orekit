@@ -10,13 +10,13 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir, setup_orekit_data
 setup_orekit_curdir("resources")
 
-from org.hipparchus.util import MathUtils  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import (CircularOrbit, PositionAngleType,  # noqa: E402
+from org.hipparchus.util import MathUtils
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import (CircularOrbit, PositionAngleType,
                                 WalkerConstellation, WalkerConstellationSlot)
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import Constants
 
 
 class WalkerConstellationTest(unittest.TestCase):

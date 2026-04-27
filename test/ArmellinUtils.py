@@ -68,14 +68,14 @@ def get_collision_from_row(row, frame=None):
     frame defaults to FramesFactory.getEME2000().
     """
     # Deferred Java imports — initVM() must be called before this function
-    from org.orekit.frames import FramesFactory, LOFType  # noqa: E402
-    from org.orekit.orbits import CartesianOrbit  # noqa: E402
-    from org.orekit.propagation import StateCovariance  # noqa: E402
-    from org.orekit.ssa.collision.shorttermencounter.probability.twod import ShortTermEncounter2DDefinition  # noqa: E402
-    from org.orekit.time import AbsoluteDate  # noqa: E402
-    from org.orekit.utils import Constants, PVCoordinates  # noqa: E402
-    from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-    from org.hipparchus.linear import BlockRealMatrix  # noqa: E402
+    from org.orekit.frames import FramesFactory, LOFType
+    from org.orekit.orbits import CartesianOrbit
+    from org.orekit.propagation import StateCovariance
+    from org.orekit.ssa.collision.shorttermencounter.probability.twod import ShortTermEncounter2DDefinition
+    from org.orekit.time import AbsoluteDate
+    from org.orekit.utils import Constants, PVCoordinates
+    from org.hipparchus.geometry.euclidean.threed import Vector3D
+    from org.hipparchus.linear import BlockRealMatrix
 
     if frame is None:
         frame = FramesFactory.getEME2000()
@@ -136,7 +136,7 @@ def get_statistics(rows, method, poc_key):
     Compute DescriptiveStatistics of relative differences |result - ref| / ref
     for each row using a given method and reference poc_key.
     """
-    from org.hipparchus.stat.descriptive import DescriptiveStatistics  # noqa: E402
+    from org.hipparchus.stat.descriptive import DescriptiveStatistics
 
     statistics = DescriptiveStatistics()
 

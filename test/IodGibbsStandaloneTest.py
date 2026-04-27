@@ -9,12 +9,12 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.estimation.iod import IodGibbs  # noqa: E402
-from org.orekit.estimation.measurements import ObservableSatellite, Position, PV  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.estimation.iod import IodGibbs
+from org.orekit.estimation.measurements import ObservableSatellite, Position, PV
+from org.orekit.frames import FramesFactory
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants
 
 
 class IodGibbsStandaloneTest(unittest.TestCase):

@@ -9,11 +9,11 @@ orekit.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources/regular-data")
 
-from jpype import JLong  # noqa: E402
-from org.hipparchus.analysis.differentiation import Gradient  # noqa: E402
-from org.hipparchus.random import UniformRandomGenerator, Well1024a  # noqa: E402
-from org.hipparchus.util import FastMath, Precision  # noqa: E402
-from org.orekit.propagation.semianalytical.dsst.utilities import JacobiPolynomials  # noqa: E402
+from jpype import JLong
+from org.hipparchus.analysis.differentiation import Gradient
+from org.hipparchus.random import UniformRandomGenerator, Well1024a
+from org.hipparchus.util import FastMath, Precision
+from org.orekit.propagation.semianalytical.dsst.utilities import JacobiPolynomials
 
 EPS_VALUE = 1.0e-20
 EPS_DERIVATIVE = 1.09e-12  # Order 16 tesseral terms

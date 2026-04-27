@@ -10,10 +10,10 @@ orekit_jpype.initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from java.util.concurrent import TimeUnit  # noqa: E402
-from org.orekit.time import DateTimeComponents, DateComponents, TimeComponents, Month  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
+from java.util.concurrent import TimeUnit
+from org.orekit.time import DateTimeComponents, DateComponents, TimeComponents, Month
+from org.orekit.utils import Constants
+from org.hipparchus.util import FastMath
 
 
 class DateTimeComponentsTest(unittest.TestCase):

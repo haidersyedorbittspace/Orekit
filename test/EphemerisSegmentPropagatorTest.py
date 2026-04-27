@@ -5,18 +5,18 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JImplements, JOverride  # noqa: E402
-from java.lang import Boolean  # noqa: E402
-from java.util import Arrays  # noqa: E402
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from jpype import JImplements, JOverride
+from java.lang import Boolean
+from java.util import Arrays
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
-from org.orekit.files.general import EphemerisFile, EphemerisSegmentPropagator  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.propagation import SpacecraftState  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import CartesianDerivativesFilter, Constants, PVCoordinates, TimeStampedPVCoordinates  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.errors import OrekitException, OrekitMessages
+from org.orekit.files.general import EphemerisFile, EphemerisSegmentPropagator
+from org.orekit.frames import FramesFactory
+from org.orekit.propagation import SpacecraftState
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import CartesianDerivativesFilter, Constants, PVCoordinates, TimeStampedPVCoordinates
 
 
 @JImplements(EphemerisFile.EphemerisSegment)

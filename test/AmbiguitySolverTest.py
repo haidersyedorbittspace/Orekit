@@ -3,12 +3,12 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.hipparchus.linear import MatrixUtils  # noqa: E402
-from org.orekit.estimation.measurements.gnss import (  # noqa: E402
+from org.hipparchus.linear import MatrixUtils
+from org.orekit.estimation.measurements.gnss import (
     AmbiguityCache, AmbiguitySolver, LambdaMethod, SimpleRatioAmbiguityAcceptance)
-from org.orekit.gnss import PredefinedGnssSignal  # noqa: E402
+from org.orekit.gnss import PredefinedGnssSignal
 
-import java.util.ArrayList as ArrayList  # noqa: E402
+import java.util.ArrayList as ArrayList
 
 
 class AmbiguitySolverTest(unittest.TestCase):

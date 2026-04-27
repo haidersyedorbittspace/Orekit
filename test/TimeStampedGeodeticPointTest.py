@@ -9,8 +9,8 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.bodies import GeodeticPoint, TimeStampedGeodeticPoint  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
+from org.orekit.bodies import GeodeticPoint, TimeStampedGeodeticPoint
+from org.orekit.time import AbsoluteDate
 
 
 class TimeStampedGeodeticPointTest(unittest.TestCase):

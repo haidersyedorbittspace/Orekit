@@ -3,8 +3,8 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.orekit.estimation.measurements.gnss import AmbiguityCache  # noqa: E402
-from org.orekit.gnss import PredefinedGnssSignal  # noqa: E402
+from org.orekit.estimation.measurements.gnss import AmbiguityCache
+from org.orekit.gnss import PredefinedGnssSignal
 
 
 class AmbiguityCacheTest(unittest.TestCase):

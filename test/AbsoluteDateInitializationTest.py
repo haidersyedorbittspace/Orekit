@@ -5,9 +5,9 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.orekit.time import AbsoluteDate  # noqa: E402
+from org.orekit.time import AbsoluteDate
 
 
 class AbsoluteDateInitializationTest(unittest.TestCase):

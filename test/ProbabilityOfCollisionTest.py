@@ -7,10 +7,10 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.orekit.ssa.metrics import ProbabilityOfCollision  # noqa: E402
-from org.orekit.ssa.collision.shorttermencounter.probability.twod import Laas2015  # noqa: E402
+from org.orekit.ssa.metrics import ProbabilityOfCollision
+from org.orekit.ssa.collision.shorttermencounter.probability.twod import Laas2015
 
 
 class ProbabilityOfCollisionTest(unittest.TestCase):

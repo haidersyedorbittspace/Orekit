@@ -10,7 +10,7 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.orbits import CircularLatitudeArgumentUtility, PositionAngleType  # noqa: E402
+from org.orekit.orbits import CircularLatitudeArgumentUtility, PositionAngleType
 
 EX = 0.1
 EY = 0.66

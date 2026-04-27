@@ -9,8 +9,8 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.exception import DummyLocalizable  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages  # noqa: E402
+from org.hipparchus.exception import DummyLocalizable
+from org.orekit.errors import OrekitException, OrekitMessages
 
 
 class OrekitExceptionTest(unittest.TestCase):

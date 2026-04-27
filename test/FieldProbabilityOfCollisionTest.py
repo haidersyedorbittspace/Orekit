@@ -7,11 +7,11 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.util import Binary64  # noqa: E402
-from org.orekit.ssa.metrics import FieldProbabilityOfCollision  # noqa: E402
-from org.orekit.ssa.collision.shorttermencounter.probability.twod import Laas2015  # noqa: E402
+from org.hipparchus.util import Binary64
+from org.orekit.ssa.metrics import FieldProbabilityOfCollision
+from org.orekit.ssa.collision.shorttermencounter.probability.twod import Laas2015
 
 
 class FieldProbabilityOfCollisionTest(unittest.TestCase):

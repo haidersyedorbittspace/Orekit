@@ -12,11 +12,11 @@ from jpype import JImplements, JOverride
 
 from orekit_jpype.pyhelpers import clear_factories
 
-from org.orekit.attitudes import FrameAlignedProvider  # noqa: E402
-from org.orekit.data import DataContext  # noqa: E402
-from org.orekit.frames import EOPEntry, FramesFactory  # noqa: E402
-from org.orekit.time import AbsoluteDate, DateComponents, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants  # noqa: E402
+from org.orekit.attitudes import FrameAlignedProvider
+from org.orekit.data import DataContext
+from org.orekit.frames import EOPEntry, FramesFactory
+from org.orekit.time import AbsoluteDate, DateComponents, TimeScalesFactory
+from org.orekit.utils import Constants
 
 # Standard tolerances matching Java Utils constants
 EPSILON_TEST  = 1.0e-12

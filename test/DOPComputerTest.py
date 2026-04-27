@@ -6,19 +6,19 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from jpype import JArray, JDouble  # noqa: E402
-from orekit_jpype.pyhelpers import setup_orekit_curdir  # noqa: E402
+from jpype import JArray, JDouble
+from orekit_jpype.pyhelpers import setup_orekit_curdir
 
-from org.hipparchus.util import FastMath  # noqa: E402
-from java.util import ArrayList  # noqa: E402
-from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid  # noqa: E402
-from org.orekit.errors import OrekitException  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.gnss import DOPComputer, YUMAParser  # noqa: E402
-from org.orekit.propagation.analytical.gnss import GNSSPropagatorBuilder  # noqa: E402
-from org.orekit.propagation.analytical.tle import TLE, TLEPropagator  # noqa: E402
-from org.orekit.time import AbsoluteDate, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import Constants, ElevationMask, IERSConventions  # noqa: E402
+from org.hipparchus.util import FastMath
+from java.util import ArrayList
+from org.orekit.bodies import GeodeticPoint, OneAxisEllipsoid
+from org.orekit.errors import OrekitException
+from org.orekit.frames import FramesFactory
+from org.orekit.gnss import DOPComputer, YUMAParser
+from org.orekit.propagation.analytical.gnss import GNSSPropagatorBuilder
+from org.orekit.propagation.analytical.tle import TLE, TLEPropagator
+from org.orekit.time import AbsoluteDate, TimeScalesFactory
+from org.orekit.utils import Constants, ElevationMask, IERSConventions
 
 
 class DOPComputerTest(unittest.TestCase):

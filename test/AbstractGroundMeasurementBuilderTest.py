@@ -9,18 +9,18 @@ import math
 import orekit_jpype as orekit
 orekit.initVM()
 
-from org.hipparchus.random import Well19937a  # noqa: E402
-from org.hipparchus.util import FastMath  # noqa: E402
-from org.orekit.estimation.measurements.generation import (  # noqa: E402
+from org.hipparchus.random import Well19937a
+from org.hipparchus.util import FastMath
+from org.orekit.estimation.measurements.generation import (
     EventBasedScheduler, Generator, GatheringSubscriber, SignSemantic,
 )
-from org.orekit.orbits import OrbitType, PositionAngleType  # noqa: E402
-from org.orekit.propagation.events.handlers import ContinueOnEvent  # noqa: E402
-from org.orekit.time import FixedStepSelector, TimeScalesFactory  # noqa: E402
+from org.orekit.orbits import OrbitType, PositionAngleType
+from org.orekit.propagation.events.handlers import ContinueOnEvent
+from org.orekit.time import FixedStepSelector, TimeScalesFactory
 
 sys.path.insert(0, '.')
-from EstimationTestUtils import EstimationTestUtils  # noqa: E402
-from Force import POTENTIAL, THIRD_BODY_SUN, THIRD_BODY_MOON  # noqa: E402
+from EstimationTestUtils import EstimationTestUtils
+from Force import POTENTIAL, THIRD_BODY_SUN, THIRD_BODY_MOON
 
 
 class AbstractGroundMeasurementBuilderTestBase:
@@ -83,7 +83,7 @@ class AbstractGroundMeasurementBuilderTestBase:
                     self.assertTrue(previous.durationFrom(date) >= 0.999999 * step)
             previous = date
 
-            from org.orekit.propagation import SpacecraftState  # noqa: E402
+            from org.orekit.propagation import SpacecraftState
             state = propagator.propagate(date)
             e = (measurement.getObservedMeasurement()
                  .estimateWithoutDerivatives([state])

@@ -4,7 +4,6 @@
 import unittest
 
 import jpype
-from jpype.types import JArray, JObject  # noqa: F401 (kept for potential future use)
 
 from orekit_jpype import initVM
 initVM()
@@ -12,11 +11,10 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir, setup_orekit_data
 setup_orekit_curdir("resources")
 
-from java.lang import ArrayIndexOutOfBoundsException  # noqa: E402, F401
-from java.util import Locale  # noqa: E402
-from org.hipparchus.exception import MathRuntimeException  # noqa: E402
-from org.orekit.errors import OrekitException, OrekitMessages, TimeStampedCacheException  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
+from java.util import Locale
+from org.hipparchus.exception import MathRuntimeException
+from org.orekit.errors import OrekitException, OrekitMessages, TimeStampedCacheException
+from org.orekit.time import AbsoluteDate
 
 
 class TimeStampedCacheExceptionTest(unittest.TestCase):

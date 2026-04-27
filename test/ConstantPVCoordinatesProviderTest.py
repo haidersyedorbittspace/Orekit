@@ -11,13 +11,13 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.hipparchus.geometry.euclidean.threed import Vector3D  # noqa: E402
-from org.orekit.bodies import GeodeticPoint  # noqa: E402
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.models.earth import ReferenceEllipsoid  # noqa: E402
-from org.orekit.time import AbsoluteDate, DateTimeComponents, TimeScalesFactory  # noqa: E402
-from org.orekit.utils import (ConstantPVCoordinatesProvider, IERSConventions,  # noqa: E402
-                               PVCoordinates, TimeStampedPVCoordinates)  # noqa: E402
+from org.hipparchus.geometry.euclidean.threed import Vector3D
+from org.orekit.bodies import GeodeticPoint
+from org.orekit.frames import FramesFactory
+from org.orekit.models.earth import ReferenceEllipsoid
+from org.orekit.time import AbsoluteDate, DateTimeComponents, TimeScalesFactory
+from org.orekit.utils import (ConstantPVCoordinatesProvider, IERSConventions,
+                               PVCoordinates, TimeStampedPVCoordinates)
 
 
 class ConstantPVCoordinatesProviderTest(unittest.TestCase):

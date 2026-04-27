@@ -3,7 +3,7 @@ import unittest
 from orekit_jpype import initVM
 initVM()
 
-from org.orekit.files.sinex import AntennaKey  # noqa: E402
+from org.orekit.files.sinex import AntennaKey
 
 
 class AntennaKeyTest(unittest.TestCase):

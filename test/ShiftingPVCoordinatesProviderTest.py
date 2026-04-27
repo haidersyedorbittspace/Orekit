@@ -5,10 +5,10 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from org.orekit.frames import FramesFactory  # noqa: E402
-from org.orekit.orbits import KeplerianOrbit, PositionAngleType  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import ShiftingPVCoordinatesProvider  # noqa: E402
+from org.orekit.frames import FramesFactory
+from org.orekit.orbits import KeplerianOrbit, PositionAngleType
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import ShiftingPVCoordinatesProvider
 
 
 class ShiftingPVCoordinatesProviderTest(unittest.TestCase):

@@ -9,10 +9,10 @@ initVM()
 from orekit_jpype.pyhelpers import setup_orekit_curdir
 setup_orekit_curdir("resources")
 
-from java.util import ArrayList  # noqa: E402
-from org.orekit.errors import OrekitMessages  # noqa: E402
-from org.orekit.time import AbsoluteDate  # noqa: E402
-from org.orekit.utils import SortedListTrimmer  # noqa: E402
+from java.util import ArrayList
+from org.orekit.errors import OrekitMessages
+from org.orekit.time import AbsoluteDate
+from org.orekit.utils import SortedListTrimmer
 
 # Arbitrary date used in all tests
 DATE = AbsoluteDate.CCSDS_EPOCH
@@ -61,7 +61,7 @@ class SortedListTrimmerTest(unittest.TestCase):
             SortedListTrimmer(1).getNeighborsSubList(DATE, None)
 
         # exception for zero data
-        from java.util import Collections  # noqa: E402
+        from java.util import Collections
         with self.assertRaises(Exception) as ctx:
             SortedListTrimmer(1).getNeighborsSubList(DATE, Collections.emptyList())
         self.assertEqual(OrekitMessages.NOT_ENOUGH_DATA, ctx.exception.getSpecifier())
