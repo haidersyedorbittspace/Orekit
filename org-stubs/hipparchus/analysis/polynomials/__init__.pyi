@@ -97,7 +97,7 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
         """
         ...
     @typing.overload
-    def integrate(self, double: float, double2: float) -> _FieldPolynomialFunction__T:
+    def integrate(self, lower: float, upper: float) -> _FieldPolynomialFunction__T:
         """
         Returns the definite integral of this polymomial over the given interval.
         
@@ -131,7 +131,7 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
         """
         ...
     @typing.overload
-    def integrate(self, t: _FieldPolynomialFunction__T, t2: _FieldPolynomialFunction__T) -> _FieldPolynomialFunction__T: ...
+    def integrate(self, lower: _FieldPolynomialFunction__T, upper: _FieldPolynomialFunction__T) -> _FieldPolynomialFunction__T: ...
     def multiply(self, p: 'FieldPolynomialFunction'[_FieldPolynomialFunction__T]) -> 'FieldPolynomialFunction'[_FieldPolynomialFunction__T]:
         """
         Multiply the instance by a polynomial.
@@ -179,7 +179,7 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
         """
         ...
     @typing.overload
-    def value(self, double: float) -> _FieldPolynomialFunction__T:
+    def value(self, x: float) -> _FieldPolynomialFunction__T:
         """
         Compute the value of the function for the given argument.
         
@@ -217,7 +217,7 @@ class FieldPolynomialFunction(org.hipparchus.analysis.CalculusFieldUnivariateFun
         """
         ...
     @typing.overload
-    def value(self, t: _FieldPolynomialFunction__T) -> _FieldPolynomialFunction__T: ...
+    def value(self, x: _FieldPolynomialFunction__T) -> _FieldPolynomialFunction__T: ...
 
 _FieldPolynomialFunctionLagrangeForm__T = typing.TypeVar('_FieldPolynomialFunctionLagrangeForm__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
 class FieldPolynomialFunctionLagrangeForm(org.hipparchus.analysis.CalculusFieldUnivariateFunction[_FieldPolynomialFunctionLagrangeForm__T], typing.Generic[_FieldPolynomialFunctionLagrangeForm__T]):
@@ -420,7 +420,7 @@ class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivari
         """
         ...
     @typing.overload
-    def value(self, double: float) -> _FieldPolynomialSplineFunction__T:
+    def value(self, v: float) -> _FieldPolynomialSplineFunction__T:
         """
         Compute the value for the function. See FieldPolynomialSplineFunction for details on the algorithm for computing the value of the function.
         
@@ -452,7 +452,7 @@ class FieldPolynomialSplineFunction(org.hipparchus.analysis.CalculusFieldUnivari
         """
         ...
     @typing.overload
-    def value(self, t: _FieldPolynomialSplineFunction__T) -> _FieldPolynomialSplineFunction__T: ...
+    def value(self, v: _FieldPolynomialSplineFunction__T) -> _FieldPolynomialSplineFunction__T: ...
 
 class JacobiKey:
     """
@@ -558,7 +558,7 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
         
         """
         ...
-    def equals(self, object: typing.Any) -> bool:
+    def equals(self, obj: typing.Any) -> bool:
         """
         Overrides: Object in class Object
         
@@ -666,7 +666,7 @@ class PolynomialFunction(org.hipparchus.analysis.differentiation.UnivariateDiffe
     _value_1__T = typing.TypeVar('_value_1__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _value_2__T = typing.TypeVar('_value_2__T', bound=org.hipparchus.analysis.differentiation.Derivative)  # <T>
     @typing.overload
-    def value(self, double: float) -> float:
+    def value(self, x: float) -> float:
         """
         Compute the value of the function for the given argument.
         

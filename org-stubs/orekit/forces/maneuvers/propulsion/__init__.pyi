@@ -313,7 +313,7 @@ class ThrustPropulsionModel(PropulsionModel):
         ...
     _getFlowRate_2__T = typing.TypeVar('_getFlowRate_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+    def getFlowRate(self, s: org.orekit.propagation.SpacecraftState) -> float:
         """
         Parameters:
             s (SpacecraftState): current spacecraft state
@@ -333,7 +333,7 @@ class ThrustPropulsionModel(PropulsionModel):
         """
         ...
     @typing.overload
-    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def getFlowRate(self, s: org.orekit.propagation.SpacecraftState, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
     def getFlowRate(self, s: org.orekit.propagation.FieldSpacecraftState[_getFlowRate_2__T], parameters: typing.Union[typing.List[_getFlowRate_2__T], jpype.JArray]) -> _getFlowRate_2__T:
         """
@@ -409,7 +409,7 @@ class ThrustPropulsionModel(PropulsionModel):
         """
         ...
     @typing.overload
-    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def getThrustVector(self, s: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
         Parameters:
             s (SpacecraftState): current spacecraft state
@@ -429,7 +429,7 @@ class ThrustPropulsionModel(PropulsionModel):
         """
         ...
     @typing.overload
-    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    def getThrustVector(self, s: org.orekit.propagation.SpacecraftState, parameters: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
 
 class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
     """
@@ -476,7 +476,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
         """
         ...
     @typing.overload
-    def getDirection(self, absoluteDate: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    def getDirection(self, date: org.orekit.time.AbsoluteDate) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
     _getFlowRate_3__T = typing.TypeVar('_getFlowRate_3__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getFlowRate_6__T = typing.TypeVar('_getFlowRate_6__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
@@ -488,7 +488,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
         """
         ...
     @typing.overload
-    def getFlowRate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float:
+    def getFlowRate(self, s: typing.Union[typing.List[float], jpype.JArray]) -> float:
         """
         Specified by: getFlowRate in interface ThrustPropulsionModel
         
@@ -546,7 +546,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
     @typing.overload
     def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float: ...
     @typing.overload
-    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def getFlowRate(self, s: org.orekit.propagation.SpacecraftState, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
     def getFlowRate(self, s: org.orekit.propagation.FieldSpacecraftState[_getFlowRate_6__T], parameters: typing.Union[typing.List[_getFlowRate_6__T], jpype.JArray]) -> _getFlowRate_6__T:
         """
@@ -587,7 +587,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
         """
         ...
     @typing.overload
-    def getIsp(self, absoluteDate: org.orekit.time.AbsoluteDate) -> float: ...
+    def getIsp(self, date: org.orekit.time.AbsoluteDate) -> float: ...
     def getName(self) -> str:
         """
         Get the maneuver name.
@@ -634,7 +634,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
         """
         ...
     @typing.overload
-    def getThrustVector(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def getThrustVector(self, s: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
         Specified by: getThrustVector in interface ThrustPropulsionModel
         
@@ -704,7 +704,7 @@ class AbstractConstantThrustPropulsionModel(ThrustPropulsionModel):
     @typing.overload
     def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
     @typing.overload
-    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    def getThrustVector(self, s: org.orekit.propagation.SpacecraftState, parameters: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
 
 class ProfileThrustPropulsionModel(ThrustPropulsionModel):
     """
@@ -714,9 +714,9 @@ class ProfileThrustPropulsionModel(ThrustPropulsionModel):
         12.0
     """
     @typing.overload
-    def __init__(self, timeSpanMap: org.orekit.utils.TimeSpanMap[ThrustVectorProvider], double: float, string: str): ...
+    def __init__(self, profile: org.orekit.utils.TimeSpanMap[ThrustVectorProvider], isp: float, name: str): ...
     @typing.overload
-    def __init__(self, timeSpanMap: org.orekit.utils.TimeSpanMap[ThrustVectorProvider], double: float, control3DVectorCostType: org.orekit.forces.maneuvers.Control3DVectorCostType, string: str): ...
+    def __init__(self, profile: org.orekit.utils.TimeSpanMap[ThrustVectorProvider], isp: float, control3DVectorCostType: org.orekit.forces.maneuvers.Control3DVectorCostType, name: str): ...
     def getActiveProvider(self, date: org.orekit.time.AbsoluteDate) -> ThrustVectorProvider:
         """
         Getter for active provider at input date.
@@ -757,7 +757,7 @@ class ProfileThrustPropulsionModel(ThrustPropulsionModel):
     def getFieldEventDetectors(self, field: org.hipparchus.Field[_getFieldEventDetectors_1__T]) -> java.util.stream.Stream[org.orekit.propagation.events.FieldEventDetector[_getFieldEventDetectors_1__T]]: ...
     _getFlowRate_2__T = typing.TypeVar('_getFlowRate_2__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+    def getFlowRate(self, s: org.orekit.propagation.SpacecraftState) -> float:
         """
         Specified by: getFlowRate in interface ThrustPropulsionModel
         
@@ -781,7 +781,7 @@ class ProfileThrustPropulsionModel(ThrustPropulsionModel):
         """
         ...
     @typing.overload
-    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def getFlowRate(self, s: org.orekit.propagation.SpacecraftState, parameters: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
     def getFlowRate(self, s: org.orekit.propagation.FieldSpacecraftState[_getFlowRate_2__T], parameters: typing.Union[typing.List[_getFlowRate_2__T], jpype.JArray]) -> _getFlowRate_2__T:
         """
@@ -838,7 +838,7 @@ class ProfileThrustPropulsionModel(ThrustPropulsionModel):
         """
         ...
     @typing.overload
-    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def getThrustVector(self, s: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
         Specified by: getThrustVector in interface ThrustPropulsionModel
         
@@ -862,10 +862,10 @@ class ProfileThrustPropulsionModel(ThrustPropulsionModel):
         """
         ...
     @typing.overload
-    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
+    def getThrustVector(self, s: org.orekit.propagation.SpacecraftState, parameters: typing.Union[typing.List[float], jpype.JArray]) -> org.hipparchus.geometry.euclidean.threed.Vector3D: ...
     _of__T = typing.TypeVar('_of__T', bound=ThrustVectorProvider)  # <T>
     @staticmethod
-    def of(profile: org.orekit.utils.TimeSpanMap[_of__T], isp: float, name: org.orekit.forces.maneuvers.Control3DVectorCostType, control3DVectorCostType: str) -> 'ProfileThrustPropulsionModel':
+    def of(profile: org.orekit.utils.TimeSpanMap[_of__T], isp: float, control3DVectorCostType: org.orekit.forces.maneuvers.Control3DVectorCostType, name: str) -> 'ProfileThrustPropulsionModel':
         """
         Build with customized profile.
         
@@ -923,13 +923,13 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
     We use a power of 2 to avoid numeric noise introduction in the multiplications/divisions sequences.
     """
     @typing.overload
-    def __init__(self, double: float, double2: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, string: str): ...
+    def __init__(self, thrust: float, isp: float, direction: org.hipparchus.geometry.euclidean.threed.Vector3D, name: str): ...
     @typing.overload
-    def __init__(self, double: float, double2: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, control3DVectorCostType: org.orekit.forces.maneuvers.Control3DVectorCostType, string: str): ...
+    def __init__(self, thrust: float, isp: float, direction: org.hipparchus.geometry.euclidean.threed.Vector3D, control3DVectorCostType: org.orekit.forces.maneuvers.Control3DVectorCostType, name: str): ...
     _getFlowRate_5__T = typing.TypeVar('_getFlowRate_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getFlowRate_6__T = typing.TypeVar('_getFlowRate_6__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+    def getFlowRate(self, date: org.orekit.propagation.SpacecraftState) -> float:
         """
         Specified by: getFlowRate in class AbstractConstantThrustPropulsionModel
         
@@ -1013,7 +1013,7 @@ class BasicConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel):
         """
         ...
     @typing.overload
-    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def getThrustVector(self, date: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
         Specified by: getThrustVector in class AbstractConstantThrustPropulsionModel
         
@@ -1103,7 +1103,7 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
     _getFlowRate_5__T = typing.TypeVar('_getFlowRate_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getFlowRate_6__T = typing.TypeVar('_getFlowRate_6__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+    def getFlowRate(self, date: org.orekit.propagation.SpacecraftState) -> float:
         """
         Specified by: getFlowRate in class AbstractConstantThrustPropulsionModel
         
@@ -1187,7 +1187,7 @@ class ScaledConstantThrustPropulsionModel(AbstractConstantThrustPropulsionModel)
         """
         ...
     @typing.overload
-    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def getThrustVector(self, date: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
         Specified by: getThrustVector in class AbstractConstantThrustPropulsionModel
         
@@ -1271,13 +1271,13 @@ class SphericalConstantThrustPropulsionModel(AbstractConstantThrustPropulsionMod
     We use a power of 2 to avoid numeric noise introduction in the multiplications/divisions sequences.
     """
     @typing.overload
-    def __init__(self, double: float, double2: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, string: str): ...
+    def __init__(self, isp: float, thrustMagnitude: float, thrustDirection: org.hipparchus.geometry.euclidean.threed.Vector3D, name: str): ...
     @typing.overload
-    def __init__(self, double: float, vector3D: org.hipparchus.geometry.euclidean.threed.Vector3D, string: str): ...
+    def __init__(self, isp: float, thrustVector: org.hipparchus.geometry.euclidean.threed.Vector3D, name: str): ...
     _getFlowRate_5__T = typing.TypeVar('_getFlowRate_5__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     _getFlowRate_6__T = typing.TypeVar('_getFlowRate_6__T', bound=org.hipparchus.CalculusFieldElement)  # <T>
     @typing.overload
-    def getFlowRate(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> float:
+    def getFlowRate(self, date: org.orekit.propagation.SpacecraftState) -> float:
         """
         Specified by: getFlowRate in class AbstractConstantThrustPropulsionModel
         
@@ -1361,7 +1361,7 @@ class SphericalConstantThrustPropulsionModel(AbstractConstantThrustPropulsionMod
         """
         ...
     @typing.overload
-    def getThrustVector(self, spacecraftState: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
+    def getThrustVector(self, date: org.orekit.propagation.SpacecraftState) -> org.hipparchus.geometry.euclidean.threed.Vector3D:
         """
         Specified by: getThrustVector in class AbstractConstantThrustPropulsionModel
         

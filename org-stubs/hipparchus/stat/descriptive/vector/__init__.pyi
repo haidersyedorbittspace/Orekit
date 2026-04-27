@@ -36,7 +36,7 @@ class VectorialCovariance(java.io.Serializable):
         Clears the internal state of the Statistic
         """
         ...
-    def equals(self, object: typing.Any) -> bool:
+    def equals(self, obj: typing.Any) -> bool:
         """
         Overrides: Object in class Object
         
@@ -114,7 +114,7 @@ class VectorialStorelessStatistic(org.hipparchus.stat.descriptive.StorelessMulti
         
         """
         ...
-    def equals(self, object: typing.Any) -> bool:
+    def equals(self, obj: typing.Any) -> bool:
         """
         Overrides: Object in class Object
         

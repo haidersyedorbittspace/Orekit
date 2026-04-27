@@ -59,7 +59,7 @@ class EnclosingBall(java.io.Serializable, typing.Generic[_EnclosingBall__S, _Enc
         """
         ...
     @typing.overload
-    def contains(self, p: _EnclosingBall__P) -> bool:
+    def contains(self, point: _EnclosingBall__P) -> bool:
         """
         Check if a point is within the ball or at boundary.
         
@@ -82,7 +82,7 @@ class EnclosingBall(java.io.Serializable, typing.Generic[_EnclosingBall__S, _Enc
         """
         ...
     @typing.overload
-    def contains(self, p: _EnclosingBall__P, double: float) -> bool: ...
+    def contains(self, point: _EnclosingBall__P, margin: float) -> bool: ...
     def getCenter(self) -> _EnclosingBall__P:
         """
         Get the center of the ball.

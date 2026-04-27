@@ -44,9 +44,9 @@ class BSPTree(typing.Generic[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, object: typing.Any): ...
+    def __init__(self, attribute: typing.Any): ...
     @typing.overload
-    def __init__(self, i: _BSPTree__I, bSPTree: 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], bSPTree2: 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], object: typing.Any): ...
+    def __init__(self, cut: _BSPTree__I, plus: 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], minus: 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I], attribute: typing.Any): ...
     def copySelf(self) -> 'BSPTree'[_BSPTree__S, _BSPTree__P, _BSPTree__H, _BSPTree__I]:
         """
         Copy the instance.
@@ -880,7 +880,7 @@ class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
         """
         ...
     @typing.overload
-    def isEmpty(self, bSPTree: BSPTree[_Region__S, _Region__P, _Region__H, _Region__I]) -> bool: ...
+    def isEmpty(self, node: BSPTree[_Region__S, _Region__P, _Region__H, _Region__I]) -> bool: ...
     @typing.overload
     def isFull(self) -> bool:
         """
@@ -904,7 +904,7 @@ class Region(typing.Generic[_Region__S, _Region__P, _Region__H, _Region__I]):
         """
         ...
     @typing.overload
-    def isFull(self, bSPTree: BSPTree[_Region__S, _Region__P, _Region__H, _Region__I]) -> bool: ...
+    def isFull(self, node: BSPTree[_Region__S, _Region__P, _Region__H, _Region__I]) -> bool: ...
     def projectToBoundary(self, point: _Region__P) -> BoundaryProjection[_Region__S, _Region__P]:
         """
         Project a point on the boundary of the region.
@@ -1204,7 +1204,7 @@ class Transform(typing.Generic[_Transform__S, _Transform__P, _Transform__H, _Tra
         apply method
     """
     @typing.overload
-    def apply(self, p: _Transform__P) -> _Transform__P:
+    def apply(self, point: _Transform__P) -> _Transform__P:
         """
         Transform a point of a space.
         
@@ -1240,7 +1240,7 @@ class Transform(typing.Generic[_Transform__S, _Transform__P, _Transform__H, _Tra
     @typing.overload
     def apply(self, h: _Transform__H) -> _Transform__H: ...
     @typing.overload
-    def apply(self, j: _Transform__J, h: _Transform__H, h2: _Transform__H) -> _Transform__J: ...
+    def apply(self, sub: _Transform__J, original: _Transform__H, transformed: _Transform__H) -> _Transform__J: ...
 
 _AbstractRegion__S = typing.TypeVar('_AbstractRegion__S', bound=org.hipparchus.geometry.Space)  # <S>
 _AbstractRegion__P = typing.TypeVar('_AbstractRegion__P', bound=org.hipparchus.geometry.Point)  # <P>
@@ -1330,7 +1330,7 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
         
         """
         ...
-    def checkPoint(self, p: _AbstractRegion__P) -> Region.Location:
+    def checkPoint(self, point: _AbstractRegion__P) -> Region.Location:
         """
         Check a point with respect to the region.
         
@@ -1504,7 +1504,7 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
         """
         ...
     @typing.overload
-    def isEmpty(self, bSPTree: BSPTree[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I]) -> bool: ...
+    def isEmpty(self, node: BSPTree[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I]) -> bool: ...
     @typing.overload
     def isFull(self) -> bool:
         """
@@ -1532,7 +1532,7 @@ class AbstractRegion(Region[_AbstractRegion__S, _AbstractRegion__P, _AbstractReg
         """
         ...
     @typing.overload
-    def isFull(self, bSPTree: BSPTree[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I]) -> bool: ...
+    def isFull(self, node: BSPTree[_AbstractRegion__S, _AbstractRegion__P, _AbstractRegion__H, _AbstractRegion__I]) -> bool: ...
     def projectToBoundary(self, point: _AbstractRegion__P) -> BoundaryProjection[_AbstractRegion__S, _AbstractRegion__P]:
         """
         Project a point on the boundary of the region.
