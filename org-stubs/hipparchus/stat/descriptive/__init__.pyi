@@ -27,7 +27,7 @@ class AggregatableStatistic(typing.Generic[_AggregatableStatistic__T]):
     An interface for statistics that can aggregate results.
     """
     @typing.overload
-    def aggregate(self, t: _AggregatableStatistic__T) -> None:
+    def aggregate(self, others: _AggregatableStatistic__T) -> None:
         """
         Aggregates the results from the provided instances into this instance.
         
@@ -180,7 +180,7 @@ class StatisticalSummary:
     """
     @typing.overload
     @staticmethod
-    def aggregate(iterable: typing.Union[java.lang.Iterable['StatisticalSummary'], typing.Sequence['StatisticalSummary'], typing.Set['StatisticalSummary'], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> 'StatisticalSummary':
+    def aggregate(statistics: typing.Union[java.lang.Iterable['StatisticalSummary'], typing.Sequence['StatisticalSummary'], typing.Set['StatisticalSummary'], typing.Callable[[], java.util.Iterator[typing.Any]]]) -> 'StatisticalSummary':
         """
         Computes aggregated statistical summaries.
         
@@ -215,7 +215,7 @@ class StatisticalSummary:
         ...
     @typing.overload
     @staticmethod
-    def aggregate(*statisticalSummary: 'StatisticalSummary') -> 'StatisticalSummary': ...
+    def aggregate(*statistics: 'StatisticalSummary') -> 'StatisticalSummary': ...
     def getMax(self) -> float:
         """
         Returns the maximum of the available values
@@ -352,18 +352,18 @@ class UnivariateStatistic(org.hipparchus.util.MathArrays.Function):
         """
         ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> float: ...
+    def evaluate(self, values: typing.Union[typing.List[float], jpype.JArray], begin: int, length: int) -> float: ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def evaluate(self, values: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
 
 class WeightedEvaluation:
     """
     Weighted evaluation for statistics.
     """
     @typing.overload
-    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> float: ...
+    def evaluate(self, values: typing.Union[typing.List[float], jpype.JArray], weights: typing.Union[typing.List[float], jpype.JArray], begin: int, length: int) -> float: ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], doubleArray2: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
+    def evaluate(self, values: typing.Union[typing.List[float], jpype.JArray], weights: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
 
 class AbstractUnivariateStatistic(UnivariateStatistic):
     """
@@ -382,7 +382,7 @@ class AbstractUnivariateStatistic(UnivariateStatistic):
         """
         ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> float: ...
+    def evaluate(self, values: typing.Union[typing.List[float], jpype.JArray], begin: int, length: int) -> float: ...
     @typing.overload
     def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     @typing.overload
@@ -398,7 +398,7 @@ class AbstractUnivariateStatistic(UnivariateStatistic):
         """
         ...
     @typing.overload
-    def setData(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None:
+    def setData(self, values: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
         Set the data array.
         
@@ -429,7 +429,7 @@ class AbstractUnivariateStatistic(UnivariateStatistic):
         """
         ...
     @typing.overload
-    def setData(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> None: ...
+    def setData(self, values: typing.Union[typing.List[float], jpype.JArray], begin: int, length: int) -> None: ...
 
 class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsumer, java.io.Serializable):
     """
@@ -450,7 +450,7 @@ class DescriptiveStatistics(StatisticalSummary, java.util.function.DoubleConsume
     def __init__(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]): ...
     @typing.overload
     def __init__(self, int: int): ...
-    def accept(self, double: float) -> None:
+    def accept(self, v: float) -> None:
         """
         Specified by: meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer.html?is` in interface DoubleConsumer
         
@@ -782,9 +782,9 @@ class MultivariateSummaryStatistics(StatisticalMultivariateSummary, java.io.Seri
         serialized
     """
     @typing.overload
-    def __init__(self, int: int): ...
+    def __init__(self, dimension: int): ...
     @typing.overload
-    def __init__(self, int: int, boolean: bool): ...
+    def __init__(self, dimension: int, covarianceBiasCorrection: bool): ...
     def addValue(self, value: typing.Union[typing.List[float], jpype.JArray]) -> None:
         """
         Add an n-tuple to the data
@@ -1129,7 +1129,7 @@ class StorelessUnivariateStatistic(UnivariateStatistic, java.util.function.Doubl
     
     Note: unless otherwise stated, the evaluate and evaluate methods do NOT alter the internal state of the respective statistic.
     """
-    def accept(self, double: float) -> None:
+    def accept(self, value: float) -> None:
         """
         Specified by: meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer.html?is` in interface DoubleConsumer
         
@@ -1154,7 +1154,7 @@ class StorelessUnivariateStatistic(UnivariateStatistic, java.util.function.Doubl
         """
         ...
     @typing.overload
-    def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> float: ...
+    def evaluate(self, values: typing.Union[typing.List[float], jpype.JArray], begin: int, length: int) -> float: ...
     @typing.overload
     def evaluate(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> float: ...
     def getN(self) -> int:
@@ -1188,9 +1188,9 @@ class StorelessUnivariateStatistic(UnivariateStatistic, java.util.function.Doubl
         """
         ...
     @typing.overload
-    def incrementAll(self, doubleArray: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
+    def incrementAll(self, values: typing.Union[typing.List[float], jpype.JArray]) -> None: ...
     @typing.overload
-    def incrementAll(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], int: int, int2: int) -> None: ...
+    def incrementAll(self, values: typing.Union[typing.List[float], jpype.JArray], start: int, length: int) -> None: ...
 
 class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingStatistics'], java.util.function.DoubleConsumer, java.io.Serializable):
     """
@@ -1206,8 +1206,8 @@ class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingSt
     @typing.overload
     def __init__(self): ...
     @typing.overload
-    def __init__(self, double: float, randomGenerator: org.hipparchus.random.RandomGenerator): ...
-    def accept(self, double: float) -> None:
+    def __init__(self, epsilon: float, randomGenerator: org.hipparchus.random.RandomGenerator): ...
+    def accept(self, value: float) -> None:
         """
         Specified by: meth:`~org.hipparchus.stat.descriptive.https:.docs.oracle.com.javase.8.docs.api.java.util.function.DoubleConsumer.html?is` in interface DoubleConsumer
         
@@ -1240,9 +1240,9 @@ class StreamingStatistics(StatisticalSummary, AggregatableStatistic['StreamingSt
         """
         ...
     @typing.overload
-    def aggregate(self, *t: typing.Any) -> None: ...
+    def aggregate(self, *other: typing.Any) -> None: ...
     @typing.overload
-    def aggregate(self, streamingStatistics: 'StreamingStatistics') -> None: ...
+    def aggregate(self, other: 'StreamingStatistics') -> None: ...
     @staticmethod
     def builder() -> 'StreamingStatistics.StreamingStatisticsBuilder':
         """

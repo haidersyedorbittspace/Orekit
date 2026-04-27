@@ -116,7 +116,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
     
     
     """
-    def __init__(self, dfp: 'Dfp'):
+    def __init__(self, field: 'Dfp'):
         """
         Makes an instance with a value of zero.
         
@@ -236,7 +236,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def add(self, dfp: 'Dfp') -> 'Dfp': ...
+    def add(self, x: 'Dfp') -> 'Dfp': ...
     def asin(self) -> 'Dfp':
         """
         Arc sine operation.
@@ -328,7 +328,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def copySign(self, double: float) -> 'Dfp':
+    def copySign(self, s: float) -> 'Dfp':
         """
         Returns the instance with the sign of the argument. A NaN sign argument is treated as positive.
         
@@ -354,7 +354,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def copySign(self, dfp: 'Dfp') -> 'Dfp': ...
+    def copySign(self, s: 'Dfp') -> 'Dfp': ...
     @staticmethod
     def copysign(x: 'Dfp', y: 'Dfp') -> 'Dfp':
         """
@@ -395,7 +395,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def divide(self, double: float) -> org.hipparchus.FieldElement:
+    def divide(self, divisor: float) -> org.hipparchus.FieldElement:
         """
         Divide this by divisor.
         
@@ -421,9 +421,9 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def divide(self, int: int) -> 'Dfp': ...
+    def divide(self, divisor: int) -> 'Dfp': ...
     @typing.overload
-    def divide(self, dfp: 'Dfp') -> 'Dfp': ...
+    def divide(self, divisor: 'Dfp') -> 'Dfp': ...
     def dotrap(self, type: int, what: str, oper: 'Dfp', result: 'Dfp') -> 'Dfp':
         """
         Raises a trap. This does not set the corresponding flag however.
@@ -712,7 +712,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def linearCombination(self, double: float, dfp: 'Dfp', double2: float, dfp2: 'Dfp') -> 'Dfp':
+    def linearCombination(self, a1: float, b1: 'Dfp', a2: float, b2: 'Dfp') -> 'Dfp':
         """
         Compute a linear combination.
         
@@ -832,19 +832,19 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def linearCombination(self, double: float, dfp: 'Dfp', double2: float, dfp2: 'Dfp', double3: float, dfp3: 'Dfp') -> 'Dfp': ...
+    def linearCombination(self, a1: float, b1: 'Dfp', a2: float, b2: 'Dfp', a3: float, b3: 'Dfp') -> 'Dfp': ...
     @typing.overload
-    def linearCombination(self, double: float, dfp: 'Dfp', double2: float, dfp2: 'Dfp', double3: float, dfp3: 'Dfp', double4: float, dfp4: 'Dfp') -> 'Dfp': ...
+    def linearCombination(self, a1: float, b1: 'Dfp', a2: float, b2: 'Dfp', a3: float, b3: 'Dfp', a4: float, b4: 'Dfp') -> 'Dfp': ...
     @typing.overload
-    def linearCombination(self, doubleArray: typing.Union[typing.List[float], jpype.JArray], dfpArray: typing.Union[typing.List['Dfp'], jpype.JArray]) -> 'Dfp': ...
+    def linearCombination(self, a: typing.Union[typing.List[float], jpype.JArray], b: typing.Union[typing.List['Dfp'], jpype.JArray]) -> 'Dfp': ...
     @typing.overload
-    def linearCombination(self, dfp: 'Dfp', dfp2: 'Dfp', dfp3: 'Dfp', dfp4: 'Dfp') -> 'Dfp': ...
+    def linearCombination(self, a1: 'Dfp', b1: 'Dfp', a2: 'Dfp', b2: 'Dfp') -> 'Dfp': ...
     @typing.overload
-    def linearCombination(self, dfp: 'Dfp', dfp2: 'Dfp', dfp3: 'Dfp', dfp4: 'Dfp', dfp5: 'Dfp', dfp6: 'Dfp') -> 'Dfp': ...
+    def linearCombination(self, a1: 'Dfp', b1: 'Dfp', a2: 'Dfp', b2: 'Dfp', a3: 'Dfp', b3: 'Dfp') -> 'Dfp': ...
     @typing.overload
-    def linearCombination(self, dfp: 'Dfp', dfp2: 'Dfp', dfp3: 'Dfp', dfp4: 'Dfp', dfp5: 'Dfp', dfp6: 'Dfp', dfp7: 'Dfp', dfp8: 'Dfp') -> 'Dfp': ...
+    def linearCombination(self, a1: 'Dfp', b1: 'Dfp', a2: 'Dfp', b2: 'Dfp', a3: 'Dfp', b3: 'Dfp', a4: 'Dfp', b4: 'Dfp') -> 'Dfp': ...
     @typing.overload
-    def linearCombination(self, dfpArray: typing.Union[typing.List['Dfp'], jpype.JArray], dfpArray2: typing.Union[typing.List['Dfp'], jpype.JArray]) -> 'Dfp': ...
+    def linearCombination(self, a: typing.Union[typing.List['Dfp'], jpype.JArray], b: typing.Union[typing.List['Dfp'], jpype.JArray]) -> 'Dfp': ...
     def log(self) -> 'Dfp':
         """
         Natural logarithm.
@@ -892,7 +892,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def multiply(self, double: float) -> org.hipparchus.FieldElement:
+    def multiply(self, x: float) -> org.hipparchus.FieldElement:
         """
         Multiply this by x.
         
@@ -920,9 +920,9 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def multiply(self, int: int) -> 'Dfp': ...
+    def multiply(self, x: int) -> 'Dfp': ...
     @typing.overload
-    def multiply(self, dfp: 'Dfp') -> 'Dfp': ...
+    def multiply(self, x: 'Dfp') -> 'Dfp': ...
     def negate(self) -> 'Dfp':
         """
         Returns a number that is this number with the sign bit reversed.
@@ -956,7 +956,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def newInstance(self, byte: int) -> 'Dfp':
+    def newInstance(self, x: int) -> 'Dfp':
         """
         Create an instance from a byte value.
         
@@ -1076,7 +1076,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def pow(self, double: float) -> 'Dfp':
+    def pow(self, p: float) -> 'Dfp':
         """
         Power operation.
         
@@ -1154,7 +1154,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def remainder(self, double: float) -> 'Dfp':
+    def remainder(self, d: float) -> 'Dfp':
         """
         Returns the IEEE remainder.
         
@@ -1334,7 +1334,7 @@ class Dfp(org.hipparchus.CalculusFieldElement['Dfp']):
         """
         ...
     @typing.overload
-    def subtract(self, dfp: 'Dfp') -> 'Dfp': ...
+    def subtract(self, x: 'Dfp') -> 'Dfp': ...
     def tan(self) -> 'Dfp':
         """
         Tangent operation.
@@ -1552,7 +1552,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         
         """
         ...
-    def equals(self, object: typing.Any) -> bool:
+    def equals(self, other: typing.Any) -> bool:
         """
         Two fields are considered equals if they have the same number of radix digits and the same rounding mode.
         
@@ -1839,7 +1839,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         """
         ...
     @typing.overload
-    def newDfp(self, byte: int) -> Dfp:
+    def newDfp(self, x: int) -> Dfp:
         """
         Create an instance from a byte value.
         
@@ -1903,7 +1903,7 @@ class DfpField(org.hipparchus.Field[Dfp]):
         """
         ...
     @typing.overload
-    def newDfp(self, byte: int, byte2: int) -> Dfp: ...
+    def newDfp(self, sign: int, nans: int) -> Dfp: ...
     @typing.overload
     def newDfp(self, double: float) -> Dfp: ...
     @typing.overload
@@ -2068,7 +2068,7 @@ class DfpMath:
         ...
     @typing.overload
     @staticmethod
-    def pow(dfp: Dfp, int: int) -> Dfp:
+    def pow(base: Dfp, a: int) -> Dfp:
         """
         Raises base to the power a by successive squaring.
         
@@ -2157,7 +2157,7 @@ class DfpDec(Dfp):
     """
     Subclass of Dfp which hides the radix-10000 artifacts of the superclass. This should give outward appearances of being a decimal number with DIGITS4-3 decimal digits. This class can be subclassed to appear to be an arbitrary number of decimal digits less than DIGITS4-3.
     """
-    def __init__(self, dfp: Dfp):
+    def __init__(self, factory: Dfp):
         """
         Makes an instance with a value of zero.
         
@@ -2255,7 +2255,7 @@ class DfpDec(Dfp):
         """
         ...
     @typing.overload
-    def newInstance(self, byte: int) -> Dfp:
+    def newInstance(self, x: int) -> Dfp:
         """
         Create an instance from a byte value.
         
@@ -2322,7 +2322,7 @@ class DfpDec(Dfp):
         """
         ...
     @typing.overload
-    def newInstance(self, byte: int, byte2: int) -> Dfp: ...
+    def newInstance(self, sign: int, nans: int) -> Dfp: ...
     @typing.overload
     def newInstance(self, double: float) -> Dfp: ...
     @typing.overload
